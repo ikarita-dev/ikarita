@@ -116,6 +116,14 @@ impl<'s> Walk<'s> {
                 return false;
             }
             "call" => self.call(node),
+            "assignment" => {
+                let nesting = self.nesting_of(node);
+                if let Some(found) = super::settings::setting(node, self.source, nesting)
+                    && !self.full()
+                {
+                    self.file.settings.push(found);
+                }
+            }
             "comment" => self.comment(node),
             "method" => {
                 if let Some(def) = super::model::def(node, self.source)
@@ -213,6 +221,7 @@ impl<'s> Walk<'s> {
             + self.file.associations.len()
             + self.file.defs.len()
             + self.file.shown.len()
+            + self.file.settings.len()
             >= REFERENCES;
         self.file.over |= full;
         full

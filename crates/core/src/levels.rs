@@ -301,26 +301,29 @@ pub fn home_open(map: &Map) -> Option<StableName> {
 }
 
 /// The part that the page has open at home: the only App of level 1, else the
-/// only App with the columns of 33c when it is in the root folder, or when
-/// each other one is a library or a folder. Else level 1 shows them all first.
+/// only App whose picture follows a request (33a, 33c) when it is in the root
+/// folder, or when it has the columns of 33c and each other part is a library
+/// or a folder. Else level 1 shows them all first.
 #[must_use]
 pub fn page_home(now: &CoreMap) -> Option<StableName> {
-    home_open(&now.map).or_else(|| match now.flows.as_slice() {
-        [flow] => {
-            let mut parts = now.map.parts.iter();
-            let others = parts.all(|part| {
-                part.parent.is_some()
-                    || !part.role.is_code()
-                    || part.name == flow.app
-                    || part.is_folder_part()
-                    || part.outputs == [Output::Library]
-            });
-            let folder = now.tree.folders.get(&flow.app);
-            let is_root = folder.is_some_and(|folder| folder == ".");
-            (is_root || others).then(|| flow.app.clone())
-        }
-        _ => None,
-    })
+    if let Some(only) = home_open(&now.map) {
+        return Some(only);
+    }
+    let answers = crate::request::apps_that_answer(&now.map);
+    let flows = now.flows.iter().map(|flow| &flow.app);
+    let all: BTreeSet<&StableName> = flows.chain(answers).collect();
+    let app = all.first().filter(|_| all.len() == 1)?;
+    let folder = now.tree.folders.get(*app);
+    let is_root = folder.is_some_and(|folder| folder == ".");
+    let is_flow = now.flows.iter().any(|flow| &flow.app == *app);
+    let others = now.map.parts.iter().all(|part| {
+        part.parent.is_some()
+            || !part.role.is_code()
+            || part.name == **app
+            || part.is_folder_part()
+            || part.outputs == [Output::Library]
+    });
+    (is_root || (is_flow && others)).then(|| (*app).clone())
 }
 
 #[cfg(test)]

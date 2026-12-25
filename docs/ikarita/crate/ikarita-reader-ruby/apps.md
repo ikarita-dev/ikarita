@@ -43,7 +43,7 @@ Indirect: 16 more parts, through the parts above.
 - [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/run.rs:11`](../../../../crates/reader-ruby/src/run.rs#L11)
 - [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/word.rs:8`](../../../../crates/reader-ruby/src/word.rs#L8)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

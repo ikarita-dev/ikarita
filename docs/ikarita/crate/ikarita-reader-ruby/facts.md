@@ -42,6 +42,7 @@ None.
 - [module `ikarita-reader-ruby::request`](request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/facts.rs:24`](../../../../crates/reader-ruby/src/facts.rs#L24)
 - [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:25`](../../../../crates/reader-ruby/src/facts.rs#L25)
 - [module `ikarita-reader-ruby::services`](services.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:320`](../../../../crates/reader-ruby/src/facts.rs#L320)
+- [module `ikarita-reader-ruby::tables`](tables.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:331`](../../../../crates/reader-ruby/src/facts.rs#L331)
 - [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:26`](../../../../crates/reader-ruby/src/facts.rs#L26)
 
 Indirect: 8 more parts, through the parts above.

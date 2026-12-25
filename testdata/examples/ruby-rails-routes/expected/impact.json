@@ -255,6 +255,18 @@
           {
             "part": "template-folder:app/views/appointments",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/pages",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/patients",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -289,6 +301,16 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/pages",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/patients",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "ruby-folder:app/mailers",
             "to": "template-folder:app/views",
             "mark": "uses-indirect"
@@ -296,6 +318,16 @@
           {
             "from": "ruby-folder:app/mailers",
             "to": "template-folder:app/views/appointment_mailer",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/pages",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/patients",
+            "to": "template-folder:app/views/layouts",
             "mark": "uses-indirect"
           }
         ]
@@ -336,6 +368,18 @@
           {
             "part": "template-folder:app/views/appointments",
             "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/pages",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/patients",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -365,6 +409,16 @@
             "mark": "uses-direct"
           },
           {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/pages",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/patients",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:app/mailers",
             "to": "template-folder:app/views",
             "mark": "uses-indirect"
@@ -372,6 +426,16 @@
           {
             "from": "ruby-folder:app/mailers",
             "to": "template-folder:app/views/appointment_mailer",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/pages",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/patients",
+            "to": "template-folder:app/views/layouts",
             "mark": "uses-indirect"
           }
         ]
@@ -544,6 +608,122 @@
       },
       {
         "part": "template-folder:app/views/layouts",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "template-folder:app/views/pages",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:app/views/patients",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/pages",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/patients",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:app/views/pages",
+            "to": "template-folder:app/views/layouts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:app/views/patients",
+            "to": "template-folder:app/views/layouts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views/pages",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:app/views/layouts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/pages",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:app/views/pages",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views/patients",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:app/views/layouts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/patients",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:app/views/patients",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views/shared",
         "boxes": [],
         "lines": []
       }

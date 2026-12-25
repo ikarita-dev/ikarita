@@ -299,15 +299,15 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 1044,
-      "height": 972,
+      "width": 1152,
+      "height": 732,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 936,
-        "height": 708,
-        "heightNow": 708
+        "width": 1044,
+        "height": 468,
+        "heightNow": 468
       },
       "head": {
         "x": 108,
@@ -320,7 +320,7 @@
         {
           "name": null,
           "text": "ruby-rails-routes",
-          "x": 420.7,
+          "x": 474.7,
           "y": 24,
           "width": 156.6,
           "height": 34
@@ -328,13 +328,13 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 611.3,
+          "x": 665.3,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M647.3 58V84",
+      "contains": "M701.3 58V84",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -371,10 +371,107 @@
           "row": 0,
           "x": 444,
           "y": 132,
-          "width": 348,
-          "height": 612,
+          "width": 648,
+          "height": 372,
           "look": "frame",
           "name": "app/"
+        },
+        {
+          "part": "template-folder:app/views",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 768,
+          "y": 180,
+          "width": 300,
+          "height": 276,
+          "look": "frame",
+          "name": "views/"
+        },
+        {
+          "part": "template-folder:app/views/appointment_mailer",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 225,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "appointment_mailer/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:app/views/appointments",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 261,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "appointments/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:app/views/layouts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 297,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "layouts/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:app/views/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 333,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "pages/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:app/views/patients",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 369,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "patients/",
+          "text": "4 files"
+        },
+        {
+          "part": "template-folder:app/views/shared",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 405,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "shared/",
+          "text": "1 file"
         },
         {
           "part": "ruby-folder:app/controllers",
@@ -384,7 +481,7 @@
           "row": 0,
           "x": 468,
           "y": 180,
-          "width": 300,
+          "width": 228,
           "height": 96,
           "look": "large",
           "name": "controllers/",
@@ -398,7 +495,7 @@
           "row": 0,
           "x": 540,
           "y": 309,
-          "width": 204,
+          "width": 132,
           "height": 30,
           "look": "small",
           "name": "mailers/"
@@ -411,66 +508,11 @@
           "row": 0,
           "x": 468,
           "y": 384,
-          "width": 300,
+          "width": 228,
           "height": 96,
           "look": "large",
           "name": "models/",
           "text": "6 models, 1 in `billing/`"
-        },
-        {
-          "part": "template-folder:app/views",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 468,
-          "y": 528,
-          "width": 300,
-          "height": 192,
-          "look": "frame",
-          "name": "views/"
-        },
-        {
-          "part": "template-folder:app/views/appointment_mailer",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 492,
-          "y": 573,
-          "width": 252,
-          "height": 30,
-          "look": "small",
-          "name": "appointment_mailer/",
-          "text": "1 file"
-        },
-        {
-          "part": "template-folder:app/views/appointments",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 492,
-          "y": 609,
-          "width": 252,
-          "height": 30,
-          "look": "small",
-          "name": "appointments/",
-          "text": "1 file"
-        },
-        {
-          "part": "template-folder:app/views/layouts",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 492,
-          "y": 645,
-          "width": 252,
-          "height": 30,
-          "look": "small",
-          "name": "layouts/",
-          "text": "1 file"
         },
         {
           "part": "database:redis",
@@ -479,7 +521,7 @@
           "changeOnly": false,
           "row": 1,
           "x": 144,
-          "y": 852,
+          "y": 612,
           "width": 204,
           "height": 96
         }
@@ -489,16 +531,16 @@
           "from": "route-file:config/routes.rb",
           "to": "database:redis",
           "removed": false,
-          "path": "M132 264L126 264Q120 264 120 270L120 856Q120 864 128 864L137 864",
+          "path": "M360 264L400 264Q408 264 408 272L408 616Q408 624 400 624L355 624",
           "arrow": {
-            "x": 144,
-            "y": 864,
-            "direction": "right"
+            "x": 348,
+            "y": 624,
+            "direction": "left"
           },
           "word": {
             "text": "reads and writes",
-            "x": 128,
-            "y": 568
+            "x": 281,
+            "y": 454
           }
         },
         {
@@ -521,11 +563,11 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-folder:app/mailers",
           "removed": false,
-          "path": "M756 276L756 306Q756 312 750 312L751 312",
+          "path": "M516 276L516 304Q516 312 524 312L533 312",
           "arrow": {
-            "x": 744,
+            "x": 540,
             "y": 312,
-            "direction": "left"
+            "direction": "right"
           },
           "quiet": true
         },
@@ -549,27 +591,51 @@
           "from": "ruby-folder:app/controllers",
           "to": "template-folder:app/views",
           "removed": false,
-          "path": "M468 264L462 264Q456 264 456 270L456 558Q456 564 462 564L461 564",
+          "path": "M696 228L761 228",
           "arrow": {
-            "x": 468,
-            "y": 564,
+            "x": 768,
+            "y": 228,
             "direction": "right"
           },
           "word": {
             "text": "shows",
-            "x": 464,
-            "y": 376
+            "x": 714,
+            "y": 219
           }
         },
         {
           "from": "ruby-folder:app/controllers",
           "to": "template-folder:app/views/appointments",
           "removed": false,
-          "path": "M768 264L808 264Q816 264 816 272L816 604Q816 612 808 612L751 612",
+          "path": "M696 264L785 264",
           "arrow": {
-            "x": 744,
-            "y": 612,
-            "direction": "left"
+            "x": 792,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views/pages",
+          "removed": false,
+          "path": "M480 276L480 340Q480 348 488 348L785 348",
+          "arrow": {
+            "x": 792,
+            "y": 348,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views/patients",
+          "removed": false,
+          "path": "M684 276L684 282Q684 288 690 288L748 288Q756 288 756 296L756 364Q756 372 764 372L785 372",
+          "arrow": {
+            "x": 792,
+            "y": 372,
+            "direction": "right"
           },
           "quiet": true
         },
@@ -577,10 +643,10 @@
           "from": "ruby-folder:app/mailers",
           "to": "template-folder:app/views",
           "removed": false,
-          "path": "M540 312L464 312Q456 312 456 320L456 558Q456 564 462 564L461 564",
+          "path": "M672 324L761 324",
           "arrow": {
-            "x": 468,
-            "y": 564,
+            "x": 768,
+            "y": 324,
             "direction": "right"
           },
           "quiet": true
@@ -589,17 +655,41 @@
           "from": "ruby-folder:app/mailers",
           "to": "template-folder:app/views/appointment_mailer",
           "removed": false,
-          "path": "M744 336L772 336Q780 336 780 344L780 568Q780 576 772 576L751 576",
+          "path": "M672 312L736 312Q744 312 744 304L744 260Q744 252 752 252L785 252",
           "arrow": {
-            "x": 744,
-            "y": 576,
-            "direction": "left"
+            "x": 792,
+            "y": 252,
+            "direction": "right"
           },
           "word": {
             "text": "sends e-mails",
-            "x": 675,
-            "y": 496
+            "x": 642,
+            "y": 303
           }
+        },
+        {
+          "from": "template-folder:app/views/pages",
+          "to": "template-folder:app/views/layouts",
+          "removed": false,
+          "path": "M792 336L786 336Q780 336 780 330L780 330Q780 324 786 324L785 324",
+          "arrow": {
+            "x": 792,
+            "y": 324,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "template-folder:app/views/patients",
+          "to": "template-folder:app/views/layouts",
+          "removed": false,
+          "path": "M1044 372L1050 372Q1056 372 1056 366L1056 330Q1056 324 1050 324L1051 324",
+          "arrow": {
+            "x": 1044,
+            "y": 324,
+            "direction": "left"
+          },
+          "quiet": true
         }
       ],
       "rows": [
@@ -616,14 +706,6 @@
           "x": 132,
           "y": 312,
           "width": 228
-        },
-        {
-          "part": "template-folder:app/views",
-          "text": "+3 more",
-          "more": true,
-          "x": 492,
-          "y": 684,
-          "width": 252
         }
       ],
       "request": {
@@ -640,12 +722,12 @@
         }
       },
       "quiet": {
-        "width": 168,
+        "width": 276,
         "boxes": [
           [
             "engines/reports",
-            828,
-            132,
+            108,
+            396,
             "13 parts inside"
           ]
         ]
@@ -653,15 +735,15 @@
     },
     {
       "open": "ruby-app:engines/reports",
-      "width": 780,
-      "height": 516,
+      "width": 1080,
+      "height": 456,
       "rowCount": 1,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 672,
-        "height": 408,
-        "heightNow": 408
+        "width": 972,
+        "height": 348,
+        "heightNow": 348
       },
       "head": {
         "x": 108,
@@ -674,7 +756,7 @@
         {
           "name": null,
           "text": "ruby-rails-routes",
-          "x": 276.4,
+          "x": 426.4,
           "y": 24,
           "width": 156.6,
           "height": 34
@@ -682,13 +764,13 @@
         {
           "name": "ruby-app:engines/reports",
           "text": "reports",
-          "x": 467,
+          "x": 617,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M515.3 58V84",
+      "contains": "M665.3 58V84",
       "boxes": [
         {
           "part": "config-folder:engines/reports/config",
@@ -725,10 +807,37 @@
           "row": 0,
           "x": 444,
           "y": 132,
-          "width": 276,
-          "height": 312,
+          "width": 576,
+          "height": 168,
           "look": "frame",
           "name": "app/"
+        },
+        {
+          "part": "template-folder:engines/reports/app/views",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 768,
+          "y": 180,
+          "width": 228,
+          "height": 96,
+          "look": "frame",
+          "name": "views/"
+        },
+        {
+          "part": "template-folder:engines/reports/app/views/reports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 225,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "reports/",
+          "text": "1 file"
         },
         {
           "part": "ruby-folder:engines/reports/app/controllers",
@@ -745,41 +854,14 @@
           "text": "1 file for 1 URL"
         },
         {
-          "part": "template-folder:engines/reports/app/views",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 468,
-          "y": 324,
-          "width": 228,
-          "height": 96,
-          "look": "frame",
-          "name": "views/"
-        },
-        {
-          "part": "template-folder:engines/reports/app/views/reports",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 492,
-          "y": 369,
-          "width": 180,
-          "height": 30,
-          "look": "small",
-          "name": "reports/",
-          "text": "1 file"
-        },
-        {
           "part": "ruby-folder:engines/reports/lib",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 108,
+          "x": 444,
           "y": 348,
-          "width": 276,
+          "width": 576,
           "height": 42,
           "look": "small",
           "name": "lib/",
@@ -807,26 +889,26 @@
           "from": "ruby-folder:engines/reports/app/controllers",
           "to": "template-folder:engines/reports/app/views",
           "removed": false,
-          "path": "M576 276L576 317",
+          "path": "M696 228L761 228",
           "arrow": {
-            "x": 576,
-            "y": 324,
-            "direction": "down"
+            "x": 768,
+            "y": 228,
+            "direction": "right"
           },
           "word": {
             "text": "shows",
-            "x": 584,
-            "y": 304
+            "x": 714,
+            "y": 219
           }
         },
         {
           "from": "ruby-folder:engines/reports/app/controllers",
           "to": "template-folder:engines/reports/app/views/reports",
           "removed": false,
-          "path": "M480 276L480 366Q480 372 486 372L485 372",
+          "path": "M696 240L785 240",
           "arrow": {
-            "x": 492,
-            "y": 372,
+            "x": 792,
+            "y": 240,
             "direction": "right"
           },
           "quiet": true

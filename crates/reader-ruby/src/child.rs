@@ -27,6 +27,8 @@ pub(crate) enum Kind {
     Gemspec,
     /// `config/database.yml`: its adapters (27c).
     Database,
+    /// `db/schema.rb` or `db/structure.sql`: its tables (33f).
+    Schema,
     /// A file of calls as data: the routes and the inflections (27e).
     Dsl,
     /// A schedule file of YAML (27e, D418).
@@ -58,6 +60,8 @@ pub(crate) enum Read {
     Gemspec(Box<Gemspec>),
     /// Each distinct `adapter:` of a `config/database.yml`.
     Adapters(Vec<String>),
+    /// The tables of a schema.
+    Tables(Vec<String>),
     /// The calls of a file of calls as data (27e).
     Dsl(Box<DslFile>),
     /// The top mapping of a schedule file of YAML, or `None` for a file
@@ -134,6 +138,9 @@ impl RbServer {
         if kind == Kind::Database {
             return (Ok(Read::Adapters(crate::services::adapters(source))), 0);
         }
+        if kind == Kind::Schema {
+            return (Ok(Read::Tables(crate::parse::tables(source))), 0);
+        }
         if kind == Kind::Yaml {
             return (Ok(Read::Yaml(ikarita_jsonc::yaml::read(source))), 0);
         }
@@ -160,7 +167,7 @@ impl RbServer {
             Kind::Gemfile => Read::Gemfile(Box::new(parser.gemfile(source))),
             Kind::Gemspec => Read::Gemspec(Box::new(parser.gemspec(source))),
             Kind::Dsl => Read::Dsl(Box::new(parser.dsl(source))),
-            Kind::Database | Kind::Yaml => Read::Refused,
+            Kind::Database | Kind::Schema | Kind::Yaml => Read::Refused,
         };
         (Ok(read), count)
     }

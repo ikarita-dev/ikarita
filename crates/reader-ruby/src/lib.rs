@@ -38,6 +38,7 @@ mod routes;
 mod run;
 mod services;
 mod stack;
+mod tables;
 #[cfg(test)]
 mod token_tests;
 mod views;

@@ -152,6 +152,7 @@ fn core(map: Map) -> CoreMap {
         reach: Default::default(),
         from_files: Vec::new(),
         flows: Vec::new(),
+        tables: Default::default(),
     }
 }
 

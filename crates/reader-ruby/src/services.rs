@@ -13,13 +13,16 @@ use ikarita_model::{
 use crate::child::{Kind, RbFiles, Read};
 use crate::entries::{ENV_DYNAMIC, NO_ENGINE, entry};
 use crate::index::Index;
-use crate::parse::{Gem as GemCall, Gemfile, RequireKind};
-use crate::paths::{in_folder, is_rb};
+use crate::parse::{Gem as GemCall, Gemfile, RequireKind, SettingKind};
+use crate::paths::{at_or_below, in_folder, is_rb};
 use crate::run::Run;
 use crate::word::names;
 
 /// The gem of the engine of Active Record (D409).
 const ACTIVE_RECORD: &str = "activerecord";
+
+/// The gem of the e-mails of Rails (33f).
+const ACTION_MAILER: &str = "actionmailer";
 
 /// What the reader gives for the services.
 #[derive(Default)]
@@ -81,6 +84,7 @@ pub(crate) fn services(
         libs.entry(lib).or_default().push(package);
     }
     let mut adapters_of: Vec<(Vec<String>, Option<String>)> = Vec::new();
+    let mut mail_of = Vec::new();
     for (at, app) in run.apps.list.iter().enumerate() {
         let path = in_folder(&app.folder, "config/database.yml");
         let found = if repo.binary_search(&path).is_ok() {
@@ -94,6 +98,7 @@ pub(crate) fn services(
         let schema = (!found.is_empty()).then_some(path);
         declared(&mut out, run, at, &apps[at], &found, schema.as_deref());
         adapters_of.push((found, schema));
+        mail_of.push(deliveries(repo, &app.folder, files)?);
     }
     let mut used: BTreeMap<(&StableName, &str), Gem<'_>> = BTreeMap::new();
     let mut variables: BTreeMap<(&StableName, String), (u32, &str)> = BTreeMap::new();
@@ -123,7 +128,7 @@ pub(crate) fn services(
                     (!own_name).then(|| packages.clone())
                 });
                 for package in found.unwrap_or_default() {
-                    if package == ACTIVE_RECORD || all.contains(package) {
+                    if [ACTIVE_RECORD, ACTION_MAILER].contains(&package) || all.contains(package) {
                         gems.push((package, reference.line));
                     }
                 }
@@ -195,6 +200,8 @@ pub(crate) fn services(
         let at = run.apps.owner(gem.path).unwrap_or(0);
         let (variants, schema) = if gem.package == ACTIVE_RECORD {
             adapters_of[at].clone()
+        } else if gem.package == ACTION_MAILER {
+            mail_of[at].clone()
         } else {
             (Vec::new(), None)
         };
@@ -232,6 +239,46 @@ pub(crate) fn services(
         });
     }
     Ok(out)
+}
+
+/// How a Rails app sends its e-mails in production, with the file that says
+/// it: the names of `delivery_method`, else `smtp` when the app has the
+/// settings of a server. The files of the other environments do not count:
+/// `:test`, `:file` and `letter_opener` send nothing.
+fn deliveries(
+    repo: &[String],
+    folder: &str,
+    files: &mut RbFiles,
+) -> Result<(Vec<String>, Option<String>), ReaderError> {
+    let config = in_folder(folder, "config");
+    let production = in_folder(&config, "environments/production.rb");
+    let application = in_folder(&config, "application.rb");
+    let initializers = in_folder(&config, "initializers");
+    let rest = repo
+        .iter()
+        .filter(|path| **path == application || at_or_below(&initializers, path));
+    let first = repo.iter().filter(|path| **path == production);
+    let mut server = None;
+    for path in first.chain(rest).filter(|path| is_rb(path)) {
+        let Read::Code { file, .. } = files.read(path, Kind::Code)? else {
+            continue;
+        };
+        for setting in &file.settings {
+            match &setting.kind {
+                SettingKind::Delivery(Some(name)) => {
+                    return Ok((vec![name.clone()], Some(path.clone())));
+                }
+                SettingKind::Smtp => {
+                    server.get_or_insert_with(|| path.clone());
+                }
+                _ => {}
+            }
+        }
+    }
+    Ok(match server {
+        Some(path) => (vec!["smtp".to_owned()], Some(path)),
+        None => (Vec::new(), None),
+    })
 }
 
 /// The Gemfile of the App, else its gemspec.

@@ -42,6 +42,7 @@ None.
 - [module `ikarita-reader-ruby::require`](require.md) · approximate · `use` line · [`crates/reader-ruby/src/require.rs:7`](../../../../crates/reader-ruby/src/require.rs#L7)
 - [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line · [`crates/reader-ruby/src/run.rs:15`](../../../../crates/reader-ruby/src/run.rs#L15)
 - [module `ikarita-reader-ruby::services`](services.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:17`](../../../../crates/reader-ruby/src/services.rs#L17)
+- [module `ikarita-reader-ruby::tables`](tables.md) · approximate · `use` line · [`crates/reader-ruby/src/tables.rs:14`](../../../../crates/reader-ruby/src/tables.rs#L14)
 - [module `ikarita-reader-ruby::views`](views.md) · approximate · `use` line · [`crates/reader-ruby/src/views.rs:11`](../../../../crates/reader-ruby/src/views.rs#L11)
 - [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/word.rs:10`](../../../../crates/reader-ruby/src/word.rs#L10)
 

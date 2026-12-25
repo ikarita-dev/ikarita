@@ -8,10 +8,10 @@ use ikarita_model::{Map, Role, StableName};
 
 use super::changed::{Changed, More};
 use super::items::{Builder, Cut};
-use super::layout::Layout;
+use super::layout::{Layout, has_two_columns};
 use super::lines::Boxes;
 use super::outside;
-use super::{Item, LineLook, Request, all_items};
+use super::{Item, LineLook, Request, all_items, data};
 use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
@@ -53,14 +53,29 @@ pub(crate) fn with_request(
     }
     let all = builder.items(at);
     let old = before.map(|before| &before.index);
-    let cut = |most, changed| {
+    let cut = |(beside, most), changed| {
         let mut items = all.clone();
-        let more = Cut { most, changed }.top(&mut items);
+        let cut = Cut {
+            most,
+            beside,
+            changed,
+        };
+        let more = cut.top(&mut items);
         (items, more)
     };
+    // The folders beside the pages leave last: the data goes there (33f).
+    let has_two = all_items(&all)
+        .iter()
+        .any(|item| has_two_columns(&item.items));
+    let tries: Vec<(usize, usize)> = if has_two {
+        let of = |beside: usize| MOST.map(|most| (beside, most));
+        MOST.into_iter().flat_map(of).collect()
+    } else {
+        MOST.map(|most| (most, most)).to_vec()
+    };
     let mut best = level.clone();
-    let mut chosen = MOST[0];
-    for most in MOST {
+    let mut chosen = tries[0];
+    for most in tries {
         chosen = most;
         let (items, more) = cut(most, None);
         best = make(index, old, level.clone(), items, more);
@@ -68,7 +83,8 @@ pub(crate) fn with_request(
             break;
         };
         let frame = Layout::new(&app, &request.items, more, 0, 0).frame;
-        let below = outside::height(&best.boxes, frame.width);
+        let notes = data::notes_of(index.map, index.part(at), &best.boxes, 0);
+        let below = outside::height(&best.boxes, frame.width, &notes);
         if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= HEIGHT
         {
             break;
@@ -188,6 +204,7 @@ fn make(
             more,
             lines: looks,
             before: old,
+            notes: BTreeMap::new(),
         }),
         ..level
     }

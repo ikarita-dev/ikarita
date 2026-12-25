@@ -147,7 +147,7 @@ The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
 - **Sizes:** the data and the HTML of the page `example-fleet` are 283 928 of
-  285 000 bytes. The page script and style in mode `local` are 196 292 of
+  285 000 bytes. The page script and style in mode `local` are 196 359 of
   200 000 bytes, with no comments (D785, D880). The page of one very large app is 11.8 MB.
 - **An idea, not built:** a speed test that compares 500 and 1 000 files on one
   machine, so that it finds a slower tool and not a slower machine.

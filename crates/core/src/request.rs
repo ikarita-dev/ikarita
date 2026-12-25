@@ -4,6 +4,7 @@
 //! picture of 08a.
 
 mod changed;
+mod data;
 mod deeper;
 mod drawing;
 mod head;
@@ -21,14 +22,15 @@ mod shapes;
 mod tests;
 mod words;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{StableName, Station};
 
 pub(crate) use changed::Changed;
 pub use changed::More;
 pub(crate) use changed::choose_rows;
-pub(crate) use deeper::app_of;
+pub(crate) use data::{tables, with_data};
+pub(crate) use deeper::{app_of, apps_that_answer};
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
 pub(crate) use numbers::{add_urls, files as kinds_of_files};
@@ -47,6 +49,8 @@ pub struct Request {
     pub lines: Vec<LineLook>,
     /// The lines of the compared map between the boxes of this picture.
     pub before: BTreeSet<(StableName, StableName)>,
+    /// The words on a box outside the App: `7 tables` (33f).
+    pub notes: BTreeMap<StableName, String>,
 }
 
 /// The size of an item (33a, "The three sizes of an item"); a frame is an

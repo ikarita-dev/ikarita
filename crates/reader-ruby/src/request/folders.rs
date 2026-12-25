@@ -92,6 +92,15 @@ impl Maker<'_> {
         let mut part = self.part(kind, path, first)?;
         part.folder = Folder::new(path).ok();
         let made = part.name.clone();
+        // One folder is one part: a folder with kept code too has its own.
+        if let Some(known) = self.holders.get(path) {
+            for child in self.parts.iter_mut() {
+                if child.parent.as_ref() == Some(known) {
+                    child.parent = Some(made.clone());
+                }
+            }
+            self.parts.retain(|own| &own.name != known);
+        }
         self.holders.insert(path.to_owned(), made.clone());
         self.parts.push(part);
         Ok(made)

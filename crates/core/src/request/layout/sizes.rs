@@ -3,7 +3,8 @@
 use ikarita_model::Station;
 
 use super::{
-    GRID, LANE_LEFT, LANE_RIGHT, LARGE_WIDTH, NAME, NAME_CHARS, PAD, ROW, TEXT, on_grid, text_width,
+    GRID, INNER_GAP, LANE_LEFT, LANE_RIGHT, LARGE_WIDTH, NAME, NAME_CHARS, PAD, ROW, TEXT, on_grid,
+    text_width,
 };
 use super::{Item, Look};
 
@@ -39,15 +40,37 @@ pub(super) fn need(item: &Item) -> i32 {
 
 /// The boxes of a frame: the large ones above the small ones, the small
 /// ones, and the large ones below.
+///
+/// A frame that holds the code that answers and the pages has the pages and
+/// the files for the browser in a second column at the right (33f): a
+/// request goes from the left to the right.
 pub(super) struct Split<'a> {
     pub above: Vec<&'a Item>,
     pub small: Vec<&'a Item>,
     pub below: Vec<&'a Item>,
+    pub right: Vec<&'a Item>,
+}
+
+/// True for the items of a frame that holds the code that answers and the
+/// pages.
+pub(in crate::request) fn has_two_columns(items: &[Item]) -> bool {
+    let has = |own: Station| {
+        let mut big = items.iter().filter(|item| item.is_big());
+        big.any(|item| item.stations.first() == Some(&own))
+    };
+    has(Station::Answer) && has(Station::Page)
 }
 
 pub(super) fn split(items: &[Item]) -> Split<'_> {
     let (mut big, small): (Vec<&Item>, Vec<&Item>) = items.iter().partition(|item| item.is_big());
     big.sort_by_key(|item| item.stations.first().copied());
+    let station = |item: &Item| item.stations.first().copied();
+    let right = if has_two_columns(items) {
+        let at = big.partition_point(|item| station(item) < Some(Station::Page));
+        big.split_off(at)
+    } else {
+        Vec::new()
+    };
     let first = big.first().and_then(|item| item.stations.first().copied());
     let cut = big
         .iter()
@@ -61,10 +84,17 @@ pub(super) fn split(items: &[Item]) -> Split<'_> {
         above: big,
         small,
         below,
+        right,
     }
 }
 
 impl Split<'_> {
+    /// The width of the second column with the space before it.
+    pub(super) fn right_width(&self) -> i32 {
+        let widths = self.right.iter().map(|item| need(item));
+        widths.max().map_or(0, |width| width + INNER_GAP)
+    }
+
     /// The small boxes are in two columns: each one touches a free lane.
     /// The folders of templates have one, with their numbers in a line.
     pub(super) fn columns(&self) -> i32 {
@@ -110,5 +140,5 @@ pub(super) fn needs(items: &[Item]) -> i32 {
     } else {
         left + right + columns * one + (columns - 1) * GRID
     };
-    big.max().unwrap_or(0).max(small)
+    big.max().unwrap_or(0).max(small) + split.right_width()
 }

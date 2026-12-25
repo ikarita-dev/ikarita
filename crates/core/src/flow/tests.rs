@@ -113,6 +113,7 @@ fn core(modules: &[&str]) -> CoreMap {
         reach: Default::default(),
         from_files: Vec::new(),
         flows,
+        tables: Default::default(),
     }
 }
 

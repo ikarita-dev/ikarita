@@ -306,7 +306,7 @@ the card (D781). The size of the picture does not change when a card opens (D331
 # What the map did not look for
 
 One general entry says that the map looks for the path of a request only in
-CakePHP and Laravel (D782): `the path of a request in an app of a framework other than CakePHP and Laravel`.
+CakePHP, Laravel and Rails (D782, D889): `the path of a request in an app of a framework other than CakePHP, Laravel and Rails`.
 The entries of today stay.
 
 # Related

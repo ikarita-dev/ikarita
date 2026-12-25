@@ -74,18 +74,18 @@
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 31.9,
+        "x": 71.9,
         "y": 134,
-        "width": 522,
+        "width": 442,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 45.9,
+        "x": 85.9,
         "y": 148,
         "width": 308,
         "height": 28,
-        "text": "Node.js program trip-planner-agent · 2 inside"
+        "text": "Node.js program trip-planner-agent · 1 inside"
       },
       "path": [
         {
@@ -113,26 +113,15 @@
           "height": 34
         }
       ],
-      "contains": "M464.6 64C464.6 95 199.9 95 199.9 126L199.9 142L199.9 148",
+      "contains": "M464.6 64C464.6 95 239.9 95 239.9 126L239.9 142L239.9 148",
       "boxes": [
-        {
-          "part": "config-folder:config",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 71.9,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "js-folder:agent",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 309.9,
+          "x": 190.9,
           "y": 202,
           "width": 204,
           "height": 96
@@ -154,7 +143,7 @@
           "from": "js-folder:agent",
           "to": "service:openai",
           "removed": false,
-          "path": "M411.9 298L411.9 318L411.9 334C411.9 361.5 292.9 361.5 292.9 389",
+          "path": "M292.9 298L292.9 318L292.9 334L292.9 389",
           "arrow": {
             "x": 292.9,
             "y": 396,
@@ -449,13 +438,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 529,
+      "width": 738,
       "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 468.4,
+        "width": 678,
         "height": 342,
         "heightNow": 342
       },
@@ -464,13 +453,13 @@
         "y": 148,
         "width": 178.4,
         "height": 28,
-        "text": "Rails app . · 2 inside"
+        "text": "Rails app . · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 31.5,
+          "x": 136.3,
           "y": 30,
           "width": 203.4,
           "height": 34
@@ -478,21 +467,32 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 268.9,
+          "x": 373.7,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M304.9 64C304.9 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M409.7 64C409.7 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "ruby-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 84.2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -503,7 +503,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 84.2,
+          "x": 189,
           "y": 352,
           "width": 204,
           "height": 96
@@ -514,7 +514,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 100.2,
+          "x": 205,
           "y": 546,
           "width": 172,
           "height": 54
@@ -525,9 +525,9 @@
           "from": "js-app:.",
           "to": "service:openai",
           "removed": false,
-          "path": "M186.2 448L186.2 468L186.2 484L186.2 539",
+          "path": "M291 448L291 468L291 484L291 539",
           "arrow": {
-            "x": 186.2,
+            "x": 291,
             "y": 546,
             "direction": "down"
           }
@@ -536,9 +536,9 @@
           "from": "ruby-folder:app",
           "to": "js-app:.",
           "removed": false,
-          "path": "M186.2 298L186.2 345",
+          "path": "M410 298C410 321.5 291 321.5 291 345",
           "arrow": {
-            "x": 186.2,
+            "x": 291,
             "y": 352,
             "direction": "down"
           }
@@ -549,15 +549,9 @@
         "boxes": [
           [
             "agent",
-            342.4,
+            552,
             182,
             "1 part inside"
-          ],
-          [
-            "config",
-            342.4,
-            232,
-            "2 files"
           ]
         ]
       }

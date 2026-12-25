@@ -56,10 +56,12 @@ pub(crate) fn nest(all: &mut [ReaderFacts]) {
             }
             let path = part.name.key();
             let own = part.parent.as_ref();
+            // A program in the folder of the App (D440) holds only its own.
+            let of_app = own.and_then(|own| folder(parts.get(own)?));
             let up = parts
                 .values()
                 .filter(|up| up.name != part.name && up.role == Role::Inside)
-                .filter(|up| app_of(&parts, up) == own)
+                .filter(|up| app_of(&parts, up) == own && folder(up) != of_app)
                 .filter_map(|up| Some((below(folder(up)?, path)?, &up.name)))
                 .min_by_key(|(rest, name)| (rest.len(), *name));
             if let Some((rest, up)) = up {

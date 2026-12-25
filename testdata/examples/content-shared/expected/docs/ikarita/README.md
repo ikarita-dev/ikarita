@@ -30,7 +30,7 @@ In [Rails app `apps/help`](ruby-app/apps-help.md):
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP and Laravel
+- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
 
 ## Descriptions
 

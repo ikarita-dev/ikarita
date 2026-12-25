@@ -11,6 +11,7 @@ use crate::tree::TopFolder;
 mod quiet;
 mod sizes;
 
+pub(super) use sizes::has_two_columns;
 use sizes::{len, need, rows, split};
 
 /// A large box: the kind word, the name, the facts and the button.
@@ -26,6 +27,8 @@ pub(super) const HEAD: i32 = 48;
 const PAD: i32 = 24;
 /// The space between two columns: a line with its word passes there.
 const COLUMN_GAP: i32 = 60;
+/// The same between the two columns inside a frame.
+const INNER_GAP: i32 = 72;
 /// The space between two large items of a column.
 const GAP: i32 = 48;
 /// The lanes beside the small boxes between two stations: the lines from
@@ -174,9 +177,16 @@ impl<'a> Layout<'a> {
             item,
             rect: Rect::default(),
         });
-        let (left, inner) = (x + PAD, width - 2 * PAD);
         let split = split(&item.items);
+        let right = split.right_width();
+        let (left, inner) = (x + PAD, width - 2 * PAD - right);
         let mut next = y + HEAD;
+        for big in &split.right {
+            let x = left + inner + INNER_GAP;
+            next = self.item(big, x, next, right - INNER_GAP) + GAP;
+        }
+        let beside = next - GAP;
+        next = y + HEAD;
         for big in &split.above {
             next = self.item(big, left, next, inner) + GAP;
         }
@@ -211,7 +221,7 @@ impl<'a> Layout<'a> {
         if item.more.count > 0 {
             next = self.more(&item.part, item.more, left, next, inner);
         }
-        let bottom = next + GRID;
+        let bottom = next.max(beside) + GRID;
         self.boxes[at].rect = Rect {
             x,
             y,

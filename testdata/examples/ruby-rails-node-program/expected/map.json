@@ -8,7 +8,7 @@
       "form": "plain",
       "word": "settings",
       "label": "config",
-      "parent": "js-app:.",
+      "parent": "ruby-app:.",
       "outputs": [],
       "description": null,
       "facts": [
@@ -658,7 +658,7 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP and Laravel",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel and Rails",
       "place": null
     },
     {

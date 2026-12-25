@@ -324,7 +324,16 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
     list.extend(jobs.entries);
     parts.extend(jobs.parts);
     all.extend(jobs.uses);
+    let mut tables = Vec::new();
+    for (at, app) in run.apps.list.iter().enumerate() {
+        if is_rails(run.words[at].word) {
+            let found =
+                crate::tables::tables(repo, &app.folder, &by_app[at], &own[at], &rules[at], files)?;
+            tables.extend(found);
+        }
+    }
     let mut facts = Facts {
+        tables,
         parts,
         uses: all,
         not_owned,

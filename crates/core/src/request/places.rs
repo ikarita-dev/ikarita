@@ -74,7 +74,7 @@ impl Drawing<'_> {
             height: decimal(rect.height),
             look: None,
             name: None,
-            text: None,
+            text: self.request.notes.get(&item.part).cloned(),
             kind: None,
             aside: None,
         }));

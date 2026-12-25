@@ -32,7 +32,7 @@ pub(super) fn sends_mail(word: &str) -> bool {
 }
 
 /// What the App does with a service, by the kind of the service.
-pub(super) fn service_word(word: &str) -> Option<&'static str> {
+pub(crate) fn service_word(word: &str) -> Option<&'static str> {
     let kinds = [
         ("payment", "takes payments"),
         ("sign-in", "signs in"),
@@ -66,7 +66,7 @@ pub(super) fn sql_store<'n>(
 
 /// The words on the boxes of these parts, in place of their facts: the
 /// card has the facts.
-pub(super) fn notes(
+pub(crate) fn notes(
     map: &Map,
     names: &[StableName],
     tables: usize,

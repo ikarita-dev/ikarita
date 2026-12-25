@@ -15,6 +15,7 @@ use crate::build::CoreMap;
 use crate::flow::with_flows;
 use crate::levels::{Folders, Level, folders, levels_with, page_levels};
 use crate::request::Changed;
+use crate::request::with_data;
 
 pub use folders::FolderChange;
 
@@ -187,14 +188,19 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>) -> Vec<Level> {
     let changed = changes.as_deref().map(Changed::of);
     let before = before.map(|before| &before.map);
     let levels = levels_with(&now.map, before, Some(&folders), changed.as_ref());
-    with_flows(levels, now, before, changed.as_ref())
+    with_data(
+        with_flows(levels, now, before, changed.as_ref()),
+        &now.map,
+        &now.tables,
+    )
 }
 
 /// The levels of the page with no view Change: `page_levels`, with the
 /// picture of each App whose reader follows its requests (33c).
 #[must_use]
 pub fn made_levels(now: &CoreMap, compared: Option<&Map>) -> Vec<Level> {
-    with_flows(page_levels(&now.map, compared), now, compared, None)
+    let levels = with_flows(page_levels(&now.map, compared), now, compared, None);
+    with_data(levels, &now.map, &now.tables)
 }
 
 fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Change {

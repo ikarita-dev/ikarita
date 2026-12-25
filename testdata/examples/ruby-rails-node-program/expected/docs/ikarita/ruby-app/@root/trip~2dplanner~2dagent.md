@@ -43,13 +43,12 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 1 relation.
+This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
   outside_service__service_openai[/"AI service OpenAI"/]:::outside
   subgraph ruby_app___Aroot__trip_T2dplanner_T2dagent ["Node.js program trip-planner-agent"]
-    ruby_app___Aroot__trip_T2dplanner_T2dagent__config["settings config"]
     ruby_app___Aroot__trip_T2dplanner_T2dagent__agent["folder agent"]
   end
   ruby_app___Aroot__trip_T2dplanner_T2dagent__agent --> outside_service__service_openai
@@ -60,5 +59,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [settings `config`](trip~2dplanner~2dagent/config.md) · Settings: files `2 .rb`. · uses 0, used by 0
 - [folder `agent`](trip~2dplanner~2dagent/agent.md) · No description yet. · uses 1, used by 0
