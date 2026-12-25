@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:00:00+09:00" }
 ---
 
 ## Question
@@ -872,8 +872,27 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.31` is prepared on `release/0.1.0-alpha.31`, on
-2026-12-25; nothing is published. It has the path of a request for Rails (`33f`,
+The release `0.1.0-alpha.32` is prepared on `release/0.1.0-alpha.32`, on
+2026-12-26; nothing is published. It has the way of one address for Rust with Axum
+(`35b`, D900 to D905), the first picture when several Apps answer (`33f`, D909), a
+faster first picture (`12g`) and the words about an LLM (`30b`). It adds no crate.
+The map data keeps format 9 and the snapshot has version 17 (D900):
+
+- **The size.** The style and the script have 208 909 bytes in the mode `local`. The
+  limit is 209 000 bytes (D906).
+- **Texts.** The table of the README and the guide "Read the map" say that Rust with
+  Axum has the way of one address. The home page says that ikarita itself uses no
+  LLM.
+- **A repository on `0.1.0-alpha.31`.** A release build of `0.1.0-alpha.31` made the
+  map of each example that it can read (188 of 194). A release build of this branch
+  then ran on each.
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.31` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - Only the version changes in the maps. No page comes, no page goes, and no text
+    of a description is lost.
+
+The release `0.1.0-alpha.31` is published (2026-12-26, run 51810857086). It has the path of a request for Rails (`33f`,
 D881 to D889), the names of the tables and the words of the services for CakePHP
 and Laravel (D894), the line of the file that chooses a database (D896), and two
 valid forms that stopped the Ruby reader (`27a`, D895). It also has a box for each

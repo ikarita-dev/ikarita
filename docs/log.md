@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+- `0.1.0-alpha.32` is prepared on `release/0.1.0-alpha.32`; nothing is published. It has the way of one address for Rust with Axum (35b), the first picture when several Apps answer (D909), a faster first picture (12g) and the words about an LLM (I11). An update from `0.1.0-alpha.31` changes only the version in the committed map.
+- `0.1.0-alpha.30` and `0.1.0-alpha.31` are published (runs 51802895703 and 51810857086).
 - When several Apps answer, the page opens at the App in the root folder when it answers more than half of the addresses (33f, 07b, D909), on `release/0.1.0-alpha.32`. A small local server of a command line program beside a Rails app does not stop its picture.
 - `release/0.1.0-alpha.32` starts from `feat/follow-rust` and has the final `0.1.0-alpha.31`. The snapshot is version 17 (D900).
 - The picture of a request has a box for each outside service, database and store of the App, also when only a package names it (33f, D898), and the page opens at the only App that answers when this App mounts its own engine (D899). The lead opened a private Rails app and found both. OmniAuth and Active Storage are read now, by their names only. The new examples are `ruby-rails-services` and `ruby-rails-mounts`. It is on `release/0.1.0-alpha.31`; nothing is published.
