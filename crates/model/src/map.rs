@@ -16,7 +16,7 @@ use crate::values::{FactKind, FactName, Form, Interface, LeftOutReason, Output, 
 /// word of each part (D204, D214); format 7 the text of the description
 /// file (29a, D548); format 8 the relation of a class name of PHP (31d,
 /// D575); format 9 the stations of a request (33b, D770).
-pub const FORMAT: u32 = 9;
+pub const FORMAT: u32 = 10;
 
 /// Reads a value that can be null, but refuses a missing key: each key of
 /// the map data is always present (02c).
@@ -304,6 +304,13 @@ impl Part {
     #[must_use]
     pub fn is_route_part(&self) -> bool {
         self.facts.iter().any(|fact| fact.name == FactName::Urls)
+    }
+
+    /// True for a file whose first line says that the browser runs it.
+    #[must_use]
+    pub fn runs_in_browser(&self) -> bool {
+        let mut facts = self.facts.iter();
+        facts.any(|fact| fact.name == FactName::RunsIn && fact.value == "browser")
     }
 
     /// The one rule of the description (28a, D503): a code part needs

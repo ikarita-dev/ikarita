@@ -4,7 +4,7 @@ title: "ikarita spec 30b — the install by an agent: setup.md and its place on 
 description: "The first way to install and to use ikarita: the person pastes one line into a coding agent, and the agent reads https://ikarita.dev/setup.md. The rules and the steps of that runbook, the line, its places on the home page, in the guide and in the README, how a robot finds the pages for agents, the routes and the tests."
 tags: [ikarita, spec, install, agent, site]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:12:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
 ---
 
 This file specifies the install by an agent. Most software engineers work
@@ -73,30 +73,35 @@ them. Not covered: Windows (D108), and an agent that cannot run commands.
 
 ## The home page (D690)
 
-- **The hero.** Under the line of the platforms: `Let your agent do it`, the
-  line with `Copy`, and `Nothing is installed or changed until you say yes.`
-  Then two quiet buttons: `What it will do` (`#install`) and `Do it yourself`
-  (`#by-hand`). The buttons `Install` and `GitHub` of D240 are gone: the bar
-  has `Install` on each width and `GitHub` on a wide window, and the footer
-  has `GitHub` on each width. The dark window keeps its five commands.
-- **Install.** First `Let your agent do it`: the line, as the largest text to
-  copy; `What your agent will do` in four steps (it looks first; it shows a
-  list and stops; it installs after your yes; it opens the map); the
-  promise; what it never does (no `sudo`, no password, no change in your
-  code, nothing sent unless you ask for a link); the links to `setup.md` and
-  `install.sh`. Then `Or do it yourself`: the platforms, the needs and the
-  commands of 30a.
+- **The hero.** The owner chose these words, so that nobody thinks that the tool
+  needs an LLM: `ikarita itself uses no LLM. It reads your code and draws the
+  map.` stands below the lede, with nothing about descriptions beside it. The
+  hero has one action: the green button `Install` (`#install`), which goes to
+  the line to copy (D943). In the bar of the home page, `Install` is a quiet
+  button, so that the first screen has one green button; on the other pages it
+  is green. `GitHub` is in the bar on a wide window, and in the footer on each
+  width.
+- **Install.** The title, with the platforms on its line: they are true for the
+  two ways. Then `With your agent`: the line with `Copy`, and below it `Nothing
+  is installed or changed until you say yes.`; `What your agent will do` in
+  four steps (it looks first; it shows a list and stops; it installs after your
+  yes; it opens the map); what it never does (no `sudo`, no password, no change
+  in your code, nothing sent unless you ask for a link); the links to `setup.md`
+  and `install.sh`. Then `In your terminal`: the needs and the commands of 30a.
+  The two titles have the same form, and are the same on the site, in the guide
+  and in the README (D943). The address `#by-hand` stays, for the links that
+  exist.
 
-The block is clear by its size and its place, with no decoration (D499). On a
-phone `Copy` is under the line, so the address never breaks.
+The block is clear by its place, with no decoration (D499). The line is as high as a
+button (44 px), with a small `Copy` inside it (D928). On a phone it has two lines, and the
+address never breaks.
 
 ## The guide
 
 - **Start** has two ways in this order: `With your agent` (the line, what
   happens next, the example of the list, `You can read what you are
-  pasting`) and `By hand` (the ways of 30a, the first map, the commit, the
-  page). The example is exactly the list of `setup.md`, for the repository
-  example-shop.
+  pasting`) and `In your terminal` (the ways of 30a, the first map, the commit, the
+  page). The example is exactly the list of `setup.md`, for the bike workshop.
 - **Use it with your agent** starts after the install: what to ask next, with
   what the agent does for each request, then the skill and the descriptions.
   Its old anchor `#prompt` stays, because published pages link to it; it

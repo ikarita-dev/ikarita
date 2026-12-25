@@ -37,11 +37,12 @@ None.
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-js/src/parts.rs:17`](../../../../crates/reader-js/src/parts.rs#L17)
 - [module `ikarita-reader-js::word`](word.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:18`](../../../../crates/reader-js/src/parts.rs#L18)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-js::facts`](facts.md) · approximate · `use` line · [`crates/reader-js/src/facts.rs:19`](../../../../crates/reader-js/src/facts.rs#L19)
+- [module `ikarita-reader-js::request`](request.md) · approximate · `use` line · [`crates/reader-js/src/request.rs:16`](../../../../crates/reader-js/src/request.rs#L16)
 - [module `ikarita-reader-js::stays_out`](stays_out.md) · approximate · `use` line · [`crates/reader-js/src/stays_out.rs:10`](../../../../crates/reader-js/src/stays_out.rs#L10)
 
 ## Neighbours

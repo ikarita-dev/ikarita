@@ -25,7 +25,7 @@ function itemGroup(place, part, look) {
   const label = partName(part);
   const head = [pathName(place.name, 'label', frame), markWord('mark-word'), markWord('stale-word')];
   const end = frame && !place.text ? look.insideCount > 0 && insideButton(look.insideCount, look.open)
-    : place.text && element('span', 'item-text', withCode(place.text));
+    : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgElement('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
     svgElement('path', { class: 'shape', d: roundedRectangle(place.width, place.height, frame ? 8 : 2.5) }),
     placedText({ width: place.width, height: frame ? 40 : place.height }, '',

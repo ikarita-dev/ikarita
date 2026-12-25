@@ -1,6 +1,6 @@
 use super::{Import, JsFile, JsParser};
 
-fn read(path: &str, source: &str) -> JsFile {
+pub(super) fn read(path: &str, source: &str) -> JsFile {
     JsParser::new().expect("grammars").read(path, source)
 }
 

@@ -215,6 +215,8 @@ machine_values! {
         /// How many URLs the file or the folder of the routes gives (33b):
         /// a part with this fact needs no description.
         Urls = "urls",
+        /// Where the file runs, by its first line: `browser` or `server`.
+        RunsIn = "runs-in",
     }
 }
 
@@ -245,6 +247,10 @@ machine_values! {
         /// (22c), or a Vercel cron reaches a route by a dynamic segment
         /// (D321): approximate.
         Calls = "calls",
+        /// A file calls a route of its own app by its fixed path: exact.
+        CallsRoute = "calls-route",
+        /// The browser calls a server function by its name: exact.
+        CallsAction = "calls-action",
         /// A Ruby file names a constant that the used file owns (27c,
         /// D403), or a PHP file names a function, a plain path or a table
         /// of a framework (31c): approximate.

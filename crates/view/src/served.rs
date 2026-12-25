@@ -1,13 +1,13 @@
 //! The parts of the page that need the local server: the edit of a
 //! description (29c; D526) and the text of a file (34a). Only the server
 //! sends their scripts and styles, next to the page. No delivery of the page
-//! holds them, so the limit of 211 500 bytes of each delivery stays (D336);
+//! holds them, so the limit of 216 000 bytes of each delivery stays (D336);
 //! each part has its own limit, with no minification.
 
 /// The most bytes of the style and the script of each part, in the order of
 /// `FILES`: the edit, the text of a file, what is different for an address,
 /// the reasons of the changes.
-pub const LIMITS: [usize; 4] = [24_000, 16_000, 18_000, 20_000];
+pub const LIMITS: [usize; 4] = [24_000, 16_000, 18_000, 21_000];
 
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";

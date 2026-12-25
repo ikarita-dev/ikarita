@@ -14,7 +14,7 @@
 .slash { color: var(--quiet); }
 .marked .slash { color: inherit; }
 .item-text { flex-shrink: 0; margin-left: auto; color: var(--quiet); }
-.item.marked .item-text, .counted .item-text, .item .stale-word { display: none; }
+.item.marked .item-text:not(.address), .counted .item-text, .item .stale-word { display: none; }
 /* The sign takes the place of the icon: the name keeps its room (D789). */
 .item.marked:not(.quiet-box) .icon { display: none; }
 .open-folder .mark-word, .small:not(.quiet-box) .mark-word { order: -1; width: 14px; padding: 0; text-align: center; }

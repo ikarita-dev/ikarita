@@ -36,7 +36,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-share-service::route`](route.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
-- [module `ikarita-share-service::site`](site.md) · approximate · `use` line · [`share-service/src/site.rs:9`](../../../../share-service/src/site.rs#L9)
+- [module `ikarita-share-service::site`](site.md) · approximate · `use` line · [`share-service/src/site.rs:10`](../../../../share-service/src/site.rs#L10)
 
 ## Neighbours
 

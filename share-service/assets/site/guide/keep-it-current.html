@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.33 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.34 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Keep it current: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.33">
-<script src="/site/site.js?v=0.1.0-alpha.33"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.34">
+<script src="/site/site.js?v=0.1.0-alpha.34"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -75,11 +75,12 @@
 <p>This compares the map in the repository with the map of the code, and writes nothing:</p>
 <div class="command"><code>ikarita check</code><button type="button" class="copy" data-copy="ikarita check" hidden>Copy</button></div>
 <p class="g-see">You see, when the map is current:</p>
-<pre class="g-out"><code>The map in docs/ikarita/ is current: 33 files.</code></pre>
+<pre class="g-out"><code>The map in docs/ikarita/ is current: 55 files.</code></pre>
 <p class="g-see">And when the code changed and the map did not:</p>
-<pre class="g-out"><code>different docs/ikarita/README.md
-different docs/ikarita/crate/shop-notify.md
-The map in docs/ikarita/ is not the map of the code: 2 different, 0 missing, 0 extra, 0 foreign.
+<pre class="g-out"><code>different docs/ikarita/js-app/@root/lib.md
+different docs/ikarita/js-app/@root/lib/payments~2ets.md
+different docs/ikarita/js-app/@root/lib/session~2ets.md
+The map in docs/ikarita/ is not the map of the code: 3 different, 0 missing, 0 extra, 0 foreign.
 Run "ikarita map" and commit the result.</code></pre>
 <p>The exit code is 0 when the map is current, 1 when it is not, and 2 when the check could not run.</p>
 </section>

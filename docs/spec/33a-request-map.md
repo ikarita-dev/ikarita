@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:20:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:54:32+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -314,7 +314,7 @@ the card (D781). The size of the picture does not change when a card opens (D331
 # What the map did not look for
 
 One general entry says that the map looks for the path of a request only in
-Axum of Rust, CakePHP, Laravel, Rails and the Go routers of [33e](/spec/33e-request-map-go.md) (D782, D889): `the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux`.
+Axum of Rust, CakePHP, Laravel, Rails, Next.js and the Go routers of [33e](/spec/33e-request-map-go.md) (D782, D889, D920): `the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux`.
 The entries of today stay.
 
 # Related

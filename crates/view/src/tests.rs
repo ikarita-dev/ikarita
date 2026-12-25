@@ -175,7 +175,7 @@ fn the_order_of_the_file_follows_12a() {
     assert_eq!(lines.next(), Some("<html lang=\"en\" data-ground=\"ink\">"));
     let at = |text: &str| page.find(text).unwrap_or_else(|| panic!("no {text}"));
     let ground = format!(
-        "<script>try {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}</script>"
+        "<script>try {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}\n\n// A frame of this name has its own bar around it (12b).\nif (window.self !== window.top && window.name === 'bare-map') document.documentElement.classList.add('bare-map');</script>"
     );
     assert!(at("<meta charset=\"utf-8\">") < at(&format!("<title>{NAME}</title>")));
     assert!(at(&format!("<title>{NAME}</title>")) < at(&ground));
@@ -206,7 +206,7 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0", Mode::File);
-    assert!(code.contains("const SNAPSHOT_VERSION = 17;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 18;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 

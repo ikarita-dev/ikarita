@@ -21,6 +21,8 @@ const fn is_followed(fact: FactKind) -> bool {
             | FactKind::Constant
             | FactKind::ClassName
             | FactKind::Calls
+            | FactKind::CallsRoute
+            | FactKind::CallsAction
     )
 }
 
@@ -60,7 +62,7 @@ impl<'a> Walk<'a> {
             if parts
                 .get(&relation.to)
                 .is_some_and(|to| to.role == Role::App)
-                && facts.any(|fact| is_followed(fact) && fact != FactKind::Calls)
+                && facts.any(|fact| is_followed(fact) && !fact.is_call())
             {
                 importers
                     .entry(&relation.to)

@@ -58,8 +58,13 @@
   --term-accent-strong: #2ee0a4;
   --term-placeholder: #ffd38a;
 
-  /* The ground of the live map, as the map sets it (D97). */
+  /* The ground and the colours of the live map, as the map sets it (D97). */
   --map-ground: #1a1b26;
+  --map-chrome: #16161e;
+  --map-line: #292e42;
+  --map-line-bright: #3b4261;
+  --map-soft: #a9b1d6;
+  --map-accent: #22c55e;
 
   /* One spacing scale: inside a block, between blocks, between sections. */
   --s-1: 8px;

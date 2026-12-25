@@ -186,12 +186,22 @@ impl<'a> Drawing<'a> {
         }
         let ends = self.ends();
         let look = |at: usize| self.request.lines.get(at);
-        for quiet in [false, true] {
+        // The lines back to the folder of the routes are first: between two
+        // columns with many lines, their word needs its place.
+        let whole = self.layout.boxes.iter().find(|placed| placed.item.whole);
+        let is_back = |from: &StableName, to: &StableName| {
+            whole.is_some_and(|whole| {
+                let from = ends.get(from).filter(|from| !from.frame);
+                *to == whole.item.part && from.is_some_and(|from| from.rect.x > whole.rect.x)
+            })
+        };
+        for (quiet, back) in [(false, true), (false, false), (true, false)] {
             // The line to the answer first, then by the order of the path.
             let mut order: Vec<(usize, usize)> = Vec::new();
             for (at, line) in self.picture.lines.iter().enumerate() {
                 let shows = self.all || !line.removed;
-                if shows && look(at).is_some_and(|look| look.quiet == quiet) {
+                let is_now = quiet || is_back(&line.from, &line.to) == back;
+                if shows && is_now && look(at).is_some_and(|look| look.quiet == quiet) {
                     let rank = ends.get(&line.from).map_or(usize::MAX, |end| end.number);
                     order.push((rank, at));
                 }
@@ -221,7 +231,8 @@ impl<'a> Drawing<'a> {
                         frames: &frames,
                     },
                 );
-                if let Some(rect) = place {
+                // A word outside the picture would be cut.
+                if let Some(rect) = place.filter(|rect| rect.right() <= width) {
                     router.block(&rect);
                     taken.push(rect);
                     found.words.insert(at, rect);
@@ -235,10 +246,17 @@ impl<'a> Drawing<'a> {
     /// The line from the left into the way in, with its word outside the
     /// frame of the App.
     fn request_line(&self) -> Option<(Vec<(i32, i32)>, Rect)> {
-        let way_in = self.layout.boxes.iter().find(|placed| {
+        let mut boxes = self.layout.boxes.iter();
+        let large = boxes.find(|placed| {
             placed.item.look == Look::Large && placed.item.stations.contains(&Station::WayIn)
-        })?;
-        let y = way_in.rect.y + way_in.rect.height / 2;
+        });
+        // The folder that is its own routes: the line goes to its head.
+        let whole = || self.layout.boxes.iter().find(|placed| placed.item.whole);
+        let way_in = large.or_else(whole)?;
+        let y = match way_in.item.look {
+            Look::Frame => way_in.rect.y + HEAD / 3 * 2,
+            _ => way_in.rect.y + way_in.rect.height / 2,
+        };
         let word = Rect {
             x: GRID,
             y: y - words::HEIGHT - 5,

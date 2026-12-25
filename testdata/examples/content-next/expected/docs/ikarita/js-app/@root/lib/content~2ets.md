@@ -28,6 +28,10 @@ None.
 
 - [folder `app`](../app.md) · exact · 3 relations of parts inside · [`app/api/search/route.ts:2`](../../../../../app/api/search/route.ts#L2)
 
+## Addresses to check
+
+- `/api/search`
+
 ## Neighbours
 
 ```mermaid

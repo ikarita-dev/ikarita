@@ -304,71 +304,87 @@
     },
     {
       "open": "js-app:apps/web",
-      "width": 406,
-      "height": 480,
-      "rowCount": 4,
+      "width": 384,
+      "height": 414,
+      "rowCount": 2,
       "frame": {
-        "x": 32,
-        "y": 134,
-        "width": 341.2,
+        "x": 84,
+        "y": 84,
+        "width": 276,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 46,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 94,
+        "width": 228,
         "height": 28,
-        "text": "Next.js app web · 1 inside"
+        "text": "Next.js app web · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "content-shared",
-          "x": 30,
-          "y": 30,
+          "x": 49.4,
+          "y": 24,
           "width": 133.2,
           "height": 34
         },
         {
           "name": "dir:apps",
           "text": "apps/",
-          "x": 197.2,
-          "y": 30,
+          "x": 216.6,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "js-app:apps/web",
           "text": "web",
-          "x": 303.2,
-          "y": 30,
+          "x": 322.6,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M339.2 64C339.2 95 149.6 95 149.6 126L149.6 142L149.6 148",
+      "contains": "M358.6 58V84",
       "boxes": [
         {
           "part": "js-folder:apps/web/app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 100.6,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 216,
+          "height": 96,
+          "look": "frame",
+          "name": "app/"
+        },
+        {
+          "part": "js-folder:apps/web/app/learn",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 177,
+          "width": 168,
+          "height": 30,
+          "look": "small",
+          "name": "learn/",
+          "text": "/learn"
         },
         {
           "part": "js-app:packages/lessons",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 89.1,
-          "y": 396,
-          "width": 227,
+          "row": 1,
+          "x": 96,
+          "y": 336,
+          "width": 228,
           "height": 54
         }
       ],
@@ -377,14 +393,39 @@
           "from": "js-folder:apps/web/app",
           "to": "js-app:packages/lessons",
           "removed": false,
-          "path": "M202.6 298L202.6 318L202.6 334L202.6 389",
+          "path": "M216 228L216 329",
           "arrow": {
-            "x": 202.6,
-            "y": 396,
+            "x": 216,
+            "y": 336,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-folder:apps/web/app/learn",
+          "to": "js-app:packages/lessons",
+          "removed": false,
+          "path": "M132 204L126 204Q120 204 120 210L120 329",
+          "arrow": {
+            "x": 120,
+            "y": 336,
+            "direction": "down"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
     },
     {
       "open": "js-app:packages/lessons",

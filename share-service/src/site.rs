@@ -1,6 +1,7 @@
 //! The pages and the files of the site (D180, 14e "The pages of the
 //! service"): `/`, `/privacy`, the guide at `/guide/` and
-//! `/guide/<page>`, the live map at `/example`, `/robots.txt`,
+//! `/guide/<page>`, the live maps at `/example` and
+//! `/example/rails`, `/robots.txt`,
 //! `/sitemap.xml`, the install script at `/install.sh`, the pages for
 //! agents at `/llms.txt` and `/setup.md`, and the files at `/site/<path>`. A page of the site is a file of
 //! `assets/site/`; its route is its only address.
@@ -50,6 +51,7 @@ pub fn page_of(path: &str) -> Option<Page> {
         "/privacy" => page("privacy.html", SITE_POLICY),
         "/guide/" => page("guide/start.html", SITE_POLICY),
         "/example" => page("example.html", EXAMPLE_POLICY),
+        "/example/rails" => page("example-rails.html", EXAMPLE_POLICY),
         _ => {
             let name = path.strip_prefix("/guide/")?;
             (is_slug(name) && name != "start")
@@ -173,6 +175,10 @@ mod tests {
             page("guide/read-the-map.html", SITE_POLICY)
         );
         assert_eq!(page_of("/example"), page("example.html", EXAMPLE_POLICY));
+        assert_eq!(
+            page_of("/example/rails"),
+            page("example-rails.html", EXAMPLE_POLICY)
+        );
         for other in [
             "/guide",
             "/guide/start",
@@ -183,6 +189,7 @@ mod tests {
             "/privacy/",
             "/home.html",
             "/example/",
+            "/example/next",
         ] {
             assert_eq!(page_of(other), None, "{other}");
         }

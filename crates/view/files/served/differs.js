@@ -114,11 +114,14 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     for (const item of items) all.set(keyOf(item), [...(all.get(keyOf(item)) || []), item]);
     return [...all.values()].sort((a, b) => b.length - a.length).map((own) => element('div', 'differs-group', [addressRows(own), lines(own[0])]));
   }
-  function sections({ follows, changed, sameWay, new: fresh, notFound }) {
+  // The page keeps the code of its start: an agent can change it after that.
+  const timeLine = ({ made: time }) => time && element('p', 'route-hint', `This is the code of ${new Date(time * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}, when the map was made.`);
+  function sections(all) {
+    const { follows, changed, sameWay, new: fresh, notFound } = all;
     if (!follows) return [];
     const uses = (list) => list.map(({ kind, name, sure }) => `${kind} ${name} ${sure}`);
     const isSame = changed.length + sameWay.length + fresh.length + notFound.length === 0;
-    return [
+    const said = [
       changed.length > 0 && section('differs', 'Different now', changed.length, groups(changed, (item) => JSON.stringify([uses(item.new), uses(item.noLonger)]), usesOf)),
       fresh.length > 0 && section('differs-new', 'New on the map', fresh.length, addressRows(fresh)),
       notFound.length > 0 && section('differs-lost', 'The map no longer finds', notFound.length, notFound.map(({ label }) => element('div', 'route', breakable(label)))),
@@ -126,6 +129,8 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
         firstRows(groups(sameWay, (item) => item.functions.map(({ name }) => name).join(), functionLine), FIRST, 'more group')]),
       isSame && section('differs', 'Different now', null, element('p', 'none-here', 'No address uses another table, service or page. A rule can be different.')),
     ].filter(Boolean);
+    append(said[0], timeLine(all));
+    return said;
   }
   const waiting = () => section('differs waits', 'Different now', null, element('p', 'none-here', 'The map compares the addresses …'));
   const failed = () => section('differs', 'Different now', null, element('p', 'none-here', 'The map cannot compare this change.'));
@@ -212,7 +217,11 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     });
   }
 
+  const language = (name) => name.split(':')[0];
   return {
+    // True when the map has the way of an address for the Apps of this
+    // language (35a): not yet for Rails, Next.js and Go.
+    has: (app) => [...world.ways.limits.keys()].some((name) => language(name) === language(app.name)),
     // For the card of a change, before the addresses to check.
     section: (commit) => fill(waiting(), commit, (all) => (all ? sections(all) : [failed()])),
     // For the picture and the card of an address; no `commit` out of a

@@ -14,6 +14,7 @@ test.use({ offline: false, viewport: { width: 1440, height: 900 } });
 
 const RUST = 'rust-request-library';
 const RAILS = 'ruby-rails-workshop';
+const NEXT = 'js-next-workshop';
 const NONE = 'The map found no address that uses this change.';
 const NOT_KNOWN = 'The map does not know the addresses for this framework yet.';
 
@@ -27,7 +28,7 @@ async function changes(page, examples, commits, run) {
   for (const files of commits) {
     for (const file of files) {
       fs.mkdirSync(path.dirname(path.join(repo.root, file)), { recursive: true });
-      fs.appendFileSync(path.join(repo.root, file), /\.rs$/.test(file) ? '// one\n' : '# one\n');
+      fs.appendFileSync(path.join(repo.root, file), /\.(rs|tsx?)$/.test(file) ? '// one\n' : '# one\n');
     }
     repo.git(['add', '-A']);
     repo.git(['commit', '-q', '--no-verify', '-m', files.join(' ')]);
@@ -107,17 +108,53 @@ test('two Apps, one followed and one not: the App of the changed files decides, 
   });
 });
 
+test('an App whose folders are its addresses: the card has the addresses, and the way goes through the open folder', async ({ page }) => {
+  const [lib, layout, unused] = [['lib/payments.ts'], ['app/layout.tsx'], ['lib/unused.ts']];
+  const line = (from, to) => page.locator(`#map .line[data-from="${from}"][data-to="${to}"]`);
+  await changes(page, { '.': NEXT }, [lib, layout, unused], async (choose) => {
+    await choose(lib);
+    await expect(section(page).locator('.count-chip')).toHaveText('2 of 12 routes');
+    expect((await numbers(page)).first).toEqual(['/api/payments', '/invoices/[id]']);
+    await expect(line('js-folder:app', 'js-folder:lib').first()).toHaveClass(/why-near/);
+    await expect(line('js-folder:app', 'js-folder:db').first()).not.toHaveClass(/why-near/);
+    await expect(page.locator('.why-alone')).toHaveCount(0);
+    // The layout is in the folder where the lines start.
+    await choose(layout);
+    const own = await numbers(page);
+    expect(own.first).toHaveLength(6);
+    expect(own.title).toBe(6 + own.more);
+    expect(own.rest).toHaveLength(own.more);
+    await expect(page.locator('.why-alone')).toHaveCount(0);
+    await choose(unused);
+    expect(await lines(page)).toEqual([NONE]);
+    await expect(page.locator('.card .why-alone')).toHaveCount(1);
+  });
+});
+
+test('a repository with a Rust App too: "can" stands only in the card of a change that a Rust address reaches', async ({ page }) => {
+  const [next, both] = [['web/lib/mail.ts'], ['web/lib/mail.ts', 'desk/src/loans/mod.rs']];
+  await changes(page, { web: NEXT, desk: RUST }, [next, both], async (choose) => {
+    await choose(next);
+    await expect(section(page).locator('.route-hint')).toHaveText('Each of these routes uses lib/mail.ts.');
+    await choose(both);
+    await expect(section(page).locator('.route-hint')).toContainText('can use one of the 2 changed files');
+    // An address that the map can follow opens its way from here too.
+    await section(page).getByTitle('Follow this address').first().click();
+    await expect(page).toHaveURL(/follow=/);
+  });
+});
+
 // GET and POST of `/books` run other code: two rows and one address.
 async function numbers(page) {
   const paths = async (where) => section(page).locator(where).evaluateAll((all) => {
-    const words = (row) => row.querySelector('span').textContent.replace(row.querySelector('.route-method').textContent, '');
+    const words = (row) => row.querySelector('span').textContent.replace(row.querySelector('.route-method')?.textContent ?? '', '');
     return [...new Set(all.map(words))];
   });
   const number = async (where) => Number(/\d+/.exec((await section(page).locator(where).allTextContents())[0] || '0')[0]);
   return {
     title: await number('.count-chip'), more: await number('summary'),
     rows: await section(page).locator('.route').count(),
-    first: await paths(':scope > .route-group .route'), rest: await paths('details .route'),
+    first: await paths(':scope > .route-group .route, :scope > .route'), rest: await paths('details .route'),
   };
 }
 

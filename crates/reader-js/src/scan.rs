@@ -33,6 +33,8 @@ pub(crate) struct Repo<'a> {
     pub pages: HashSet<&'a str>,
     /// The providers of each Prisma schema, by its path (21a).
     pub prisma: BTreeMap<&'a str, Vec<String>>,
+    /// The models of each Prisma schema with their tables, by its path.
+    pub models: BTreeMap<&'a str, Vec<crate::prisma::Model>>,
     /// The crons of each `vercel.json`, by its path; `None` for a file
     /// that cannot be read (21c).
     pub vercel: BTreeMap<&'a str, Option<Vec<crate::vercel::Cron>>>,
@@ -58,6 +60,7 @@ impl<'a> Repo<'a> {
             scripts: BTreeMap::new(),
             pages: HashSet::new(),
             prisma: BTreeMap::new(),
+            models: BTreeMap::new(),
             vercel: BTreeMap::new(),
             importmaps: BTreeMap::new(),
         };
@@ -108,6 +111,7 @@ impl<'a> Repo<'a> {
                     if bytes.len() <= LIMIT {
                         let text = String::from_utf8_lossy(&bytes);
                         repo.prisma.insert(path, crate::prisma::providers(&text));
+                        repo.models.insert(path, crate::prisma::models(&text));
                     }
                 }
                 _ if is_html(path) => {

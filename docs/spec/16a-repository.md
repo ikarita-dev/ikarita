@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:53:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:05:00+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -259,7 +259,7 @@ which writes the four files to `share-service/assets/v/<version>/`, as
   triggers but not the bindings and the variables. It names no account,
   no route and no domain.
 - `site/` holds the sources of the site (D180), with the token `{{NAME}}`;
-  its pictures and `example/shop.json` come from
+  its pictures and `example/next.json` and `example/rails.json` come from
   `tests/browser/pictures/make.js` (D182). `cargo xtask view` writes them to `assets/site/`
   ([Sharing: the shared page](/spec/14e-shared-page.md), "The pages of the
   service").

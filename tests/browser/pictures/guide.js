@@ -1,13 +1,16 @@
-// Three pictures of the guide "Read the map" from the example
+// Four pictures of the guide. Three are for "Read the map", from the example
 // `php-cakephp-pages`, for make.js: the section `Addresses to check` of a
 // card (33a), and a Markdown file that is open over the map (34a). The text
 // of a file comes only from the local server, so the second one needs it.
 // The third one is the way of one address (35a) in `php-cakephp-workshop`.
+// The fourth one is for "See a change": the list of the changes with their
+// reasons (36a) in the bike workshop in Next.js, also from the local server.
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { ScratchRepo } = require('../support/repo');
 const { serve, stop } = require('../support/serve');
+const { workshop } = require('./workshops');
 
 const README = `# The library
 
@@ -42,8 +45,47 @@ async function followPicture(browser, scratch, { mapPage, openMap, save }) {
   }
 }
 
+// The changes of the workshop after the payments: the day, the message and
+// the file of each one. The last one is not committed.
+const CHANGES = [
+  ['2026-01-07', 'fix(mail): say when a repair is ready', 'Customers called the shop each day to ask if the bike was ready.', 'lib/mail.ts'],
+  ['2026-01-08', 'docs: how to start the workshop', 'A new person did not know the first step.', 'README.md'],
+  ['2026-01-09', 'fix(bikes): find a bike by its owner', 'Customers know their name, but not the number of their bike.', 'components/bike-search.tsx'],
+  [null, null, null, 'app/customers/page.tsx'],
+];
+const PAYMENTS = ['feat(payments): pay an invoice online', 'Customers had to come back to the shop only to pay.'];
+
+async function whyPicture(browser, scratch, { mapPage, openMap, save }) {
+  const folder = path.join(scratch, 'why');
+  fs.mkdirSync(folder);
+  const repo = workshop(folder, 'next');
+  const on = (day) => Object.assign(repo.env, { GIT_AUTHOR_DATE: `${day}T09:00:00Z`, GIT_COMMITTER_DATE: `${day}T09:00:00Z` });
+  const commit = (args, words) => repo.git(['commit', '-q', '--no-verify', ...args, ...words.flatMap((text) => ['-m', text])]);
+  on('2026-01-06');
+  commit(['--amend', '--reset-author'], PAYMENTS);
+  for (const [day, subject, reason, file] of CHANGES) {
+    fs.appendFileSync(path.join(repo.root, file), file.endsWith('.md') ? 'Run `npm install`, then `npm run dev`.\n' : '// A small change.\n');
+    if (!day) continue;
+    on(day);
+    repo.git(['add', '-A']);
+    commit([], [subject, reason]);
+  }
+  const server = await serve(repo, ['open', '--since', 'HEAD~4']);
+  try {
+    const page = await mapPage(browser, null, { width: 1440, height: 820 }, false);
+    await openMap(page, `${server.url}#view=change`);
+    await page.locator('.why-row').nth(CHANGES.length).waitFor();
+    await page.waitForTimeout(400);
+    await save(browser, 'why.webp', await page.screenshot());
+    await page.context().close();
+  } finally {
+    await stop(server);
+  }
+}
+
 async function guidePictures(browser, scratch, { mapPage, openMap, save }) {
   await followPicture(browser, scratch, { mapPage, openMap, save });
+  await whyPicture(browser, scratch, { mapPage, openMap, save });
   const repo = ScratchRepo.ofExample(scratch, 'guide', 'php-cakephp-pages', 'library');
   fs.writeFileSync(path.join(repo.root, 'README.md'), README);
   repo.commitAll();

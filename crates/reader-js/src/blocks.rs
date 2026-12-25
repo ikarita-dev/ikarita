@@ -1,0 +1,220 @@
+//! The statements at the top of a file, each with the names that it gives and the names that it uses: one function of a file does not use what another one uses (33g, "The addresses to check").
+
+use std::collections::{BTreeSet, HashMap};
+
+use serde::{Deserialize, Serialize};
+use tree_sitter::Node;
+
+use crate::parse::{JsFile, TYPE_KINDS, fixed_text, line_of, source_of, text};
+
+/// The name of a whole module: `import * as db`, `export * from "./x"`.
+pub(crate) const ALL: &str = "*";
+
+/// One statement at the top of a file that is no import.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct Block {
+    /// The names that it declares; `default` for `export default`. A
+    /// statement with no name runs when the file loads.
+    pub names: Vec<String>,
+    /// The names of the file that its code uses: `repairs`, or `db.find` for a
+    /// name of a whole module.
+    pub uses: Vec<String>,
+    /// The modules that it loads by a call, `import("./x")`.
+    pub loads: Vec<String>,
+    pub first: u32,
+    pub last: u32,
+}
+
+/// `export { local as name }`, also `from` a module.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct Export {
+    pub name: String,
+    pub local: String,
+    pub module: Option<String>,
+}
+
+/// Fills the blocks and the exports of a file, after its imports.
+pub(crate) fn blocks(top: &[Node<'_>], source: &str, file: &mut JsFile) {
+    for node in top {
+        let module = source_of(*node).and_then(|own| fixed_text(own, source));
+        match node.kind() {
+            // An import with no name only runs the module.
+            "import_statement" => {
+                let mut cursor = node.walk();
+                let mut inner = node.named_children(&mut cursor);
+                if let Some(module) = module
+                    && !inner.any(|own| own.kind() == "import_clause")
+                {
+                    file.blocks.push(Block {
+                        loads: vec![module],
+                        first: line_of(*node),
+                        last: line_of(*node),
+                        ..Block::default()
+                    });
+                }
+            }
+            "export_statement" if module.is_some() || clause(*node).is_some() => {
+                let is_type = node.child(1).is_some_and(|own| own.kind() == "type");
+                if !is_type {
+                    exports(*node, module.as_deref(), source, file);
+                }
+            }
+            _ if is_type(*node) => {}
+            _ => file.blocks.push(Block {
+                names: names(*node, source),
+                first: line_of(*node),
+                last: u32::try_from(node.end_position().row).map_or(u32::MAX, |row| row + 1),
+                ..Block::default()
+            }),
+        }
+    }
+    let whole: BTreeSet<String> = file
+        .taken
+        .iter()
+        .filter(|own| own.name == ALL)
+        .map(|own| own.local.clone())
+        .collect();
+    let mut known: BTreeSet<String> = file.taken.iter().map(|own| own.local.clone()).collect();
+    known.extend(file.blocks.iter().flat_map(|own| own.names.iter().cloned()));
+    let at: HashMap<u32, usize> = (0..)
+        .zip(&file.blocks)
+        .map(|(at, own)| (own.first, at))
+        .collect();
+    for node in top {
+        let own = at.get(&line_of(*node)).copied();
+        let Some(own) = own.filter(|_| node.kind() != "import_statement") else {
+            continue;
+        };
+        let mut uses = BTreeSet::new();
+        let mut loads = BTreeSet::new();
+        walk(*node, &mut |node| match node.kind() {
+            "identifier" | "shorthand_property_identifier" => {
+                let name = text(node, source);
+                if !known.contains(name) {
+                    return;
+                }
+                let member = whole.contains(name).then(|| member(node, source)).flatten();
+                uses.insert(member.map_or_else(|| name.to_owned(), |own| format!("{name}.{own}")));
+            }
+            "call_expression" => {
+                let function = node.child_by_field_name("function");
+                let is_load = function
+                    .is_some_and(|own| own.kind() == "import" || text(own, source) == "require");
+                let first = node
+                    .child_by_field_name("arguments")
+                    .filter(|_| is_load)
+                    .and_then(|own| own.named_child(0));
+                loads.extend(first.and_then(|own| fixed_text(own, source)));
+            }
+            _ => {}
+        });
+        // Two statements can be on one line.
+        let block = &mut file.blocks[own];
+        uses.extend(block.uses.drain(..));
+        loads.extend(block.loads.drain(..));
+        let names = &block.names;
+        block.uses = uses
+            .into_iter()
+            .filter(|own| !names.contains(own))
+            .collect();
+        block.loads = loads.into_iter().collect();
+    }
+}
+
+/// `x` of `db.x` and of `<db.x />`.
+fn member<'s>(node: Node<'_>, source: &'s str) -> Option<&'s str> {
+    let up = node.parent()?;
+    let is_object = up.child_by_field_name("object") == Some(node);
+    let own = up.child_by_field_name("property").filter(|_| is_object)?;
+    Some(text(own, source))
+}
+
+/// Each node of a statement that is no type.
+fn walk<'t>(node: Node<'t>, act: &mut dyn FnMut(Node<'t>)) {
+    let mut cursor = node.walk();
+    loop {
+        let own = cursor.node();
+        let is_type = TYPE_KINDS.contains(&own.kind());
+        if !is_type {
+            act(own);
+        }
+        if !is_type && cursor.goto_first_child() {
+            continue;
+        }
+        while !cursor.goto_next_sibling() {
+            if !cursor.goto_parent() {
+                return;
+            }
+        }
+    }
+}
+
+/// A statement that is only for the compiler.
+fn is_type(node: Node<'_>) -> bool {
+    let own = node.child_by_field_name("declaration").unwrap_or(node);
+    let kinds = [
+        "comment",
+        "interface_declaration",
+        "type_alias_declaration",
+        "function_signature",
+        "ambient_declaration",
+    ];
+    kinds.contains(&own.kind())
+}
+
+fn clause(node: Node<'_>) -> Option<Node<'_>> {
+    let mut cursor = node.walk();
+    let mut inner = node.named_children(&mut cursor);
+    inner.find(|own| own.kind() == "export_clause")
+}
+
+fn exports(node: Node<'_>, module: Option<&str>, source: &str, file: &mut JsFile) {
+    let mut push = |name: &str, local: &str| {
+        file.exports.push(Export {
+            name: name.to_owned(),
+            local: local.to_owned(),
+            module: module.map(str::to_owned),
+        });
+    };
+    let Some(clause) = clause(node) else {
+        let mut cursor = node.walk();
+        let space = node
+            .named_children(&mut cursor)
+            .find(|own| own.kind() == "namespace_export");
+        let name = space.and_then(|own| own.named_child(0));
+        push(name.map_or(ALL, |own| text(own, source)), ALL);
+        return;
+    };
+    let mut cursor = clause.walk();
+    for own in clause.named_children(&mut cursor) {
+        let is_type = own.child(0).is_some_and(|own| own.kind() == "type");
+        let Some(local) = own.child_by_field_name("name").filter(|_| !is_type) else {
+            continue;
+        };
+        let name = own.child_by_field_name("alias").unwrap_or(local);
+        push(text(name, source), text(local, source));
+    }
+}
+
+/// The names that a statement declares.
+fn names(node: Node<'_>, source: &str) -> Vec<String> {
+    let mut found = Vec::new();
+    let mut cursor = node.walk();
+    let is_default = node.kind() == "export_statement"
+        && node
+            .children(&mut cursor)
+            .any(|own| own.kind() == "default");
+    if is_default {
+        found.push("default".to_owned());
+    }
+    let declared = match node.kind() {
+        "export_statement" => node
+            .child_by_field_name("declaration")
+            .or_else(|| node.child_by_field_name("value")),
+        _ => Some(node),
+    };
+    if let Some(declared) = declared {
+        crate::named::declared(declared, source, &mut |name| found.push(name.to_owned()));
+    }
+    found
+}

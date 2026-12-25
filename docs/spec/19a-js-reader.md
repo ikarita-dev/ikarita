@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:09:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:30:00+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -433,6 +433,7 @@ Each entry has the place of the file, and the line when one applies.
 | `scripts of component files in a language that the map cannot read` | each file, at the tag of its first such block (D378) |
 | `components that a template uses with no import line` | the repository, place null, when it keeps a component file (D385) |
 | `components and functions that the framework imports with no import line` | the `package.json` of each Nuxt app, and of each App that names `unplugin-vue-components` or `unplugin-auto-import` (D385) |
+| `calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function` | the repository, place null, when it has a Next.js app ([33g](/spec/33g-request-map-nextjs.md), D920) |
 | `JavaScript and TypeScript files outside a package and a website` | each crate, each Go module, and each folder of the root with loose files: the first file. A file that `19b` leaves out, and a file of a package with nothing left, do not count (D235) |
 | `JavaScript and TypeScript files that the map reads only in part` | each file |
 | `JavaScript and TypeScript files with imports over the limit of the map` | each file |

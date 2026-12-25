@@ -23,9 +23,10 @@
 //!   installs the version of the site by default (D531).
 //! - `sitemap.xml` has the address of each page that a search engine may
 //!   read: the home page, the privacy page and the guide (D696).
-//! - `example.html` is the view of this version with the snapshot of
-//!   example-shop in its data block (`example/shop.json`), for the live
-//!   map of the home page.
+//! - `example.html` and `example-rails.html` are the view of this version
+//!   with the snapshot of a bike workshop in its data block
+//!   (`example/next.json`, `example/rails.json`), for the live map of the
+//!   home page.
 
 use std::fs;
 use std::path::Path;
@@ -82,8 +83,12 @@ const COPIED_FILES: [&str; 1] = ["icon.svg"];
 /// The texts with the tokens of the name and the version (30a, 30b).
 const TEXTS: [&str; 4] = ["install.sh", "llms.txt", "robots.txt", "setup.md"];
 
-/// The snapshot of the live map of the home page.
-const EXAMPLE: &str = "example/shop.json";
+/// The live maps of the home page: the page, its snapshot and the name of
+/// the framework.
+const EXAMPLES: [(&str, &str, &str); 2] = [
+    ("example.html", "example/next.json", "Next.js"),
+    ("example-rails.html", "example/rails.json", "Rails"),
+];
 
 fn read(path: &Path) -> Result<Vec<u8>, Error> {
     fs::read(path).map_err(|source| Error::Read {
@@ -210,17 +215,17 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<usize>) -> Resul
     Ok(named(&text, version))
 }
 
-/// The page of the live map: the view of `version` with the snapshot of
-/// example-shop in its data block. The data block is not a script that
-/// runs, so the content policy of the service allows it.
-fn example(root: &Path, version: &str) -> Result<String, Error> {
-    let snapshot = source_text(root, EXAMPLE)?;
+/// The page of a live map: the view of `version` with a snapshot in its
+/// data block. The data block is not a script that runs, so the content
+/// policy of the service allows it.
+fn example(root: &Path, version: &str, data: &str, framework: &str) -> Result<String, Error> {
+    let snapshot = named(&source_text(root, data)?, version);
     let [(_, html), ..] = service::files(version);
     let script = format!("<script src=\"/v/{version}/view.js\"></script>");
     Ok(html
         .replacen(
             &format!("<title>{NAME}</title>"),
-            &format!("<title>The map of example-shop: {NAME}</title>"),
+            &format!("<title>The map of a bike workshop in {framework}: {NAME}</title>"),
             1,
         )
         .replacen(&script, &format!("{}\n{script}", data_block(&snapshot)), 1))
@@ -305,10 +310,10 @@ pub fn site_files(root: &Path, version: &str) -> Result<Vec<(String, Vec<u8>)>, 
         files.push((format!("site/{name}"), named(&text, version).into_bytes()));
     }
     files.push(("site/sitemap.xml".to_owned(), sitemap().into_bytes()));
-    files.push((
-        "site/example.html".to_owned(),
-        example(root, version)?.into_bytes(),
-    ));
+    for (name, data, framework) in EXAMPLES {
+        let page = example(root, version, data, framework)?;
+        files.push((format!("site/{name}"), page.into_bytes()));
+    }
     Ok(files)
 }
 

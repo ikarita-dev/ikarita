@@ -18,7 +18,7 @@ The description file:
 
 > Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 67dca00.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 67dca00. The code changed after this text.
 
 The doc comment:
 

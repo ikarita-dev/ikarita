@@ -242,11 +242,20 @@
           {
             "part": "js-folder:apps/guide/app",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/guide/app/docs",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:apps/guide/app",
+            "to": "content-folder:apps/guide/docs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/guide/app/docs",
             "to": "content-folder:apps/guide/docs",
             "mark": "used-by-direct"
           }
@@ -283,6 +292,22 @@
             "mark": "uses-direct"
           }
         ]
+      },
+      {
+        "part": "js-folder:apps/guide/app/docs",
+        "boxes": [
+          {
+            "part": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/guide/app/docs",
+            "to": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -297,6 +322,10 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "js-folder:apps/lessons/app/learn",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:apps/lessons/lib",
             "mark": "used-by-direct"
           }
@@ -304,6 +333,11 @@
         "lines": [
           {
             "from": "js-folder:apps/lessons/app",
+            "to": "js-folder:apps/lessons/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/lessons/app/learn",
             "to": "js-folder:apps/lessons/lib",
             "mark": "used-by-indirect"
           },
@@ -320,9 +354,18 @@
           {
             "part": "content-folder:apps/lessons/content",
             "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:apps/lessons/app/learn",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:apps/lessons/app/learn",
+            "to": "js-folder:apps/lessons/lib",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:apps/lessons/lib",
             "to": "content-folder:apps/lessons/content",
@@ -356,6 +399,31 @@
         ]
       },
       {
+        "part": "js-folder:apps/lessons/app/learn",
+        "boxes": [
+          {
+            "part": "content-folder:apps/lessons/content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/lessons/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/lessons/app/learn",
+            "to": "js-folder:apps/lessons/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/lessons/lib",
+            "to": "content-folder:apps/lessons/content",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "js-folder:apps/lessons/lib",
         "boxes": [
           {
@@ -365,11 +433,20 @@
           {
             "part": "js-folder:apps/lessons/app",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/lessons/app/learn",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:apps/lessons/app",
+            "to": "js-folder:apps/lessons/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/lessons/app/learn",
             "to": "js-folder:apps/lessons/lib",
             "mark": "used-by-direct"
           },
@@ -387,6 +464,11 @@
     "selected": [
       {
         "part": "js-app:apps/menu",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:apps/menu/app/page.tsx",
         "boxes": [],
         "lines": []
       },
@@ -413,6 +495,34 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "js-folder:apps/pages/app/a",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/b",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/c",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/d",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/e",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/f",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/g",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:apps/pages/lib",
             "mark": "used-by-direct"
           }
@@ -420,6 +530,41 @@
         "lines": [
           {
             "from": "js-folder:apps/pages/app",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/a",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/b",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/c",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/d",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/e",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/f",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/g",
             "to": "js-folder:apps/pages/lib",
             "mark": "used-by-indirect"
           },
@@ -436,9 +581,72 @@
           {
             "part": "content-folder:apps/pages/posts",
             "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/a",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/b",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/c",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/d",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/e",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/f",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/g",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:apps/pages/app/a",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/b",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/c",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/d",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/e",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/f",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/g",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:apps/pages/lib",
             "to": "content-folder:apps/pages/posts",
@@ -472,6 +680,181 @@
         ]
       },
       {
+        "part": "js-folder:apps/pages/app/a",
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/pages/app/a",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/lib",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/pages/app/b",
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/pages/app/b",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/lib",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/pages/app/c",
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/pages/app/c",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/lib",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/pages/app/d",
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/pages/app/d",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/lib",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/pages/app/e",
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/pages/app/e",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/lib",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/pages/app/f",
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/pages/app/f",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/lib",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/pages/app/g",
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/pages/app/g",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/lib",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "js-folder:apps/pages/lib",
         "boxes": [
           {
@@ -481,11 +864,74 @@
           {
             "part": "js-folder:apps/pages/app",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/a",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/b",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/c",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/d",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/e",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/f",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/g",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:apps/pages/app",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/a",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/b",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/c",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/d",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/e",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/f",
+            "to": "js-folder:apps/pages/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/g",
             "to": "js-folder:apps/pages/lib",
             "mark": "used-by-direct"
           },
@@ -505,6 +951,10 @@
         "part": "content-folder:apps/paths/data",
         "boxes": [
           {
+            "part": "js-file:apps/paths/app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:apps/paths/app",
             "mark": "used-by-indirect"
           },
@@ -514,6 +964,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:apps/paths/app/page.tsx",
+            "to": "js-folder:apps/paths/src",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "js-folder:apps/paths/app",
             "to": "js-folder:apps/paths/src",
@@ -532,13 +987,47 @@
           {
             "part": "content-folder:apps/paths/data",
             "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:apps/paths/app/page.tsx",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "js-file:apps/paths/app/page.tsx",
+            "to": "js-folder:apps/paths/src",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-folder:apps/paths/src",
             "to": "content-folder:apps/paths/data",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:apps/paths/app/page.tsx",
+        "boxes": [
+          {
+            "part": "content-folder:apps/paths/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/paths/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/paths/app/page.tsx",
+            "to": "js-folder:apps/paths/src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/paths/src",
+            "to": "content-folder:apps/paths/data",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -575,11 +1064,20 @@
             "mark": "uses-direct"
           },
           {
+            "part": "js-file:apps/paths/app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:apps/paths/app",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-file:apps/paths/app/page.tsx",
+            "to": "js-folder:apps/paths/src",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:apps/paths/app",
             "to": "js-folder:apps/paths/src",
@@ -603,12 +1101,21 @@
           {
             "part": "js-app:apps/web",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:apps/shop/app/page.tsx",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:apps/web",
             "to": "static-folder:apps/shop/public",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:apps/shop/app/page.tsx",
+            "to": "js-folder:apps/shop/lib",
             "mark": "used-by-direct"
           }
         ]
@@ -626,6 +1133,31 @@
             "from": "js-app:apps/web",
             "to": "static-folder:apps/shop/public",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:apps/shop/app/page.tsx",
+        "boxes": [
+          {
+            "part": "js-folder:apps/shop/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:apps/shop/public",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/shop/app/page.tsx",
+            "to": "js-folder:apps/shop/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/shop/lib",
+            "to": "static-folder:apps/shop/public",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -658,6 +1190,10 @@
         "part": "js-folder:apps/shop/lib",
         "boxes": [
           {
+            "part": "js-file:apps/shop/app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:apps/shop/app",
             "mark": "used-by-direct"
           },
@@ -667,6 +1203,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:apps/shop/app/page.tsx",
+            "to": "js-folder:apps/shop/lib",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:apps/shop/app",
             "to": "js-folder:apps/shop/lib",
@@ -687,6 +1228,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "js-file:apps/shop/app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:apps/shop/app",
             "mark": "used-by-indirect"
           },
@@ -700,6 +1245,11 @@
             "from": "js-app:apps/web",
             "to": "static-folder:apps/shop/public",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:apps/shop/app/page.tsx",
+            "to": "js-folder:apps/shop/lib",
+            "mark": "used-by-indirect"
           },
           {
             "from": "js-folder:apps/shop/app",
@@ -779,6 +1329,10 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "js-folder:apps/walk/app/far",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:apps/walk/lib",
             "mark": "used-by-direct"
           }
@@ -786,6 +1340,11 @@
         "lines": [
           {
             "from": "js-folder:apps/walk/app",
+            "to": "js-folder:apps/walk/lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/walk/app/far",
             "to": "js-folder:apps/walk/lib",
             "mark": "used-by-indirect"
           },
@@ -802,9 +1361,18 @@
           {
             "part": "content-folder:apps/walk/notes",
             "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:apps/walk/app/far",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:apps/walk/app/far",
+            "to": "js-folder:apps/walk/lib",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:apps/walk/lib",
             "to": "content-folder:apps/walk/notes",
@@ -838,6 +1406,31 @@
         ]
       },
       {
+        "part": "js-folder:apps/walk/app/far",
+        "boxes": [
+          {
+            "part": "content-folder:apps/walk/notes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/walk/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/walk/app/far",
+            "to": "js-folder:apps/walk/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/walk/lib",
+            "to": "content-folder:apps/walk/notes",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "js-folder:apps/walk/lib",
         "boxes": [
           {
@@ -847,11 +1440,20 @@
           {
             "part": "js-folder:apps/walk/app",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/walk/app/far",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:apps/walk/app",
+            "to": "js-folder:apps/walk/lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/walk/app/far",
             "to": "js-folder:apps/walk/lib",
             "mark": "used-by-direct"
           },
@@ -871,6 +1473,10 @@
         "part": "js-app:apps/shop",
         "boxes": [
           {
+            "part": "js-file:apps/web/app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:apps/web/app",
             "mark": "used-by-indirect"
           },
@@ -880,6 +1486,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-folder:apps/web/lib",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "js-folder:apps/web/app",
             "to": "js-folder:apps/web/lib",
@@ -898,13 +1509,47 @@
           {
             "part": "js-app:apps/shop",
             "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:apps/web/app/page.tsx",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-folder:apps/web/lib",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-folder:apps/web/lib",
             "to": "js-app:apps/shop",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:apps/web/app/page.tsx",
+        "boxes": [
+          {
+            "part": "js-app:apps/shop",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:apps/web/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-folder:apps/web/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/web/lib",
+            "to": "js-app:apps/shop",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -941,11 +1586,20 @@
             "mark": "uses-direct"
           },
           {
+            "part": "js-file:apps/web/app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:apps/web/app",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-folder:apps/web/lib",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:apps/web/app",
             "to": "js-folder:apps/web/lib",

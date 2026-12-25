@@ -16,8 +16,8 @@ const MOST: usize = 16;
 
 /// The section: for a file of code, for each file of a folder of templates
 /// or of files for the browser, for each file of a package (33e), and on the page of an App for each file that is in no part (the templates of
-/// a Rust app). A file whose only routes are its own entry points has none:
-/// they are above.
+/// a Rust app). A file whose only routes are its own entry points and pages
+/// has none: they are above.
 pub(super) fn to_check(pages: &Pages, part: &Part, blocks: &mut Blocks) {
     let mut lines: Vec<String> = Vec::new();
     if is_shown(part) {
@@ -68,11 +68,16 @@ fn package(part: &Part) -> Option<&str> {
     is_package.then_some(folder)
 }
 
-/// True for a file whose only routes are its own entry points.
+/// True for a file whose only routes are its own entry points and pages.
 fn is_only_own(pages: &Pages, part: &Part, path: &str, reached: &Reached) -> bool {
     let entries = part.entry_points.iter();
     let entries = entries.filter(|entry| package(part).is_none() || entry.place.path == path);
-    let own: BTreeSet<&str> = entries.map(|entry| entry.label.as_str()).collect();
+    // The page of another framework is the name of a template.
+    let addresses_of_pages = part.pages.iter().map(|page| page.label.as_str());
+    let own: BTreeSet<&str> = entries
+        .map(|entry| entry.label.as_str())
+        .chain(addresses_of_pages.filter(|label| label.starts_with('/')))
+        .collect();
     let labels = reached.sure.iter().filter_map(|at| pages.route(*at));
     reached.approximate.is_empty() && labels.collect::<BTreeSet<&str>>() == own
 }
@@ -165,8 +170,9 @@ fn in_a_part_inside(pages: &Pages, part: &Part, path: &str) -> bool {
 fn addresses(pages: &Pages, reached: &Reached) -> String {
     let of = |numbers: &[u32]| -> BTreeSet<&str> {
         let labels = numbers.iter().filter_map(|at| pages.route(*at));
+        // The label of a page is only its address.
         labels
-            .filter_map(|label| Some(label.split_once(' ')?.1))
+            .map(|label| label.split_once(' ').map_or(label, |own| own.1))
             .collect()
     };
     let sure = of(&reached.sure);

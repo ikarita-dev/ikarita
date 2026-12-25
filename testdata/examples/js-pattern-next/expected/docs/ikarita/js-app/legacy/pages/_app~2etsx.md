@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/`, `/blog/[id]`
+
 ## Neighbours
 
 None.

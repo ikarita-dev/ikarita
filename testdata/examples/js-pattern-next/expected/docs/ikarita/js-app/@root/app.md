@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder app"
-description: "No description yet."
+description: "Folder."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+- URLs: `6`
 
 ## Entry points and pages
 
@@ -33,7 +33,7 @@ No description yet.
 
 ## Used by
 
-- [folder `components`](components.md) · approximate · 1 relation of a part inside · [`components/Form.tsx:5`](../../../../components/Form.tsx#L5)
+- [folder `components`](components.md) · exact · 1 relation of a part inside · [`components/Form.tsx:5`](../../../../components/Form.tsx#L5)
 - [Vercel cron job `/api/orders`](../../job/vercel-cron-~2fapi~2forders.md) · exact · 1 relation of a part inside · [`vercel.json:3`](../../../../vercel.json#L3)
 
 ## Neighbours
@@ -44,7 +44,7 @@ flowchart TB
   js_app___Aroot__components["folder components"]
   job__vercel_cron__T2fapi_T2forders>"Vercel cron job /api/orders"]:::outside
   js_app___Aroot__app --> js_app___Aroot__components
-  js_app___Aroot__components -.-> js_app___Aroot__app
+  js_app___Aroot__components --> js_app___Aroot__app
   job__vercel_cron__T2fapi_T2forders --> js_app___Aroot__app
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

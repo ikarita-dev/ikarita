@@ -12,6 +12,7 @@ use super::{Item, Request, alone, app_of};
 use crate::flow::{main_tables, notes, service_word};
 use crate::levels::{Band, Level, PictureBox};
 use crate::run::ReaderFacts;
+use crate::served::at_or_above;
 
 /// The tables of the models of each App: the ones that the most parts use
 /// are first.
@@ -24,10 +25,12 @@ pub struct Table {
     pub models: BTreeSet<StableName>,
 }
 
-/// True for an App whose picture has these words: Rails, CakePHP and
-/// Laravel (33f).
+/// True for an App whose picture has these words: Rails, CakePHP, Laravel
+/// (33f) and Next.js (33g).
 pub(super) fn says_more(kind: &str) -> bool {
-    kind.starts_with("ruby-") || kind.starts_with("php-")
+    ["ruby-", "php-", "js-"]
+        .iter()
+        .any(|own| kind.starts_with(own))
 }
 
 pub(super) fn find<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
@@ -56,7 +59,14 @@ pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
     }
     let mut found: BTreeMap<&StableName, BTreeMap<&str, BTreeSet<&StableName>>> = BTreeMap::new();
     for fact in facts {
-        let Some(part) = parts.get(fact.path.as_str()) else {
+        // A schema that is no part: its tables are of the App around it.
+        let around = |path: &str| {
+            let apps = map.parts.iter().filter(|part| part.role == Role::App);
+            apps.filter(|app| at_or_above(app.name.key(), path))
+                .max_by_key(|app| app.name.key().len())
+        };
+        let path = fact.path.as_str();
+        let Some(part) = parts.get(path).copied().or_else(|| around(path)) else {
             continue;
         };
         let app = app_of(map, &part.name).filter(|app| says_more(app.kind.as_str()));

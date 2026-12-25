@@ -10,12 +10,31 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Next.js app `shop`](js-app/@root.md):
+
+- The way in: [folder `app`](js-app/@root/app.md) · URLs: 6
+- The code that answers: [folder `app`](js-app/@root/app.md)
+- The pages: [folder `app`](js-app/@root/app.md)
+
+In [Next.js app `legacy`](js-app/legacy.md):
+
+- The way in: [folder `legacy/pages`](js-app/legacy/pages.md) · URLs: 3
+- The code that answers: [folder `legacy/pages`](js-app/legacy/pages.md)
+- The pages: [folder `legacy/pages`](js-app/legacy/pages.md)
+
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that use its file: check them after a change of it. An address that uses it only through a URL that the code makes from a variable, a rewrite or a job is not in this list.
+
 ## What the map did not look for
 
 - SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
+- calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
@@ -24,11 +43,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 
-35 of 37 parts have no description.
+33 of 35 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -49,7 +68,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [TypeScript file `legacy/pages/api/hello.ts`](js-app/legacy/pages/api/hello~2ets.md) · [`legacy/pages/api/hello.ts`](../../legacy/pages/api/hello.ts)
 - [TypeScript file `legacy/pages/blog/[id].tsx`](js-app/legacy/pages/blog/~5bid~5d~2etsx.md) · [`legacy/pages/blog/[id].tsx`](../../legacy/pages/blog/%5Bid%5D.tsx)
 - [TypeScript file `legacy/pages/index.tsx`](js-app/legacy/pages/index~2etsx.md) · [`legacy/pages/index.tsx`](../../legacy/pages/index.tsx)
-- [folder `app`](js-app/@root/app.md) · [`app/(shop)/cart/page.tsx`](../../app/%28shop%29/cart/page.tsx)
 - [folder `app/(shop)`](js-app/@root/app/~28shop~29.md) · [`app/(shop)/cart/page.tsx`](../../app/%28shop%29/cart/page.tsx)
 - [folder `app/(shop)/cart`](js-app/@root/app/~28shop~29/cart.md) · [`app/(shop)/cart/page.tsx`](../../app/%28shop%29/cart/page.tsx)
 - [folder `app/@modal`](js-app/@root/app/~40modal.md) · [`app/@modal/(.)photo/[id]/page.tsx`](../../app/@modal/%28.%29photo/%5Bid%5D/page.tsx)
@@ -64,7 +82,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [folder `app/blog`](js-app/@root/app/blog.md) · [`app/blog/[slug]/page.tsx`](../../app/blog/%5Bslug%5D/page.tsx)
 - [folder `app/blog/[slug]`](js-app/@root/app/blog/~5bslug~5d.md) · [`app/blog/[slug]/page.tsx`](../../app/blog/%5Bslug%5D/page.tsx)
 - [folder `components`](js-app/@root/components.md) · [`components/Form.tsx`](../../components/Form.tsx)
-- [folder `legacy/pages`](js-app/legacy/pages.md) · [`legacy/pages/index.tsx`](../../legacy/pages/index.tsx)
 - [folder `legacy/pages/api`](js-app/legacy/pages/api.md) · [`legacy/pages/api/hello.ts`](../../legacy/pages/api/hello.ts)
 - [folder `legacy/pages/blog`](js-app/legacy/pages/blog.md) · [`legacy/pages/blog/[id].tsx`](../../legacy/pages/blog/%5Bid%5D.tsx)
 

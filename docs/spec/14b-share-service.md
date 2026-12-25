@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service"
 description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:05:00+09:00" }
 ---
 
 This file is the second of six files on sharing. It specifies the share
@@ -113,7 +113,7 @@ The routes, with no other route:
   No other page has a token.
 - A page of the site is a file of `assets/site/`: `home.html`,
   `privacy.html`, `guide/<page>.html` (`/guide/` is `start.html`) and
-  `example.html`. `<page>` is 1 to 40 characters of `a`–`z` and `-`.
+  `example.html` (`/example/rails` is `example-rails.html`). `<page>` is 1 to 40 characters of `a`–`z` and `-`.
   `GET /site/<path>` answers only the types of a file of a page (`css`,
   `js`, `woff2`, `webp`, `png`, `svg`, `txt`), with no segment that starts
   with a dot; each other path, also the `.html` file of a page, is the page

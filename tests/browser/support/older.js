@@ -183,7 +183,8 @@ function snapshotSixteen() {
 // A snapshot of version 17 with map data of format 9 (D900), as a share of
 // 0.1.0-alpha.32 holds it: the live map of example-shop that
 // 0.1.0-alpha.32 made for its site, kept as it was. 0.1.0-alpha.33 writes
-// a snapshot 17 too: its data did not change.
+// a snapshot 17 too: its data did not change. The next version writes a
+// snapshot 18 (D940), so its view refuses this snapshot.
 function snapshotSeventeen() {
   return keptSnapshot('snapshot-17.json');
 }
@@ -204,7 +205,7 @@ function keptSnapshot(file) {
 // 0.1.0-alpha.20 to 0.1.0-alpha.26, a snapshot 12 in 0.1.0-alpha.27, a
 // snapshot 13 in 0.1.0-alpha.28, a snapshot 14 in 0.1.0-alpha.29, a
 // snapshot 15 in 0.1.0-alpha.30, a snapshot 16 in 0.1.0-alpha.31, and a snapshot 17 in
-// 0.1.0-alpha.32. A release that adds a view to
+// 0.1.0-alpha.32 and 0.1.0-alpha.33. A release that adds a view to
 // share-service/assets/v/ adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
@@ -238,6 +239,7 @@ const OLDER_FORMS = {
   '0.1.0-alpha.30': 'older-fifteen',
   '0.1.0-alpha.31': 'older-sixteen',
   '0.1.0-alpha.32': 'older-seventeen',
+  '0.1.0-alpha.33': 'older-seventeen',
 };
 
 function olderForm(version) {
