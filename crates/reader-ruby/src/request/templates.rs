@@ -106,6 +106,10 @@ impl<'a> Finder<'a, '_> {
     /// its folder, and a controller of Stimulus.
     pub(super) fn of_code(&self, folder: &str, text: &str) -> Vec<(u32, Named<'a>)> {
         let mut found = Vec::new();
+        let words = ["render", "partial", "controller"];
+        if !words.iter().any(|word| text.contains(word)) {
+            return found;
+        }
         for (line, number) in text.lines().zip(1..) {
             if line.trim_start().starts_with('#') {
                 continue;
@@ -121,6 +125,10 @@ impl<'a> Finder<'a, '_> {
     }
 
     fn partials(&self, folder: &str, format: &str, line: &str, mut add: impl FnMut(&'a str)) {
+        // Most lines name no partial: they need no more searches.
+        if !line.contains("render") && !line.contains("partial") {
+            return;
+        }
         // Rails looks in the folder of the controller, which is the folder
         // of its views, then in the one of `ApplicationController`.
         let folders = [folder, "application"];
@@ -209,6 +217,9 @@ impl<'a> Finder<'a, '_> {
 
     /// `data-controller="menu"` and `data: { controller: "menu" }`.
     fn stimulus(&self, line: &str, data: bool, mut add: impl FnMut(&'a str)) {
+        if !line.contains("controller") {
+            return;
+        }
         let plain = after(line, "data-controller=").filter_map(quoted);
         let helper = after(line, "controller:")
             .filter(|_| data)
