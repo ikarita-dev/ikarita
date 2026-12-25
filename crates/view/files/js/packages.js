@@ -3,10 +3,12 @@
 // The manifests of the reader of each kind of App.
 const MANIFESTS = { ruby: /(^|\/)(Gemfile|[^/]+\.gemspec)$/, js: /(^|\/)package\.json$/, go: /(^|\/)go\.mod$/, crate: /(^|\/)Cargo\.toml$/ };
 
-// For each part, the readers of the Apps that use it, most Apps first.
-function userReaders(parts, relations) {
+// For each part of a picture, the readers of the Apps that use it, most
+// Apps first.
+function userReaders(parts, relations, shown) {
   const counts = new Map();
   for (const { from, to } of relations) {
+    if (!shown.has(to)) continue;
     let part = parts.get(from);
     let reader;
     for (; part && !reader; part = parts.get(part.parent)) {

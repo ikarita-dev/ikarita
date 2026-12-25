@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:35:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -187,7 +187,9 @@ OUTSIDE THE FOLDER
 - At the start, the row of the repository, the row `Outside the folder`
   and each folder with no part that has an App below it are expanded
   (D756), so that the reader sees each crate, package and Go module with no
-  click. Each other row is not expanded.
+  click. Each other row is not expanded. A folder that had an App which is
+  removed now is expanded too, in each view: the folder does not close or
+  open when the reader changes the view.
 - When the open part or the selected part changes (by any action), each
   row above the open part and above the selected part is expanded, also
   the folder rows, and the row of the selected part (else of the open

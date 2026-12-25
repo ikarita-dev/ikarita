@@ -38,6 +38,13 @@ function actionButton(className, content, act, attributes) {
   return node;
 }
 
+// What `make` gives, made the first time that something asks for it: the
+// first picture does not wait for work that it does not show (12g).
+function once(make) {
+  let made;
+  return () => (made ??= make());
+}
+
 const byId = (id) => document.getElementById(id);
 
 // A choice that the browser keeps when it can: a private window keeps

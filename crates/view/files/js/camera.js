@@ -25,8 +25,9 @@ const factsHeight = (stage) => stage.querySelector('.facts')?.offsetHeight ?? 0;
 function makeCamera(stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
   // The top of the stage at the last view, and whether a fit was ever
-  // applied (the first layout).
-  let top = stage.getBoundingClientRect().top;
+  // applied. Before the first fit nothing asks for a size: the browser then
+  // lays out the page one time for the first picture (12g).
+  let top = 0;
   let fitted = false;
   // True from a fit to a move or a size of the reader (D171, D191).
   let automatic = false;
@@ -196,7 +197,7 @@ function makeCamera(stage, svg, percent, room) {
     setPicture(width, height) {
       camera.width = width;
       camera.height = height;
-      apply();
+      if (fitted) apply();
     },
   };
 }

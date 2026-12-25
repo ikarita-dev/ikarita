@@ -120,6 +120,28 @@ test(`the first picture of example-fleet shows in less than 300 ms with the CPU 
   expect(slow, 'a page 40 % slower is over the limit').toBeGreaterThan(LIMIT);
 });
 
+// A question about a size makes the browser lay out the page at once. Before
+// the boxes are there, that is work for nothing, and the next one is again
+// for the complete page (12g).
+test('the script asks for no size before the boxes of the first picture are there', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__early = [];
+    const note = (name) => { if (!document.querySelector('#map .box')) window.__early.push(name); };
+    for (const [type, name] of [[Element, 'clientWidth'], [Element, 'clientHeight'], [HTMLElement, 'offsetWidth'], [HTMLElement, 'offsetHeight'], [HTMLElement, 'offsetTop'], [HTMLElement, 'offsetLeft']]) {
+      const { get } = Object.getOwnPropertyDescriptor(type.prototype, name);
+      Object.defineProperty(type.prototype, name, { get() { note(name); return get.call(this); } });
+    }
+    const rect = Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect = function box() { note('getBoundingClientRect'); return rect.call(this); };
+  });
+  for (const start of ['#', '#view=change']) {
+    await page.goto('about:blank');
+    await page.goto(`${fileUrl(pages().fleet)}${start}`);
+    await page.locator('#map .box').first().waitFor();
+    expect(await page.evaluate(() => window.__early), `the start at ${start}`).toEqual([]);
+  }
+});
+
 // The time from a click to the first frame after it.
 function clickTime(selector) {
   return new Promise((resolve) => {

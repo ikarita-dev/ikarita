@@ -172,7 +172,7 @@ function drawLevel(svg, view, entering) {
   shown.sort((a, b) => a.y - b.y || a.x - b.x);
   const boxes = svgElement('g', { class: 'boxes' });
   const frames = svgElement('g', { class: 'frames' });
-  const readers = userReaders(parts, relations);
+  const readers = userReaders(parts, relations, new Set(shown.map((place) => place.part)));
   for (const place of shown) {
     const part = parts.get(place.part);
     if (!part) continue;

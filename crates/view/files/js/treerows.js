@@ -35,6 +35,11 @@ function treeModel(data, changed) {
     while (typeof list[end] === 'number') end += 1;
     return list.slice(at, end);
   };
+  // The change view has the removed Apps; here the folders above them only
+  // are open at the start too: `lost`. `leadsTo`: a removed row holds one.
+  const isLost = (at) => !changed && at >= data.now.parts.length && parts[at].role === 'app';
+  const leadsTo = (items, found) => (parts[found[0]] ? isLost(found[0]) : found.some(isLost)
+    || items.some((item, i) => (Array.isArray(item) ? leadsTo(item.slice(1), numbers(item, 1)) : typeof item === 'string' && leadsTo([], numbers(items, i + 1)))));
   const read = (parent, items, above, owner) => {
     for (let i = 0; i < items.length; i += 1) {
       const folder = Array.isArray(items[i]);
@@ -43,7 +48,10 @@ function treeModel(data, changed) {
       const [, word, sign, name, slash] = ROW_TEXT.exec(list[start - 1]);
       const found = numbers(list, start);
       if (!folder) i += found.length;
-      if (sign === '-' && !changed) continue;
+      if (sign === '-' && !changed) {
+        nodes.get(parent).lost ||= leadsTo(folder ? list.slice(1) : [], found);
+        continue;
+      }
       const path = above + name;
       const [part = null, ...more] = own(found);
       if (!folder) for (const item of [part, ...more]) if (item && !item.code.path) item.code.path = path;
@@ -54,6 +62,8 @@ function treeModel(data, changed) {
       const node = add(parent, part ? part.name : `${folder ? 'dir:' : '/'}${path}`, name + slash,
         { part, folder, sign, why, title: [path + slash, part ? partName(part) : why].filter(Boolean).join(' · ') });
       paths.set(path, node.key);
+      if (isLost(found[0])) nodes.get(parent).lost = true;
+      if (!parts[found[0]] && found.some(isLost)) node.lost = true;
       under(node.key, more);
       if (folder) read(node.key, list.slice(start + found.length), `${path}/`, part || owner);
     }
@@ -93,15 +103,22 @@ function treeModel(data, changed) {
   chain(top);
   if (nodes.has(OUTSIDE)) chain(nodes.get(OUTSIDE));
 
-  // Open at the start: each folder with no part above an App (12d).
+  // Open at the start: each folder with no part above an App (12d), also
+  // above an App that is removed.
   const opened = ['', OUTSIDE];
   const leads = (key) => {
     const node = nodes.get(key);
     if (node.part) return node.part.role === 'app';
-    const found = node.children.map(leads).includes(true);
+    const found = node.children.map(leads).includes(true) || node.lost;
     if (found && key !== '') opened.push(key);
     return found;
   };
   leads('');
   return { nodes, paths, opened };
+}
+
+// The rows of now, and the ones of the change view for the first that asks.
+function treeModels(data) {
+  const change = once(() => treeModel(data, true));
+  return { plain: treeModel(data, false), get change() { return change(); } };
 }

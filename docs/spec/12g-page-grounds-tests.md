@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:35:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -234,6 +234,11 @@ page of `open --out` has neither: it sends nothing.
   starts at that event would always be 0. A change of the view, of the
   level or of the selected part must draw again in less than 100 ms: from
   the click to the next animation frame, the median of 5 runs.
+- The first picture does not wait for work that it does not show: the rows
+  of the change view and the lists of the addresses to check are made when
+  the first view or card asks for them. The script asks for no size before
+  the boxes of the first picture are there: each such question makes the
+  browser lay out the complete page one more time. A test checks this.
 - The page has no timer and does no work in the background, except the
   tip of the copy, the short entry of a new level, and the time limit of
   60 seconds of a request of `Share`.

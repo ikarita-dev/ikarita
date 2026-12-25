@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-26
+
+- The first picture of the page shows sooner (12g), on the branch `fix/first-picture-page`; the version is not raised and nothing is published. The page of `example-fleet` goes from 272 ms to about 254 ms on the normal machine (the limit is 300 ms), and the pages of five large repositories are 7 % to 22 % faster. The page looks the same. Before, the script asked the browser four times for a size while it started, and each time the browser laid out the complete page; now it asks one time. The rows of the change view and the addresses to check are made when a view or a card needs them. About 160 of the 254 ms are the same for each page with this style and script: to read the file, to read the script, and the first text of the browser.
+
 ## 2026-12-25
 
 - The Rust test of the page of `example-fleet` follows D338 now: it counts only the data and the HTML, at most 285 000 bytes. It still had the limit of the complete page (465 000 bytes, D330), which D338 replaced on 2026-12-18. The data and the HTML have 271 870 bytes, the same as in `0.1.0-alpha.30`.
