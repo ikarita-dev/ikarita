@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-ruby::parse::chain`](chain.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parse/inside.rs:8`](../../../../../crates/reader-ruby/src/parse/inside.rs#L8)
+- [module `ikarita-reader-ruby::parse::chain`](chain.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:8`](../../../../../crates/reader-ruby/src/parse/inside.rs#L8)
 - [module `ikarita-reader-ruby::parse::constant`](constant.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:9`](../../../../../crates/reader-ruby/src/parse/inside.rs#L9)
 
 ## Used by
@@ -45,14 +45,17 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_ruby__parse__chain["module chain"]:::outside
   crate__ikarita_reader_ruby__parse__constant["module constant"]:::outside
   subgraph crate__ikarita_reader_ruby__parse__inside ["module inside"]
+    crate__ikarita_reader_ruby__parse__inside__blocks["module blocks"]
     crate__ikarita_reader_ruby__parse__inside__macros["module macros"]
   end
+  crate__ikarita_reader_ruby__parse__inside__blocks -.-> crate__ikarita_reader_ruby__parse__chain
   crate__ikarita_reader_ruby__parse__inside__macros -.-> crate__ikarita_reader_ruby__parse__constant
   classDef outside stroke-dasharray:4 3
 ```
@@ -61,4 +64,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-reader-ruby::parse::inside::blocks`](inside/blocks.md) · The block of a call (33h): `bikes.each { |bike| … }`. · uses 1, used by 0
 - [module `ikarita-reader-ruby::parse::inside::macros`](inside/macros.md) · The macros of a class (33h): `before_action :set_repair, only: :show`, a scope, and the blocks that hold methods. · uses 1, used by 0
