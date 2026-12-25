@@ -18,17 +18,20 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
-- chi routes in a router that Mount or Route gets from a variable or a function
 - cobra command trees across Go packages
+- collections that Go code uses in MongoDB
 - entry points of frameworks with no pattern
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
+- routes of Fiber
+- routes of httprouter
 - services that the code reaches by an address from configuration or a variable
 - static folders of Go code in a library other than net/http, Gin, Echo and Fiber
+- tables that Go code uses through Bun
+- tables that Go code uses through ent
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP and Laravel
+- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 

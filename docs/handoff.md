@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T17:02:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T20:00:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -17,7 +17,7 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.29` (2026-12-25, run 51747034206), tag
   `v0.1.0-alpha.29` on `9c49a5e5`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **In work, not published:** `0.1.0-alpha.30` on `release/0.1.0-alpha.30`: the
+- **Prepared, not published:** `0.1.0-alpha.30` on `release/0.1.0-alpha.30`: the
   path of a request and the addresses to check for Rust and Go (I6), and the
   addresses on the card of an App that follow their way
   (`feat/find-the-way`).
@@ -51,6 +51,14 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.30`** (prepared, not published): the path of a request and the
+  addresses to check for Rust with Axum ([33c](/spec/33c-request-map-rust.md)) and
+  for Go with net/http, chi, Gin, Echo and gorilla/mux
+  ([33e](/spec/33e-request-map-go.md)); each address on a card follows its way,
+  with a field that finds it, and the green mark of the routes (D890 to D892).
+  The style and the script have at most 204 000 bytes (D893). Map data format 9,
+  snapshot 15. No new crate. The owner has not confirmed the decisions of the
+  lead.
 - **`0.1.0-alpha.29`** (run 51747034206): the way of one address, for
   CakePHP and Laravel ([35a](/spec/35a-follow-one-address.md), D850 to D857), a
   picture of the impact that a person can read in a full folder (12b, 12c, D840
@@ -122,7 +130,7 @@ and the newest entries of the [log](/log.md).
   ([29a](/spec/29a-description-file.md) to
   [29c](/spec/29c-description-file-page.md)).
 
-The map data is format 9 (D770) and the snapshot is version 14 (D850). A share of
+The map data is format 9 (D770) and the snapshot is version 15 (D849). A share of
 an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
@@ -139,9 +147,8 @@ app and what a person does not need to understand it.
 
 The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
-1. **The path of a request for Rust, then Go** (I6 of the
-   [initiatives](/initiatives.md)), after `0.1.0-alpha.29`; then the way of one
-   address for them.
+1. **The way of one address for Rust, then Go** (I4 of the
+   [initiatives](/initiatives.md)), after `0.1.0-alpha.30`.
 2. **The other frameworks** ([33b](/spec/33b-request-map-work.md), "The
    releases"): Rails, Django, Symfony, FastAPI and Flask, then Next.js, Astro,
    SvelteKit and Nuxt.

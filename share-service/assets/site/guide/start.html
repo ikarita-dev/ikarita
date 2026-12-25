@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.29 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.30 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Start: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.29">
-<script src="/site/site.js?v=0.1.0-alpha.29"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.30">
+<script src="/site/site.js?v=0.1.0-alpha.30"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -83,7 +83,7 @@
   cargo and go, for the code of shop
 
 I INSTALL WHEN YOU SAY YES
-  ikarita 0.1.0-alpha.29, in ~/.local/bin
+  ikarita 0.1.0-alpha.30, in ~/.local/bin
   its skill for agents, in ~/.claude/skills
   and ~/.agents/skills
 
@@ -118,7 +118,7 @@ Say yes to start, or say what to leave out.</code></pre>
 <p>ikarita needs git 2.31 or later. To read Rust code it also needs <code>cargo</code>, and to read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. TypeScript, JavaScript, Ruby, PHP and Python need nothing more, not even Node.js, Ruby, PHP or Python.</p>
 <h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.29</span> from GitHub, checks its SHA-256, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
+<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.30</span> from GitHub, checks its SHA-256, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
 <ul class="platforms" aria-label="Platforms">
 <li><span class="platform" role="group" tabindex="0" aria-label="macOS: Supported" aria-describedby="platform-macos">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M12.6 3c-1.6 3.4-2.1 6.6-1.6 9.6h1.8c-.1 2.9.3 5.7 1 8.4"/><path d="M8 8.2v1.6M16 8.2v1.6"/><path d="M7.6 15.4c2.7 1.8 6.1 1.8 8.8 0"/></svg>
@@ -136,16 +136,16 @@ Say yes to start, or say what to leave out.</code></pre>
 <span class="platform-tip" role="tooltip" id="platform-windows">Windows is not supported yet</span>
 </span></li>
 </ul>
-<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.29</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.29</code>.</p>
+<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.30</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.30</code>.</p>
 <p><code>IKARITA_VERSION=&lt;version&gt;</code> installs another version, <code>IKARITA_INSTALL_DIR=&lt;folder&gt;</code> another folder, and <code>IKARITA_NO_SKILL=1</code> no skill. Put the variable before <code>sh</code>, for example <code>| IKARITA_NO_SKILL=1 sh</code>.</p>
 <h4>With Rust</h4>
 <p><code>cargo install</code> builds ikarita in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
-<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.29</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.29" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.30</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.30" hidden>Copy</button></div>
 <p>With <a href="https://github.com/cargo-bins/cargo-binstall#installation">cargo-binstall</a>, an extra tool of cargo, there is no build:</p>
-<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.29</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.29" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.30</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.30" hidden>Copy</button></div>
 <h4>Check the download yourself</h4>
-<p>The <a href="https://github.com/ikarita-dev/ikarita/releases/tag/v0.1.0-alpha.29">release v0.1.0-alpha.29</a> has an archive for each system, <code>SHA256SUMS</code>, and a signed record of the build. With the <a href="https://cli.github.com/">GitHub CLI</a>, check that GitHub Actions built an archive from the source of ikarita:</p>
-<div class="command"><code><span class="nw">gh attestation verify</span> <span class="nw">ikarita-0.1.0-alpha.29-&lt;target&gt;.tar.gz</span> <span class="nw">--repo ikarita-dev/ikarita</span></code></div>
+<p>The <a href="https://github.com/ikarita-dev/ikarita/releases/tag/v0.1.0-alpha.30">release v0.1.0-alpha.30</a> has an archive for each system, <code>SHA256SUMS</code>, and a signed record of the build. With the <a href="https://cli.github.com/">GitHub CLI</a>, check that GitHub Actions built an archive from the source of ikarita:</p>
+<div class="command"><code><span class="nw">gh attestation verify</span> <span class="nw">ikarita-0.1.0-alpha.30-&lt;target&gt;.tar.gz</span> <span class="nw">--repo ikarita-dev/ikarita</span></code></div>
 </section>
 <section class="g-part" aria-labelledby="map">
 <h3 id="map"><a href="#map">Make the first map</a></h3>

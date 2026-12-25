@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · path in the code · [`crates/core/src/places/checks/request.rs:226`](../../../../../../crates/core/src/places/checks/request.rs#L226)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · path in the code · [`crates/core/src/places/checks/request.rs:294`](../../../../../../crates/core/src/places/checks/request.rs#L294)
 - [module `ikarita-core::request`](../../request.md) · approximate · `use` line, path in the code · [`crates/core/src/places/checks/request.rs:7`](../../../../../../crates/core/src/places/checks/request.rs#L7)
 
 ## Used by

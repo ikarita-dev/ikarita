@@ -22,6 +22,7 @@ fn with_tops(map: &Map, count: usize, has_request: bool) -> LevelPlaces {
             name: format!("folder{number:02}/"),
             text: "test code".to_owned(),
             is_counted: false,
+            part: None,
         })
         .collect();
     places(&picture)
@@ -66,10 +67,36 @@ fn a_folder_with_no_reason_says_how_much_is_in_it() {
         name: "docs/".to_owned(),
         text: "152 files".to_owned(),
         is_counted: true,
+        part: None,
     }];
     let drawn = places(&picture);
     let quiet = drawn.quiet.expect("the quiet box");
     assert_eq!(quiet.boxes[0].inside.as_deref(), Some("152 files"));
+}
+
+/// D874: the first word when two have no room; the list has both.
+#[test]
+fn a_long_reason_is_never_cut() {
+    let map = no_request();
+    let words = |names: [&str; 2]| {
+        let mut picture = level(&map, None).page_picture(&map, "shop");
+        let texts = ["settings, documents", "part of the Go module"];
+        let made = names.iter().zip(texts).map(|(name, text)| TopFolder {
+            path: (*name).to_owned(),
+            name: format!("{name}/"),
+            text: text.to_owned(),
+            is_counted: text.starts_with("part"),
+            part: None,
+        });
+        // The words of the module need a wide box.
+        picture.quiet = made.take(if names[1].is_empty() { 1 } else { 2 }).collect();
+        let boxes = places(&picture).quiet.expect("the quiet boxes").boxes;
+        let words = boxes.into_iter().map(|own| own.inside);
+        words.collect::<Vec<Option<String>>>()
+    };
+    assert_eq!(words(["contrib", ""]), [Some("settings".to_owned())]);
+    let wide = words(["contrib", "etc"]);
+    assert_eq!(wide, [None, Some("part of the Go module".to_owned())]);
 }
 
 /// The map with this number of schedules in the file of the routes.

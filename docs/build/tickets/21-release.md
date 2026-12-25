@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T17:02:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T20:17:00+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,39 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.30` is prepared on `release/0.1.0-alpha.30`, on
+2026-12-25; nothing is published. It has the path of a request and the addresses
+to check for Rust with Axum (`33c`, `33d`) and for Go with net/http, chi, Gin,
+Echo and gorilla/mux (`33e`), and the way of an address from each card (`35a`,
+D890 to D892). It adds no crate. The map data keeps format 9 and the snapshot has
+version 15 (D849):
+
+- **The size.** The style and the script have 200 969 bytes in the mode `local`,
+  so the limit is 204 000 bytes (D893). Code that was there two times went out
+  first.
+- **Texts.** The README has a table that says which app has which feature. The
+  guide "Read the map" has the section "Follow a request through an app". The
+  pictures `request.webp` and `change.webp` are new, for the green mark of the
+  routes and the numbers of the routes. The text of the home page did not change.
+- **A repository on `0.1.0-alpha.29`.** The published binary of `0.1.0-alpha.29`
+  (macOS arm64, its checksum compared) made the map of each example of
+  `testdata/examples/` that it can read (184 of 190), then a release build of this
+  branch ran on each.
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.29` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails in both versions,
+    as it must.
+  - In 145 examples only the version and the line on the path of a request
+    change. In 22 Go examples a line on `net/http` goes too. The other 17 are Rust
+    and Go apps with routes, and the examples with an SMTP library or a new static
+    folder.
+  - Three examples get new pages: `SMTP`, and static folders that the program
+    holds or serves. No text is lost: 110 texts in eight examples stay. In two
+    examples the text of the App says that the code changed, because the App has a
+    new part inside it.
+- **Rust and Go have no way of an address yet.** A browser test checks that their
+  pages have no field, no green mark and no button that promises one.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

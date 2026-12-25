@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the patterns"
 description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:51:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:56:39+09:00" }
 ---
 
 This file specifies the boundary of a pattern: what a pattern receives,
@@ -83,6 +83,9 @@ the interface type, or `page`:
 | `askama-template` | `rust` | `page` | `askama` |
 | `net-http-route` | `go` | `rest` | none (standard library) |
 | `chi-route` | `go` | `rest` | `github.com/go-chi/chi`, or a path that starts with it and `/` |
+| `gin-route` | `go` | `rest` | `github.com/gin-gonic/gin` ([33e](/spec/33e-request-map-go.md)) |
+| `echo-route` | `go` | `rest` | `github.com/labstack/echo` ([33e](/spec/33e-request-map-go.md)) |
+| `gorilla-mux-route` | `go` | `rest` | `github.com/gorilla/mux` ([33e](/spec/33e-request-map-go.md)) |
 | `cobra-command` | `go` | `cli` | `github.com/spf13/cobra` |
 
 From `0.1.0-alpha.8` the reader `js` has eight patterns of file names

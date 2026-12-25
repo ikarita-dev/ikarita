@@ -27,7 +27,9 @@ function labelLines(label, room) {
 // the badges.
 function levelText(part, ending, width, readers) {
   const wraps = part.label.length * LABEL_CHAR > width - 22;
-  const words = part.line || part.description?.summary;
+  // The way in says in the green mark that a click shows its routes (33a).
+  const [urls, most] = part.facts.find((fact) => fact.name === 'urls')?.value.split(/, (.*)/s) || [];
+  const words = urls ? most?.replace('of them ', '') : part.line || part.description?.summary;
   const facts = !isCode(part) || hasFacts(part);
   return [
     element('div', 'l1', [
@@ -37,9 +39,10 @@ function levelText(part, ending, width, readers) {
     ]),
     element('div', wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
     element('div', words || facts ? 'summary' : 'summary none',
-      words ? withCode(words) : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
+      words ? withCode(words) : urls ? null : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
     isCode(part) && [markWord('stale-word'), element('div', 'l4', [
       element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
+      urls && element('span', 'inside', [plural(Number(urls), 'URL'), element('span', 'sign', '›')]),
       ending,
     ])],
   ];
@@ -74,6 +77,7 @@ function outsideText(part) {
       element('span', 'label', part.label),
       element('span', 'chip outside-word', 'outside'),
     ]),
+    part.line && element('div', 'fact-line', part.line),
     markWord('stale-word'),
   ];
 }

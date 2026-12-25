@@ -9,10 +9,11 @@ mod parts;
 
 use std::collections::HashMap;
 
-use ikarita_model::{EntryPoint, Page, Part, StableName};
+use ikarita_model::{EntryPoint, Map, Page, Part, StableName};
 
 use crate::build::CoreMap;
-use crate::levels::{Folders, Level, folders, levels_with};
+use crate::flow::with_flows;
+use crate::levels::{Folders, Level, folders, levels_with, page_levels};
 use crate::request::Changed;
 
 pub use folders::FolderChange;
@@ -178,14 +179,25 @@ pub fn page_change(now: &CoreMap, before: &CoreMap) -> Change {
 
 /// The levels of the page (20a) for all its views: a level whose full
 /// frame hides something that changed has its own picture for the view
-/// Change (33a).
+/// Change (33a). `files` are the paths of the changed files: a file of a
+/// frame can be in no part (33c).
 #[must_use]
-pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>) -> Vec<Level> {
+pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> Vec<Level> {
     let folders = folders(&now.map);
     let changes = before.map(|before| parts::part_changes(now, before).0);
-    let changed = changes.as_deref().map(Changed::of);
+    let changed = changes
+        .as_deref()
+        .map(|changes| Changed::with(changes, files));
     let before = before.map(|before| &before.map);
-    levels_with(&now.map, before, Some(&folders), changed.as_ref())
+    let levels = levels_with(&now.map, before, Some(&folders), changed.as_ref());
+    with_flows(levels, now, before, changed.as_ref())
+}
+
+/// The levels of the page with no view Change: `page_levels`, with the
+/// picture of each App whose reader follows its requests (33c).
+#[must_use]
+pub fn made_levels(now: &CoreMap, compared: Option<&Map>) -> Vec<Level> {
+    with_flows(page_levels(&now.map, compared), now, compared, None)
 }
 
 fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Change {
@@ -203,7 +215,12 @@ fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Ch
     let stores = level::Stores::new(&now.map, &before.map);
     let before_lines = level::lines_by_open(&levels_with(&before.map, None, folders, None));
     let changed = Changed::of(&parts);
-    let levels = levels_with(&now.map, Some(&before.map), folders, Some(&changed))
+    let mut levels = levels_with(&now.map, Some(&before.map), folders, Some(&changed));
+    // The committed map keeps one picture for each part (33b).
+    if folders.is_some() {
+        levels = with_flows(levels, now, Some(&before.map), Some(&changed));
+    }
+    let levels = levels
         .iter()
         .map(|item| item.in_change.as_deref().unwrap_or(item))
         .map(|item| level::level_change(item, &marks, &stores, &before_lines))

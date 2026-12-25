@@ -8,7 +8,7 @@ function showFacts(node, level, buttons, notRead, parts) {
   // The same count as the head and as `N parts`: each box of the frame,
   // a folder and a data store too (D269), not a folder of files (D503).
   const folders = level.data.parts.filter((name) => hasFiles(parts.get(name))).length;
-  const items = [
+  const items = level.places.flow?.summary ?? [
     plural(facts.parts, 'part'),
     plural(facts.relations, 'relation'),
     facts.outside > 0 && plural(facts.outside, 'related part outside', 'related parts outside'),

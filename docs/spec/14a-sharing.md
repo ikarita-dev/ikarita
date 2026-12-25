@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:35:30+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -89,6 +89,8 @@ snapshot; a new run makes a new one.
 
 **From one address** the snapshot is version 14: the key `ways` after `reach` has the way of each address, one row for each file ([35a](/spec/35a-follow-one-address.md), "The data"; D850). It is not there when the map follows no request. A box of the places has the key `changeOnly` only when it is true: this gives the page of `example-fleet` the room for the frames of D839.
 
+**From the path of a request for Rust** the snapshot is version 15 (D849): the places can have the optional keys of [33c](/spec/33c-request-map-rust.md) (`flow`, `kind`, `aside`, [08a](/spec/08a-places-rows.md)). A level whose `+N more` hides helpers has the key `full`, `{ places, data }`: the picture with each one. `removed` and `changeOnly` of a box and `removed` of a line are there only when they are true, so the page of `example-fleet` is smaller. The key `canReach` after `notFollowed` is the list of the Apps whose routes can reach a file and do not always do it (D871); it is not there when it is empty.
+
 **From the PHP reader** the snapshot is version 10: its `now` is map data of format 8 ([31d](/spec/31d-php-examples.md), D575).
 
 **A snapshot that leaves the computer has no name of a person** (D596). In the modes `shared` and `file`, `by` is `a person` for each text that a person wrote, also in the parts of the change; `<tool>/<model>` and `unknown` stay. The mode `local` has the name.
@@ -118,6 +120,7 @@ Snapshot {
   reach:       [[string, [[integer], [integer]]]]  // optional
   ways:        [[string, [Line], [Function]]]  // optional (35a)
   notFollowed: [[string, string, string]]  // optional
+  canReach: [string]                       // optional
   compared:    Compared         // the compared point, or why there is none
   change:      Change | null    // the change data
   levels:      [SnapshotLevel]  // the places and the data of each level
@@ -203,7 +206,7 @@ SnapshotLine { exact: boolean, direct: integer | null, insideCount: integer }
 - **An index** is the position of a relation in `now.relations`, counted
   from 0. `now.relations` is sorted by `from`, then `to`, and has at most
   one relation for each pair, so the index is fixed by the map data.
-- For a line of now (`removed: false`): `direct` is the index of its
+- For a line of now (no `removed`): `direct` is the index of its
   direct relation (the relation with the `from` and the `to` of the
   line), or null when it has none. The relations behind the line are not
   in the snapshot: the page never reads them (D162).
@@ -253,7 +256,7 @@ part S with the rule of [The core: levels](/spec/07b-core-levels.md)
 ("The neighbours of a part"), from the item of `levels` whose `open` is
 the parent of S (null for a part of level 1):
 
-1. The lines of now of that level are its lines with `removed: false`.
+1. The lines of now of that level are its lines with no `removed`.
 2. `uses` is one item for each such line (S, B), and `usedBy` one item
    for each such line (A, S), sorted by `part`. The fields `exact`,
    `direct` (through its index) and `insideCount` are those of the line.

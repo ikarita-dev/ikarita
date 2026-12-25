@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:59:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:35:30+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -274,7 +274,7 @@ The general entries of v0 are always present. No reader gives them:
 | `tests, examples, benchmarks and build scripts` | D35 |
 | `a static folder that a configuration of the framework moves` | D509 |
 | `pages that show a content folder through more than 6 steps, or with no line of the map` | D509 |
-| `the path of a request in an app of a framework other than CakePHP and Laravel` | D782 |
+| `the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux` | D782 |
 
 Each reader adds its own entries (see the reader files). The core adds
 the entry `binding names with no data store in a Wrangler file`, with the

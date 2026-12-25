@@ -55,7 +55,7 @@
       "entryPoints": [
         {
           "interface": "rest",
-          "label": "CONNECT /tunnel",
+          "label": "CONNECT /admin/tunnel",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -64,7 +64,7 @@
         },
         {
           "interface": "rest",
-          "label": "DELETE /stock/{id}",
+          "label": "DELETE /admin/stock/{id}",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -73,16 +73,7 @@
         },
         {
           "interface": "rest",
-          "label": "GET /day",
-          "pattern": "chi-route",
-          "place": {
-            "path": "admin/admin.go",
-            "line": 36
-          }
-        },
-        {
-          "interface": "rest",
-          "label": "GET /health",
+          "label": "GET /admin/health",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -91,7 +82,25 @@
         },
         {
           "interface": "rest",
-          "label": "GET /reports/month",
+          "label": "GET /admin/report",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 34
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /admin/report/day",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 36
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /admin/reports/month",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -100,7 +109,7 @@
         },
         {
           "interface": "rest",
-          "label": "GET /reports/week",
+          "label": "GET /admin/reports/week",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -109,7 +118,7 @@
         },
         {
           "interface": "rest",
-          "label": "GET /v1/users",
+          "label": "GET /admin/v1/users",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -118,7 +127,7 @@
         },
         {
           "interface": "rest",
-          "label": "GET /v1/users/{id}/*",
+          "label": "GET /admin/v1/users/{id}/*",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -127,7 +136,7 @@
         },
         {
           "interface": "rest",
-          "label": "HEAD /stock",
+          "label": "HEAD /admin/stock",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -136,7 +145,7 @@
         },
         {
           "interface": "rest",
-          "label": "OPTIONS /stock",
+          "label": "OPTIONS /admin/stock",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -145,7 +154,7 @@
         },
         {
           "interface": "rest",
-          "label": "PATCH /stock/{id}",
+          "label": "PATCH /admin/stock/{id}",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -154,7 +163,7 @@
         },
         {
           "interface": "rest",
-          "label": "PURGE /cache",
+          "label": "PURGE /admin/cache",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -163,7 +172,7 @@
         },
         {
           "interface": "rest",
-          "label": "PUT /stock",
+          "label": "PUT /admin/stock",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -172,7 +181,7 @@
         },
         {
           "interface": "rest",
-          "label": "TRACE /trace",
+          "label": "TRACE /admin/trace",
           "pattern": "chi-route",
           "place": {
             "path": "admin/admin.go",
@@ -303,6 +312,10 @@
       "place": null
     },
     {
+      "text": "Go middleware that a router runs for a group of routes",
+      "place": null
+    },
+    {
       "text": "SQL tables",
       "place": null
     },
@@ -322,33 +335,11 @@
       "text": "chi route patterns that the map cannot read",
       "place": {
         "path": "admin/admin.go",
-        "line": 34
-      }
-    },
-    {
-      "text": "chi route patterns that the map cannot read",
-      "place": {
-        "path": "admin/admin.go",
         "line": 35
       }
     },
     {
-      "text": "chi route patterns that the map cannot read",
-      "place": {
-        "path": "admin/admin.go",
-        "line": 36
-      }
-    },
-    {
-      "text": "chi routes in a router that Mount or Route gets from a variable or a function",
-      "place": null
-    },
-    {
       "text": "entry points of frameworks with no pattern",
-      "place": null
-    },
-    {
-      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
       "place": null
     },
     {
@@ -376,7 +367,7 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP and Laravel",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux",
       "place": null
     }
   ],

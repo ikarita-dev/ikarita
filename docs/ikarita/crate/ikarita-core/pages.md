@@ -24,17 +24,17 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 13 relations of parts inside · [`crates/core/src/pages.rs:21`](../../../../crates/core/src/pages.rs#L21)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 14 relations of parts inside · [`crates/core/src/pages.rs:21`](../../../../crates/core/src/pages.rs#L21)
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:219`](../../../../crates/core/src/pages/names.rs#L219)
 - [module `ikarita-core::hash`](hash.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/names.rs:10`](../../../../crates/core/src/pages/names.rs#L10)
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:23`](../../../../crates/core/src/pages.rs#L23)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:24`](../../../../crates/core/src/pages.rs#L24)
 - [module `ikarita-core::places`](places.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
 - [module `ikarita-core::reach`](reach.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
-- [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/request.rs:12`](../../../../crates/core/src/pages/request.rs#L12)
+- [module `ikarita-core::request`](request.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/request.rs:12`](../../../../crates/core/src/pages/request.rs#L12)
 - [module `ikarita-core::services`](services.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:219`](../../../../crates/core/src/pages/names.rs#L219)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Used by
 
@@ -46,7 +46,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 13 parts inside, 10 related parts outside and 52 relations.
+This part has 13 parts inside, 10 related parts outside and 53 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -74,5 +74,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::pages::request`](pages/request.md) · The path of a request on the README page (33b, "The committed map and a share"): for each App with stations, where a request comes in, which code answers it, where the data is and which folders give the pages and the files for the browser. · uses 3, used by 1
 - [module `ikarita-core::pages::text`](pages/text.md) · Text from the code in a page (09a, "A YAML string"; 09c, "Links", "Text from the code"): the code span, the YAML string, the summary on one line, the targets of the links and the quote of a doc comment. · uses 1, used by 8
-- [module `ikarita-core::pages::to_check`](pages/to_check.md) · Writes in the committed map which addresses to check after a change of a template, a controller or a model. · uses 3, used by 2
+- [module `ikarita-core::pages::to_check`](pages/to_check.md) · Writes in the committed map which addresses to check after a change of a file: a template, a controller, a model, or each file of a Go package. · uses 4, used by 2
 - [module `ikarita-core::pages::words`](pages/words.md) · The words of a page (09b, "The words of a page"), the name and the title of a part, and its summary (09a, "The description in the header"). · uses 4, used by 6

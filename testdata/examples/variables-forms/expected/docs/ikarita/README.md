@@ -26,7 +26,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`go/report/report.go:15`](../../go/report/report.go#L15)
   - [`rust/src/not.rs:7`](../../rust/src/not.rs#L7)
   - [`web/src/not.ts:3`](../../web/src/not.ts#L3)
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
@@ -34,7 +33,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP and Laravel
+- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - which Rust code a cfg condition or a feature turns off
 - worker::Router routes that are not in one chain from Router::new
 

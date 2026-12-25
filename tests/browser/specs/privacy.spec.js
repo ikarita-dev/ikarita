@@ -57,13 +57,14 @@ test('notCommitted holds only the changed file that the map names (14a, 7; 12e, 
 });
 
 test('the snapshot inside the page has its encoding and its keys (14a, 4)', () => {
-  for (const key of ['shop', 'fleet']) {
+  // Only the shop has routes that the map follows (33c).
+  for (const [key, followed] of [['shop', ['reach', 'notFollowed', 'canReach']], ['fleet', []]]) {
     const text = snapshotText(pages()[key]);
     const data = JSON.parse(text);
     // No space and no line end between the tokens; each `<` as `<`.
     expect(JSON.stringify(data).replace(/</g, '\\u003c')).toBe(text);
     expect(Object.keys(data)).toEqual(['snapshot', 'made', 'mode', 'repository', 'commit', 'uncommitted', 'start',
-      'homeOpen', 'folders', 'tree', 'now', 'compared', 'change', 'levels', 'ages', 'codeLinks', 'descriptionFiles', 'served']);
+      'homeOpen', 'folders', 'tree', 'now', ...followed, 'compared', 'change', 'levels', 'ages', 'codeLinks', 'descriptionFiles', 'served']);
     expect(data.mode).toBe('file');
     let direct = 0;
     for (const level of data.levels) {

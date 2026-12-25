@@ -2,6 +2,7 @@
 //! `format!` and a sum of strings, with a hole for each part that the
 //! reader does not know, and with the names of the constants in it.
 
+use ikarita_model::sql::is_sql;
 use serde::{Deserialize, Serialize};
 use syn::parse::Parser;
 use syn::punctuated::Punctuated;
@@ -24,38 +25,6 @@ pub(crate) enum TextPart {
 
 /// The methods that give a text with no change.
 const SAME: [&str; 6] = ["to_string", "to_owned", "into", "as_str", "as_ref", "trim"];
-
-/// The words that start a part of an SQL statement.
-const SQL: [&str; 21] = [
-    "select", "insert", "update", "delete", "with", "replace", "merge", "truncate", "create",
-    "alter", "drop", "from", "join", "left", "right", "inner", "outer", "full", "cross", "using",
-    "union",
-];
-
-/// True when the text can be SQL: it starts with a word of SQL.
-pub(crate) fn is_sql(text: &str) -> bool {
-    let start = without_comments(text).trim_start_matches(['(', ' ', '\n', '\t', '\r']);
-    let end = start
-        .find(|c: char| !c.is_ascii_alphabetic())
-        .unwrap_or(start.len());
-    let word = start.get(..end).unwrap_or_default();
-    SQL.iter().any(|own| own.eq_ignore_ascii_case(word))
-}
-
-/// The text after the comments at its start.
-fn without_comments(mut text: &str) -> &str {
-    loop {
-        text = text.trim_start();
-        let rest = if let Some(rest) = text.strip_prefix("--") {
-            rest.split_once('\n').map(|(_, rest)| rest)
-        } else if let Some(rest) = text.strip_prefix("/*") {
-            rest.split_once("*/").map(|(_, rest)| rest)
-        } else {
-            return text;
-        };
-        text = rest.unwrap_or_default();
-    }
-}
 
 /// True when a fixed part of the text can be SQL.
 pub(super) fn has_sql(text: &Text) -> bool {

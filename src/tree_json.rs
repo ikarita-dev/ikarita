@@ -12,6 +12,18 @@ use serde::{Serialize, Serializer};
 
 use crate::leaving::is_in_no_commit;
 
+/// The paths of the changed files. A page that leaves the computer counts no
+/// file that is in no commit.
+#[must_use]
+pub fn changed_paths(entries: &[TreeEntry], leaves: bool) -> Vec<&str> {
+    let is_change = |entry: &&TreeEntry| match entry.sign {
+        Some(Sign::NotCommitted) => !leaves,
+        sign => sign.is_some(),
+    };
+    let changed = entries.iter().filter(is_change);
+    changed.map(|entry| entry.path.as_str()).collect()
+}
+
 /// The entries of the list: each path of `paths` that is on the disk, and
 /// each removed file. `changes` are the files that changed since the
 /// compared commit, `status` the changes that are not committed. A file of

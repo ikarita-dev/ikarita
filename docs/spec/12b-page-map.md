@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:26:07+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -303,8 +303,10 @@ one line in it. Such a picture has many lines (D840, D842):
 
 The boxes, their contrast and the places do not change, and a picture with
 40 lines or fewer keeps its lines. The picture of a request
-([33a](/spec/33a-request-map.md)) keeps its own rule for quiet lines. The
-rule is only a rule of the drawing: the snapshot and the committed map have
+([33a](/spec/33a-request-map.md)) keeps its own rule for quiet lines at rest.
+In the impact view with a selected part, above 40 lines it shows only the
+relations of this part; the lines of the first picture stay, with the
+strength 0.13, so a person still sees the way of a request. The rule is only a rule of the drawing: the snapshot and the committed map have
 the same relations as before.
 
 ## Where a line meets a box

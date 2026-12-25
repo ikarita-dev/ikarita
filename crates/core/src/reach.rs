@@ -1,9 +1,10 @@
 //! The routes that reach each file, from the steps of the readers (33b, "Release C"): it answers which addresses a person must check after a change of a file.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{Interface, Map, NotFollowed, RouteStart, StableName, Stop};
 
+use crate::request::app_of;
 use crate::run::ReaderFacts;
 
 use ways::Uses;
@@ -40,6 +41,9 @@ pub struct Reach {
     pub files: BTreeMap<String, Reached>,
     /// One sentence for an App.
     pub not_followed: Vec<NotFollowed>,
+    /// The Apps whose steps say what the code can reach, and not what each
+    /// request does (33c, D835).
+    pub can: BTreeSet<StableName>,
     /// What a person sees who follows one address (35a).
     pub ways: Ways,
 }
@@ -117,11 +121,8 @@ pub(crate) fn routes(map: &Map) -> impl Iterator<Item = (&StableName, &str)> {
 pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     let mut graph = Graph::default();
     let mut starts: HashMap<(&StableName, &str), (&RouteStart, usize)> = HashMap::new();
-    // The words of the card say "uses". Steps that only "can" reach a file
-    // need other words first (33c, D835).
-    let ready = all.iter().filter(|all| !all.facts.can_reach);
-    let uses: Vec<Uses> = ready.clone().map(|own| Uses::of(map, &own.facts)).collect();
-    for (reader, ReaderFacts { facts, .. }) in ready.enumerate() {
+    let uses: Vec<Uses> = all.iter().map(|own| Uses::of(map, &own.facts)).collect();
+    for (reader, ReaderFacts { facts, .. }) in all.iter().enumerate() {
         for step in &facts.steps {
             let from = graph.stop(&step.from);
             let to = graph.stop(&step.to);
@@ -146,11 +147,17 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             continue;
         };
         let declared = &start.place;
-        let own = ways.entry(declared.path.clone()).or_default();
-        let line = own.routes.entry(declared.line.unwrap_or(1));
-        line.or_default().push(number);
-        // The best answer of each file.
-        let mut files: BTreeMap<&str, bool> = BTreeMap::from([(declared.path.as_str(), true)]);
+        // The card of an address does not have the words of 33c yet.
+        let is_followed = !all[*reader].facts.can_reach;
+        if is_followed {
+            let own = ways.entry(declared.path.clone()).or_default();
+            let line = own.routes.entry(declared.line.unwrap_or(1));
+            line.or_default().push(number);
+        }
+        // The best answer of each file: first the files with the route and with each router that it passes.
+        let routers = [&start.place.path, &start.way_in];
+        let routers = routers.into_iter().chain(&start.through);
+        let mut files: BTreeMap<&str, bool> = routers.map(|path| (path.as_str(), true)).collect();
         let to = start.to.as_ref().map(|to| (to, graph.at[to]));
         for (at, sure) in to.iter().flat_map(|(_, at)| [(*at, true), (*at, false)]) {
             for at in graph.walk(at, sure, false, &mut seen) {
@@ -160,12 +167,16 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         for (path, sure) in files {
             reach.entry(path).or_default().add(number, sure);
         }
-        if let Some(to) = to {
+        if let Some(to) = to.filter(|_| is_followed) {
             uses[*reader].follow(&graph, &mut seen, number, to, &mut ways);
         }
     }
     let limits = all.iter().flat_map(|reader| &reader.facts.not_followed);
+    let can = all.iter().filter(|reader| reader.facts.can_reach);
+    let can = can.flat_map(|reader| &reader.facts.starts);
+    let can = can.filter_map(|start| app_of(map, &start.owner));
     Reach {
+        can: can.map(|app| app.name.clone()).collect(),
         not_followed: limits.filter(|_| !reach.is_empty()).cloned().collect(),
         files: reach
             .into_iter()

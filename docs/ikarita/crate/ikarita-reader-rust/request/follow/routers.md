@@ -29,7 +29,7 @@ None.
 - [module `ikarita-reader-rust::request::outline`](../outline.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-rust/src/request/follow/routers.rs:11`](../../../../../../crates/reader-rust/src/request/follow/routers.rs#L11)
 - [module `ikarita-reader-rust::request::words`](../words.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/routers/answers.rs:8`](../../../../../../crates/reader-rust/src/request/follow/routers/answers.rs#L8)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

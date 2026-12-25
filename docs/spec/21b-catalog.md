@@ -4,7 +4,7 @@ title: "ikarita spec — the catalog of known packages"
 description: "The one reviewed catalog that maps a package of npm, crates.io or Go modules to an outside service or a database engine in 0.1.0-alpha.7: where it lives, its format, the match of a package, the rules of review, its tests, how a contributor adds a row, and the first 58 targets with their exact package names. The second of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:03:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:28:00+09:00" }
 ---
 
 This file is the second of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -83,6 +83,7 @@ of one repository use the same words:
 | --- | --- |
 | `payment service` | outside |
 | `email service` | outside |
+| `e-mail server` | outside: only `smtp` |
 | `SMS service` | outside |
 | `AI service` | outside |
 | `object storage` | outside |
@@ -136,10 +137,11 @@ request checks them, and the tests check what they can:
 
 1. The package is the official package of the service, or a package that
    only talks to that service or engine. A general HTTP client
-   (`axios`, `reqwest`), an SMTP library (`nodemailer`, `lettre`), an
-   authentication library that the app runs itself (`better-auth`,
-   `next-auth`) and a framework (`ai` of Vercel) have no row: they do not
-   name one service.
+   (`axios`, `reqwest`), an authentication library that the app runs
+   itself (`better-auth`, `next-auth`) and a framework (`ai` of Vercel)
+   have no row: they do not name one service. An SMTP library
+   (`nodemailer`, `lettre`) has a row: it sends e-mails and does nothing
+   else. Its target is `smtp`; the map does not know the host (D846).
 2. The name is exact: the name on the registry, in its case. The pull
    request gives the address of the package on npm, crates.io or
    pkg.go.dev.
@@ -191,6 +193,14 @@ services of `experiment tracking` (32d).
 
 **PHP** (`0.1.0-alpha.20`, D572) added the ecosystem `packagist` with 103
 rows for 84 packages and extensions; the rows are in 31c, "The first rows".
+
+**The SMTP libraries** (D846) added the target `smtp` with 10 rows: `lettre`
+and `mail-send`; `github.com/jordan-wright/email`,
+`github.com/wneessen/go-mail` and `gopkg.in/gomail.v2`; `nodemailer`;
+`phpmailer/phpmailer`; `aiosmtplib`, `fastapi-mail` and `flask-mail`. An app
+that sends e-mails with the standard library of its language (`net/smtp` of
+Go, `smtplib` of Python) or with Action Mailer of Rails has no row: no
+package of a manifest says it.
 
 # The first catalog
 
@@ -274,7 +284,7 @@ Two notes for the owner:
 | --- | --- | --- | --- | --- | --- |
 | `postgresql` | PostgreSQL | `DATABASE_URL` `POSTGRES_` `PG` | `pg`, `postgres`, `@neondatabase/serverless`, `@vercel/postgres`, `drizzle-orm/pg-core`, `drizzle-orm/node-postgres`, `drizzle-orm/postgres-js`, `drizzle-orm/neon-http`, `drizzle-orm/neon-serverless`, `drizzle-orm/vercel-postgres`, `@prisma/client` with `postgresql` | `tokio-postgres`, `postgres`, `deadpool-postgres`, `sqlx` with `postgres`, `diesel` with `postgres`, `sea-orm` with `sqlx-postgres` | `github.com/jackc/pgx`, `github.com/lib/pq`, `gorm.io/driver/postgres` |
 | `mysql` | MySQL | `MYSQL_` | `mysql2`, `mysql`, `@planetscale/database`, `drizzle-orm/mysql-core`, `drizzle-orm/mysql2`, `drizzle-orm/planetscale-serverless`, `@prisma/client` with `mysql` | `mysql_async`, `mysql`, `sqlx` with `mysql`, `diesel` with `mysql`, `sea-orm` with `sqlx-mysql` | `github.com/go-sql-driver/mysql`, `gorm.io/driver/mysql` |
-| `sqlite` | SQLite | `SQLITE_` | `better-sqlite3`, `sqlite3`, `drizzle-orm/better-sqlite3`, `drizzle-orm/bun-sqlite`, `@prisma/client` with `sqlite` | `rusqlite`, `sqlx` with `sqlite`, `diesel` with `sqlite`, `sea-orm` with `sqlx-sqlite` | `github.com/mattn/go-sqlite3`, `modernc.org/sqlite`, `gorm.io/driver/sqlite` |
+| `sqlite` | SQLite | `SQLITE_` | `better-sqlite3`, `sqlite3`, `drizzle-orm/better-sqlite3`, `drizzle-orm/bun-sqlite`, `@prisma/client` with `sqlite` | `rusqlite`, `sqlx` with `sqlite`, `diesel` with `sqlite`, `sea-orm` with `sqlx-sqlite` | `github.com/mattn/go-sqlite3`, `modernc.org/sqlite`, `github.com/glebarez/sqlite`, `gorm.io/driver/sqlite` |
 | `libsql` | libSQL | `LIBSQL_` `TURSO_` | `@libsql/client`, `drizzle-orm/libsql` | `libsql` | `github.com/tursodatabase/libsql-client-go` |
 | `mongodb` | MongoDB | `MONGODB_` `MONGO_` | `mongodb`, `mongoose`, `@prisma/client` with `mongodb` | `mongodb` | `go.mongodb.org/mongo-driver` |
 | `redis` | Redis | `REDIS_` `UPSTASH_REDIS_` | `redis`, `ioredis`, `@upstash/redis` | `redis`, `fred` | `github.com/redis/go-redis`, `github.com/gomodule/redigo` |
@@ -294,7 +304,7 @@ itself): crates `sqlx`, `diesel`, `sea-orm`; npm `@prisma/client`.
 
 | Decision | Where in this file |
 | --- | --- |
-| D273 | The review of a row |
+| D273, D846 | The review of a row |
 | D274 | Where it lives; The format; How a contributor adds a row |
 | D275 | The match |
 | D276, D277 | The first catalog |

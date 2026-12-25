@@ -27,7 +27,7 @@ None.
 - [TypeScript file `web/src/track.ts`](track~2ets.md) · exact · import · [`web/src/main.ts:4`](../../../../../web/src/main.ts#L4)
 - [payment service `Stripe`](../../../outside-service/service-stripe.md) · exact · package `@stripe/stripe-js` · [`web/src/main.ts:2`](../../../../../web/src/main.ts#L2)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

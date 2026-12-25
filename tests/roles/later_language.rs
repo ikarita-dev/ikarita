@@ -142,7 +142,7 @@ fn the_interactive_page_has_a_part_of_each_role() {
         .relations
         .retain(|relation| relation.from != job && relation.to != job);
     before.contents.retain(|content| content.part != job);
-    let views = Views::of(&now, Some(&before));
+    let views = Views::of(&now, Some(&before), &[]);
     let header = Header {
         made: 0,
         mode: Mode::File,

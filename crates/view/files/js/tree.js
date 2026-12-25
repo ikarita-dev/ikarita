@@ -94,6 +94,9 @@ function makeTree(aside, world) {
     return item;
   }
 
+  // The first row that is there: the focus, the selected part, the open one.
+  const shownRow = (focus) => [focus, keyOf(state.sel), keyOf(state.open), ''].map(rowOf).find(Boolean);
+
   function render() {
     const focused = tree.contains(document.activeElement);
     const items = [];
@@ -104,8 +107,9 @@ function makeTree(aside, world) {
     walk(nodeOf(''), 0);
     if (nodeOf(OUTSIDE)) walk(nodeOf(OUTSIDE), 0);
     tree.replaceChildren(...items);
-    focusKey = [focusKey, keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key));
-    rowOf(focusKey).tabIndex = 0;
+    const first = shownRow(focusKey);
+    focusKey = first.dataset.key;
+    first.tabIndex = 0;
     if (focused) rowOf(focusKey).focus();
     if (lit !== null) markFromMap(lit, true);
   }
@@ -142,13 +146,24 @@ function makeTree(aside, world) {
       if (!tree.contains(document.activeElement)) focusKey = null;
     }
     render();
-    if (moved) reveal(rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))));
+    // The first picture leaves the list at its top.
+    if (moved && (state.sel !== null || state.open !== world.home)) reveal(shownRow(null));
   }
 
   function toggle(key) {
     if (!expanded.delete(key)) expanded.add(key);
     focusKey = key;
     render();
+  }
+  // The row of a folder with no picture shows what is in it.
+  function unfold(name) {
+    const key = keyOf(name);
+    if (key === null) return;
+    above(name).forEach((item) => expanded.add(item));
+    expanded.add(key);
+    focusKey = key;
+    render();
+    focusRow(rowOf(key));
   }
   // A click on a row (12d): its part, else its rows; a file with no part
   // gets the focus, which shows its reason, and
@@ -220,5 +235,5 @@ function makeTree(aside, world) {
     if (name !== null) world.light(name, on);
   };
   onHover(tree, pointer);
-  return { show, markFromMap };
+  return { show, markFromMap, unfold };
 }

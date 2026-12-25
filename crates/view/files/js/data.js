@@ -2,7 +2,7 @@
 // snapshot in its block, and the page of an error when it cannot be read.
 
 // The versions of the documents that this view knows (14a).
-const SNAPSHOT_VERSION = 14;
+const SNAPSHOT_VERSION = 15;
 const MAP_FORMAT = 9;
 
 // The view knows `snapshot` and `now.format` (14a, "The encoding"; 14e,
@@ -25,7 +25,7 @@ function keepDescription(data, part, description) {
   const first = !part.description && isCode(part) && !hasFacts(part);
   for (const { now, levels } of [data, sent]) {
     now.parts.find((item) => item.name === part.name).description = description;
-    for (const { data: level } of levels.flatMap((item) => (item.changed ? [item, item.changed] : [item]))) if (first && level.parts.includes(part.name)) level.facts.noDescription -= 1;
+    for (const { data: level } of levels.flatMap(picturesOf)) if (first && level.parts.includes(part.name)) level.facts.noDescription -= 1;
   }
   part.description = description;
   savedData = JSON.stringify(sent);

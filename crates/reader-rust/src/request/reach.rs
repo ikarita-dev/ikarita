@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{StepFact, TableFact};
+use ikarita_model::{StepFact, Stop, TableFact};
 
 use super::follow::{Answer, Follower, Value};
 use super::{OPEN_TABLE, RequestFacts, entry, stop};
@@ -67,6 +67,11 @@ pub(super) fn reach(
                 place: place.clone(),
             });
         }
+        steps.extend(reached.queries.iter().map(|path| StepFact {
+            from: from.clone(),
+            to: Stop::file(path),
+            sure: true,
+        }));
         templates.extend(reached.templates.iter().map(|ty| (function, *ty)));
     }
     facts.steps.extend(steps);

@@ -9,7 +9,7 @@ use ikarita_model::StableName;
 use super::{
     BOX_HEIGHT, BOX_WIDTH, HEAD_CHAR, HEAD_CHARS, HEAD_HEIGHT, HEAD_PAD, KIND_CHAR, KIND_CHARS,
     OUTSIDE_CHIP, OUTSIDE_HEIGHT, OUTSIDE_PAD, OUTSIDE_SIGN, OUTSIDE_WIDTH, PATH_CHAR, PATH_CHARS,
-    PATH_HEIGHT, PATH_LEAST, PATH_PAD, PATH_SIGN, text_width,
+    PATH_HEIGHT, PATH_LEAST, PATH_MOST, PATH_PAD, PATH_SIGN, text_width,
 };
 use crate::levels::{Band, LevelPicture, PictureBox};
 
@@ -231,7 +231,7 @@ pub(crate) fn path_width(picture: &LevelPicture, at: usize) -> f64 {
     } else {
         0.0
     };
-    (text_width(&picture.path[at].text, PATH_PAD, PATH_CHAR, PATH_CHARS) + sign).max(PATH_LEAST)
+    (text_width(&picture.path[at].text, PATH_PAD, PATH_CHAR, PATH_MOST) + sign).max(PATH_LEAST)
 }
 
 /// The size of a box; an outside box is as wide as its label needs (20b,

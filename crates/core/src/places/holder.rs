@@ -4,7 +4,7 @@
 use super::items::Level;
 use super::layout::{Placement, held_rows, holder_more, row_height};
 use super::rows::Row;
-use super::{BoxPlace, Decimal, HOLDER_BOTTOM, HOLDER_HEAD, HOLDER_SIDE};
+use super::{BoxPlace, Decimal, GAP_X, HOLDER_BOTTOM, HOLDER_HEAD, HOLDER_SIDE};
 use crate::levels::{Band, folder_name};
 use crate::request::Look;
 
@@ -34,5 +34,21 @@ pub(super) fn holder(level: &Level, rows: &[Row], placement: &Placement) -> Opti
         look: Some(Look::Frame),
         name: Some(name.clone()),
         text: None,
+        kind: None,
+        aside: None,
     })
+}
+
+/// The x of a pass beside the frame of an open folder: the ideal x when it
+/// is free, else the nearest side.
+pub(super) fn around(folder: &BoxPlace, ideal: f64) -> (f64, Option<usize>) {
+    let left = folder.x.value() - GAP_X / 2.0;
+    let right = folder.x.value() + folder.width.value() + GAP_X / 2.0;
+    if ideal < left || ideal > right {
+        (ideal, None)
+    } else if ideal - left <= right - ideal {
+        (left, Some(0))
+    } else {
+        (right, Some(1))
+    }
 }

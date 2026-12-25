@@ -176,7 +176,7 @@ function inPage() {
       // and a box can show a longer path than the name of its part (33a).
       const shown = selected.querySelector('.label').textContent.replace(/\/$/, '');
       const named = label.replace(/^Card of /, '').replace(/\/$/, '');
-      if (shown !== named && !shown.endsWith(`/${named}`) && !shown.startsWith(`${named}/`)) problems.push(`6: the card is ${label}`);
+      if (shown !== named && !shown.endsWith(`/${named}`) && !shown.startsWith(`${named}/`) && shown.replace(/\.\w+$/, '') !== named) problems.push(`6: the card is ${label}`);
       const s = selected.querySelector('.shape').getBoundingClientRect();
       const limit = stageBox.left + stage.clientWidth - (card.offsetWidth + 12) - 16;
       const fits = s.width <= limit - stageBox.left - 16;

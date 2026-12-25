@@ -30,10 +30,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-go::patterns::chi`](chi.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/patterns/chi.rs:10`](../../../../../crates/reader-go/src/patterns/chi.rs#L10)
 - [module `ikarita-reader-go::patterns::cobra`](cobra.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/patterns/cobra/collect.rs:12`](../../../../../crates/reader-go/src/patterns/cobra/collect.rs#L12)
-- [module `ikarita-reader-go::patterns::net_http`](net_http.md) · approximate · `use` line · [`crates/reader-go/src/patterns/net_http.rs:7`](../../../../../crates/reader-go/src/patterns/net_http.rs#L7)
-- [module `ikarita-reader-go::patterns::receiver`](receiver.md) · approximate · `use` line · [`crates/reader-go/src/patterns/receiver.rs:12`](../../../../../crates/reader-go/src/patterns/receiver.rs#L12)
 
 Indirect: 1 more part, through the parts above.
 
@@ -43,17 +40,11 @@ Indirect: 1 more part, through the parts above.
 flowchart TB
   crate__ikarita_reader_go__literal["module literal"]:::outside
   crate__ikarita_reader_go__parse["module parse"]:::outside
-  crate__ikarita_reader_go__patterns__chi["module chi"]
   crate__ikarita_reader_go__patterns__cobra["module cobra"]
-  crate__ikarita_reader_go__patterns__net_Uhttp["module net_http"]
   crate__ikarita_reader_go__patterns__node["module node"]:::this
-  crate__ikarita_reader_go__patterns__receiver["module receiver"]
-  crate__ikarita_reader_go__patterns__chi -.-> crate__ikarita_reader_go__patterns__node
   crate__ikarita_reader_go__patterns__cobra -.-> crate__ikarita_reader_go__patterns__node
-  crate__ikarita_reader_go__patterns__net_Uhttp -.-> crate__ikarita_reader_go__patterns__node
   crate__ikarita_reader_go__patterns__node -.-> crate__ikarita_reader_go__literal
   crate__ikarita_reader_go__patterns__node -.-> crate__ikarita_reader_go__parse
-  crate__ikarita_reader_go__patterns__receiver -.-> crate__ikarita_reader_go__patterns__node
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -31,7 +31,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-go::folders::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/folders/resolve.rs:8`](../../../../../crates/reader-go/src/folders/resolve.rs#L8)
+- [module `ikarita-reader-go::folders::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/folders/resolve.rs:10`](../../../../../crates/reader-go/src/folders/resolve.rs#L10)
 
 ## Neighbours
 

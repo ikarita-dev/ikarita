@@ -35,6 +35,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/admin/health`, `/admin/users`, `/admin/users/:id`, `/orders/{id}`, `/products`
+
 ## Neighbours
 
 None.

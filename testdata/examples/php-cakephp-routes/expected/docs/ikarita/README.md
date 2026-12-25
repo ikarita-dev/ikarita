@@ -44,7 +44,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP and Laravel
+- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - views with a name that is not a fixed text
   - [`src/Controller/PagesController.php:10`](../../src/Controller/PagesController.php#L10)
 

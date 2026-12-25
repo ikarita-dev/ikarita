@@ -26,7 +26,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`config.py:7`](../../config.py#L7)
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP and Laravel
+- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 

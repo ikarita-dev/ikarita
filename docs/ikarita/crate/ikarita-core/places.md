@@ -30,16 +30,18 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
+- [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:31`](../../../../crates/core/src/places.rs#L31)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
 
 Indirect: 25 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-core::flow`](flow.md) · approximate · 4 relations of parts inside · [`crates/core/src/flow/around.rs:11`](../../../../crates/core/src/flow/around.rs#L11)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
-- [module `ikarita-core::request`](request.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
+- [module `ikarita-core::request`](request.md) · approximate · 5 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
 
 Indirect: 21 more parts, through the parts above.
 
@@ -48,13 +50,16 @@ Indirect: 21 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__flow["module flow"]
   crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__places["module places"]:::this
   crate__ikarita_core__request["module request"]
   crate__ikarita_core__tree["module tree"]
+  crate__ikarita_core__flow -.-> crate__ikarita_core__places
   crate__ikarita_core__pages -.-> crate__ikarita_core__places
   crate__ikarita_core__places -.-> crate__ikarita_model
+  crate__ikarita_core__places -.-> crate__ikarita_core__flow
   crate__ikarita_core__places -.-> crate__ikarita_core__levels
   crate__ikarita_core__places -.-> crate__ikarita_core__request
   crate__ikarita_core__places -.-> crate__ikarita_core__tree
@@ -65,7 +70,7 @@ flowchart TB
 
 ## Inside
 
-This part has 15 parts inside, 4 related parts outside and 49 relations.
+This part has 15 parts inside, 4 related parts outside and 50 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -86,13 +91,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita-core::places::path`](places/path.md) · The ports of the lines on the boxes and the path of each line (08b, "The ports", "The path", "To the next box", "To a further box"). · uses 4, used by 1
-- [module `ikarita-core::places::routes`](places/routes.md) · The parts of the route of each line (08b): a line in one row, and for a line between rows its passes, its gates and the spread of the lines side by side in one space. · uses 4, used by 3
+- [module `ikarita-core::places::routes`](places/routes.md) · The parts of the route of each line (08b): a line in one row, and for a line between rows its passes, its gates and the spread of the lines side by side in one space. · uses 5, used by 3
 
 ### Row 4
 
 - [module `ikarita-core::places::aspect`](places/aspect.md) · The width of the rows of a picture of the page (20b, "The fit in the window"; D265). · uses 3, used by 1
 - [module `ikarita-core::places::frame`](places/frame.md) · The frame and the box of the open part (08a, "The frame and the box of the open part"). · uses 3, used by 3
-- [module `ikarita-core::places::holder`](places/holder.md) · The open folder at the top of a picture (33c, D839): `src/` of a crate is there one time, as a frame around its parts. · uses 5, used by 1
+- [module `ikarita-core::places::holder`](places/holder.md) · The open folder at the top of a picture (33c, D839): `src/` of a crate is there one time, as a frame around its parts. · uses 5, used by 2
 - [module `ikarita-core::places::layout`](places/layout.md) · Placing the rows (08a, "Placing the rows", "The extra space next to the frame") and the order in a row (08a, "The order in a row"). · uses 3, used by 7
 
 ### Row 5

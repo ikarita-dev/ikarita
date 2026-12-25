@@ -92,83 +92,116 @@
     },
     {
       "open": "crate:app",
-      "width": 769,
-      "height": 504,
-      "rowCount": 4,
+      "width": 528,
+      "height": 508,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 709,
-        "height": 216,
-        "heightNow": 216
+        "x": 84,
+        "y": 60,
+        "width": 420,
+        "height": 276,
+        "heightNow": 276
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 164,
+        "x": 96,
+        "y": 64,
+        "width": 246,
         "height": 28,
-        "text": "crate app · 2 inside"
+        "text": "crate app · 2 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "change-cases",
-          "x": 140.9,
-          "y": 30,
+          "x": 125.9,
+          "y": 12,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 292.5,
-          "y": 30,
+          "x": 277.5,
+          "y": 12,
           "width": 78.6,
           "height": 34
         },
         {
           "name": "crate:app",
           "text": "app",
-          "x": 405.1,
-          "y": 30,
+          "x": 390.1,
+          "y": 12,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M441.1 64C441.1 95 126 95 126 126L126 142L126 148",
+      "contains": "M426.1 46V60",
       "boxes": [
         {
           "part": "dir:crates/app/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 50,
-          "y": 188,
-          "width": 500,
-          "height": 150,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 228,
+          "height": 228,
           "look": "frame",
-          "name": "src/"
+          "name": "src/",
+          "text": "4 files"
+        },
+        {
+          "part": "file:crates/app/src/lib.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "lib.rs",
+          "text": "1 URL in 1 file\n/health",
+          "kind": "routes"
         },
         {
           "part": "module:app::jobs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 88,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "jobs/",
+          "text": "no request"
         },
         {
           "part": "module:app::pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 326,
-          "y": 226,
+          "row": 0,
+          "x": 108,
+          "y": 277,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "pages.rs",
+          "text": "no request"
+        },
+        {
+          "part": "d1:app-db",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 388,
           "width": 204,
           "height": 96
         },
@@ -177,35 +210,94 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 223,
-          "y": 420,
-          "width": 172,
+          "row": 1,
+          "x": 324,
+          "y": 388,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "dir:crates/app/src",
+          "to": "crate:data",
+          "removed": false,
+          "path": "M300 324L300 334Q300 342 308 342L406 342Q414 342 414 350L414 381",
+          "arrow": {
+            "x": 414,
+            "y": 388,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:crates/app/src",
+          "to": "d1:app-db",
+          "removed": false,
+          "path": "M198 324L198 381",
+          "arrow": {
+            "x": 198,
+            "y": 388,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:crates/app/src/lib.rs",
+          "to": "d1:app-db",
+          "removed": false,
+          "path": "M300 193L306 193Q312 193 312 199L312 342Q312 350 304 350L206 350Q198 350 198 358L198 381",
+          "arrow": {
+            "x": 198,
+            "y": 388,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "module:app::jobs",
           "to": "crate:data",
           "removed": false,
-          "path": "M190 322L190 342L190 358C190 385.5 309 385.5 309 413",
+          "path": "M300 255L306 255Q312 255 312 261L312 342Q312 350 320 350L406 350Q414 350 414 358L414 381",
           "arrow": {
-            "x": 309,
-            "y": 420,
+            "x": 414,
+            "y": 388,
             "direction": "down"
-          }
+          },
+          "quiet": true
         }
       ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
       "quiet": {
-        "width": 145,
+        "width": 156,
         "boxes": [
           [
             "crates/app/templates",
-            570,
-            182
+            336,
+            96
           ]
         ]
+      },
+      "flow": {
+        "shared": [],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "1 URL in 1 file"
       }
     },
     {
@@ -806,83 +898,116 @@
     },
     {
       "open": "crate:app",
-      "width": 769,
-      "height": 504,
-      "rowCount": 4,
+      "width": 528,
+      "height": 508,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 709,
-        "height": 216,
-        "heightNow": 216
+        "x": 84,
+        "y": 60,
+        "width": 420,
+        "height": 276,
+        "heightNow": 276
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 164,
+        "x": 96,
+        "y": 64,
+        "width": 246,
         "height": 28,
-        "text": "crate app · 2 inside"
+        "text": "crate app · 2 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "change-cases",
-          "x": 140.9,
-          "y": 30,
+          "x": 125.9,
+          "y": 12,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 292.5,
-          "y": 30,
+          "x": 277.5,
+          "y": 12,
           "width": 78.6,
           "height": 34
         },
         {
           "name": "crate:app",
           "text": "app",
-          "x": 405.1,
-          "y": 30,
+          "x": 390.1,
+          "y": 12,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M441.1 64C441.1 95 126 95 126 126L126 142L126 148",
+      "contains": "M426.1 46V60",
       "boxes": [
         {
           "part": "dir:crates/app/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 50,
-          "y": 188,
-          "width": 500,
-          "height": 150,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 228,
+          "height": 228,
           "look": "frame",
-          "name": "src/"
+          "name": "src/",
+          "text": "4 files"
+        },
+        {
+          "part": "file:crates/app/src/lib.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "lib.rs",
+          "text": "1 URL in 1 file\n/health",
+          "kind": "routes"
         },
         {
           "part": "module:app::jobs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 88,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "jobs/",
+          "text": "no request"
         },
         {
           "part": "module:app::pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 326,
-          "y": 226,
+          "row": 0,
+          "x": 108,
+          "y": 277,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "pages.rs",
+          "text": "no request"
+        },
+        {
+          "part": "d1:app-db",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 388,
           "width": 204,
           "height": 96
         },
@@ -891,35 +1016,94 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 223,
-          "y": 420,
-          "width": 172,
+          "row": 1,
+          "x": 324,
+          "y": 388,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "dir:crates/app/src",
+          "to": "crate:data",
+          "removed": false,
+          "path": "M300 324L300 334Q300 342 308 342L406 342Q414 342 414 350L414 381",
+          "arrow": {
+            "x": 414,
+            "y": 388,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:crates/app/src",
+          "to": "d1:app-db",
+          "removed": false,
+          "path": "M198 324L198 381",
+          "arrow": {
+            "x": 198,
+            "y": 388,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:crates/app/src/lib.rs",
+          "to": "d1:app-db",
+          "removed": false,
+          "path": "M300 193L306 193Q312 193 312 199L312 342Q312 350 304 350L206 350Q198 350 198 358L198 381",
+          "arrow": {
+            "x": 198,
+            "y": 388,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "module:app::jobs",
           "to": "crate:data",
           "removed": false,
-          "path": "M190 322L190 342L190 358C190 385.5 309 385.5 309 413",
+          "path": "M300 255L306 255Q312 255 312 261L312 342Q312 350 320 350L406 350Q414 350 414 358L414 381",
           "arrow": {
-            "x": 309,
-            "y": 420,
+            "x": 414,
+            "y": 388,
             "direction": "down"
-          }
+          },
+          "quiet": true
         }
       ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
       "quiet": {
-        "width": 145,
+        "width": 156,
         "boxes": [
           [
             "crates/app/templates",
-            570,
-            182
+            336,
+            96
           ]
         ]
+      },
+      "flow": {
+        "shared": [],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "1 URL in 1 file"
       }
     },
     {

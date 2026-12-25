@@ -38,7 +38,7 @@ None.
 
 - [module `ikarita-reader-go::from_files`](from_files.md) · approximate · `use` line · [`crates/reader-go/src/from_files.rs:11`](../../../../crates/reader-go/src/from_files.rs#L11)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

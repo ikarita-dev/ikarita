@@ -40,7 +40,9 @@ crates      | elasticsearch                                   | -             | 
 crates      | frankenstein                                    | -             | -      | telegram
 crates      | fred                                            | -             | -      | redis
 crates      | lapin                                           | -             | -      | rabbitmq
+crates      | lettre                                          | -             | -      | smtp
 crates      | libsql                                          | -             | -      | libsql
+crates      | mail-send                                       | -             | -      | smtp
 crates      | meilisearch-sdk                                 | -             | -      | meilisearch
 crates      | mongodb                                         | -             | -      | mongodb
 crates      | mysql                                           | -             | -      | mysql
@@ -75,12 +77,14 @@ go          | github.com/aws/aws-sdk-go-v2/service/sesv2      | -             | 
 go          | github.com/aws/aws-sdk-go-v2/service/sqs        | -             | -      | amazon-sqs
 go          | github.com/elastic/go-elasticsearch             | -             | -      | elasticsearch
 go          | github.com/getsentry/sentry-go                  | -             | -      | sentry
+go          | github.com/glebarez/sqlite                      | -             | -      | sqlite
 go          | github.com/go-sql-driver/mysql                  | -             | -      | mysql
 go          | github.com/go-telegram-bot-api/telegram-bot-api | -             | -      | telegram
 go          | github.com/go-telegram/bot                      | -             | -      | telegram
 go          | github.com/gomodule/redigo                      | -             | -      | redis
 go          | github.com/google/go-github                     | -             | -      | github
 go          | github.com/jackc/pgx                            | -             | -      | postgresql
+go          | github.com/jordan-wright/email                  | -             | -      | smtp
 go          | github.com/lib/pq                               | -             | -      | postgresql
 go          | github.com/mailgun/mailgun-go                   | -             | -      | mailgun
 go          | github.com/mattn/go-sqlite3                     | -             | -      | sqlite
@@ -99,9 +103,11 @@ go          | github.com/slack-go/slack                       | -             | 
 go          | github.com/stripe/stripe-go                     | -             | -      | stripe
 go          | github.com/tursodatabase/libsql-client-go       | -             | -      | libsql
 go          | github.com/twilio/twilio-go                     | -             | -      | twilio
+go          | github.com/wneessen/go-mail                     | -             | -      | smtp
 go          | go.mongodb.org/mongo-driver                     | -             | -      | mongodb
 go          | google.golang.org/api                           | -             | -      | google
 go          | google.golang.org/genai                         | -             | -      | google-gemini
+go          | gopkg.in/gomail.v2                              | -             | -      | smtp
 go          | gorm.io/driver/mysql                            | -             | -      | mysql
 go          | gorm.io/driver/postgres                         | -             | -      | postgresql
 go          | gorm.io/driver/sqlite                           | -             | -      | sqlite
@@ -201,6 +207,7 @@ npm         | mssql                                           | -             | 
 npm         | mysql                                           | -             | -      | mysql
 npm         | mysql2                                          | -             | -      | mysql
 npm         | node-telegram-bot-api                           | -             | -      | telegram
+npm         | nodemailer                                      | -             | -      | smtp
 npm         | octokit                                         | -             | -      | github
 npm         | openai                                          | -             | -      | openai
 npm         | pg                                              | -             | -      | postgresql
@@ -298,6 +305,7 @@ packagist   | openai-php/laravel                              | -             | 
 packagist   | paddlehq/paddle-php-sdk                         | -             | Paddle\SDK | paddle
 packagist   | paypal/paypal-server-sdk                        | -             | PaypalServerSdkLib | paypal
 packagist   | php-amqplib/php-amqplib                         | -             | PhpAmqpLib | rabbitmq
+packagist   | phpmailer/phpmailer                             | -             | PHPMailer\PHPMailer | smtp
 packagist   | posthog/posthog-php                             | -             | PostHog | posthog
 packagist   | predis/predis                                   | -             | Predis | redis
 packagist   | pusher/pusher-php-server                        | -             | Pusher | pusher
@@ -334,6 +342,7 @@ pypi        | aioboto3                                        | sqs           | 
 pypi        | aiogram                                         | -             | aiogram | telegram
 pypi        | aiokafka                                        | -             | aiokafka | kafka
 pypi        | aiomysql                                        | -             | aiomysql | mysql
+pypi        | aiosmtplib                                      | -             | aiosmtplib | smtp
 pypi        | aiosqlite                                       | -             | aiosqlite | sqlite
 pypi        | algoliasearch                                   | -             | algoliasearch | algolia
 pypi        | amplitude-analytics                             | -             | amplitude | amplitude
@@ -372,7 +381,9 @@ pypi        | django-storages                                 | google        | 
 pypi        | django-storages                                 | s3            | storages | s3
 pypi        | duckdb                                          | -             | duckdb | duckdb
 pypi        | elasticsearch                                   | -             | elasticsearch | elasticsearch
+pypi        | fastapi-mail                                    | -             | fastapi_mail | smtp
 pypi        | firebase-admin                                  | -             | firebase_admin | firebase
+pypi        | flask-mail                                      | -             | flask_mail | smtp
 pypi        | flask-sqlalchemy                                | mysql         | flask_sqlalchemy | mysql
 pypi        | flask-sqlalchemy                                | oracle        | flask_sqlalchemy | oracle
 pypi        | flask-sqlalchemy                                | postgresql    | flask_sqlalchemy | postgresql

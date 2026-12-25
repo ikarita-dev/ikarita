@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/books`, `/loans`, `/members`, `/members/{id}/remind`
+
 ## Neighbours
 
 ```mermaid

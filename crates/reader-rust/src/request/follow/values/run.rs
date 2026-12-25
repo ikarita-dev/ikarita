@@ -1,13 +1,13 @@
 //! The steps of one function, one after the other: each one has a value,
 //! and it can reach a function, a table or a template.
 
-use ikarita_model::Place;
+use ikarita_model::{Place, is_query_file};
 
 use super::{Follower, Reached, Value};
 use crate::request::follow::names::{Def, Space};
 use crate::request::outline::{At, MethodCall, Names, Step, Text, TypeKind, TypeText};
-use crate::request::sql::tables;
 use crate::request::words::is_same_method;
+use ikarita_model::sql::tables;
 
 /// One function as it is followed.
 pub(super) struct Run<'f, 'a> {
@@ -60,9 +60,14 @@ impl Run<'_, '_> {
                 } else {
                     ikarita_model::repo_path::folder_of(self.file)
                 };
-                let full = crate::request::joined(folder, path);
-                if let Some(text) = full.and_then(|full| (self.follower.read)(&full)) {
+                let full = ikarita_model::page_files::joined(folder, path);
+                if let Some(full) = full
+                    && let Some(text) = (self.follower.read)(&full)
+                {
                     self.tables(&text, &Place::line(self.file, *line));
+                    if is_query_file(&full) {
+                        self.reached.queries.insert(full);
+                    }
                 }
                 Value::Unknown
             }
@@ -235,7 +240,7 @@ impl Run<'_, '_> {
 
     fn sql(&mut self, text: &Text, module: usize, place: Place) {
         let text = self.follower.fixed(text, module);
-        if crate::request::outline::is_sql(&text) {
+        if ikarita_model::sql::is_sql(&text) {
             self.tables(&text, &place);
         }
     }

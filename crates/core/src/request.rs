@@ -27,11 +27,13 @@ use ikarita_model::{StableName, Station};
 
 pub(crate) use changed::Changed;
 pub use changed::More;
+pub(crate) use changed::choose_rows;
 pub(crate) use deeper::app_of;
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
-pub(crate) use numbers::add_urls;
-pub(crate) use places::places;
+pub(crate) use numbers::{add_urls, files as kinds_of_files};
+pub(crate) use places::{decimal, path_of as drawn, places};
+pub(crate) use shapes::{Rect, on_grid, text_width};
 
 /// What the picture of an App with a request has, besides the boxes and
 /// the lines of its level.

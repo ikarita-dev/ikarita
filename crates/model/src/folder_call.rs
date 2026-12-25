@@ -15,6 +15,7 @@ use crate::stable_name::StableName;
 mod listed;
 
 use listed::{Listed, NOT_SERVED, has_name, holds_browser_files};
+pub use listed::{is_browser_file, is_query_file};
 
 /// The entry of a served folder whose path is not a fixed text (28a, D718).
 pub const SERVED_NOT_FIXED: &str =

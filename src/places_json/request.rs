@@ -4,7 +4,9 @@
 
 use serde::Serialize;
 
-use ikarita_core::{BoxPlace, LevelPlaces, QuietPlaces, RequestPlace, RowPlace, WordPlace};
+use ikarita_core::{
+    BoxPlace, FlowPlaces, LevelPlaces, QuietPlaces, RequestPlace, RowPlace, WordPlace,
+};
 use ikarita_model::StableName;
 
 use super::{ArrowData, Number};
@@ -14,7 +16,7 @@ pub(super) fn is_false(value: &bool) -> bool {
     !value
 }
 
-/// The keys of a level: `rows`, `request` and `quiet`.
+/// The keys of a level: `rows`, `request`, `quiet` and `flow`.
 #[derive(Serialize)]
 pub(super) struct RequestData<'a> {
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -23,6 +25,8 @@ pub(super) struct RequestData<'a> {
     request: Option<ArrowLine<'a>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     quiet: Option<QuietData<'a>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    flow: Option<FlowData<'a>>,
 }
 
 impl<'a> RequestData<'a> {
@@ -31,11 +35,12 @@ impl<'a> RequestData<'a> {
             rows: placed.rows.iter().map(RowData::of).collect(),
             request: placed.request.as_ref().map(ArrowLine::of),
             quiet: placed.quiet.as_ref().map(QuietData::of),
+            flow: placed.flow.as_ref().map(FlowData::of),
         }
     }
 }
 
-/// The keys of a box: `look`, `name` and `text`.
+/// The keys of a box: `look`, `name`, `text`, `kind` and `aside`.
 #[derive(Serialize)]
 pub(super) struct ItemData<'a> {
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -44,6 +49,10 @@ pub(super) struct ItemData<'a> {
     name: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
     text: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    kind: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    aside: Option<&'a str>,
 }
 
 impl<'a> ItemData<'a> {
@@ -52,7 +61,21 @@ impl<'a> ItemData<'a> {
             look: item.look.map(ikarita_core::Look::as_str),
             name: item.name.as_deref(),
             text: item.text.as_deref(),
+            kind: item.kind.as_deref(),
+            aside: item.aside.as_deref(),
         }
+    }
+
+    /// Without the name of an open folder that is the end of its path.
+    pub(super) fn in_snapshot(item: &'a BoxPlace) -> Self {
+        let mut data = Self::of(item);
+        let key = item.part.as_str();
+        let last = key.rsplit([':', '/']).next().unwrap_or(key);
+        let is_frame = item.look == Some(ikarita_core::Look::Frame);
+        if is_frame && data.name.and_then(|name| name.strip_suffix('/')) == Some(last) {
+            data.name = None;
+        }
+        data
     }
 }
 
@@ -151,6 +174,36 @@ impl<'a> QuietData<'a> {
                     }
                 })
                 .collect(),
+        }
+    }
+}
+
+/// `{ shared: [{ path, arrows, word }], captions, summary }` (33c).
+#[derive(Serialize)]
+struct FlowData<'a> {
+    shared: Vec<SharedLine<'a>>,
+    captions: Vec<WordData<'a>>,
+    summary: &'a str,
+}
+
+#[derive(Serialize)]
+struct SharedLine<'a> {
+    path: &'a str,
+    arrows: Vec<ArrowData>,
+    word: WordData<'a>,
+}
+
+impl<'a> FlowData<'a> {
+    fn of(flow: &'a FlowPlaces) -> Self {
+        let shared = flow.shared.iter().map(|line| SharedLine {
+            path: &line.path,
+            arrows: line.arrows.iter().map(ArrowData::of).collect(),
+            word: WordData::of(&line.word),
+        });
+        FlowData {
+            shared: shared.collect(),
+            captions: flow.captions.iter().map(WordData::of).collect(),
+            summary: &flow.summary,
         }
     }
 }

@@ -6,14 +6,16 @@
 
 mod frame;
 mod now;
+mod number;
 mod request;
 
-use serde::{Serialize, Serializer};
+use serde::Serialize;
 
-use ikarita_core::{Arrow, BoxPlace, Decimal, LevelPlaces, LinePlace, PathPlace};
+use ikarita_core::{Arrow, BoxPlace, LevelPlaces, LinePlace, PathPlace};
 use ikarita_model::StableName;
 
 use frame::{FrameData, HeadData};
+pub use number::Number;
 use request::{ItemData, RequestData, WordData, is_false};
 
 /// The text of `expected/places.json` (03b): `{ "now": [...], "compared":
@@ -118,12 +120,12 @@ impl<'a> SnapshotPlaces<'a> {
             path: placed.path.iter().map(SnapshotPath::of).collect(),
             contains: placed.contains.as_deref(),
             boxes: placed.boxes.iter().map(SnapshotBox::of).collect(),
-            lines: placed.lines.iter().map(LineData::of).collect(),
+            lines: placed.lines.iter().map(LineData::in_snapshot).collect(),
             request: RequestData::of(placed),
             now: placed.now.as_deref().map(|now| {
                 // In the picture of a request, a removed box moves the
                 // others in both directions: all its places are here.
-                if now.boxes.iter().any(|item| item.look.is_some()) {
+                if now.request.is_some() || has_other_frame(placed, now) {
                     NowData::Whole(Box::new(SnapshotPlaces::of(now)))
                 } else {
                     NowData::Short(now::SnapshotNow::of(placed, now))
@@ -131,6 +133,17 @@ impl<'a> SnapshotPlaces<'a> {
             }),
         }
     }
+}
+
+/// True when an open folder has another size in the places of now: the short
+/// form has only the y of a box.
+fn has_other_frame(placed: &LevelPlaces, now: &LevelPlaces) -> bool {
+    let frames = now.boxes.iter().filter(|item| item.look.is_some());
+    let size = |item: &BoxPlace| (item.x, item.width, item.height);
+    frames.into_iter().any(|item| {
+        let old = placed.boxes.iter().find(|own| own.part == item.part);
+        old.map(size) != Some(size(item))
+    })
 }
 
 /// The places of now in a snapshot.
@@ -162,15 +175,18 @@ impl<'a> SnapshotPath<'a> {
     }
 }
 
-/// A box in a snapshot: `BoxData` without `row`.
+/// A box in a snapshot: `BoxData` without `row`. `removed` and `changeOnly`
+/// are there only when they are true, and an open folder leaves out the name
+/// that the page has from its path: the page of `example-fleet` stays under
+/// its limit.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct SnapshotBox<'a> {
     part: &'a StableName,
     band: &'static str,
+    #[serde(skip_serializing_if = "is_false")]
     removed: bool,
-    /// Only there when it is true (D850).
-    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    #[serde(skip_serializing_if = "is_false")]
     change_only: bool,
     x: Number,
     y: Number,
@@ -191,24 +207,7 @@ impl<'a> SnapshotBox<'a> {
             y: Number(item.y),
             width: Number(item.width),
             height: Number(item.height),
-            item: ItemData::of(item),
-        }
-    }
-}
-
-/// A number in the text form of 08b: an integer when it has no tenths,
-/// else a number with one decimal. serde_json writes the shortest text
-/// that gives the same floating-point number, which for r / 10 is the
-/// text of 08b; a test checks it.
-#[derive(Clone, Copy)]
-pub struct Number(pub Decimal);
-
-impl Serialize for Number {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        if self.0.is_whole() {
-            serializer.serialize_i64(self.0.tenths() / 10)
-        } else {
-            serializer.serialize_f64(self.0.value())
+            item: ItemData::in_snapshot(item),
         }
     }
 }
@@ -275,7 +274,9 @@ impl<'a> BoxData<'a> {
 struct LineData<'a> {
     from: &'a StableName,
     to: &'a StableName,
-    removed: bool,
+    /// In a snapshot only when it is true.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    removed: Option<bool>,
     path: &'a str,
     arrow: ArrowData,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -296,11 +297,18 @@ impl<'a> LineData<'a> {
         LineData {
             from: &line.from,
             to: &line.to,
-            removed: line.removed,
+            removed: Some(line.removed),
             path: &line.path,
             arrow: ArrowData::of(&line.arrow),
             word: line.word.as_ref().map(WordData::of),
             quiet: line.quiet,
+        }
+    }
+
+    fn in_snapshot(line: &'a LinePlace) -> Self {
+        LineData {
+            removed: line.removed.then_some(true),
+            ..Self::of(line)
         }
     }
 }
@@ -311,22 +319,6 @@ impl ArrowData {
             x: Number(arrow.x),
             y: Number(arrow.y),
             direction: arrow.direction.as_str(),
-        }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use ikarita_core::Decimal;
-
-    use super::Number;
-
-    #[test]
-    fn each_number_has_the_text_form_of_08b_in_json() {
-        for tenths in -200_000..=200_000 {
-            let value = Decimal::from_tenths(tenths);
-            let json = serde_json::to_string(&Number(value)).expect("a number serializes");
-            assert_eq!(json, value.to_string());
         }
     }
 }

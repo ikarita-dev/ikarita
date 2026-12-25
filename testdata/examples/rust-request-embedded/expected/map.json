@@ -1,0 +1,564 @@
+{
+  "format": 9,
+  "parts": [
+    {
+      "name": "crate:notice-board",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "notice-board",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "A board of notices that answers in one program with its files.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A board of notices that answers in one program with its files.",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "askama",
+        "axum",
+        "rusqlite"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/main.rs",
+        "templates/board.html"
+      ]
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "rusqlite ^0.32 in Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Cargo.toml",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Node.js program",
+      "label": "notice-board-assets",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json"
+      ]
+    },
+    {
+      "name": "js-file:assets/source/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-folder:assets/source",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/source/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "assets/source/app.js"
+      ]
+    },
+    {
+      "name": "js-folder:assets",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "assets",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/source/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:assets/source",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "source",
+      "parent": "js-folder:assets",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/source/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:notice-board::assets",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "assets",
+      "parent": "crate:notice-board",
+      "outputs": [],
+      "description": {
+        "summary": "The files for the browser, written by a program that builds them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The files for the browser, written by a program that builds them.",
+          "place": {
+            "path": "src/assets.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/assets.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/assets.rs"
+      ]
+    },
+    {
+      "name": "module:notice-board::mail",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "mail",
+      "parent": "crate:notice-board",
+      "outputs": [],
+      "description": {
+        "summary": "Tells a person by e-mail that a notice has an answer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Tells a person by e-mail that a notice has an answer.",
+          "place": {
+            "path": "src/mail.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/mail.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/mail.rs"
+      ]
+    },
+    {
+      "name": "module:notice-board::pages",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "pages",
+      "parent": "crate:notice-board",
+      "outputs": [],
+      "description": {
+        "summary": "The page of the notices.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The page of the notices.",
+          "place": {
+            "path": "src/pages/mod.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/pages/mod.rs",
+            "line": 25
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /notices/{id}/answers",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/pages/mod.rs",
+            "line": 26
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "board.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "src/pages/mod.rs",
+            "line": 12
+          }
+        }
+      ],
+      "code": {
+        "path": "src/pages/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/mod.rs"
+      ]
+    },
+    {
+      "name": "service:smtp",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "e-mail server",
+      "label": "SMTP",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "lettre ^0.11 in Cargo.toml"
+        },
+        {
+          "name": "variable",
+          "value": "SMTP_HOST"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Cargo.toml",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:assets/static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "crate:notice-board",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css, 1 .woff2"
+        },
+        {
+          "name": "folders",
+          "value": "fonts"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "assets/static/board.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "assets/static/board.css",
+        "assets/static/fonts/board.woff2"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:notice-board",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 11
+          },
+          "name": "rusqlite"
+        }
+      ]
+    },
+    {
+      "from": "crate:notice-board",
+      "to": "service:smtp",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 10
+          },
+          "name": "lettre"
+        }
+      ]
+    },
+    {
+      "from": "module:notice-board::assets",
+      "to": "static-folder:assets/static",
+      "exact": true,
+      "found": [
+        {
+          "fact": "served-folder",
+          "place": {
+            "path": "src/assets.rs",
+            "line": 18
+          },
+          "name": "assets/static"
+        },
+        {
+          "fact": "reads-folder",
+          "place": {
+            "path": "src/assets.rs",
+            "line": 18
+          },
+          "name": "static"
+        }
+      ]
+    },
+    {
+      "from": "module:notice-board::mail",
+      "to": "service:smtp",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/mail.rs",
+            "line": 3
+          },
+          "name": "lettre"
+        }
+      ]
+    },
+    {
+      "from": "module:notice-board::pages",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/pages/mod.rs",
+            "line": 7
+          },
+          "name": "rusqlite"
+        }
+      ]
+    },
+    {
+      "from": "module:notice-board::pages",
+      "to": "module:notice-board::assets",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/pages/mod.rs",
+            "line": 19
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:notice-board::pages",
+      "to": "module:notice-board::mail",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/pages/mod.rs",
+            "line": 41
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .route_service and .nest_service",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "checks that a layer does before an Axum handler",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "folders that the code serves and that hold code of the map",
+      "place": {
+        "path": "src/assets.rs",
+        "line": 13
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "generated",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

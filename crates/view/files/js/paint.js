@@ -40,6 +40,9 @@ function countBox(box, words) {
   }
   else box.querySelector('.mark-word').after(node);
   box.classList.add('counted');
+  // In the place of the number of URLs, beside the button and `for ...`.
+  const line = node.closest('.flow .l1');
+  if (line && line.scrollWidth > line.clientWidth) node.textContent = plural(parseInt(words, 10), 'route', 'routes');
   sayBox(box, `${box.getAttribute('aria-label').slice(box.dataset.label.length)}, ${words}`);
 }
 
@@ -51,7 +54,7 @@ function markBox(box, mark) {
   // A path box, an open folder and a small box show the sign of the mark
   // (20b, D789): the name needs the room. The frame takes its colour.
   const path = box.classList.contains('path-box');
-  word.textContent = path || mark.quiet || box.matches('.item:not(.quiet-box)') ? mark.word[0] : mark.word;
+  word.textContent = path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word;
   word.dataset.word = mark.word;
   if (path) box.ownerSVGElement.querySelector('.frame').classList.add('marked', ...mark.classes);
   word.hidden = false;

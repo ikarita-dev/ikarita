@@ -28,6 +28,10 @@ None.
 
 - [module `shop-core::pricing`](pricing.md) · approximate · `use` line · [`crates/shop-core/src/pricing.rs:3`](../../../../crates/shop-core/src/pricing.rs#L3)
 
+## Addresses to check
+
+- `/orders`, `/orders/{id}`, `/products`
+
 ## Neighbours
 
 ```mermaid

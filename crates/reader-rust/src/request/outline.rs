@@ -14,7 +14,7 @@ mod macros;
 mod text;
 
 pub(crate) use items::outline;
-pub(crate) use text::{Text, TextPart, is_sql};
+pub(crate) use text::{Text, TextPart};
 
 /// The most steps of the functions of one file. The largest real file of
 /// a followed crate that was measured has less than a tenth of them.

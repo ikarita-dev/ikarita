@@ -9,6 +9,7 @@ use crate::doc::{Comment, FileDoc, file_doc};
 use crate::env::GoVariable;
 use crate::folders::GoFolders;
 use crate::literal::string_value;
+use crate::request::{Outline, outline};
 
 /// What the reader takes from a Go file that parses.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -27,6 +28,8 @@ pub(crate) struct GoFile {
     pub host_dynamic: Option<u32>,
     /// The folders that the code reads or serves (28a).
     pub folders: GoFolders,
+    /// The functions and their calls, for the path of a request (33e).
+    pub outline: Outline,
 }
 
 /// One `import_spec`: the value of its path (`None` when the literal has
@@ -133,6 +136,7 @@ fn facts_of(tree: &Tree, source: &str) -> Option<GoFile> {
         addresses,
         host_dynamic,
         folders: crate::folders::folders(tree, source, &imports),
+        outline: outline(tree, source),
         imports,
         doc: file_doc(&comments, line_of(clause.start_position().row)),
         variables: crate::env::variables(tree, source),

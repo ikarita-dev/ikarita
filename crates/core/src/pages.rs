@@ -107,6 +107,8 @@ pub(crate) struct Pages<'a> {
     reach: &'a Reach,
     /// The label of each route, by its number in `reach`.
     routes: Vec<&'a str>,
+    /// The files of `reach` that are in no part, for each App.
+    loose: HashMap<&'a StableName, Vec<&'a str>>,
     parts: HashMap<&'a StableName, &'a Part>,
     paths: PagePaths<'a>,
     /// The parts directly inside each part, by stable name.
@@ -181,6 +183,7 @@ impl<'a> Pages<'a> {
             map,
             reach,
             routes: routes(map).map(|(_, label)| label).collect(),
+            loose: to_check::loose(map, reach),
             parts,
             paths,
             children,

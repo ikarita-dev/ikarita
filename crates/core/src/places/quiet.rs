@@ -24,6 +24,8 @@ const MOST_REASON: i32 = 156;
 const SIDES: i32 = 46;
 const NAME: i32 = 74;
 const REASON: i32 = 66;
+/// The start of the reason of a folder that is only a folder of the open App.
+pub(crate) const PART_OF: &str = "part of the ";
 
 /// The places of the quiet boxes: they have one size.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -38,17 +40,24 @@ pub struct QuietPlace {
     pub path: String,
     pub x: Decimal,
     pub y: Decimal,
-    /// What is in the folder, when its row of the list has no reason (D773).
+    /// The words of the box, when the row of the list has no reason (D773) or
+    /// has more words than the box has room for (D874).
     pub inside: Option<String>,
 }
 
 impl QuietPlace {
-    pub(crate) fn new(folder: &TopFolder, x: Decimal, y: Decimal) -> Self {
+    pub(crate) fn new(folder: &TopFolder, x: Decimal, y: Decimal, width: Decimal) -> Self {
+        let first = folder.text.split_once(", ").map(|(first, _)| first);
+        let needed = f64::from(wide(&folder.text, REASON) + SIDES);
+        let first = first.filter(|_| needed > width.value());
         QuietPlace {
             path: folder.path.clone(),
             x,
             y,
-            inside: folder.is_counted.then(|| folder.text.clone()),
+            inside: match first {
+                Some(first) => Some(first.to_owned()),
+                None => folder.is_counted.then(|| folder.text.clone()),
+            },
         }
     }
 }
@@ -63,15 +72,21 @@ pub(crate) struct Block {
     pub height: i32,
 }
 
+fn wide(text: &str, step: i32) -> i32 {
+    let count = i32::try_from(text.chars().count()).unwrap_or(i32::MAX);
+    (count.min(100) * step + 9) / 10
+}
+
 /// The width that a quiet box with this name and this text needs.
 pub(crate) fn quiet_width(name: &str, text: Option<&str>) -> i32 {
-    let wide = |text: &str, step: i32| {
-        let count = i32::try_from(text.chars().count()).unwrap_or(i32::MAX);
-        (count.min(100) * step + 9) / 10
+    // `part of the Go module` is never cut (D874).
+    let most = match text {
+        Some(text) if text.starts_with(PART_OF) => MOST,
+        _ => MOST_REASON,
     };
     let text = text.map_or(0, |text| wide(text, REASON));
     (wide(name, NAME) + SIDES)
-        .max((text + SIDES).min(MOST_REASON))
+        .max((text + SIDES).min(most))
         .clamp(LEAST, MOST)
 }
 
@@ -177,8 +192,9 @@ fn add(placed: &mut LevelPlaces, picture: &LevelPicture, block: &Block) {
         return;
     };
     let right = frame.x.value() + frame.width.value();
+    let width = Decimal::of(f64::from(block.box_width));
     placed.quiet = Some(QuietPlaces {
-        width: Decimal::of(f64::from(block.box_width)),
+        width,
         boxes: picture
             .quiet
             .iter()
@@ -186,7 +202,7 @@ fn add(placed: &mut LevelPlaces, picture: &LevelPicture, block: &Block) {
             .map(|(number, folder)| {
                 let (x, y) = block.at(number);
                 let (x, y) = (right + f64::from(x), frame.y.value() + f64::from(y));
-                QuietPlace::new(folder, Decimal::of(x), Decimal::of(y))
+                QuietPlace::new(folder, Decimal::of(x), Decimal::of(y), width)
             })
             .collect(),
     });

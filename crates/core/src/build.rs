@@ -14,6 +14,7 @@ use crate::content::{PartContent, contents};
 use crate::describe::description;
 use crate::error::CoreError;
 use crate::files::owned_files;
+use crate::flow::{Flow, flows};
 use crate::folder_parts;
 use crate::hosted::join_hosted;
 use crate::join::joined_uses;
@@ -41,6 +42,8 @@ pub struct CoreMap {
     pub tree: TreeFacts,
     /// The routes that reach each file (33b); never in the map data.
     pub reach: Reach,
+    /// The Apps whose picture has the columns of 33c; never in the map data.
+    pub flows: Vec<Flow>,
     /// The manifests that a reader read with no answer of the command of
     /// the language (05a); never in the map data.
     pub from_files: Vec<FromFiles>,
@@ -139,11 +142,13 @@ pub fn build_map(
         message: format!("the map data breaks a rule of the model: {problem}"),
     })?;
     let reach = reach::reach(&map, &all);
+    let flows = flows(&map, &all, &listed);
     Ok(CoreMap {
         map,
         contents,
         tree: listed,
         reach,
+        flows,
         from_files: all
             .into_iter()
             .flat_map(|facts| facts.facts.from_files)

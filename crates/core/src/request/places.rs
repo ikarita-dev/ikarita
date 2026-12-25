@@ -15,7 +15,7 @@ const ARROW: i32 = 7;
 /// The radius of a corner.
 const RADIUS: i32 = 8;
 
-pub(super) fn decimal(value: i32) -> Decimal {
+pub(crate) fn decimal(value: i32) -> Decimal {
     Decimal::from_tenths(i64::from(value) * 10)
 }
 
@@ -75,6 +75,8 @@ impl Drawing<'_> {
             look: None,
             name: None,
             text: None,
+            kind: None,
+            aside: None,
         }));
         let looks = &self.request.lines;
         let lines = routed
@@ -152,6 +154,7 @@ impl Drawing<'_> {
                     word: word_place("request", rect),
                 }
             }),
+            flow: None,
             now: None,
         }
     }
@@ -162,7 +165,10 @@ impl Drawing<'_> {
         Some(QuietPlaces {
             width: decimal(first.width),
             boxes: boxes
-                .map(|(folder, rect)| QuietPlace::new(folder, decimal(rect.x), decimal(rect.y)))
+                .map(|(folder, rect)| {
+                    let (x, y) = (decimal(rect.x), decimal(rect.y));
+                    QuietPlace::new(folder, x, y, decimal(rect.width))
+                })
                 .collect(),
         })
     }
@@ -190,11 +196,13 @@ fn box_place(item: &Item, rect: &Rect) -> BoxPlace {
         look: Some(item.look),
         name: Some(item.name.clone()),
         text: item.text.clone(),
+        kind: None,
+        aside: None,
     }
 }
 
 /// The path of a route with round corners, and its arrow head.
-fn path_of(route: &[(i32, i32)]) -> (String, Arrow) {
+pub(crate) fn path_of(route: &[(i32, i32)]) -> (String, Arrow) {
     let ([first, .., before, last] | [first @ before, last]) = route else {
         let zero = decimal(0);
         let arrow = Arrow {

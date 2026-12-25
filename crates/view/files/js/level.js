@@ -45,7 +45,7 @@ function lineGroup(place, line, parts, relations) {
 }
 
 // Not the open folder around the parts (D839).
-const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level') && !(place.look && place.part.startsWith('dir:')));
+const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level') && !(place.look === 'frame' && (level.places.flow || !level.places.request)));
 
 // `<n> inside ›`: the parts of now of its level, or the inside boxes that
 // the change view shows (12b).
@@ -186,19 +186,20 @@ function drawLevel(svg, view, entering) {
       (place.look === 'frame' ? frames : boxes).appendChild(itemGroup(place, part, look));
       continue;
     }
-    const group = part.folder ? folderGroup(place, part, {
+    const group = place.kind ? flowBox(place, part, look) : part.folder ? folderGroup(place, part, {
       ...look,
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
-    }) : boxGroup(place, place.look ? { ...part, label: place.name, line: place.text } : { ...part, label: place.name || part.label, chosen: places.request }, look);
+    }) : boxGroup(place, { ...part, label: place.name || part.label, line: place.text, chosen: !place.look && places.request }, look);
     boxes.appendChild(group);
   }
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
   const words = svgElement('g', { class: 'words' }, [
     places.request && requestNode(places.request),
+    places.flow && [places.flow.shared.map(requestNode), places.flow.captions.map(wordNode)],
     places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
     (places.rows || []).map((row) => {
-      const node = rowNode(row, view.open, parts.get(row.part));
+      const node = rowNode(row, places.flow ? view.unfold : view.open, parts.get(row.part));
       if (row.more) node.firstChild.dataset.part = row.part;
       return node;
     }),
@@ -208,8 +209,9 @@ function drawLevel(svg, view, entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
-  const full = !places.request && lines.childNodes.length > FULL_LINES;
-  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${full ? ' many-lines' : ''}`);
+  const full = lines.childNodes.length > FULL_LINES;
+  const isRequest = places.request || places.flow;
+  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? (isRequest ? ' many-pairs' : ' many-lines') : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 

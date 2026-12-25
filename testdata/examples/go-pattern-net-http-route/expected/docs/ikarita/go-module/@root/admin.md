@@ -20,6 +20,8 @@ x-ikarita-format: "1"
 ## Entry points and pages
 
 - REST `ANY /ping` · [`admin/admin.go:24`](../../../../admin/admin.go#L24)
+- REST `ANY /staff/report` · [`admin/admin.go:25`](../../../../admin/admin.go#L25)
+- REST `ANY /unknown` · [`admin/admin.go:27`](../../../../admin/admin.go#L27)
 - REST `DELETE /orders/{id}` · [`admin/admin.go:23`](../../../../admin/admin.go#L23)
 - REST `POST /orders/{id}/refund` · [`admin/admin.go:21`](../../../../admin/admin.go#L21)
 - REST `get /orders` · [`admin/admin.go:19`](../../../../admin/admin.go#L19)

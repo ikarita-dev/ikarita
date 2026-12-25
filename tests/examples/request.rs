@@ -1,4 +1,4 @@
-//! The path of each request of an example (33d, "The example"): the facts
+//! The path of each request of an example (33d and 33e, "The example"): the facts
 //! of the reader as lines, compared with `expected/request.txt`. A person
 //! or an agent writes this file by hand from the code: no update writes
 //! it.
@@ -10,6 +10,7 @@ use std::path::Path;
 
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{Facts, Reader, Stop, TableAccess, Tree};
+use ikarita_reader_go::GoReader;
 use ikarita_reader_rust::RustReader;
 
 use super::harness::{RepoCopy, difference, snapshot};
@@ -71,8 +72,14 @@ pub fn request_text(facts: &Facts) -> String {
                 Some(member) if *stop != to => {
                     lines[0].insert(format!("code {} {sign}{member}", stop.path));
                 }
-                None if stop.path.ends_with(".html") => {
+                None if [".html", ".templ"]
+                    .iter()
+                    .any(|end| stop.path.ends_with(end)) =>
+                {
                     lines[1].insert(format!("page {sign}{}", stop.path));
+                }
+                None if stop.path.ends_with(".sql") => {
+                    lines[2].insert(format!("query {sign}{}", stop.path));
                 }
                 None => {
                     lines[2].insert(format!("browser {sign}{}", stop.path));
@@ -131,31 +138,60 @@ fn helpers(facts: &Facts) -> BTreeSet<&str> {
     passed.difference(&own).copied().collect()
 }
 
-/// The facts of the Rust reader for a tree.
+/// The facts of a reader for a tree.
 ///
 /// # Errors
 ///
 /// The error of the runner or of the reader, as text.
-fn facts_of(tree: &Tree) -> Result<Facts, String> {
+fn facts_of(reader: &dyn Reader, tree: &Tree) -> Result<Facts, String> {
     let runner = LanguageRunner::new(&tree.root).map_err(|error| format!("{error:?}"))?;
-    RustReader
+    reader
         .read(tree, &runner)
         .map_err(|error| format!("{error:?}"))
 }
 
-#[test]
-fn each_request_of_the_example_reaches_what_a_person_found_in_the_code() {
-    let example =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples/rust-request-library");
+fn check(reader: &dyn Reader, example: &str, ways_in: &[&str]) {
+    let example = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("testdata/examples")
+        .join(example);
     let files = snapshot(&example.join("repo")).expect("the example can be read");
     let copy = RepoCopy::of(&files).expect("the example can be copied");
-    let facts = facts_of(&copy.tree).expect("the reader gives facts");
+    let facts = facts_of(reader, &copy.tree).expect("the reader gives facts");
+    // Each request comes in where the routers are joined.
+    let ways: BTreeSet<&str> = facts.starts.iter().map(|own| own.way_in.as_str()).collect();
+    assert_eq!(ways.into_iter().collect::<Vec<_>>(), ways_in);
     let expected = fs::read_to_string(example.join("expected/request.txt"));
     let expected = expected.expect("the file is there");
     let expected: Vec<&str> = expected.lines().filter(|line| !is_comment(line)).collect();
     let expected = format!("{}\n", expected.join("\n").trim());
     let found = request_text(&facts);
     assert!(found == expected, "{}", difference(&expected, &found));
+}
+
+#[test]
+fn each_request_of_the_rust_example_reaches_what_a_person_found_in_the_code() {
+    check(&RustReader, "rust-request-library", &["src/routes.rs"]);
+}
+
+/// The files for the browser have no fixed address in the page: a function
+/// of the App gives it.
+#[test]
+fn a_page_loads_the_files_that_the_program_holds() {
+    check(&RustReader, "rust-request-embedded", &["src/pages/mod.rs"]);
+}
+
+#[test]
+fn each_request_of_the_go_example_reaches_what_a_person_found_in_the_code() {
+    check(
+        &GoReader,
+        "go-request-workshop",
+        &[
+            "cmd/board/main.go",
+            "cmd/desk/main.go",
+            "cmd/kiosk/main.go",
+            "cmd/status/main.go",
+        ],
+    );
 }
 
 pub fn is_comment(line: &str) -> bool {

@@ -112,14 +112,13 @@ pub(crate) fn reads(all: &[ReaderFacts], files: &[String]) -> Reads {
     if all.iter().all(|facts| facts.facts.reads.is_empty()) {
         return found;
     }
-    // Each folder that holds a file of the tree, and each folder that holds
-    // a code part, or a page of one, at any depth.
+    // Each folder that holds a file of the tree.
     let listed: HashSet<&str> = files.iter().map(String::as_str).collect();
     let mut tree: HashSet<&str> = HashSet::new();
     for path in files {
         add_upward(&mut tree, folder_of(path));
     }
-    let mut code: HashSet<&str> = HashSet::from(["."]);
+    let code = code_folders(all);
     let mut statics: HashMap<&str, &PartFact> = HashMap::new();
     for part in all.iter().flat_map(|facts| &facts.facts.parts) {
         if !part.role.is_code() {
@@ -127,17 +126,6 @@ pub(crate) fn reads(all: &[ReaderFacts], files: &[String]) -> Reads {
         }
         if is_static(part) {
             statics.insert(folder(part), part);
-        }
-        if let Some(folder) = &part.folder {
-            add_upward(&mut code, folder.as_str());
-        }
-        for path in part.own_files.iter().chain([&part.code.path]) {
-            add_upward(&mut code, folder_of(path));
-        }
-        // A template that a part shows is a page of the map, no content
-        // (31f, D658).
-        for page in &part.pages {
-            add_upward(&mut code, folder_of(&page.place.path));
         }
     }
     let mut folders: BTreeSet<&str> = BTreeSet::new();
@@ -177,6 +165,28 @@ pub(crate) fn reads(all: &[ReaderFacts], files: &[String]) -> Reads {
     }
     found.parts = folders.into_iter().filter_map(content_folder).collect();
     found
+}
+
+/// Each folder that holds a code part, or a page of one, at any depth.
+fn code_folders(all: &[ReaderFacts]) -> HashSet<&str> {
+    let mut code: HashSet<&str> = HashSet::from(["."]);
+    for part in all.iter().flat_map(|facts| &facts.facts.parts) {
+        if !part.role.is_code() {
+            continue;
+        }
+        if let Some(folder) = &part.folder {
+            add_upward(&mut code, folder.as_str());
+        }
+        for path in part.own_files.iter().chain([&part.code.path]) {
+            add_upward(&mut code, folder_of(path));
+        }
+        // A template that a part shows is a page of the map, no content
+        // (31f, D658).
+        for page in &part.pages {
+            add_upward(&mut code, folder_of(&page.place.path));
+        }
+    }
+    code
 }
 
 fn add_upward<'a>(set: &mut HashSet<&'a str>, folder: &'a str) {
@@ -254,9 +264,9 @@ pub(crate) fn describe(part: &mut Part, fact: &PartFact) {
 
 /// `92 .mdx, 15 .md, 3 other`: the most frequent extension first, at most
 /// three; `0` for a folder that holds only code parts (D544).
-fn files_value(files: &[String]) -> String {
+pub(crate) fn files_value<T: AsRef<str>>(files: &[T]) -> String {
     let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
-    for file in files {
+    for file in files.iter().map(AsRef::as_ref) {
         let name = file.rsplit('/').next().unwrap_or(file);
         let end = name.rfind('.').filter(|at| *at > 0 && at + 1 < name.len());
         *counts
@@ -281,6 +291,7 @@ fn files_value(files: &[String]) -> String {
     words.join(", ")
 }
 
+mod held;
 mod holders;
 mod served;
 

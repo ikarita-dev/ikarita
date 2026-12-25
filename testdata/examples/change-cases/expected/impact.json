@@ -55,9 +55,18 @@
           {
             "part": "crate:data",
             "mark": "uses-direct"
+          },
+          {
+            "part": "d1:app-db",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "file:crates/app/src/lib.rs",
+            "to": "d1:app-db",
+            "mark": "uses-direct"
+          },
           {
             "from": "module:app::jobs",
             "to": "crate:data",
@@ -75,9 +84,76 @@
         ],
         "lines": [
           {
+            "from": "dir:crates/app/src",
+            "to": "crate:data",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "module:app::jobs",
             "to": "crate:data",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:app-db",
+        "boxes": [
+          {
+            "part": "file:crates/app/src/lib.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates/app/src",
+            "to": "d1:app-db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:crates/app/src/lib.rs",
+            "to": "d1:app-db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:crates/app/src",
+        "boxes": [
+          {
+            "part": "crate:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:app-db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates/app/src",
+            "to": "crate:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates/app/src",
+            "to": "d1:app-db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:crates/app/src/lib.rs",
+        "boxes": [
+          {
+            "part": "d1:app-db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:crates/app/src/lib.rs",
+            "to": "d1:app-db",
+            "mark": "uses-direct"
           }
         ]
       },

@@ -1,6 +1,8 @@
 //! The static folder of a program (28a, D715), from facts made in the test.
 
-use ikarita_model::{Facts, Output, PartFact, PartKind, Place, ReaderId, Role, ServedFact};
+use ikarita_model::{
+    Facts, Output, PartFact, PartKind, Place, ReadFact, ReaderId, Role, ServedFact,
+};
 
 use super::add_served;
 use crate::folder_parts::is_static;
@@ -192,4 +194,51 @@ fn a_folder_in_a_static_folder_is_no_second_one() {
         &["api/main.rs", "static/css/a.css"],
     );
     assert_eq!(made(&found), one("static", "crate:api", ""));
+}
+
+/// The App reads each file by its fixed path, as `include_bytes!` does.
+fn held(paths: &[&str], open: bool, files: &[&str]) -> Vec<PartFact> {
+    let read = |path: &&str| ReadFact {
+        from: name("crate:api"),
+        path: (*path).to_owned(),
+        open,
+        place: Place::line("src/main.rs", 4),
+    };
+    let mut own = app("crate:api", ".");
+    own.own_files = strings(&["src/main.rs"]);
+    let mut all = [ReaderFacts {
+        reader: ReaderId::Rust,
+        facts: Facts {
+            parts: vec![own],
+            reads: paths.iter().map(read).collect(),
+            ..Facts::default()
+        },
+    }];
+    add_served(&mut all, &strings(files));
+    all.into_iter()
+        .flat_map(|facts| facts.facts.parts)
+        .collect()
+}
+
+#[test]
+fn a_script_that_the_code_reads_by_its_path_makes_a_static_folder() {
+    let files = [
+        "assets/app.js",
+        "assets/css/a.css",
+        "src/main.rs",
+        "src/own.js",
+        "words/a.txt",
+    ];
+    let found = held(&["assets/app.js", "assets/css/a.css"], false, &files);
+    assert_eq!(made(&found), one("assets", "crate:api", ""));
+    // A text is for the program, a script beside the code has no folder of
+    // its own, and a path that is not fixed says nothing.
+    for (paths, open) in [
+        (&["words/a.txt"][..], false),
+        (&["src/own.js"][..], false),
+        (&["assets/none.js"][..], false),
+        (&["assets/app.js"][..], true),
+    ] {
+        assert_eq!(made(&held(paths, open, &files)), [], "{paths:?}");
+    }
 }

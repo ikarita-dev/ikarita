@@ -32,7 +32,7 @@ Indirect: 4 more parts, through the parts above.
 - [module `ikarita-model::check`](check.md) · approximate · 1 relation of a part inside · [`crates/model/src/check/part.rs:7`](../../../../crates/model/src/check/part.rs#L7)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:10`](../../../../crates/model/src/map.rs#L10)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 

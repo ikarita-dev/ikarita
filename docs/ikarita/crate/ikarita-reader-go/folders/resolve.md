@@ -22,11 +22,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-go/src/folders/resolve.rs:6`](../../../../../crates/reader-go/src/folders/resolve.rs#L6)
-- [module `ikarita-reader-go::folders::embed`](embed.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/folders/resolve.rs:8`](../../../../../crates/reader-go/src/folders/resolve.rs#L8)
-- [module `ikarita-reader-go::modules`](../modules.md) · approximate · `use` line · [`crates/reader-go/src/folders/resolve.rs:9`](../../../../../crates/reader-go/src/folders/resolve.rs#L9)
-- [module `ikarita-reader-go::package`](../package.md) · approximate · `use` line · [`crates/reader-go/src/folders/resolve.rs:10`](../../../../../crates/reader-go/src/folders/resolve.rs#L10)
-- [module `ikarita-reader-go::paths`](../paths.md) · approximate · `use` line · [`crates/reader-go/src/folders/resolve.rs:11`](../../../../../crates/reader-go/src/folders/resolve.rs#L11)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-go/src/folders/resolve.rs:7`](../../../../../crates/reader-go/src/folders/resolve.rs#L7)
+- [module `ikarita-reader-go::folders::embed`](embed.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/folders/resolve.rs:10`](../../../../../crates/reader-go/src/folders/resolve.rs#L10)
+- [module `ikarita-reader-go::modules`](../modules.md) · approximate · `use` line · [`crates/reader-go/src/folders/resolve.rs:11`](../../../../../crates/reader-go/src/folders/resolve.rs#L11)
+- [module `ikarita-reader-go::package`](../package.md) · approximate · `use` line · [`crates/reader-go/src/folders/resolve.rs:12`](../../../../../crates/reader-go/src/folders/resolve.rs#L12)
+- [module `ikarita-reader-go::paths`](../paths.md) · approximate · `use` line · [`crates/reader-go/src/folders/resolve.rs:13`](../../../../../crates/reader-go/src/folders/resolve.rs#L13)
+- [module `ikarita-reader-go::request`](../request.md) · approximate · `use` line · [`crates/reader-go/src/folders/resolve.rs:14`](../../../../../crates/reader-go/src/folders/resolve.rs#L14)
 
 Indirect: 4 more parts, through the parts above.
 
@@ -36,19 +37,4 @@ None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_go__folders__embed["module embed"]
-  crate__ikarita_reader_go__folders__resolve["module resolve"]:::this
-  crate__ikarita_reader_go__modules["module modules"]:::outside
-  crate__ikarita_reader_go__package["module package"]:::outside
-  crate__ikarita_reader_go__paths["module paths"]:::outside
-  crate__ikarita_reader_go__folders__resolve -.-> crate__ikarita_model
-  crate__ikarita_reader_go__folders__resolve -.-> crate__ikarita_reader_go__folders__embed
-  crate__ikarita_reader_go__folders__resolve -.-> crate__ikarita_reader_go__modules
-  crate__ikarita_reader_go__folders__resolve -.-> crate__ikarita_reader_go__package
-  crate__ikarita_reader_go__folders__resolve -.-> crate__ikarita_reader_go__paths
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

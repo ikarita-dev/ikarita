@@ -23,10 +23,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-rust/src/request/reach.rs:6`](../../../../../crates/reader-rust/src/request/reach.rs#L6)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/reach.rs:6`](../../../../../crates/reader-rust/src/request/reach.rs#L6)
 - [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/reach.rs:8`](../../../../../crates/reader-rust/src/request/reach.rs#L8)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 

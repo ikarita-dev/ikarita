@@ -22,7 +22,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - entry points of frameworks with no pattern
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
@@ -30,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP and Laravel
+- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - which Rust code a cfg condition or a feature turns off
 
 ## Descriptions
@@ -43,7 +42,7 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 8 parts and 6 relations.
+The top of the repository has 9 parts and 7 relations.
 
 ```mermaid
 flowchart TB
@@ -54,12 +53,14 @@ flowchart TB
   js_app__web("Vite website web")
   outside_service__service_posthog[/"analytics service PostHog"/]
   outside_service__service_sendgrid[/"email service SendGrid"/]
+  outside_service__service_smtp[/"e-mail server SMTP"/]
   outside_service__service_stripe[/"payment service Stripe"/]
   crate__api --> crate__shared
   crate__api --> data_store__database_postgresql
   crate__api --> outside_service__service_stripe
   go_module__tools_mailer --> outside_service__service_sendgrid
   js_app__web --> outside_service__service_posthog
+  js_app__web --> outside_service__service_smtp
   js_app__web --> outside_service__service_stripe
 ```
 
@@ -69,7 +70,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [crate `api`](crate/api.md) · library · The API of the shop. · uses 3, used by 0
 - [Go module `tools/mailer`](go-module/tools-mailer.md) · Command mailer sends the mails of the shop. · uses 1, used by 0
-- [Vite website `web`](js-app/web.md) · The shop website. · uses 2, used by 0
+- [Vite website `web`](js-app/web.md) · The shop website. · uses 3, used by 0
 
 ### Row 2
 
@@ -83,4 +84,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [analytics service `PostHog`](outside-service/service-posthog.md) · Analytics service. · uses 0, used by 1
 - [email service `SendGrid`](outside-service/service-sendgrid.md) · Email service. · uses 0, used by 1
+- [e-mail server `SMTP`](outside-service/service-smtp.md) · E-mail server. · uses 0, used by 1
 - [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 2
