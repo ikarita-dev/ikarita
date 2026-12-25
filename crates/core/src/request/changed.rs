@@ -42,12 +42,12 @@ impl<'a> Changed<'a> {
         }
     }
 
-    pub(super) fn part(&self, name: &StableName) -> bool {
+    pub(crate) fn part(&self, name: &StableName) -> bool {
         self.parts.contains(name)
     }
 
     /// The same for a row: a file, or a folder with a final `/`.
-    pub(super) fn path(&self, path: &str) -> bool {
+    pub(crate) fn path(&self, path: &str) -> bool {
         self.files.contains(path)
             || (path.ends_with('/') && self.files.iter().any(|file| file.starts_with(path)))
     }
@@ -55,7 +55,7 @@ impl<'a> Changed<'a> {
 
 /// One item or one row that can be under `+N more`.
 #[derive(Clone, Copy)]
-pub(super) struct Choice {
+pub(crate) struct Choice {
     /// True when it stays before the others: it calls a service, or it has
     /// a note.
     pub first: bool,
@@ -66,7 +66,7 @@ pub(super) struct Choice {
 /// ones it hides. `order` is the order in which they get the room. A hidden
 /// changed one takes the place of the last shown one with no change, so no
 /// other box moves.
-pub(super) fn choose(all: &[Choice], order: &[usize], room: usize) -> (HashSet<usize>, usize) {
+pub(crate) fn choose(all: &[Choice], order: &[usize], room: usize) -> (HashSet<usize>, usize) {
     let (shown, hidden) = order.split_at(room.min(order.len()));
     let mut shown: HashSet<usize> = shown.iter().copied().collect();
     let mut leaves: Vec<usize> = order

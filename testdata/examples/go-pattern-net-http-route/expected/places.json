@@ -47,13 +47,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 624,
+      "width": 636,
       "height": 264,
       "rowCount": 1,
       "frame": {
         "x": 84,
         "y": 60,
-        "width": 516,
+        "width": 528,
         "height": 180,
         "heightNow": 180
       },
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-pattern-net-http-route",
-          "x": 112.6,
+          "x": 118.6,
           "y": 12,
           "width": 219,
           "height": 34
@@ -76,13 +76,13 @@
         {
           "name": "go-module:.",
           "text": "example.com/netroutes",
-          "x": 365.6,
+          "x": 371.6,
           "y": 12,
           "width": 205.8,
           "height": 34
         }
       ],
-      "contains": "M468.5 46V60",
+      "contains": "M474.5 46V60",
       "boxes": [
         {
           "part": "dir:.",
@@ -92,7 +92,7 @@
           "row": 0,
           "x": 96,
           "y": 96,
-          "width": 492,
+          "width": 504,
           "height": 132,
           "look": "frame",
           "name": "Go packages",
@@ -121,7 +121,7 @@
           "row": 0,
           "x": 336,
           "y": 132,
-          "width": 228,
+          "width": 240,
           "height": 59,
           "look": "large",
           "name": "api/",

@@ -4,7 +4,7 @@ title: "ikarita spec — the catalog of known packages"
 description: "The one reviewed catalog that maps a package of npm, crates.io or Go modules to an outside service or a database engine in 0.1.0-alpha.7: where it lives, its format, the match of a package, the rules of review, its tests, how a contributor adds a row, and the first 58 targets with their exact package names. The second of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:28:00+09:00" }
 ---
 
 This file is the second of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -83,6 +83,7 @@ of one repository use the same words:
 | --- | --- |
 | `payment service` | outside |
 | `email service` | outside |
+| `e-mail server` | outside: only `smtp` |
 | `SMS service` | outside |
 | `AI service` | outside |
 | `object storage` | outside |
@@ -136,10 +137,11 @@ request checks them, and the tests check what they can:
 
 1. The package is the official package of the service, or a package that
    only talks to that service or engine. A general HTTP client
-   (`axios`, `reqwest`), an SMTP library (`nodemailer`, `lettre`), an
-   authentication library that the app runs itself (`better-auth`,
-   `next-auth`) and a framework (`ai` of Vercel) have no row: they do not
-   name one service.
+   (`axios`, `reqwest`), an authentication library that the app runs
+   itself (`better-auth`, `next-auth`) and a framework (`ai` of Vercel)
+   have no row: they do not name one service. An SMTP library
+   (`nodemailer`, `lettre`) has a row: it sends e-mails and does nothing
+   else. Its target is `smtp`; the map does not know the host (D846).
 2. The name is exact: the name on the registry, in its case. The pull
    request gives the address of the package on npm, crates.io or
    pkg.go.dev.
@@ -191,6 +193,14 @@ services of `experiment tracking` (32d).
 
 **PHP** (`0.1.0-alpha.20`, D572) added the ecosystem `packagist` with 103
 rows for 84 packages and extensions; the rows are in 31c, "The first rows".
+
+**The SMTP libraries** (D846) added the target `smtp` with 10 rows: `lettre`
+and `mail-send`; `github.com/jordan-wright/email`,
+`github.com/wneessen/go-mail` and `gopkg.in/gomail.v2`; `nodemailer`;
+`phpmailer/phpmailer`; `aiosmtplib`, `fastapi-mail` and `flask-mail`. An app
+that sends e-mails with the standard library of its language (`net/smtp` of
+Go, `smtplib` of Python) or with Action Mailer of Rails has no row: no
+package of a manifest says it.
 
 # The first catalog
 
@@ -294,7 +304,7 @@ itself): crates `sqlx`, `diesel`, `sea-orm`; npm `@prisma/client`.
 
 | Decision | Where in this file |
 | --- | --- |
-| D273 | The review of a row |
+| D273, D846 | The review of a row |
 | D274 | Where it lives; The format; How a contributor adds a row |
 | D275 | The match |
 | D276, D277 | The first catalog |

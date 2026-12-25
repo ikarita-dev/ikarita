@@ -262,7 +262,7 @@
           "kind": "routes"
         },
         {
-          "part": "module:shop-api::auth",
+          "part": "module:shop-api::error",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -272,11 +272,11 @@
           "width": 192,
           "height": 28,
           "look": "small",
-          "name": "auth.rs",
-          "text": "2"
+          "name": "error.rs",
+          "text": "3"
         },
         {
-          "part": "module:shop-api::error",
+          "part": "module:shop-api::state",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -286,8 +286,22 @@
           "width": 192,
           "height": 28,
           "look": "small",
-          "name": "error.rs",
+          "name": "state.rs",
           "text": "3"
+        },
+        {
+          "part": "module:shop-api::auth",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 313,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "auth.rs",
+          "text": "2"
         },
         {
           "part": "file:crates/shop-api/src/lib.rs",
@@ -296,7 +310,7 @@
           "changeOnly": false,
           "row": 0,
           "x": 108,
-          "y": 313,
+          "y": 349,
           "width": 192,
           "height": 28,
           "look": "small",
@@ -310,26 +324,12 @@
           "changeOnly": false,
           "row": 0,
           "x": 108,
-          "y": 349,
+          "y": 385,
           "width": 192,
           "height": 28,
           "look": "small",
           "name": "mcp.rs",
           "text": "no request"
-        },
-        {
-          "part": "module:shop-api::state",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 108,
-          "y": 385,
-          "width": 192,
-          "height": 28,
-          "look": "small",
-          "name": "state.rs",
-          "text": "3"
         },
         {
           "part": "r2:shop-files",
@@ -425,7 +425,7 @@
           "from": "file:crates/shop-api/src/lib.rs",
           "to": "r2:shop-files",
           "removed": false,
-          "path": "M300 327L306 327Q312 327 312 333L312 442Q312 450 304 450L206 450Q198 450 198 458L198 489",
+          "path": "M300 363L306 363Q312 363 312 369L312 442Q312 450 304 450L206 450Q198 450 198 458L198 489",
           "arrow": {
             "x": 198,
             "y": 496,
@@ -437,10 +437,10 @@
           "from": "module:shop-api::auth",
           "to": "module:shop-api::error",
           "removed": false,
-          "path": "M300 255L306 255Q312 255 312 261L312 285Q312 291 306 291L307 291",
+          "path": "M300 327L306 327Q312 327 312 321L312 261Q312 255 306 255L307 255",
           "arrow": {
             "x": 300,
-            "y": 291,
+            "y": 255,
             "direction": "left"
           },
           "quiet": true
@@ -449,10 +449,10 @@
           "from": "module:shop-api::auth",
           "to": "module:shop-api::state",
           "removed": false,
-          "path": "M300 255L306 255Q312 255 312 261L312 393Q312 399 306 399L307 399",
+          "path": "M300 327L306 327Q312 327 312 321L312 297Q312 291 306 291L307 291",
           "arrow": {
             "x": 300,
-            "y": 399,
+            "y": 291,
             "direction": "left"
           },
           "quiet": true
@@ -461,7 +461,7 @@
           "from": "module:shop-api::mcp",
           "to": "crate:shop-core",
           "removed": false,
-          "path": "M300 363L306 363Q312 363 312 369L312 442Q312 450 320 450L412 450Q420 450 420 458L420 489",
+          "path": "M300 399L306 399Q312 399 312 405L312 442Q312 450 320 450L412 450Q420 450 420 458L420 489",
           "arrow": {
             "x": 420,
             "y": 496,
@@ -473,7 +473,19 @@
           "from": "module:shop-api::mcp",
           "to": "module:shop-api::auth",
           "removed": false,
-          "path": "M300 363L306 363Q312 363 312 357L312 261Q312 255 306 255L307 255",
+          "path": "M300 399L306 399Q312 399 312 393L312 333Q312 327 306 327L307 327",
+          "arrow": {
+            "x": 300,
+            "y": 327,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:shop-api::mcp",
+          "to": "module:shop-api::error",
+          "removed": false,
+          "path": "M300 399L306 399Q312 399 312 393L312 261Q312 255 306 255L307 255",
           "arrow": {
             "x": 300,
             "y": 255,
@@ -483,24 +495,12 @@
         },
         {
           "from": "module:shop-api::mcp",
-          "to": "module:shop-api::error",
+          "to": "module:shop-api::state",
           "removed": false,
-          "path": "M300 363L306 363Q312 363 312 357L312 297Q312 291 306 291L307 291",
+          "path": "M300 399L306 399Q312 399 312 393L312 297Q312 291 306 291L307 291",
           "arrow": {
             "x": 300,
             "y": 291,
-            "direction": "left"
-          },
-          "quiet": true
-        },
-        {
-          "from": "module:shop-api::mcp",
-          "to": "module:shop-api::state",
-          "removed": false,
-          "path": "M300 363L306 363Q312 363 312 369L312 393Q312 399 306 399L307 399",
-          "arrow": {
-            "x": 300,
-            "y": 399,
             "direction": "left"
           },
           "quiet": true
@@ -533,6 +533,18 @@
           "from": "module:shop-api::routes",
           "to": "module:shop-api::auth",
           "removed": false,
+          "path": "M300 193L306 193Q312 193 312 199L312 321Q312 327 306 327L307 327",
+          "arrow": {
+            "x": 300,
+            "y": 327,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:shop-api::routes",
+          "to": "module:shop-api::error",
+          "removed": false,
           "path": "M300 193L306 193Q312 193 312 199L312 249Q312 255 306 255L307 255",
           "arrow": {
             "x": 300,
@@ -543,24 +555,12 @@
         },
         {
           "from": "module:shop-api::routes",
-          "to": "module:shop-api::error",
+          "to": "module:shop-api::state",
           "removed": false,
           "path": "M300 193L306 193Q312 193 312 199L312 285Q312 291 306 291L307 291",
           "arrow": {
             "x": 300,
             "y": 291,
-            "direction": "left"
-          },
-          "quiet": true
-        },
-        {
-          "from": "module:shop-api::routes",
-          "to": "module:shop-api::state",
-          "removed": false,
-          "path": "M300 193L306 193Q312 193 312 199L312 393Q312 399 306 399L307 399",
-          "arrow": {
-            "x": 300,
-            "y": 399,
             "direction": "left"
           },
           "quiet": true
@@ -581,7 +581,7 @@
           "from": "module:shop-api::state",
           "to": "crate:shop-store",
           "removed": false,
-          "path": "M300 399L306 399Q312 399 312 405L312 450Q312 450 312 450L312 450Q312 450 312 450L312 594Q312 602 304 602L200 602Q192 602 192 610L192 613",
+          "path": "M300 291L306 291Q312 291 312 297L312 450Q312 450 312 450L312 450Q312 450 312 450L312 594Q312 602 304 602L200 602Q192 602 192 610L192 613",
           "arrow": {
             "x": 192,
             "y": 620,
@@ -1900,7 +1900,7 @@
           "kind": "routes"
         },
         {
-          "part": "module:shop-api::auth",
+          "part": "module:shop-api::error",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -1910,11 +1910,11 @@
           "width": 192,
           "height": 28,
           "look": "small",
-          "name": "auth.rs",
-          "text": "2"
+          "name": "error.rs",
+          "text": "3"
         },
         {
-          "part": "module:shop-api::error",
+          "part": "module:shop-api::state",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -1924,8 +1924,22 @@
           "width": 192,
           "height": 28,
           "look": "small",
-          "name": "error.rs",
+          "name": "state.rs",
           "text": "3"
+        },
+        {
+          "part": "module:shop-api::auth",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 313,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "auth.rs",
+          "text": "2"
         },
         {
           "part": "file:crates/shop-api/src/lib.rs",
@@ -1934,7 +1948,7 @@
           "changeOnly": false,
           "row": 0,
           "x": 108,
-          "y": 313,
+          "y": 349,
           "width": 192,
           "height": 28,
           "look": "small",
@@ -1948,26 +1962,12 @@
           "changeOnly": false,
           "row": 0,
           "x": 108,
-          "y": 349,
+          "y": 385,
           "width": 192,
           "height": 28,
           "look": "small",
           "name": "mcp.rs",
           "text": "no request"
-        },
-        {
-          "part": "module:shop-api::state",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 108,
-          "y": 385,
-          "width": 192,
-          "height": 28,
-          "look": "small",
-          "name": "state.rs",
-          "text": "3"
         },
         {
           "part": "r2:shop-files",
@@ -2063,7 +2063,7 @@
           "from": "file:crates/shop-api/src/lib.rs",
           "to": "r2:shop-files",
           "removed": false,
-          "path": "M300 327L306 327Q312 327 312 333L312 442Q312 450 304 450L206 450Q198 450 198 458L198 489",
+          "path": "M300 363L306 363Q312 363 312 369L312 442Q312 450 304 450L206 450Q198 450 198 458L198 489",
           "arrow": {
             "x": 198,
             "y": 496,
@@ -2075,10 +2075,10 @@
           "from": "module:shop-api::auth",
           "to": "module:shop-api::error",
           "removed": false,
-          "path": "M300 255L306 255Q312 255 312 261L312 285Q312 291 306 291L307 291",
+          "path": "M300 327L306 327Q312 327 312 321L312 261Q312 255 306 255L307 255",
           "arrow": {
             "x": 300,
-            "y": 291,
+            "y": 255,
             "direction": "left"
           },
           "quiet": true
@@ -2087,10 +2087,10 @@
           "from": "module:shop-api::auth",
           "to": "module:shop-api::state",
           "removed": false,
-          "path": "M300 255L306 255Q312 255 312 261L312 393Q312 399 306 399L307 399",
+          "path": "M300 327L306 327Q312 327 312 321L312 297Q312 291 306 291L307 291",
           "arrow": {
             "x": 300,
-            "y": 399,
+            "y": 291,
             "direction": "left"
           },
           "quiet": true
@@ -2099,7 +2099,7 @@
           "from": "module:shop-api::mcp",
           "to": "crate:shop-core",
           "removed": false,
-          "path": "M300 363L306 363Q312 363 312 369L312 442Q312 450 320 450L412 450Q420 450 420 458L420 489",
+          "path": "M300 399L306 399Q312 399 312 405L312 442Q312 450 320 450L412 450Q420 450 420 458L420 489",
           "arrow": {
             "x": 420,
             "y": 496,
@@ -2111,7 +2111,19 @@
           "from": "module:shop-api::mcp",
           "to": "module:shop-api::auth",
           "removed": false,
-          "path": "M300 363L306 363Q312 363 312 357L312 261Q312 255 306 255L307 255",
+          "path": "M300 399L306 399Q312 399 312 393L312 333Q312 327 306 327L307 327",
+          "arrow": {
+            "x": 300,
+            "y": 327,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:shop-api::mcp",
+          "to": "module:shop-api::error",
+          "removed": false,
+          "path": "M300 399L306 399Q312 399 312 393L312 261Q312 255 306 255L307 255",
           "arrow": {
             "x": 300,
             "y": 255,
@@ -2121,24 +2133,12 @@
         },
         {
           "from": "module:shop-api::mcp",
-          "to": "module:shop-api::error",
+          "to": "module:shop-api::state",
           "removed": false,
-          "path": "M300 363L306 363Q312 363 312 357L312 297Q312 291 306 291L307 291",
+          "path": "M300 399L306 399Q312 399 312 393L312 297Q312 291 306 291L307 291",
           "arrow": {
             "x": 300,
             "y": 291,
-            "direction": "left"
-          },
-          "quiet": true
-        },
-        {
-          "from": "module:shop-api::mcp",
-          "to": "module:shop-api::state",
-          "removed": false,
-          "path": "M300 363L306 363Q312 363 312 369L312 393Q312 399 306 399L307 399",
-          "arrow": {
-            "x": 300,
-            "y": 399,
             "direction": "left"
           },
           "quiet": true
@@ -2171,6 +2171,18 @@
           "from": "module:shop-api::routes",
           "to": "module:shop-api::auth",
           "removed": false,
+          "path": "M300 193L306 193Q312 193 312 199L312 321Q312 327 306 327L307 327",
+          "arrow": {
+            "x": 300,
+            "y": 327,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:shop-api::routes",
+          "to": "module:shop-api::error",
+          "removed": false,
           "path": "M300 193L306 193Q312 193 312 199L312 249Q312 255 306 255L307 255",
           "arrow": {
             "x": 300,
@@ -2181,24 +2193,12 @@
         },
         {
           "from": "module:shop-api::routes",
-          "to": "module:shop-api::error",
+          "to": "module:shop-api::state",
           "removed": false,
           "path": "M300 193L306 193Q312 193 312 199L312 285Q312 291 306 291L307 291",
           "arrow": {
             "x": 300,
             "y": 291,
-            "direction": "left"
-          },
-          "quiet": true
-        },
-        {
-          "from": "module:shop-api::routes",
-          "to": "module:shop-api::state",
-          "removed": false,
-          "path": "M300 193L306 193Q312 193 312 199L312 393Q312 399 306 399L307 399",
-          "arrow": {
-            "x": 300,
-            "y": 399,
             "direction": "left"
           },
           "quiet": true
@@ -2219,7 +2219,7 @@
           "from": "module:shop-api::state",
           "to": "crate:shop-store",
           "removed": false,
-          "path": "M300 399L306 399Q312 399 312 405L312 450Q312 450 312 450L312 450Q312 450 312 450L312 594Q312 602 304 602L200 602Q192 602 192 610L192 613",
+          "path": "M300 291L306 291Q312 291 312 297L312 450Q312 450 312 450L312 450Q312 450 312 450L312 594Q312 602 304 602L200 602Q192 602 192 610L192 613",
           "arrow": {
             "x": 192,
             "y": 620,

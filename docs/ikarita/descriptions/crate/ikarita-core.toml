@@ -1,5 +1,12 @@
 # The descriptions of the parts of ikarita-core. Write them with: ikarita describe
 
+["module:ikarita-core::flow::browser"]
+text = "Finds the folders of scripts, styles and pictures that a request picture shows beside the pages. It gives one box for each folder that the app serves, and never one that holds code of the picture."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T10:38:00+09:00
+commit = "998f1a4732c8f3161d74b0bbddc9154dbb81d07a"
+code = "sha256:da8e240e8df52491"
+
 ["module:ikarita-core::pages::to_check"]
 text = "Writes in the committed map which addresses to check after a change of a template, a controller or a model. A list with more than 16 addresses is one sentence, so a new route does not change many pages."
 by = "claude-code/claude-opus-5-6"

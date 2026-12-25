@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 637,
+      "width": 474,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 576.2,
+        "width": 413.2,
         "height": 342,
         "heightNow": 342
       },
@@ -77,18 +77,7 @@
             "direction": "up"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            443.2,
-            182,
-            "2 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "crate:items-worker",

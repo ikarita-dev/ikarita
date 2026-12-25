@@ -33,7 +33,7 @@ None.
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 88 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 90 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 93 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 32 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 24 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 29 parts inside, 8 related parts outside and 83 relations.
+This part has 29 parts inside, 8 related parts outside and 84 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,13 +65,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::boundary`](ikarita-model/boundary.md) · The reader boundary (03a): what a reader receives (`Tree`), what it gives back (`Facts`), and the trait `Reader`. · uses 13, used by 0
 - [module `ikarita-model::catalog`](ikarita-model/catalog.md) · The catalog of known packages (21b, D273 to D275): the one table that maps a package of npm, crates.io or Go modules, or the host of an address (22b, D303), to an outside service or a database engine. · uses 2, used by 7
 - [module `ikarita-model::code_files`](ikarita-model/code_files.md) · Parses the code files of a reader in its parse child: the limits of a file, the reply for each file, and what a language must give. · uses 4, used by 0
-- [module `ikarita-model::folder_call`](ikarita-model/folder_call.md) · The folders that compiled code reads or serves (28a, "The second release"): from the calls of a Go or a Rust file to the paths that it reads, the folders that it serves, and the entries of a path that the map cannot know. · uses 4, used by 0
 - [module `ikarita-model::json`](ikarita-model/json.md) · The JSON form of the map data, byte by byte (02c): the writer and the reader. · uses 2, used by 0
 - [module `ikarita-model::name`](ikarita-model/name.md) · The one definition of the name of the product (D30, D62, D148). · uses 0, used by 0
+- [module `ikarita-model::page_files`](ikarita-model/page_files.md) · The files that a page asks from its own site (33d, "The templates and the scripts"): the scripts and the styles of a static folder. · uses 3, used by 2
 
 ### Row 2
 
-- [module `ikarita-model::page_files`](ikarita-model/page_files.md) · The files that a page asks from its own site (33d, "The templates and the scripts"): the scripts and the styles of a static folder. · uses 2, used by 2
 - [module `ikarita-model::pattern`](ikarita-model/pattern.md) · The part of the boundary of a pattern (03c) that does not depend on the syntax tree of a reader: what a pattern gives, one item that it finds, and the budget that keeps its work linear on hostile input. · uses 2, used by 0
 - [module `ikarita-model::route`](ikarita-model/route.md) · The match of a path with a route (22c, "The match of a path"): segment by segment, with the dynamic and the catch-all segments of the frameworks, and an open path whose end is not known. · uses 0, used by 0
 - [module `ikarita-model::sql`](ikarita-model/sql.md) · The tables of an SQL text (33d, "The tables"): the names that a statement reads and writes, and the tables that `CREATE TABLE` makes. · uses 1, used by 2
@@ -79,6 +78,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
+- [module `ikarita-model::folder_call`](ikarita-model/folder_call.md) · The folders that compiled code reads or serves (28a, "The second release"): from the calls of a Go or a Rust file to the paths that it reads, the folders that it serves, and the entries of a path that the map cannot know. · uses 4, used by 1
 - [module `ikarita-model::table_use`](ikarita-model/table_use.md) · The use of a table by the code (33d, "The data"): which function reads or writes which table, for the data of a request. · uses 2, used by 1
 
 ### Row 4

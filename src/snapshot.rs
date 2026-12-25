@@ -22,9 +22,9 @@ use crate::reach_json::{ReachData, not_followed_data, reach_data};
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 13 since it holds the routes
-/// that reach each file (33b, D786).
-pub const SNAPSHOT: u32 = 13;
+/// The version of the snapshot document (14a): 14 since it holds the picture
+/// of a request with `src/` open (33c, D849).
+pub const SNAPSHOT: u32 = 14;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

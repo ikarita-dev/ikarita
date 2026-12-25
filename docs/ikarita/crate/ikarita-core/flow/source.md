@@ -30,28 +30,13 @@ None.
 - [module `ikarita-core::flow::asks`](asks.md) · approximate · `use` line · [`crates/core/src/flow/asks.rs:9`](../../../../../crates/core/src/flow/asks.rs#L9)
 - [module `ikarita-core::flow::boxes`](boxes.md) · approximate · `use` line · [`crates/core/src/flow/boxes.rs:9`](../../../../../crates/core/src/flow/boxes.rs#L9)
 - [module `ikarita-core::flow::ends`](ends.md) · approximate · `use` line · [`crates/core/src/flow/ends.rs:9`](../../../../../crates/core/src/flow/ends.rs#L9)
-- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:13`](../../../../../crates/core/src/flow/facts.rs#L13)
+- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:17`](../../../../../crates/core/src/flow/facts.rs#L17)
 - [module `ikarita-core::flow::module`](module.md) · approximate · `use` line · [`crates/core/src/flow/module.rs:12`](../../../../../crates/core/src/flow/module.rs#L12)
+- [module `ikarita-core::flow::more`](more.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:9`](../../../../../crates/core/src/flow/more.rs#L9)
+- [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/texts.rs:5`](../../../../../crates/core/src/flow/texts.rs#L5)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__flow__asks["module asks"]
-  crate__ikarita_core__flow__boxes["module boxes"]
-  crate__ikarita_core__flow__ends["module ends"]
-  crate__ikarita_core__flow__facts["module facts"]
-  crate__ikarita_core__flow__module["module module"]
-  crate__ikarita_core__flow__source["module source"]:::this
-  crate__ikarita_core__flow__asks -.-> crate__ikarita_core__flow__source
-  crate__ikarita_core__flow__boxes -.-> crate__ikarita_core__flow__source
-  crate__ikarita_core__flow__ends -.-> crate__ikarita_core__flow__source
-  crate__ikarita_core__flow__facts -.-> crate__ikarita_core__flow__source
-  crate__ikarita_core__flow__module -.-> crate__ikarita_core__flow__source
-  crate__ikarita_core__flow__source -.-> crate__ikarita_model
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

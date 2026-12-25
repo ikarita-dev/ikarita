@@ -141,7 +141,7 @@
           "text": "3"
         },
         {
-          "part": "go-package:internal/models",
+          "part": "go-package:internal/notify",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -151,11 +151,11 @@
           "width": 192,
           "height": 28,
           "look": "small",
-          "name": "internal/models/",
-          "text": "1"
+          "name": "internal/notify/",
+          "text": "2"
         },
         {
-          "part": "go-package:internal/notify",
+          "part": "go-package:internal/models",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -165,8 +165,8 @@
           "width": 192,
           "height": 28,
           "look": "small",
-          "name": "internal/notify/",
-          "text": "2"
+          "name": "internal/models/",
+          "text": "1"
         },
         {
           "part": "go-package:internal/pages",
@@ -299,7 +299,7 @@
           "width": 192,
           "height": 59,
           "look": "large",
-          "name": "static/",
+          "name": "web/static/",
           "text": "1 .css, 1 .js",
           "kind": "static folder"
         }
@@ -461,10 +461,10 @@
           "from": "go-package:cmd/kiosk",
           "to": "go-package:internal/models",
           "removed": false,
-          "path": "M336 275L330 275Q324 275 324 281L324 298Q324 306 316 306L307 306",
+          "path": "M336 275L330 275Q324 275 324 281L324 334Q324 342 316 342L307 342",
           "arrow": {
             "x": 300,
-            "y": 306,
+            "y": 342,
             "direction": "left"
           },
           "quiet": true
@@ -485,10 +485,10 @@
           "from": "go-package:cmd/status",
           "to": "go-package:internal/notify",
           "removed": false,
-          "path": "M336 342L324 342Q324 342 324 342L324 342Q324 342 324 342L307 342",
+          "path": "M336 342L330 342Q324 342 324 336L324 314Q324 306 316 306L307 306",
           "arrow": {
             "x": 300,
-            "y": 342,
+            "y": 306,
             "direction": "left"
           },
           "quiet": true
@@ -509,10 +509,10 @@
           "from": "go-package:internal/stock",
           "to": "go-package:internal/notify",
           "removed": false,
-          "path": "M636 179L626 179Q618 179 618 187L618 430Q618 438 610 438L332 438Q324 438 324 430L324 350Q324 342 316 342L307 342",
+          "path": "M636 179L626 179Q618 179 618 187L618 430Q618 438 610 438L332 438Q324 438 324 430L324 314Q324 306 316 306L307 306",
           "arrow": {
             "x": 300,
-            "y": 342,
+            "y": 306,
             "direction": "left"
           },
           "quiet": true

@@ -140,3 +140,27 @@ fn a_folder_at_the_top_has_a_quiet_box_when_most_of_it_is_in_no_box() {
     let pages = flow.pages.as_ref().expect("the pages");
     assert_eq!((pages.name.as_str(), pages.rows.len()), ("web/", 1));
 }
+
+/// The files of `other files` have no folder of their own, so the view
+/// Change finds the box by the file.
+#[test]
+fn a_changed_file_beside_the_manifest_keeps_its_box_in_a_long_list() {
+    let made = made();
+    let mut flow = made.flows[0].clone();
+    let helper = own(&flow, "internal/clock/").clone();
+    flow.boxes.extend((0..12).map(|at| FlowBox {
+        part: name(&format!("go-package:internal/extra{at:02}")),
+        name: format!("internal/extra{at:02}/"),
+        small: "2".to_owned(),
+        ..helper.clone()
+    }));
+    let hides = |changes: &[PartChange]| {
+        let changed = Changed::of(changes);
+        let (hidden, _) = super::super::more::hidden(&flow, &flow.boxes, Some(&changed));
+        hidden.contains(&name("go-package:."))
+    };
+    assert!(hides(&[]));
+    let mut app = changed_part("go-module:.");
+    app.files = vec!["other.go".to_owned()];
+    assert!(!hides(&[app]));
+}

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::flow::pages"
-description: "The folder of the pages with its rows, and the folder of the files for the browser (33c)."
+description: "The folder of the pages with its rows (33c)."
 x-ikarita-format: "1"
 ---
 
@@ -14,8 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The folder of the pages with its rows, and the folder of the files for the
-> browser (33c).
+> The folder of the pages with its rows (33c).
 
 ## Entry points and pages
 
@@ -23,20 +22,20 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/pages.rs:6`](../../../../../crates/core/src/flow/pages.rs#L6)
-- [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/pages.rs:8`](../../../../../crates/core/src/flow/pages.rs#L8)
-- [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/pages.rs:10`](../../../../../crates/core/src/flow/pages.rs#L10)
+- [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/pages.rs:7`](../../../../../crates/core/src/flow/pages.rs#L7)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/pages.rs:8`](../../../../../crates/core/src/flow/pages.rs#L8)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:12`](../../../../../crates/core/src/flow/facts.rs#L12)
+- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:16`](../../../../../crates/core/src/flow/facts.rs#L16)
 - [module `ikarita-core::flow::module`](module.md) · approximate · `use` line · [`crates/core/src/flow/module.rs:11`](../../../../../crates/core/src/flow/module.rs#L11)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__flow__facts["module facts"]
   crate__ikarita_core__flow__module["module module"]
   crate__ikarita_core__flow__pages["module pages"]:::this
@@ -44,7 +43,6 @@ flowchart TB
   crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__flow__facts -.-> crate__ikarita_core__flow__pages
   crate__ikarita_core__flow__module -.-> crate__ikarita_core__flow__pages
-  crate__ikarita_core__flow__pages -.-> crate__ikarita_model
   crate__ikarita_core__flow__pages -.-> crate__ikarita_core__flow__texts
   crate__ikarita_core__flow__pages -.-> crate__ikarita_core__request
   classDef this stroke-width:3px

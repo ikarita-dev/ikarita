@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:56:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:28:00+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -138,6 +138,11 @@ A method that only its name finds is not followed: a name is no proof (D835).
   (`?v=3`) does not count. An address of another site is no file.
   When the code serves no such path, but one file has the same path, the
   step is approximate.
+- An address that a function gives (`src="{{ asset("app.js") }}"`) passes
+  the one script or style with this name that the code reads by a fixed path
+  (D844). The step is approximate. A call with two texts can be a choice and
+  gives no step.
+- The reader does not follow a function that a template calls.
 
 # The example
 
@@ -153,6 +158,10 @@ text with SQL words, a template with a layout, a part and a script.
 by hand from the code, before the reader runs.** It has one line for each
 route with its handler, its templates, its scripts and its tables, and the
 helpers. A test compares it with the reader.
+
+`testdata/examples/rust-request-embedded` is a small app that holds its
+scripts and styles in the program (`include_bytes!`), keeps its data in
+SQLite and sends e-mails by SMTP.
 
 # The speed
 
@@ -188,7 +197,8 @@ steps are what the code can reach. It names no language:
 - **The column** of a folder or file directly in `src/` comes only from what
   the requests reach in it (D832).
 - **Who asks whom** comes from the steps: from a box to the next box that is
-  no helper, also when the way goes through a helper.
+  no helper, also when the way goes through a helper. A box with tables is
+  asked only by a step that reaches one of its uses of a table.
 - The lines of a picture at rest pass in the free lanes beside the columns.
   So the place of a line needs no search, and the first picture is not
   slower.
@@ -236,6 +246,7 @@ of a request and the quiet boxes".
 | D837 | The tables come from `CREATE TABLE` |
 | D838 | The first libraries |
 | D839 | `src/` is there one time |
+| D844 | The static folder of the files that the program holds |
 
 # Related
 

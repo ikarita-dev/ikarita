@@ -151,6 +151,16 @@ function makeTree(aside, world) {
     focusKey = key;
     render();
   }
+  // The row of a folder with no picture shows what is in it.
+  function unfold(name) {
+    const key = keyOf(name);
+    if (key === null) return;
+    above(name).forEach((item) => expanded.add(item));
+    expanded.add(key);
+    focusKey = key;
+    render();
+    focusRow(rowOf(key));
+  }
   // A click on a row (12d): its part, else its rows; a file with no part
   // gets the focus, which shows its reason, and
   // the local server gives its text (D755, 34a).
@@ -221,5 +231,5 @@ function makeTree(aside, world) {
     if (name !== null) world.light(name, on);
   };
   onHover(tree, pointer);
-  return { show, markFromMap };
+  return { show, markFromMap, unfold };
 }

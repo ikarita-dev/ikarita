@@ -4,7 +4,7 @@ title: "ikarita spec 33e — the path of a request in a Go app"
 description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
 tags: [ikarita, spec, reader, go, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:28:00+09:00" }
 ---
 
 A Go app has a folder for each feature, as a Rust app. So its picture is the
@@ -140,6 +140,11 @@ code is in `internal/`, in `cmd/`, in folders at the top or in the folder of
 7. The code of another App below the folder (a second `go.mod`, a web app in
    `ui/`) is not in the frame.
 8. When only the way in asks for data, the line `asks` starts at the way in.
+9. The small boxes have the rule of 33c: at most 12 rows, the ones with the most
+   users first, then `+N more` (D848). `other files` has no such number, so it
+   can be under `+N more`.
+10. A folder that holds code or pages of the picture is never the box of the
+    static files. Its served folder in it is the box: `web/static/`.
 
 The rule names no language. An App whose own file is not a code file (a
 manifest) and whose reader follows a request gets this frame.
@@ -206,12 +211,14 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 - A route that only a value of the running program chooses is not found.
 - The picture is there only for a module with a route that the reader reads.
   Each other module keeps its folder map.
-- A program that asks many packages has many helpers, so its picture is high,
-  and the page makes it smaller. No box goes away.
+- The columns 2 and 3 keep each box. An app with many packages that answer has
+  a high picture, and the page makes it smaller.
 - **A database that only a build tag adds is not on the map.** The reader
   reads the files that `go` builds with no tag (05a). An app that imports its
   SQLite driver only in a file with `//go:build sqlite` shows its other
   database only. An app that imports three drivers in built files shows three.
+  **Open, for a later step:** such a database must be on the map, with the tag
+  in its words. The lead accepted it; it is not built.
 - An embedded folder with a Go package in it is no static folder (D715): it
   keeps its quiet box.
 - A content folder at the top (`content/`) is a quiet box with no line, as in

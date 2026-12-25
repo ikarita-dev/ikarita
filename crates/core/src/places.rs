@@ -92,11 +92,13 @@ const HOLDER_HEAD: f64 = 38.0;
 const HOLDER_SIDE: f64 = 20.0;
 const HOLDER_BOTTOM: f64 = 16.0;
 /// A box of the path row (20b): 34 high, 24 + 7.8 × n wide for a text of
-/// n characters, n at most 30, and at least 72.
+/// n characters, n at most 60, and at least 72: the name of a Go module is
+/// an address.
 const PATH_HEIGHT: f64 = 34.0;
 const PATH_PAD: f64 = 24.0;
 const PATH_CHAR: f64 = 7.8;
 const PATH_CHARS: usize = 30;
+const PATH_MOST: usize = 60;
 const PATH_LEAST: f64 = 72.0;
 /// The room of the sign of a mark in the last path box of a picture with
 /// an open part (20b, "The path box and the head on the page"; D260).

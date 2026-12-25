@@ -6,7 +6,7 @@ use std::cell::OnceCell;
 use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::{
-    Budget, EntryPoint, Interface, NotLookedFor, PartFact, Place, RouteStart, ServedFact,
+    Budget, EntryPoint, Interface, NotLookedFor, PartFact, Place, ReadFact, RouteStart, ServedFact,
     StableName, StepFact, Stop, TableFact,
 };
 
@@ -87,7 +87,7 @@ pub(crate) fn request_facts(
     codes: &[CrateCode],
     outlines: &HashMap<String, Outline>,
     files: &Files<'_>,
-    served: &[ServedFact],
+    (served, reads): (&[ServedFact], &[ReadFact]),
     mut parts: Parts<'_>,
 ) -> RequestFacts {
     let mut facts = RequestFacts::default();
@@ -140,7 +140,7 @@ pub(crate) fn request_facts(
     }
     let reached = reach(&follower, front, &mut facts);
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();
-    let mut templates = Templates::new(files, served);
+    let mut templates = Templates::new(files, served, reads);
     let mut shown = BTreeSet::new();
     for (function, ty) in reached {
         let source = &index.types[ty];

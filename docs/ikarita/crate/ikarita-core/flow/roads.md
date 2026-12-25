@@ -27,7 +27,7 @@ None.
 - [module `ikarita-core::flow::layout`](layout.md) · approximate · `use` line · [`crates/core/src/flow/roads.rs:8`](../../../../../crates/core/src/flow/roads.rs#L8)
 - [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/roads.rs:9`](../../../../../crates/core/src/flow/roads.rs#L9)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 

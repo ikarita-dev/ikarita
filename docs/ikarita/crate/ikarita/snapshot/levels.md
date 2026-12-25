@@ -18,7 +18,7 @@ The description file:
 
 > Puts the pictures of the map with their places into the data of the page, with the second picture that only the view Change draws.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 2ea6a64.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 2ea6a64. The code changed after this text.
 
 The doc comment:
 

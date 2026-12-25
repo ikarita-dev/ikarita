@@ -61,13 +61,13 @@ fn the_first_catalog_has_its_counts() {
         .iter()
         .filter(|t| t.role == Role::Data)
         .count();
-    assert_eq!((outside, data), (63, 19));
+    assert_eq!((outside, data), (64, 19));
     let none = catalog
         .packages()
         .iter()
         .filter(|p| p.target.is_none())
         .count();
-    assert_eq!((catalog.packages().len(), none), (515, 16));
+    assert_eq!((catalog.packages().len(), none), (525, 16));
     let never = catalog
         .hosts()
         .iter()

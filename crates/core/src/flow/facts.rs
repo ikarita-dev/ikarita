@@ -3,15 +3,19 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{FactKind, Map, Part, Role, RouteStart, StableName, Stop, TableAccess};
+use ikarita_model::{
+    FactKind, Map, Part, Role, RouteStart, StableName, Stop, TableAccess, is_browser_file,
+};
 
 use super::Flow;
 use super::asks::{Graph, asked_for};
 use super::boxes::{Child, boxes};
+use super::browser::for_browser;
 use super::module::{add_users, ending_of, frame_name, held, other_apps, pages_of_module};
-use super::pages::{for_browser, loads, pages};
+use super::outside::sends_mail;
+use super::pages::pages;
 use super::source::{OTHERS, Source, inside, joined};
-use super::texts::{path_of, summary};
+use super::texts::{path_of, store_word, summary, tops};
 use crate::request::app_of;
 use crate::run::ReaderFacts;
 use crate::tree::{Reason, TreeFacts};
@@ -71,6 +75,7 @@ fn flow(
     let reached = graph.reached(handlers.iter().copied());
     let tables = &reader.facts.tables;
     let tables = tables.iter().filter(|table| reached.contains(&table.from));
+    let uses: Vec<&Stop> = tables.clone().map(|table| &table.from).collect();
 
     // 2. The folders and the files of `src/`, or of the module.
     let others = if is_module {
@@ -175,20 +180,36 @@ fn flow(
     }
 
     // 3. The pages and the files for the browser.
-    let browser = map.parts.iter().filter(own).find(|part| {
-        part.is_folder_part()
-            && reader
-                .facts
-                .served
-                .iter()
-                .any(|served| served.to_path == part.name.key())
-    });
-    let in_browser = |path: &str| browser.is_some_and(|part| below(path, part.name.key()));
-    let shown: BTreeSet<&str> = reached
+    let served = |part: &Part| {
+        let mut served = reader.facts.served.iter();
+        part.is_folder_part() && served.any(|served| served.to_path == part.name.key())
+    };
+    let statics: Vec<&Part> = map
+        .parts
         .iter()
-        .map(|stop| stop.path.as_str())
-        .filter(|path| !is_code(path) && !in_browser(path))
+        .filter(|part| own(part) && served(part))
         .collect();
+    let in_static = |path: &str| statics.iter().any(|part| below(path, part.name.key()));
+    let others = reached.iter().map(|stop| stop.path.as_str());
+    let (loaded, shown): (BTreeSet<&str>, BTreeSet<&str>) = others
+        .filter(|path| !is_code(path))
+        .partition(|path| in_static(path) || is_browser_file(path));
+    // The folders that the picture shows with their code.
+    let mut taken: Vec<String> = if is_module {
+        let folders = children.keys().filter_map(|name| name.strip_suffix('/'));
+        folders.map(|name| joined(folder, name)).collect()
+    } else {
+        vec![folder.to_owned()]
+    };
+    let pages = if is_module {
+        let statics = statics.iter().map(|part| part.name.key().to_owned());
+        let boxes: Vec<String> = taken.iter().cloned().chain(statics).collect();
+        pages_of_module(&shown, &files, home, &boxes)
+    } else {
+        pages(&shown, &files, home, folder)
+    };
+    taken.extend(pages.iter().map(|pages| pages.path.clone()));
+    let browsers = for_browser(&loaded, &statics, &files, home, &taken);
     for (from, to) in graph.steps() {
         if shown.contains(to.path.as_str())
             && is_code(&from.path)
@@ -215,7 +236,6 @@ fn flow(
             }
         }
     }
-    let loads = loads(&reached, in_browser);
 
     // 4. Who uses and who asks whom.
     for relation in &map.relations {
@@ -239,9 +259,8 @@ fn flow(
                 && to.role == Role::Outside
                 && let Some(child) = children.get_mut(&from)
             {
-                child
-                    .services
-                    .insert((&to.label, found.fact == FactKind::SendsMail));
+                let mail = found.fact == FactKind::SendsMail || sends_mail(&to.word);
+                child.services.insert((&to.label, mail));
             }
         }
     }
@@ -253,7 +272,7 @@ fn flow(
         .iter()
         .map(|(name, item)| (name.as_str(), item.column))
         .collect();
-    let found = asked_for(graph, &reached, &source, &columns);
+    let found = asked_for(graph, &reached, &uses, &source, &columns);
     let mut asks: BTreeSet<(String, String)> = found.pairs;
     let answers = made
         .iter()
@@ -262,15 +281,8 @@ fn flow(
     super::boxes::name_askers(&mut made, &asks);
 
     // 5. The words of the folders at the top.
-    let mut tops: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    for (path, from) in found.outside {
-        if let Some((top, _)) = inside(home, path)
-            .filter(|_| is_code(path))
-            .and_then(|own| own.split_once('/'))
-        {
-            tops.entry(top.to_owned()).or_default().insert(from);
-        }
-    }
+    let outside = found.outside.into_iter().filter(|(path, _)| is_code(path));
+    let tops = tops(outside, home);
     let paths: BTreeSet<&str> = starts.iter().map(|start| path_of(&start.label)).collect();
     let summary = summary(paths.len(), places.len(), all_tables.len(), direct.len());
     let way = made.get_mut(&way_in)?;
@@ -293,27 +305,23 @@ fn flow(
         let name = |path: &&str| StableName::from_text(&format!("file:{path}"));
         homes.extend(others.map(|path| (name(path), item.part.clone())));
     }
-    let (pages, held) = if is_module {
-        let boxes: Vec<String> = made
-            .keys()
-            .filter_map(|name| Some(joined(folder, name.strip_suffix('/')?)))
-            .chain(browser.map(|part| part.name.key().to_owned()))
-            .collect();
-        let pages = pages_of_module(&shown, &files, home, &boxes);
+    // A static folder deeper in the folder of the files for the browser.
+    for browser in &browsers {
+        let held = |part: &&&Part| below(part.name.key(), &browser.path);
+        let held = statics.iter().filter(held);
+        homes.extend(held.map(|part| (part.name.clone(), browser.part.clone())));
+    }
+    let (name, held) = if is_module {
+        taken.extend(browsers.iter().map(|own| own.path.clone()));
         let is_drawn = |path: &str| {
-            let is_page = pages.as_ref().is_some_and(|pages| below(path, &pages.path));
-            is_page || boxes.iter().any(|own| below(path, own)) || code.binary_search(&path).is_ok()
+            taken.iter().any(|own| below(path, own)) || code.binary_search(&path).is_ok()
         };
         let seen = files.iter().copied().filter(|path| !is_left(path));
         let held = held(seen, home, made.keys(), is_drawn);
-        (pages, held)
+        (frame_name(map.parts.iter().filter(own)), held)
     } else {
-        (pages(&shown, &files, home, folder), BTreeSet::new())
-    };
-    let name = if is_module {
-        frame_name(map.parts.iter().filter(own))
-    } else {
-        format!("{}/", folder.rsplit('/').next().unwrap_or_default())
+        let name = folder.rsplit('/').next().unwrap_or_default();
+        (format!("{name}/"), BTreeSet::new())
     };
     Some(Flow {
         app: app.name.clone(),
@@ -332,18 +340,10 @@ fn flow(
             .filter_map(|(a, b)| Some((part_of(a)?, part_of(b)?)))
             .collect(),
         pages,
-        browser: browser.map(|part| for_browser(part, loads)),
-        store_word: match (reads, writes) {
-            (true, true) => Some("reads and writes"),
-            (true, false) => Some("reads"),
-            (false, true) => Some("writes"),
-            (false, false) => None,
-        }
-        .map(str::to_owned),
-        tops: tops
-            .into_iter()
-            .map(|(top, from)| (top, super::texts::for_whom(&from, 28)))
-            .collect(),
+        browsers,
+        tables: all_tables.len(),
+        store_word: store_word(reads, writes).map(str::to_owned),
+        tops,
         summary: summary.join(" · "),
         boxes: made.into_values().collect(),
     })

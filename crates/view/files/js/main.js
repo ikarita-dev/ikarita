@@ -36,13 +36,8 @@ function startMap(data) {
   const removed = new Map((change ? change.removedParts : []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
   const drawn = new Map([...parts, ...removed]);
-  // A level can have its own picture for the view Change (33a).
-  const pictures = new Map(data.levels.map((level) => [level.open ?? '', level]));
-  const pictureIn = (open, view) => {
-    const level = pictures.get(open ?? '');
-    return level && view === 'change' && level.changed ? { open: level.open, ...level.changed } : level;
-  };
-  const levels = { has: (open) => pictures.has(open), get: (open) => pictureIn(open, state.view) };
+  const pictures = makePictures(data.levels);
+  const levels = { has: pictures.has, get: (open) => pictures.of(open, state.view, state.sel) };
   const [stage, svg, legend, note] = ['stage', 'map', 'legend', 'note'].map(byId);
   const legendButton = makeLegendButton(legend, () => showLegendFor());
   const camera = makeCamera(stage, svg, byId('percent'), () => card.room());
@@ -78,7 +73,7 @@ function startMap(data) {
     },
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
       || quietPlaces(levelOf(open).places, models.plain).some((place) => place.part === name)
-      || pictureIn(open, view).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
+      || pictures.of(open, view).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
   };
 
   function showLegendFor() {
@@ -127,6 +122,14 @@ function startMap(data) {
     else if (removed.has(name)) go({ ...state, open: removedPlace(name).open, sel: removedPlace(name).box });
     else go({ ...state, open: parts.get(name).parent, sel: name });
   }
+  // The rest of the helpers, in the picture.
+  function showAll(folder) {
+    pictures.showAll(state.open);
+    drawMap(false);
+    go({ ...state }, { replace: true });
+    fit();
+    focusBox(folder);
+  }
   const levelOne = () => go({ ...state, open: null, sel: null });
 
   const world = {
@@ -152,7 +155,7 @@ function startMap(data) {
     const first = !part.description && isCode(part) && !hasFacts(part);
     for (const { now, levels: all } of [data, sent]) {
       now.parts.find((item) => item.name === name).description = description;
-      for (const { data: level } of all.flatMap((item) => (item.changed ? [item, item.changed] : [item]))) if (first && level.parts.includes(name)) level.facts.noDescription -= 1;
+      for (const { data: level } of all.flatMap(picturesOf)) if (first && level.parts.includes(name)) level.facts.noDescription -= 1;
     }
     part.description = description;
     savedData = JSON.stringify(sent);
@@ -182,10 +185,14 @@ function startMap(data) {
     const level = levelOf(state.open);
     const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.box') : null;
     const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
-    drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go }, entering);
+    drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go,
+      // The rows of the templates, and the ones of the helpers.
+      unfold: (name) => (pictures.opensAll(state.open, name) ? showAll(name) : tree.unfold(name)) }, entering);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
-    // A part that the view does not show is not selected (12f).
-    if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
+    // A part that the view does not show is not selected (12f). A helper
+    // under `+N more` keeps its card (33c).
+    const hidden = level.places.flow && drawn.get(state.sel)?.parent === state.open;
+    if (state.sel !== null && !hidden && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (inChange()) {
       const marks = changeMarks(change, level, parts, levels);
       for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
@@ -227,11 +234,13 @@ function startMap(data) {
     const level = next.open !== state.open || how.first;
     const view = next.view !== state.view;
     const chosen = next.sel !== state.sel;
+    const drawnPlaces = level ? null : levelOf(state.open).places;
     const before = level || view ? motionBefore(svg) : null;
     Object.assign(state, next);
+    const other = !level && !view && levelOf(state.open).places !== drawnPlaces;
     if (level) clicked = how.clicked || null;
     world.read?.(null);
-    if (level || view) drawMap(level && !how.first);
+    if (level || view || other) drawMap(level && !how.first);
     showTabs(state.view);
     impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
     if (state.view === 'impact') {

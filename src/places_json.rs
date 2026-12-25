@@ -6,14 +6,16 @@
 
 mod frame;
 mod now;
+mod number;
 mod request;
 
-use serde::{Serialize, Serializer};
+use serde::Serialize;
 
-use ikarita_core::{Arrow, BoxPlace, Decimal, LevelPlaces, LinePlace, Look, PathPlace};
+use ikarita_core::{Arrow, BoxPlace, LevelPlaces, LinePlace, PathPlace};
 use ikarita_model::StableName;
 
 use frame::{FrameData, HeadData};
+pub use number::Number;
 use request::{ItemData, RequestData, WordData, is_false};
 
 /// The text of `expected/places.json` (03b): `{ "now": [...], "compared":
@@ -118,7 +120,7 @@ impl<'a> SnapshotPlaces<'a> {
             path: placed.path.iter().map(SnapshotPath::of).collect(),
             contains: placed.contains.as_deref(),
             boxes: placed.boxes.iter().map(SnapshotBox::of).collect(),
-            lines: placed.lines.iter().map(LineData::of).collect(),
+            lines: placed.lines.iter().map(LineData::in_snapshot).collect(),
             request: RequestData::of(placed),
             now: placed.now.as_deref().map(|now| {
                 // In the picture of a request, a removed box moves the
@@ -173,18 +175,19 @@ impl<'a> SnapshotPath<'a> {
     }
 }
 
-/// A box in a snapshot: `BoxData` without `row`. An open folder leaves out
-/// `removed`, `changeOnly` and the name that the page has from its path: each
-/// crate has one, and the page of `example-fleet` stays under its limit.
+/// A box in a snapshot: `BoxData` without `row`. `removed` and `changeOnly`
+/// are there only when they are true, and an open folder leaves out the name
+/// that the page has from its path: the page of `example-fleet` stays under
+/// its limit.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct SnapshotBox<'a> {
     part: &'a StableName,
     band: &'static str,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    removed: Option<bool>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    change_only: Option<bool>,
+    #[serde(skip_serializing_if = "is_false")]
+    removed: bool,
+    #[serde(skip_serializing_if = "is_false")]
+    change_only: bool,
     x: Number,
     y: Number,
     width: Number,
@@ -195,35 +198,16 @@ struct SnapshotBox<'a> {
 
 impl<'a> SnapshotBox<'a> {
     fn of(item: &'a BoxPlace) -> Self {
-        let is_frame = item.look == Some(Look::Frame);
-        let own = |value: bool| (value || !is_frame).then_some(value);
         SnapshotBox {
             part: &item.part,
             band: item.band.as_str(),
-            removed: own(item.removed),
-            change_only: own(item.change_only),
+            removed: item.removed,
+            change_only: item.change_only,
             x: Number(item.x),
             y: Number(item.y),
             width: Number(item.width),
             height: Number(item.height),
             item: ItemData::in_snapshot(item),
-        }
-    }
-}
-
-/// A number in the text form of 08b: an integer when it has no tenths,
-/// else a number with one decimal. serde_json writes the shortest text
-/// that gives the same floating-point number, which for r / 10 is the
-/// text of 08b; a test checks it.
-#[derive(Clone, Copy)]
-pub struct Number(pub Decimal);
-
-impl Serialize for Number {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        if self.0.is_whole() {
-            serializer.serialize_i64(self.0.tenths() / 10)
-        } else {
-            serializer.serialize_f64(self.0.value())
         }
     }
 }
@@ -290,7 +274,9 @@ impl<'a> BoxData<'a> {
 struct LineData<'a> {
     from: &'a StableName,
     to: &'a StableName,
-    removed: bool,
+    /// In a snapshot only when it is true.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    removed: Option<bool>,
     path: &'a str,
     arrow: ArrowData,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -311,11 +297,18 @@ impl<'a> LineData<'a> {
         LineData {
             from: &line.from,
             to: &line.to,
-            removed: line.removed,
+            removed: Some(line.removed),
             path: &line.path,
             arrow: ArrowData::of(&line.arrow),
             word: line.word.as_ref().map(WordData::of),
             quiet: line.quiet,
+        }
+    }
+
+    fn in_snapshot(line: &'a LinePlace) -> Self {
+        LineData {
+            removed: line.removed.then_some(true),
+            ..Self::of(line)
         }
     }
 }
@@ -326,22 +319,6 @@ impl ArrowData {
             x: Number(arrow.x),
             y: Number(arrow.y),
             direction: arrow.direction.as_str(),
-        }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use ikarita_core::Decimal;
-
-    use super::Number;
-
-    #[test]
-    fn each_number_has_the_text_form_of_08b_in_json() {
-        for tenths in -200_000..=200_000 {
-            let value = Decimal::from_tenths(tenths);
-            let json = serde_json::to_string(&Number(value)).expect("a number serializes");
-            assert_eq!(json, value.to_string());
         }
     }
 }

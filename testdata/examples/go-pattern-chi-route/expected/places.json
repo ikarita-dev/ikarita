@@ -47,13 +47,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 624,
+      "width": 648,
       "height": 264,
       "rowCount": 1,
       "frame": {
         "x": 84,
         "y": 60,
-        "width": 516,
+        "width": 540,
         "height": 180,
         "heightNow": 180
       },
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-pattern-chi-route",
-          "x": 132.1,
+          "x": 144.1,
           "y": 12,
           "width": 180,
           "height": 34
@@ -76,13 +76,13 @@
         {
           "name": "go-module:.",
           "text": "example.com/chiroutes",
-          "x": 346.1,
+          "x": 358.1,
           "y": 12,
           "width": 205.8,
           "height": 34
         }
       ],
-      "contains": "M449 46V60",
+      "contains": "M461 46V60",
       "boxes": [
         {
           "part": "dir:.",
@@ -92,7 +92,7 @@
           "row": 0,
           "x": 96,
           "y": 96,
-          "width": 492,
+          "width": 516,
           "height": 132,
           "look": "frame",
           "name": "Go packages",
@@ -106,7 +106,7 @@
           "row": 0,
           "x": 108,
           "y": 132,
-          "width": 192,
+          "width": 216,
           "height": 73,
           "look": "large",
           "name": "api/",
@@ -119,7 +119,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 336,
+          "x": 360,
           "y": 132,
           "width": 228,
           "height": 59,
@@ -134,9 +134,9 @@
           "from": "go-package:api",
           "to": "go-package:admin",
           "removed": false,
-          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "path": "M324 193L340 193Q348 193 348 185L348 162Q348 156 354 156L353 156",
           "arrow": {
-            "x": 336,
+            "x": 360,
             "y": 156,
             "direction": "right"
           },
@@ -159,17 +159,17 @@
       "flow": {
         "shared": [
           {
-            "path": "M300 156H324M324 156V156M324 156H329",
+            "path": "M324 156H348M348 156V156M348 156H353",
             "arrows": [
               {
-                "x": 336,
+                "x": 360,
                 "y": 156,
                 "direction": "right"
               }
             ],
             "word": {
               "text": "runs",
-              "x": 304,
+              "x": 328,
               "y": 147
             }
           }

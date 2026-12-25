@@ -52,7 +52,7 @@ fn facts_of(texts: &[(&str, &str)]) -> (Facts, RequestFacts) {
             set: &set,
             read: &read,
         },
-        &[],
+        (&[], &[]),
         Parts {
             crates: &[(0, facts.parts.len())],
             all: &mut facts.parts,

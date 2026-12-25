@@ -5,7 +5,7 @@
 use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::page_files::{self, joined, quoted};
-use ikarita_model::{ServedFact, StepFact, Stop};
+use ikarita_model::{ReadFact, ServedFact, StepFact, Stop, is_browser_file};
 use toml_edit::Document;
 
 use super::Files;
@@ -14,6 +14,8 @@ use super::Files;
 pub(super) struct Templates<'a> {
     files: &'a Files<'a>,
     served: &'a [ServedFact],
+    /// The scripts and the styles that the code names by a fixed path.
+    named: Vec<&'a str>,
     /// The template folders of each crate folder.
     folders: HashMap<String, Vec<String>>,
 }
@@ -22,10 +24,19 @@ pub(super) struct Templates<'a> {
 const NAMES: [&str; 3] = ["extends", "include", "import"];
 
 impl<'a> Templates<'a> {
-    pub(super) fn new(files: &'a Files<'a>, served: &'a [ServedFact]) -> Self {
+    pub(super) fn new(
+        files: &'a Files<'a>,
+        served: &'a [ServedFact],
+        reads: &'a [ReadFact],
+    ) -> Self {
+        let paths: BTreeSet<&str> = reads.iter().map(|read| read.path.as_str()).collect();
         Templates {
             files,
             served,
+            named: paths
+                .into_iter()
+                .filter(|path| is_browser_file(path))
+                .collect(),
             folders: HashMap::new(),
         }
     }
@@ -69,6 +80,11 @@ impl<'a> Templates<'a> {
                     front.push((krate.clone(), to));
                 }
             }
+            for name in page_files::named(&text) {
+                if let Some(to) = self.named_file(&name) {
+                    add(steps, &path, to, false);
+                }
+            }
             for address in page_files::addresses(&text) {
                 if let Some((to, sure)) =
                     page_files::file(&address, &[&krate, ""], self.served, &|path| {
@@ -79,6 +95,17 @@ impl<'a> Templates<'a> {
                 }
             }
         }
+    }
+
+    /// The one script or style of the code with this name: the call that
+    /// gives its address runs only with the template, so it is not sure.
+    fn named_file(&self, name: &str) -> Option<&'a str> {
+        let is_it = |path: &&&str| {
+            path.strip_suffix(name)
+                .is_some_and(|rest| rest.is_empty() || rest.ends_with('/'))
+        };
+        let mut found = self.named.iter().filter(is_it);
+        found.next().filter(|_| found.next().is_none()).copied()
     }
 }
 

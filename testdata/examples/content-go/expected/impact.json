@@ -70,12 +70,21 @@
           {
             "part": "static-folder:static",
             "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:web/site",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "dir:.",
             "to": "static-folder:static",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:.",
+            "to": "static-folder:web/site",
             "mark": "uses-direct"
           }
         ]
@@ -87,6 +96,11 @@
           {
             "from": "dir:.",
             "to": "static-folder:static",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:.",
+            "to": "static-folder:web/site",
             "mark": "used-by-direct"
           }
         ]
@@ -109,6 +123,10 @@
           {
             "part": "static-folder:static",
             "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:web/site",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -131,6 +149,11 @@
             "from": "go-package:cmd/shop",
             "to": "static-folder:static",
             "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:web",
+            "to": "static-folder:web/site",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -172,6 +195,10 @@
           {
             "part": "go-package:cmd/shop",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "static-folder:web/site",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -179,6 +206,11 @@
             "from": "go-package:cmd/shop",
             "to": "go-package:web",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "go-package:web",
+            "to": "static-folder:web/site",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -199,6 +231,36 @@
           {
             "from": "go-package:cmd/shop",
             "to": "static-folder:static",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:web/site",
+        "boxes": [
+          {
+            "part": "go-package:cmd/shop",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "go-package:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:.",
+            "to": "static-folder:web/site",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "go-package:cmd/shop",
+            "to": "go-package:web",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:web",
+            "to": "static-folder:web/site",
             "mark": "used-by-direct"
           }
         ]

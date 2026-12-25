@@ -80,6 +80,9 @@ impl<'a> Layout<'a> {
                 // A whole number: the sizes are far below the limit.
                 #[allow(clippy::cast_possible_truncation)]
                 let (width, height) = (on_grid(width.ceil() as i32), height.ceil() as i32);
+                // A service has no line of facts: its words need one.
+                let has_line = item.outside && flow.notes.contains_key(&item.part);
+                let height = height + if has_line { 14 } else { 0 };
                 let x = wanted.get(&item.part).copied();
                 let group = if item.band == Band::Store {
                     0
@@ -93,8 +96,17 @@ impl<'a> Layout<'a> {
             .collect();
         list.sort_by_key(|(group, x, item, ..)| (*group, *x, &item.part));
         // A narrow App has room for some boxes in one row too.
-        let left = self.source.x;
-        let right = self.frame.right().max(left + ROOM);
+        let mut left = self.source.x;
+        let mut right = self.frame.right().max(left + ROOM);
+        // One row is easier to read than two: a line to a second row crosses
+        // the words of the first. The row can be a quarter wider than the App.
+        let all: i32 = list.iter().map(|(.., width, _)| width + MARGIN).sum();
+        if all - MARGIN <= (self.frame.right() - left) * 5 / 4 {
+            // The place under the word `request` is free.
+            let more = left + all - MARGIN - right;
+            left -= more.clamp(0, left - MARGIN);
+            right = right.max(left + all - MARGIN);
+        }
         let mut rows: Vec<Vec<(i32, &PictureBox, i32, i32)>> = vec![Vec::new()];
         let mut used = 0;
         for (_, x, item, width, height) in list {
@@ -115,7 +127,7 @@ impl<'a> Layout<'a> {
             for (x, item, width, height) in row {
                 // Under the box that calls it, with room for the others.
                 let most = right + MARGIN - rest;
-                let own = if x > 0 && number == 0 {
+                let own = if x > 0 {
                     (x - width / 2).min(most).max(next)
                 } else {
                     next

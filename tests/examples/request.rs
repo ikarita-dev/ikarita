@@ -167,6 +167,13 @@ fn each_request_of_the_rust_example_reaches_what_a_person_found_in_the_code() {
     check(&RustReader, "rust-request-library", &["src/routes.rs"]);
 }
 
+/// The files for the browser have no fixed address in the page: a function
+/// of the App gives it.
+#[test]
+fn a_page_loads_the_files_that_the_program_holds() {
+    check(&RustReader, "rust-request-embedded", &["src/pages/mod.rs"]);
+}
+
 #[test]
 fn each_request_of_the_go_example_reaches_what_a_person_found_in_the_code() {
     check(

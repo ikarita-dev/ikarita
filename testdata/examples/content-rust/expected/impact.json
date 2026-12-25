@@ -181,6 +181,11 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "dir:crates/api/src",
+            "to": "static-folder:crates/api/site",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "file:crates/api/src/main.rs",
             "to": "crate:guide",
             "mark": "uses-direct"
@@ -227,6 +232,10 @@
           {
             "part": "static-folder:assets",
             "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:crates/api/site",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -243,6 +252,11 @@
           {
             "from": "dir:crates/api/src",
             "to": "static-folder:assets",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates/api/src",
+            "to": "static-folder:crates/api/site",
             "mark": "uses-direct"
           }
         ]
@@ -313,6 +327,17 @@
           {
             "from": "dir:crates/api/src",
             "to": "static-folder:assets",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:crates/api/site",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "dir:crates/api/src",
+            "to": "static-folder:crates/api/site",
             "mark": "used-by-direct"
           }
         ]

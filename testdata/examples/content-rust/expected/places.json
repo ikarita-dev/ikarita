@@ -254,6 +254,21 @@
           "kind": "static folder"
         },
         {
+          "part": "static-folder:crates/api/site",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 179,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "site/",
+          "text": "1 .html",
+          "kind": "static folder"
+        },
+        {
           "part": "content-folder:content",
           "band": "store",
           "removed": false,
@@ -316,10 +331,26 @@
           }
         },
         {
+          "from": "dir:crates/api/src",
+          "to": "static-folder:crates/api/site",
+          "removed": false,
+          "path": "M588 203L641 203",
+          "arrow": {
+            "x": 648,
+            "y": 203,
+            "direction": "right"
+          },
+          "word": {
+            "text": "serves",
+            "x": 596,
+            "y": 194
+          }
+        },
+        {
           "from": "file:crates/api/src/main.rs",
           "to": "crate:guide",
           "removed": false,
-          "path": "M300 179L316 179Q324 179 324 187L324 274Q324 282 332 282L406 282Q414 282 414 290L414 309",
+          "path": "M300 179L316 179Q324 179 324 187L324 262Q324 270 332 270L406 270Q414 270 414 278L414 309",
           "arrow": {
             "x": 414,
             "y": 316,
@@ -343,7 +374,7 @@
           "from": "module:api::plants",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M564 179L570 179Q576 179 576 185L576 274Q576 282 568 282L206 282Q198 282 198 290L198 309",
+          "path": "M564 179L570 179Q576 179 576 185L576 262Q576 270 568 270L206 270Q198 270 198 278L198 309",
           "arrow": {
             "x": 198,
             "y": 316,
@@ -378,12 +409,6 @@
             "crates/api/notes",
             852,
             146
-          ],
-          [
-            "crates/api/site",
-            852,
-            196,
-            "1 file"
           ]
         ]
       },

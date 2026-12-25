@@ -2,6 +2,7 @@
 //! the scripts"): the scripts and the styles of a static folder. The
 //! readers of each language with templates use it.
 
+use crate::folder_call::is_browser_file;
 use crate::folder_part::ServedFact;
 use crate::repo_path::join;
 
@@ -46,23 +47,47 @@ pub fn file(
 /// The addresses of `<script src>` and `<link href>` that are fixed.
 #[must_use]
 pub fn addresses(text: &str) -> Vec<String> {
+    let found = values(text).into_iter().filter_map(quoted);
+    // `{{ … }}` is known only when the template runs; a version at the end
+    // does not change the file.
+    let is_fixed = |value: &String| {
+        let own = value.split(['?', '#']).next().unwrap_or_default();
+        !own.contains("{{")
+    };
+    found.filter(is_fixed).collect()
+}
+
+/// The names of the scripts and the styles in the addresses that a call
+/// gives: `src="{{ asset("app.js") }}"`.
+#[must_use]
+pub fn named(text: &str) -> Vec<String> {
+    let calls = values(text).into_iter().filter_map(|value| {
+        let call = value.trim_start_matches(['"', '\'']).trim_start();
+        let (call, _) = call.strip_prefix("{{")?.split_once("}}")?;
+        let start = call.find(['"', '\''])?;
+        let name = quoted(&call[start..])?;
+        // A call with two texts can be a choice.
+        let rest = &call[start + name.len() + 2..];
+        (is_browser_file(&name) && !rest.contains(['"', '\''])).then_some(name)
+    });
+    calls.collect()
+}
+
+/// The text after `src=` of each `<script>` and `href=` of each `<link>`.
+fn values(text: &str) -> Vec<&str> {
     let mut found = Vec::new();
     for (tag, attribute) in [("<script", "src"), ("<link", "href")] {
         for part in text.split(tag).skip(1) {
-            let inside = part.split('>').next().unwrap_or_default();
-            let mut rest = inside;
+            let mut rest = part;
             while let Some((before, after)) = rest.split_once(attribute) {
+                if before.contains('>') {
+                    break;
+                }
                 rest = after;
                 let starts = before.ends_with(char::is_whitespace);
                 let value = after.trim_start().strip_prefix('=');
-                let value = value.and_then(|value| quoted(value.trim_start()));
                 if let Some(value) = value.filter(|_| starts) {
-                    // `{{ … }}` is known only when the template runs; a
-                    // version at the end does not change the file.
-                    let fixed = value.split(['?', '#']).next().unwrap_or_default();
-                    if !fixed.contains("{{") {
-                        found.push(value);
-                    }
+                    found.push(value.trim_start());
                     break;
                 }
             }
@@ -87,11 +112,13 @@ mod tests {
     fn the_scripts_and_the_styles_that_a_page_names() {
         let text = r#"<script defer src="/static/app.js?v={{ version }}"></script>
 <script data-src="/no.js"></script><link rel="stylesheet" href='/static/a.css'>
-<script src="{{ url }}"></script><script>let src = "/x.js";</script>"#;
+<script src="{{ url }}"></script><script type="module" src="{{ self.asset("own.js") }}"></script>
+<link rel="icon" href="{{ asset("icon.svg") }}"><script src='{{ pick("a.js", "b.js") }}'></script><script>let src = "/x.js";</script>"#;
         assert_eq!(
             addresses(text),
             ["/static/app.js?v={{ version }}", "/static/a.css"]
         );
+        assert_eq!(named(text), ["own.js"]);
     }
 
     #[test]

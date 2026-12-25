@@ -1,13 +1,11 @@
-//! The folder of the pages with its rows, and the folder of the files for the
-//! browser (33c).
+//! The folder of the pages with its rows (33c).
 
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::cmp::Reverse;
+use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{FactName, Part, Stop};
-
+use super::Pages;
 use super::texts::count;
-use super::{Browser, Pages};
-use crate::request::{Row, kinds_of_files};
+use crate::request::Row;
 
 /// The folder at the top with the most pages that a request shows, with the
 /// folders and the files directly in it.
@@ -33,7 +31,7 @@ pub(super) fn pages(
     }
     let (top, _) = tops
         .into_iter()
-        .max_by_key(|(top, count)| (*count, std::cmp::Reverse(*top)))?;
+        .max_by_key(|(top, count)| (*count, Reverse(*top)))?;
     let path = format!("{above}{top}");
     if source == path || source.starts_with(&format!("{path}/")) {
         return None;
@@ -66,38 +64,4 @@ pub(super) fn rows(files: &[&str], path: &str) -> Vec<Row> {
         name,
     };
     rows.into_iter().map(row).collect()
-}
-
-/// The folder of the files for the browser, with the kinds of its files.
-pub(super) fn for_browser(part: &Part, loads: Option<&str>) -> Browser {
-    Browser {
-        part: part.name.clone(),
-        name: format!(
-            "{}/",
-            part.name.key().rsplit('/').next().unwrap_or_default()
-        ),
-        kind: part.word.clone(),
-        lines: part
-            .facts
-            .iter()
-            .filter(|fact| fact.name == FactName::Files)
-            .map(|fact| kinds_of_files(&fact.value))
-            .collect(),
-        loads: loads.map(str::to_owned),
-    }
-}
-
-/// The word of the line from the pages to the files for the browser.
-pub(super) fn loads(
-    reached: &HashSet<&Stop>,
-    in_browser: impl Fn(&str) -> bool,
-) -> Option<&'static str> {
-    let paths = reached.iter().map(|stop| stop.path.as_str());
-    let mut loaded = paths.filter(|path| in_browser(path)).peekable();
-    loaded.peek()?;
-    Some(if loaded.any(|path| path.ends_with("js")) {
-        "loads scripts"
-    } else {
-        "loads styles"
-    })
 }

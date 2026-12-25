@@ -59,6 +59,10 @@ impl LevelPicture {
         }
         // The picture of a module says itself which folders it shows (33e).
         let is_module = self.flow.as_ref().is_some_and(FlowPicture::is_module);
+        let carried = |folder: &TopFolder| {
+            let part = folder.part.and_then(|at| map.parts.get(at));
+            part.map(|part| &part.name)
+        };
         self.quiet = top
             .folders
             .iter()
@@ -68,7 +72,11 @@ impl LevelPicture {
                     path.is_some_and(|path| rows_of(folder).any(|row| row == path))
                 };
                 !self.boxes.iter().any(|item| is_folder(item.part.as_str()))
-                    && (is_module || !drawn.iter().any(|(part, path)| has_box(folder, part, path)))
+                    // The row of `src/` is the crate of the root folder (D839).
+                    && (is_module
+                        || !drawn.iter().any(|(part, path)| {
+                            has_box(folder, part, path) || carried(folder) == Some(&part.name)
+                        }))
             })
             .cloned()
             .collect();

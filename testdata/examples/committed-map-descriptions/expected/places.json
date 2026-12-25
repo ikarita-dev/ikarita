@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 745,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 685,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -54,18 +54,7 @@
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            552,
-            182,
-            "4 parts inside"
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "crate:notes",

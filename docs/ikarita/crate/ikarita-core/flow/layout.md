@@ -30,7 +30,7 @@ None.
 - [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/layout.rs:9`](../../../../../crates/core/src/flow/layout.rs#L9)
 - [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/flow/layout.rs:10`](../../../../../crates/core/src/flow/layout.rs#L10)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

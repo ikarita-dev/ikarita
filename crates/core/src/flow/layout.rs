@@ -32,6 +32,8 @@ pub(super) const HIGHEST: i32 = 640;
 const NAME: i32 = 84;
 const SMALL_NAME: i32 = 76;
 pub(super) const TEXT: i32 = 66;
+/// A line of facts.
+const LINE: i32 = 68;
 const WIDEST: i32 = 312;
 
 /// One box of `src/`, with the lines that it has room for.
@@ -58,8 +60,10 @@ pub(super) struct Layout<'a> {
     pub columns: Vec<Lane>,
     pub boxes: Vec<Placed<'a>>,
     pub caption: Option<(i32, i32)>,
+    /// The row `+N more` under the helpers.
+    pub more: Option<Rect>,
     pub pages: Option<Rect>,
-    pub browser: Option<Rect>,
+    pub browsers: Vec<Rect>,
     pub quiet: Vec<(&'a TopFolder, Rect)>,
     pub outside: Vec<(&'a PictureBox, Rect, usize)>,
 }
@@ -117,7 +121,8 @@ fn width(items: &[&FlowBox], least: i32) -> i32 {
     let need = |item: &&FlowBox| {
         let small =
             22 + 21 + 14 + text_width(&item.name, SMALL_NAME) + text_width(&item.small, TEXT);
-        let large = 22 + text_width(&item.name, NAME);
+        let lines = item.lines.iter().map(|line| text_width(line, LINE));
+        let large = 22 + text_width(&item.name, NAME).max(lines.max().unwrap_or(0));
         if item.column == Column::Helper {
             small
         } else {
@@ -158,8 +163,9 @@ impl<'a> Layout<'a> {
             columns: Vec::new(),
             boxes: Vec::new(),
             caption: None,
+            more: None,
             pages: None,
-            browser: None,
+            browsers: Vec::new(),
             quiet: Vec::new(),
             outside: Vec::new(),
         };
@@ -168,6 +174,10 @@ impl<'a> Layout<'a> {
             layout.columns.last().map_or(0, |last| last.right) + LAST_GAP - source.x;
         let mut right = layout.source.right();
         let mut low = source.y;
+        // The pages and the static folders have one width: no name is cut.
+        let names = flow.browsers.iter();
+        let names = names.map(|own| 22 + text_width(&own.name, NAME)).max();
+        let least = on_grid(names.unwrap_or(0)).clamp(192, WIDEST);
         if let Some(pages) = &flow.pages {
             let wide = |name: &str, note: &str| {
                 22 + 21 + 14 + text_width(name, 70) + text_width(note, TEXT)
@@ -183,24 +193,26 @@ impl<'a> Layout<'a> {
             let rect = Rect {
                 x: layout.source.right() + PAGES_GAP,
                 y: source.y,
-                width: on_grid(widths.max().unwrap_or(0)).clamp(192, WIDEST),
+                width: on_grid(widths.max().unwrap_or(0)).clamp(least, WIDEST),
                 height: HEAD + rows * ROW + PAD,
             };
             (right, low) = (rect.right(), rect.bottom() + 48);
             layout.pages = Some(rect);
         }
-        if let Some(browser) = &flow.browser {
+        if let Some(pages) = layout.pages {
+            bottom = bottom.max(pages.bottom());
+        }
+        for browser in &flow.browsers {
             let rect = Rect {
                 x: layout.source.right() + PAGES_GAP,
                 y: low,
-                width: layout.pages.map_or(192, |pages| pages.width),
+                width: layout.pages.map_or(least, |pages| pages.width),
                 height: height(browser.lines.len()),
             };
             right = right.max(rect.right());
             bottom = bottom.max(rect.bottom());
-            layout.browser = Some(rect);
-        } else if let Some(pages) = layout.pages {
-            bottom = bottom.max(pages.bottom());
+            low = rect.bottom() + MARGIN;
+            layout.browsers.push(rect);
         }
         bottom += PAD;
         layout.frame.width = right + PAD - LEFT;
@@ -217,7 +229,9 @@ impl<'a> Layout<'a> {
     fn columns(&mut self, flow: &'a FlowPicture, all: bool) -> i32 {
         let top = self.source.y + HEAD;
         let mut columns: [Vec<&FlowBox>; 3] = Default::default();
-        for item in flow.boxes.iter().filter(|item| all || !item.removed) {
+        let is_shown =
+            |item: &&FlowBox| (all || !item.removed) && !flow.hidden.contains(&item.part);
+        for item in flow.boxes.iter().filter(is_shown) {
             let at = match item.column {
                 Column::WayIn | Column::Helper => 0,
                 Column::Answers => 1,
@@ -229,6 +243,7 @@ impl<'a> Layout<'a> {
             (
                 item.column != Column::WayIn,
                 item.removed,
+                std::cmp::Reverse(item.users()),
                 item.name.as_str(),
             )
         });
@@ -272,6 +287,16 @@ impl<'a> Layout<'a> {
                     is_last: number + 1 == count,
                 });
                 y += high + GAP;
+            }
+            if at == 0 && flow.more_helpers.count > 0 {
+                let height = ROW;
+                self.more = Some(Rect {
+                    x,
+                    y,
+                    width,
+                    height,
+                });
+                y += ROW + GAP;
             }
             bottom = bottom.max(y - GAP);
             let lane = x + width + if gap == ASKS_GAP { 42 } else { 24 };

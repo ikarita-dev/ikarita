@@ -1,0 +1,20 @@
+# The path of each request, written by hand from the code in repo/.
+# "~" is approximate: the code has more than one way.
+# After the handler: each file of a function that the request can reach.
+# The reader does not follow a function that a template calls: `asset`.
+
+GET /
+  answer src/pages/mod.rs board
+  page templates/board.html
+  browser ~assets/generated/app.js
+  browser ~assets/static/board.css
+  read notices
+
+POST /notices/{id}/answers
+  answer src/pages/mod.rs answer
+  code src/mail.rs tell
+
+helpers
+  src/mail.rs
+
+not looked for

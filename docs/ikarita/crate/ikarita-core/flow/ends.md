@@ -28,11 +28,14 @@ None.
 - [module `ikarita-core::flow::source`](source.md) · approximate · `use` line · [`crates/core/src/flow/ends.rs:9`](../../../../../crates/core/src/flow/ends.rs#L9)
 - [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/ends.rs:11`](../../../../../crates/core/src/flow/ends.rs#L11)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::flow::level`](level.md) · approximate · `use` line · [`crates/core/src/flow/level.rs:9`](../../../../../crates/core/src/flow/level.rs#L9)
+- [module `ikarita-core::flow::outside`](outside.md) · approximate · `use` line · [`crates/core/src/flow/outside.rs:8`](../../../../../crates/core/src/flow/outside.rs#L8)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -41,6 +44,7 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__flow__ends["module ends"]:::this
   crate__ikarita_core__flow__level["module level"]
+  crate__ikarita_core__flow__outside["module outside"]
   crate__ikarita_core__flow__source["module source"]
   crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__flow__ends -.-> crate__ikarita_model
@@ -48,6 +52,7 @@ flowchart TB
   crate__ikarita_core__flow__ends -.-> crate__ikarita_core__flow__source
   crate__ikarita_core__flow__ends -.-> crate__ikarita_core__request
   crate__ikarita_core__flow__level -.-> crate__ikarita_core__flow__ends
+  crate__ikarita_core__flow__outside -.-> crate__ikarita_core__flow__ends
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

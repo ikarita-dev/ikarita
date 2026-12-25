@@ -217,6 +217,21 @@
           "name": "static/",
           "text": "1 .svg, 1 .txt",
           "kind": "static folder"
+        },
+        {
+          "part": "static-folder:web/site",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 179,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "web/site/",
+          "text": "1 .css, 1 .html",
+          "kind": "static folder"
         }
       ],
       "lines": [
@@ -234,6 +249,22 @@
             "text": "serves",
             "x": 596,
             "y": 111
+          }
+        },
+        {
+          "from": "dir:.",
+          "to": "static-folder:web/site",
+          "removed": false,
+          "path": "M588 203L641 203",
+          "arrow": {
+            "x": 648,
+            "y": 203,
+            "direction": "right"
+          },
+          "word": {
+            "text": "serves",
+            "x": 596,
+            "y": 194
           }
         },
         {
@@ -280,6 +311,18 @@
           "arrow": {
             "x": 648,
             "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:web",
+          "to": "static-folder:web/site",
+          "removed": false,
+          "path": "M564 313L570 313Q576 313 576 319L576 334Q576 342 584 342L610 342Q618 342 618 334L618 211Q618 203 626 203L641 203",
+          "arrow": {
+            "x": 648,
+            "y": 203,
             "direction": "right"
           },
           "quiet": true
