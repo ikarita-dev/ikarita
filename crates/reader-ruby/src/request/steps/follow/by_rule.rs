@@ -7,6 +7,7 @@ use super::super::classes::Role;
 use super::{Follow, Form, Here, Out};
 use crate::index::underscore;
 use crate::parse::Link;
+use crate::request::views::{format, in_format};
 
 impl<'f> Follow<'f> {
     /// The calls that name a file by a rule: `render @repairs` shows
@@ -56,6 +57,11 @@ impl<'f> Follow<'f> {
                 self.pages.views.named(&view)
             } else {
                 near
+            };
+            let views = if here.view {
+                in_format(views, format(here.path))
+            } else {
+                views.to_vec()
             };
             for path in views {
                 out(Stop::file(path), value.sure);

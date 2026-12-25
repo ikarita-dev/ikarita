@@ -78,7 +78,11 @@ impl<'a> Pages<'a> {
                 ShownKind::Partial => Rank::Partial,
                 _ => continue,
             };
-            let views = self.views.of(shown.kind, &shown.name, &folders);
+            let mut views = self.views.of(shown.kind, &shown.name, &folders).to_vec();
+            // `format.json { render :show }` shows no view of HTML.
+            if let Some(wanted) = &shown.format {
+                views.retain(|path| ["", wanted.as_str()].contains(&format(path)));
+            }
             found.extend(views.iter().map(|path| (rank, shown.line, *path)));
         }
         // A stable sort: the view of HTML stays before the other formats.

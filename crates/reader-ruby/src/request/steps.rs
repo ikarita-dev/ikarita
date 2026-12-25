@@ -21,6 +21,7 @@ mod classes;
 mod follow;
 mod limits;
 mod names;
+mod overridden;
 mod shown;
 
 use classes::Classes;
@@ -134,6 +135,7 @@ fn steps(
         callbacks::of_routes(&follow, &own, &mut steps);
         of_names(context, &follow, &mut steps)?;
         of_views(context, &mut follow, &mut steps)?;
+        follow.of_controllers(&mut steps);
     }
     for answer in answers {
         let action = answer.action.as_deref().unwrap_or_default();

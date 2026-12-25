@@ -3,6 +3,7 @@
 //! line by line; no code runs.
 
 use super::Views;
+use super::views::{format, in_format};
 use crate::apps::App;
 use crate::parse::ShownKind;
 use crate::paths::{at_or_below, below, folder_of, in_folder};
@@ -91,7 +92,7 @@ impl<'a> Finder<'a, '_> {
             {
                 continue;
             }
-            self.partials(folder, line, |view| {
+            self.partials(folder, format(path), line, |view| {
                 if view != path {
                     found.push((number, Named::View(view)));
                 }
@@ -109,7 +110,9 @@ impl<'a> Finder<'a, '_> {
             if line.trim_start().starts_with('#') {
                 continue;
             }
-            self.partials(folder, line, |view| found.push((number, Named::View(view))));
+            self.partials(folder, "html", line, |view| {
+                found.push((number, Named::View(view)))
+            });
             self.stimulus(line, true, |file| {
                 found.push((number, Named::Browser(file)));
             });
@@ -117,12 +120,13 @@ impl<'a> Finder<'a, '_> {
         found
     }
 
-    fn partials(&self, folder: &str, line: &str, mut add: impl FnMut(&'a str)) {
+    fn partials(&self, folder: &str, format: &str, line: &str, mut add: impl FnMut(&'a str)) {
         // Rails looks in the folder of the controller, which is the folder
         // of its views, then in the one of `ApplicationController`.
         let folders = [folder, "application"];
         let mut one = |kind, name: &str| {
             let views = self.views.of(kind, name, &folders);
+            let views = in_format(views, format);
             views.first().into_iter().for_each(|view| add(view));
         };
         for word in ["render", "partial!"] {

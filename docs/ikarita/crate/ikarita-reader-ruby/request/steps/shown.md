@@ -25,7 +25,7 @@ None.
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/shown.rs:3`](../../../../../../crates/reader-ruby/src/request/steps/shown.rs#L3)
 - [module `ikarita-reader-ruby::request::steps::follow`](follow.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/shown.rs:6`](../../../../../../crates/reader-ruby/src/request/steps/shown.rs#L6)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 

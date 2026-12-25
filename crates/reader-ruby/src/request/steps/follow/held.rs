@@ -3,9 +3,10 @@
 
 use ikarita_model::Stop;
 
+use super::super::callbacks::running;
 use super::super::classes::Role;
 use super::{Follow, Form, Here, Out, Value};
-use crate::parse::Link;
+use crate::parse::{Link, Member};
 use crate::paths::{at_or_below, in_folder};
 
 impl<'f> Follow<'f> {
@@ -77,8 +78,18 @@ impl<'f> Follow<'f> {
         }
         found.dedup_by_key(|(path, _)| *path);
         let sure = found.len() == 1;
-        for (path, _) in &found {
-            out(Stop::member(path, name), sure);
+        let of_controller = |path: &str| {
+            let class = self.classes.get(path);
+            class.is_some_and(|class| class.role == Role::Controller)
+        };
+        if here.view && !sure && found.iter().all(|(path, _)| of_controller(path)) {
+            let owners = found.iter().map(|(path, _)| *path).collect();
+            let asked = (here.path.to_owned(), name.to_owned(), owners);
+            self.asked.borrow_mut().insert(asked);
+        } else {
+            for (path, _) in &found {
+                out(Stop::member(path, name), sure);
+            }
         }
         let (path, member) = *found.first()?;
         let this = Value {
@@ -117,7 +128,55 @@ impl<'f> Follow<'f> {
                 .collect();
             return one_of(&values);
         }
-        self.of_class(here.path, name)
+        self.of_callbacks(here, name)
+            .or_else(|| self.of_class(here.path, name))
+    }
+
+    /// What `@name` holds in an action: the value of the callbacks that run
+    /// before it, and not the one of another action.
+    fn of_callbacks(&self, here: &Here<'_>, name: &str) -> Option<Value<'f>> {
+        let class = self.classes.get(here.path)?;
+        let action = &here.member.name;
+        if class.role != Role::Controller || action.is_empty() {
+            return None;
+        }
+        let key = (format!("{}#{action}", here.path), name.to_owned());
+        if let Some(known) = self.held.borrow().get(&key) {
+            return *known;
+        }
+        let run = running(self.classes, here.path, action);
+        let run = run.iter().filter(|(own, _)| own != action);
+        let members: Vec<_> = run
+            .filter_map(|(own, _)| self.classes.method(here.path, own))
+            .filter(|(_, own)| own.sets.iter().any(|(own, _)| own == name))
+            .collect();
+        let value = self.of_members(&members, name);
+        if self.open.borrow().is_empty() || value.is_some() {
+            self.held.borrow_mut().insert(key, value);
+        }
+        value
+    }
+
+    /// What the methods give to `@name`.
+    fn of_members(&self, members: &[(&'f str, &'f Member)], name: &str) -> Option<Value<'f>> {
+        let mut values = Vec::new();
+        for (path, member) in members {
+            let Some(class) = self.classes.get(path) else {
+                continue;
+            };
+            let here = Here {
+                path,
+                member,
+                nestings: &class.file.inside.nestings,
+                view: false,
+            };
+            let open = (std::ptr::from_ref(*member) as usize, name.to_owned());
+            if self.open.borrow_mut().insert(open.clone()) {
+                values.extend(self.of_sets(&here, name));
+                self.open.borrow_mut().remove(&open);
+            }
+        }
+        one_of(&values)
     }
 
     pub(super) fn of_sets(&self, here: &Here<'_>, name: &str) -> Option<Value<'f>> {
@@ -134,29 +193,18 @@ impl<'f> Follow<'f> {
         if let Some(known) = self.held.borrow().get(&key) {
             return *known;
         }
-        let mut values = Vec::new();
-        for path in self.classes.line(path).iter() {
-            let Some(class) = self.classes.get(path) else {
-                continue;
-            };
-            let inside = &class.file.inside;
-            for member in &inside.members {
-                if member.sets.iter().any(|(own, _)| own == name) {
-                    let here = Here {
-                        path,
-                        member,
-                        nestings: &inside.nestings,
-                        view: false,
-                    };
-                    let open = (std::ptr::from_ref(member) as usize, name.to_owned());
-                    if self.open.borrow_mut().insert(open.clone()) {
-                        values.extend(self.of_sets(&here, name));
-                        self.open.borrow_mut().remove(&open);
-                    }
-                }
-            }
-        }
-        let value = one_of(&values);
+        let line = self.classes.line(path);
+        let files = line
+            .iter()
+            .filter_map(|path| Some((*path, self.classes.get(path)?.file)));
+        let members = files.flat_map(|(path, file)| {
+            let members = file.inside.members.iter();
+            members.map(move |own| (path, own))
+        });
+        let members: Vec<_> = members
+            .filter(|(_, own)| own.sets.iter().any(|(own, _)| own == name))
+            .collect();
+        let value = self.of_members(&members, name);
         if self.open.borrow().is_empty() || value.is_some() {
             self.held.borrow_mut().insert(key, value);
         }

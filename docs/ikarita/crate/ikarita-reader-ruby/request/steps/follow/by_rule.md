@@ -27,6 +27,7 @@ None.
 - [module `ikarita-reader-ruby::index`](../../../~69ndex.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/follow/by_rule.rs:8`](../../../../../../../crates/reader-ruby/src/request/steps/follow/by_rule.rs#L8)
 - [module `ikarita-reader-ruby::parse`](../../../parse.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/follow/by_rule.rs:9`](../../../../../../../crates/reader-ruby/src/request/steps/follow/by_rule.rs#L9)
 - [module `ikarita-reader-ruby::request::steps::classes`](../classes.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/by_rule.rs:6`](../../../../../../../crates/reader-ruby/src/request/steps/follow/by_rule.rs#L6)
+- [module `ikarita-reader-ruby::request::views`](../../views.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/follow/by_rule.rs:10`](../../../../../../../crates/reader-ruby/src/request/steps/follow/by_rule.rs#L10)
 
 ## Used by
 
@@ -41,10 +42,12 @@ flowchart TB
   crate__ikarita_reader_ruby__parse["module parse"]:::outside
   crate__ikarita_reader_ruby__request__steps__classes["module classes"]:::outside
   crate__ikarita_reader_ruby__request__steps__follow__by_Urule["module by_rule"]:::this
+  crate__ikarita_reader_ruby__request__views["module views"]:::outside
   crate__ikarita_reader_ruby__request__steps__follow__by_Urule -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__request__steps__follow__by_Urule -.-> crate__ikarita_reader_ruby___T69ndex
   crate__ikarita_reader_ruby__request__steps__follow__by_Urule -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__request__steps__follow__by_Urule -.-> crate__ikarita_reader_ruby__request__steps__classes
+  crate__ikarita_reader_ruby__request__steps__follow__by_Urule -.-> crate__ikarita_reader_ruby__request__views
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

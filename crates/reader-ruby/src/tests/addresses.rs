@@ -7,6 +7,8 @@ use ikarita_model::{Facts, Stop};
 
 use super::read;
 
+mod not_reached;
+
 /// The code that starts each app of these tests.
 const BASE: &[(&str, &str)] = &[
     ("Gemfile", "gem \"rails\"\ngem \"pg\"\n"),
@@ -256,8 +258,9 @@ fn a_view_has_the_methods_of_its_controller() {
         &[
             ("GET /a", "app/services/open.rb", "exact"),
             ("GET /a", "app/services/shut.rb", "none"),
-            // Each controller can show a partial.
-            ("GET /b", "app/services/shut.rb", "approximate"),
+            // A partial has the method of the controller of its page.
+            ("GET /b", "app/services/shut.rb", "exact"),
+            ("GET /b", "app/services/open.rb", "none"),
         ],
     );
 }

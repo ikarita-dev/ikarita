@@ -33,6 +33,37 @@ pub(crate) struct ShownName {
     pub line: u32,
     /// True when no condition of its method is around it.
     pub always: bool,
+    /// `json` in `format.json { … }`: a format that Rails never answers with
+    /// a view of HTML.
+    pub format: Option<String>,
+}
+
+const DATA: [&str; 7] = ["json", "xml", "csv", "text", "rss", "atom", "ics"];
+
+/// The format around a call, when it is one of data. `formats:` in the call
+/// asks for another one.
+fn data_format(call: Node<'_>, source: &str) -> Option<String> {
+    let arguments = call.child_by_field_name("arguments")?;
+    if option(arguments, "formats", source).is_some() {
+        return None;
+    }
+    let mut outer = call.parent();
+    while let Some(own) = outer {
+        match own.kind() {
+            "method" | "singleton_method" | "class" => return None,
+            "call" => {
+                let is = |field: &str| own.child_by_field_name(field);
+                let of = is("receiver").map(|own| text(own, source));
+                let name = is("method").map_or("", |own| text(own, source));
+                if is("block").is_some() && matches!(of, Some("format" | "wants" | "respond")) {
+                    return DATA.contains(&name).then(|| name.to_owned());
+                }
+            }
+            _ => {}
+        }
+        outer = own.parent();
+    }
+    None
 }
 
 /// The nodes whose code does not always run.
@@ -86,11 +117,13 @@ pub(super) fn names(
     let inside = own.map_or(&[][..], |at| &above[at..]);
     let always = !inside.iter().any(|kind| CONDITIONS.contains(kind));
     let line = line_of(call);
+    let format = data_format(call, source);
     let made = |kind, name: String| ShownName {
         kind,
         name,
         line,
         always,
+        format: format.clone(),
     };
     let first = arguments.named_child(0);
     if method == "layout" {

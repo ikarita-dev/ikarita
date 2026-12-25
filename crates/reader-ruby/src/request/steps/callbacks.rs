@@ -7,6 +7,7 @@ use ikarita_model::Stop;
 
 use super::super::Answer;
 use super::Steps;
+use super::classes::Classes;
 use super::follow::Follow;
 use crate::parse::Macro;
 
@@ -46,17 +47,12 @@ pub(super) fn of_routes(follow: &Follow<'_>, answers: &[&Answer], steps: &mut St
     }
 }
 
-fn of_action(follow: &Follow<'_>, path: &str, action: &str, steps: &mut Steps) {
-    let from = Stop::member(path, action);
-    let classes = follow.classes;
-    steps.add(&from, Stop::member(path, ""), true);
-    // A method of a class above answers when the class has none.
-    if let Some((owner, _)) = classes.method(path, action) {
-        steps.add(&from, Stop::member(owner, action), true);
-    }
+/// The callbacks that run around an action, each with `false` when a
+/// condition can skip it.
+pub(super) fn running<'f>(classes: &Classes<'f>, path: &str, action: &str) -> Vec<(&'f str, bool)> {
     let macros = classes.macros(path);
-    let mut run: Vec<(&str, bool)> = Vec::new();
-    let skip = |own: &Macro, given: &Macro, run: &mut Vec<(&str, bool)>| {
+    let mut run: Vec<(&'f str, bool)> = Vec::new();
+    let skip = |own: &Macro, given: &Macro, run: &mut Vec<(&'f str, bool)>| {
         if !covers(given, action) {
             return;
         }
@@ -95,7 +91,18 @@ fn of_action(follow: &Follow<'_>, path: &str, action: &str, steps: &mut Steps) {
             }
         }
     }
-    for (name, sure) in run {
+    run
+}
+
+fn of_action(follow: &Follow<'_>, path: &str, action: &str, steps: &mut Steps) {
+    let from = Stop::member(path, action);
+    let classes = follow.classes;
+    steps.add(&from, Stop::member(path, ""), true);
+    // A method of a class above answers when the class has none.
+    if let Some((owner, _)) = classes.method(path, action) {
+        steps.add(&from, Stop::member(owner, action), true);
+    }
+    for (name, sure) in running(classes, path, action) {
         if let Some((owner, _)) = classes.method(path, name) {
             steps.add(&from, Stop::member(owner, name), sure);
         }

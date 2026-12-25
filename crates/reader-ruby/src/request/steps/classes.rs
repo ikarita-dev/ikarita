@@ -168,6 +168,11 @@ impl<'f> Classes<'f> {
         &self.own
     }
 
+    /// Each file with its class.
+    pub(super) fn files(&self) -> impl Iterator<Item = (&'f str, &Class<'f>)> {
+        self.all.iter().map(|(path, class)| (*path, class))
+    }
+
     pub(super) fn get(&self, path: &str) -> Option<&Class<'f>> {
         self.all.get(path)
     }

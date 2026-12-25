@@ -101,7 +101,7 @@ const EACH: [&str; 6] = [
     "find_in_batches",
     "each_with_object",
 ];
-const RUNS: [&str; 7] = [
+const RUNS: [&str; 9] = [
     "perform_later",
     "perform_now",
     "perform_async",
@@ -109,6 +109,8 @@ const RUNS: [&str; 7] = [
     "perform_at",
     "perform",
     "perform_all_later",
+    "perform_bulk",
+    "push_bulk",
 ];
 pub(super) fn of_model(name: &str) -> Option<Gives> {
     if ONE.contains(&name) || name.starts_with("find_by_") {

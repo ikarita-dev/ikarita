@@ -8,6 +8,7 @@ use std::collections::{HashMap, HashSet};
 use ikarita_model::Stop;
 
 use super::classes::{Classes, Role};
+use super::overridden::Overridden;
 use super::{Context, Steps, named};
 use crate::parse::{Chain, Member, Root};
 use crate::paths::{at_or_below, in_folder};
@@ -18,6 +19,7 @@ mod by_rule;
 mod calls;
 mod events;
 mod held;
+mod shared;
 
 /// The most calls inside a call that the reader follows.
 const DEPTH: usize = 40;
@@ -78,6 +80,9 @@ pub(super) struct Follow<'f> {
     /// The model that each name suggests.
     suggested: RefCell<HashMap<String, Option<Value<'f>>>>,
     depth: Cell<usize>,
+    overridden: Overridden<'f>,
+    /// What the views ask of a controller that two of them have.
+    asked: RefCell<shared::Asked<'f>>,
     /// The controllers that can show each view.
     shown_by: HashMap<&'f str, Vec<&'f str>>,
 }
@@ -127,6 +132,8 @@ impl<'f> Follow<'f> {
             open: RefCell::default(),
             suggested: RefCell::default(),
             depth: Cell::new(0),
+            overridden: Overridden::new(classes),
+            asked: RefCell::default(),
             shown_by,
         }
     }
@@ -159,7 +166,7 @@ impl<'f> Follow<'f> {
         }
         if class.role == Role::Model {
             self.events(path, steps);
-        } else if class.role != Role::Controller && self.classes.is_class(path) {
+        } else if !Overridden::is_of_rails(class.role) && self.classes.is_class(path) {
             // A class above calls the methods that this one has too.
             let line = self.classes.line(path);
             for member in inside.members.iter().filter(|own| !own.name.is_empty()) {
@@ -167,7 +174,9 @@ impl<'f> Follow<'f> {
                     .iter()
                     .skip(1)
                     .filter_map(|path| self.classes.get(path));
-                if above.any(|own| named(&own.file.inside.members, &member.name).is_some()) {
+                if above.any(|own| named(&own.file.inside.members, &member.name).is_some())
+                    && self.overridden.is_called(self.classes, path, &member.name)
+                {
                     steps.add(&body, Stop::member(path, &member.name), false);
                 }
             }

@@ -25,13 +25,13 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/request/steps.rs:6`](../../../../crates/reader-ruby/src/request/steps.rs#L6)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 14 relations of parts inside · [`crates/reader-ruby/src/request.rs:7`](../../../../crates/reader-ruby/src/request.rs#L7)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 15 relations of parts inside · [`crates/reader-ruby/src/request.rs:7`](../../../../crates/reader-ruby/src/request.rs#L7)
 - [module `ikarita-reader-ruby::apps`](apps.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/reader-ruby/src/request.rs:9`](../../../../crates/reader-ruby/src/request.rs#L9)
 - [module `ikarita-reader-ruby::child`](child.md) · approximate · 5 relations of parts inside · [`crates/reader-ruby/src/request/lines.rs:15`](../../../../crates/reader-ruby/src/request/lines.rs#L15)
 - [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · 6 relations of parts inside · [`crates/reader-ruby/src/request/pages.rs:12`](../../../../crates/reader-ruby/src/request/pages.rs#L12)
 - [module `ikarita-reader-ruby::keep`](keep.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/request/folders.rs:14`](../../../../crates/reader-ruby/src/request/folders.rs#L14)
 - [module `ikarita-reader-ruby::kinds`](kinds.md) · approximate · 5 relations of parts inside · [`crates/reader-ruby/src/request/folders.rs:15`](../../../../crates/reader-ruby/src/request/folders.rs#L15)
-- [module `ikarita-reader-ruby::parse`](parse.md) · approximate · 14 relations of parts inside · [`crates/reader-ruby/src/request/lines.rs:17`](../../../../crates/reader-ruby/src/request/lines.rs#L17)
+- [module `ikarita-reader-ruby::parse`](parse.md) · approximate · 15 relations of parts inside · [`crates/reader-ruby/src/request/lines.rs:17`](../../../../crates/reader-ruby/src/request/lines.rs#L17)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · 5 relations of parts inside · [`crates/reader-ruby/src/request/folders.rs:16`](../../../../crates/reader-ruby/src/request/folders.rs#L16)
 - [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line, and 10 relations of parts inside · [`crates/reader-ruby/src/request.rs:10`](../../../../crates/reader-ruby/src/request.rs#L10)
 - [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-ruby/src/request.rs:11`](../../../../crates/reader-ruby/src/request.rs#L11)
@@ -50,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 7 parts inside, 13 related parts outside and 50 relations.
+This part has 7 parts inside, 13 related parts outside and 51 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -66,5 +66,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-ruby::request::templates`](request/templates.md) · What a view names by a fixed text (33f): the partials that it renders, and the files for the browser that it loads. · uses 3, used by 2
-- [module `ikarita-reader-ruby::request::views`](request/views.md) · The views of a Rails app by their names (33f): a name of Rails has no format and no handler, and a relative one is looked for in the folder of the controller, then in the folders of the classes above it. · uses 5, used by 2
+- [module `ikarita-reader-ruby::request::templates`](request/templates.md) · What a view names by a fixed text (33f): the partials that it renders, and the files for the browser that it loads. · uses 4, used by 2
+- [module `ikarita-reader-ruby::request::views`](request/views.md) · The views of a Rails app by their names (33f): a name of Rails has no format and no handler, and a relative one is looked for in the folder of the controller, then in the folders of the classes above it. · uses 5, used by 3

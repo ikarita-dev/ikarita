@@ -24,9 +24,10 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/held.rs:4`](../../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L4)
-- [module `ikarita-reader-ruby::parse`](../../../parse.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/follow/held.rs:8`](../../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L8)
-- [module `ikarita-reader-ruby::paths`](../../../paths.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/follow/held.rs:9`](../../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L9)
-- [module `ikarita-reader-ruby::request::steps::classes`](../classes.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/held.rs:6`](../../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L6)
+- [module `ikarita-reader-ruby::parse`](../../../parse.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/follow/held.rs:9`](../../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L9)
+- [module `ikarita-reader-ruby::paths`](../../../paths.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/follow/held.rs:10`](../../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L10)
+- [module `ikarita-reader-ruby::request::steps::callbacks`](../callbacks.md) · approximate · `use` line · [`crates/reader-ruby/src/request/steps/follow/held.rs:6`](../../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L6)
+- [module `ikarita-reader-ruby::request::steps::classes`](../classes.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/held.rs:7`](../../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L7)
 
 ## Used by
 
@@ -39,11 +40,13 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__parse["module parse"]:::outside
   crate__ikarita_reader_ruby__paths["module paths"]:::outside
+  crate__ikarita_reader_ruby__request__steps__callbacks["module callbacks"]:::outside
   crate__ikarita_reader_ruby__request__steps__classes["module classes"]:::outside
   crate__ikarita_reader_ruby__request__steps__follow__held["module held"]:::this
   crate__ikarita_reader_ruby__request__steps__follow__held -.-> crate__ikarita_model
   crate__ikarita_reader_ruby__request__steps__follow__held -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__request__steps__follow__held -.-> crate__ikarita_reader_ruby__paths
+  crate__ikarita_reader_ruby__request__steps__follow__held -.-> crate__ikarita_reader_ruby__request__steps__callbacks
   crate__ikarita_reader_ruby__request__steps__follow__held -.-> crate__ikarita_reader_ruby__request__steps__classes
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
