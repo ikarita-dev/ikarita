@@ -1,0 +1,7 @@
+<p>
+  <%= row.collection_select :part_id, Part.order(:name), :id, :name, include_blank: true %>
+  <%= row.number_field :quantity, min: 1 %>
+  <% if row.object.persisted? %>
+    <%= row.check_box :_destroy %> <%= row.label :_destroy, "Remove" %>
+  <% end %>
+</p>

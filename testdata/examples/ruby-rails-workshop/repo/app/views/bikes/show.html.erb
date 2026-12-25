@@ -1,0 +1,8 @@
+<% content_for :title, @bike.label %>
+<h1><%= @bike.label %></h1>
+<p>Frame number <%= @bike.frame_number %></p>
+<%= link_to "Change", edit_bike_path(@bike) %>
+<%= link_to "Plan a repair", new_repair_path(bike_id: @bike.id) %>
+
+<h2>Repairs</h2>
+<table><%= render partial: "repairs/repair", collection: @repairs %></table>

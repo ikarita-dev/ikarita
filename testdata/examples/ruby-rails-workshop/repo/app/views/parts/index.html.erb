@@ -1,0 +1,13 @@
+<% content_for :title, "Parts" %>
+<h1>Parts</h1>
+<%= link_to "New part", new_part_path %>
+<table>
+  <tr><th>Part</th><th>Price</th><th>In stock</th></tr>
+  <% @parts.each do |part| %>
+    <tr>
+      <td><%= link_to part.name, edit_part_path(part) %></td>
+      <td><%= money(part.price_cents) %></td>
+      <td><%= part.in_stock %></td>
+    </tr>
+  <% end %>
+</table>
