@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:52:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -113,7 +113,7 @@ decides:
 - a condition that this address never meets. The code can reach the file, so the
   route is not approximate;
 - a method that another class replaces and that this address never calls. It is
-  approximate. No rule removes it without also removing right addresses;
+  approximate, and a rule for it is proposed below;
 - a module or a constant in the body of a class that the route uses, when no
   method of it runs.
 
@@ -147,10 +147,83 @@ helper of its own controller).
 | | The address can use the file | It never does |
 | --- | --- | --- |
 | 80 pairs | 76 | 4: a value or a condition decides |
-| 40 approximate pairs | 27 | 13 |
+| 40 approximate pairs | 26 | 14 |
 
 About 13 of the 76 are right only because a class that the route uses names the
-module or the constant. The rule for a save with no check removes 3 of the 13.
+module or the constant. The rule for a save with no check removes 3 of the 14. The first count
+was 27 and 13: a second reading found one more, a JSON view that Rails never shows
+at this address.
+
+## Why an address is wrong
+
+The numbers come from the steps of the five apps, before a rule is built. "Pairs
+that go" are all pairs that the rule removes. "Right ones" are the ones of the 26
+that it removes.
+
+| Cause | Of the 14 | The rule | Pairs that go | Right ones |
+| --- | --- | --- | --- | --- |
+| A `save` with no check | 3 | built (D955) | not counted again | 0 |
+| A condition, a type or a fixed value decides: `if:` of a callback, `case notifiable`, `return` before the call, `show_terms: false` | 6 | none: the map does not run the code | – | – |
+| The format: a page shows no JSON partial when it has the HTML one, and `render` in `format.json` shows no HTML view | 2 | the lookup of Rails | 160 in once-campfire, 8 of them not approximate | 0 |
+| A partial takes the method of another controller with the same name | 1 | the controller of the route wins | 4 in mission_control-jobs | 0 |
+| `@story.save` when one action makes the story and this one finds it | 1 | the value that this action and its callbacks give | at most 272 | 0 of the sample; the count is an upper limit |
+| A class is only named, and a method that it replaces counts | 1 | the method counts only when the class above, or a file that names the class, calls it | 2 773 in mastodon | 0 of the sample; needs the repair of `super` first |
+
+- The rules for the last four causes would remove 5 of the 11 that are left. The 6
+  with a condition stay.
+- **`super` must come first.** The reader does not follow a `super` with no
+  arguments. In mastodon, 1 547 pairs are on the map only because of the
+  last cause; the ones that were read are right. With the `super` of one class followed, 1 193 approximate pairs are
+  no longer approximate. In once-campfire, four methods of controllers call
+  `super` so, and their addresses can miss files.
+- **The 4 of the 80** all have a condition or a value: a moderation with no comment
+  (2), and a part of a form or a pin that this address never uses (2). No rule removes them. To
+  call each step in a condition approximate would move many right addresses too. The steps do not record a condition, so this loss is not measured.
+
+# Proposed: the approximate addresses in one closed row
+
+Proposed in D956, for each language. It is not built.
+
+**Today** ([33a](/spec/33a-request-map.md)), the card has one list: the exact
+addresses first, then the ones with the word `approximate`. The number on the box
+and in the heading counts both. Only when more than half of the routes of the app are
+approximate, they do not count, and the list does not say which they are
+(D790). In the committed map ([09c](/spec/09c-committed-map-pages.md)) a line has
+the exact ones, then `approximate:` and the others. With more than 16 of the two together it
+says only `More than 16 routes`, so approximate ones can hide exact ones.
+
+**The card:**
+
+```text
+Addresses to check                         16 of 27 routes
+  ... the exact addresses, as today ...
+  +12 approximate: the code does not say it for sure
+```
+
+1. The list has the exact addresses only. The first 16 rows show, then `+N more`.
+2. The approximate ones are in one closed row at the end. A click opens them. Its
+   number counts addresses, as the heading does. An address that is also exact is not in it.
+3. The heading and the box count the exact ones only. So do the rows of the files on the card
+   of a folder.
+4. **With no exact address,** the row is open, so the card is never empty. The
+   box says `12 approximate`, because a box with no number looks as if nothing uses
+   the part.
+5. The special case of D790 goes away: a long approximate list is closed, and a
+   person can still open it.
+
+**The committed map:** the limit of 16 counts the two lists apart, so the exact ones always
+show when they are at most 16. More than 16 others are `approximate: more than 16 routes`.
+
+**The same form is good for all languages.** The data has the two lists for each file
+already, so its form does not change.
+
+| Language | What is approximate today | With the closed row |
+| --- | --- | --- |
+| CakePHP, Laravel | a method that only a template calls | the same meaning |
+| Rust | a trait with more than one implementation, a template that `match` chooses | the same meaning; these are often right, and a person sees them with one click |
+| Go | an interface with several types, a function from a map or a list | 25 of 5 581 pairs in three apps: the row is rare |
+| Next.js | an address with a hole, `error` and `not-found` | the same meaning; its one row for a folder stays for the exact ones |
+| Rails | a name that suggests a class, a method that a class replaces | about a quarter of the pairs in mastodon leave the list |
 
 # The tests
 
@@ -163,4 +236,4 @@ module or the constant. The rule for a save with no check removes 3 of the 13.
 
 # The decisions
 
-D950 to D955, in [the decisions](/decisions.md).
+D950 to D956, in [the decisions](/decisions.md).

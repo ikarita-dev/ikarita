@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:52:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -781,6 +781,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D953 | 2026-12-26 | **`with_options` in the routes gives its options to the calls in its block** (27e; it corrects D415). The published versions left them out: they named routes that the app does not have, and missed the ones of `concerns:`. `only:` and `except:` of `scope` and `namespace` count too. Asked by the lead; the owner has not confirmed it. |
 | D954 | 2026-12-26 | **A file `test_<x>.rb` in `app/` of a Rails app is code** (27b). Rails loads each file of `app/`, for example `test_notifications_controller.rb`. The map left it out as a test, with its routes. Proposed by the lead; the owner has not confirmed it. |
 | D955 | 2026-12-26 | **A callback of a model has only the addresses that cause its event** (33h): a check, a save, a creation, a change, a delete or a touch. `save(validate: false)` runs no check, and a `save` in `unless new_record?` creates nothing. A validator has the addresses that check a record, not each address that uses the model. Proposed by the lead; the owner has not confirmed it. |
+| D956 | 2026-12-26 | **The approximate addresses to check are in one closed row** (33h; it would amend D790 and D791), for each language: the list, the heading and the box have the exact ones only, then `+12 approximate: the code does not say it for sure`. With no exact address the row is open. In the committed map each of the two lists has its own limit of 16. In a sample of 40 approximate addresses of Rails apps, 14 never use the file, and such rows make a person trust the exact ones less. Proposed; not built, and the owner has not confirmed it. |
 
 # Notes
 
