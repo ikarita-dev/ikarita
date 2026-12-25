@@ -1,4 +1,6 @@
-use ikarita_model::{EntryPoint, Facts, Interface, Place, ReaderId, RouteStart, StepFact, Stop};
+use ikarita_model::{
+    EntryPoint, Facts, Interface, Page, Place, ReaderId, RouteStart, StepFact, Stop,
+};
 
 use super::reach;
 use crate::run::ReaderFacts;
@@ -59,4 +61,46 @@ fn a_route_reaches_a_file_by_the_best_way() {
         ("routes.php", &[1], &[]),
     ];
     assert_eq!(rows, expected);
+}
+
+/// The numbers of the pages come after the ones of the entry points, and a
+/// reader with no functions gives no way of one address.
+#[test]
+fn a_page_is_an_address_with_a_number_after_the_entry_points() {
+    let map = MapMaker::new()
+        .tops(&["crate:a", "crate:b"])
+        .with("crate:a", |part| {
+            part.pages = vec![Page {
+                label: "/pets".to_owned(),
+                place: Place::file("pets.tsx"),
+                pattern: "next".to_owned(),
+            }];
+        })
+        .with("crate:b", |part| {
+            part.entry_points = vec![EntryPoint {
+                interface: Interface::Rest,
+                label: "GET /api/pets".to_owned(),
+                place: Place::file("api.ts"),
+                pattern: "next".to_owned(),
+                page: None,
+            }];
+        })
+        .build();
+    let page = Stop::member("pets.tsx", "/pets");
+    let facts = Facts {
+        starts: vec![RouteStart {
+            owner: map.parts[0].name.clone(),
+            label: "/pets".to_owned(),
+            place: Place::file("pets.tsx"),
+            way_in: "pets.tsx".to_owned(),
+            to: Some(page.clone()),
+        }],
+        steps: vec![step(page, Stop::file("list.tsx"), true)],
+        ..Facts::default()
+    };
+    let reader = ReaderId::Js;
+    let found = reach(&map, &[ReaderFacts { reader, facts }]);
+    assert_eq!(found.files["pets.tsx"].sure, [1]);
+    assert_eq!(found.files["list.tsx"].sure, [1]);
+    assert!(found.ways.is_empty());
 }

@@ -104,13 +104,19 @@ struct Seen {
     last: Vec<usize>,
 }
 
-/// The routes of a map, in the order of their numbers.
+/// The routes of a map, in the order of their numbers: the entry points
+/// `rest` of each part, then the pages of each part.
 pub(crate) fn routes(map: &Map) -> impl Iterator<Item = (&StableName, &str)> {
-    map.parts.iter().flat_map(|part| {
+    let pages = map.parts.iter().flat_map(|part| {
+        let own = part.pages.iter();
+        own.map(|page| (&part.name, page.label.as_str()))
+    });
+    let rest = map.parts.iter().flat_map(|part| {
         let own = part.entry_points.iter();
         own.filter(|entry| entry.interface == Interface::Rest)
             .map(|entry| (&part.name, entry.label.as_str()))
-    })
+    });
+    rest.chain(pages)
 }
 
 /// Follows each route of the map to the files that it reaches.
@@ -120,8 +126,9 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     // The words of the card say "uses". Steps that only "can" reach a file
     // need other words first (33c, D835).
     let ready = all.iter().filter(|all| !all.facts.can_reach);
-    let uses: Vec<Uses> = ready.clone().map(|own| Uses::of(map, &own.facts)).collect();
-    for (reader, ReaderFacts { facts, .. }) in ready.enumerate() {
+    let ready: Vec<&ReaderFacts> = ready.collect();
+    let uses: Vec<Uses> = ready.iter().map(|own| Uses::of(map, &own.facts)).collect();
+    for (reader, ReaderFacts { facts, .. }) in ready.iter().enumerate() {
         for step in &facts.steps {
             let from = graph.stop(&step.from);
             let to = graph.stop(&step.to);
@@ -146,9 +153,13 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             continue;
         };
         let declared = &start.place;
-        let own = ways.entry(declared.path.clone()).or_default();
-        let line = own.routes.entry(declared.line.unwrap_or(1));
-        line.or_default().push(number);
+        // A reader with no functions gives no way of one address (35a).
+        let has_way = !ready[*reader].facts.functions.is_empty();
+        if has_way {
+            let own = ways.entry(declared.path.clone()).or_default();
+            let line = own.routes.entry(declared.line.unwrap_or(1));
+            line.or_default().push(number);
+        }
         // The best answer of each file.
         let mut files: BTreeMap<&str, bool> = BTreeMap::from([(declared.path.as_str(), true)]);
         let to = start.to.as_ref().map(|to| (to, graph.at[to]));
@@ -160,7 +171,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         for (path, sure) in files {
             reach.entry(path).or_default().add(number, sure);
         }
-        if let Some(to) = to {
+        if let Some(to) = to.filter(|_| has_way) {
             uses[*reader].follow(&graph, &mut seen, number, to, &mut ways);
         }
     }

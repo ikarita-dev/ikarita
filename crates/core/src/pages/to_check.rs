@@ -13,7 +13,7 @@ use crate::reach::Reached;
 const MOST: usize = 16;
 
 /// The section, for a folder of templates and for a file of code. A file
-/// whose only routes are its own entry points has none: they are above.
+/// whose only routes are its own entry points and pages has none: they are above.
 pub(super) fn to_check(pages: &Pages, part: &Part, blocks: &mut Blocks) {
     let lines: Vec<String> = if is_templates(part) {
         let folder = format!("{}/", part.name.key());
@@ -31,10 +31,14 @@ pub(super) fn to_check(pages: &Pages, part: &Part, blocks: &mut Blocks) {
         && part.name.key() == part.code.path
     {
         let reached = pages.reach.files.get(&part.code.path);
+        // The page of another framework is the name of a template.
+        let addresses_of_pages = part.pages.iter().map(|page| page.label.as_str());
+        let addresses_of_pages = addresses_of_pages.filter(|label| label.starts_with('/'));
         let own: BTreeSet<&str> = part
             .entry_points
             .iter()
             .map(|entry| entry.label.as_str())
+            .chain(addresses_of_pages)
             .collect();
         let labels = |numbers: &[u32]| -> BTreeSet<&str> {
             numbers.iter().filter_map(|at| pages.route(*at)).collect()
@@ -85,8 +89,9 @@ fn in_a_part_inside(pages: &Pages, part: &Part, path: &str) -> bool {
 fn addresses(pages: &Pages, reached: &Reached) -> String {
     let of = |numbers: &[u32]| -> BTreeSet<&str> {
         let labels = numbers.iter().filter_map(|at| pages.route(*at));
+        // The label of a page is only its address.
         labels
-            .filter_map(|label| Some(label.split_once(' ')?.1))
+            .map(|label| label.split_once(' ').map_or(label, |own| own.1))
             .collect()
     };
     let sure = of(&reached.sure);
