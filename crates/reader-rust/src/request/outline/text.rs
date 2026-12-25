@@ -8,7 +8,7 @@ use syn::punctuated::Punctuated;
 use syn::{BinOp, Expr, Lit, Macro, Token};
 
 use super::Names;
-use super::items::names_of;
+use super::around::names_of;
 
 /// A text in parts.
 pub(crate) type Text = Vec<TextPart>;

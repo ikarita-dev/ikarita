@@ -10,10 +10,11 @@ use ikarita_model::{HOLE, Place, TableAccess};
 
 use super::index::Index;
 use super::names::{Def, Space};
-use crate::request::outline::{Names, Step, Text, TextPart, TypeKind, TypeText};
+use crate::request::outline::{Step, Text, TextPart, TypeKind, TypeText};
 use crate::request::sql::Schema;
 use crate::request::words::is_holder;
 
+mod constants;
 mod queries;
 mod run;
 
@@ -216,7 +217,7 @@ impl<'a> Follower<'a> {
                 TextPart::Fixed(part) => fixed.push_str(part),
                 TextPart::Hole => fixed.push(HOLE),
                 TextPart::Named(names) => {
-                    let constant = self.constant(names, module);
+                    let constant = self.constants(names, module).first().copied();
                     match constant.zip(deep.checked_sub(1)) {
                         // A text cannot grow without end.
                         Some((constant, deep)) if fixed.len() < 1 << 16 => {
@@ -229,14 +230,5 @@ impl<'a> Follower<'a> {
             }
         }
         fixed
-    }
-
-    /// The constant that a path names.
-    fn constant(&self, names: &Names, module: usize) -> Option<usize> {
-        match self.index.resolve(module, names, Space::Value)? {
-            Def::Constant(own) => Some(own),
-            Def::Member(ty, name) => self.index.own_constants.get(&(ty, name.as_str())).copied(),
-            _ => None,
-        }
     }
 }

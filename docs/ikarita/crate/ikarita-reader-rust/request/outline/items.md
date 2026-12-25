@@ -23,20 +23,19 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-rust::patterns`](../../patterns.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:17`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L17)
-- [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/outline/items.rs:11`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L11)
-- [module `ikarita-reader-rust::request::outline::expr`](expr.md) · approximate · path in the code · [`crates/reader-rust/src/request/outline/items.rs:175`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L175)
-- [module `ikarita-reader-rust::request::outline::macros`](macros.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:12`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L12)
-- [module `ikarita-reader-rust::request::outline::text`](text.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:13`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L13)
-- [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:18`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L18)
+- [module `ikarita-reader-rust::patterns`](../../patterns.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:16`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L16)
+- [module `ikarita-reader-rust::request::outline::around`](around.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/outline/items.rs:8`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L8)
+- [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/outline/items.rs:9`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L9)
+- [module `ikarita-reader-rust::request::outline::expr`](expr.md) · approximate · path in the code · [`crates/reader-rust/src/request/outline/items.rs:193`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L193)
+- [module `ikarita-reader-rust::request::outline::macros`](macros.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:10`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L10)
+- [module `ikarita-reader-rust::request::outline::text`](text.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:11`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L11)
+- [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:17`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L17)
 
 Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:10`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L10)
-- [module `ikarita-reader-rust::request::outline::expr`](expr.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/expr.rs:7`](../../../../../../crates/reader-rust/src/request/outline/expr.rs#L7)
-- [module `ikarita-reader-rust::request::outline::text`](text.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/text.rs:11`](../../../../../../crates/reader-rust/src/request/outline/text.rs#L11)
+- [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:11`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L11)
 
 Indirect: 1 more part, through the parts above.
 

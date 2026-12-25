@@ -7,6 +7,7 @@
 
 use serde::{Deserialize, Serialize};
 
+mod around;
 mod body;
 mod expr;
 mod items;
@@ -64,6 +65,8 @@ pub(crate) struct Outline {
     pub types: Vec<TypeItem>,
     #[serde(rename = "i", default, skip_serializing_if = "Vec::is_empty")]
     pub traits: Vec<TraitOf>,
+    #[serde(rename = "s", default, skip_serializing_if = "Vec::is_empty")]
+    pub inside: Vec<TypeInside>,
     #[serde(rename = "c", default, skip_serializing_if = "Vec::is_empty")]
     pub constants: Vec<Constant>,
     #[serde(rename = "m", default, skip_serializing_if = "Vec::is_empty")]
@@ -198,6 +201,16 @@ pub(crate) struct TraitOf {
     pub module: Names,
     pub owner: TypeText,
     pub of_trait: Names,
+}
+
+/// A type inside a trait or an `impl` block: `type Dialect: Dialect;` has
+/// its first trait, `type Dialect = Ordinal;` its type.
+#[derive(Debug, Serialize, Deserialize)]
+pub(crate) struct TypeInside {
+    pub module: Names,
+    pub owner: TypeText,
+    pub name: String,
+    pub ty: TypeText,
 }
 
 /// A constant with a text.

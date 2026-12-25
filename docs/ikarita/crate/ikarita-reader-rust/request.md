@@ -25,14 +25,14 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`crates/reader-rust/src/request.rs:10`](../../../../crates/reader-rust/src/request.rs#L10)
-- [module `ikarita-reader-rust::code`](code.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:136`](../../../../crates/reader-rust/src/request/follow/index.rs#L136)
+- [module `ikarita-reader-rust::code`](code.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:146`](../../../../crates/reader-rust/src/request/follow/index.rs#L146)
 - [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-rust/src/request.rs:26`](../../../../crates/reader-rust/src/request.rs#L26)
 - [module `ikarita-reader-rust::dependencies`](dependencies.md) · approximate · `use` line · [`crates/reader-rust/src/request.rs:27`](../../../../crates/reader-rust/src/request.rs#L27)
 - [module `ikarita-reader-rust::lookup`](lookup.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:9`](../../../../crates/reader-rust/src/request/follow/index.rs#L9)
 - [module `ikarita-reader-rust::module_ids`](module_ids.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-rust/src/request.rs:28`](../../../../crates/reader-rust/src/request.rs#L28)
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-rust/src/request.rs:29`](../../../../crates/reader-rust/src/request.rs#L29)
 - [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-rust/src/request.rs:30`](../../../../crates/reader-rust/src/request.rs#L30)
-- [module `ikarita-reader-rust::source`](source.md) · approximate · 4 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:14`](../../../../crates/reader-rust/src/request/outline/body.rs#L14)
+- [module `ikarita-reader-rust::source`](source.md) · approximate · 5 relations of parts inside · [`crates/reader-rust/src/request/outline/around.rs:8`](../../../../crates/reader-rust/src/request/outline/around.rs#L8)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line · [`crates/reader-rust/src/request.rs:31`](../../../../crates/reader-rust/src/request.rs#L31)
 
 Indirect: 13 more parts, through the parts above.

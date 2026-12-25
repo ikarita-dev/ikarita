@@ -7,7 +7,8 @@ use std::collections::HashMap;
 
 use syn::{Block, Pat, Stmt};
 
-use super::items::{Around, Items, names_of};
+use super::around::{Around, names_of};
+use super::items::Items;
 use super::{At, Function, Names, Step, TypeText};
 use crate::patterns::line_of;
 use crate::request::words::{ELEMENT, is_same_call};

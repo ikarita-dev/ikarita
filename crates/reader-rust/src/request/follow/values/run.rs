@@ -112,12 +112,17 @@ impl Run<'_, '_> {
             }
             // The name of a tuple struct makes a value of it.
             Some(Def::Type(own)) => self.of_type(own),
-            Some(Def::Member(ty, name)) => self.member(ty, &name),
-            Some(Def::Module(_)) | None => Value::Unknown,
+            Some(Def::Member(ty, name)) => self.member(ty, &name, names, module),
+            Some(Def::Module(_)) => Value::Unknown,
+            None => {
+                let all = self.follower.constants(names, module);
+                self.constants(&all);
+                Value::Unknown
+            }
         }
     }
 
-    fn member(&mut self, ty: usize, name: &str) -> Value {
+    fn member(&mut self, ty: usize, name: &str, names: &Names, module: usize) -> Value {
         let index = self.follower.index;
         // `Store::open` of `type Store = Pool<Db>;`.
         let ty = match &index.types[ty].item.kind {
@@ -132,8 +137,9 @@ impl Run<'_, '_> {
             self.reach(&own, sure);
             return Value::Function(*first);
         }
-        if let Some(constant) = index.own_constants.get(&(ty, name)) {
-            self.constant(*constant);
+        let constants = self.follower.constants(names, module);
+        if !constants.is_empty() {
+            self.constants(&constants);
             return Value::Unknown;
         }
         // A variant of an enum, or a function that a macro writes.
@@ -211,15 +217,18 @@ impl Run<'_, '_> {
                     return Value::Unknown;
                 };
                 let field = fields.iter().find(|(own, _)| own == name);
-                field.map_or(Value::Unknown, |(_, ty)| {
-                    self.follower.typed(ty, source.module)
-                })
+                match field {
+                    Some((_, ty)) => self.follower.typed(ty, source.module),
+                    // `state.0` of `state: State<App>`: the value inside.
+                    None if name == "0" => on.clone(),
+                    None => Value::Unknown,
+                }
             }
             _ => Value::Unknown,
         }
     }
 
-    fn constant(&mut self, constant: usize) {
+    pub(super) fn constant(&mut self, constant: usize) {
         let source = &self.follower.index.constants[constant];
         let place = Place::line(source.file, source.item.line);
         self.sql(&source.item.text, source.module, place);

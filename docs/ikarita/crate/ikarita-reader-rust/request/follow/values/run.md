@@ -31,6 +31,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-rust::request::follow::values::constants`](constants.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/constants.rs:6`](../../../../../../../crates/reader-rust/src/request/follow/values/constants.rs#L6)
 - [module `ikarita-reader-rust::request::follow::values::queries`](queries.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/queries.rs:9`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L9)
 
 ## Neighbours
@@ -39,11 +40,13 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_rust__request__follow__names["module names"]:::outside
+  crate__ikarita_reader_rust__request__follow__values__constants["module constants"]
   crate__ikarita_reader_rust__request__follow__values__queries["module queries"]
   crate__ikarita_reader_rust__request__follow__values__run["module run"]:::this
   crate__ikarita_reader_rust__request__outline["module outline"]:::outside
   crate__ikarita_reader_rust__request__sql["module sql"]:::outside
   crate__ikarita_reader_rust__request__words["module words"]:::outside
+  crate__ikarita_reader_rust__request__follow__values__constants -.-> crate__ikarita_reader_rust__request__follow__values__run
   crate__ikarita_reader_rust__request__follow__values__queries -.-> crate__ikarita_reader_rust__request__follow__values__run
   crate__ikarita_reader_rust__request__follow__values__run -.-> crate__ikarita_model
   crate__ikarita_reader_rust__request__follow__values__run -.-> crate__ikarita_reader_rust__request__follow__names

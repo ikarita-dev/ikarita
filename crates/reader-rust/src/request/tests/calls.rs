@@ -26,6 +26,7 @@ const BOOKS: [&str; 2] = ["> Store::books", "r books"];
 fn a_method_is_found_by_the_type_of_its_value() {
     for code in [
         "async fn h(State(s): State<Arc<Store>>) { s.books(); }",
+        "struct App { store: Store } async fn h(s: State<App>) { let b = &s.0.store; b.books(); }",
         "async fn h(s: &Store) { let t = s.clone(); t.books(); }",
         "async fn h() { Store::new().books(); }",
         "async fn h() { let s: Store = todo!(); s.books(); }",

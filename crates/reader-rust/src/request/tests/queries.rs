@@ -106,3 +106,35 @@ fn the_functions_have_their_lines_and_a_known_name() {
         .collect();
     assert_eq!(all, ["books::list 1-3", "ALL 2-2", "closure at line 3 3-4"]);
 }
+
+#[test]
+fn a_constant_of_a_trait_has_the_text_of_each_type() {
+    let start = "const SCHEMA: &str = \"CREATE TABLE books (id); CREATE TABLE loans (id);\"; fn r() { Router::new().route(\"/\", get(h)); }
+        trait Words { const ALL: &'static str; } struct A; struct B;
+        impl Words for A { const ALL: &'static str = \"SELECT 1 FROM books\"; }";
+    let two = "impl Words for B { const ALL: &'static str = \"SELECT 2 FROM books, loans\"; }";
+    let direct = "async fn h() { ask::<A>(); } fn ask<W: Words>() { sqlx::query(W::ALL); }";
+    let through = "trait Db { type W: Words; fn all(&self) { sqlx::query(Self::W::ALL); } } struct P; impl Db for P { type W = A; } async fn h(p: P) { p.all(); }";
+    for code in [direct, through] {
+        let tables = |text: String| {
+            let (_, request) = facts_with(&["axum", "sqlx"], &[("src/lib.rs", &text)]);
+            assert!(request.open_queries.is_empty(), "{text}");
+            let all = request.tables.iter();
+            let mut all: Vec<_> = all.map(|own| (own.table.clone(), own.sure)).collect();
+            all.dedup();
+            all
+        };
+        let books = ("books".to_owned(), true);
+        assert_eq!(
+            tables(format!("{start}{code}")),
+            std::slice::from_ref(&books),
+            "{code}"
+        );
+        let loans = ("loans".to_owned(), false);
+        assert_eq!(
+            tables(format!("{start}{two}{code}")),
+            [books, loans],
+            "{code}"
+        );
+    }
+}

@@ -172,14 +172,11 @@ impl Run<'_, '_> {
     /// A constant with a text, or a function that makes one.
     fn origin_of_path(&self, names: &Names) -> Origin {
         let index = self.follower.index;
-        let with_text = match index.resolve(self.module, names, Space::Value) {
-            Some(Def::Constant(_)) => true,
-            Some(Def::Member(ty, name)) if index.own_constants.contains_key(&(ty, &*name)) => true,
-            _ => self.function_of(names).is_some_and(|own| {
-                let steps = index.functions[own].item.steps.iter();
-                steps.into_iter().any(|step| matches!(step, Step::Text(..)))
-            }),
-        };
+        let with_text = !self.follower.constants(names, self.module).is_empty()
+            || self.function_of(names).is_some_and(|own| {
+                let steps = &index.functions[own].item.steps;
+                steps.iter().any(|step| matches!(step, Step::Text(..)))
+            });
         if with_text {
             Origin::Fixed
         } else {
