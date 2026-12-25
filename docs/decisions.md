@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:56:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:40:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -729,10 +729,12 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D864 | 2026-12-25 | **`AutoMigrate`, a method `TableName` or an embedded `gorm.Model` proves a table of GORM** (33e; it extends D837). Without a proof the use is approximate. Many Go apps have no `CREATE TABLE`, because GORM makes the tables. Proposed by the lead; the owner has not confirmed it. |
 | D865 | 2026-12-25 | **A page belongs to the function that names it** (33e). A shared function that shows the page of its caller is a helper. Else each address that uses it would show each page of the app. Proposed by the lead; the owner has not confirmed it. |
 | D866 | 2026-12-25 | **A line with no end in an open folder goes around the frame of the folder** (08b, the passes; it extends D839). Before, it could go through the frame and under its name, as if the folder were a part of the relation. Proposed by the lead; the owner has not confirmed it. |
+| D867 | 2026-12-25 | **One frame holds the code of a module that has no `src/`, with a box for each folder of code** (33e; it extends D839 and 33c). The name of the frame is the kind of the parts (`Go packages`). A folder at the top with no code file directly in it gives its own folders, so `internal/` is not one box that hides the full app. In public Go apps the code is in `internal/`, in `cmd/`, in folders at the top or in the root folder; one rule draws them all. Proposed by the lead; the owner has not confirmed it. |
+| D868 | 2026-12-25 | **The files beside the manifest that no request passes are one small box, `other files`, and a folder at the top that is mostly not in the frame keeps its quiet box** (33e). An app with all its code in the root folder would else have a box for each file, and `static/` with one small package would go away from the picture. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
-- D860–D866 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
+- D860–D868 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.

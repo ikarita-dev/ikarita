@@ -4,7 +4,7 @@ title: "ikarita spec 33e — the path of a request in a Go app"
 description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
 tags: [ikarita, spec, reader, go, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T08:00:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:40:00+09:00" }
 ---
 
 A Go app has a folder for each feature, as a Rust app. So its picture is the
@@ -111,6 +111,37 @@ two patterns of [05c](/spec/05c-go-patterns.md) that joined no router.
 - A function in `x_templ.go` is the page `x.templ`, when this file is beside
   it.
 
+# The picture
+
+The picture is the one of 33c: three columns, the same words, the same lines.
+Only the frame is different, because a Go module has no folder `src/`: its
+code is in `internal/`, in `cmd/`, in folders at the top or in the folder of
+`go.mod` itself (D867).
+
+1. **One frame holds the code of the module.** Its name is the kind of the
+   parts: `Go packages`. It is no folder, so its name has no `/`. The frame
+   gives the number of the code files.
+2. **Each folder of code is a box.** A folder at the top with no code file
+   directly in it gives its own folders: `internal/api/`, `cmd/server/`. A box
+   has this complete name; the words `for api/` have the last folder only,
+   when one box has this name.
+3. **A file beside `go.mod` is a box when a request passes it,** or when it
+   joins the routers. The other ones are together in one small box, `other
+   files`, with their number (D868). It is also the box of the root package.
+4. A small box of a file counts the boxes that use it. The files of one
+   package use each other with no import, so this number comes from the steps.
+5. **The pages** are the deepest folder that holds each page and no box:
+   `web/templates/`. A page beside code (templ) stays in the box of its
+   package.
+6. A folder at the top keeps its quiet box when most of its files are in no
+   box of the frame: `static/` with one package and many pictures (D868).
+7. The code of another App below the folder (a second `go.mod`, a web app in
+   `ui/`) is not in the frame.
+8. When only the way in asks for data, the line `asks` starts at the way in.
+
+The rule names no language. An App whose own file is not a code file (a
+manifest) and whose reader follows a request gets this frame.
+
 # The example
 
 `testdata/examples/go-request-workshop` is a small workshop that lends tools,
@@ -154,12 +185,15 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 - A handler that a library makes (a file server, a captcha) is a route with no
   handler in the map.
 - A route that only a value of the running program chooses is not found.
-- **The picture of 33c is not there for Go yet.** It opens the one folder of
-  the code (`src/`), and a Go module has none: its code is in `internal/`,
-  in `cmd/`, in several folders at the top or in the root folder itself. So a
-  Go app keeps its folder map. The core needs a rule for the folder that it
-  opens, and the lead decides it (I6). The routes with their joined paths are
-  on the map now.
+- The picture is there only for a module with a route that the reader reads.
+  Each other module keeps its folder map.
+- A program that asks many packages has many helpers, so its picture is high,
+  and the page makes it smaller. No box goes away.
+- A content folder at the top (`content/`) is a quiet box with no line, as in
+  33c. Its card names the package that reads it, but the view Impact puts no
+  mark on the box of this package.
+- The section `Addresses to check` is not there for Go yet, as for Rust: its
+  words say `uses`, and these steps say `can` (D835).
 
 # The decisions
 
@@ -172,6 +206,8 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 | D864 | The proof of a table of GORM |
 | D865 | A page belongs to the function that names it |
 | D866 | A line with no end in a folder goes around its frame ([08b](/spec/08b-places-lines.md)) |
+| D867 | One frame for the code of a module, with a box for each folder of code |
+| D868 | The files that no request passes are one box, and a folder that is mostly not drawn keeps its quiet box |
 
 # Related
 

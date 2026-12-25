@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:56:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:40:00+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -50,6 +50,9 @@ the name of a folder, and today it draws no path of a request:
   one frame, as a chain of folders in the tree. With one more program (a
   worker, a command, a module of another language) level 1 comes first,
   because it shows them all.
+- **A Go module has no `src/`.** Its frame is `Go packages`, by the rule of
+  [33e](/spec/33e-request-map-go.md) (D867). The rest of this file is the
+  same for it.
 - **A crate in the root folder** is the repository itself, so its picture
   comes first also with other programs: each one is in the quiet box of its
   top folder.
