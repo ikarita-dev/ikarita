@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The Rails list follows `super` with no arguments, and four rules take away approximate addresses that never use a file (33h), on `feat/rails-addresses`; nothing is published. The numbers of the five apps are new. The pairs that are gone were read: 66 of the 70 in once-campfire never use the file, 2 do and 2 can. The repair of the known faults is not in this branch yet.
 - The addresses to check for Rails (I9, [33h](/spec/33h-request-map-rails-addresses.md), D950, D952, D955) are built on the branch `feat/rails-addresses`; the version is not raised and nothing is published. A changed model, view, helper, service, job, e-mail or script of a Rails app names the routes that can use it. The lists of five public apps were compared with the code in a random sample of 120 pairs.
 - A repair of the published versions: the Ruby reader left out `with_options` in `config/routes.rb` (27e, D953), so the map named routes that the app does not have and missed others. In a public app with 754 routes, 43 wrong ones are gone and 17 are new. A controller with a name such as `test_notifications_controller.rb` was left out as a test, with its routes; now it is on the map (27b, D954).
 - A repair of the published versions: the tool could stop with no message (10d, D951). It hid the text of each defect and showed it only for a reader. Now each defect has the error `internal` with its place, and a hook of git shows it as a warning. An engine that got two pictures for one App found this fault.
