@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:46:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:26:52+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,14 +14,13 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.32` (2026-12-26, run 51840106662), tag
-  `v0.1.0-alpha.32` on `a8c97e1f`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.33` (2026-12-26, run 51852969635), tag
+  `v0.1.0-alpha.33` on `549f7b04`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.33` on `release/0.1.0-alpha.33`:
-  where and why the code changed (I10).
-- **In work:** Next.js with the new home page (I9), which goes live only after the owner's
-  yes, and the addresses to check for Rails (I9). The study of what an address
-  does now that it did not do before (I12) waits for the owner's decision.
+- **In work:** Next.js with the new home page (I9), in `0.1.0-alpha.34`: the owner
+  looks at the last pictures of the home page first. What an address does now that
+  it did not do before (I12): the owner accepted the form. The addresses to check
+  for Rails (I9).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -29,11 +28,11 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.33` (with
-  `feat/change-reasons`), `feat/home-page` (with `feat/next-request` and
-  `feat/next-addresses`), `feat/rails-addresses`, `proto/address-before-after`,
-  and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.32`, for example
+- **Branches with work on them:** `release/0.1.0-alpha.34` (with
+  `feat/home-page`, `feat/next-request` and `feat/next-addresses`),
+  `feat/rails-addresses`, `feat/address-before-after` (with its prototype
+  `proto/address-before-after`), and the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.33`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -50,7 +49,7 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.33`** (prepared, not published): where and why the code changed
+- **`0.1.0-alpha.33`** (run 51852969635): where and why the code changed
   ([36a](/spec/36a-where-and-why.md), D930 to D939): the view Change of the local
   page lists the commits with the reason from their messages, and one change shows
   only its places. The messages are in no shared map. The block of `AGENTS.md` has a
