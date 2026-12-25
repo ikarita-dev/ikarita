@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:31:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T17:02:01+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,11 +14,13 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.28` (2026-12-25, run 51693389937), tag
-  `v0.1.0-alpha.28` on `b71abb11`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.29` (2026-12-25, run 51747034206), tag
+  `v0.1.0-alpha.29` on `9c49a5e5`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.29` on `release/0.1.0-alpha.29`
-  (section 2).
+- **In work, not published:** `0.1.0-alpha.30` on `release/0.1.0-alpha.30`: the
+  path of a request and the addresses to check for Rust and Go (I6), and the
+  addresses on the card of an App that follow their way
+  (`feat/find-the-way`).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -26,11 +28,13 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.29` (with
-  `feat/follow-address`, I4 of the [initiatives](/initiatives.md), and
-  `feat/clear-impact`, I8, and `fix/go-version` inside), `feat/rust-request` and `feat/go-request` (I6), and the
-  branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.28`, for example
+- **Branches with work on them:** `release/0.1.0-alpha.30` (with
+  `feat/rust-request` and `feat/go-request`, I6 of the
+  [initiatives](/initiatives.md)), `feat/find-the-way`, and for the releases
+  after it `feat/rails-request`, `fix/ruby-bare-ampersand`,
+  `feat/follow-rust` and `feat/next-request`, and the branches of the audit
+  (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.29`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -47,14 +51,15 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.29`** (prepared, not published): the way of one address, for
+- **`0.1.0-alpha.29`** (run 51747034206): the way of one address, for
   CakePHP and Laravel ([35a](/spec/35a-follow-one-address.md), D850 to D857), a
   picture of the impact that a person can read in a full folder (12b, 12c, D840
   to D843), the map of a Go app with a missing or an old `go` (D858, D859), and
   the facts of the Rust reader ([33d](/spec/33d-request-map-rust-work.md)): the
   complete addresses of Axum, and the frame of `src/` (D839). Map data format 9,
-  snapshot 14. No new crate. The owner confirmed D854 and decided D857; the
-  others are not confirmed.
+  snapshot 14. No new crate. The owner confirmed D854, decided D857, and
+  accepted the form of the two features from their pictures; the other
+  decisions are not confirmed one by one.
 - **`0.1.0-alpha.28`** (run 51693389937): the text of a file in the map
   ([34a](/spec/34a-read-files.md), D810 to D815), and release C of the new map:
   the addresses to check after a change of a file, for CakePHP and Laravel

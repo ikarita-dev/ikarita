@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+- The release `0.1.0-alpha.29` is published (run 51747034206, the tag on 9c49a5e5): the way of one address for CakePHP and Laravel (35a), and the clear picture of the impact (12b, 12c). The owner tried it and did not find the way of an address from the card of the App: `feat/find-the-way` repairs this for `0.1.0-alpha.30`. The words "Outside the folder" and the mark `outside` are ideas in issue 23, with no decision.
+- The first CI run of `0.1.0-alpha.29` stopped in the tests of the share service: the test of the names in a share got a sixth app, and the service takes five shares in a minute from one address (14b). The test now starts a service for each five apps. The product did not change. `cargo xtask ci` does not run these tests: run `cargo test --test share` before each release.
 - The branch `feat/rust-request` holds the content of `0.1.0-alpha.29`; nothing is published. The snapshot is version 15 (D849), and the style and the script have at most 200 000 bytes (D880).
 - "Addresses to check" for a Go app (33e, 09c, D875), on the branch `feat/go-request`; nothing is published. It has the form of Rust. The page of a Go package in the committed map has one line for each file. A comparison of 5581 addresses of three public apps with a type checker found no wrong one. The reason of a quiet box is never cut (D874): `part of the Go module`, and the first of two reasons.
 - The pictures for Rust (D844 to D849) and for Go (D860 to D870) are together on the branch `feat/go-request`; nothing is published. A Go module has at most 12 rows of helpers too, `for ...` counts only the steps that reach a table, and the name of a module is not cut. For a later step: a database that only a build tag adds must be on the map, with its tag (33e).

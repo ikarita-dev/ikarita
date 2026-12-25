@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T17:02:01+09:00" }
 ---
 
 ## Question
@@ -827,8 +827,10 @@ and the snapshot has version 13 (D786):
   versions of the lock file, gives a command that makes, checks and opens a map.
   The install from crates.io can be tested only after the publication.
 
-The release `0.1.0-alpha.29` is prepared on `release/0.1.0-alpha.29`, on
-2026-12-25; nothing is published. It has the way of one address for CakePHP and
+The release `0.1.0-alpha.29` is published on 2026-12-25 (run 51747034206, the tag
+on 9c49a5e5). The first CI run stopped in the tests of the share service, which
+`cargo xtask ci` does not run: run `cargo test --test share` before each release.
+It has the way of one address for CakePHP and
 Laravel (`35a`, D850 to D857), the clear picture of the impact (`12b`, `12c`,
 D840 to D843), the map of a Go app with a missing or an old `go` (`05a`, D858 and
 D859), and the facts of the Rust reader (`33d`), because the PHP facts have the
