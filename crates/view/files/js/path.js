@@ -33,25 +33,39 @@ function showPath(node, data, parts, open, actions, flash) {
   }
 }
 
-// The button `Parts` hides or shows the aside (D81).
+// The button `Parts` hides or shows the aside (D81). The aside is closed
+// while the page follows an address (35a), until a person opens it:
+// `hold(on)`; `held()` is the width that it had.
 function startPartsButton(button, main, aside, changed) {
   let shown = kept(TREE_KEY) !== 'hidden';
+  let held = false;
+  let width = 0;
   const apply = () => {
-    aside.hidden = !shown;
-    main.classList.toggle('no-aside', !shown);
-    button.setAttribute('aria-pressed', String(shown));
+    const on = shown && !held;
+    aside.hidden = !on;
+    main.classList.toggle('no-aside', !on);
+    button.setAttribute('aria-pressed', on);
   };
   button.addEventListener('click', () => {
-    shown = !shown;
+    shown = held || !shown;
+    held = false;
     keep(TREE_KEY, shown ? 'shown' : 'hidden');
     apply();
     changed();
   });
   apply();
+  return {
+    held: () => (held ? width : 0),
+    hold(on) {
+      if (on && !held) width = aside.offsetWidth;
+      held = on;
+      apply();
+    },
+  };
 }
 
 function levelWords(data, parts, level, open) {
-  const count = plural(level.data.facts.parts, 'part', 'parts');
+  const count = plural(level.data.facts.parts, 'part');
   if (open === null) return `${data.repository}, ${count}`;
   return `${parts.get(open).word} ${parts.get(open).label}, ${count} inside`;
 }

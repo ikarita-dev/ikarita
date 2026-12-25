@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:00:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:35:30+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -196,7 +196,8 @@ The way in is a part with a card. The card has all routes in one list:
   page that it shows at the right; `—` means no page;
 - a field `Paste or type a URL`: it takes a complete address, a path or a
   part of one, and shows the routes that match;
-- a click on a route selects the file of the code that answers it.
+- a click on a route follows its address ([35a](/spec/35a-follow-one-address.md));
+  the name of the file above it selects the file.
 
 The routes also stay on the card of each controller, as today. For an App
 whose routes are in many files (Django, FastAPI), the folder that holds

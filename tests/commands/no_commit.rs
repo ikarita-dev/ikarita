@@ -27,7 +27,7 @@ pub struct App {
     change: Option<(&'static str, &'static str, &'static str)>,
 }
 
-pub const APPS: [App; 5] = [
+pub const APPS: [App; 6] = [
     App {
         example: "php-cakephp-library",
         folders: &[
@@ -43,6 +43,21 @@ pub const APPS: [App; 5] = [
             "src/Controller/BooksController.php",
             "class BooksController extends AppController\n{\n",
             "class BooksController extends AppController\n{\n    public function news()\n    {\n        return $this->render('aa_secretzq');\n    }\n\n",
+        )),
+    },
+    // Its addresses have ways (35a).
+    App {
+        example: "php-cakephp-workshop",
+        folders: &[
+            ("config", "php"),
+            ("templates/Repairs", "php"),
+            ("webroot", "css"),
+        ],
+        code: "src/Controller/VisiblezqController.php",
+        change: Some((
+            "src/Controller/RepairsController.php",
+            "$this->render('view');",
+            "$this->render('aa_secretzq');",
         )),
     },
     App {

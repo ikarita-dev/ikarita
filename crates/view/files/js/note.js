@@ -43,22 +43,21 @@ function impactLine(label, { usedBy, uses }, routes) {
     users.direct ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]
       // The routes reach a file of templates or SQL, and no part does.
       : routes ? [sign('i-usedby', '▲'), ` ${routes} can use a file of `, name, '.'] : ['Nothing on the map uses ', name, '.'],
-    needs.direct ? [' ', sign('i-uses', '▼'), ` It uses ${plural(needs.direct, 'part', 'parts')}.`] : ' It uses no other part on the map.',
+    needs.direct ? [' ', sign('i-uses', '▼'), ` It uses ${plural(needs.direct, 'part')}.`] : ' It uses no other part on the map.',
   ]);
 }
 
 // With the notices of a changed position (12f).
 function showNote(node, data, change, state, notices, impact, label, routes) {
+  const help = (text) => element('span', 'help', text);
   node.replaceChildren();
-  if (data.mode !== 'local') append(node, snapshotLine(data));
-  if (state.view === 'change') {
-    append(node, changeSummary(data, change ? change.level(state.open) : null));
-  }
-  if (state.view === 'impact' && state.sel === null) {
-    append(node, element('span', 'help', 'Select a part to see what can break if you change it.'));
-  }
-  if (state.view === 'impact' && impact) append(node, impactLine(label, impact, routes));
-  if (state.view !== 'impact' && byId('map').matches('.many-lines')) append(node, element('span', 'help', 'Select a part to see its lines.'));
-  for (const text of notices) append(node, element('span', 'notice', text));
+  append(node, [
+    data.mode !== 'local' && snapshotLine(data),
+    state.view === 'change' && changeSummary(data, change ? change.level(state.open) : null),
+    state.view === 'impact' && state.sel === null && help('Select a part to see what can break if you change it.'),
+    state.view === 'impact' && impact && impactLine(label, impact, routes),
+    state.view !== 'impact' && byId('map').matches('.many-lines') && help('Select a part to see its lines.'),
+    notices.map((text) => element('span', 'notice', text)),
+  ]);
   node.hidden = node.childNodes.length === 0;
 }

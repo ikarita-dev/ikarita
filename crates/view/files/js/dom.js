@@ -41,12 +41,13 @@ function actionButton(className, content, act, attributes) {
 const byId = (id) => document.getElementById(id);
 
 // A choice that the browser keeps when it can: a private window keeps
-// none, and its value is then null.
+// none: `keep` is then false, and the value null.
 function keep(key, value) {
   try {
     localStorage.setItem(key, value);
+    return true;
   } catch (error) {
-    // Not kept.
+    return false;
   }
 }
 
@@ -66,7 +67,8 @@ function onHover(node, light) {
   }
 }
 
-function plural(count, one, many) {
+// `1 part`, `2 parts`; `many` only for words that take more than an `s`.
+function plural(count, one, many = `${one}s`) {
   return count === 1 ? `1 ${one}` : `${count} ${many}`;
 }
 

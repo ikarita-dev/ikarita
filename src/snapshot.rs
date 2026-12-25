@@ -18,13 +18,13 @@ use ikarita_model::{Map, Part, Role, StableName};
 use crate::change_json::ChangeData;
 use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
-use crate::reach_json::{ReachData, not_followed_data, reach_data};
+use crate::reach_json::{ReachData, WayData, not_followed_data, reach_data, ways_data};
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 14 since it holds the picture
+/// The version of the snapshot document (14a): 15 since it holds the picture
 /// of a request with `src/` open (33c, D849).
-pub const SNAPSHOT: u32 = 14;
+pub const SNAPSHOT: u32 = 15;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -171,6 +171,9 @@ struct Snapshot<'a> {
     /// the map does not follow (33b, D786).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     reach: ReachData<'a>,
+    /// What a person sees who follows an address (35a, D850).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    ways: Vec<WayData<'a>>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     not_followed: Vec<(&'a str, &'a str, &'a str)>,
     /// The Apps whose routes can reach a file, and do not always do it
@@ -280,6 +283,7 @@ pub fn snapshot_json(
         tree: TreeData::of(tree),
         now: MapData::of(now, people, &tree.in_files),
         reach: reach_data(reach),
+        ways: ways_data(reach),
         not_followed: not_followed_data(reach),
         can_reach: reach.can.iter().collect(),
         compared: &header.compared,

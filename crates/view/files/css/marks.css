@@ -75,3 +75,7 @@
 .many-lines .line:not(.lit, .chosen, .marked) { opacity: 0.13; }
 .many-lines:is(.view-change, .has-focus, .one-part) .line:not(.lit, .chosen, .direct, .m-new, .m-removed),
 .many-marks .line:not(.lit, .chosen) { display: none; }
+/* The picture of a request keeps its columns, and only the pairs of the
+   selected part stand out (33a, 33c). */
+.many-pairs.has-focus .quiet-line:not(.lit, .chosen, .direct) { display: none; }
+.many-pairs.has-focus .line:not(.lit, .chosen, .direct) { opacity: 0.13; }

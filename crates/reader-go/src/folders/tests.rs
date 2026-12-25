@@ -61,6 +61,7 @@ fn facts(sources: &[(&str, &str)], others: &[&str]) -> Facts {
         name: StableName::from_text("go-module:."),
         path: "a.dev/shop".to_owned(),
         packages: Vec::new(),
+        from_files: None,
     }];
     let owners = vec![0; packages.len()];
     let found = folder_calls(&files, &packages, &owners, &modules);

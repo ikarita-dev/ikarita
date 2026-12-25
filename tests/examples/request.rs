@@ -18,9 +18,9 @@ use super::harness::{RepoCopy, difference, snapshot};
 const OPEN: &str = "SQL with a table name that is not a fixed text";
 
 /// What one route reaches: false for a stop that is only approximate.
-type Reached<'f> = BTreeMap<&'f Stop, bool>;
+pub type Reached<'f> = BTreeMap<&'f Stop, bool>;
 
-fn reached<'f>(facts: &'f Facts, from: &'f Stop) -> Reached<'f> {
+pub fn reached<'f>(facts: &'f Facts, from: &'f Stop) -> Reached<'f> {
     let mut next: HashMap<&Stop, Vec<(&Stop, bool)>> = HashMap::new();
     for step in &facts.steps {
         next.entry(&step.from)
@@ -36,14 +36,17 @@ fn reached<'f>(facts: &'f Facts, from: &'f Stop) -> Reached<'f> {
                 continue;
             }
             found.entry(at).or_insert(only_sure);
+            // The class around a method does not run its other methods.
+            let whole = |stop: &Stop| stop.member.as_deref().is_none_or(str::is_empty);
             let own = next.get(at).into_iter().flatten();
+            let own = own.filter(|own| !whole(at) || whole(own.0));
             front.extend(own.filter(|own| own.1 || !only_sure).map(|own| own.0));
         }
     }
     found
 }
 
-fn sign(sure: bool) -> &'static str {
+pub fn sign(sure: bool) -> &'static str {
     if sure { "" } else { "~" }
 }
 
@@ -175,6 +178,6 @@ fn compared(name: &str) -> Facts {
     facts
 }
 
-fn is_comment(line: &str) -> bool {
+pub fn is_comment(line: &str) -> bool {
     line.starts_with('#')
 }

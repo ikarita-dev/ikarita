@@ -1,0 +1,3487 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-app:.",
+    "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-app:.",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/shows",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/tickets",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/shows",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/tickets",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Actions",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:resources/views/shows",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:resources/views/tickets",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/shows",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/tickets",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/shows",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/tickets",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/shows",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/tickets",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/shows",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/shows",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/tickets",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/tickets",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Actions",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Actions",
+    "selected": [
+      {
+        "part": "php-file:app/Actions/SellTicket.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Actions/SellTicket.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Actions/SellTicket.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Actions",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Actions/SellTicket.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Actions/SellTicket.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "php-file:app/Actions/SellTicket.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Actions/SellTicket.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Actions/SellTicket.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Actions/SellTicket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Actions/SellTicket.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Actions/SellTicket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Actions",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views",
+        "boxes": [
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http/Controllers",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/AccountController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/AccountController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/AccountController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/AccountController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/AccountController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/AccountController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/AccountController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/Controller.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:app/Http/Controllers/ShowController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/TicketController.php",
+        "boxes": [
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Actions",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/AccountController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/AccountController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/AccountController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/AccountController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/AccountController.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/AccountController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "php-file:app/helpers.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "php-folder:app/Actions",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "php-folder:app/Models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "template-folder:resources/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/AccountController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/AccountController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/AccountController.php",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/ShowController.php",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/TicketController.php",
+            "to": "template-folder:resources/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/AccountController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/ShowController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/TicketController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Models",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:app/Models/LogEntry.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Record.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Seat.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Setting.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Stage.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Tag.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "php-file:app/Models/LogEntry.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Setting.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Tag.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Tag.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-file:app/Models/Setting.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/LogEntry.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Record.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "php-file:app/Models/LogEntry.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Record.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Seat.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Stage.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Setting.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Setting.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-file:app/Models/Setting.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Show.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Record.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Seat.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Stage.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Tag.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Tag.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Tag.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Stage.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Seat.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Tag.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Tag.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Tag.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Ticket.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Record.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Seat.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Tag.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Tag.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Tag.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/User.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Seat.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Tag.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Tag.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Tag.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/helpers.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Setting.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Setting.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-file:app/Models/Setting.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Actions",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Seat.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Tag.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/User.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Tag.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Tag.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Seat.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Show.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Tag.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Ticket.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "php-file:app/Models/LogEntry.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Stage.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Show.php",
+            "to": "php-file:app/Models/Tag.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Tag.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Record.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Ticket.php",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/helpers.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Actions",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/LogEntry.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Record.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Seat.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Setting.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Stage.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Tag.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/User.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/helpers.php",
+            "to": "php-file:app/Models/Setting.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Actions",
+            "to": "php-file:app/Models/User.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Show.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Ticket.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "template-folder:resources/views",
+    "selected": [
+      {
+        "part": "php-folder:app",
+        "boxes": [
+          {
+            "part": "template-folder:resources/views/shows",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:resources/views/tickets",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/shows",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/tickets",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/shows",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/tickets",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/shows",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/shows",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/tickets",
+        "boxes": [
+          {
+            "part": "php-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:app",
+            "to": "template-folder:resources/views/tickets",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

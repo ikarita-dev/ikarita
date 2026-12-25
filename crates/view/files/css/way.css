@@ -1,0 +1,23 @@
+/* The way of an address (35a): only the way is strong. */
+.follows .box:not(.on-way, .path-box), .follows .frame-row:not(.on-way), .follows .more-row:not(.on-way) { opacity: 0.3; }
+.follows .open-folder:not(.on-way) { opacity: 0.5; }
+.follows .line:not(.on-way), .follows .line-word[data-to]:not(.on-way) { display: none; }
+.follows .line.on-way { --lw: 2.4; opacity: 1; }
+.follows .request * { opacity: 1; }
+.on-way:not(.open-folder) .shape { stroke: var(--accent); stroke-width: 1.8; }
+.follows .inside, .follows .l4 { display: none; }
+.way-number { flex-shrink: 0; min-width: 15px; padding: 0 3px; background: var(--accent-fill); font: 700 10.5px/15px var(--mono); text-align: center; color: var(--bg); }
+.way-lines { display: block; font-weight: 700; color: var(--text); }
+.way-lines div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.on-way .item-text, .follows .more-row.on-way { color: var(--text); }
+.more-row.on-way { max-width: 100%; }
+.on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
+.way-step { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 8px; padding: 9px 0; border-top: 1px dashed var(--line); }
+.way-step:first-child { padding-top: 0; border-top: 0; }
+.way-step > .way-number { align-self: start; margin-top: 1px; }
+.way-step p { margin: 0; overflow-wrap: anywhere; }
+.way-step b { font-weight: 700; }
+.way-place { font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.way-place .place { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+/* In a narrow window the card is under the picture, as wide as the window. */
+@media (max-width: 760px) { .card.of-way:not(.large) { top: 46%; left: 10px; width: calc(100vw - 20px); } }

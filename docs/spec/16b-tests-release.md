@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:25:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:31:54+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -236,6 +236,15 @@ The speed tests are in their own test binary (D495). Cargo runs the test
 binaries one after the other, so no other test runs next to them. Each line
 is on the standard error of the test process, so the log of CI shows it:
 `speed: round 1 of 6: Python, growth (0.38 s to 1.19 s): 3.14 (at most 5)`.
+
+**The usual share is the middle of all machines** and not the number of one
+computer, since a language takes more of the work on one kind of processor
+than on another one. In the CI of `0.1.0-alpha.28` Python had 0.98 to 1.39 of
+its usual share: 1.39 on the Intel Mac, near the limit of 1.5. Its number is
+now 0.195 and not 0.176. PHP had 1.01 to 1.22, and its reader finds the tables
+of each method since `0.1.0-alpha.29`, about 1.2 times the work. Its number is
+now 0.310 and not 0.230. Five runs on one computer gave 0.282 for PHP and 0.160 for
+Python.
 
 **The measures** (2026-12-25, a computer of 10 cores): 20 runs on the quiet
 computer and 20 runs with a loop on each core (a load of 17 to 53) all

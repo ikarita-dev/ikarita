@@ -7,6 +7,7 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
 use ikarita::errors::ErrorMessage;
+use ikarita::messages::read_from_files;
 use ikarita_core::map_tree;
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{NAME, Reader, StableName, UsesFact, UsesTarget};
@@ -185,10 +186,10 @@ impl Drop for CargoOnly {
     }
 }
 
-/// The test with no `go` (05a, "When go is missing"): the Rust reader
-/// reads the crates, and the Go reader stops the run.
+/// The test with no `go` (05a, "When go cannot answer"): the map is the
+/// expected one, and the run says why the packages come from the files.
 #[test]
-fn a_path_with_no_go_stops_with_the_message_of_a_missing_command() {
+fn a_path_with_no_go_gives_the_same_map_and_says_it() {
     let copy = tree();
     let tree = copy.tree.clone();
     let folder = CargoOnly::new();
@@ -196,15 +197,17 @@ fn a_path_with_no_go_stops_with_the_message_of_a_missing_command() {
         .expect("a runner for the example");
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    let Err(error) = map_tree(&tree, &readers, &runner) else {
-        panic!("the run made a map with no go");
-    };
-    let message = ErrorMessage::of_core(&error);
-    assert_eq!(message.code, "missing-command");
+    let made = map_tree(&tree, &readers, &runner).expect("a map with no go");
+    let with_go = LanguageRunner::new(&tree.root).expect("a runner for the example");
+    let expected = map_tree(&tree, &readers, &with_go).expect("a map with go");
+    assert_eq!(made.map, expected.map);
+    assert_eq!(expected.from_files, []);
+    let warning = read_from_files(&made.from_files).expect("a warning");
+    assert_eq!(warning.code, "read-from-files");
     assert_eq!(
-        message.standard_error(),
+        warning.message,
         format!(
-            "{NAME}: the command \"go\" is needed for tools/sync/go.mod and was not found. Install Go from https://go.dev/dl, then run the command again.\n"
+            "the command \"go\" is needed for tools/sync/go.mod and was not found. {NAME} read the packages from the files and downloaded nothing. The map has each package, but go did not check the list."
         )
     );
 }

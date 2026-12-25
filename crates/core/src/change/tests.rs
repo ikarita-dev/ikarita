@@ -31,6 +31,7 @@ pub(super) fn core(map: Map) -> CoreMap {
         tree: Default::default(),
         reach: Default::default(),
         flows: Vec::new(),
+        from_files: Vec::new(),
     }
 }
 

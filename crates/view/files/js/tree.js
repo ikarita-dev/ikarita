@@ -48,7 +48,7 @@ function makeTree(aside, world) {
   // The part or the folder box of a row, or null (20b): of the name under
   // the pointer in a row with more than one part (D753).
   const target = (node, event) => {
-    const name = event && event.target.closest('[data-step]');
+    const name = event?.target.closest('[data-step]');
     if (name) return name.dataset.step;
     return node.part ? node.part.name : node.keys.findLast(world.isBox) || null;
   };

@@ -24,7 +24,7 @@ use crate::parse::ParseServer;
 use crate::request_path::{NotFollowed, RouteStart, StepFact};
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
-use crate::table_use::TableFact;
+use crate::table_use::{FunctionLines, OpenQuery, TableFact};
 use crate::values::{
     FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType, Station,
 };
@@ -101,6 +101,11 @@ pub struct Facts {
     pub variables: Vec<VariableFact>,
     /// The tables that the code of a request can read or write (33d).
     pub tables: Vec<TableFact>,
+    /// The queries of a request whose table the code does not name (35a).
+    pub open_queries: Vec<OpenQuery>,
+    /// The lines and the names of the functions that a request can pass
+    /// (35a).
+    pub functions: Vec<FunctionLines>,
     /// The code that each job runs (21c).
     pub runs: Vec<RunsFact>,
     /// The `main` of each scope of each Wrangler file (07e, D361).
@@ -144,6 +149,21 @@ pub struct Facts {
     /// True when the steps say what the code can reach, and not what each
     /// request does (33c, D835).
     pub can_reach: bool,
+    /// The manifests that the reader read with no answer of the command of
+    /// the language (05a); never in the map data.
+    pub from_files: Vec<FromFiles>,
+}
+
+/// A manifest whose parts come from the files alone: the command is
+/// missing, or too old for the manifest (05a). The command `map` says it.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct FromFiles {
+    pub manifest: String,
+    pub command: crate::values::Program,
+    /// True when the command is not on the `PATH`.
+    pub missing: bool,
+    /// The version of the language that the manifest asks for.
+    pub version: Option<String>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for

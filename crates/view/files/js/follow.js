@@ -1,0 +1,150 @@
+// The way of one address (35a): its steps from the data of the tool, and
+// the card that says them.
+
+const fileName = (path) => path.split('/').pop();
+const holdsNumber = (runs, number) => runs.some((first, at) => at % 2 === 0 && first <= number && number <= runs[at + 1]);
+// True for a sure number, false for an approximate one, null for no one.
+const sureOf = ([sure, unsure], number) => holdsNumber(sure, number) || (holdsNumber(unsure, number) ? false : null);
+
+// The code before each address, and the rest that no address shows.
+const NOT_ON_THE_WAY = [
+  'the code before each address: sign-in, permissions, middleware',
+  'events and jobs that this code starts',
+  'code that the app chooses only when it runs',
+  'queries that the page itself starts',
+  'rows that the database or an association deletes with others',
+  'tables that only SQL text names, or a rule for each query of a model',
+  'relations of an object when the code does not say its type',
+  'a service that a package calls: its card names the files',
+];
+
+// By the number of a route: `routes` the line that has it, `code` the
+// function that answers it.
+function readWays({ ways = [] }) {
+  const [routes, code] = [new Map(), new Map()];
+  for (const [path, lines, functions] of ways) {
+    for (const [line, runs] of lines) eachNumber(runs, (number) => routes.set(number, { path, line }));
+    for (const [name, line, runs] of functions) eachNumber(runs, (number) => code.set(number, { path, name, line }));
+  }
+  return { ways, routes, code };
+}
+
+// The names of the uses, each with true when one use is sure. First the ones
+// of the code that answers, then the ones that the address names, then the
+// most used.
+function wayNames(uses, answer, address) {
+  const names = new Map();
+  for (const { path, code, name, sure } of uses) {
+    const own = names.get(name) || { name, sure: false, rank: address.includes(name) ? 1e4 : 0 };
+    own.sure ||= sure;
+    own.rank += path === answer.path && code === answer.name ? 1e6 : 1;
+    names.set(name, own);
+  }
+  return [...names.values()].sort((a, b) => b.rank - a.rank || codeOrder(a.name, b.name));
+}
+
+// The steps of an address, in the order of their kinds: the routes, the
+// code, the tables, the services, the page. `reached` has each file.
+function wayOf(number, { ways: { ways, routes, code }, reach }) {
+  const { owner, item } = reach.routes[number];
+  const answer = code.get(number) || {};
+  const uses = { reads: [], writes: [], open: [], calls: [] };
+  for (const [path, , functions] of ways) {
+    for (const [own, , , items] of functions) {
+      for (const [line, kind, name, ...runs] of items) {
+        const sure = sureOf(runs, number);
+        if (sure !== null) uses[kind].push({ path, code: own, line, name, sure });
+      }
+    }
+  }
+  const reached = new Map(reach.files.map(([path, runs]) => [path, sureOf(runs, number)]).filter(([, sure]) => sure !== null));
+  const [page] = [...reached.keys()].filter((path) => path.endsWith(`/${item.page}`)).sort((a, b) => reached.get(b) - reached.get(a) || a.length - b.length);
+  const steps = [
+    { kind: 'routes', uses: [routes.get(number)] },
+    { kind: 'code', uses: answer.path ? [answer] : [] },
+    ...Object.entries(uses).filter(([, own]) => own.length > 0).map(([kind, own]) => ({ kind, uses: own, names: wayNames(own, answer, item.label) })),
+    { kind: 'page', uses: page ? [{ path: page, line: null }] : [], page: item.page },
+  ].map((step, at) => ({ ...step, number: at + 1 }));
+  return { owner, answer, steps, reached };
+}
+
+// `a, b and c`, each name strong.
+const strongNames = (names) => names.map((name, at) => [at === 0 ? '' : at === names.length - 1 ? ' and ' : ', ', element('b', null, name)]);
+const useName = (step, name, world) => (step.kind === 'calls' ? world.parts.get(name).label : name);
+
+// The sentences of a step; a name that the code does not say for sure is
+// in its own one.
+function stepWords(step, { answer }, world) {
+  const { kind, uses, names } = step;
+  if (kind === 'routes') return [strongNames([fileName(uses[0].path)]), ' sends it to the code.'];
+  if (kind === 'code') return answer.name ? [strongNames([answer.name]), ' answers it.'] : 'The map cannot name the code that answers it.';
+  if (kind === 'open') return `The map cannot name the table of ${plural(uses.length, 'query', 'queries')}. Perhaps it uses more tables.`;
+  if (kind === 'page') {
+    return step.page ? ['It can show the page ', element('b', null, breakable(step.page)), '.']
+      : 'The map finds no page. It can answer with data, or go to another address.';
+  }
+  const word = { reads: 'read', writes: 'write', calls: 'call' }[kind];
+  const [sure, unsure] = [true, false].map((own) => names.filter((name) => name.sure === own).map(({ name }) => useName(step, name, world)));
+  // One function that is not the one that answers.
+  const [{ path, code }] = uses;
+  const other = uses.every((use) => use.path === path && use.code === code) && (path !== answer.path || code !== answer.name);
+  return [
+    sure.length > 0 && [`It can ${word} `, strongNames(sure), other && `, in ${code}`, '.'],
+    unsure.length > 0 && element('div', 'perhaps', [`Perhaps it can ${sure.length > 0 ? 'also ' : ''}${word} `, strongNames(unsure), '.']),
+  ];
+}
+
+const firstRows = (rows, first, one) => [rows.slice(0, first), rows.length > first && moreRows(`+${plural(rows.length - first, one)}`, rows.slice(first))];
+
+// A place that opens its file: over the map on the local page, at its line.
+const placeLink = (world, place, text) => (world.read ? actionButton('place link', breakable(text), () => world.read(place.path, place.line)) : placeNode(world.links, place));
+
+// The places of a step, first one for each name. With more than one name in
+// the step, each place has its own.
+function stepPlaces(step, world) {
+  const places = new Map();
+  for (const { path, line, name } of step.uses) {
+    const text = line === null ? path : `${path}:${line}`;
+    if (!places.has(text)) places.set(text, { path, line, names: [] });
+    if (step.names?.length > 1) places.get(text).names.push(useName(step, name, world));
+  }
+  const said = new Set();
+  const isNew = new Set([...places.values()].filter(({ names }) => names.filter((name) => !said.has(name) && said.add(name)).length > 0));
+  const rows = [...places].sort(([, a], [, b]) => isNew.has(b) - isNew.has(a)).map(([text, place]) => element('div', 'way-place', [
+    placeLink(world, place, text),
+    element('span', 'way-names', ` ${place.names.join(', ')}`),
+  ]));
+  return firstRows(rows, 3, 'more place');
+}
+
+// The folders of the other files, the ones with the most files first. A
+// folder opens to its files.
+function passedSection({ steps, reached }, world) {
+  const named = new Set(steps.flatMap(({ uses }) => uses.map(({ path }) => path)));
+  const folders = new Map();
+  for (const path of reached.keys()) {
+    const folder = path.slice(0, path.lastIndexOf('/') + 1) || './';
+    if (!named.has(path)) folders.set(folder, [...(folders.get(folder) || []), path]);
+  }
+  const all = [...folders].sort((a, b) => b[1].length - a[1].length || codeOrder(a[0], b[0]));
+  const rows = all.map(([folder, files]) => moreRows([breakable(folder), element('span', 'way-names', ` ${plural(files.length, 'file')}`)],
+    files.map((path) => element('div', 'way-place', placeLink(world, { path, line: null }, path)))));
+  return rows.length > 0 && section('passes', 'Other files that it passes', all.reduce((sum, [, files]) => sum + files.length, 0), firstRows(rows, 5, 'more folder'));
+}
+
+// The card of an address.
+function wayCard(way, title, world) {
+  return [
+    element('div', 'card-head', [
+      element('h2', 'card-label', breakable(title)),
+      element('div', 'card-kind', element('span', 'kind', `address of ${nearestApp(way.owner, world.parts).label}`)),
+      element('div', 'card-buttons', cardButton('Close', false, () => world.close())),
+    ]),
+    section('way', 'The way of this address', null, element('ol', 'way-steps', way.steps.map((step) => element('li', 'way-step', [
+      element('span', 'way-number', step.number, { 'aria-hidden': 'true' }),
+      element('div', null, [element('p', null, stepWords(step, way, world)), stepPlaces(step, world)]),
+    ])))),
+    passedSection(way, world),
+    notKnown('What the map does not follow', NOT_ON_THE_WAY),
+  ];
+}

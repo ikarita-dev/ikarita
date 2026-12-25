@@ -61,7 +61,7 @@ function onlyFolder(name, levels, parts, all) {
   const inner = levels.get(name);
   const inside = inner ? insideBoxes(inner).filter((place) => all || !place.changeOnly) : [];
   const part = inside.length === 1 ? parts.get(inside[0].part) : null;
-  return part && part.word === 'folder' && levels.has(part.name) ? part.name : null;
+  return part?.word === 'folder' && levels.has(part.name) ? part.name : null;
 }
 
 // The frame of a view: `frame.height` in the change view, else
@@ -197,16 +197,21 @@ function drawLevel(svg, view, entering) {
   const words = svgElement('g', { class: 'words' }, [
     places.request && requestNode(places.request),
     places.flow && [places.flow.shared.map(sharedNode), places.flow.captions.map(wordNode)],
-    places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => wordNode(line.word)),
-    (places.rows || []).map((row) => rowNode(row, places.flow ? view.unfold : view.open, parts.get(row.part))),
+    places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
+    (places.rows || []).map((row) => {
+      const node = rowNode(row, places.flow ? view.unfold : view.open, parts.get(row.part));
+      if (row.more) node.firstChild.dataset.part = row.part;
+      return node;
+    }),
   ]);
   const path = pathGroup(places, all, data.open, view.go, view.texts);
   if (entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
-  const full = !places.request && !places.flow && lines.childNodes.length > FULL_LINES;
-  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? ' many-lines' : ''}`);
+  const full = lines.childNodes.length > FULL_LINES;
+  const isRequest = places.request || places.flow;
+  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? (isRequest ? ' many-pairs' : ' many-lines') : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 
@@ -238,7 +243,7 @@ function lightPart(svg, name, on, impact) {
   for (const node of svg.querySelectorAll('.box.lit, .line.lit')) node.classList.remove('lit');
   const kept = on ? null : svg.querySelector('.box:focus-visible');
   const part = kept ? kept.dataset.part : on && name;
-  const way = part && impact && impact.boxes.has(part) ? wayTo(impact, part) : null;
+  const way = part && impact?.boxes.has(part) ? wayTo(impact, part) : null;
   svg.classList.toggle('shows-way', way !== null);
   if (part) {
     for (const box of svg.querySelectorAll('.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');
@@ -255,7 +260,7 @@ function showSelection(svg, name, lines) {
   for (const box of svg.querySelectorAll('.box')) {
     const chosen = box.dataset.part === name;
     box.classList.toggle('selected', chosen);
-    box.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    box.setAttribute('aria-pressed', chosen);
   }
   const chosen = name === null || !lines ? [] : linesOf(svg, name);
   for (const line of svg.querySelectorAll('.line')) line.classList.toggle('chosen', chosen.includes(line));

@@ -10,11 +10,14 @@
 mod address;
 mod child;
 mod comments;
+mod constraint;
 mod doc;
 mod entries;
 mod env;
 mod folders;
+mod from_files;
 mod golist;
+mod gomod;
 mod kinds;
 mod literal;
 mod modules;
@@ -138,6 +141,10 @@ impl Reader for GoReader {
             variables,
             runs: Vec::new(),
             addresses,
+            from_files: modules
+                .iter()
+                .filter_map(|module| module.from_files.clone())
+                .collect(),
             ..Facts::default()
         };
         facts.sort();

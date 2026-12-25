@@ -36,7 +36,7 @@ None.
 - [module `ikarita-reader-php::request::stations`](stations.md) · approximate · `use` line · [`crates/reader-php/src/request/objects.rs:7`](../../../../../crates/reader-php/src/request/objects.rs#L7)
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-php/src/request/objects.rs:8`](../../../../../crates/reader-php/src/request/objects.rs#L8)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 

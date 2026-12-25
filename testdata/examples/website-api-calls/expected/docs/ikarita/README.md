@@ -18,7 +18,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls of a website to a path that no part of the map serves
   - [`lonely/src/main.ts:1`](../../lonely/src/main.ts#L1)
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map

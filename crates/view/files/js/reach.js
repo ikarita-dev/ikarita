@@ -10,6 +10,7 @@ const REACH_ROWS = 16;
 function readReach(data, parts, { paths, nodes }) {
   const all = data.now.parts.map((part) => parts.get(part.name));
   const routes = all.flatMap((owner) => owner.entryPoints.filter((item) => item.interface === 'rest').map((item) => ({ owner, item })));
+  routes.forEach((route, number) => { route.number = number; });
   const changed = (data.change ? data.change.parts : []).filter((item) => item.change === 'changed' || item.change === 'new');
   const files = data.reach || [];
   const signs = new Set([...paths].filter(([, key]) => !nodes.get(key).folder && nodes.get(key).sign).map(([path]) => path));
@@ -27,6 +28,11 @@ function readReach(data, parts, { paths, nodes }) {
   };
 }
 
+// Each number of a list of runs: the first and the last one of each run.
+function eachNumber(runs, act) {
+  for (let at = 0; at < runs.length; at += 2) for (let number = runs[at]; number <= runs[at + 1]; number += 1) act(number);
+}
+
 const pathsOf = (routes) => new Set(routes.map(({ item }) => item.label.replace(/^\S+ /, '')));
 
 // The routes of the app of a part, as true for each number: for a library,
@@ -36,7 +42,7 @@ function appRoutes(part, world) {
   // Two apps can have one root folder: the routes say whose folder it is.
   const [first] = part.quiet ? routeNumbers(part, world).keys() : [];
   const app = (isCode(part) || part.folder || part.quiet) && nearestApp(first === undefined ? part : world.reach.routes[first].owner, world.parts);
-  if (!app || part.facts.some((fact) => fact.name === 'urls')) return null;
+  if (!app || hasFact(part, 'urls')) return null;
   const { apps, routes, can } = world.reach;
   if (!apps.has(app)) {
     const all = new Set(insideParts(app.name, world.parts).concat(app));
@@ -69,11 +75,7 @@ function routeNumbers(part, world, changed, holds = part && holdsPath(part, worl
   const found = new Map();
   for (const [path, runs] of world.reach.files) {
     if ((holds && !holds(path)) || (changed && !world.reach.changed.has(path))) continue;
-    runs.forEach((list, unsure) => {
-      for (let at = 0; at < list.length; at += 2) {
-        for (let number = list[at]; number <= list[at + 1]; number += 1) found.set(number, found.get(number) || !unsure);
-      }
-    });
+    runs.forEach((list, unsure) => eachNumber(list, (number) => found.set(number, found.get(number) || !unsure)));
   }
   return found;
 }
@@ -87,7 +89,7 @@ function checkList(numbers, mine, { routes, totals }) {
   if (!totals.has(mine)) totals.set(mine, pathsOf(routes.filter((route, number) => mine[number])).size);
   const many = unsure.length > mine.filter(Boolean).length / 2;
   const { size } = pathsOf(many ? sure : sure.concat(unsure));
-  return { sure, unsure, many, words: size > 0 ? `${size} of ${plural(totals.get(mine), 'route', 'routes')}` : null };
+  return { sure, unsure, many, words: size > 0 ? `${size} of ${plural(totals.get(mine), 'route')}` : null };
 }
 
 // Null for an app whose requests the map does not follow.
@@ -132,26 +134,26 @@ function missingWords(part, world) {
 function reachSection(part, world) {
   const changed = world.view === 'change';
   if (!changed && world.view !== 'impact') return null;
-  const mark = changed && world.change && world.change.part(part.name);
+  const mark = changeOf(part, world);
   if (changed && !(mark ? mark.change === 'changed' || mark.change === 'new' || mark.changedInside
     : part.quiet && [...world.reach.changed].some(holdsPath(part, world)))) return null;
   const mine = appRoutes(part, world);
   if (!mine) return null;
-  const quiet = (text) => section('to-check', 'Addresses to check', null, element('p', 'none-here', text));
+  const show = (count, ...content) => section('to-check', 'Addresses to check', count, content);
+  const quiet = (text) => element('p', 'none-here', text);
   if (!isFollowed(mine, world.reach)) {
     // Not for a library; the card has the routes of the part itself.
     return changed || nearestApp(part, world.parts).outputs.includes('library') || answers(part, world) ? null
-      : quiet('The map does not know the addresses for this framework yet.');
+      : show(null, quiet('The map does not know the addresses for this framework yet.'));
   }
   const numbers = routeNumbers(part, world, changed);
   const can = isCan(mine, world.reach, world);
   const used = usedWords(part, world, changed, can);
   const missing = missingWords(part, world);
-  if (numbers.size === 0) return section('to-check', 'Addresses to check', null, [element('p', 'none-here', `The map found no route that ${can ? 'can use' : 'uses'} ${used}.`), missing]);
+  if (numbers.size === 0) return show(null, quiet(`The map found no route that ${can ? 'can use' : 'uses'} ${used}.`), missing);
   const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
-  const rows = routeGroups(sure.concat(unsure)).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
+  const rows = routeGroups(sure.concat(unsure), world.ways).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
   const mixed = sure.length > 0;
-  const draw = (shown) => ownerGroups(shown, world, !mixed, !can);
   const first = Math.min(REACH_ROWS, many ? rows.filter((row) => row.sure).length : rows.length);
   const hints = [
     mixed && `Each of these routes ${can ? 'can use' : 'uses'} ${used}${unsure.length > 0 && !many ? '; with the word approximate, the code does not say it for sure' : ''}.`,
@@ -159,12 +161,11 @@ function reachSection(part, world) {
     !mixed && !many && `Approximate: the code does not say that each of these routes ${can ? 'can use' : 'uses'} ${used}.`,
     can && '"Can" means: the code of the route can reach it. A request does not always do it.',
   ];
-  return section('to-check', 'Addresses to check', words, [
+  return show(words,
     element('p', 'route-hint', hints.filter(Boolean).join(' ')),
-    draw(rows.slice(0, first)),
-    rows.length > first && element('details', 'more-items', [element('summary', null, `+${rows.length - first} more`), draw(rows.slice(first))]),
-    missing,
-  ]);
+    routeList(rows.slice(0, first), world, !mixed, !can),
+    rows.length > first && moreRows(`+${rows.length - first} more`, routeList(rows.slice(first), world, !mixed, !can)),
+    missing);
 }
 
 const answers = (part, world) => insideParts(part.name, world.parts).concat(part)

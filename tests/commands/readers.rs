@@ -43,7 +43,7 @@ fn missing_command() {
         "missing-command",
         "the command \"cargo\" is needed for Cargo.toml and was not found. Install Rust from https://rustup.rs, then run the command again.",
     );
-    let repo = TestRepo::with_example("go-root-module");
+    let repo = TestRepo::with_example("go-broken-manifest");
     let path = only_git(&repo);
     both(
         &repo,
@@ -51,6 +51,20 @@ fn missing_command() {
         "missing-command",
         "the command \"go\" is needed for go.mod and was not found. Install Go from https://go.dev/dl, then run the command again.",
     );
+}
+
+/// The commands map a repository whose `go.mod` asks for a newer Go, and
+/// say how they read it (05a, "When go cannot answer").
+#[test]
+fn a_newer_go_is_a_warning() {
+    let repo = TestRepo::with_example("go-newer-version");
+    let warning = "ikarita: go.mod needs go 1.999.0, and the go here is older. ikarita read the packages from the files and downloaded nothing. The map has each package, but go did not check the list.";
+    for command in ["map", "check"] {
+        let output = repo.run_with(&[command], &[]);
+        assert_eq!(output.code, Some(0), "{command}");
+        let errors = output.stderr;
+        assert!(errors.contains(warning), "{command}: {errors}");
+    }
 }
 
 #[test]

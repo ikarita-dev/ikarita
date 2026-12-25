@@ -2,8 +2,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{ReaderError, RouteStart, StepFact, Stop};
+use ikarita_model::{FunctionLines, OpenQuery, ReaderError, RouteStart, StepFact, Stop, TableFact};
 
+use super::data::{Found, Tables};
+use super::functions::lines;
 use super::layouts::{Around, HOOKS, bases};
 use super::settings::Settings;
 use super::shown::{of_pages, of_templates};
@@ -49,7 +51,18 @@ pub(super) struct Code<'c> {
     pub objects: BTreeMap<String, String>,
 }
 
-pub(super) struct Steps(BTreeSet<StepFact>);
+/// What the reader says about the requests.
+pub(crate) struct Request {
+    pub steps: Vec<StepFact>,
+    pub starts: Vec<RouteStart>,
+    pub tables: Vec<TableFact>,
+    /// The queries whose table the code does not name.
+    pub open: Vec<OpenQuery>,
+    pub functions: Vec<FunctionLines>,
+}
+
+#[derive(Default)]
+pub(super) struct Steps(pub(super) BTreeSet<StepFact>);
 
 impl Steps {
     pub(super) fn add(&mut self, from: Stop, to: Stop, sure: bool) {
@@ -69,8 +82,10 @@ pub(crate) fn steps(
     context: &Context<'_>,
     passes: &Passes,
     around: &[Around],
-) -> Result<(Vec<StepFact>, Vec<RouteStart>), ReaderError> {
+) -> Result<Request, ReaderError> {
     let mut steps = Steps(BTreeSet::new());
+    let mut found = Found::default();
+    let mut functions = Vec::new();
     let run = context.run;
     let followed = |at: usize| matches!(run.apps.list[at].source, Source::Laravel | Source::Cake);
     for at in (0..run.apps.list.len()).filter(|at| followed(*at)) {
@@ -85,6 +100,7 @@ pub(crate) fn steps(
             let Some(file) = context.files.code(path) else {
                 continue;
             };
+            functions.extend(lines(path, file));
             // The functions of a file do not say which one runs.
             if !file.decls.is_empty() {
                 let mut code = Code {
@@ -103,6 +119,13 @@ pub(crate) fn steps(
             }
         }
         of_interfaces(context, at, &mut steps);
+        let tables = Tables::new(context, at);
+        let own;
+        (own, steps) = tables.all(steps);
+        found.uses.extend(own.uses);
+        found.open.extend(own.open);
+        let routes = passes.routes.iter().filter(|route| route.app == at);
+        found.uses.extend(tables.bound(routes));
         of_templates(context, at, &mut steps)?;
     }
     of_pages(context, passes, &mut steps);
@@ -116,7 +139,13 @@ pub(crate) fn steps(
             ..route.start.clone()
         })
         .collect();
-    Ok((steps.0.into_iter().collect(), routes))
+    Ok(Request {
+        steps: steps.0.into_iter().collect(),
+        starts: routes,
+        tables: found.uses.into_iter().collect(),
+        open: found.open.into_iter().collect(),
+        functions,
+    })
 }
 
 /// A call of an interface runs the class that has it; with more than one
@@ -260,7 +289,17 @@ impl Code<'_> {
                     let word = name.rsplit('\\').next().unwrap_or(name);
                     let names = [name.clone(), word.to_owned()];
                     if let Some(to) = self.context.classes.function(self.at, &names) {
-                        steps.add(from.clone(), Stop::file(&to), true);
+                        let file = self.context.files.code(&to).into_iter();
+                        let mut members = file.flat_map(|file| &file.inside.members);
+                        let own = members.find(|member| {
+                            let own = member.name.strip_suffix("()");
+                            own.is_some_and(|own| names.iter().any(|name| name == own))
+                        });
+                        let to = match own {
+                            Some(own) => Stop::member(&to, &own.name),
+                            None => Stop::file(&to),
+                        };
+                        steps.add(from.clone(), to, true);
                     }
                 }
                 SiteKind::Layout | SiteKind::MaybeLayout => {}

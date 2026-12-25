@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:31:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -377,7 +377,8 @@ with or without the card, and x = (W − max(free, W × k + 16) / k) / 2. So
 a picture that is narrower than the free width is centred at the left of
 the card, and a wider picture starts 8 px from the left side of the stage
 and goes under the card. "Showing a box" then moves the selected box to
-the left of the card.
+the left of the card. The one exception is an address that the page follows
+([35a](/spec/35a-follow-one-address.md), "The size"; D854).
 
 The structure view and the impact view draw the places of `now` of a
 level when it has them (D271), and the change view draws the places.

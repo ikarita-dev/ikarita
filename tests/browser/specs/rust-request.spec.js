@@ -74,3 +74,20 @@ test('the view Impact shows the selected helper and its direct neighbours', asyn
   await page.keyboard.press('Escape');
   await expect(more(page)).toHaveCount(1);
 });
+
+test('the view Impact draws only the lines of the selected part, and the columns stay faint', async ({ page }) => {
+  await open(page, pages().desk);
+  await expect(page.locator('#map.many-pairs')).toHaveCount(1);
+  await box(page, 'module:library-desk::shelf').click();
+  await page.locator('#views [data-view="impact"]').click();
+  const lines = await page.locator('#map .line').evaluateAll((all) => all.map((line) => {
+    const style = getComputedStyle(line);
+    const { from, to } = line.dataset;
+    return { shows: style.display !== 'none', faint: Number(style.opacity) < 0.2, own: [from, to].includes('module:library-desk::shelf'), pair: line.classList.contains('quiet-line') };
+  }));
+  expect(lines.filter((line) => line.own && line.shows && !line.faint).length).toBeGreaterThan(0);
+  // The other pairs do not show, and the lines of the columns are faint.
+  expect(lines.filter((line) => !line.own && line.pair && line.shows)).toEqual([]);
+  expect(lines.filter((line) => !line.own && line.shows && !line.faint)).toEqual([]);
+  expect(lines.filter((line) => !line.own && line.shows).length).toBeGreaterThan(0);
+});

@@ -38,6 +38,7 @@ fn core(map: Map, folders: &[(&str, &str)], reasons: &[(&str, Reason)]) -> CoreM
         },
         reach: Default::default(),
         flows: Vec::new(),
+        from_files: Vec::new(),
     }
 }
 

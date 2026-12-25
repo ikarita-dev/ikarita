@@ -37,7 +37,7 @@ None.
 - [module `ikarita-core::folder_parts`](folder_parts.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:18`](../../../../crates/core/src/build.rs#L18)
 - [module `ikarita-core::hosted`](hosted.md) · approximate · `use` line · [`crates/core/src/build.rs:19`](../../../../crates/core/src/build.rs#L19)
 - [module `ikarita-core::join`](join.md) · approximate · `use` line · [`crates/core/src/build.rs:20`](../../../../crates/core/src/build.rs#L20)
-- [module `ikarita-core::local`](local.md) · approximate · path in the code · [`crates/core/src/build.rs:70`](../../../../crates/core/src/build.rs#L70)
+- [module `ikarita-core::local`](local.md) · approximate · path in the code · [`crates/core/src/build.rs:73`](../../../../crates/core/src/build.rs#L73)
 - [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/build.rs:21`](../../../../crates/core/src/build.rs#L21)
 - [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · `use` line · [`crates/core/src/build.rs:22`](../../../../crates/core/src/build.rs#L22)
 - [module `ikarita-core::not_read`](not_read.md) · approximate · `use` line · [`crates/core/src/build.rs:23`](../../../../crates/core/src/build.rs#L23)

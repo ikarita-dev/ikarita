@@ -18,7 +18,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - addresses whose host is not a fixed text
   - [`app/src/dyn.ts:2`](../../app/src/dyn.ts#L2)
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - entry points of frameworks with no pattern
 - imports of a name that no package.json declares
   - [`app/src/Footer.tsx:1`](../../app/src/Footer.tsx#L1)

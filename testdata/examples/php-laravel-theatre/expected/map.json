@@ -1,0 +1,1556 @@
+{
+  "format": 9,
+  "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/database.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/database.php"
+      ]
+    },
+    {
+      "name": "database:mysql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MySQL database",
+      "label": "MySQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "laravel/framework in composer.json"
+        },
+        {
+          "name": "default-of",
+          "value": "config/database.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/AccountController.php",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Laravel app",
+      "label": "theatre",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A theatre: its shows, its seats and its tickets.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A theatre: its shows, its seats and its tickets.",
+          "place": {
+            "path": "composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "laravel/framework"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "artisan",
+        "bootstrap/app.php",
+        "composer.json"
+      ]
+    },
+    {
+      "name": "php-file:app/Actions/SellTicket.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "SellTicket.php",
+      "parent": "php-folder:app/Actions",
+      "outputs": [],
+      "description": {
+        "summary": "Sells one seat of a show to one person.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sells one seat of a show to one person.",
+          "place": {
+            "path": "app/Actions/SellTicket.php",
+            "line": 10
+          },
+          "lastLine": 10
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Actions/SellTicket.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Actions/SellTicket.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/AccountController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "AccountController.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows a person their tickets.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows a person their tickets.",
+          "place": {
+            "path": "app/Http/Controllers/AccountController.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /account",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/AccountController.php",
+            "line": 13
+          },
+          "page": "account.blade.php"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /account/export/{table}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/AccountController.php",
+            "line": 20
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "account.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/account.blade.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/Http/Controllers/AccountController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/AccountController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/Controller.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Controller.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/Controller.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/Controller.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/ShowController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "ShowController.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the programme of the theatre.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the programme of the theatre.",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 12
+          },
+          "lastLine": 12
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 16
+          },
+          "page": "shows/index.blade.php"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /about",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 62
+          },
+          "page": "about.blade.php"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /report",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 40
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /report/seats",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 45
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /report/with/{table}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 55
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /shows/{show}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 26
+          },
+          "page": "shows/show.blade.php"
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /shows/{show}/tags",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 33
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "about.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/about.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "shows/index.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/shows/index.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "shows/show.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/shows/show.blade.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/Http/Controllers/ShowController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/ShowController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/TicketController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "TicketController.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Sells a ticket and takes it back.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sells a ticket and takes it back.",
+          "place": {
+            "path": "app/Http/Controllers/TicketController.php",
+            "line": 11
+          },
+          "lastLine": 11
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "Controller"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /tickets/{ticket}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/TicketController.php",
+            "line": 33
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /tickets/{ticket}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/TicketController.php",
+            "line": 24
+          },
+          "page": "tickets/show.blade.php"
+        },
+        {
+          "interface": "rest",
+          "label": "POST /shows/{show}/tickets",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/TicketController.php",
+            "line": 19
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "tickets/show.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/tickets/show.blade.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/Http/Controllers/TicketController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/TicketController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/LogEntry.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "LogEntry.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/LogEntry.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/LogEntry.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Record.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Record.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": {
+        "summary": "What each thing of the theatre has: a history.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "What each thing of the theatre has: a history.",
+          "place": {
+            "path": "app/Models/Record.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Record.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Record.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Seat.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Seat.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Seat.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Seat.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Setting.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Setting.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Setting.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Setting.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Show.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Show.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": {
+        "summary": "One show of the programme.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One show of the programme.",
+          "place": {
+            "path": "app/Models/Show.php",
+            "line": 11
+          },
+          "lastLine": 11
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Show.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Show.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Stage.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Stage.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Stage.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Stage.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Tag.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Tag.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Tag.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Tag.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Ticket.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Ticket.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": {
+        "summary": "One seat that a person paid for.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One seat that a person paid for.",
+          "place": {
+            "path": "app/Models/Ticket.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Ticket.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Ticket.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/User.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "User.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/User.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/User.php"
+      ]
+    },
+    {
+      "name": "php-file:app/helpers.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "helpers.php",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/helpers.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/helpers.php"
+      ]
+    },
+    {
+      "name": "php-folder:app",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Actions/SellTicket.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Actions",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Actions",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Actions/SellTicket.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Http",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Http",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/AccountController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Http/Controllers",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Laravel controllers",
+      "label": "Controllers",
+      "stations": [
+        "answer"
+      ],
+      "parent": "php-folder:app/Http",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/AccountController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Models",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Eloquent models",
+      "label": "Models",
+      "stations": [
+        "data"
+      ],
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/LogEntry.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "route-file:routes",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "11, 3 of them under /report"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/web.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "routes/web.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "resources/views",
+      "stations": [
+        "page"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/about.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/about.blade.php",
+        "resources/views/account.blade.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views/shows",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "shows",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/shows/index.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/shows/index.blade.php",
+        "resources/views/shows/show.blade.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views/tickets",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "tickets",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/tickets/show.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/tickets/show.blade.php"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:app/Actions/SellTicket.php",
+      "to": "php-file:app/Models/Show.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Actions/SellTicket.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Show"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Actions/SellTicket.php",
+      "to": "php-file:app/Models/Ticket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Actions/SellTicket.php",
+            "line": 6
+          },
+          "name": "App\\Models\\Ticket"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Actions/SellTicket.php",
+      "to": "php-file:app/Models/User.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Actions/SellTicket.php",
+            "line": 7
+          },
+          "name": "App\\Models\\User"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/AccountController.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Http/Controllers/AccountController.php",
+            "line": 6
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/AccountController.php",
+      "to": "template-folder:resources/views",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/AccountController.php",
+            "line": 17
+          },
+          "name": "account.blade.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/ShowController.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 9
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/ShowController.php",
+      "to": "php-file:app/Models/Seat.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Seat"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/ShowController.php",
+      "to": "php-file:app/Models/Show.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 6
+          },
+          "name": "App\\Models\\Show"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/ShowController.php",
+      "to": "php-file:app/helpers.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 23
+          },
+          "name": "function setting"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/ShowController.php",
+      "to": "template-folder:resources/views",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 64
+          },
+          "name": "about.blade.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/ShowController.php",
+      "to": "template-folder:resources/views/shows",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 23
+          },
+          "name": "shows/index.blade.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/TicketController.php",
+      "to": "php-file:app/Actions/SellTicket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/TicketController.php",
+            "line": 5
+          },
+          "name": "App\\Actions\\SellTicket"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/TicketController.php",
+      "to": "php-file:app/Models/Show.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/TicketController.php",
+            "line": 6
+          },
+          "name": "App\\Models\\Show"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/TicketController.php",
+      "to": "php-file:app/Models/Ticket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/TicketController.php",
+            "line": 7
+          },
+          "name": "App\\Models\\Ticket"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/TicketController.php",
+      "to": "template-folder:resources/views/tickets",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/TicketController.php",
+            "line": 30
+          },
+          "name": "tickets/show.blade.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/LogEntry.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/LogEntry.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Record.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Record.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Record.php",
+      "to": "php-file:app/Models/LogEntry.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Record.php",
+            "line": 15
+          },
+          "name": "App\\Models\\LogEntry"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Seat.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Seat.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Seat.php",
+      "to": "php-file:app/Models/Stage.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Seat.php",
+            "line": 12
+          },
+          "name": "App\\Models\\Stage"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Setting.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Setting.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Show.php",
+      "to": "php-file:app/Models/Record.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Show.php",
+            "line": 13
+          },
+          "name": "App\\Models\\Record"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Show.php",
+      "to": "php-file:app/Models/Seat.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Show.php",
+            "line": 17
+          },
+          "name": "App\\Models\\Seat"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Show.php",
+      "to": "php-file:app/Models/Stage.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Show.php",
+            "line": 22
+          },
+          "name": "App\\Models\\Stage"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Show.php",
+      "to": "php-file:app/Models/Tag.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Show.php",
+            "line": 27
+          },
+          "name": "App\\Models\\Tag"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Stage.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Stage.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Tag.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Tag.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Ticket.php",
+      "to": "php-file:app/Models/Record.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Ticket.php",
+            "line": 10
+          },
+          "name": "App\\Models\\Record"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Ticket.php",
+      "to": "php-file:app/Models/Show.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/Ticket.php",
+            "line": 14
+          },
+          "name": "App\\Models\\Show"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/User.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/User.php",
+            "line": 6
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/User.php",
+      "to": "php-file:app/Models/Ticket.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Models/User.php",
+            "line": 12
+          },
+          "name": "App\\Models\\Ticket"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/helpers.php",
+      "to": "php-file:app/Models/Setting.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/helpers.php",
+            "line": 3
+          },
+          "name": "App\\Models\\Setting"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/AccountController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 18
+          },
+          "name": "GET /account"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/ShowController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 8
+          },
+          "name": "GET /"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/TicketController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 15
+          },
+          "name": "POST /shows/{show}/tickets"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "queries of a CakePHP or a Laravel app whose table the code does not name",
+      "place": {
+        "path": "app/Http/Controllers/AccountController.php",
+        "line": 22
+      }
+    },
+    {
+      "text": "queries of a CakePHP or a Laravel app whose table the code does not name",
+      "place": {
+        "path": "app/Http/Controllers/ShowController.php",
+        "line": 58
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
+      "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": "config/database.php",
+        "line": 4
+      }
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel and Axum",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 2
+    }
+  ],
+  "notRead": []
+}

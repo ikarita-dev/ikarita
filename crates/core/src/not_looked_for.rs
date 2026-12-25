@@ -8,9 +8,8 @@ use crate::run::ReaderFacts;
 /// The general entries (02b; 21a; 22a; 28a; 33a). No reader gives them; they are always
 /// present, also when a reader did not run. The guide of the site lists
 /// each one (D186), and a test checks it.
-pub const GENERAL: [&str; 12] = [
+pub const GENERAL: [&str; 11] = [
     "calls over the network with no fixed address or path in the code",
-    "calls through a trait",
     "SQL tables",
     "the difference between a read and a write",
     "UTCP entry points",

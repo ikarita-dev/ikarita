@@ -131,5 +131,24 @@ fn texts(value: &Value, field: &str) -> Vec<String> {
         .unwrap_or_default()
 }
 
+/// True when `go` could not answer for a reason that is not in the files:
+/// there is no `go`, or it is older than the Go of the `go.mod` or of a
+/// module that it needs (05a, "When go cannot answer"). A `go` before 1.21
+/// does not know a version such as `1.21.0` or a newer word of a `go.mod`.
+pub(crate) fn cannot_answer(error: &ReaderError) -> bool {
+    match error {
+        ReaderError::MissingCommand { .. } => true,
+        ReaderError::BrokenManifest { message, .. }
+        | ReaderError::CommandFailed { message, .. } => {
+            message.contains("requires go >= ")
+                || message.contains("invalid go version '")
+                || ["toolchain", "godebug", "tool", "ignore"]
+                    .iter()
+                    .any(|word| message.contains(&format!("unknown directive: {word}\n")))
+        }
+        _ => false,
+    }
+}
+
 #[cfg(test)]
 mod tests;

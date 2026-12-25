@@ -70,7 +70,7 @@ pub use places::{
     Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
     PathPlace, QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
 };
-pub use reach::{Reach, Reached};
+pub use reach::{Reach, Reached, WayFile, WayFunction, WayUse, Ways};
 pub use request::{Item, LineLook, Look, More, Request, Row as FrameRow};
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
