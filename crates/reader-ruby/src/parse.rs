@@ -4,6 +4,8 @@
 //! their nesting, its `require` lines, and its file comment. The tree is
 //! walked with a cursor, not by recursion.
 
+use std::borrow::Cow;
+
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
@@ -16,6 +18,7 @@ mod env;
 mod gemfile;
 mod model;
 mod reads;
+mod repair;
 mod settings;
 mod shown;
 mod walk;
@@ -139,8 +142,10 @@ impl RbParser {
         Ok(RbParser { parser })
     }
 
-    fn tree(&mut self, source: &str) -> Option<Tree> {
-        self.parser.parse(source, None)
+    /// The tree, with the text that it is of.
+    fn tree<'s>(&mut self, source: &'s str) -> Option<(Tree, Cow<'s, str>)> {
+        let (tree, text) = repair::parse(&mut self.parser, source)?;
+        Some((tree, text.map_or(Cow::Borrowed(source), Cow::Owned)))
     }
 
     /// The facts of a code file.
@@ -150,12 +155,12 @@ impl RbParser {
                 partial: true,
                 ..RbFile::default()
             },
-            |tree| {
-                let mut file = walk::facts_of(&tree, source);
-                if address::has_address(source) || reads::has_read(source) {
-                    let collector = collect::collect(&tree, source);
-                    address::addresses(&collector, source, &mut file);
-                    reads::reads(&collector, source, &mut file);
+            |(tree, source)| {
+                let mut file = walk::facts_of(&tree, &source);
+                if address::has_address(&source) || reads::has_read(&source) {
+                    let collector = collect::collect(&tree, &source);
+                    address::addresses(&collector, &source, &mut file);
+                    reads::reads(&collector, &source, &mut file);
                 }
                 file
             },
@@ -169,7 +174,7 @@ impl RbParser {
                 partial: true,
                 ..Gemfile::default()
             },
-            |tree| gemfile::gemfile(&tree, source),
+            |(tree, source)| gemfile::gemfile(&tree, &source),
         )
     }
 
@@ -180,7 +185,7 @@ impl RbParser {
                 partial: true,
                 ..DslFile::default()
             },
-            |tree| dsl::dsl_of(&tree, source),
+            |(tree, source)| dsl::dsl_of(&tree, &source),
         )
     }
 
@@ -191,7 +196,7 @@ impl RbParser {
                 partial: true,
                 ..Gemspec::default()
             },
-            |tree| gemfile::gemspec(&tree, source),
+            |(tree, source)| gemfile::gemspec(&tree, &source),
         )
     }
 }

@@ -53,7 +53,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 12 parts inside, 1 related part outside and 13 relations.
+This part has 13 parts inside, 1 related part outside and 13 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -64,6 +64,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::parse::dsl`](parse/dsl.md) · A Ruby file of calls as data (27e, "The routes", "The inflection rules"): `config/routes.rb`, `config/routes/<name>.rb` and `config/initializers/inflections.rb`. · uses 2, used by 0
 - [module `ikarita-reader-ruby::parse::gemfile`](parse/gemfile.md) · The `Gemfile` and the `.gemspec` as data (27a, "The files that the reader reads as data"): only their literal forms, from the tree. · uses 0, used by 0
 - [module `ikarita-reader-ruby::parse::reads`](parse/reads.md) · The calls of one Ruby file that read files (28a, "How a reader finds a content folder"; D505): the path of each call, as far as it is a fixed text. · uses 2, used by 0
+- [module `ikarita-reader-ruby::parse::repair`](parse/repair.md) · Lets the reader see all of a Ruby file that uses one of two valid forms that the grammar refuses: a block argument with no name, and a method of one line that calls with no parentheses. · uses 0, used by 0
 - [module `ikarita-reader-ruby::parse::walk`](parse/walk.md) · The walk of the tree of a code file (27c, "The references", "The resolution"; 27b, "Descriptions"): each `class` and `module` with its full name, each constant reference with the nesting around it, each `require` line, and the comments that fill a whole line. · uses 6, used by 0
 
 ### Row 2
