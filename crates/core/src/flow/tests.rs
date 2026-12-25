@@ -9,6 +9,7 @@ use ikarita_model::{
 };
 
 mod module;
+mod one_file;
 
 use super::layout::{HIGHEST, height, sizes};
 use super::texts::for_whom;
