@@ -90,6 +90,7 @@ pub fn tables(text: &str) -> Tables {
         ..Tables::default()
     };
     let own = with_names(&words);
+    let mut cut = false;
     let mut add = |at: usize, access: TableAccess| {
         let Some(table) = name(&words, at) else {
             return;
@@ -137,6 +138,7 @@ pub fn tables(text: &str) -> Tables {
             }
             let mut table = skip(&words, at + 1, &["only", "lateral"]);
             add(table, TableAccess::Read);
+            cut |= hole_after(&words, table);
             // `FROM books b, loans l`.
             while let Some(comma) = comma_after(&words, table) {
                 table = skip(&words, comma + 1, &["only", "lateral"]);
@@ -144,7 +146,19 @@ pub fn tables(text: &str) -> Tables {
             }
         }
     }
+    found.open |= cut;
     found
+}
+
+/// True when a part that only the running program knows follows a table: it
+/// can join another one.
+fn hole_after(words: &[Word], table: usize) -> bool {
+    let hole = |at: usize| name(words, at).is_some_and(|own| own.contains(HOLE));
+    let at = skip(words, table + 1, &["as"]);
+    let is_short = words
+        .get(at)
+        .is_some_and(|short| short.name().is_some() && !NOT_SHORT.iter().any(|own| short.is(own)));
+    !hole(table) && (hole(at) || (is_short && hole(at + 1)))
 }
 
 /// The place of the comma after a table and its short name.

@@ -58,7 +58,7 @@ test('notCommitted holds only the changed file that the map names (14a, 7; 12e, 
 
 test('the snapshot inside the page has its encoding and its keys (14a, 4)', () => {
   // Only the shop has routes that the map follows (33c).
-  for (const [key, followed] of [['shop', ['reach', 'notFollowed', 'canReach']], ['fleet', []]]) {
+  for (const [key, followed] of [['shop', ['reach', 'ways', 'wayLimits', 'notFollowed', 'canReach']], ['fleet', []]]) {
     const text = snapshotText(pages()[key]);
     const data = JSON.parse(text);
     // No space and no line end between the tokens; each `<` as `<`.

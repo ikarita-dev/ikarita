@@ -9,6 +9,7 @@ use super::folders::Folders;
 use super::index::Index;
 use super::lines::{Lines, boxes, lines_by_level};
 use super::{Level, LevelFacts, LevelLine, PictureBox, RelationKey};
+use crate::flow::Flow;
 
 /// The tree of one map and the lines of each of its levels.
 pub(crate) struct MapLevels<'a> {
@@ -47,12 +48,18 @@ impl<'a> MapLevels<'a> {
 
     /// The open part of each level of now, in the order of 07b: level 1,
     /// then by stable name. With a compared map, also each part of now
-    /// that has parts inside only in the compared map.
-    pub(crate) fn opens(&self, before: Option<&MapLevels>) -> Vec<Option<StableName>> {
+    /// that has parts inside only in the compared map, and each App with a
+    /// flow (33c), whose files are the boxes of its picture.
+    pub(crate) fn opens(
+        &self,
+        before: Option<&MapLevels>,
+        flows: &[Flow],
+    ) -> Vec<Option<StableName>> {
         let index = &self.index;
         let mut opens: BTreeSet<&StableName> = (0..index.len())
             .filter(|&at| index.has_level(at))
             .map(|at| index.name(at))
+            .chain(flows.iter().map(|flow| &flow.app))
             .collect();
         if let Some(before) = before {
             for at in 0..before.index.len() {

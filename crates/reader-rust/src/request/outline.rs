@@ -7,8 +7,10 @@
 
 use serde::{Deserialize, Serialize};
 
+mod around;
 mod body;
 mod expr;
+mod flow;
 mod items;
 mod macros;
 mod text;
@@ -64,6 +66,8 @@ pub(crate) struct Outline {
     pub types: Vec<TypeItem>,
     #[serde(rename = "i", default, skip_serializing_if = "Vec::is_empty")]
     pub traits: Vec<TraitOf>,
+    #[serde(rename = "s", default, skip_serializing_if = "Vec::is_empty")]
+    pub inside: Vec<TypeInside>,
     #[serde(rename = "c", default, skip_serializing_if = "Vec::is_empty")]
     pub constants: Vec<Constant>,
     #[serde(rename = "m", default, skip_serializing_if = "Vec::is_empty")]
@@ -103,6 +107,9 @@ pub(crate) struct Function {
     /// False for a function of a trait with no body.
     #[serde(rename = "b", default, skip_serializing_if = "is_false")]
     pub has_body: bool,
+    /// Its first and its last line, for the place of what it does (35a).
+    #[serde(rename = "l", default, skip_serializing_if = "Option::is_none")]
+    pub lines: Option<(u32, u32)>,
 }
 
 /// One step of a function. Its value is what the later steps name by its
@@ -115,9 +122,9 @@ pub(crate) enum Step {
     /// A path that is not a variable: a function, a constant or a type.
     #[serde(rename = "p")]
     Path(Names),
-    /// A call, with the callee and the arguments.
+    /// A call, with the callee, the arguments and its line.
     #[serde(rename = "c")]
-    Call(At, Vec<Option<At>>),
+    Call(At, Vec<Option<At>>, u32),
     /// A method call.
     #[serde(rename = "m")]
     Method(MethodCall),
@@ -147,7 +154,18 @@ pub(crate) enum Step {
     Closure(usize),
 }
 
-/// A method call. Only the calls that make a route have their line.
+impl Step {
+    /// The line of a step that keeps it.
+    pub(crate) fn line(&self) -> Option<u32> {
+        match self {
+            Step::Text(_, line) | Step::File(_, _, line) => Some(*line),
+            _ => None,
+        }
+    }
+}
+
+/// A method call. Only the calls that make a route and the ones with
+/// an argument have their line.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct MethodCall {
     #[serde(rename = "o", default, skip_serializing_if = "Option::is_none")]
@@ -184,6 +202,16 @@ pub(crate) struct TraitOf {
     pub module: Names,
     pub owner: TypeText,
     pub of_trait: Names,
+}
+
+/// A type inside a trait or an `impl` block: `type Dialect: Dialect;` has
+/// its first trait, `type Dialect = Ordinal;` its type.
+#[derive(Debug, Serialize, Deserialize)]
+pub(crate) struct TypeInside {
+    pub module: Names,
+    pub owner: TypeText,
+    pub name: String,
+    pub ty: TypeText,
 }
 
 /// A constant with a text.

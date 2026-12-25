@@ -210,7 +210,7 @@ impl<'f, 'a> Routers<'f, 'a> {
             Step::Either(all) => joined(all.iter().filter_map(|at| router(Some(*at))).collect()),
             Step::Tuple(all) => joined(all.iter().filter_map(|at| router(*at)).collect()),
             Step::Field(on, _) => router(Some(*on)),
-            Step::Call(to, args) => {
+            Step::Call(to, args, _) => {
                 let given: Vec<_> = args.iter().map(|at| router(*at)).collect();
                 match values.get(*to as usize) {
                     Some(Value::Function(own)) => self.call(*own, given),
@@ -239,7 +239,11 @@ impl<'f, 'a> Routers<'f, 'a> {
                         let Some(Step::Text(text, _)) = item.steps.get(*path as usize) else {
                             return on;
                         };
-                        let inner = router(*inner)?;
+                        // The other routes stay when the reader does not
+                        // find this router.
+                        let Some(inner) = router(*inner) else {
+                            return on;
+                        };
                         let module = self.follower.index.functions[function].module;
                         let mut prefix = self.follower.fixed(text, module);
                         if prefix.contains(HOLE) {

@@ -6,11 +6,16 @@ use crate::source::Sources;
 use crate::uses::tests::{a_crate, target};
 
 mod calls;
+mod queries;
 mod routes;
 
 /// The facts of one crate with axum in the root folder, from the texts of
 /// its files; `src/lib.rs` is its root.
 fn facts_of(texts: &[(&str, &str)]) -> (Facts, RequestFacts) {
+    facts_with(&["axum"], texts)
+}
+
+fn facts_with(uses: &[&str], texts: &[(&str, &str)]) -> (Facts, RequestFacts) {
     let set: BTreeSet<String> = texts.iter().map(|(path, _)| (*path).to_owned()).collect();
     let read = |path: &str| {
         let mut texts = texts.iter();
@@ -22,12 +27,7 @@ fn facts_of(texts: &[(&str, &str)]) -> (Facts, RequestFacts) {
         set: &set,
         read: &read,
     };
-    let mut item = a_crate(
-        "app",
-        vec![target("app", "src/lib.rs", true)],
-        &["axum"],
-        &[],
-    );
+    let mut item = a_crate("app", vec![target("app", "src/lib.rs", true)], uses, &[]);
     item.folder = String::new();
     let mut sources = Sources::new(std::path::PathBuf::from("/nonexistent"));
     sources.follow(true);

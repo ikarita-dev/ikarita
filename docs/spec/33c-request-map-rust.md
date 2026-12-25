@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:35:00+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -91,6 +91,10 @@ A mark on a box of `src/` is only its sign, as on a small box: the words `for
 When a column is too high for the window, the last line of the longest boxes
 goes first, then the boxes with the least to say become small ones. No box
 of the columns 2 and 3 goes away. A column is as wide as its longest line of facts, so no line is cut.
+
+An App with one source file (`main.rs` or `lib.rs`) has the same picture: its
+file is the only box of `src/`. This box is the App itself, so it has the card
+and the mark of the App.
 
 A folder that answers and is also asked is one box, in column 2. The two
 rules of 33a win: no box leaves its folder, and no name is made.
@@ -189,6 +193,7 @@ card always says `can`:
 | a page | `can show orders/list.html` |
 | a file that a change impacts | `Addresses to check`, as in 33a, with the line `Each of these routes can use this file.` |
 
+- The way of one address is in [35b](/spec/35b-follow-one-address-rust.md).
 - The card explains it one time: `"Can" means: the code of the route can
   reach it. A request does not always do it.`
 - **A step that the code does not decide is approximate**, and its row has

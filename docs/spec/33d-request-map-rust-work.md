@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -265,5 +265,7 @@ card says it.
 # Related
 
 - [33c: what the reader sees](/spec/33c-request-map-rust.md)
+- [35b: follow one address](/spec/35b-follow-one-address-rust.md): the facts
+  that are new for it
 - [33b: the work of the first release](/spec/33b-request-map-work.md)
 - [The Rust relations](/spec/04c-rust-relations.md)

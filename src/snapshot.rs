@@ -22,9 +22,9 @@ use crate::reach_json::{ReachData, WayData, not_followed_data, reach_data, ways_
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 15 since it holds the picture
-/// of a request with `src/` open (33c, D849).
-pub const SNAPSHOT: u32 = 15;
+/// The version of the snapshot document (14a): 16 since it holds the way of
+/// an address for each reader that follows one (35a, D900).
+pub const SNAPSHOT: u32 = 16;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -174,6 +174,10 @@ struct Snapshot<'a> {
     /// What a person sees who follows an address (35a, D850).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     ways: Vec<WayData<'a>>,
+    /// `[app, limits, builders]`: what the ways of an App leave out, and its
+    /// libraries that write queries with no text of SQL (35a).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    way_limits: Vec<(&'a StableName, &'a [String], &'a [String])>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     not_followed: Vec<(&'a str, &'a str, &'a str)>,
     /// The Apps whose routes can reach a file, and do not always do it
@@ -284,6 +288,11 @@ pub fn snapshot_json(
         now: MapData::of(now, people, &tree.in_files),
         reach: reach_data(reach),
         ways: ways_data(reach),
+        way_limits: reach
+            .way_limits
+            .iter()
+            .map(|(app, own)| (app, &*own.left_out, &*own.builders))
+            .collect(),
         not_followed: not_followed_data(reach),
         can_reach: reach.can.iter().collect(),
         compared: &header.compared,

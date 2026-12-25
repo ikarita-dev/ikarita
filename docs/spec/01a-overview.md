@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:24:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -273,6 +273,7 @@ one of them.
 | [33e](/spec/33e-request-map-go.md) | The path of a request in Go | the routes of five libraries, the steps, the tables of SQL and GORM, the pages, the example, the measures, the limits |
 | [34a](/spec/34a-read-files.md) | Read a file | the text of a file over the map of a served page: Markdown as a document, other text with line numbers; the safety, the limits, the history, the tests |
 | [35a](/spec/35a-follow-one-address.md) | Follow one address | how a person chooses an address, its way in the first picture, the card in words, the tables of CakePHP and Laravel, the data |
+| [35b](/spec/35b-follow-one-address-rust.md) | Follow one address in a Rust app | the facts of the Rust reader, the words of the card, the picture, the limits, the check with public apps |
 
 # Decisions covered
 

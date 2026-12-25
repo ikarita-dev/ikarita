@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:42:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -759,6 +759,13 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D891 | 2026-12-25 | **The card of the App has the field `Paste or type a URL` above its addresses** (12e, 33a), the same field as on the card of the routes. Each other list with more than 30 items has it too, because `and N more` hides an address. Proposed by the lead; the owner has not confirmed it. |
 | D892 | 2026-12-25 | **A box that opens the list of all routes has the green mark `155 URLs ›`** (33a), in the form of `4 inside ›`. The number leaves the fact line, which keeps the rest: `118 under /admins`. A box whose click opens no such list has no mark, in each language: the fact `urls` decides both. The lead accepted it from a picture on 2026-12-25; the owner has not confirmed it. |
 | D893 | 2026-12-25 | **The limit of the style and the script is 204 000 bytes, not 200 000** (12g; it amends D880, inside D857). Three features came together in `0.1.0-alpha.30`: the picture of a request for Rust and for Go (33c, 33e), the addresses to check for them, and the way of an address from each card (D890 to D892), which needs about 1 450 bytes. The code that was there two times went out first. The page has 200 969 bytes in the mode `local`, 190 941 in the mode `file` and 197 584 in the mode `shared`. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
+| D900 | 2026-12-25 | **The map follows one address in a Rust app with Axum** (35a, step C; 35b). The words "What the map does not follow" come from the reader, because each language has its own limits. A reader with no limits has no way of an address: this is Go for now. The snapshot is version 16. Proposed by the agent that built it; the owner has not confirmed it. |
+| D901 | 2026-12-25 | **Step 1 names each file that joins the routers of the address**, with its place, and the box of that file has the number 1 (35b). A strong box with no number does not say what it does. The lead asked for it from a picture on 2026-12-25. The owner has not confirmed it. |
+| D902 | 2026-12-25 | **More than 6 tables in a step stand in a list by folder**, the ones that the address writes first (35b), for each language. The folder is the one with the fewest tables of the ones that use it. The lead asked for it from a picture on 2026-12-25. The owner has not confirmed it. |
+| D903 | 2026-12-25 | **A service that a file names outside its functions is `Perhaps it can call`** (35b): the code of the address passes the file, and the map does not prove the call. Proposed by the agent that built it; the owner has not confirmed it. |
+| D904 | 2026-12-25 | **A way that is not complete says so on its card** (35b): a query with no fixed text counts as a query whose table the map cannot name, and an app that uses Diesel, SeaORM or a similar library gets the name of the library when no table shows. A card with no sign looks complete to a person. Decided by the lead on 2026-12-25. The owner has not confirmed it. |
+| D905 | 2026-12-25 | **The way of an address on a large picture** (35b): the scale is never below 50 % (it amends D854), a shared line is strong only between boxes of the way, and words that do not fit go by their rank. Proposed by the agent that built it; the owner has not confirmed it. |
+| D906 | 2026-12-25 | **The limit of the style and the script is 209 000 bytes, not 204 000** (12g; it amends D893, inside D857). Follow one address for Rust needs it: the shared lines between the boxes of the way, the tables in a list by folder, the files that join the routers, and the words for an app with Diesel. The duplicate code went out first. The page has 207 894 bytes in the mode `local`, 197 866 in the mode `file` and 204 509 in the mode `shared`. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
 
 # Notes
 

@@ -15,11 +15,11 @@ commit = "bd2454f3a41adc602b6fffbcca9bf94d236b80ba"
 code = "sha256:e84836e5e3b7cff7"
 
 ["module:ikarita-core::reach"]
-text = "Finds the routes that reach each file of an app, thus the pages that a person must check after a change. It follows the steps of the readers from each route, first the sure steps and then all."
+text = "Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-25T01:13:43+09:00
-commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
-code = "sha256:e3984dc5aa40eaeb"
+at = 2026-12-25T23:16:32+09:00
+commit = "67dca007f7bf1ca4b333199b6accccedc73e43a4"
+code = "sha256:bbea22f4e7dec687"
 
 ["module:ikarita-core::request::changed"]
 text = "Shows a changed folder or file in the view Change when its frame is too full: it takes the place of one with no change, so a person sees each change and no other box moves."

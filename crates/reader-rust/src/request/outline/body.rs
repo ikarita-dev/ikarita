@@ -7,8 +7,10 @@ use std::collections::HashMap;
 
 use syn::{Block, Pat, Stmt};
 
-use super::items::{Around, Items, names_of};
+use super::around::{Around, names_of};
+use super::items::Items;
 use super::{At, Function, Names, Step, TypeText};
+use crate::patterns::line_of;
 use crate::request::words::{ELEMENT, is_same_call};
 use crate::source::unraw;
 
@@ -24,6 +26,8 @@ pub(super) struct Body<'i, 'a> {
     pub gives: Vec<At>,
     /// True inside a text that a person reads: no SQL.
     pub quiet: bool,
+    /// True for the next call when it makes the method router of a route.
+    pub wraps: bool,
     /// How many closures are around the code.
     pub closures: usize,
 }
@@ -38,6 +42,7 @@ impl<'i, 'a> Body<'i, 'a> {
             paths: HashMap::new(),
             gives: Vec::new(),
             quiet: false,
+            wraps: false,
             closures: 0,
         }
     }
@@ -81,7 +86,7 @@ impl<'i, 'a> Body<'i, 'a> {
 
     /// A closure that answers a route: a function of the outline.
     pub(super) fn answer(&mut self, closure: &syn::ExprClosure) -> Option<At> {
-        let line = crate::patterns::line_of(closure.inputs_begin.span);
+        let line = line_of(closure.inputs_begin.span);
         let around = self.around;
         let module = self.items.module.clone();
         let mut body = Body::new(self.items, around);
@@ -101,6 +106,13 @@ impl<'i, 'a> Body<'i, 'a> {
         let value = body.value(&closure.body);
         body.gives.extend(value);
         let (steps, gives) = body.done();
+        let last = match &*closure.body {
+            syn::Expr::Block(syn::ExprBlock { block, .. })
+            | syn::Expr::Async(syn::ExprAsync { block, .. }) => {
+                line_of(block.brace_token.span.close())
+            }
+            _ => steps.iter().filter_map(Step::line).max().unwrap_or(line),
+        };
         let functions = &mut self.items.outline.functions;
         let number = functions.len();
         functions.push(Function {
@@ -111,6 +123,7 @@ impl<'i, 'a> Body<'i, 'a> {
             steps,
             gives,
             has_body: true,
+            lines: Some((line, last)),
             ..Function::default()
         });
         self.step(Step::Closure(number))
@@ -186,6 +199,8 @@ impl<'i, 'a> Body<'i, 'a> {
     pub(super) fn block(&mut self, block: &Block) -> Option<At> {
         let mark = self.mark();
         let mut value = None;
+        // `#[cfg(a)] { one() } #[cfg(not(a))] { two() }`: the value of each.
+        let mut chosen = Vec::new();
         for statement in &block.stmts {
             value = None;
             match statement {
@@ -202,7 +217,11 @@ impl<'i, 'a> Body<'i, 'a> {
                 Stmt::Item(item) => self.items.item(item),
                 Stmt::Expr(expr, end) => {
                     let at = self.value(expr);
-                    if end.is_none() {
+                    let is_choice = matches!(expr, syn::Expr::Block(own)
+                        if own.attrs.iter().any(|own| own.path().is_ident("cfg")));
+                    if end.is_none() && is_choice {
+                        chosen.extend(at);
+                    } else if end.is_none() {
                         value = at;
                     }
                 }
@@ -215,7 +234,8 @@ impl<'i, 'a> Body<'i, 'a> {
             }
         }
         self.back_to(mark);
-        value
+        chosen.extend(value);
+        self.either(chosen)
     }
 
     /// Gives the variables of a pattern their values.
@@ -233,7 +253,7 @@ impl<'i, 'a> Body<'i, 'a> {
                 let both = self.either(typed.into_iter().chain(value).collect());
                 self.bind(&pat.pat, both);
             }
-            Pat::Tuple(tuple) => self.bind_places(tuple.elems.iter(), value),
+            Pat::Tuple(tuple) => self.bind_places("", tuple.elems.iter(), value),
             Pat::TupleStruct(pat) => {
                 let names = names_of(&pat.path);
                 if is_same_call(&names) {
@@ -242,16 +262,19 @@ impl<'i, 'a> Body<'i, 'a> {
                     }
                 } else {
                     let value = value.filter(|_| names.last().is_none_or(|last| last != "Err"));
-                    self.bind_places(pat.elems.iter(), value);
+                    self.bind_places(&of_variant(&names), pat.elems.iter(), value);
                 }
             }
             Pat::Struct(pat) => {
+                let variant = of_variant(&names_of(&pat.path));
                 for field in &pat.fields {
                     let name = match &field.member {
                         syn::Member::Named(name) => unraw(name),
                         syn::Member::Unnamed(place) => place.index.to_string(),
                     };
-                    let at = value.and_then(|value| self.step(Step::Field(value, name)));
+                    let at = value.and_then(|value| {
+                        self.step(Step::Field(value, format!("{variant}{name}")))
+                    });
                     self.bind(&field.pat, at);
                 }
             }
@@ -275,7 +298,12 @@ impl<'i, 'a> Body<'i, 'a> {
         }
     }
 
-    fn bind_places<'p>(&mut self, places: impl Iterator<Item = &'p Pat>, value: Option<At>) {
+    fn bind_places<'p>(
+        &mut self,
+        variant: &str,
+        places: impl Iterator<Item = &'p Pat>,
+        value: Option<At>,
+    ) {
         // After `..` the number of a place is not known.
         let mut known = value;
         for (number, inner) in places.enumerate() {
@@ -283,7 +311,7 @@ impl<'i, 'a> Body<'i, 'a> {
                 known = None;
                 continue;
             }
-            let at = known.and_then(|at| self.step(Step::Field(at, number.to_string())));
+            let at = known.and_then(|at| self.step(Step::Field(at, format!("{variant}{number}"))));
             self.bind(inner, at);
         }
     }
@@ -306,5 +334,14 @@ impl<'i, 'a> Body<'i, 'a> {
         self.closures -= 1;
         self.back_to(mark);
         value
+    }
+}
+
+/// `Paid.` for a pattern of `Status::Paid`: the fields of an enum have the
+/// name of their variant in front.
+fn of_variant(names: &Names) -> String {
+    match names.as_slice() {
+        [.., _, variant] => format!("{variant}."),
+        _ => String::new(),
     }
 }
