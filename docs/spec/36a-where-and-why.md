@@ -85,7 +85,8 @@ library. A change in two Apps says the sentence of each one, with its name befor
 (`shop: …`); an App with addresses has its list.
 
 **(D939)** The title, the number on a box and the row `+n more` count addresses:
-the title counts only the Apps that have an address in the list. A path is one address, also when GET and POST run different code and have a row each
+the title counts only the Apps that have an address in the list. A path is one
+address, also when GET and POST run different code and have a row each
 ([33a](/spec/33a-request-map.md)).
 
 ## Who says the reason
