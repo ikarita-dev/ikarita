@@ -105,7 +105,7 @@ The owner prefers small releases (D213). Each one helps a person alone.
 | B | The frames, the stations, the words, the card of the routes: **CakePHP and Laravel** | See the path of a request in the first picture |
 | C | The addresses to check after a change, for CakePHP and Laravel | Know which addresses to test |
 | D | Rails ([33f](/spec/33f-request-map-rails.md)), Django, Symfony, FastAPI and Flask | The same for these apps |
-| E | Next.js, Astro, SvelteKit, Nuxt, Go and Rust | The same for these apps |
+| E | Next.js ([33g](/spec/33g-request-map-nextjs.md)), Astro, SvelteKit, Nuxt, Go and Rust | The same for these apps |
 
 Each release has a picture of a real app, in ink only, that the owner
 judges before the publication.

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: examples"
 description: "Gives two files of the committed map of example-shop byte for byte, the README and the page of the crate shop-api, written exactly by the rules of the committed map; the tests are in 09e."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:20:00+09:00" }
 ---
 
 This file is the fourth of five files on the committed map. It gives two
@@ -66,7 +66,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js
 - whether a Tauri command is registered
 - which Rust code a cfg condition or a feature turns off
 - worker::Router routes that are not in one chain from Router::new

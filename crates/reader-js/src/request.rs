@@ -10,6 +10,7 @@ use ikarita_model::{
 use crate::apps::Owner;
 use crate::child::Read;
 use crate::data_calls::Side;
+use crate::entries::{NEXT_CALLS, entry};
 use crate::kinds::{JS_FILE, JS_FOLDER};
 use crate::parse::JsFile;
 use crate::parts::AppFacts;
@@ -112,6 +113,7 @@ pub(crate) fn add(
         if let Some((folder, _)) = most.filter(|(folder, _)| *folder != app.folder) {
             station(facts, &part(&JS_FOLDER, folder)?, &[Station::Data]);
         }
+        facts.not_looked_for.push(entry(NEXT_CALLS, None));
         pieces(run, &app.folder, &files, &in_routes, facts)?;
         calls::add(&files, facts)?;
         actions::add(run, &files, facts)?;

@@ -33,6 +33,7 @@ pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is 
 pub(crate) const VERCEL: &str = "vercel.json files that cannot be read";
 pub(crate) const NO_CODE: &str = "jobs whose code is not on the map";
 pub(crate) const NO_METHODS: &str = "route files whose methods the map cannot read";
+pub(crate) const NEXT_CALLS: &str = "calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function";
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -61,6 +62,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         VERCEL,
         NO_CODE,
         NO_METHODS,
+        NEXT_CALLS,
         ikarita_model::HOST_NOT_FIXED,
         ikarita_model::FOLDER_NOT_FIXED,
     ]

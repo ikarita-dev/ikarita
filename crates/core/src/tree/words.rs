@@ -12,6 +12,7 @@ pub(super) const HIDDEN: &str = "";
 pub(super) const DOCUMENTS: &str = "documents";
 /// The committed map.
 pub(super) const MAP: &str = concat!("the map of ", product_name!());
+pub(super) const MAP_FOLDER: &str = concat!("docs/", product_name!(), "/");
 pub(super) const EMPTY: &str = "empty";
 pub(super) const THIRD_PARTY: &str = "third-party code";
 pub(super) const LINK: &str = "a link";

@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:00:14+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:08:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -748,11 +748,23 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D887 | 2026-12-25 | **The first picture is the only App that answers requests, when it is in the root folder**, also with other Apps in the repository (33f, 07b). I6 has this rule for Rust; now it is the same for each framework. Proposed by the lead; the owner has not confirmed it. |
 | D888 | 2026-12-25 | **Rails comes before Next.js on the home page** (I9): first the path of a request for Rails, then a new example on the home page (`ruby-rails-workshop`), then Next.js. Confirmed by the owner on 2026-12-25. |
 | D889 | 2026-12-25 | **The general entry of D782 names Rails too**: `the path of a request in an app of a framework other than CakePHP, Laravel and Rails`. Proposed by the lead; the owner has not confirmed it. |
+| D910 | 2026-12-25 | **The folder that is its own addresses is one frame** (33g): the way in, the code that answers and the pages together. Each folder is a row at its depth, with its address at the right. No box is moved and none is invented. The owner accepted the form on 2026-12-25. |
+| D911 | 2026-12-25 | **A folder with a page and other code is one row** (33g): `/repairs/new · + actions.ts`. It is the simplest form; a click opens the folder. The owner accepted the form on 2026-12-25. |
+| D912 | 2026-12-25 | **The way back from the browser has the word `requests`** (33g). It goes from the pieces of the pages to the folder of the addresses. Its word gets a place before the other words between the two columns, and the space there is wider. Proposed by the lead; the owner has not confirmed it. |
+| D913 | 2026-12-25 | **In such an app, a folder at the top that calls a service or the database has a box** (33g), with its number of files. No folder name of Next.js says where the data goes. Proposed by the lead; the owner has not confirmed it. |
+| D914 | 2026-12-25 | **Where a file runs is a fact of the map data, `runs-in`** (33g): `browser` or `server`, from the first line of the file. The number on the box is a minimum. The format of the map data is 10. Proposed by the lead; the owner has not confirmed it. |
+| D915 | 2026-12-25 | **The folder of the committed map is no box** (33g, D759), for each framework. Its row in the list says `the map of ikarita`. It repairs a fault of `0.1.0-alpha.27`: the box said only a number of files, and a person read it as a part of the app. Proposed by the lead; the owner has not confirmed it. |
+| D916 | 2026-12-25 | **The reader reads the whole path of a call, with a hole for each part that only the run gives** (33g), and finds the functions of the app that pass a path on by their code, not by their names. A hole never matches a fixed word of a route. When two routes are equal, the map says nothing. Proposed by the lead; the owner has not confirmed it. |
+| D917 | 2026-12-25 | **A call of an address is exact only when the code proves the whole path** (33g). `/api` before the path of a client is approximate when the client takes its base from a setting. Proposed by the lead; the owner has not confirmed it. |
+| D918 | 2026-12-25 | **The code that calls a server action has a relation to its file** (33g): exact for a file of the browser and for a form, approximate for a component that gets the function from a page. Proposed by the lead; the owner has not confirmed it. |
+| D919 | 2026-12-25 | **The `matcher` says which folders the code before the routes runs for** (33g). The relation goes to the largest folders whose addresses all match. With an unknown pattern it goes to the folder of the addresses. Proposed by the lead; the owner has not confirmed it. |
+| D920 | 2026-12-25 | **The general entry of D782 names Next.js too, and a Next.js app has an entry of its own** (33g) for the calls that the map cannot follow. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
+- D910 to D920 come from the path of a request for Next.js (I9, 33g) on 2026-12-25. The owner accepted the form of the picture; the lead proposed the others.
 - D880 and the numbers after it come from the path of a request for Rails (I9, 33f) on 2026-12-25; D880 is the size of the page after the join of I4 and I6. The owner confirmed D888; the lead proposed the others.
 - D858 and D859 come from two faults that the study of the path of a request for Go found (I6), on 2026-12-25.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.

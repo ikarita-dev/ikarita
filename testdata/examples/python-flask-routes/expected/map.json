@@ -1,5 +1,5 @@
 {
-  "format": 9,
+  "format": 10,
   "parts": [
     {
       "name": "python-app:.",
@@ -645,7 +645,7 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel and Rails",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js",
       "place": null
     },
     {

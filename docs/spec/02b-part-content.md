@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:08:00+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -193,6 +193,8 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | `runs` | a job runs the handler or the route of its code, from `0.1.0-alpha.7` ([21c](/spec/21c-jobs.md)) | job → code part | yes |
 | `address` | an address of the code whose host is an own host, a host of the catalog or a web address, from `0.1.0-alpha.8` ([22a](/spec/22a-addresses.md)) | code part → code part, service or web address | no |
 | `calls` | a call of a website to a path that a part serves, from `0.1.0-alpha.8` ([22c](/spec/22c-website-api-pages.md)) | code part → code part | no |
+| `calls-route` | a call of a file to a route of its own app, whose whole path the code fixes ([33g](/spec/33g-request-map-nextjs.md)) | code part → code part | yes |
+| `calls-action` | code of the browser, or a form, that calls a function of the server by its name (33g) | code part → code part | yes |
 | `constant` | a constant name in Ruby code that names a class or module of another file, by the naming rule of Rails; its item of `found` has the name as the code writes it ([27c](/spec/27c-ruby-relations.md), D403). Also a name that PHP code gives in place of a class name: a function (`function format_price`), a plain path (`require lib/db.php`) ([31c](/spec/31c-php-relations.md), D568, D569). Also a name in a string that Django, SQLAlchemy or Celery resolves (`ForeignKey customers.Customer`), and an import that works only from the folder of its script ([32c](/spec/32c-python-relations.md), D623) | Ruby file → Ruby file, PHP file → PHP file, Python file → Python file | no |
 | `class-name` | a class name in PHP code; the name rules of PHP and the autoload map of Composer give its one file; its item of `found` has the full name ([31c](/spec/31c-php-relations.md), D565) | PHP file → PHP file | yes |
 | `reads-folder` | a call that reads a file or a folder by a fixed path; its item of `found` has the label of the folder as its name ([28a](/spec/28a-content-and-static-folders.md), D505) | code part → content folder or static folder | no |
@@ -274,7 +276,7 @@ The general entries of v0 are always present. No reader gives them:
 | `tests, examples, benchmarks and build scripts` | D35 |
 | `a static folder that a configuration of the framework moves` | D509 |
 | `pages that show a content folder through more than 6 steps, or with no line of the map` | D509 |
-| `the path of a request in an app of a framework other than CakePHP, Laravel and Rails` | D782 |
+| `the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js` | D782 |
 
 Each reader adds its own entries (see the reader files). The core adds
 the entry `binding names with no data store in a Wrangler file`, with the

@@ -19,7 +19,7 @@ const { laterPage } = require('./later');
 const { referencePage } = require('./reference');
 const { jsPages } = require('./js');
 const { addressPages } = require('./addresses');
-const { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, snapshotTwelve, snapshotThirteen, olderForm } = require('./older');
+const { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, snapshotTwelve, snapshotThirteen, snapshotFourteen, olderForm } = require('./older');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
 // strings must never be in a page.
@@ -192,6 +192,7 @@ module.exports = async function setup() {
     'older-ten': lockPlain(snapshotTen(), scratch, 'older-ten'),
     'older-twelve': lockPlain(snapshotTwelve(), scratch, 'older-twelve'),
     'older-thirteen': lockPlain(snapshotThirteen(), scratch, 'older-thirteen'),
+    'older-fourteen': lockPlain(snapshotFourteen(), scratch, 'older-fourteen'),
     'map-older': lockPlain(plainOfPage(pages.olderMap), scratch, 'map-older'),
     unknown: lockPlain(`${JSON.stringify({ ...JSON.parse(fleetPlain), snapshot: 99 })}\n`, scratch, 'unknown'),
   };

@@ -42,7 +42,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`config/app.php:4`](../../config/app.php#L4)
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js
 
 ## Descriptions
 

@@ -30,7 +30,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js
 - views with a name that is not a fixed text
   - [`src/Controller/BookController.php:36`](../../src/Controller/BookController.php#L36)
 

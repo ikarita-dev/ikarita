@@ -16,7 +16,7 @@ use crate::values::{FactKind, FactName, Form, Interface, LeftOutReason, Output, 
 /// word of each part (D204, D214); format 7 the text of the description
 /// file (29a, D548); format 8 the relation of a class name of PHP (31d,
 /// D575); format 9 the stations of a request (33b, D770).
-pub const FORMAT: u32 = 9;
+pub const FORMAT: u32 = 10;
 
 /// Reads a value that can be null, but refuses a missing key: each key of
 /// the map data is always present (02c).

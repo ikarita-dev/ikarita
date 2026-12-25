@@ -77,6 +77,24 @@ const QUESTIONS = {
     'Where is `db`?': [inPicture('dir:db', 'db/', 'migrations')],
     'Where are the tests?': [inPicture('dir:test', 'test/', 'test code')],
   },
+  cycles: {
+    'Where does a request come in?': [word('request'), inPicture('js-file:proxy.ts', 'proxy.ts', 'proxy', 'runs before the routes')],
+    'Which code answers it?': [word('runs'), inPicture('js-folder:app', 'app/'), line('js-file:proxy.ts', 'js-folder:app')],
+    'Where is the page of /repairs/7?': [inPicture('js-folder:app/repairs/[id]', '[id]/', '/repairs/[id]')],
+    'Where is the code of the form of /repairs/new?': [inPicture('js-folder:app/repairs/new', 'new/', '/repairs/new · + actions.ts')],
+    'Where are the addresses with no page?': [inPicture('js-folder:app/api', 'api/', '2 URLs')],
+    'Where are the pieces of the pages, and which run in the browser?': [word('shows'), inPicture('js-folder:components', 'components/', '4 files, 2 run in the browser')],
+    'What does the browser ask later?': [word('requests'), line('js-folder:components', 'js-folder:app')],
+    'Where is the data?': [word('asks'), inPicture('js-folder:db', 'db/', '6 tables: repairs, bikes, invoices +3')],
+    'Which database?': [word('reads and writes'), inPicture('database:postgresql', 'PostgreSQL', '6 tables')],
+    'Which code takes a payment, and with which service?': [word('takes payments'), inPicture('js-folder:lib', 'lib/', '3 files'), line('js-folder:lib', 'service:stripe')],
+    'Which code sends the e-mails, and where?': [word('sends e-mails'), inPicture('service:smtp', 'SMTP', 'host in the settings'), line('js-folder:lib', 'service:smtp')],
+    'Where are the files that each person can open?': [inPicture('static-folder:public', 'public/', '1 file')],
+    'Is the folder of the map a part of the app?': [async (page) => {
+      await expect(page.locator('#map .box', { hasText: 'docs/' })).toHaveCount(0);
+      await expect(page.locator('#map')).not.toContainText('docs/ikarita');
+    }],
+  },
 };
 
 for (const [name, questions] of Object.entries(QUESTIONS)) {

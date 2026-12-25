@@ -140,3 +140,20 @@ fn a_reason_never_repeats_the_name_of_its_row() {
         assert!(list.iter().any(|row| row == line), "{line}: {list:#?}");
     }
 }
+
+#[test]
+fn the_folder_of_the_map_says_it_and_is_no_box() {
+    let map = concat!("docs/", ikarita_model::product_name!(), "/README.md");
+    let now = core(
+        MapMaker::new().map,
+        &[],
+        &[("docs/guide.md", Reason::Kind("documents"))],
+    );
+    let alone = rows(&now, &entries(&[map]));
+    let word = concat!("{the map of ", ikarita_model::product_name!(), "}");
+    assert!(text(&alone)[0].ends_with(word), "{:?}", text(&alone));
+    assert_eq!(alone.top(".").folders, []);
+    // Beside other documents the folder `docs/` stays.
+    let beside = rows(&now, &entries(&[map, "docs/guide.md"]));
+    assert_eq!(beside.top(".").folders[0].text, "documents");
+}

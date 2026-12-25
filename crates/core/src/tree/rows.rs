@@ -9,7 +9,7 @@ use ikarita_model::{Part, StableName};
 use super::entries::{Entry, EntryKind, Folder, Sign, folders_of};
 use super::homes::{Homes, carrier, homes};
 use super::sums::{Sum, Why};
-use super::words::{HIDDEN, LINK, REPOSITORY, keeps_folder, left_word, new_word};
+use super::words::{HIDDEN, LINK, MAP, MAP_FOLDER, REPOSITORY, keeps_folder, left_word, new_word};
 use super::{PartTree, Reason, Row};
 use crate::build::CoreMap;
 
@@ -141,6 +141,10 @@ impl Maker<'_, '_> {
     fn why(&self, entry: &Entry) -> Why {
         if entry.kind == EntryKind::Link {
             return Why::Word(LINK.to_owned());
+        }
+        // No reader gets the files of the committed map (03a).
+        if entry.path.starts_with(MAP_FOLDER) {
+            return Why::Word(MAP.to_owned());
         }
         match self.input.now.tree.reasons.get(&entry.path) {
             Some(Reason::Left(reason)) => Why::Word(left_word(*reason, &entry.path).to_owned()),

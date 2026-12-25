@@ -22,10 +22,9 @@ use crate::reach_json::{ReachData, WayData, not_followed_data, reach_data, ways_
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 14 since it holds the way of
-/// each address (35a, D850) and the picture of a request with `src/` open (33c,
-/// D849).
-pub const SNAPSHOT: u32 = 14;
+/// The version of the snapshot document (14a): 17 since its map data is of
+/// format 10, for the path of a request in a Next.js app (33g, D914).
+pub const SNAPSHOT: u32 = 17;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

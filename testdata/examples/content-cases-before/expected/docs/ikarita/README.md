@@ -66,6 +66,7 @@ In [Next.js app `apps/web`](js-app/apps-web.md):
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
+- calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function
 - content folders that the code names by a path that is not a fixed text
   - [`apps/paths/src/terms.ts:8`](../../apps/paths/src/terms.ts#L8)
 - entry points of frameworks with no pattern
@@ -76,7 +77,7 @@ In [Next.js app `apps/web`](js-app/apps-web.md):
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js
 
 ## Descriptions
 

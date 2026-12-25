@@ -18,7 +18,7 @@ The description file:
 
 > Says for each file why it has no part on the map: the reason of a reader, the part that has it, its folder or its name.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d. The code changed after this text.
 
 The doc comment:
 

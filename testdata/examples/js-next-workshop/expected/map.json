@@ -1,5 +1,5 @@
 {
-  "format": 9,
+  "format": 10,
   "parts": [
     {
       "name": "database:postgresql",
@@ -2796,6 +2796,10 @@
       "place": null
     },
     {
+      "text": "calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function",
+      "place": null
+    },
+    {
       "text": "entry points of frameworks with no pattern",
       "place": null
     },
@@ -2820,7 +2824,7 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel and Rails",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js",
       "place": null
     }
   ],

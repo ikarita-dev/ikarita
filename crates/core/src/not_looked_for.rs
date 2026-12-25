@@ -19,7 +19,7 @@ pub const GENERAL: [&str; 11] = [
     "tests, examples, benchmarks and build scripts",
     "a static folder that a configuration of the framework moves",
     "pages that show a content folder through more than 6 steps, or with no line of the map",
-    "the path of a request in an app of a framework other than CakePHP, Laravel and Rails",
+    "the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js",
 ];
 
 /// One list: sorted by text in byte order, then by place (a null place

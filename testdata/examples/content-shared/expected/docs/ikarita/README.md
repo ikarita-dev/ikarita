@@ -29,6 +29,7 @@ In [Rails app `apps/help`](ruby-app/apps-help.md):
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
+- calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function
 - constants that Ruby finds through an ancestor or by a name in a string
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
@@ -36,7 +37,7 @@ In [Rails app `apps/help`](ruby-app/apps-help.md):
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js
 
 ## Descriptions
 
