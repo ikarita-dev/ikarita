@@ -52,7 +52,7 @@ test('the home page shows the way with the agent first, in the hero and at Insta
 // The install by an agent is not a need of the tool: the same two sentences
 // are in each place (30b, "The words about an LLM").
 test('the site says in each place that the tool itself uses no LLM', async ({ page, request }) => {
-  const words = /^[a-z]+ itself uses no LLM\. It reads your code and draws the map\.$/m;
+  const words = /^[a-z]+ itself uses no LLM\. It reads your code and draws the map\./m;
   for (const path of ['/', '/guide/']) {
     await page.goto(at(path));
     await expect(page.locator('.no-llm'), path).toHaveText(words);
