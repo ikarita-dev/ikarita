@@ -3,7 +3,7 @@ type: Decision Log
 title: Initiatives of the lead
 description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
 tags: [ikarita, initiatives]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:56:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:30:32+09:00" }
 ---
 
 # Initiatives of the lead
@@ -39,3 +39,4 @@ The lead still asks the owner before it raises a limit that the owner set
 | later | 2026-12-26 | **The list "Parts" reads a closed folder only when it opens.** | No question directly: the first picture of a very large repository shows sooner. | not started. The list of ikarita has 12 000 rows and takes about 40 ms of the first picture, with a normal processor | - |
 | I13 | 2026-12-26 | **Choose in the page the commit to compare with now.** In the view Change of the local page, a list with a search field: the date and the subject of each commit, the branches and the tags. The past is always compared with now. The owner had the idea. | Question 3: today a person must write `ikarita open --since <commit>` in the terminal, and must know the number. | later; the option `--since` does the comparison already. Over many commits almost each address is new, so the page must then show groups | only the local page can do it; a shared map has two fixed points |
 | I14 | 2026-12-26 | **The columns of a table, and a query to copy.** The card of a table lists its columns with their types from the migrations, and a button copies a `SELECT` with them. The owner asked for the columns, to query them. | Question 2: a person sees the name of a table and does not know what it holds. | after I12; Rust first | ikarita never connects to a database and shows no data; when a migration cannot be read, the card says that the list can be incomplete |
+| I15 | 2026-12-26 | **`ikarita map` suggests the commit of the map.** The last lines are the `git add` and `git commit` commands to copy. They take only the files of ikarita. When the code changed too, they say to commit it with the map. The owner asked for an example of the commit (D970). | Question 1: the map is current for other people only when it is in a commit. A new user does not need to build the commands. | built on `feat/map-commit-example`, for `0.1.0-alpha.35` | `--json` has nothing new |

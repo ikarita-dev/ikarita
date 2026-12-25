@@ -38,7 +38,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:17`](../../../../../src/commands/map.rs#L17)
+- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:18`](../../../../../src/commands/map.rs#L18)
 - [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:20`](../../../../../src/hook/events.rs#L20)
 
 Indirect: 2 more parts, through the parts above.

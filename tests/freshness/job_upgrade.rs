@@ -69,7 +69,7 @@ fn a_job_file_of_alpha_9_that_nobody_changed_gets_the_new_first_line() {
     assert_eq!(with_spec_version(&fresh.repo.read(JOB)), spec_job(None));
     assert!(
         ran.stdout
-            .ends_with("Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.\n"),
+            .ends_with("  git add docs/ikarita .github/workflows/ikarita.yml\n  git commit -m \"Update the ikarita map\"\n"),
         "{}",
         ran.stdout
     );
@@ -84,7 +84,7 @@ fn the_last_line_of_map_names_the_job_file_when_only_its_version_changed() {
     assert_eq!(with_spec_version(&fresh.repo.read(JOB)), spec_job(None));
     assert!(
         ran.stdout
-            .ends_with("Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.\n"),
+            .ends_with("  git add docs/ikarita .github/workflows/ikarita.yml\n  git commit -m \"Update the ikarita map\"\n"),
         "{}",
         ran.stdout
     );
