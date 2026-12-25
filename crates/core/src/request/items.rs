@@ -9,7 +9,7 @@ use ikarita_model::{FactName, Part, Role, StableName, Station, TEMPLATE_FOLDER};
 use super::changed::{Changed, Choice, More, choose};
 use super::layout::has_two_columns;
 use super::numbers::{count, line_of};
-use super::{Item, Look, Row};
+use super::{Item, Look, Row, folders};
 use crate::levels::Index;
 
 /// The parts that the builder reads: the map of now, and the parts of the
@@ -88,6 +88,22 @@ impl<'m> Builder<'_, 'm> {
         items
     }
 
+    /// True for a part of an App that has a folder that is its own routes.
+    fn is_beside_whole(&self, at: usize) -> bool {
+        let app = |at: usize| {
+            let mut chain = self.now.chains[at].iter().rev();
+            chain
+                .find(|&&at| !self.now.is_folder(at) && self.now.part(at).role == Role::App)
+                .copied()
+        };
+        let whole = [Station::WayIn, Station::Answer, Station::Page];
+        let mut all = self.now.map.parts.iter();
+        all.any(|part| {
+            let own = || self.now.find(&part.name).and_then(app);
+            part.stations == whole && own() == app(at)
+        })
+    }
+
     fn removed(&self, holder: &StableName) -> Vec<Item> {
         let Some(before) = self.before else {
             return Vec::new();
@@ -111,6 +127,8 @@ impl<'m> Builder<'_, 'm> {
                 removed: true,
                 calls: false,
                 answers: false,
+                whole: false,
+                leaf: None,
             })
             .collect()
     }
@@ -120,10 +138,12 @@ impl<'m> Builder<'_, 'm> {
         let inside: Vec<&Part> = self.below(at).iter().map(|&at| self.now.part(at)).collect();
         let stations = self.stations(at);
         let is_page = part.stations.contains(&Station::Page);
+        let is_whole = is_page && part.stations.first() == Some(&Station::WayIn);
         // A folder that holds a station is open; the pages are open too,
         // with their folders.
         let opens = !self.now.children[at].is_empty()
-            && (is_page || (part.stations.is_empty() && !stations.is_empty()));
+            && ((is_page && (is_whole || !self.is_beside_whole(at)))
+                || (part.stations.is_empty() && !stations.is_empty()));
         let look = if opens {
             Look::Frame
         } else if part.stations.is_empty() {
@@ -141,7 +161,13 @@ impl<'m> Builder<'_, 'm> {
                 Look::Small => template_files(part, &inside),
                 Look::Frame => None,
             },
-            items: if opens { self.items(at) } else { Vec::new() },
+            items: if opens && is_whole {
+                self.leaves(at, 0)
+            } else if opens {
+                self.items(at)
+            } else {
+                Vec::new()
+            },
             rows: if opens { self.rows(part) } else { Vec::new() },
             more: More::default(),
             removed: false,
@@ -149,6 +175,8 @@ impl<'m> Builder<'_, 'm> {
                 || inside.iter().any(|part| self.callers.contains(&part.name)),
             answers: self.shown.contains(&part.name)
                 || inside.iter().any(|part| self.shown.contains(&part.name)),
+            whole: is_whole,
+            leaf: None,
         }
     }
 
@@ -287,6 +315,10 @@ impl Cut<'_> {
             } else {
                 self.most
             };
+            if item.whole {
+                item.more = folders::open(&mut item.items, self.most);
+                continue;
+            }
             item.more = self.cut(most, &mut item.items, &mut item.rows, &folder, Item::is_big);
         }
         more

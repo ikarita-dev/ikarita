@@ -75,6 +75,11 @@ pub(crate) struct JsFile {
     pub reads: Vec<crate::read_calls::FoundRead>,
     /// The first line of a read whose path is not a fixed text.
     pub read_dynamic: Option<u32>,
+    /// The side that `"use client"` or `"use server"` proves.
+    pub side: Option<crate::data_calls::Side>,
+    /// The tables that the file declares, and the calls that can be queries.
+    pub tables: Vec<crate::data_calls::TableOfCode>,
+    pub queries: Vec<crate::data_calls::Query>,
 }
 
 /// The line (from 1) of a node.
@@ -110,6 +115,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
         file.handlers = handlers(&top, source);
         (file.named, file.default_export) = crate::named::named(&top, source);
     }
+    file.side = crate::data_calls::side(&top, source);
     file.doc = file_doc(&items(&top, source), error);
     file
 }
@@ -165,7 +171,10 @@ fn walk<'t>(tree: &'t Tree, source: &'t str, file: &mut JsFile, collector: &mut 
                     add(file, fixed_text(source_node, source), line_of(node));
                 }
             }
-            "call_expression" => call(node, source, file),
+            "call_expression" => {
+                call(node, source, file);
+                crate::data_calls::node(node, source, file);
+            }
             "new_expression" if is_new_url(node, source) => {
                 file.loads.get_or_insert(line_of(node));
             }
@@ -277,5 +286,7 @@ mod grammar;
 
 pub(crate) use grammar::{Grammar, JsParser};
 
+#[cfg(test)]
+mod data_tests;
 #[cfg(test)]
 mod tests;

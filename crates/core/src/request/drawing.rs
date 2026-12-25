@@ -221,7 +221,8 @@ impl<'a> Drawing<'a> {
                         frames: &frames,
                     },
                 );
-                if let Some(rect) = place {
+                // A word outside the picture would be cut.
+                if let Some(rect) = place.filter(|rect| rect.right() <= width) {
                     router.block(&rect);
                     taken.push(rect);
                     found.words.insert(at, rect);
@@ -235,10 +236,17 @@ impl<'a> Drawing<'a> {
     /// The line from the left into the way in, with its word outside the
     /// frame of the App.
     fn request_line(&self) -> Option<(Vec<(i32, i32)>, Rect)> {
-        let way_in = self.layout.boxes.iter().find(|placed| {
+        let mut boxes = self.layout.boxes.iter();
+        let large = boxes.find(|placed| {
             placed.item.look == Look::Large && placed.item.stations.contains(&Station::WayIn)
-        })?;
-        let y = way_in.rect.y + way_in.rect.height / 2;
+        });
+        // The folder that is its own routes: the line goes to its head.
+        let whole = || self.layout.boxes.iter().find(|placed| placed.item.whole);
+        let way_in = large.or_else(whole)?;
+        let y = match way_in.item.look {
+            Look::Frame => way_in.rect.y + HEAD / 3 * 2,
+            _ => way_in.rect.y + way_in.rect.height / 2,
+        };
         let word = Rect {
             x: GRID,
             y: y - words::HEIGHT - 5,

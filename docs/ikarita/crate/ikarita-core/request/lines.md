@@ -31,7 +31,7 @@ None.
 
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:12`](../../../../../crates/core/src/request/level.rs#L12)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

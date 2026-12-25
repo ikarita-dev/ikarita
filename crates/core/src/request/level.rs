@@ -11,7 +11,7 @@ use super::items::{Builder, Cut};
 use super::layout::{Layout, has_two_columns};
 use super::lines::Boxes;
 use super::outside;
-use super::{Item, LineLook, Request, all_items, data};
+use super::{Item, LineLook, Request, all_items, data, folders};
 use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
@@ -20,6 +20,9 @@ use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, Relati
 const MOST: [usize; 5] = [12, 10, 8, 6, 4];
 const WIDTH: i32 = 1460;
 const HEIGHT: i32 = 930;
+/// The same with a folder that is its own routes: its rows are the URLs, so
+/// the picture has them at 75 %.
+const HEIGHT_OF_TREE: i32 = 1010;
 
 /// The level as the picture of a request, when its open part is an App with
 /// a way in and an answer; else the level as it is.
@@ -52,7 +55,8 @@ pub(crate) fn with_request(
     if !builder.has_request(at) {
         return level;
     }
-    let all = builder.items(at);
+    let mut all = builder.items(at);
+    folders::show_callers(&mut all, index);
     let old = before.map(|before| &before.index);
     let cut = |(beside, most), changed| {
         let mut items = all.clone();
@@ -74,6 +78,7 @@ pub(crate) fn with_request(
     } else {
         MOST.map(|most| (most, most)).to_vec()
     };
+    let has_whole = all_items(&all).iter().any(|item| item.whole);
     let mut best = level.clone();
     let mut chosen = tries[0];
     for most in tries {
@@ -86,7 +91,8 @@ pub(crate) fn with_request(
         let frame = Layout::new(&app, &request.items, more, 0, 0).frame;
         let notes = data::notes_of(index.map, index.part(at), &best.boxes, 0);
         let below = outside::height(&best.boxes, frame.width, &notes);
-        if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= HEIGHT
+        let height = if has_whole { HEIGHT_OF_TREE } else { HEIGHT };
+        if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= height
         {
             break;
         }

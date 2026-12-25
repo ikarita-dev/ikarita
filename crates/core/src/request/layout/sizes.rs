@@ -24,7 +24,7 @@ pub(super) fn need(item: &Item) -> i32 {
         }
         Look::Small => {
             let text = item.text.as_deref().map_or(0, |t| text_width(t, TEXT) + 16);
-            small_name(&item.name) + 44 + text
+            small_name(&item.name) + 44 + text + item.indent()
         }
         Look::Frame => {
             let rows = item.rows.iter().map(|row| {
@@ -58,12 +58,37 @@ pub(in crate::request) fn has_two_columns(items: &[Item]) -> bool {
         let mut big = items.iter().filter(|item| item.is_big());
         big.any(|item| item.stations.first() == Some(&own))
     };
-    has(Station::Answer) && has(Station::Page)
+    let mut big = items.iter().filter(|item| item.is_big());
+    let has_whole = items.iter().any(|item| item.whole);
+    (has(Station::Answer) && has(Station::Page)) || (has_whole && big.any(|item| !is_way(item)))
+}
+
+/// True for the folder that is its own routes, and for the code before it.
+pub(super) fn is_way(item: &Item) -> bool {
+    item.whole || item.stations.first() == Some(&Station::WayIn)
+}
+
+/// The order beside such a folder: the data, the code that it calls, the
+/// pieces of the pages.
+pub(super) fn beside(item: &Item) -> (bool, Option<Station>) {
+    let station = item.stations.first().copied();
+    (station != Some(Station::Data), station)
 }
 
 pub(super) fn split(items: &[Item]) -> Split<'_> {
     let (mut big, small): (Vec<&Item>, Vec<&Item>) = items.iter().partition(|item| item.is_big());
     big.sort_by_key(|item| item.stations.first().copied());
+    if items.iter().any(|item| item.whole) {
+        let (above, mut right): (Vec<&Item>, Vec<&Item>) =
+            big.into_iter().partition(|item| is_way(item));
+        right.sort_by_key(|item| beside(item));
+        return Split {
+            above,
+            small,
+            below: Vec::new(),
+            right,
+        };
+    }
     let station = |item: &Item| item.stations.first().copied();
     let right = if has_two_columns(items) {
         let at = big.partition_point(|item| station(item) < Some(Station::Page));
@@ -98,7 +123,9 @@ impl Split<'_> {
     /// The small boxes are in two columns: each one touches a free lane.
     /// The folders of templates have one, with their numbers in a line.
     pub(super) fn columns(&self) -> i32 {
-        let one = self.small.len() < 2 || self.small.iter().any(|item| item.text.is_some());
+        let one = self.small.len() < 2
+            || self.small.iter().any(|item| item.leaf.is_some())
+            || self.small.iter().any(|item| item.text.is_some());
         if one { 1 } else { 2 }
     }
 

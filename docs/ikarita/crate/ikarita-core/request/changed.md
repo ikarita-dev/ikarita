@@ -35,6 +35,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-core::request::folders`](folders.md) · approximate · `use` line, path in the code · [`crates/core/src/request/folders.rs:7`](../../../../../crates/core/src/request/folders.rs#L7)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line, path in the code · [`crates/core/src/request/items.rs:9`](../../../../../crates/core/src/request/items.rs#L9)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/level.rs:9`](../../../../../crates/core/src/request/level.rs#L9)
 
@@ -47,10 +48,12 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__change["module change"]:::outside
   crate__ikarita_core__request__changed["module changed"]:::this
+  crate__ikarita_core__request__folders["module folders"]
   crate__ikarita_core__request__items["module items"]
   crate__ikarita_core__request__level["module level"]
   crate__ikarita_core__request__changed -.-> crate__ikarita_model
   crate__ikarita_core__request__changed -.-> crate__ikarita_core__change
+  crate__ikarita_core__request__folders -.-> crate__ikarita_core__request__changed
   crate__ikarita_core__request__items -.-> crate__ikarita_core__request__changed
   crate__ikarita_core__request__level -.-> crate__ikarita_core__request__changed
   classDef this stroke-width:3px

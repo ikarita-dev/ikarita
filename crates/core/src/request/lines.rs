@@ -113,6 +113,10 @@ impl<'a> Boxes<'a> {
         pairs
     }
 
+    fn is_whole(&self, name: &StableName) -> bool {
+        self.items.get(name).is_some_and(|item| item.whole)
+    }
+
     fn station(&self, name: &StableName) -> Option<Station> {
         let item = self.items.get(name).filter(|item| item.is_big())?;
         item.stations.first().copied()
@@ -232,8 +236,27 @@ impl<'a> Boxes<'a> {
             return quiet;
         }
         let outside = |name: &StableName| !self.items.contains_key(name);
-        let big = |name: &StableName, station: Option<Station>| outside(name) || station.is_some();
+        let big = |name: &StableName, station: Option<Station>| {
+            let is_large = |item: &&Item| item.look == Look::Large;
+            outside(name)
+                || station.is_some()
+                || self
+                    .items
+                    .get(name)
+                    .copied()
+                    .is_some_and(|item| is_large(&item))
+        };
         if !big(from, a) || !big(to, b) {
+            return quiet;
+        }
+        // In an App whose folders are its routes, the picture has the lines of
+        // the request: to and from that folder, and to what is outside.
+        let has_whole = self.items.values().any(|item| item.whole);
+        let is_way = self.is_whole(from)
+            || outside(from)
+            || outside(to)
+            || (self.is_whole(to) && (any(FactKind::RunsRoute) || any(FactKind::Calls)));
+        if has_whole && !is_way {
             return quiet;
         }
         let read = found
@@ -245,6 +268,12 @@ impl<'a> Boxes<'a> {
                 Some("loads scripts".to_owned())
             }
             (Some(Station::WayIn), Some(Station::Answer)) => Some("runs".to_owned()),
+            // The code before the routes, and the code that a route calls.
+            _ if any(FactKind::RunsRoute) => Some("runs".to_owned()),
+            (Some(Station::WayIn), None) if self.is_whole(from) && !outside(to) => {
+                Some("runs".to_owned())
+            }
+            (_, Some(Station::WayIn)) if any(FactKind::Calls) => Some("requests".to_owned()),
             (Some(_), Some(Station::Page)) if any(FactKind::ShowsPage) => Some("shows".to_owned()),
             (Some(Station::WayIn | Station::Answer | Station::Page), Some(Station::Data)) => {
                 Some("asks".to_owned())

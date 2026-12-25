@@ -30,7 +30,8 @@ None.
 ## Used by
 
 - [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/packages.rs:17`](../../../../crates/reader-js/src/packages.rs#L17)
-- [module `ikarita-reader-js::scan`](scan.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:110`](../../../../crates/reader-js/src/scan.rs#L110)
+- [module `ikarita-reader-js::request`](request.md) · approximate · path in the code · [`crates/reader-js/src/request.rs:170`](../../../../crates/reader-js/src/request.rs#L170)
+- [module `ikarita-reader-js::scan`](scan.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:37`](../../../../crates/reader-js/src/scan.rs#L37)
 
 Indirect: 20 more parts, through the parts above.
 
@@ -41,9 +42,11 @@ flowchart TB
   crate__ikarita_reader_js__packages["module packages"]
   crate__ikarita_reader_js__paths["module paths"]
   crate__ikarita_reader_js__prisma["module prisma"]:::this
+  crate__ikarita_reader_js__request["module request"]
   crate__ikarita_reader_js__scan["module scan"]
   crate__ikarita_reader_js__packages -.-> crate__ikarita_reader_js__prisma
   crate__ikarita_reader_js__prisma -.-> crate__ikarita_reader_js__paths
+  crate__ikarita_reader_js__request -.-> crate__ikarita_reader_js__prisma
   crate__ikarita_reader_js__scan -.-> crate__ikarita_reader_js__prisma
   classDef this stroke-width:3px
 ```

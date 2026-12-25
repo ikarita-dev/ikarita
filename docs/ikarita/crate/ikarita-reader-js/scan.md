@@ -27,11 +27,11 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/reader-js/src/scan.rs:8`](../../../../crates/reader-js/src/scan.rs#L8)
 - [module `ikarita-reader-js::html`](html.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/scan.rs:10`](../../../../crates/reader-js/src/scan.rs#L10)
-- [module `ikarita-reader-js::importmap`](importmap.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:41`](../../../../crates/reader-js/src/scan.rs#L41)
+- [module `ikarita-reader-js::importmap`](importmap.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:43`](../../../../crates/reader-js/src/scan.rs#L43)
 - [module `ikarita-reader-js::manifest`](manifest.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/scan.rs:11`](../../../../crates/reader-js/src/scan.rs#L11)
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/scan.rs:12`](../../../../crates/reader-js/src/scan.rs#L12)
-- [module `ikarita-reader-js::prisma`](prisma.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:110`](../../../../crates/reader-js/src/scan.rs#L110)
-- [module `ikarita-reader-js::vercel`](vercel.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:38`](../../../../crates/reader-js/src/scan.rs#L38)
+- [module `ikarita-reader-js::prisma`](prisma.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:37`](../../../../crates/reader-js/src/scan.rs#L37)
+- [module `ikarita-reader-js::vercel`](vercel.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:40`](../../../../crates/reader-js/src/scan.rs#L40)
 - [module `ikarita-reader-js::workers`](workers.md) · approximate · `use` line · [`crates/reader-js/src/scan.rs:13`](../../../../crates/reader-js/src/scan.rs#L13)
 
 Indirect: 13 more parts, through the parts above.
@@ -50,6 +50,7 @@ Indirect: 13 more parts, through the parts above.
 - [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line · [`crates/reader-js/src/packages.rs:20`](../../../../crates/reader-js/src/packages.rs#L20)
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-js/src/parts.rs:17`](../../../../crates/reader-js/src/parts.rs#L17)
 - [module `ikarita-reader-js::reads`](reads.md) · approximate · `use` line · [`crates/reader-js/src/reads.rs:15`](../../../../crates/reader-js/src/reads.rs#L15)
+- [module `ikarita-reader-js::request`](request.md) · approximate · `use` line · [`crates/reader-js/src/request.rs:19`](../../../../crates/reader-js/src/request.rs#L19)
 - [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:11`](../../../../crates/reader-js/src/resolve.rs#L11)
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line · [`crates/reader-js/src/run.rs:16`](../../../../crates/reader-js/src/run.rs#L16)
 - [module `ikarita-reader-js::stays_out`](stays_out.md) · approximate · `use` line · [`crates/reader-js/src/stays_out.rs:12`](../../../../crates/reader-js/src/stays_out.rs#L12)

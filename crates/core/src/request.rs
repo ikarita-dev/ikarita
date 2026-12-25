@@ -7,6 +7,7 @@ mod changed;
 mod data;
 mod deeper;
 mod drawing;
+mod folders;
 mod head;
 mod items;
 mod join;
@@ -96,6 +97,10 @@ pub struct Item {
     pub calls: bool,
     /// True when an answer to a request shows a page in it (33f).
     pub answers: bool,
+    /// True for a folder that is its own routes: its frame shows its tree.
+    pub whole: bool,
+    /// The words of a row of such a frame.
+    pub leaf: Option<folders::Leaf>,
 }
 
 /// One file or folder of a frame that needs no box of its own.

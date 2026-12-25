@@ -12,6 +12,7 @@ use super::{Item, Request, app_of};
 use crate::flow::{main_tables, notes, service_word};
 use crate::levels::{Band, Level, PictureBox};
 use crate::run::ReaderFacts;
+use crate::served::at_or_above;
 
 /// The tables of the models of each App: the ones that the most parts use
 /// are first.
@@ -20,7 +21,7 @@ pub(crate) type Tables = BTreeMap<StableName, Vec<String>>;
 /// True for an App whose picture has these words. The pictures of CakePHP
 /// and Laravel get them in a step of their own (33f).
 pub(super) fn says_more(kind: &str) -> bool {
-    kind.starts_with("ruby-")
+    kind.starts_with("ruby-") || kind.starts_with("js-")
 }
 
 fn find<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
@@ -50,7 +51,14 @@ pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
     let mut found: BTreeMap<&StableName, BTreeMap<&str, usize>> = BTreeMap::new();
     let mut seen = BTreeSet::new();
     for fact in facts.filter(|fact| fact.sure) {
-        let Some(part) = parts.get(fact.from.path.as_str()) else {
+        // A schema that is no part: its tables are of the App around it.
+        let around = |path: &str| {
+            let apps = map.parts.iter().filter(|part| part.role == Role::App);
+            apps.filter(|app| at_or_above(app.name.key(), path))
+                .max_by_key(|app| app.name.key().len())
+        };
+        let path = fact.from.path.as_str();
+        let Some(part) = parts.get(path).copied().or_else(|| around(path)) else {
             continue;
         };
         let app = app_of(map, &part.name).filter(|app| says_more(app.kind.as_str()));
@@ -58,7 +66,8 @@ pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
             && seen.insert((&part.name, &fact.table))
         {
             let own = found.entry(&app.name).or_default();
-            *own.entry(&fact.table).or_default() += users.get(&part.name).copied().unwrap_or(0);
+            let users = users.get(&part.name).filter(|_| part.role != Role::App);
+            *own.entry(&fact.table).or_default() += users.copied().unwrap_or(0);
         }
     }
     let in_order = |own: BTreeMap<&str, usize>| {
