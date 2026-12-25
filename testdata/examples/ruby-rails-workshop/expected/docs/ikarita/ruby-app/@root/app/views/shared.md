@@ -34,6 +34,12 @@ None.
 
 Indirect: 6 more parts, through the parts above.
 
+## Addresses to check
+
+- `_errors.html.erb`: `/bikes/:id`, `/bikes/:id/edit`, `/customers`, `/customers/:customer_id/bikes`, `/customers/:customer_id/bikes/new`, `/customers/:id`, `/customers/:id/edit`, `/customers/new`, `/parts`, `/parts/:id`, `/parts/:id/edit`, `/parts/new`, `/repairs`, `/repairs/:id`, `/repairs/:id/edit`, `/repairs/new`
+- `_messages.html.erb`: More than 16 routes
+- `_navigation.html.erb`: More than 16 routes
+
 ## Neighbours
 
 ```mermaid

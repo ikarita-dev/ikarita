@@ -33,6 +33,16 @@ Indirect: 2 more parts, through the parts above.
 - [Rails controllers `app/controllers`](../controllers.md) · exact · 1 relation of a part inside · [`app/controllers/repairs_controller.rb:5`](../../../../../../app/controllers/repairs_controller.rb#L5)
 - [templates `app/views/bikes`](bikes.md) · exact · includes `repairs/_repair.html.erb` · [`app/views/bikes/show.html.erb:8`](../../../../../../app/views/bikes/show.html.erb#L8)
 
+## Addresses to check
+
+- `_fitted_part.html.erb`: `/repairs`, `/repairs/:id`, `/repairs/:id/edit`, `/repairs/new`
+- `_form.html.erb`: `/repairs`, `/repairs/:id`, `/repairs/:id/edit`, `/repairs/new`
+- `_repair.html.erb`: `/`, `/bikes/:id`, `/repairs`
+- `edit.html.erb`: `/repairs/:id`, `/repairs/:id/edit`
+- `index.html.erb`: `/`, `/repairs`
+- `new.html.erb`: `/repairs`, `/repairs/new`
+- `show.html.erb`: `/repairs/:id`
+
 ## Neighbours
 
 ```mermaid

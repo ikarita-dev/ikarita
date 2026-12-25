@@ -28,6 +28,10 @@ None.
 
 - [Rails mailers `app/mailers`](../mailers.md) · exact · 1 relation of a part inside · [`app/mailers/appointment_mailer.rb:3`](../../../../../../app/mailers/appointment_mailer.rb#L3)
 
+## Addresses to check
+
+- `reminder.text.erb`: `/patients/:patient_id/appointments`
+
 ## Neighbours
 
 ```mermaid

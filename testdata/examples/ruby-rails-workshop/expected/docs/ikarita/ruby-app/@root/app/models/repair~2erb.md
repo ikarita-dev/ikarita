@@ -42,6 +42,10 @@ Indirect: 1 more part, through the parts above.
 
 Indirect: 2 more parts, through the parts above.
 
+## Addresses to check
+
+- `/`, `/bikes/:id`, `/invoices`, `/invoices/:id`, `/repairs`, `/repairs/:id`, `/repairs/:id/collect`, `/repairs/:id/edit`, `/repairs/:id/finish`, `/repairs/:repair_id/invoice`, `/repairs/new`, approximate: `/invoices/:id/pay`
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

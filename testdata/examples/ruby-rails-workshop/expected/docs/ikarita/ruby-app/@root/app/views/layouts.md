@@ -40,6 +40,11 @@ None.
 
 Indirect: 2 more parts, through the parts above.
 
+## Addresses to check
+
+- `application.html.erb`: More than 16 routes
+- `mailer.html.erb`: `/repairs/:id/finish`, `/repairs/:repair_id/invoice`
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

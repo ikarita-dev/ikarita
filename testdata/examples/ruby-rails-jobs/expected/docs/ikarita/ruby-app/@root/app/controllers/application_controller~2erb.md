@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/api/readings`, `/plants`, `/plants/:id`
+
 ## Neighbours
 
 None.

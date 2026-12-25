@@ -17,6 +17,10 @@ In [Rails app `apps/help`](ruby-app/apps-help.md):
 - The way in: [routes `apps/help/config/routes.rb`](ruby-app/apps-help/config/routes~2erb.md) · URLs: 1
 - The code that answers: [Rails controllers `apps/help/app/controllers`](ruby-app/apps-help/app/controllers.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. An address that uses it only through a gem, or through an object that the code does not name, is not in this list.
+
 ## What the map did not look for
 
 - SQL tables

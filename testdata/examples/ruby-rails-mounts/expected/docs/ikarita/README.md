@@ -25,6 +25,10 @@ In [Rails engine `gems/members`](ruby-app/gems-members.md):
 - The code that answers: [Rails controllers `gems/members/app/controllers`](ruby-app/gems-members/app/controllers.md)
 - The pages: [templates `gems/members/app/views`](ruby-app/gems-members/app/views.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. An address that uses it only through a gem, or through an object that the code does not name, is not in this list.
+
 ## What the map did not look for
 
 - Go code that build constraints exclude for linux/amd64

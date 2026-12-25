@@ -29,6 +29,10 @@ None.
 
 - [Rails controllers `app/controllers`](../controllers.md) · approximate · 1 relation of a part inside · [`app/controllers/concerts_controller.rb:4`](../../../../../../app/controllers/concerts_controller.rb#L4)
 
+## Addresses to check
+
+- `/`, `/concerts`, `/concerts/:id`
+
 ## Neighbours
 
 ```mermaid

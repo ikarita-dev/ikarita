@@ -29,6 +29,10 @@ x-ikarita-format: "1"
 
 - [Rails controllers `app/controllers`](../controllers.md) · approximate · 1 relation of a part inside · [`app/controllers/appointments_controller.rb:8`](../../../../../../app/controllers/appointments_controller.rb#L8)
 
+## Addresses to check
+
+- `/patients/:patient_id/appointments`
+
 ## Neighbours
 
 ```mermaid

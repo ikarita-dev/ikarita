@@ -28,6 +28,10 @@ None.
 
 - [Rails controllers `gems/members/app/controllers`](../../controllers.md) · exact · 1 relation of a part inside · [`gems/members/app/controllers/members/voices_controller.rb:4`](../../../../../../../gems/members/app/controllers/members/voices_controller.rb#L4)
 
+## Addresses to check
+
+- `index.html.erb`: `/voices`
+
 ## Neighbours
 
 ```mermaid

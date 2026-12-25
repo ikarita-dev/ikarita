@@ -31,6 +31,10 @@ x-ikarita-format: "1"
 - [Rails controllers `app/controllers`](../controllers.md) · approximate · 1 relation of a part inside · [`app/controllers/repairs_controller.rb:39`](../../../../../../app/controllers/repairs_controller.rb#L39)
 - [Rails jobs `app/jobs`](../jobs.md) · approximate · 1 relation of a part inside · [`app/jobs/collection_reminder_job.rb:7`](../../../../../../app/jobs/collection_reminder_job.rb#L7)
 
+## Addresses to check
+
+- `/repairs/:id/finish`
+
 ## Neighbours
 
 ```mermaid

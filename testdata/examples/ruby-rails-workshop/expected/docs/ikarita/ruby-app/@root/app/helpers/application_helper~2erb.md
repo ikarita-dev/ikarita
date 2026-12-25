@@ -28,6 +28,10 @@ None.
 
 - [Rails mailers `app/mailers`](../mailers.md) · approximate · 1 relation of a part inside · [`app/mailers/application_mailer.rb:3`](../../../../../../app/mailers/application_mailer.rb#L3)
 
+## Addresses to check
+
+- `/`, `/bikes/:id`, `/invoices`, `/invoices/:id`, `/parts`, `/repairs`, `/repairs/:id`, `/repairs/:id/finish`, `/repairs/:repair_id/invoice`
+
 ## Neighbours
 
 ```mermaid
