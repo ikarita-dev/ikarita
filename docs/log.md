@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-26
+
+- The texts say: "ikarita itself uses no LLM. It reads your code and draws the map." (I10), on the branch `docs/no-llm`: the README, the page of the crate, the home page, the page Start of the guide, `llms.txt` and `setup.md`. The owner chose the words. The code proves them: no crate calls a language model.
+
 ## 2026-12-25
 
 - After a zoom to the complete picture, a change of the view could stop the page: the motion read a place such as `-4e-14` as two numbers. All versions before `0.1.0-alpha.31` have this fault. The repair and its test are on `release/0.1.0-alpha.31`.
