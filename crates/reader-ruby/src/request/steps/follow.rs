@@ -13,6 +13,7 @@ use crate::parse::{Chain, Member, Root};
 use crate::paths::{at_or_below, in_folder};
 use crate::request::Pages;
 
+mod above;
 mod by_rule;
 mod calls;
 mod events;
@@ -208,18 +209,7 @@ impl<'f> Follow<'f> {
             }
             Root::Held(name) => self.held(here, name),
             Root::This => self.this(here),
-            Root::Above => {
-                let line = self.classes.line(here.path);
-                let mut above = line.iter().skip(1);
-                let found = above.find_map(|path| {
-                    let members = &self.classes.get(path)?.file.inside.members;
-                    named(members, &here.member.name).map(|_| *path)
-                });
-                if let Some(path) = found {
-                    out(Stop::member(path, &here.member.name), true);
-                }
-                None
-            }
+            Root::Above => self.above(here, out),
             Root::Name(link) => self.name(here, link, out),
             Root::Other => None,
         };

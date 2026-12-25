@@ -234,6 +234,21 @@ impl<'f> Classes<'f> {
         })
     }
 
+    /// The method that is after a file in the line of a class.
+    pub(super) fn after(
+        &self,
+        class: &str,
+        path: &str,
+        name: &str,
+    ) -> Option<(&'f str, &'f Member)> {
+        let line = self.line(class);
+        let mut after = line.iter().skip_while(|own| **own != path).skip(1);
+        after.find_map(|path| {
+            let member = self.all.get(path)?.names.members.get(name)?;
+            Some((*path, *member))
+        })
+    }
+
     /// The classes with a module; none for a class.
     pub(super) fn users(&self, path: &str) -> &[&'f str] {
         match self.users.get(path) {

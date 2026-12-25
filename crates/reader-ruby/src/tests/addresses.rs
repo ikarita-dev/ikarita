@@ -311,3 +311,59 @@ fn the_code_that_starts_an_engine_gives_no_address() {
         ],
     );
 }
+
+/// `super` with no arguments, in each place: in a class, in the middle of
+/// an expression, to a module of the class, and from a concern to the class
+/// above the one that has it.
+#[test]
+fn super_runs_the_method_above() {
+    let one = |name: &str| (format!("app/services/{name}.rb"), name.to_owned());
+    let services: Vec<(String, String)> = ["ink", "pen", "wax", "seal", "cord"]
+        .iter()
+        .map(|name| {
+            let (path, name) = one(name);
+            let class = name[..1].to_uppercase() + &name[1..];
+            (path, format!("class {class}\nend\n"))
+        })
+        .collect();
+    let mut files = vec![
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  get \"a\", to: \"notes#a\"\n  get \"b\", to: \"notes#b\"\n  get \"c\", to: \"notes#c\"\n  get \"d\", to: \"notes#d\"\n  get \"e\", to: \"lists#d\"\nend\n",
+        ),
+        (
+            "app/controllers/papers_controller.rb",
+            "class PapersController < ApplicationController\n  def a\n    Ink.new\n  end\n\n  def b\n    Pen.new\n  end\n\n  def d\n    Seal.new\n  end\nend\n",
+        ),
+        (
+            "app/controllers/concerns/waxed.rb",
+            "module Waxed\n  def c\n    Wax.new\n  end\nend\n",
+        ),
+        (
+            "app/controllers/concerns/sealed.rb",
+            "module Sealed\n  extend ActiveSupport::Concern\n\n  def d\n    found = super\n    found || Cord.new\n  end\nend\n",
+        ),
+        (
+            "app/controllers/notes_controller.rb",
+            "class NotesController < PapersController\n  include Waxed\n  include Sealed\n\n  def a\n    super\n    head :ok\n  end\n\n  def b\n    return head(:ok) unless (note = super || nil)\n  end\n\n  def c\n    super&.name\n  end\nend\n",
+        ),
+        (
+            "app/controllers/lists_controller.rb",
+            "class ListsController < ApplicationController\n  include Sealed\nend\n",
+        ),
+    ];
+    files.extend(services.iter().map(|(a, b)| (a.as_str(), b.as_str())));
+    check(
+        &app(&files),
+        &[
+            ("GET /a", "app/services/ink.rb", "exact"),
+            ("GET /b", "app/services/pen.rb", "exact"),
+            ("GET /b", "app/services/ink.rb", "none"),
+            ("GET /c", "app/services/wax.rb", "exact"),
+            // Another class has the module and nothing above it.
+            ("GET /d", "app/services/seal.rb", "approximate"),
+            ("GET /d", "app/services/cord.rb", "exact"),
+            ("GET /e", "app/services/cord.rb", "exact"),
+        ],
+    );
+}

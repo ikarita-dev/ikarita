@@ -154,7 +154,8 @@ impl Walk<'_> {
                     self.visit(right, at);
                 }
             }
-            "identifier" | "instance_variable" | "constant" | "scope_resolution" => {
+            // `super` with no arguments is no call.
+            "identifier" | "instance_variable" | "constant" | "scope_resolution" | "super" => {
                 self.chain(at, chain(node, self.source));
             }
             "pair" => self.field(node, "value", at),
@@ -279,7 +280,9 @@ impl Walk<'_> {
                     }
                     object
                 }
-                "identifier" | "instance_variable" | "constant" | "scope_resolution" => return,
+                "identifier" | "instance_variable" | "constant" | "scope_resolution" | "super" => {
+                    return;
+                }
                 _ => return self.visit(current, at),
             };
             match receiver {
