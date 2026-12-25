@@ -33,6 +33,8 @@ function makeCamera(stage, svg, percent, room) {
   // While the page follows an address (35a): the boxes of its way, the width
   // of the list that closed, and the height over the card.
   let way = null;
+  // While a list stands beside the picture: the picture is left of it.
+  let beside = false;
 
   function size() {
     return { cw: stage.clientWidth, ch: stage.clientHeight };
@@ -68,7 +70,7 @@ function makeCamera(stage, svg, percent, room) {
     const scale = (width, height) => Math.max(Math.min((width - 16) / W, height / H, LARGEST_FIT), 0.01);
     if (way) fitWay(Math.min(cw - fitRoom, window.innerWidth), Math.min(ah, way.height()), scale);
     else {
-      const k = scale(cw, ah);
+      const k = scale(beside ? cw - fitRoom : cw, ah);
       camera.k = k;
       camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;
       camera.y = -Math.max(0, ah / k - H) * 0.35;
@@ -188,6 +190,9 @@ function makeCamera(stage, svg, percent, room) {
     // { nodes, list, height }, or null for no address.
     setWay(next) {
       way = next;
+    },
+    setBeside(on) {
+      beside = on;
     },
     moveBy,
     shift,

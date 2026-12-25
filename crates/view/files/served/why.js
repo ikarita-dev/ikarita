@@ -1,0 +1,167 @@
+// Where and why: the commits since the compared point, in the words of
+// their messages. Others wrote these texts: each one is a text node, never
+// HTML. Only the local server sends this file and the messages, so no
+// shared page and no page in a file has them.
+
+const FIRST_ROWS = 40;
+// Rows of the list "Parts" whose files run in no request.
+const QUIET_WORDS = /^(documents|test code|CI)$/;
+// A document or a test in a folder of code.
+const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\/)(tests?|__tests__)\//;
+
+function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world, redraw }) {
+  let commits = [];
+  let chosen = null;
+  const about = document.getElementById('note');
+  fetch('/reasons.json').then((answer) => answer.json()).then((all) => {
+    commits = all;
+    if (world.view === 'change') redraw();
+  }).catch(() => {});
+
+  // The name of a box as the picture has it: `telephony/`, `public_assets.rs`.
+  const nameOf = ({ box, part }) => box.querySelector('.label')?.textContent || part.label;
+  // The boxes of this picture that can hold a file, one time for each draw:
+  // a list of 200 commits asks each box.
+  let boxes = [];
+  const readBoxes = () => {
+    boxes = [...svg.querySelectorAll('.box:not(.path-box, .open-folder)')].map((box) => ({ box, part: world.parts.get(box.dataset.part) }))
+      .filter(({ part }) => part && part.role !== 'data' && part.role !== 'outside')
+      .map((place) => ({ ...place, name: nameOf(place), holds: holdsPath(place.part, world), quiet: QUIET_WORDS.test(place.part.quiet?.why || '') }));
+  };
+  // The ones that hold a file of the commit, with these files.
+  const placesOf = ({ files }) => boxes.map((place) => ({ ...place, paths: files.filter(place.holds) })).filter(({ paths }) => paths.length > 0)
+    .map((place) => ({ ...place, quiet: place.quiet || place.paths.every((path) => QUIET_FILE.test(path)) }))
+    .sort((a, b) => a.quiet - b.quiet);
+  // The same world, in which only the files of the commit changed.
+  const only = ({ files }) => Object.create(world, { reach: { value: { ...world.reach, changed: new Set(files), signs: new Set() } } });
+
+  const choose = (commit) => {
+    chosen = commit;
+    redraw();
+  };
+  // `feat(voice): ` is for programs: it stays, but quiet.
+  function subject(text) {
+    const [, kind, words] = /^([a-z]+(?:\([^)]*\))?!?: )?(.*)$/s.exec(text);
+    return [kind && element('span', 'why-kind', kind), words];
+  }
+  const placeWords = (names) => names.slice(0, 3).join(' · ') + (names.length > 3 ? ` +${names.length - 3}` : '');
+  // The files with no box here, by their folder: a file of the top folder
+  // (`Cargo.lock`) by its name.
+  function otherFolders({ files }, places) {
+    const folders = new Map();
+    for (const path of files) {
+      if (places.some(({ holds }) => holds(path))) continue;
+      const steps = path.split('/');
+      const name = steps.length === 1 ? path : `${steps.slice(0, Math.min(2, steps.length - 1)).join('/')}/`;
+      folders.set(name, [...(folders.get(name) || []), path]);
+    }
+    return [...folders].map(([name, paths]) => ({ name, paths, quiet: !name.endsWith('/') || paths.every((path) => QUIET_FILE.test(path)) }));
+  }
+
+  function row(commit) {
+    const places = placesOf(commit);
+    const all = [...places, ...otherFolders(commit, places)];
+    const code = all.filter(({ quiet }) => !quiet);
+    const isQuiet = code.length === 0;
+    return element('li', null, actionButton(isQuiet ? 'why-row quiet' : 'why-row', [
+      element('span', 'why-subject', subject(commit.subject)),
+      !isQuiet && element('span', commit.body ? 'why-reason' : 'why-reason none', commit.body.split(/\n\s*\n/)[0] || 'no reason given'),
+      element('span', 'why-places', placeWords((isQuiet ? all : code).map(({ name }) => name))),
+    ], () => choose(commit), { title: commit.day }));
+  }
+
+  // Newest first, under the day of each commit.
+  function rowsOf(list) {
+    const days = new Map();
+    for (const commit of list) days.set(commit.day, [...(days.get(commit.day) || []), commit]);
+    return [...days].map(([day, own]) => [element('h4', 'why-day', day), element('ul', 'why-list', own.map(row))]);
+  }
+
+  // The older ones are made when the reader opens them.
+  function olderRows() {
+    const rows = element('div');
+    const more = moreRows(`and ${commits.length - FIRST_ROWS} older`, rows);
+    more.addEventListener('toggle', () => append(rows, rowsOf(commits.slice(FIRST_ROWS))), { once: true });
+    return more;
+  }
+
+  const listCard = () => [
+    element('div', 'card-head', element('h2', 'card-label', plural(commits.length, 'change'))),
+    element('p', 'why-hint', 'Newest first, in the words of the person or the agent that made the change. Select one to see where it is.'),
+    rowsOf(commits.slice(0, FIRST_ROWS)),
+    commits.length > FIRST_ROWS && olderRows(),
+  ];
+
+  function commitCard(commit) {
+    const at = commits.indexOf(commit);
+    const places = placesOf(commit);
+    // The files of documents and tests stay closed.
+    const place = (name, quiet, paths) => {
+      const files = paths.map((path) => element('div', 'why-file', path));
+      return quiet ? element('details', 'why-place quiet', [element('summary', null, `${name} · ${plural(paths.length, 'file')}`), files])
+        : element('div', 'why-place', [element('b', null, name), files]);
+    };
+    const step = (words, to) => to && actionButton('card-button', words, () => choose(to));
+    return [
+      element('div', 'card-head', [
+        element('h2', 'card-label', subject(commit.subject)),
+        element('p', 'why-day', `${commit.day} · ${commit.commit.slice(0, 7)} · ${at + 1} of ${commits.length}`),
+        element('div', 'card-buttons', [actionButton('card-button', 'All changes', () => choose(null)), step('Newer', commits[at - 1]), step('Older', commits[at + 1])]),
+      ]),
+      section('why', 'Why', null, commit.body ? docText(commit.body) : element('p', 'none-here', 'no reason given')),
+      section('where', 'Where', plural(commit.files.length, 'file'), [
+        [...places, ...otherFolders(commit, places)].sort((a, b) => a.quiet - b.quiet).map(({ name, quiet, paths }) => place(name, quiet, paths)),
+      ]),
+      checkSection(only(commit)) || section('to-check', 'Addresses to check', null, element('p', 'none-here', 'The map found no address that uses this change.')),
+    ];
+  }
+
+  return {
+    ready: () => commits.length > 0,
+    // One step back from a commit to the list.
+    back: () => chosen !== null && (choose(null), true),
+    // Marks only the places of the selected commit; false with none.
+    paint() {
+      if (chosen === null) return false;
+      readBoxes();
+      const places = placesOf(chosen);
+      clearMarks(svg);
+      svg.classList.add('shows-commit');
+      for (const { box, quiet } of places) markBox(box, { classes: quiet ? ['m-changed', 'why-quiet'] : ['m-changed'], word: '~ changed', quiet });
+      const names = new Set(places.filter(({ quiet }) => !quiet).map(({ part }) => part.name));
+      const near = new Set();
+      for (const line of svg.querySelectorAll('.line:not(.quiet-line), .line-word[data-to]')) {
+        const on = names.has(line.dataset.to);
+        line.classList.toggle('why-near', on);
+        if (on) near.add(line.dataset.from);
+      }
+      // The row `+n more` speaks of this change only.
+      for (const more of svg.querySelectorAll('.more-row')) {
+        const holds = holdsPath(world.parts.get(more.dataset.part) || { name: '', code: {} }, world);
+        const inside = chosen.files.some((path) => holds(path) && !places.some((place) => place.holds(path)));
+        more.textContent = more.textContent.replace(/, \d+ changed$/, '') + (inside ? ', changed inside' : '');
+        more.classList.toggle('why-inside', inside);
+      }
+      // The arrow of the columns that ends at a marked box.
+      const ends = places.map(({ box }) => box.querySelector('.shape').getBoundingClientRect());
+      for (const head of svg.querySelectorAll('.request .head')) {
+        const { right, top, bottom } = head.getBoundingClientRect();
+        head.classList.toggle('why-near', ends.some((end) => Math.abs(end.left - right) < 6 && end.top <= top && end.bottom >= bottom));
+      }
+      for (const box of svg.querySelectorAll('.box:not(.marked, .path-box)')) box.classList.toggle('why-near', near.has(box.dataset.part));
+      markRows(svg, only(chosen).reach);
+      paintReach(svg, only(chosen), null);
+      return true;
+    },
+    show(card) {
+      readBoxes();
+      if (chosen === null) card.fill('why', 'The changes, newest first', listCard());
+      else {
+        card.fill(chosen.commit, `The change ${chosen.subject}`, commitCard(chosen));
+        about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${chosen.subject}`));
+      }
+    },
+  };
+}
+
+globalThis.{{NAME}}Why = makeWhy;

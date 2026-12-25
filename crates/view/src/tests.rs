@@ -310,8 +310,11 @@ fn the_card_keeps_the_zoom_and_the_move_to_a_box_uses_the_width_that_the_card_le
         camera.contains("const scale = (width, height) => Math.max(Math.min((width - 16) / W, height / H, LARGEST_FIT), 0.01);")
     );
     // The full width, but for the way of an address (D854), which has its
-    // own function and never goes below 75 % of the scale before.
-    assert!(camera.contains("    else {\n      const k = scale(cw, ah);\n      camera.k = k;"));
+    // own function and never goes below 75 % of the scale before, and for
+    // the list of the changes, which stands beside the picture.
+    assert!(camera.contains(
+        "    else {\n      const k = scale(beside ? cw - fitRoom : cw, ah);\n      camera.k = k;"
+    ));
     assert!(camera.contains("scale(stage.clientWidth - way.list, height) * 0.75"));
     assert!(camera.contains("camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;"));
     assert!(camera.contains("Math.max(x, Math.min(camera.x + 8 / camera.k, end))"));

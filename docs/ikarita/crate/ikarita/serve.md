@@ -43,7 +43,7 @@ Indirect: 30 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 4 relations of parts inside · [`src/commands/open/served.rs:18`](../../../../src/commands/open/served.rs#L18)
+- [module `ikarita::commands`](commands.md) · approximate · 4 relations of parts inside · [`src/commands/open/served.rs:20`](../../../../src/commands/open/served.rs#L20)
 
 Indirect: 17 more parts, through the parts above.
 

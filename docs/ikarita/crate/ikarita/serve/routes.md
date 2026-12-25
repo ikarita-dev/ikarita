@@ -37,7 +37,7 @@ Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:17`](../../../../../src/commands/open/served.rs#L17)
+- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:19`](../../../../../src/commands/open/served.rs#L19)
 - [module `ikarita::serve::describe`](describe.md) · approximate · `use` line · [`src/serve/describe.rs:14`](../../../../../src/serve/describe.rs#L14)
 - [module `ikarita::serve::read`](read.md) · approximate · `use` line · [`src/serve/read.rs:26`](../../../../../src/serve/read.rs#L26)
 

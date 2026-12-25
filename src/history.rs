@@ -28,7 +28,7 @@ use std::thread;
 use std::time::Duration;
 
 use ikarita_core::map_folder;
-use ikarita_git::{Git, StatusEntry};
+use ikarita_git::{Git, Reason, StatusEntry};
 use ikarita_model::Map;
 
 use crate::errors::ErrorMessage;
@@ -130,6 +130,13 @@ impl<'a> History<'a> {
         self.git
             .status_entries(self.top, &map_folder())
             .map_err(|error| of_git(&error))
+    }
+
+    /// The commits since the compared commit, newest first, with no merge.
+    /// A failure gives none.
+    #[must_use]
+    pub fn reasons(&self, commit: &str) -> Vec<Reason> {
+        self.git.reasons(self.top, commit).unwrap_or_default()
     }
 
     /// The files that changed since the compared commit, with the letter of

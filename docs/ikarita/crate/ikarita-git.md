@@ -58,7 +58,7 @@ flowchart TB
 
 ## Inside
 
-This part has 14 parts inside, 0 related parts outside and 8 relations.
+This part has 15 parts inside, 0 related parts outside and 8 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -77,6 +77,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-git::ignore`](ikarita-git/ignore.md) · Which paths git ignores (`git check-ignore`), for the warning `map-folder-ignored` (10d). · uses 0, used by 0
 - [module `ikarita-git::index`](ikarita-git/~69ndex.md) · The calls on an index (11a, 11d): the fast path of the hook, the tree of an index, the paths that the tool adds, the unmerged paths, and the repair of the index after `git commit <paths>`. · uses 1, used by 0
+- [module `ikarita-git::reasons`](ikarita-git/reasons.md) · The commits between a point and `HEAD`, with the words that the author wrote and the files of each one. · uses 0, used by 0
 - [module `ikarita-git::renames`](ikarita-git/renames.md) · The renames between `HEAD` and the index or the working folder (29a, "Moves and removals"): the entry of a description file follows its part. · uses 1, used by 0
 - [module `ikarita-git::replace`](ikarita-git/replace.md) · The replacement of `HEAD` with a tree (11e; D120, D160): the same parents, the same message byte for byte, the same author and committer, and a signature again with the same key when the commit had one. · uses 1, used by 0
 - [module `ikarita-git::version`](ikarita-git/version.md) · The version of git (10a): the first three numbers after `git version `, and the oldest version that the tool needs. · uses 0, used by 0

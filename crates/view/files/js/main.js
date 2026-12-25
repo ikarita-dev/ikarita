@@ -1,21 +1,6 @@
 // The page: the position, the actions that change it, and the start
 // (12f). Each change goes through `go`, which draws each area.
 
-// The switch of the ground (12g): `data-ground`, kept when the browser can.
-function startGround() {
-  const root = document.documentElement;
-  const buttons = [...document.querySelectorAll('#ground button')];
-  const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.ground === root.dataset.ground));
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      root.dataset.ground = button.dataset.ground;
-      keep('{{NAME}}.ground', button.dataset.ground);
-      show();
-    });
-  }
-  show();
-}
-
 function startMap(data) {
   // First: the list gives some parts the path of their code (12d).
   const models = { plain: treeModel(data, false), change: treeModel(data, true) };
@@ -158,6 +143,9 @@ function startMap(data) {
     ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
   // And the text of a file (`read.js`, 34a).
   world.read = data.served ? globalThis.{{NAME}}Reader?.({ element, paths: models.plain.paths }) : null;
+  // And the reasons of the changes (`why.js`).
+  const why = data.served ? globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, holdsPath, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world,
+    redraw: () => go({ ...state, sel: null }, { replace: true, redraw: true }) }) : null;
   const tree = makeTree(byId('aside'), {
     models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
@@ -181,13 +169,14 @@ function startMap(data) {
     // A part that does not show is not selected (12f), but a helper is (33c).
     const hidden = level.places.flow && drawn.get(state.sel)?.parent === state.open;
     if (state.sel !== null && !hidden && boxesOf(svg, state.sel).length === 0) state.sel = null;
-    if (inChange()) {
+    const isOne = Boolean(inChange() && why?.paint());
+    if (inChange() && !isOne) {
       const marks = changeMarks(change, level, parts, levels);
       for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
       paintChange(svg, marks, frameOf(level.places, true));
       markRows(svg, world.reach);
     }
-    paintReach(svg, world, null);
+    if (!isOne) paintReach(svg, world, null);
     drawFacts();
     showLegendFor();
     const picture = pictureOf(placesOf(level, inChange()), inChange());
@@ -221,7 +210,7 @@ function startMap(data) {
   // each other change leaves it, 35a), keyboard }.
   function go(next, how = {}) {
     const follow = how.follow ?? null;
-    let other = follow !== state.follow;
+    let other = how.redraw || follow !== state.follow;
     const level = next.open !== state.open || how.first;
     const view = next.view !== state.view;
     const chosen = next.sel !== state.sel;
@@ -233,8 +222,11 @@ function startMap(data) {
     world.read?.(null);
     if (level || view || other) drawMap(level && !how.first);
     showTabs(state.view);
+    // The list of the changes is in the place of the card.
+    const reasons = Boolean(inChange() && why?.ready());
+    camera.setBeside(reasons);
     if (follow === null) {
-      list.hold(false);
+      list.hold(reasons);
       camera.setWay(null);
     }
     impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
@@ -248,6 +240,7 @@ function startMap(data) {
     tree.show({ ...state });
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     if (follow !== null) showWay(how.keyboard);
+    else if (reasons && state.sel === null) why.show(card);
     else card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);
     if (level && !how.first) byId('live').textContent = levelWords(data, parts, levelOf(state.open), state.open);
     // At the automatic fit, a new view and a card that opens or closes fit
@@ -286,6 +279,7 @@ function startMap(data) {
     if (!legend.hidden) legendButton.click();
     else if (card.isLarge()) card.makeSmall();
     else if (state.sel !== null || state.follow !== null) select(null);
+    else if (inChange() && why?.back()) return;
     else if (state.open !== null) {
       const before = boxAbove();
       const parent = parts.get(before) ? parts.get(before).parent : null;

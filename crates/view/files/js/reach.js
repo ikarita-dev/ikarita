@@ -152,6 +152,11 @@ function reachSection(part, world) {
   const used = usedWords(part, world, changed, can);
   const missing = missingWords(part, world);
   if (numbers.size === 0) return show(null, quiet(`The map found no route that ${can ? 'can use' : 'uses'} ${used}.`), missing);
+  return show(...checkRows(numbers, mine, used, can, world), missing);
+}
+
+// The number of the addresses, the words and the rows of the list.
+function checkRows(numbers, mine, used, can, world) {
   const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
   const rows = routeGroups(sure.concat(unsure), world.ways).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
   const mixed = sure.length > 0;
@@ -162,11 +167,22 @@ function reachSection(part, world) {
     !mixed && !many && `Approximate: the code does not say that each of these routes ${can ? 'can use' : 'uses'} ${used}.`,
     can && '"Can" means: the code of the route can reach it. A request does not always do it.',
   ];
-  return show(words,
+  return [words, [
     element('p', 'route-hint', hints.filter(Boolean).join(' ')),
     routeList(rows.slice(0, first), world, !mixed, !can),
     rows.length > first && moreRows(`+${rows.length - first} more`, routeList(rows.slice(first), world, !mixed, !can)),
-    missing);
+  ]];
+}
+
+// The addresses that use a file of `world.reach.changed`, in each app; null
+// for none.
+function checkSection(world) {
+  const { changed, files, routes, can } = world.reach;
+  const numbers = routeNumbers(null, world, true);
+  if (numbers.size === 0) return null;
+  const used = files.filter(([path]) => changed.has(path));
+  const words = used.length === 1 ? used[0][0].split('/').slice(-2).join('/') : `one of the ${used.length} changed files`;
+  return section('to-check', 'Addresses to check', ...checkRows(numbers, routes.map(() => true), words, can.size > 0, world));
 }
 
 const answers = (part, world) => insideParts(part.name, world.parts).concat(part)
