@@ -30,7 +30,7 @@ impl<'f> Follow<'f> {
         // `validate :price` in the body of a class is a macro, not a call.
         let events = match name {
             "validate" if on.form == Form::Class => &[],
-            _ => names::events(name, on.is_new),
+            _ => names::events(name, link.new.or(on.is_new)),
         };
         if class.role == Role::Model {
             for (event, sure) in events {

@@ -8,14 +8,14 @@ use std::collections::{HashMap, HashSet};
 use ikarita_model::Stop;
 
 use super::classes::{Classes, Role};
-use super::names;
 use super::{Context, Steps, named};
-use crate::parse::{Chain, Macro, Member, Root};
+use crate::parse::{Chain, Member, Root};
 use crate::paths::{at_or_below, in_folder};
 use crate::request::Pages;
 
 mod by_rule;
 mod calls;
+mod events;
 mod held;
 
 /// The most calls inside a call that the reader follows.
@@ -170,66 +170,10 @@ impl<'f> Follow<'f> {
         }
     }
 
-    /// The steps from each event of a model to its callbacks, and to the
-    /// records that go away with it.
-    fn events(&self, path: &'f str, steps: &mut Steps) {
-        for (event, too) in names::EVENTS {
-            let from = Stop::member(path, event);
-            steps.add(&from, Stop::member(path, ""), true);
-            if let Some(too) = too {
-                steps.add(&from, Stop::member(path, too), true);
-            }
-            // `create!` in a module saves an object of the class with it.
-            let users = self.classes.users(path);
-            for user in users {
-                steps.add(&from, Stop::member(user, event), users.len() == 1);
-            }
-        }
-        let this = Value {
-            path,
-            form: Form::One,
-            sure: true,
-            is_new: None,
-        };
-        for (_, own) in self.classes.macros(path) {
-            for event in names::hooked(&own.name, own.option("on").unwrap_or_default()) {
-                let from = Stop::member(path, event);
-                for name in &own.args {
-                    if let Some((owner, _)) = self.classes.method(path, name) {
-                        steps.add(&from, Stop::member(owner, name), true);
-                    }
-                }
-            }
-            if own.name == "validates" {
-                self.validators(path, own, steps);
-            }
-            let dependent = own.option("dependent").and_then(<[String]>::first);
-            if dependent.is_some_and(|own| own == "destroy")
-                && let Some(name) = own.args.first()
-                && let Some(value) = self.association(this, name, &mut |_, _| {})
-            {
-                let from = Stop::member(path, names::DESTROY);
-                steps.add(&from, Stop::member(value.path, names::DESTROY), true);
-            }
-        }
-    }
-
-    /// `validates :name, username: true` runs `UsernameValidator`.
-    fn validators(&self, path: &str, own: &Macro, steps: &mut Steps) {
-        for (key, _) in &own.options {
-            let name = self.context.rules[self.at].camel(key);
-            if let Some(to) = self.classes.exact(&format!("{name}Validator")) {
-                for method in ["", "validate_each"] {
-                    let from = Stop::member(path, names::VALID);
-                    steps.add(&from, Stop::member(to, method), true);
-                }
-            }
-        }
-    }
-
     /// The steps of one method, or of a view.
     pub(super) fn member(&self, here: &Here<'_>, from: &Stop, steps: &mut Steps) {
-        for chain in &here.member.chains {
+        let chains = here.member.chains.iter();
+        for chain in chains.filter(|chain| !self.only_validates(here, chain)) {
             self.value(here, chain, &mut |to, sure| steps.add(from, to, sure));
         }
     }

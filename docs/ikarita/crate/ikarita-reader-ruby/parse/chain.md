@@ -40,3 +40,20 @@ flowchart TB
   crate__ikarita_reader_ruby__parse__inside -.-> crate__ikarita_reader_ruby__parse__chain
   classDef this stroke-width:3px
 ```
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita_reader_ruby__parse__chain ["module chain"]
+    crate__ikarita_reader_ruby__parse__chain__record["module record"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-ruby::parse::chain::record`](chain/record.md) · What the code around a `save` says of the record (33h): the one in `unless new_record?` is in the database, so no callback of a new record runs. · uses 0, used by 0

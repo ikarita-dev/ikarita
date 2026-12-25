@@ -84,8 +84,14 @@ impl<'f> Classes<'f> {
                 let Some(file) = context.files.code(path) else {
                     continue;
                 };
+                let mut above = file.decls.iter().filter_map(|own| own.superclass.as_ref());
+                let starts_app = above.any(|above| starts_app(above));
                 let mut bases = Vec::new();
                 for own in &file.inside.macros {
+                    // The blocks of an engine change the classes of a gem.
+                    if starts_app {
+                        break;
+                    }
                     if matches!(
                         own.name.as_str(),
                         "include" | "prepend" | "extend" | "helper"
@@ -109,7 +115,6 @@ impl<'f> Classes<'f> {
                 bases.retain(|base| base != path);
                 let inside = |name: &str| at_or_below(&in_folder(folder, name), path);
                 let mut above = file.decls.iter().filter_map(|own| own.superclass.as_ref());
-                let starts_app = above.clone().any(|above| starts_app(above));
                 let role = if above.any(|above| above.ends_with("CurrentAttributes")) {
                     Role::Current
                 } else if inside("app/controllers") {

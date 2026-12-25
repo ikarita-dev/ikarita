@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::request::steps::follow`](follow.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow.rs:11`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L11)
+- [module `ikarita-reader-ruby::request::steps::follow`](follow.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow/calls.rs:7`](../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L7)
 
 Indirect: 2 more parts, through the parts above.
 

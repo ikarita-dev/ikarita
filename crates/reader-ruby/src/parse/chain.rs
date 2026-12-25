@@ -7,6 +7,8 @@ use tree_sitter::Node;
 use super::constant::constant_path;
 use super::text;
 
+mod record;
+
 /// The most calls of one chain.
 const LINKS: usize = 40;
 /// The calls whose symbols name associations.
@@ -50,6 +52,8 @@ pub(crate) struct Link {
     /// The associations that it loads.
     pub words: Vec<String>,
     pub argument: Option<Box<Chain>>,
+    /// What the code around a `save` says of the record.
+    pub new: Option<bool>,
 }
 
 impl Link {
@@ -58,6 +62,7 @@ impl Link {
             name: name.to_owned(),
             words: Vec::new(),
             argument: None,
+            new: None,
         }
     }
 }
@@ -81,7 +86,7 @@ pub(super) fn chain(node: Node<'_>, source: &str) -> Option<Chain> {
                 break constant_path(current, source).map_or(Root::Other, Root::Const);
             }
             "instance_variable" => break Root::Held(text(current, source).to_owned()),
-            "identifier" => break Root::Name(Link::named(text(current, source))),
+            "identifier" => break Root::Name(named(current, text(current, source), source)),
             "self" => break Root::This,
             "super" => break Root::Above,
             "call" => {
@@ -118,8 +123,16 @@ pub(super) fn chain(node: Node<'_>, source: &str) -> Option<Chain> {
     (found.root != Root::Other).then_some(found)
 }
 
-fn link(call: Node<'_>, name: &str, source: &str) -> Link {
+fn named(call: Node<'_>, name: &str, source: &str) -> Link {
     let mut own = Link::named(name);
+    if matches!(name, "save" | "save!") {
+        own.new = record::is_new(call, source);
+    }
+    own
+}
+
+fn link(call: Node<'_>, name: &str, source: &str) -> Link {
+    let mut own = named(call, name, source);
     let Some(arguments) = call.child_by_field_name("arguments") else {
         return own;
     };

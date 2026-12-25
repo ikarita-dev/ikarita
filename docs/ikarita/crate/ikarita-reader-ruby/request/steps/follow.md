@@ -24,12 +24,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:8`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L8)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:8`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L8)
 - [module `ikarita-reader-ruby::index`](../../~69ndex.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow/by_rule.rs:8`](../../../../../../crates/reader-ruby/src/request/steps/follow/by_rule.rs#L8)
-- [module `ikarita-reader-ruby::parse`](../../parse.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:13`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L13)
-- [module `ikarita-reader-ruby::paths`](../../paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow.rs:14`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L14)
-- [module `ikarita-reader-ruby::request::steps::classes`](classes.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:10`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L10)
-- [module `ikarita-reader-ruby::request::steps::names`](names.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow.rs:11`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L11)
+- [module `ikarita-reader-ruby::parse`](../../parse.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:12`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L12)
+- [module `ikarita-reader-ruby::paths`](../../paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow.rs:13`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L13)
+- [module `ikarita-reader-ruby::request::steps::classes`](classes.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:10`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L10)
+- [module `ikarita-reader-ruby::request::steps::names`](names.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow/calls.rs:7`](../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L7)
 
 ## Used by
 
@@ -42,7 +42,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 3 parts inside, 6 related parts outside and 12 relations.
+This part has 4 parts inside, 6 related parts outside and 16 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -52,4 +52,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-ruby::request::steps::follow::by_rule`](follow/by_rule.md) · The calls that name a file by a rule of Rails or of a gem (33h): `render @repairs` and `authorize @repair`. · uses 4, used by 0
 - [module `ikarita-reader-ruby::request::steps::follow::calls`](follow/calls.md) · What a call does on a value (33h): the method that runs, the events of a record, and the value that the call gives. · uses 4, used by 0
+- [module `ikarita-reader-ruby::request::steps::follow::events`](follow/events.md) · What happens to a record (33h): the callbacks, the validators and the records that go away with it, by the event that runs them. · uses 4, used by 0
 - [module `ikarita-reader-ruby::request::steps::follow::held`](follow/held.md) · What a name holds (33h): a local name, `@repair`, a helper, or the model that the name suggests. · uses 4, used by 0
