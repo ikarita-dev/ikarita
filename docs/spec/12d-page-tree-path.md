@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:20:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -108,15 +108,20 @@ the name: a folder always, a file under the pointer or with the focus
    `translations`; in `routes/`: `routes`), `generated code`, `built files`,
    `types`, `minified code`, `packaging`, `third-party code`;
 3. the part that has the file, when it is not an App and the file is no
-   document and no template: `part of module routes`;
+   document and no template: `part of module routes`. A root package (a part
+   with the folder of its App) has only the files directly in this folder: for
+   a file in a folder below, the next rules decide (D870);
 4. the name of a known folder: `vendor`, `node_modules`, `third_party`;
    `test`, `tests`, `testdata`, `__tests__`, `fixtures`, `e2e`; `benches`,
    `benchmarks`; `example`, `examples`; `bin`, `script`, `scripts`;
 5. what the file is by its name: `CI`, `settings of git`, `settings`,
    `documents`, `images`, `fonts`, `sound and video`, `styles`,
-   `translations`, `HTML of the app` (a template that gives HTML),
+   `translations`, `HTML of the app` (a template that gives HTML; a `.tmpl`
+   is one when a request shows a page of its folder),
    `templates` (each other template), `web pages`, `SQL`, `data files`;
-6. the App that has the file: `part of crate shop-api`;
+6. the App that has the file: `part of crate shop-api`. When its name does
+   not say what the file is, it counts for a folder only when no other file
+   says more (D870);
 7. the language that no reader reads: `Zig, not read`;
 8. `code in no part` for a language that a reader reads, else
    `not read by ikarita`. A hidden file with none of these has no reason.
@@ -320,6 +325,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D758 | The reasons (no reason repeats the name) |
 | D759, D778 | A click, a double click and the keys |
 | D772 | The reasons (`CI`) |
+| D870 | The reasons (a root package) |
 | D755 | The reasons; A click, a double click and the keys |
 | D756 | Expanded rows |
 | D429 | The row of a part (the root folder); The path |

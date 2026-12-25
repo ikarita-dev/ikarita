@@ -4,7 +4,7 @@ title: "ikarita spec 33e — the path of a request in a Go app"
 description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
 tags: [ikarita, spec, reader, go, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:20:00+09:00" }
 ---
 
 A Go app has a folder for each feature, as a Rust app. So its picture is the
@@ -135,12 +135,27 @@ code is in `internal/`, in `cmd/`, in folders at the top or in the folder of
    package.
 6. A folder at the top keeps its quiet box when most of its files are in no
    box of the frame: `static/` with one package and many pictures (D868).
+   Its reason says what is in it: `styles`, `settings`, `HTML of the app`. Only
+   when nothing says it, the reason is the module by its name (D870).
 7. The code of another App below the folder (a second `go.mod`, a web app in
    `ui/`) is not in the frame.
 8. When only the way in asks for data, the line `asks` starts at the way in.
 
 The rule names no language. An App whose own file is not a code file (a
 manifest) and whose reader follows a request gets this frame.
+
+# The served folder
+
+The rules of [28a](/spec/28a-content-and-static-folders.md) read one file. When
+the path of a served folder has a name that this file does not give, the
+reader takes the text from the outlines (D869):
+
+- a constant of another file or of another package gives its text;
+- a setting before a fixed folder, as in `filepath.Join(cfg.StaticParent,
+  "static")`, is not known, and its usual value is the folder where the
+  program starts. So `static` counts, but only when the repository has this
+  folder at one of the starts of 28a. Else the entry `static folders that the
+  code names by a path that is not a fixed text` stays.
 
 # The example
 
@@ -149,6 +164,10 @@ with invented names. It has four programs: chi with sqlc and templates, Gin
 with GORM, `net/http` with interfaces, and gorilla/mux with Echo. Its
 `expected/request.txt` is written by hand from the code before the reader ran
 (33d, "The example").
+
+`testdata/examples/go-root-package` is an app with all its code beside
+`go.mod`: the other files, the served folder with a setting before it, and the
+reasons of the folders.
 
 # The measures
 
@@ -189,6 +208,12 @@ older patterns read the tree of a file again. The rule is at most 15 % more
   Each other module keeps its folder map.
 - A program that asks many packages has many helpers, so its picture is high,
   and the page makes it smaller. No box goes away.
+- **A database that only a build tag adds is not on the map.** The reader
+  reads the files that `go` builds with no tag (05a). An app that imports its
+  SQLite driver only in a file with `//go:build sqlite` shows its other
+  database only. An app that imports three drivers in built files shows three.
+- An embedded folder with a Go package in it is no static folder (D715): it
+  keeps its quiet box.
 - A content folder at the top (`content/`) is a quiet box with no line, as in
   33c. Its card names the package that reads it, but the view Impact puts no
   mark on the box of this package.
@@ -208,6 +233,8 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 | D866 | A line with no end in a folder goes around its frame ([08b](/spec/08b-places-lines.md)) |
 | D867 | One frame for the code of a module, with a box for each folder of code |
 | D868 | The files that no request passes are one box, and a folder that is mostly not drawn keeps its quiet box |
+| D869 | The path of a served folder from the outlines, also after a setting |
+| D870 | A folder below a root package says what is in it |
 
 # Related
 

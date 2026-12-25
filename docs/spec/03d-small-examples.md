@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T08:00:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:20:00+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -87,6 +87,7 @@ pattern of v0 has one (D106).
 | `go-pattern-chi-route` | The pattern `chi-route`: `Get` to `Trace`; `Method` and `MethodFunc` with a method in lowercase; `Handle` with and with no method; `Route` and `Mount` prefixes, nested; `Group`; `With`; a `/` under a prefix; a pattern that is not a string literal or that does not start with `/` (the entry); `Mount` of a router from a function (its prefix). |
 | `go-pattern-cobra-command` | The pattern `cobra-command`: a package-level `var`, a constructor, a local name; `AddCommand` with several children; a child that cannot be resolved (the entry); a command with no `Use` (the entry); a parent with no `Run` (not an entry point) and one with `Run`; a command added to two parents; a loop; a command of a different Go package (a root of its own). |
 | `go-request-workshop` | The path of a request ([33e](/spec/33e-request-map-go.md)): four programs with chi, Gin, `net/http`, gorilla/mux and Echo; SQL texts, the code of sqlc, GORM, `html/template` and templ; `expected/request.txt` by hand. |
+| `go-root-package` | A Go app with its code beside `go.mod` (33e): the box `other files`, a served folder whose path is a setting and a constant of another file, templates with `.tmpl`, and folders with no part. |
 
 # The Wrangler reader
 
