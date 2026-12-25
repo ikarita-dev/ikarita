@@ -59,6 +59,9 @@ pub struct TableMade {
     /// The statements that make the table that exists now. More than one
     /// when the code does not say which one runs: a person sees each.
     pub places: Vec<Place>,
+    /// The name in these statements, when a later one gave the table its
+    /// name of now.
+    pub was: Option<String>,
     pub words: Option<TableWords>,
 }
 

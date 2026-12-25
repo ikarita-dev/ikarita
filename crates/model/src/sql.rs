@@ -5,10 +5,11 @@
 use crate::{HOLE, TableAccess};
 
 mod made;
+pub use made::comment_above;
 mod schema;
 mod words;
 
-pub use schema::{Schema, is_schema_file, makes_tables, schema_files, without_down};
+pub use schema::{Schema, is_not_schema, is_schema_file, makes_tables, schema_files, without_down};
 
 use words::{Word, words};
 

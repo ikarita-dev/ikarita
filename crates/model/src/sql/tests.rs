@@ -133,6 +133,9 @@ fn the_place_of_a_table_is_the_statement_that_makes_the_one_that_exists_now() {
     // Another name: SQLite makes a new table to change a column.
     let copy = "CREATE TABLE books_new (id INT);\nDROP TABLE books;\nALTER TABLE books_new RENAME TO books;";
     assert_eq!(own(&[first, copy]), ["2.sql:1"]);
+    let was = |files: &[&str]| made(files, "books").expect("a table").was;
+    assert_eq!(was(&[first, copy]).as_deref(), Some("books_new"));
+    assert_eq!(was(&[first]), None);
     // Two folders for two databases: the code does not say which one runs.
     assert_eq!(
         own(&[first, "create table if not exists Books (id INT)"]),
@@ -160,13 +163,14 @@ fn the_words_of_a_table_are_the_ones_of_its_author() {
         "-- +goose Up\nCREATE TABLE books (id INT);",
         "-- Add migration script here\nCREATE TABLE books (id INT);",
         "-- 0001_init.up.sql\nCREATE TABLE books (id INT);",
+        "-- Books\nCREATE TABLE books (id INT);",
         "-- ==========\nCREATE TABLE books (id INT);",
         "-- DROP TABLE books;\nCREATE TABLE books (id INT);",
         "SELECT 1; -- a\nCREATE TABLE a (id INT); CREATE TABLE books (id INT);",
     ] {
         assert_eq!(words(text), None, "{text}");
     }
-    let text = "-- Above.\nCREATE TABLE books (id INT);\nCOMMENT ON TABLE public.books IS 'The reader''s books';";
+    let text = "-- Above it.\nCREATE TABLE books (id INT);\nCOMMENT ON TABLE public.books IS 'The reader''s books';";
     let own = words(text).expect("words");
     assert_eq!(
         (own.text.as_str(), own.in_database),
@@ -174,7 +178,7 @@ fn the_words_of_a_table_are_the_ones_of_its_author() {
     );
     assert_eq!(own.place, Place::line("1.sql", 3));
     let gone = format!("{text}\nCOMMENT ON TABLE books IS NULL;");
-    assert_eq!(words(&gone).expect("words").text, "Above.");
+    assert_eq!(words(&gone).expect("words").text, "Above it.");
 }
 
 #[test]

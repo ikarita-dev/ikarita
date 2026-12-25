@@ -1,10 +1,12 @@
 //! Where a statement makes a table and what its author wrote about it (36b).
 
+use super::Schema;
 use crate::{Place, TableMade, TableWords};
 
 /// One statement that makes a table.
 #[derive(Clone, Debug)]
 pub(super) struct Making {
+    pub name: String,
     pub place: Place,
     /// The comment directly above it.
     pub above: Option<String>,
@@ -32,6 +34,12 @@ impl Own {
         TableMade {
             table: self.name.clone(),
             places: self.makings.iter().map(|own| own.place.clone()).collect(),
+            was: self
+                .makings
+                .first()
+                .map(|own| &own.name)
+                .filter(|own| !own.eq_ignore_ascii_case(&self.name))
+                .cloned(),
             words: in_database
                 .or(above)
                 .map(|(text, place, in_database)| TableWords {
@@ -40,6 +48,54 @@ impl Own {
                     in_database,
                 }),
         }
+    }
+}
+
+/// The tables that code makes with no text of SQL, for example a migration
+/// of a framework.
+impl Schema {
+    /// A statement makes the table; `above` is the comment above it.
+    pub fn make(&mut self, name: &str, place: Place, above: Option<String>) {
+        self.add(
+            Some(name),
+            vec![Making {
+                name: name.to_owned(),
+                place,
+                above,
+            }],
+            None,
+        );
+    }
+
+    pub fn drop(&mut self, name: &str) {
+        self.remove(Some(name));
+    }
+
+    /// The statement that made it stays.
+    pub fn rename(&mut self, name: &str, to: &str) {
+        let own = self.remove(Some(name)).unwrap_or_default();
+        self.add(Some(to), own.makings, own.comment);
+    }
+
+    /// The comment of the table in the database.
+    pub fn comment(&mut self, name: &str, text: &str, place: Place) {
+        if let Some(own) = self.tables.get_mut(&name.to_ascii_lowercase()) {
+            own.comment = Some((text.to_owned(), place));
+        }
+    }
+
+    /// Where the code makes the table; none for a table with no known place.
+    #[must_use]
+    pub fn made(&self, name: &str) -> Option<TableMade> {
+        let own = self.tables.get(&name.to_ascii_lowercase())?;
+        (!own.makings.is_empty()).then(|| own.made())
+    }
+
+    /// The same for each table.
+    #[must_use]
+    pub fn all_made(&self) -> Vec<TableMade> {
+        let all = self.tables.values().filter(|own| !own.makings.is_empty());
+        all.map(Own::made).collect()
     }
 }
 
@@ -57,7 +113,8 @@ const OF_TOOLS: [&str; 8] = [
 
 /// The comment directly above the statement at `start`: with no empty line
 /// between them. None for code in a comment.
-pub(super) fn comment_above(text: &str, start: usize) -> Option<String> {
+#[must_use]
+pub fn comment_above(text: &str, start: usize) -> Option<String> {
     let before = text.get(..start)?;
     let line = before.rfind('\n').map_or(0, |at| at + 1);
     if !before[line..].trim().is_empty() {
@@ -71,8 +128,11 @@ pub(super) fn comment_above(text: &str, start: usize) -> Option<String> {
             in_block = !line.starts_with("/*");
             let line = line.trim_end_matches("*/").trim_start_matches("/*");
             line.trim_matches(['*', ' ', '\t'])
-        } else if let Some(own) = line.strip_prefix("--") {
-            own.trim_matches(['-', ' ', '\t'])
+        } else if let Some(own) = ["--", "//", "#"]
+            .iter()
+            .find_map(|own| line.strip_prefix(own))
+        {
+            own.trim_matches(['-', '/', '#', ' ', '\t'])
         } else {
             break;
         };
@@ -90,7 +150,9 @@ pub(super) fn comment_above(text: &str, start: usize) -> Option<String> {
         .filter(|line| line.contains(char::is_alphanumeric) && !is_of_tool(line));
     let words: Vec<&str> = words.copied().collect();
     let is_code = words.iter().any(|line| line.ends_with([';', ',', '(']));
-    (!words.is_empty() && !is_code && !in_block).then(|| words.join("\n"))
+    // One word is a label, and says nothing.
+    let is_label = !words.iter().any(|line| line.contains(char::is_whitespace));
+    (!is_label && !is_code && !in_block).then(|| words.join("\n"))
 }
 
 /// The text between the quotes at `start`; two quotes in it are one.

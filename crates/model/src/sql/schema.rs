@@ -7,13 +7,13 @@ use super::made::{Making, Own, comment_above, quoted};
 use super::words::placed;
 use super::{name, skip, starts as starts_with};
 use crate::repo_path::folders_below;
-use crate::{HOLE, Place, TableMade};
+use crate::{HOLE, Place};
 
 /// The tables of a repository: each name in small letters, with the name
 /// as the code writes it.
 #[derive(Debug, Default)]
 pub struct Schema {
-    tables: BTreeMap<String, Own>,
+    pub(super) tables: BTreeMap<String, Own>,
 }
 
 /// The folders whose SQL is not the one of the app.
@@ -28,9 +28,15 @@ pub fn is_schema_file(path: &str) -> bool {
     path.ends_with(".sql")
         && !path.ends_with(".down.sql")
         && !path.ends_with("/down.sql")
-        && !folders_below(".", path)
-            .iter()
-            .any(|name| NOT_SCHEMA.contains(name))
+        && !is_not_schema(path)
+}
+
+/// True for a file in a folder of tests, of examples or of other people.
+#[must_use]
+pub fn is_not_schema(path: &str) -> bool {
+    folders_below(".", path)
+        .iter()
+        .any(|name| NOT_SCHEMA.contains(name))
 }
 
 /// The words of a comment that starts the part of a migration that undoes
@@ -143,12 +149,13 @@ impl Schema {
             );
             if starts_with(rest.get(kind..).unwrap_or_default(), &["table"]) {
                 let table = name(rest, skip(rest, kind + 1, &["if", "not", "exists"]));
-                let making = table
-                    .and_then(|table| place(here, table))
-                    .map(|place| Making {
-                        place,
+                let making = table.and_then(|name| {
+                    Some(Making {
+                        name: name.to_owned(),
+                        place: place(here, name)?,
                         above: comment_above(text, starts[here]),
-                    });
+                    })
+                });
                 self.add(table, making.into_iter().collect(), None);
             }
         }
@@ -156,7 +163,12 @@ impl Schema {
 
     /// Adds a table. One that exists already keeps its statements too: the
     /// code does not say which one runs.
-    fn add(&mut self, name: Option<&str>, makings: Vec<Making>, comment: Option<(String, Place)>) {
+    pub(super) fn add(
+        &mut self,
+        name: Option<&str>,
+        makings: Vec<Making>,
+        comment: Option<(String, Place)>,
+    ) {
         if let Some(name) = name {
             let own = self.tables.entry(name.to_ascii_lowercase()).or_default();
             own.name = name.to_owned();
@@ -172,13 +184,6 @@ impl Schema {
     /// Adds a table that the code makes with no SQL text.
     pub fn insert(&mut self, name: &str) {
         self.add(Some(name), Vec::new(), None);
-    }
-
-    /// Where the code makes the table; none for a table with no known place.
-    #[must_use]
-    pub fn made(&self, name: &str) -> Option<TableMade> {
-        let own = self.tables.get(&name.to_ascii_lowercase())?;
-        (!own.makings.is_empty()).then(|| own.made())
     }
 
     /// The text with a space between a known table and a part that is not
@@ -201,7 +206,7 @@ impl Schema {
         found
     }
 
-    fn remove(&mut self, name: Option<&str>) -> Option<Own> {
+    pub(super) fn remove(&mut self, name: Option<&str>) -> Option<Own> {
         self.tables.remove(&name?.to_ascii_lowercase())
     }
 

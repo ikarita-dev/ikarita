@@ -73,6 +73,7 @@ pub(crate) fn facts(
     let asked = request::steps(&context, &passes, &around)?;
     let open = asked.open.iter();
     list.extend(open.map(|open| entry(OPEN_QUERY, Some(open.place.clone()))));
+    let uses_tables = !asked.tables.is_empty() || !asked.models.is_empty();
     let of_request = request::uses(
         repo,
         run,
@@ -174,6 +175,11 @@ pub(crate) fn facts(
         tables: asked.tables,
         model_tables: asked.models,
         open_queries: asked.open,
+        tables_made: if uses_tables {
+            request::tables_made(repo, files)
+        } else {
+            Vec::new()
+        },
         functions: asked.functions,
         not_followed: request::not_followed(&context, &apps),
         way_limits: Some(request::way_limits()),
