@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- `0.1.0-alpha.31` is prepared on `release/0.1.0-alpha.31`; nothing is published. It has the path of a request for Rails (33f), the names of the tables and the words of the services for CakePHP and Laravel (D894), the line of the file that chooses a database (D896) and the repair of the Ruby reader (D895). The snapshot is version 16 (D897). The way of an address for Rust is not in it: it goes into `0.1.0-alpha.32`.
 - The test of the examples compares `ruby-rails-workshop` too. It left out each example with a `docs/ikarita/` folder, also when the folder has only descriptions.
 - The box of the models names its tables for CakePHP and Laravel, and the card of a database names the settings file with its line (33f, 21a, D894, D896), on the branch `feat/table-names`. Nothing is published.
 - The Ruby reader reads two valid forms that its grammar refuses (27a, D895), on the branch `fix/ruby-bare-ampersand`: a block with no name after a comma, and a method of one line that calls with no parentheses. The new example is `ruby-new-forms`. Nothing is published.

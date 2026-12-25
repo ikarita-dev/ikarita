@@ -21,84 +21,78 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.30`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.31`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.29`: a Rust app and a Go app show how a request moves
-through them, and you find the way of an address from each card.
+New since `0.1.0-alpha.30`: a Rails app shows how a request moves through it, and
+the map names the tables of your models.
 
-- **The path of a request, for Rust and Go.** The first picture of an Axum app, or
-  of a Go app with net/http, chi, Gin, Echo or gorilla/mux, goes from the left to
-  the right: the way in, the code that answers, and the code that asks the
-  database. The boxes have the names of your folders.
-  - A box says how many URLs its code answers, and which tables it can read and
-    write. The tables come from the SQL in your code and from GORM.
-  - The pages of Askama, `html/template` and templ show beside the code, and so
-    does the static folder.
-  - `can` means that the code of an address can reach the table. A request does
-    not always do it.
-- **Addresses to check, for Rust and Go too.** Choose a file in `Impact`, or look
-  at a changed file in `Change`: the card names the addresses that can use it. The
-  committed map has the same section, so an agent reads it before a change. Two or
-  three short sentences say what the list can miss.
-- **Find the way of an address from each card, for CakePHP and Laravel.** Each
-  address on the card of an app or of a controller is a button now, and a field
-  above the list finds a URL. The box of the routes has the green mark
-  `155 URLs ›`: a click opens all routes.
-- **The reason of a quiet box is never cut.** A folder with no part says in complete
-  words why it has none.
+- **The path of a request, for Ruby on Rails.** The first picture goes from the
+  left to the right: `config/routes.rb`, the controllers, the views and the files
+  for the browser. The models and the database are below them. The boxes have the
+  names of your folders.
+  - The box of the routes says how many URLs the app has. A click opens all
+    routes, each with the page that it shows.
+  - A line says what the app does with an outside service: `takes payments`,
+    `sends e-mails`, `keeps files`. It starts at the code that calls the service,
+    not at the settings that hold its key.
+- **The names of the tables, for Rails, CakePHP and Laravel.** The box of the models
+  says `7 tables: repairs, bikes, customers +4`, the most used first. The box of
+  the database says how many tables the app has.
+- **What the app does with a service, for CakePHP and Laravel too.**
+- **The card of a database names the line that chooses it,** for example
+  `config/database.yml:2`.
+
+Fixed:
+
+- Two correct forms of new Ruby stopped the reader in the middle of a file:
+  `tag.div id: 1, &` and `def index = render json: notes`. The map lost the code
+  after them, also a call to a service.
 
 What each app has now:
 
-| | CakePHP, Laravel | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |
-| --- | --- | --- | --- | --- |
-| The path of a request | yes | yes | yes | no: a box for each top folder |
-| Addresses to check | yes | yes | yes | no |
-| Follow one address | yes | not yet | not yet | no |
+| | CakePHP, Laravel | Ruby on Rails | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |
+| --- | --- | --- | --- | --- | --- |
+| The path of a request | yes | yes | yes | yes | no: a box for each top folder |
+| Addresses to check | yes | not yet | yes | yes | no |
+| Follow one address | yes | not yet | not yet | not yet | no |
 
-**Another framework** is, for example, Symfony, Rails, Django, FastAPI, Flask,
-Next.js, Nuxt, SvelteKit, Astro, Express, Actix, Rocket or Fiber. The map says in
-"What the map did not look for" that it does not have the path of a request for
-them.
+**Another framework** is, for example, Symfony, Django, FastAPI, Flask, Next.js,
+Nuxt, SvelteKit, Astro, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The map
+says in "What the map did not look for" that it does not have the path of a request
+for them.
 
-### When you update from `0.1.0-alpha.29`
+### When you update from `0.1.0-alpha.30`
 
 The committed map changes one time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.29` until you commit the new map.
-- With `0.1.0-alpha.30`, `ikarita check` fails until you run
+  `0.1.0-alpha.30` until you commit the new map.
+- With `0.1.0-alpha.31`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **In each map,** one line of "What the map did not look for" names more
-  frameworks.
-- **With Axum,** the pages of the code that a request reaches get the section
-  "Addresses to check".
-- **With Go,** they get this section too, and the routes get their complete address:
-  `GET /admin/stock` and not `GET /stock`. The routes of Gin, Echo and gorilla/mux
-  are new on the map. A folder that the code serves from a constant or a setting
-  can get its box.
-- **With Rust,** a static folder that the program holds gets its box.
-- **With a library that sends e-mails by SMTP,** for example nodemailer, PHPMailer
-  or lettre, the app gets the box `SMTP`.
+- **In each map,** one line of "What the map did not look for" names Rails too.
+- **With Rails,** the routes, the settings and the folders of the views get their
+  own pages, and the pages of the controllers and of the models have more lines.
+- **With a database that a settings file chooses,** its page names the line.
 - Your descriptions stay as they are. The text of an app can say "The code
   changed after this text" when this version finds a new box inside the app: read
   this text again. Two other kinds of text can say it with no change of the code: a
   text in a folder that git ignores, and a text that comes
   later from a branch of an older version. Write such a text again.
-- Then each person of the team needs `0.1.0-alpha.30`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.31`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data keeps format 9 (`ikarita map --json`).
 
-An update from `0.1.0-alpha.28` or older changes more, and a link that
+An update from `0.1.0-alpha.29` or older changes more, and a link that
 `0.1.0-alpha.18` to `0.1.0-alpha.26` made can name files that you never
 committed: see the
-[README of 0.1.0-alpha.29](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.29/README.md#status).
+[README of 0.1.0-alpha.30](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.30/README.md#status).
 
 ### What ikarita reads
 
@@ -164,14 +158,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.30
+cargo install ikarita --locked --version 0.1.0-alpha.31
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.30
+cargo binstall ikarita@0.1.0-alpha.31
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -569,9 +563,10 @@ It does not find yet:
   inflection rule with a complex regular expression. The first page of the
   map names each one at its line. A part of a route that the code gives
   only when it runs shows as `…`;
-- the content of a template (`render`, `link_to`), so a view that
-  another controller renders by name is no page of it;
-- the tables and the queries of Active Record;
+- a `render` whose name is not a fixed text, and the links of a view
+  (`link_to`);
+- the queries of Active Record: the map names the table of a model, not which
+  action reads or writes it;
 - a constant that Ruby finds through an ancestor of a class, or by a
   name in a string (`constantize`, `const_get`). The lines of constant
   names are approximate, and the first page of the map says so;
@@ -654,12 +649,14 @@ and the wheel. In a window of 1024 × 768 the text is small: the first picture
 of a small CakePHP app opens at about 66 %. The page needs a window at least
 1024 px wide; a narrower window scrolls it sideways.
 
-The path of a request is on the map for CakePHP, Laravel, Axum, and Go with
+The path of a request is on the map for CakePHP, Laravel, Rails, Axum, and Go with
 net/http, chi, Gin, Echo or gorilla/mux. An app of another framework has the
 boxes of its top folders. These limits stay:
 
 - in a Laravel app with its models directly in `app/`, the picture shows no box
   for the data. A CakePHP plugin with its own routes is a quiet box;
+- in Rails, a table counts only when the model names it with a fixed text, or when
+  a schema in `db/` has it. An engine with its own routes has its own picture;
 - in Rust, the tables come from SQL text (sqlx, rusqlite, tokio-postgres and
   others), not from Diesel and SeaORM, and the pages only from Askama;
 - in Go, the tables come from SQL text and GORM, not from ent, Bun, XORM and
@@ -678,8 +675,8 @@ The way of one address is only for CakePHP and Laravel. It does not have:
   reaches;
 - the queries that the page itself starts.
 
-"Addresses to check" is for the same apps as the path of a request. The list does
-not have an address that uses the file only through:
+"Addresses to check" is for the same apps as the path of a request, but not for
+Rails yet. The list does not have an address that uses the file only through:
 
 - in CakePHP and Laravel, an association or a relation of another table or model,
   a facade, an event, a queue, or a name that the code makes when it runs;
@@ -704,7 +701,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.30+source`). The first release
+with `+source` (for example `0.1.0-alpha.31+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

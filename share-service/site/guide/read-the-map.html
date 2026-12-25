@@ -65,17 +65,19 @@
 <p>The first picture of some apps goes from the left to the right, as a request does: the way in, the code that answers, the code that asks the database, and the pages. The boxes are your own folders. The map has this picture for:</p>
 <ul class="g-list">
 <li><strong>CakePHP and Laravel.</strong> See <a href="#php">an example</a>.</li>
+<li><strong>Ruby on Rails.</strong> The tables come from the models and from the schema in <code>db/</code>. The addresses to check and the way of one address are not there yet.</li>
 <li><strong>Rust with Axum.</strong> The tables come from the SQL in your code, the pages from Askama.</li>
 <li><strong>Go with net/http, chi, Gin, Echo or gorilla/mux.</strong> The tables come from the SQL in your code and from GORM, the pages from <code>html/template</code> and templ.</li>
 </ul>
+<p>In a CakePHP, a Laravel or a Rails app, the box of the models names its tables, the most used first. A line to an outside service says what the app does with it, for example <code>takes payments</code> or <code>sends e-mails</code>. The card of the database names the file and the line that choose it.</p>
 <p>In a Rust or a Go app, a box says how many URLs its code answers and which tables it can read and write. <code>can</code> means that the code of an address can reach the table. A request does not always do it. Click <code>+N more</code> to see each of the smaller boxes.</p>
-<p>An app of another framework, for example Symfony, Rails, Django, FastAPI or Express, does not have this picture yet: it has a box for each top folder.</p>
+<p>An app of another framework, for example Symfony, Django, FastAPI, Next.js or Express, does not have this picture yet: it has a box for each top folder.</p>
 </section>
 <section aria-labelledby="impact">
 <h2 id="impact"><a href="#impact">See what uses what</a></h2>
 <p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. In a folder with many parts, only the lines of the selected part show. A strong mark is a direct relation, a light mark an indirect one. Point at a part with a light mark to see its way to the part that you selected.</p>
 <h3 id="to-check">Addresses to check</h3>
-<p>For an app that <a href="#request">follows a request</a>, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
+<p>For an app that <a href="#request">follows a request</a>, the card also names the addresses of your app that use the selected file. This is not there yet for Rails. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/addresses.webp" width="380" height="373" loading="lazy" alt="The card of the folder templates/element: Addresses to check, 5 of 9 routes. Each address has the controller that answers it and the page that it shows."></figure>
 <ul class="g-list">
 <li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page. In a CakePHP or a Laravel app, click an address to <a href="#follow">follow it</a>.</li>
@@ -96,7 +98,7 @@
 <li>When a query has a table that {{NAME}} cannot name, a step says it with the number of these queries.</li>
 <li><code>What the map does not follow</code> is always there: the code before the address (sign-in, permissions, middleware), events and jobs, and code that the app chooses only when it runs.</li>
 <li>Press Escape or click <code>Close</code> to go back to the complete picture. <code>Share position</code> gives a link that opens at the address.</li>
-<li>Not yet for Rust, Go or another framework: there a click on an address selects its code.</li>
+<li>Not yet for Rails, Rust, Go or another framework: there a click on an address selects its code.</li>
 </ul>
 </section>
 <section aria-labelledby="pages">
@@ -119,6 +121,7 @@
 <ul class="g-list">
 <li>A gem, a Rails app or engine, a Sinatra, Hanami or Rack app and a Ruby program are apps with their own box. {{NAME}} runs no Ruby code and needs no <code>ruby</code>.</li>
 <li>A Rails app is one box: its browser code in <code>app/javascript</code> and a <code>package.json</code> that only builds it are inside. A program with its own <code>package.json</code> in the folder of the Rails app is a part inside it. A website in its own subfolder, outside the folders of Rails, is its own box.</li>
+<li>The first picture of a Rails app <a href="#request">follows a request</a> from the left to the right: <code>config/routes.rb</code>, the controllers, the views, and below them the models, the database and the files for the browser. Click the green mark on the box of the routes to see all routes, each with the page that it shows.</li>
 <li>The folders of Rails have their own words, for example <code>Rails models</code>, <code>Rails controllers</code> and <code>browser code</code>.</li>
 <li><code>require</code> and <code>require_relative</code> give a line. A constant name, for example <code>Order</code>, gives a dashed line to the file that owns it by the naming rule of Zeitwerk, for example <code>app/models/order.rb</code>. A base class of the app, such as <code>ApplicationRecord</code>, gives no line.</li>
 <li>When a file has no text in the description file, its description is the block of <code>#</code> lines directly above its class or module. A gem uses the <code>summary</code> of its gemspec.</li>

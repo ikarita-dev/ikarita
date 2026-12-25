@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:27:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:51:47+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -17,10 +17,10 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.29` (2026-12-25, run 51747034206), tag
   `v0.1.0-alpha.29` on `9c49a5e5`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.30` on `release/0.1.0-alpha.30`: the
-  path of a request and the addresses to check for Rust and Go (I6), and the
-  addresses on the card of an App that follow their way
-  (`feat/find-the-way`).
+- **Final:** `0.1.0-alpha.30` (454c43e1).
+- **Prepared, not published:** `0.1.0-alpha.31` on `release/0.1.0-alpha.31`: the
+  path of a request for Rails (I9), the names of the tables and the words of the
+  services for CakePHP and Laravel, and the repair of the Ruby reader.
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -28,13 +28,12 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.30` (with
-  `feat/rust-request` and `feat/go-request`, I6 of the
-  [initiatives](/initiatives.md)), `feat/find-the-way`, and for the releases
-  after it `feat/rails-request`, `fix/ruby-bare-ampersand`,
-  `feat/follow-rust` and `feat/next-request`, and the branches of the audit
+- **Branches with work on them:** `release/0.1.0-alpha.31` (with
+  `feat/rails-request`, `fix/ruby-bare-ampersand` and `feat/table-names`), and
+  for the releases after it `feat/follow-rust` (`0.1.0-alpha.32`) and
+  `feat/next-request`, and the branches of the audit
   (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.29`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.30`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -51,7 +50,12 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.30`** (prepared, not published): the path of a request and the
+- **`0.1.0-alpha.31`** (prepared, not published): the path of a request for Rails
+  ([33f](/spec/33f-request-map-rails.md)); the names of the tables and the words of
+  the services for CakePHP and Laravel (D894); the line of the file that chooses a
+  database (D896); two forms of new Ruby (D895). Map data format 9, snapshot 16.
+  No new crate. The owner has not confirmed the decisions of the lead, but D888.
+- **`0.1.0-alpha.30`** (final): the path of a request and the
   addresses to check for Rust with Axum ([33c](/spec/33c-request-map-rust.md)) and
   for Go with net/http, chi, Gin, Echo and gorilla/mux
   ([33e](/spec/33e-request-map-go.md)); each address on a card follows its way,
@@ -130,7 +134,7 @@ and the newest entries of the [log](/log.md).
   ([29a](/spec/29a-description-file.md) to
   [29c](/spec/29c-description-file-page.md)).
 
-The map data is format 9 (D770) and the snapshot is version 15 (D849). A share of
+The map data is format 9 (D770) and the snapshot is version 16 (D897). A share of
 an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
@@ -148,7 +152,7 @@ app and what a person does not need to understand it.
 The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
 1. **The way of one address for Rust, then Go** (I4 of the
-   [initiatives](/initiatives.md)), after `0.1.0-alpha.30`.
+   [initiatives](/initiatives.md)), in `0.1.0-alpha.32`.
 2. **The other frameworks** ([33b](/spec/33b-request-map-work.md), "The
    releases"): Rails, Django, Symfony, FastAPI and Flask, then Next.js, Astro,
    SvelteKit and Nuxt.
