@@ -148,9 +148,11 @@ pub(crate) fn by_folder(folders: &[&str]) -> Option<LeftOutReason> {
 }
 
 /// True for the name of a test file: `<x>_test.rb`, `<x>_spec.rb`,
-/// `test_<x>.rb`.
-fn is_test_name(name: &str) -> bool {
-    name.ends_with("_test.rb") || name.ends_with("_spec.rb") || name.starts_with("test_")
+/// and `test_<x>.rb` outside `app/` of a Rails app, where
+/// `test_notifications_controller.rb` answers a request.
+fn is_test_name(name: &str, in_app: bool) -> bool {
+    let starts = !in_app && name.starts_with("test_");
+    name.ends_with("_test.rb") || name.ends_with("_spec.rb") || starts
 }
 
 /// The plan of one code file of an App by its path (27b).
@@ -162,7 +164,7 @@ pub(crate) fn reason(folder: &str, path: &str, word: &str, ignore: &[String]) ->
     if let Some(reason) = by_folder(&folders) {
         return Plan::Left(reason);
     }
-    if is_test_name(file_name(path)) {
+    if is_test_name(file_name(path), rails && first == "app") {
         return Plan::Left(LeftOutReason::Tests);
     }
     let in_lib_tool = first == "lib" && matches!(second, "generators" | "rails");

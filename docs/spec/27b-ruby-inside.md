@@ -110,7 +110,8 @@ At any depth below the App folder, compared in lowercase:
 
 ## By the name or the text of a file
 
-- tests: `<x>_test.rb`, `<x>_spec.rb`, `test_<x>.rb`;
+- tests: `<x>_test.rb`, `<x>_spec.rb`, `test_<x>.rb` (in `app/` of a Rails
+  app, `test_<x>.rb` is code: D944);
 - configuration: `Gemfile`, `Rakefile`, `Guardfile`, `Capfile`,
   `.irbrc`, `<x>.gemspec` are no code files (27a);
 - generated: one of the first 5 lines holds `@generated`, `DO NOT EDIT`,
