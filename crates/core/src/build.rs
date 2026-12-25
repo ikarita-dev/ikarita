@@ -5,7 +5,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use ikarita_model::{FORMAT, Map, Part, PartFact, StableName, Tree};
+use ikarita_model::{FORMAT, FromFiles, Map, Part, PartFact, StableName, Tree};
 
 use crate::addresses::address_join;
 use crate::calls::calls_uses;
@@ -41,6 +41,9 @@ pub struct CoreMap {
     pub tree: TreeFacts,
     /// The routes that reach each file (33b); never in the map data.
     pub reach: Reach,
+    /// The manifests that a reader read with no answer of the command of
+    /// the language (05a); never in the map data.
+    pub from_files: Vec<FromFiles>,
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -141,6 +144,10 @@ pub fn build_map(
         contents,
         tree: listed,
         reach,
+        from_files: all
+            .into_iter()
+            .flat_map(|facts| facts.facts.from_files)
+            .collect(),
     })
 }
 

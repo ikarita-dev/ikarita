@@ -150,6 +150,7 @@ fn core(map: Map) -> CoreMap {
         contents: Vec::new(),
         tree: Default::default(),
         reach: Default::default(),
+        from_files: Vec::new(),
     }
 }
 

@@ -13,6 +13,7 @@ fn module(folder: &str) -> Module {
         folder,
         path: "example.com/m".to_owned(),
         packages: Vec::new(),
+        from_files: None,
     }
 }
 

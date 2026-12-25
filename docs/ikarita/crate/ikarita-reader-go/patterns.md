@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-go::tags`](tags.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/chi.rs:14`](../../../../crates/reader-go/src/patterns/chi.rs#L14)
 - [module `ikarita-reader-go::tokens`](tokens.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/source.rs:15`](../../../../crates/reader-go/src/patterns/source.rs#L15)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 

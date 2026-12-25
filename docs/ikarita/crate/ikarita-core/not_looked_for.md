@@ -24,11 +24,11 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/not_looked_for.rs:4`](../../../../crates/core/src/not_looked_for.rs#L4)
-- [module `ikarita-core::calls`](calls.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:57`](../../../../crates/core/src/not_looked_for.rs#L57)
-- [module `ikarita-core::join`](join.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:54`](../../../../crates/core/src/not_looked_for.rs#L54)
+- [module `ikarita-core::calls`](calls.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:56`](../../../../crates/core/src/not_looked_for.rs#L56)
+- [module `ikarita-core::join`](join.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:53`](../../../../crates/core/src/not_looked_for.rs#L53)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/not_looked_for.rs:6`](../../../../crates/core/src/not_looked_for.rs#L6)
-- [module `ikarita-core::runs`](runs.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:56`](../../../../crates/core/src/not_looked_for.rs#L56)
-- [module `ikarita-core::served`](served.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:55`](../../../../crates/core/src/not_looked_for.rs#L55)
+- [module `ikarita-core::runs`](runs.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:55`](../../../../crates/core/src/not_looked_for.rs#L55)
+- [module `ikarita-core::served`](served.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:54`](../../../../crates/core/src/not_looked_for.rs#L54)
 
 Indirect: 23 more parts, through the parts above.
 

@@ -55,6 +55,7 @@ fn module(folder: &str, path: &str) -> Module {
         folder,
         path: path.to_owned(),
         packages: Vec::new(),
+        from_files: None,
     }
 }
 

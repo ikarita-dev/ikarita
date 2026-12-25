@@ -1,0 +1,126 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 394,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "go-newer-version · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-newer-version",
+          "x": 122.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        }
+      ],
+      "contains": "M197 64C197 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 95,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:.",
+      "width": 481,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 420.4,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 286.4,
+        "height": 28,
+        "text": "Go module example.com/shop · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-newer-version",
+          "x": 65.4,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/shop",
+          "x": 248.2,
+          "y": 30,
+          "width": 166.8,
+          "height": 34
+        }
+      ],
+      "contains": "M331.6 64C331.6 95 187.2 95 187.2 126L187.2 142L187.2 148",
+      "boxes": [
+        {
+          "part": "go-package:cmd/shop",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 138.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:internal/stock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 138.2,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-package:cmd/shop",
+          "to": "go-package:internal/stock",
+          "removed": false,
+          "path": "M240.2 298L240.2 345",
+          "arrow": {
+            "x": 240.2,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

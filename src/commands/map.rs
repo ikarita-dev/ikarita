@@ -19,7 +19,8 @@ use crate::descriptions::{asked, note_since_head};
 use crate::errors::ErrorMessage;
 use crate::folder::{listed, on_disk};
 use crate::messages::{
-    foreign_file, map_file_case, map_folder_blocked, of_git, version_kept, write_failed,
+    foreign_file, map_file_case, map_folder_blocked, of_git, read_from_files, version_kept,
+    write_failed,
 };
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
@@ -104,6 +105,9 @@ pub fn map(
         run.output.warning(map_file_case(alias, path));
     }
     warn_when_ignored(&repository, files, run.output);
+    if let Some(warning) = read_from_files(&made.from_files) {
+        run.output.warning(warning);
+    }
     let mut job_written = false;
     let mut resolved = false;
     let mut agents = Vec::new();

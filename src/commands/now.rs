@@ -15,7 +15,7 @@ use crate::history::{Compared, DescriptionAge};
 use crate::history::{ComparedPoint, History};
 use crate::json_edits::edits;
 use crate::leaving::{hidden, is_in_no_commit, touches};
-use crate::messages::compared_map_failed;
+use crate::messages::{compared_map_failed, read_from_files};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, name_root_apps, snapshot_json};
@@ -77,6 +77,9 @@ impl<'a> Now<'a> {
         // The map of now (the page does not show the version of the map
         // files, so the version of the tool stands for it).
         let (mut now, _) = map_now(repository, run, run.version)?;
+        if let Some(warning) = read_from_files(&now.from_files) {
+            run.output.warning(warning);
+        }
         // The page also shows the texts of a file that git ignores: they
         // are only on this computer (29a, D593).
         let (all, _) = EntryFiles::load_all(&repository.root, &repository.paths)?;
@@ -96,6 +99,7 @@ impl<'a> Now<'a> {
                     contents: old.contents,
                     tree: old.tree,
                     reach: Default::default(),
+                    from_files: Vec::new(),
                 }),
                 None,
             ),

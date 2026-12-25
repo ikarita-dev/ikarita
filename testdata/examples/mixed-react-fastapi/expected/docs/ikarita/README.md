@@ -18,7 +18,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls of a website to a path that no part of the map serves
   - [`frontend/src/cart.ts:4`](../../frontend/src/cart.ts#L4)
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - functions and classes that a signal, a plugin or a name in a string gives

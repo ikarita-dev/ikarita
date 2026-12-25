@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T22:26:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:59:26+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -266,7 +266,6 @@ The general entries of v0 are always present. No reader gives them:
 | Text | Reason |
 | --- | --- |
 | `calls over the network` | D45; from `0.1.0-alpha.8` `calls over the network with no fixed address or path in the code` ([22a](/spec/22a-addresses.md)) |
-| `calls through a trait` | D45 |
 | `SQL tables` | D45 |
 | `the difference between a read and a write` | D45 |
 | `UTCP entry points` | D106 |

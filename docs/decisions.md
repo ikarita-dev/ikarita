@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:40:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:43:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -730,11 +730,14 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D855 | 2026-12-25 | **The card of an address says `can` and `Perhaps`, and it always has the list `What the map does not follow`** (35a, D835). A table can be missing with no sign, so a card with no list promises too much. Proposed by the lead; the owner has not confirmed it. |
 | D856 | 2026-12-25 | **The PHP reader gives the tables of CakePHP and Laravel in the form of 33d** (35a): stop, table, read or write, sure, place. A query whose table the code does not name is its own fact, and the map names its place. No value of a query is in the data. Proposed by the lead; the owner has not confirmed it. |
 | D857 | 2026-12-25 | **The limit of the style and the script (D748, 192 000 bytes) may go up to 256 000 bytes, only when a feature really needs it.** The first picture in less than 300 ms (D339, D712) stays the hard rule. The tests keep 192 000 until a feature needs more and the lead agrees. The limit of the page of `example-fleet` (D338, 285 000 bytes) does not change. Decided by the owner on 2026-12-25. |
+| D858 | 2026-12-25 | **When `go` is missing or older than the `go.mod` asks for, the map is made from the files** ([05a](/spec/05a-go-reader.md), "When go cannot answer"; it narrows D59 for Go). `ikarita map` gave no map for an app whose `go.mod` asked for a newer patch version of Go than the computer had. The reader applies the rules of `go list` itself, downloads nothing, and prints the warning `read-from-files`. The map is the same with and without `go`, so it has no line about the computer: such a line would make `check` fail on the next one. Proposed by the lead; the owner has not confirmed it. |
+| D859 | 2026-12-25 | **`calls through a trait` is an entry of the Rust reader, not a general entry** (02b, 04d; it changes D45). It stood in the map of each app, also of a Go, a Ruby or a website app, whose languages have no such call. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
+- D858 and D859 come from two faults that the study of the path of a request for Go found (I6), on 2026-12-25.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.
 - D785 is the first decision of the initiatives of the lead ([initiatives](/initiatives.md)), on 2026-12-25.

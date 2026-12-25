@@ -30,6 +30,7 @@ pub(super) fn core(map: Map) -> CoreMap {
         contents,
         tree: Default::default(),
         reach: Default::default(),
+        from_files: Vec::new(),
     }
 }
 

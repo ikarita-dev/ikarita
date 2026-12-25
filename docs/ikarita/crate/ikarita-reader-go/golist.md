@@ -27,6 +27,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-go::from_files`](from_files.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/from_files.rs:12`](../../../../crates/reader-go/src/from_files.rs#L12)
 - [module `ikarita-reader-go::modules`](modules.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:10`](../../../../crates/reader-go/src/modules.rs#L10)
 
 Indirect: 10 more parts, through the parts above.
@@ -36,8 +37,10 @@ Indirect: 10 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_reader_go__from_Ufiles["module from_files"]
   crate__ikarita_reader_go__golist["module golist"]:::this
   crate__ikarita_reader_go__modules["module modules"]
+  crate__ikarita_reader_go__from_Ufiles -.-> crate__ikarita_reader_go__golist
   crate__ikarita_reader_go__golist -.-> crate__ikarita_model
   crate__ikarita_reader_go__modules -.-> crate__ikarita_reader_go__golist
   classDef this stroke-width:3px

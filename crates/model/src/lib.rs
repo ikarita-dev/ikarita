@@ -36,7 +36,8 @@ pub use address::{
     VarAddressFact, address_of, is_reserved, local_port,
 };
 pub use boundary::{
-    Facts, FolderWord, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact, UsesTarget,
+    Facts, FolderWord, FromFiles, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact,
+    UsesTarget,
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;

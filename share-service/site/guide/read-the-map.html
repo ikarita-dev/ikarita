@@ -190,7 +190,6 @@
 <p>The map shows only what it looks for. So two parts with no line between them can still be related. The map does not look for:</p>
 <ul class="g-list">
 <li>calls over the network with no fixed address or path in the code</li>
-<li>calls through a trait</li>
 <li>SQL tables</li>
 <li>the difference between a read and a write</li>
 <li>UTCP entry points</li>
@@ -203,7 +202,7 @@
 <li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
 <li>the path of a request in an app of a framework other than CakePHP and Laravel</li>
 </ul>
-<p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
+<p>For Rust, it also does not look for calls through a trait, code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
 <p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the tables and the queries of Active Record, a schedule in code, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
 <p>For PHP, it does not find yet the routes that a package adds, the routes of a framework other than Laravel, Symfony and CakePHP, a schedule whose time or command the code makes when it runs, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
