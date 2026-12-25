@@ -478,13 +478,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 1272,
+      "width": 1236,
       "height": 908,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 1164,
+        "width": 1128,
         "height": 540,
         "heightNow": 540
       },
@@ -499,7 +499,7 @@
         {
           "name": null,
           "text": "ruby-rails-workshop",
-          "x": 526.9,
+          "x": 508.9,
           "y": 24,
           "width": 172.2,
           "height": 34
@@ -507,13 +507,13 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 733.1,
+          "x": 715.1,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M769.1 58V84",
+      "contains": "M751.1 58V84",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -550,7 +550,7 @@
           "row": 0,
           "x": 468,
           "y": 132,
-          "width": 744,
+          "width": 708,
           "height": 444,
           "look": "frame",
           "name": "app/"
@@ -563,7 +563,7 @@
           "row": 0,
           "x": 912,
           "y": 180,
-          "width": 276,
+          "width": 240,
           "height": 192,
           "look": "frame",
           "name": "views/"
@@ -576,7 +576,7 @@
           "row": 0,
           "x": 936,
           "y": 225,
-          "width": 228,
+          "width": 192,
           "height": 30,
           "look": "small",
           "name": "bikes/",
@@ -590,25 +590,25 @@
           "row": 0,
           "x": 936,
           "y": 261,
-          "width": 228,
+          "width": 192,
           "height": 30,
           "look": "small",
           "name": "customers/",
           "text": "5 files"
         },
         {
-          "part": "template-folder:app/views/invoice_mailer",
+          "part": "template-folder:app/views/invoices",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 0,
           "x": 936,
           "y": 297,
-          "width": 228,
+          "width": 192,
           "height": 30,
           "look": "small",
-          "name": "invoice_mailer/",
-          "text": "1 file"
+          "name": "invoices/",
+          "text": "2 files"
         },
         {
           "part": "js-folder:app/javascript",
@@ -618,7 +618,7 @@
           "row": 0,
           "x": 912,
           "y": 420,
-          "width": 276,
+          "width": 240,
           "height": 96,
           "look": "large",
           "name": "javascript/",
@@ -723,8 +723,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 108,
-          "y": 470,
+          "x": 264,
+          "y": 420,
           "width": 144,
           "height": 42,
           "look": "small",
@@ -783,7 +783,7 @@
           "from": "config-folder:config",
           "to": "service:stripe",
           "removed": false,
-          "path": "M408 360L414 360Q420 360 420 366L420 784Q420 792 428 792L616 792Q624 792 624 800L624 809",
+          "path": "M408 360L414 360Q420 360 420 366L420 796Q420 804 428 804L618 804Q624 804 624 810L624 809",
           "arrow": {
             "x": 624,
             "y": 816,
@@ -843,7 +843,7 @@
           "word": {
             "text": "asks",
             "x": 514,
-            "y": 364
+            "y": 340
           }
         },
         {
@@ -894,6 +894,18 @@
           "arrow": {
             "x": 936,
             "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views/invoices",
+          "removed": false,
+          "path": "M840 252L880 252Q888 252 888 260L888 304Q888 312 896 312L929 312",
+          "arrow": {
+            "x": 936,
+            "y": 312,
             "direction": "right"
           },
           "quiet": true
@@ -963,18 +975,6 @@
           "quiet": true
         },
         {
-          "from": "ruby-folder:app/mailers",
-          "to": "template-folder:app/views/invoice_mailer",
-          "removed": false,
-          "path": "M816 372L834 372Q840 372 840 378L840 378Q840 384 846 384L880 384Q888 384 888 376L888 332Q888 324 896 324L929 324",
-          "arrow": {
-            "x": 936,
-            "y": 324,
-            "direction": "right"
-          },
-          "quiet": true
-        },
-        {
           "from": "ruby-folder:app/models",
           "to": "database:postgresql",
           "removed": false,
@@ -1002,23 +1002,23 @@
           },
           "word": {
             "text": "takes payments",
-            "x": 452,
-            "y": 610
+            "x": 482,
+            "y": 795
           }
         },
         {
           "from": "template-folder:app/views",
           "to": "js-folder:app/javascript",
           "removed": false,
-          "path": "M1044 372L1044 413",
+          "path": "M1032 372L1032 413",
           "arrow": {
-            "x": 1044,
+            "x": 1032,
             "y": 420,
             "direction": "down"
           },
           "word": {
             "text": "loads scripts",
-            "x": 1052,
+            "x": 1040,
             "y": 400
           }
         },
@@ -1038,10 +1038,10 @@
           "from": "template-folder:app/views",
           "to": "static-folder:public",
           "removed": false,
-          "path": "M912 360L836 360Q828 360 828 368L828 436Q828 444 820 444L464 444Q456 444 456 452L456 472Q456 480 448 480L259 480",
+          "path": "M912 360L836 360Q828 360 828 368L828 424Q828 432 820 432L415 432",
           "arrow": {
-            "x": 252,
-            "y": 480,
+            "x": 408,
+            "y": 432,
             "direction": "left"
           },
           "quiet": true
@@ -1089,7 +1089,7 @@
           "more": true,
           "x": 936,
           "y": 336,
-          "width": 228
+          "width": 192
         }
       ],
       "request": {
@@ -1114,9 +1114,14 @@
             420
           ],
           [
+            "docs",
+            108,
+            470
+          ],
+          [
             "test",
             264,
-            420
+            470
           ]
         ]
       }

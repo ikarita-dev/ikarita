@@ -4,6 +4,7 @@
 //! The runs use a copy of `repo/` outside the repository of ikarita.
 //! With the update, it writes each result over its expected file.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -79,10 +80,11 @@ pub fn check_folder(folder: &Path, run: &Run) -> Vec<String> {
     if examples.is_empty() {
         return vec![format!("{} exists and has no example", folder.display())];
     }
-    // An example whose `repo/` already has the map folder tests the
-    // safety rule of `map`, with its own procedure in a git repository
-    // (09e, "The test of the safety rule"; `tests/commands/safety.rs`).
-    examples.retain(|example| !example.join("repo").join(map_folder()).exists());
+    // An example with the messages of a run tests the safety rule of `map`,
+    // with its own procedure in a git repository (09e, "The test of the
+    // safety rule"; `tests/commands/safety.rs`). The other ones with a map
+    // folder have only descriptions there.
+    examples.retain(|example| !example.join("expected/messages.txt").exists());
     examples
         .iter()
         .filter_map(|example| check_example(example, run).err())
@@ -102,7 +104,8 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
     let fail = |text: String| format!("example {name}: {text}");
     let repo = std::path::absolute(example.join("repo"))
         .map_err(|error| fail(format!("repo/ has no absolute path: {error}")))?;
-    let before = snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
+    let before =
+        own_files(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
     let copy =
         RepoCopy::of(&before).map_err(|error| fail(format!("repo/ cannot be copied: {error}")))?;
     let tree = &copy.tree;
@@ -113,7 +116,7 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
     let after = snapshot(&tree.root)
         .map_err(|error| fail(format!("the copy of repo/ cannot be read: {error}")))?;
     let original =
-        snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
+        own_files(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
     if before != after || before != original {
         return Err(fail("a file in repo/ changed during the runs".to_owned()));
     }
@@ -244,7 +247,7 @@ pub fn map_of(repo: &Path, readers: &[&dyn Reader]) -> Result<CoreMap, String> {
 ///
 /// The error of a folder that cannot be read or copied.
 pub fn tree_of_folder(repo: &Path) -> io::Result<RepoCopy> {
-    RepoCopy::of(&snapshot(repo)?)
+    RepoCopy::of(&own_files(repo)?)
 }
 
 /// The lines that are different, with their numbers: `-` for the
@@ -281,3 +284,12 @@ mod tests;
 
 pub use repo_copy::RepoCopy;
 pub use repo_copy::snapshot;
+
+/// The files of `repo/` with no map folder: a run of the tool leaves it out,
+/// and this harness reads no descriptions.
+pub fn own_files(repo: &Path) -> io::Result<BTreeMap<String, Vec<u8>>> {
+    let mut files = snapshot(repo)?;
+    let folder = format!("{}/", map_folder());
+    files.retain(|path, _| !path.starts_with(&folder));
+    Ok(files)
+}
