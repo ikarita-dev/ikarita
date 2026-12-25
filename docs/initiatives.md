@@ -3,7 +3,7 @@ type: Decision Log
 title: Initiatives of the lead
 description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
 tags: [ikarita, initiatives]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:40:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:06:36+09:00" }
 ---
 
 # Initiatives of the lead
@@ -19,7 +19,8 @@ feature are in its spec and in the [decisions](/decisions.md), with the words
 "Proposed by the lead". The owner can change each one.
 
 The lead still asks the owner before it raises a limit that the owner set
-(D338, D748) and before it deletes a branch.
+(D338) and before it deletes a branch. On 2026-12-25 the owner allowed up to
+256 000 bytes for the style and the script (D748), only when a feature needs it.
 
 | # | Date | Initiative | Why it helps | State | How to take it back |
 | --- | --- | --- | --- | --- | --- |
