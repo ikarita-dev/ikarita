@@ -53,6 +53,9 @@ pub(crate) struct Decl {
     pub top: bool,
     /// The superclass of a `class`, when it is a constant name.
     pub superclass: Option<String>,
+    /// The index in `RbFile::nestings` of the statements around it: Ruby
+    /// looks for the superclass there, and not in the new class.
+    pub outer: u32,
     /// The `#` block directly above the statement (27b).
     pub doc: Option<Doc>,
 }

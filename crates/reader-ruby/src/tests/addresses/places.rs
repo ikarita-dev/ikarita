@@ -108,3 +108,53 @@ fn super_runs_the_method_above() {
         ],
     );
 }
+
+/// Ruby looks for the class above from outside the new class, so a class can
+/// have the last name of the class above it.
+#[test]
+fn a_class_below_one_with_the_same_name_has_its_actions() {
+    let rooms = |name: &str| format!("class {name}\n  def index\n    Ink.new\n  end\nend\n");
+    let facts = app(&[
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  get \"a\", to: \"api/rooms#index\"\n  get \"b\", to: \"api/desks#index\"\n  get \"c\", to: \"api/lamps#index\"\nend\n",
+        ),
+        (
+            "app/controllers/rooms_controller.rb",
+            &rooms("RoomsController < ApplicationController"),
+        ),
+        (
+            "app/controllers/api/rooms_controller.rb",
+            "class Api::RoomsController < RoomsController\nend\n",
+        ),
+        (
+            "app/controllers/base_controller.rb",
+            &rooms("BaseController < ApplicationController"),
+        ),
+        (
+            "app/controllers/api/base_controller.rb",
+            "class Api::BaseController < ApplicationController\n  def index\n    Pen.new\n  end\nend\n",
+        ),
+        // `Api` is not around the first one, and it is around the second.
+        (
+            "app/controllers/api/desks_controller.rb",
+            "class Api::DesksController < BaseController\nend\n",
+        ),
+        (
+            "app/controllers/api/lamps_controller.rb",
+            "module Api\n  class LampsController < BaseController\n  end\nend\n",
+        ),
+        ("app/services/ink.rb", "class Ink\nend\n"),
+        ("app/services/pen.rb", "class Pen\nend\n"),
+    ]);
+    check(
+        &facts,
+        &[
+            ("GET /a", "app/services/ink.rb", "exact"),
+            ("GET /b", "app/services/ink.rb", "exact"),
+            ("GET /b", "app/services/pen.rb", "none"),
+            ("GET /c", "app/services/pen.rb", "exact"),
+            ("GET /c", "app/services/ink.rb", "none"),
+        ],
+    );
+}

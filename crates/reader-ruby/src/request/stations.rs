@@ -97,11 +97,7 @@ fn is_model(files: &RbFiles, index: &Index, path: &str) -> bool {
         if MODELS.contains(&base.trim_start_matches("::")) {
             return true;
         }
-        let outer = decl
-            .name
-            .rsplit_once("::")
-            .map(|(outer, _)| outer.to_owned());
-        match index.resolve(base, outer.as_slice()) {
+        match index.above(file, decl) {
             Some(up) if up != own => own = up,
             _ => return false,
         }

@@ -5,6 +5,7 @@
 
 use std::collections::{BTreeSet, HashMap};
 
+use crate::parse::{Decl, RbFile};
 use crate::paths::{at_or_below, below, in_folder};
 
 /// What the index knows of one name.
@@ -189,18 +190,11 @@ impl Index {
             .find_map(|full| self.owner(&full))
     }
 
-    /// The file of the class above a class. `class Api::Rooms < Rooms` has
-    /// `Rooms` above it, not itself.
-    pub(crate) fn above(&self, class: &str, superclass: &str) -> Option<&str> {
-        let mut nesting = Vec::new();
-        let mut outer = class;
-        while let Some((up, _)) = outer.rsplit_once("::") {
-            if format!("{up}::{superclass}") != class {
-                nesting.push(up.to_owned());
-            }
-            outer = up;
-        }
-        self.resolve(superclass, &nesting)
+    /// The file of the class above a class of a file. `Api` is not around
+    /// `class Api::Rooms < Rooms`, so it has the `Rooms` of the top.
+    pub(crate) fn above(&self, file: &RbFile, decl: &Decl) -> Option<&str> {
+        let outer = &file.nestings[decl.outer as usize];
+        self.resolve(decl.superclass.as_deref()?, outer)
     }
 
     /// The file of a reference in a file, with its nesting (the full

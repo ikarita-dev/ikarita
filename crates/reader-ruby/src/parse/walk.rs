@@ -165,6 +165,7 @@ impl<'s> Walk<'s> {
             line: line_of(node),
             top: self.scopes.is_empty(),
             superclass,
+            outer: self.scopes.last().map_or(0, |outer| outer.nesting),
             doc: None,
         });
         self.rows.push(node.start_position().row);

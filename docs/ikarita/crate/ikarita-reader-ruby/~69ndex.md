@@ -25,7 +25,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/index.rs:8`](../../../../crates/reader-ruby/src/index.rs#L8)
+- [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line · [`crates/reader-ruby/src/index.rs:8`](../../../../crates/reader-ruby/src/index.rs#L8)
+- [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/index.rs:9`](../../../../crates/reader-ruby/src/index.rs#L9)
 
 Indirect: 1 more part, through the parts above.
 

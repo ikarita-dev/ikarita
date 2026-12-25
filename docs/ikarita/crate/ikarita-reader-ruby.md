@@ -63,7 +63,7 @@ flowchart TB
 
 ## Inside
 
-This part has 30 parts inside, 2 related parts outside and 171 relations.
+This part has 30 parts inside, 2 related parts outside and 172 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -111,7 +111,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 8
 
 - [module `ikarita-reader-ruby::deps`](ikarita-reader-ruby/deps.md) · The gems of the repository (27c, "The gems of the repository"): an exact `package-dependency` from an App to the App of a gem that its Gemfile names by `path:` or by name, or that its gemspec names. · uses 2, used by 1
-- [module `ikarita-reader-ruby::index`](ikarita-reader-ruby/~69ndex.md) · The constants of an App (27c, "Constants by the naming rule of Zeitwerk"; D403, D407): the name of each kept file from its root, the full name of each `class` and `module`, the owner of a known name, and the file of a reference by the lexical nesting of Ruby. · uses 1, used by 8
+- [module `ikarita-reader-ruby::index`](ikarita-reader-ruby/~69ndex.md) · The constants of an App (27c, "Constants by the naming rule of Zeitwerk"; D403, D407): the name of each kept file from its root, the full name of each `class` and `module`, the owner of a known name, and the file of a reference by the lexical nesting of Ruby. · uses 2, used by 8
 - [module `ikarita-reader-ruby::mail`](ikarita-reader-ruby/mail.md) · Finds the classes of a Rails app that send e-mails, and the mail service that the settings of production name. · uses 4, used by 1
 - [module `ikarita-reader-ruby::named`](ikarita-reader-ruby/named.md) · Finds the services that only the settings of a Rails app name: the ways to sign in with OmniAuth, and where production keeps its files. · uses 4, used by 1
 - [module `ikarita-reader-ruby::routes`](ikarita-reader-ruby/routes.md) · The routes of a Rails app or engine (27e, "The routes"; D415): the calls of `config/routes.rb` and of each `config/routes/<name>.rb` that a `draw :name` names, as data, with the scopes of Rails around them. · uses 4, used by 3
@@ -124,7 +124,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 10
 
 - [module `ikarita-reader-ruby::kinds`](ikarita-reader-ruby/kinds.md) · The kinds of the parts of the Ruby reader (27a, 27b; D204, D402): an App, its folders and its code files; and the jobs of the declared schedules (27e, D418). · uses 1, used by 6
-- [module `ikarita-reader-ruby::parse`](ikarita-reader-ruby/parse.md) · The parse of one code file with tree-sitter (27a, "The parser"; 27b, "Descriptions"; 27c, "The references"): its `class` and `module` declarations with their doc comments, its constant references with their nesting, its `require` lines, and its file comment. · uses 1, used by 16
+- [module `ikarita-reader-ruby::parse`](ikarita-reader-ruby/parse.md) · The parse of one code file with tree-sitter (27a, "The parser"; 27b, "Descriptions"; 27c, "The references"): its `class` and `module` declarations with their doc comments, its constant references with their nesting, its `require` lines, and its file comment. · uses 1, used by 17
 - [module `ikarita-reader-ruby::paths`](ikarita-reader-ruby/paths.md) · The paths of the repository (27a, "Rules for the whole reader"), and the code files of Ruby. · uses 1, used by 22
 - [module `ikarita-reader-ruby::rails`](ikarita-reader-ruby/rails.md) · The words of the known folders of Rails (27b, D425) and the base classes of a Rails app that get no line (27c, D424). · uses 1, used by 2
 - [module `ikarita-reader-ruby::stack`](ikarita-reader-ruby/stack.md) · The size of the stack on which the reader parses (19a, 27a): tree-sitter parses with a stack of its own, and the reader walks a tree with a cursor, not by recursion; the large stack is a margin for the code of the libraries. · uses 0, used by 1

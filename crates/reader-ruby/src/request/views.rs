@@ -145,7 +145,7 @@ pub(super) fn levels<'f>(
         else {
             break;
         };
-        match index.above(&decl.name, above) {
+        match index.above(file, decl) {
             Some(up) => up.clone_into(&mut own),
             None => {
                 let name = above.trim_start_matches("::").strip_suffix("Controller");

@@ -101,7 +101,7 @@ impl<'f> Classes<'f> {
                 let mut of_gem = false;
                 for decl in &file.decls {
                     let above = decl.superclass.as_ref();
-                    let found = above.and_then(|above| index.above(&decl.name, above));
+                    let found = index.above(file, decl);
                     let is_rails = |name: &String| name.contains("ActionController::");
                     of_gem |= found.is_none() && above.is_some_and(|own| !is_rails(own));
                     bases.extend(found.and_then(|path| paths.get(path)));

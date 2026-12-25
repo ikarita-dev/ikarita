@@ -19,7 +19,7 @@ pub(super) struct Overridden<'f> {
 
 /// The calls of a chain on an object whose class the code does not name:
 /// not `Finder.call` and not `Finder.new.call`.
-fn open_calls<'f>(chain: &'f Chain, is_class: bool) -> impl Iterator<Item = &'f str> {
+fn open_calls(chain: &Chain, is_class: bool) -> impl Iterator<Item = &str> {
     let named = match chain.links.first() {
         Some(first) if is_class && first.name == "new" => 2,
         _ => usize::from(is_class),

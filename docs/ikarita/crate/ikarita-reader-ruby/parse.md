@@ -37,6 +37,7 @@ None.
 - [module `ikarita-reader-ruby::describe`](describe.md) · approximate · `use` line · [`crates/reader-ruby/src/describe.rs:12`](../../../../crates/reader-ruby/src/describe.rs#L12)
 - [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line · [`crates/reader-ruby/src/entry_points.rs:18`](../../../../crates/reader-ruby/src/entry_points.rs#L18)
 - [module `ikarita-reader-ruby::folders`](folders.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/folders.rs:11`](../../../../crates/reader-ruby/src/folders.rs#L11)
+- [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-ruby/src/index.rs:8`](../../../../crates/reader-ruby/src/index.rs#L8)
 - [module `ikarita-reader-ruby::inflections`](inflections.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/inflections.rs:12`](../../../../crates/reader-ruby/src/inflections.rs#L12)
 - [module `ikarita-reader-ruby::jobs`](jobs.md) · approximate · path in the code · [`crates/reader-ruby/src/jobs.rs:181`](../../../../crates/reader-ruby/src/jobs.rs#L181)
 - [module `ikarita-reader-ruby::mail`](mail.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/mail.rs:7`](../../../../crates/reader-ruby/src/mail.rs#L7)
