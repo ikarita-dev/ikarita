@@ -33,7 +33,9 @@ const pathsOf = (routes) => new Set(routes.map(({ item }) => item.label.replace(
 // the ones of the apps that reach its code (33c). Null for an app with
 // routes, for the way in, which has each route, and with no route.
 function appRoutes(part, world) {
-  const app = (isCode(part) || part.folder || part.quiet) && nearestApp(part, world.parts);
+  // Two apps can have one root folder: the routes say whose folder it is.
+  const [first] = part.quiet ? routeNumbers(part, world).keys() : [];
+  const app = (isCode(part) || part.folder || part.quiet) && nearestApp(first === undefined ? part : world.reach.routes[first].owner, world.parts);
   if (!app || part.facts.some((fact) => fact.name === 'urls')) return null;
   const { apps, routes, can } = world.reach;
   if (!apps.has(app)) {
@@ -149,10 +151,7 @@ function reachSection(part, world) {
   const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
   const rows = routeGroups(sure.concat(unsure)).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
   const mixed = sure.length > 0;
-  const draw = (shown) => {
-    const owners = [...new Set(shown.map((row) => row.owner))];
-    return owners.map((owner) => routeGroup(owner, shown.filter((row) => row.owner === owner), world, !mixed, !can));
-  };
+  const draw = (shown) => ownerGroups(shown, world, !mixed, !can);
   const first = Math.min(REACH_ROWS, many ? rows.filter((row) => row.sure).length : rows.length);
   const hints = [
     mixed && `Each of these routes ${can ? 'can use' : 'uses'} ${used}${unsure.length > 0 && !many ? '; with the word approximate, the code does not say it for sure' : ''}.`,

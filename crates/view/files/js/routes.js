@@ -76,15 +76,23 @@ function routeGroups(routes) {
 
 // The code, then each of its routes; `quiet` names no approximate row, and
 // `paged` says that the map knows the page of a route, or that it has none.
-function routeGroup(owner, rows, world, quiet = true, paged = true) {
+function routeGroup(owner, rows, world, quiet, paged, path) {
   const words = (cls, text) => element('span', cls, breakable(text, /(?<=[/_])/));
   return element('div', 'route-group', [
-    element('div', null, partLink(owner, 'owner', world.go)),
+    element('div', null, [partLink(owner, 'owner', world.go), path && words('owner-path', path)]),
     rows.map(({ path, page, methods, sure }) => actionButton('route', [
       append(words('', path), element('span', 'route-method', [methods, !quiet && !sure && ' approximate'])),
       paged && words('route-page', page),
     ], () => world.go(owner.name), { title: `Select ${owner.label}` })),
   ]);
+}
+
+// A group for each owner; owners with one name (`http.rs` of two folders)
+// have the path of their code too.
+function ownerGroups(rows, world, quiet = true, paged = true) {
+  const owners = [...new Set(rows.map((row) => row.owner))];
+  const isRepeated = ({ label }) => owners.filter((owner) => owner.label === label).length > 1;
+  return owners.map((owner) => routeGroup(owner, rows.filter((row) => row.owner === owner), world, quiet, paged, isRepeated(owner) && owner.code.path));
 }
 
 // All routes of the App, by the code that answers them, each with the page
@@ -99,8 +107,7 @@ function routesSection(part, world) {
   const draw = () => {
     const finds = routeFinder(field.value);
     const found = rows.filter((row) => finds(row.path));
-    const owners = [...new Set(found.map((row) => row.owner))];
-    list.replaceChildren(...owners.map((owner) => routeGroup(owner, found.filter((row) => row.owner === owner), world)));
+    list.replaceChildren(...ownerGroups(found, world));
     const { size } = new Set(found.map((row) => row.path));
     card.querySelector('.count-chip').textContent = size;
     if (size === 0) list.append(element('p', 'none-here', 'No route of this app has this URL.'));

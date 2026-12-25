@@ -13,22 +13,25 @@ const TEMPLATES = 'dir:templates';
 test('which URLs does a change of this file reach?', async ({ page }) => {
   const watched = await watch(page, pages().check);
   await at(page, 'view=impact&sel=module:library-desk::clock');
-  await expect(section(page).locator('.count-chip')).toHaveText('2 of 12 routes');
-  expect(await addresses(page)).toEqual(['/books GET', '/members GET']);
+  await expect(section(page).locator('.count-chip')).toHaveText('3 of 13 routes');
+  expect(await addresses(page)).toEqual(['/books GET', '/loans/late GET', '/members GET']);
+  // Two files have the name `pages`, and the path says which one.
+  await expect(section(page).locator('.owner-path')).toHaveText(['src/books/pages.rs', 'src/loans/pages.rs']);
   await expect(section(page).locator('.route-hint')).toHaveText('Each of these routes can use this file. "Can" means: the code of the route can reach it. A request does not always do it.');
   await expect(section(page).locator('.not-in-list')).toContainText('only through a layer, a job, a function that a template calls or a trait of a library');
   // A route can show more than one template, so the list has no page and no dash.
   await expect(section(page).locator('.route-page')).toHaveCount(0);
-  await expect(count(page, 'module:library-desk::clock')).toHaveText('2 of 12 routes');
+  await expect(count(page, 'module:library-desk::clock')).toHaveText('3 of 13 routes');
   expect(await watched.all()).toEqual([]);
 });
 
 test('a file of a library crate has the routes of the app that reaches it', async ({ page }) => {
   await at(page, 'view=impact&sel=module:ledger::change');
-  await expect(section(page).locator('.count-chip')).toHaveText('2 of 12 routes');
+  await expect(section(page).locator('.count-chip')).toHaveText('2 of 13 routes');
   expect(await addresses(page)).toEqual(['/loans POST', '/loans/{id} DELETE']);
 });
 
+// The repository has a second app with the same root folder.
 test('the folder of the templates has its addresses, and each row says how many', async ({ page }) => {
   await at(page, `view=impact&sel=${TEMPLATES}`);
   expect(await addresses(page)).toEqual(['/*', '/books GET', '/books/{id} GET', '/members GET']);
@@ -55,8 +58,8 @@ for (const [width, height] of [[1440, 900], [1024, 768]]) {
     for (const view of ['view=change', 'view=impact&sel=module:library-desk::clock']) {
       await at(page, view);
       expect(await page.locator('#map .route-count').count()).toBeGreaterThan(2);
-      const cut = await page.locator('#map .item-text, #map .item button, #map .path-box .label').evaluateAll((all) => all
-        .filter((item) => item.scrollWidth > item.clientWidth + 1).map((item) => item.textContent));
+      const cut = await page.locator('#map .box:has(.route-count) :is(.item-text, .kind, .label, button)').evaluateAll((all) => all
+        .filter((item) => item.clientWidth > 0 && item.scrollWidth > item.clientWidth + 1).map((item) => item.textContent));
       expect(cut, view).toEqual([]);
     }
   });
