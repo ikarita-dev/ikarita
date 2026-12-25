@@ -2772,9 +2772,11 @@ function checkSection(world, most) {
   const { changed, files, routes, can } = world.reach;
   const numbers = routeNumbers(null, world, true);
   if (numbers.size === 0) return null;
+  const appOf = ({ owner }) => nearestApp(owner, world.parts);
+  const apps = new Set([...numbers.keys()].map((number) => appOf(routes[number])));
   const used = files.filter(([path]) => changed.has(path));
   const words = used.length === 1 ? used[0][0].split('/').slice(-2).join('/') : `one of the ${used.length} changed files`;
-  return section('to-check', 'Addresses to check', ...checkRows(numbers, routes.map(() => true), words, can.size > 0, world, most));
+  return section('to-check', 'Addresses to check', ...checkRows(numbers, routes.map((route) => apps.has(appOf(route))), words, can.size > 0, world, most));
 }
 
 const answers = (part, world) => insideParts(part.name, world.parts).concat(part)

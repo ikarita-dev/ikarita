@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:20:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:34:44+09:00" }
 ---
 
 ## Question
@@ -877,7 +877,7 @@ The release `0.1.0-alpha.33` is prepared on `release/0.1.0-alpha.33`, on
 to D939). It adds no crate. The map data keeps format 9 and the snapshot keeps
 version 17: the messages of the commits are in no snapshot (D935).
 
-- **The size.** The style and the script have 211 097 bytes in the mode `local`. The
+- **The size.** The style and the script have 211 267 bytes in the mode `local`. The
   limit is 211 500 bytes (D937).
 - **Texts.** The README and the guide "See a change" say that the words come from the
   commit messages and never leave the computer. The guide "Use it with your agent"

@@ -102,6 +102,8 @@ test('two Apps, one followed and one not: the App of the changed files decides, 
     await choose(reached);
     expect(await lines(page)).toEqual([`shop: ${NOT_KNOWN}`]);
     expect(await section(page).locator('.route').count()).toBeGreaterThan(0);
+    // The routes of the other App are not in the number.
+    await expect(section(page).locator('.count-chip')).toHaveText('2 of 12 routes');
   });
 });
 
