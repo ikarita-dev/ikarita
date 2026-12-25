@@ -23,34 +23,32 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.34`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.35`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.33`: the first picture of a Next.js app follows a request.
+New since `0.1.0-alpha.34`: the card of a change says what each address does now that it
+did not do before.
 
-- **The path of a request for Next.js.** The folder `app/` or `pages/` is one frame, and
-  each row in it has its address, for example `/repairs/[id]`. The lines go from the
-  request to the data: `proxy.ts` or `middleware.ts`, the pages, the folder that asks
-  the database, the pieces of the pages and the outside services.
-  - The line `requests` shows a call from the browser to an address or to a server
-    action of the app.
-  - The box of the pieces says how many of its files run in the browser.
-  - The map names the tables of Prisma and Drizzle.
-- **Addresses to check for Next.js.** The card of a file names the pages and the other
-  addresses that use it, also through a layout, a server action or a call from the
-  browser. When each address in a folder uses the file, the folder is one row.
-- **Where and why, for Next.js too.** The card of a change has its addresses to check,
-  and the picture shows the way of a request to it.
-- **A new home page.** On [ikarita.dev](https://ikarita.dev) you can use the map of one
-  bike workshop, in Next.js and in Rails.
-
-Fixed:
-
-- In a repository with a Rust app too, the card of a change that no Rust address uses
-  does not say "can use" any more.
+- **Different now.** In `ikarita open`, choose a change in the view `Change`. The card
+  has one line for each difference of an address, for example `+ It can now write loans.`
+  - The sign `+` is new. The sign `−` is no longer there.
+  - `Changed, same way` lists the addresses whose code changed, but that use the same
+    tables, services and pages. A rule in this code can be different: the map does not
+    see rules.
+  - Click an address. Its picture has the same signs, and the change stays open.
+  - The work that is not committed yet has it too. The card says from which time its
+    code is.
+- **Where a table is made.** Click the name of a table on the card of a change or of an
+  address. You see the file and the line that make it, the comment of its author, and the
+  addresses that write it and read it.
+- **Your computer keeps this.** A shared map and the page of `--out` have no difference,
+  no place of a table and no comment of its author.
+- **`ikarita map` suggests the commit of the map.** It shows the git commands to copy.
+  They commit only the map, and leave your other files as they are. When the code changed
+  too, it says to commit the map with the code.
 
 What each app has now:
 
@@ -60,8 +58,10 @@ What each app has now:
 | Addresses to check | yes | not yet | yes | yes | yes | no |
 | Follow one address | yes | not yet | not yet | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
 | Where and why the code changed | yes | yes, without the way of a request | yes | yes | yes | yes, without the way of a request |
+| Different now | yes | not yet | not yet | yes | not yet | no |
+| Where a table is made | yes, from the migrations and SQL files | not yet | not yet | yes, from SQL files and SQL text (not from Diesel or SeaORM) | not yet | no |
 
-**Not there yet for Next.js:** the way of one address, the tables of another library or
+**Not there yet for Next.js:** the way of one address and what is different for it, the tables of another library or
 of SQL text, and the addresses of `rewrites`, `redirects` or a custom server.
 
 **Another framework** is, for example, Symfony, Django, FastAPI, Flask, Nuxt,
@@ -69,35 +69,25 @@ SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The m
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.33`
+### When you update from `0.1.0-alpha.34`
 
-The committed map changes one time:
+The committed map changes one time, and only its version:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.33` until you commit the new map.
-- With `0.1.0-alpha.34`, `ikarita check` fails until you run
+  `0.1.0-alpha.34` until you commit the new map.
+- With `0.1.0-alpha.35`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **With a Next.js app,** the first page gets the sections "The path of a request" and
-  "Addresses to check". The pages of the files name their addresses and new relations:
-  the calls of an address, the server actions, the tables and the folders that
-  `proxy.ts` runs before. No page comes and no page goes.
-- **With other code,** only the version changes, and one line in "What the map
-  did not look for" names Next.js too.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.34`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.35`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
-- **A shared link still opens,** with the view of its own version. You do not have to
-  share again. A link that you share now has a snapshot of version 18.
-- **When a program of yours reads `ikarita map --json`,** the map data has format 10 now,
-  not 9. No key goes away. New values are the fact `runs-in` of a file (`browser` or
-  `server`) and the facts `calls-route` and `calls-action` of a relation. A program that
-  accepts only format 9 must accept 10.
+- A link that an older ikarita shared still opens, with the view of its
+  own version. The map data keeps format 10 (`ikarita map --json`).
 
-An update from `0.1.0-alpha.32` or older changes more, for example the block of rules
-in `AGENTS.md`: see the
-[README of 0.1.0-alpha.33](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.33/README.md#status).
+An update from `0.1.0-alpha.33` or older changes more, for example the pages of a
+Next.js app and the format of the map data: see the
+[README of 0.1.0-alpha.34](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.34/README.md#status).
 
 ### What ikarita reads
 
@@ -163,14 +153,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.34
+cargo install ikarita --locked --version 0.1.0-alpha.35
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.34
+cargo binstall ikarita@0.1.0-alpha.35
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -686,6 +676,10 @@ The way of one address is only for CakePHP, Laravel and Axum. It does not have:
   reaches;
 - the queries that the page itself starts.
 
+"Different now" is for the same three. It compares the tables, the services and the pages
+that an address uses, so it does not see a new condition or a new text. An address that
+the map finds no more can still be there: the card says `The map no longer finds`.
+
 "Addresses to check" is for the same apps as the path of a request, but not for
 Rails yet. The list does not have an address that uses the file only through:
 
@@ -713,7 +707,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.34+source`). The first release
+with `+source` (for example `0.1.0-alpha.35+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
