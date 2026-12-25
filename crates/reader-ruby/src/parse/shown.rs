@@ -33,19 +33,21 @@ pub(crate) struct ShownName {
     pub line: u32,
     /// True when no condition of its method is around it.
     pub always: bool,
-    /// `json` in `format.json { … }`: a format that Rails never answers with
-    /// a view of HTML.
+    /// `html` of `formats: :html`, or `json` in `format.json { … }`: a format
+    /// that Rails never answers with a view of HTML.
     pub format: Option<String>,
 }
 
 const DATA: [&str; 7] = ["json", "xml", "csv", "text", "rss", "atom", "ics"];
 
-/// The format around a call, when it is one of data. `formats:` in the call
-/// asks for another one.
-fn data_format(call: Node<'_>, source: &str) -> Option<String> {
+/// The one format that a call asks for with `formats:`, else the format
+/// around it, when it is one of data.
+fn asked_format(call: Node<'_>, source: &str) -> Option<String> {
     let arguments = call.child_by_field_name("arguments")?;
-    if option(arguments, "formats", source).is_some() {
-        return None;
+    if let Some(own) = option(arguments, "formats", source) {
+        let is_one = own.kind() == "array" && own.named_child_count() == 1;
+        let own = own.named_child(0).filter(|_| is_one).unwrap_or(own);
+        return symbol_or_text(own, source);
     }
     let mut outer = call.parent();
     while let Some(own) = outer {
@@ -117,7 +119,7 @@ pub(super) fn names(
     let inside = own.map_or(&[][..], |at| &above[at..]);
     let always = !inside.iter().any(|kind| CONDITIONS.contains(kind));
     let line = line_of(call);
-    let format = data_format(call, source);
+    let format = asked_format(call, source);
     let made = |kind, name: String| ShownName {
         kind,
         name,

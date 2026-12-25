@@ -79,11 +79,11 @@ fn a_page_has_the_partials_of_its_format() {
     let facts = app(&[
         (
             "config/routes.rb",
-            "Rails.application.routes.draw do\n  resources :rooms, only: %i[show update]\nend\n",
+            "Rails.application.routes.draw do\n  resources :rooms, only: %i[show update create]\nend\n",
         ),
         (
             "app/controllers/rooms_controller.rb",
-            "class RoomsController < ApplicationController\n  def show\n    @room = Room.find(1)\n  end\n\n  def update\n    respond_to do |format|\n      format.html { redirect_to \"/\" }\n      format.json { render :show }\n    end\n  end\nend\n",
+            "class RoomsController < ApplicationController\n  def show\n    @room = Room.find(1)\n  end\n\n  def update\n    respond_to do |format|\n      format.html { redirect_to \"/\" }\n      format.json { render :show }\n    end\n  end\n\n  def create\n    render_to_string partial: \"rooms/room\", formats: :html\n  end\nend\n",
         ),
         (
             "app/models/room.rb",
@@ -105,6 +105,9 @@ fn a_page_has_the_partials_of_its_format() {
             // `show` has no view of JSON.
             ("PATCH /rooms/:id", "app/views/rooms/show.html.erb", "none"),
             ("PATCH /rooms/:id", "app/views/rooms/_room.html.erb", "none"),
+            // The code asks for one format.
+            ("POST /rooms", "app/views/rooms/_room.html.erb", "exact"),
+            ("POST /rooms", "app/views/rooms/_room.json.jbuilder", "none"),
         ],
     );
 }
