@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
 ---
 
 ## Question
@@ -892,7 +892,8 @@ The map data keeps format 9 and the snapshot has version 17 (D900):
   - Only the version changes in the maps. No page comes, no page goes, and no text
     of a description is lost.
 
-The release `0.1.0-alpha.31` is published (2026-12-26, run 51810857086). It has the path of a request for Rails (`33f`,
+The release `0.1.0-alpha.31` is published on 2026-12-26 (run 51810857086, the tag
+on 806d79dc). It has the path of a request for Rails (`33f`,
 D881 to D889), the names of the tables and the words of the services for CakePHP
 and Laravel (D894), the line of the file that chooses a database (D896), and two
 valid forms that stopped the Ruby reader (`27a`, D895). It also has a box for each
@@ -926,8 +927,11 @@ data keeps format 9 and the snapshot has version 16 (D897):
   The first picture of ikarita itself takes 190 ms and not 517 ms, and the one of
   `ruby-rails-workshop` 75 ms and not 178 ms.
 
-The release `0.1.0-alpha.30` is prepared on `release/0.1.0-alpha.30`, on
-2026-12-25; nothing is published. It has the path of a request and the addresses
+The release `0.1.0-alpha.30` is published on 2026-12-26 (run 51802895703, the tag
+on 1cb4f78b). The first commit of `main` was 454c43e1: its browser job reached the
+limit of 30 minutes two times, and a Rust app with one source file showed an empty
+page. Both were repaired before the tag. Before each release, open the smallest app
+of each language (`tests/browser/specs/smallest.spec.js`). It has the path of a request and the addresses
 to check for Rust with Axum (`33c`, `33d`) and for Go with net/http, chi, Gin,
 Echo and gorilla/mux (`33e`), and the way of an address from each card (`35a`,
 D890 to D892). It adds no crate. The map data keeps format 9 and the snapshot has

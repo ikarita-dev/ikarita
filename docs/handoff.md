@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -20,6 +20,8 @@ and the newest entries of the [log](/log.md).
 - **Prepared, not published:** `0.1.0-alpha.32` on `release/0.1.0-alpha.32`: the
   way of one address for Rust with Axum (I4), the first picture when several Apps
   answer, a faster first picture, and the words about an LLM (I11).
+- **In work:** Next.js with the new home page (I9), and where and why a change was
+  made (I10).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -28,9 +30,10 @@ and the newest entries of the [log](/log.md).
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
 - **Branches with work on them:** `release/0.1.0-alpha.32` (with
-  `feat/follow-rust`, `fix/first-picture-page` and `docs/no-llm`), for the
-  releases after it `feat/next-request`, and the branches of the audit
-  (below).
+  `feat/follow-rust`, `fix/first-picture-page` and `docs/no-llm`), and for the
+  releases after it `feat/home-page` (with `feat/next-request` and
+  `feat/next-addresses`), `feat/change-reasons` and `feat/rails-addresses`, and
+  the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.31`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
