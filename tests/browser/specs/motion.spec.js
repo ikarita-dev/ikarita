@@ -89,3 +89,17 @@ test('with reduced motion the boxes jump', async ({ page }) => {
     expect(jumped.moves, view).toBeLessThanOrEqual(boxes);
   }
 });
+
+// The fit can give a place such as -4e-14. Read as -4 and -14, it gave the
+// picture a width below 0, and the page never answered again.
+test('a very small number in the place of the picture does not stop the page', async ({ page }) => {
+  await openPicture(page, true);
+  await page.evaluate(() => {
+    const svg = document.getElementById('map');
+    const [x, , width, height] = svg.getAttribute('viewBox').split(' ');
+    svg.setAttribute('viewBox', `${x} -4e-14 ${width} ${height}`);
+  });
+  await toView(page, 'change');
+  await expect(page.locator('#views [data-view="change"]')).toHaveAttribute('aria-selected', 'true');
+  expect(await page.evaluate(() => document.getElementById('map').getAttribute('viewBox'))).not.toContain('NaN');
+});
