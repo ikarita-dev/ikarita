@@ -36,6 +36,25 @@ fn macro_line(mac: &Macro) -> u32 {
     line_of(mac.bang_token.span)
 }
 
+/// The values of the arguments; no value when none is known.
+fn known(values: Vec<Option<At>>) -> Vec<Option<At>> {
+    if values.iter().any(Option::is_some) {
+        values
+    } else {
+        Vec::new()
+    }
+}
+
+/// True for a method router that a function makes: a closure that it gets
+/// can be the handler (`pages(metrics, || async { … })`).
+fn is_wrapped(expr: &Expr) -> bool {
+    match expr {
+        Expr::MethodCall(call) => is_wrapped(&call.receiver),
+        Expr::Call(_) => true,
+        _ => false,
+    }
+}
+
 impl Body<'_, '_> {
     /// Reads an expression, and gives the step of its value.
     pub(super) fn value(&mut self, expr: &Expr) -> Option<At> {
@@ -112,87 +131,6 @@ impl Body<'_, '_> {
         }
     }
 
-    /// The expressions that choose, repeat or end.
-    fn flow(&mut self, expr: &Expr) -> Option<At> {
-        match expr {
-            Expr::If(own) => {
-                let mark = self.mark();
-                self.value(&own.cond);
-                let then = self.block(&own.then_branch);
-                self.back_to(mark);
-                let other = own.else_branch.as_ref().and_then(|own| self.value(&own.1));
-                self.either(then.into_iter().chain(other).collect())
-            }
-            Expr::Let(own) => {
-                let value = self.value(&own.expr);
-                self.bind(&own.pat, value);
-                None
-            }
-            Expr::Match(own) => {
-                let on = self.value(&own.expr);
-                let mut values = Vec::new();
-                for arm in &own.arms {
-                    let mark = self.mark();
-                    self.bind(&arm.pat, on);
-                    values.extend(self.value(&arm.body));
-                    self.back_to(mark);
-                }
-                self.either(values)
-            }
-            Expr::ForLoop(own) => {
-                let on = self.value(&own.expr);
-                let mark = self.mark();
-                self.bind(&own.pat, on);
-                self.block(&own.body);
-                self.back_to(mark);
-                None
-            }
-            Expr::While(own) => {
-                let mark = self.mark();
-                self.value(&own.cond);
-                self.block(&own.body);
-                self.back_to(mark);
-                None
-            }
-            Expr::Loop(own) => {
-                self.block(&own.body);
-                None
-            }
-            Expr::Assign(own) => {
-                let value = self.value(&own.right);
-                match own.left.as_ref() {
-                    Expr::Path(path) => {
-                        if let Some(name) = path.path.get_ident() {
-                            self.assign(&unraw(name), value);
-                        }
-                    }
-                    other => {
-                        self.value(other);
-                    }
-                }
-                None
-            }
-            Expr::Return(own) => {
-                let value = own.expr.as_ref().and_then(|own| self.value(own));
-                if self.closures == 0 {
-                    self.gives.extend(value);
-                }
-                None
-            }
-            Expr::Break(own) => {
-                own.expr.as_ref().and_then(|own| self.value(own));
-                None
-            }
-            Expr::Range(own) => {
-                for end in [&own.start, &own.end].into_iter().flatten() {
-                    self.value(end);
-                }
-                None
-            }
-            _ => None,
-        }
-    }
-
     /// The step of a text that can be SQL.
     fn sql(&mut self, expr: &Expr) -> Option<At> {
         if self.quiet {
@@ -203,6 +141,7 @@ impl Body<'_, '_> {
     }
 
     fn call(&mut self, call: &ExprCall) -> Option<At> {
+        let wraps = std::mem::take(&mut self.wraps);
         if let Expr::Path(path) = call.func.as_ref() {
             let names = self.names(&path.path);
             let last = names.last().map(String::as_str).unwrap_or_default();
@@ -219,18 +158,13 @@ impl Body<'_, '_> {
             }
         }
         let to = self.value(&call.func);
-        let args = self.args(call.args.iter());
+        let args = call.args.iter().map(|arg| match arg {
+            Expr::Closure(closure) if wraps => self.answer(closure),
+            other => self.value(other),
+        });
+        let args = args.collect();
+        let args = known(args);
         self.step(Step::Call(to?, args, first_line(&call.func)))
-    }
-
-    /// The values of the arguments; no value when none is known.
-    fn args<'e>(&mut self, args: impl Iterator<Item = &'e Expr>) -> Vec<Option<At>> {
-        let values: Vec<Option<At>> = args.map(|arg| self.value(arg)).collect();
-        if values.iter().any(Option::is_some) {
-            values
-        } else {
-            Vec::new()
-        }
     }
 
     fn method(&mut self, call: &ExprMethodCall) -> Option<At> {
@@ -245,7 +179,9 @@ impl Body<'_, '_> {
             let path = args.next()?;
             let text = text_of(path, true).unwrap_or_else(|| vec![TextPart::Hole]);
             let path = self.step(Step::Text(text, first_line(path)));
-            vec![path, self.value(args.next()?)]
+            let to = args.next()?;
+            self.wraps = is_wrapped(to);
+            vec![path, self.value(to)]
         } else if let (Some(Expr::Closure(closure)), 1) = (call.args.first(), call.args.len()) {
             if name == "fallback" || (verb(&name).is_some() && name != "any") {
                 vec![self.answer(closure)]

@@ -37,7 +37,7 @@ Indirect: 1 more part, through the parts above.
 
 - [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:11`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L11)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

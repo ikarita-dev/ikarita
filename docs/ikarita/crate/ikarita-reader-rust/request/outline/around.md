@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-rust::request::outline::items`](items.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/outline/items.rs:8`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L8)
 - [module `ikarita-reader-rust::request::outline::text`](text.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/text.rs:11`](../../../../../../crates/reader-rust/src/request/outline/text.rs#L11)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

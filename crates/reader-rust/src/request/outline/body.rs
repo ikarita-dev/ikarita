@@ -26,6 +26,8 @@ pub(super) struct Body<'i, 'a> {
     pub gives: Vec<At>,
     /// True inside a text that a person reads: no SQL.
     pub quiet: bool,
+    /// True for the next call when it makes the method router of a route.
+    pub wraps: bool,
     /// How many closures are around the code.
     pub closures: usize,
 }
@@ -40,6 +42,7 @@ impl<'i, 'a> Body<'i, 'a> {
             paths: HashMap::new(),
             gives: Vec::new(),
             quiet: false,
+            wraps: false,
             closures: 0,
         }
     }

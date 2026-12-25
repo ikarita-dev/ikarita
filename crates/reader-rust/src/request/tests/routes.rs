@@ -283,3 +283,40 @@ fn a_route_passes_each_file_that_joins_its_routers() {
         ]
     );
 }
+
+#[test]
+fn a_function_that_gets_the_handler_gives_the_route_its_code() {
+    let (_, request) = facts_of(&[(
+        "src/lib.rs",
+        "fn page<H: Handler<T>>(m: &Metrics, handler: H) -> MethodRouter { named(m, None, handler) }
+        fn named<H>(m: &Metrics, name: Option<&str>, handler: H) -> MethodRouter where H: Handler<T> { get(handler).layer(x(m, |r| r)) }
+        fn r(m: &Metrics) {
+            Router::new()
+                .route(\"/list\", page(m, list))
+                .route(\"/both\", page(m, list).post(add))
+                .route(\"/text\", page(m, || async { help() }));
+        }
+        fn list() {} fn add() {} fn help() {}",
+    )]);
+    let starts = request.starts.iter().map(|start| {
+        let to = start.to.as_ref().and_then(|to| to.member.as_deref());
+        format!("{} {}", start.label, to.unwrap_or("-"))
+    });
+    let mut starts: Vec<String> = starts.collect();
+    starts.sort();
+    assert_eq!(
+        starts,
+        [
+            "GET /both list",
+            "GET /list list",
+            "GET /text closure at line 7",
+            "POST /both add"
+        ]
+    );
+    assert!(
+        request
+            .steps
+            .iter()
+            .any(|own| own.to.member.as_deref() == Some("help"))
+    );
+}
