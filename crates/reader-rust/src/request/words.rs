@@ -201,3 +201,73 @@ pub(super) fn verb(name: &str) -> Option<&'static str> {
 
 /// The methods of a router that the reader follows.
 pub(super) const ROUTER: [&str; 4] = ["route", "nest", "merge", "fallback"];
+
+/// The libraries that get the text of a query.
+pub(super) const SQL_LIBRARIES: [&str; 11] = [
+    "deadpool-postgres",
+    "duckdb",
+    "libsql",
+    "mysql",
+    "mysql_async",
+    "postgres",
+    "rusqlite",
+    "sqlx",
+    "sqlx-core",
+    "tokio-postgres",
+    "tokio-rusqlite",
+];
+
+/// The libraries that write the text of a query for the code.
+pub(super) const BUILDERS: [&str; 7] = [
+    "diesel",
+    "mongodb",
+    "ormlite",
+    "rbatis",
+    "sea-orm",
+    "sea-query",
+    "welds",
+];
+
+/// The functions of `SQL_LIBRARIES` whose first argument is the text.
+pub(super) const QUERY_CALLS: [&str; 8] = [
+    "query",
+    "query_as",
+    "query_as_with",
+    "query_scalar",
+    "query_scalar_with",
+    "query_with",
+    "raw_sql",
+    "sql_query",
+];
+
+/// The functions of `BUILDERS` that start a query.
+pub(super) const ENTITY_CALLS: [&str; 18] = [
+    "delete",
+    "delete_by_id",
+    "delete_many",
+    "find",
+    "find_by_id",
+    "find_by_statement",
+    "find_related",
+    "insert",
+    "insert_into",
+    "insert_many",
+    "insert_or_ignore_into",
+    "replace_into",
+    "select",
+    "update",
+    "update_many",
+    "update_table",
+    "into_table",
+    "from_table",
+];
+
+/// True for a method of a connection whose first argument is the text of a
+/// query. `execute(&pool)` of sqlx has one argument, and it is no text.
+pub(super) fn is_query_method(name: &str, args: usize) -> bool {
+    match name {
+        "prepare" | "prepare_cached" | "execute_batch" | "batch_execute" => args == 1,
+        "query_row" | "query_one" | "query_opt" | "query" | "execute" => args > 1,
+        _ => false,
+    }
+}

@@ -7,13 +7,17 @@ use super::{Follower, Reached, Value};
 use crate::request::follow::names::{Def, Space};
 use crate::request::outline::{At, MethodCall, Names, Step, Text, TypeKind, TypeText};
 use crate::request::sql::tables;
-use crate::request::words::is_same_method;
+use crate::request::words::{is_query_method, is_same_method};
 
 /// One function as it is followed.
 pub(super) struct Run<'f, 'a> {
     pub follower: &'f Follower<'a>,
     pub module: usize,
     pub file: &'a str,
+    /// The first line of the function.
+    pub line: u32,
+    pub steps: &'a [Step],
+    pub parameters: &'a [Option<At>],
     pub values: Vec<Value>,
     pub reached: Reached,
 }
@@ -27,11 +31,14 @@ impl Run<'_, '_> {
         match step {
             Step::Typed(ty) => self.follower.typed(ty, self.module),
             Step::Path(names) => self.path(names, self.module),
-            Step::Call(to, _) => match self.at(*to) {
-                Value::Function(own) => self.result(own),
-                made @ Value::Type(_) => made,
-                _ => Value::Unknown,
-            },
+            Step::Call(to, args, line) => {
+                self.query_call(*to, args, *line);
+                match self.at(*to) {
+                    Value::Function(own) => self.result(own),
+                    made @ Value::Type(_) => made,
+                    _ => Value::Unknown,
+                }
+            }
             Step::Method(call) => self.method(call),
             Step::Field(on, name) => self.field(&self.at(*on), name),
             Step::Make(names) => self.made(names),
@@ -93,6 +100,7 @@ impl Run<'_, '_> {
     }
 
     fn path(&mut self, names: &Names, module: usize) -> Value {
+        self.built_query(names);
         match self.follower.index.resolve(module, names, Space::Value) {
             Some(Def::Function(own)) => {
                 self.reach(&[own], true);
@@ -167,15 +175,20 @@ impl Run<'_, '_> {
     }
 
     fn method(&mut self, call: &MethodCall) -> Value {
-        let Some(on) = call.on.map(|on| self.at(on)) else {
-            return Value::Unknown;
-        };
+        let on = call.on.map(|on| self.at(on)).unwrap_or_default();
         if let Value::Type(ty) = &on {
             let (own, sure) = self.follower.methods(*ty, &call.name);
             if let Some(first) = own.first() {
+                if let Some(number) = self.follower.text_parameter(*first) {
+                    let line = if call.line > 0 { call.line } else { self.line };
+                    self.query(call.args.get(number).copied().flatten(), line);
+                }
                 self.reach(&own, sure);
                 return self.result(*first);
             }
+        }
+        if is_query_method(&call.name, call.args.len()) {
+            self.library_query(call.args.first().copied().flatten(), call.line);
         }
         if is_same_method(&call.name) {
             on

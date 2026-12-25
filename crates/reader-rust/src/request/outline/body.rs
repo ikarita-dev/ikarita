@@ -103,7 +103,10 @@ impl<'i, 'a> Body<'i, 'a> {
         body.gives.extend(value);
         let (steps, gives) = body.done();
         let last = match &*closure.body {
-            syn::Expr::Block(own) => line_of(own.block.brace_token.span.close()),
+            syn::Expr::Block(syn::ExprBlock { block, .. })
+            | syn::Expr::Async(syn::ExprAsync { block, .. }) => {
+                line_of(block.brace_token.span.close())
+            }
             _ => steps.iter().filter_map(Step::line).max().unwrap_or(line),
         };
         let functions = &mut self.items.outline.functions;

@@ -24,6 +24,7 @@ pub(super) fn reach(
     let mut templates = BTreeSet::new();
     let mut tables = BTreeSet::new();
     let mut open: BTreeSet<OpenQuery> = BTreeSet::new();
+    let mut asks = BTreeSet::new();
     let mut seen = vec![false; index.functions.len()];
     let mut front = Vec::new();
     for handler in handlers {
@@ -71,6 +72,11 @@ pub(super) fn reach(
                 place: place.clone(),
             });
         }
+        let asked = reached.open.iter().map(|place| OpenQuery {
+            from: from.clone(),
+            place: place.clone(),
+        });
+        asks.extend(asked);
         steps.extend(reached.queries.iter().map(|path| StepFact {
             from: from.clone(),
             to: Stop::file(path),
@@ -86,7 +92,8 @@ pub(super) fn reach(
     let named = facts.tables.iter().map(|own| own.place.clone());
     let queries = places.iter().cloned().chain(named).collect();
     facts.functions.extend(functions(index, &seen, &queries));
-    facts.open_queries.extend(open);
+    asks.extend(open);
+    facts.open_queries.extend(asks);
     templates
 }
 

@@ -22,7 +22,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-rust::crates`](../crates.md) · approximate · `use` line · [`crates/reader-rust/src/request/way_limits.rs:6`](../../../../../crates/reader-rust/src/request/way_limits.rs#L6)
+- [module `ikarita-reader-rust::crates`](../crates.md) · approximate · `use` line · [`crates/reader-rust/src/request/way_limits.rs:7`](../../../../../crates/reader-rust/src/request/way_limits.rs#L7)
+- [module `ikarita-reader-rust::request::words`](words.md) · approximate · `use` line · [`crates/reader-rust/src/request/way_limits.rs:6`](../../../../../crates/reader-rust/src/request/way_limits.rs#L6)
 
 ## Used by
 
@@ -34,7 +35,9 @@ None.
 flowchart TB
   crate__ikarita_reader_rust__crates["module crates"]:::outside
   crate__ikarita_reader_rust__request__way_Ulimits["module way_limits"]:::this
+  crate__ikarita_reader_rust__request__words["module words"]
   crate__ikarita_reader_rust__request__way_Ulimits -.-> crate__ikarita_reader_rust__crates
+  crate__ikarita_reader_rust__request__way_Ulimits -.-> crate__ikarita_reader_rust__request__words
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

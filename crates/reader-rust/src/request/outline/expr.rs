@@ -9,7 +9,7 @@ use super::macros::{calls_of, has_group, is_message};
 use super::text::{arguments, has_sql, macro_text, text_of};
 use super::{At, MethodCall, Step, Text, TextPart};
 use crate::patterns::line_of;
-use crate::request::words::{MAPS, MESSAGE_METHODS, ROUTER, is_same_call, verb};
+use crate::request::words::{MAPS, MESSAGE_METHODS, ROUTER, is_query_method, is_same_call, verb};
 use crate::source::unraw;
 
 /// The line where an expression that can be a text starts; 0 for another
@@ -211,7 +211,8 @@ impl Body<'_, '_> {
             {
                 let to = self.path(names)?;
                 let answer = self.answer(closure);
-                return self.step(Step::Call(to, vec![answer]));
+                let line = first_line(&call.func);
+                return self.step(Step::Call(to, vec![answer], line));
             }
             if is_same_call(&names) && call.args.len() == 1 {
                 return self.value(call.args.first()?);
@@ -219,7 +220,7 @@ impl Body<'_, '_> {
         }
         let to = self.value(&call.func);
         let args = self.args(call.args.iter());
-        self.step(Step::Call(to?, args))
+        self.step(Step::Call(to?, args, first_line(&call.func)))
     }
 
     /// The values of the arguments; no value when none is known.
@@ -237,6 +238,7 @@ impl Body<'_, '_> {
         let line = line_of(call.method.span());
         let on = self.value(&call.receiver);
         let router = ROUTER.contains(&name.as_str());
+        let query = is_query_method(&name, call.args.len());
         let mut inner = None;
         let args = if router && call.args.len() == 2 {
             let mut args = call.args.iter();
@@ -264,15 +266,15 @@ impl Body<'_, '_> {
             self.quiet = quiet;
             args
         };
-        if on.is_none() && !router {
+        if on.is_none() && !router && !query {
             return inner;
         }
-        let args = if args.iter().any(Option::is_some) {
+        let args = if query || args.iter().any(Option::is_some) {
             args
         } else {
             Vec::new()
         };
-        let line = if router { line } else { 0 };
+        let line = if router || !args.is_empty() { line } else { 0 };
         let maps = MAPS.contains(&name.as_str());
         let step = self.step(Step::Method(MethodCall {
             on,

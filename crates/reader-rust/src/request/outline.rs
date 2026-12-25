@@ -118,9 +118,9 @@ pub(crate) enum Step {
     /// A path that is not a variable: a function, a constant or a type.
     #[serde(rename = "p")]
     Path(Names),
-    /// A call, with the callee and the arguments.
+    /// A call, with the callee, the arguments and its line.
     #[serde(rename = "c")]
-    Call(At, Vec<Option<At>>),
+    Call(At, Vec<Option<At>>, u32),
     /// A method call.
     #[serde(rename = "m")]
     Method(MethodCall),
@@ -160,7 +160,8 @@ impl Step {
     }
 }
 
-/// A method call. Only the calls that make a route have their line.
+/// A method call. Only the calls that make a route and the ones with
+/// an argument have their line.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct MethodCall {
     #[serde(rename = "o", default, skip_serializing_if = "Option::is_none")]

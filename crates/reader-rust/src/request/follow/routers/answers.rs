@@ -51,7 +51,7 @@ impl Routers<'_, '_> {
                     };
                     at = on;
                 }
-                Some(Step::Call(to, args)) => {
+                Some(Step::Call(to, args, _)) => {
                     if let Some(Value::Function(own)) = followed.0.get(*to as usize) {
                         let gives = self.follower.index.functions[*own].item.gives.first();
                         let (Some(gives), Some(deep)) = (gives, deep.checked_sub(1)) else {
@@ -111,7 +111,7 @@ impl Routers<'_, '_> {
                     });
                 }
                 Step::Method(call) => at = call.on?,
-                Step::Call(_, args) => at = args.iter().copied().flatten().next()?,
+                Step::Call(_, args, _) => at = args.iter().copied().flatten().next()?,
                 _ => return None,
             }
         }

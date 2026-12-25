@@ -28,8 +28,9 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · 3 relations of parts inside · [`crates/reader-rust/src/request/follow/routers/answers.rs:8`](../../../../../crates/reader-rust/src/request/follow/routers/answers.rs#L8)
+- [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · 4 relations of parts inside · [`crates/reader-rust/src/request/follow/routers/answers.rs:8`](../../../../../crates/reader-rust/src/request/follow/routers/answers.rs#L8)
 - [module `ikarita-reader-rust::request::outline`](outline.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:13`](../../../../../crates/reader-rust/src/request/outline/body.rs#L13)
+- [module `ikarita-reader-rust::request::way_limits`](way_limits.md) · approximate · `use` line · [`crates/reader-rust/src/request/way_limits.rs:6`](../../../../../crates/reader-rust/src/request/way_limits.rs#L6)
 
 Indirect: 3 more parts, through the parts above.
 
@@ -39,8 +40,10 @@ Indirect: 3 more parts, through the parts above.
 flowchart TB
   crate__ikarita_reader_rust__request__follow["module follow"]
   crate__ikarita_reader_rust__request__outline["module outline"]
+  crate__ikarita_reader_rust__request__way_Ulimits["module way_limits"]
   crate__ikarita_reader_rust__request__words["module words"]:::this
   crate__ikarita_reader_rust__request__follow -.-> crate__ikarita_reader_rust__request__words
   crate__ikarita_reader_rust__request__outline -.-> crate__ikarita_reader_rust__request__words
+  crate__ikarita_reader_rust__request__way_Ulimits -.-> crate__ikarita_reader_rust__request__words
   classDef this stroke-width:3px
 ```

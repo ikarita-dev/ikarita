@@ -210,7 +210,7 @@ impl<'f, 'a> Routers<'f, 'a> {
             Step::Either(all) => joined(all.iter().filter_map(|at| router(Some(*at))).collect()),
             Step::Tuple(all) => joined(all.iter().filter_map(|at| router(*at)).collect()),
             Step::Field(on, _) => router(Some(*on)),
-            Step::Call(to, args) => {
+            Step::Call(to, args, _) => {
                 let given: Vec<_> = args.iter().map(|at| router(*at)).collect();
                 match values.get(*to as usize) {
                     Some(Value::Function(own)) => self.call(*own, given),

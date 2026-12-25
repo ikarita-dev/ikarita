@@ -3,19 +3,8 @@
 use std::collections::BTreeSet;
 
 use super::followed;
+use super::words::BUILDERS;
 use crate::crates::Crate;
-
-/// The libraries that write the text of a query for the code.
-const QUERY_LIBRARIES: [&str; 8] = [
-    "cornucopia",
-    "diesel",
-    "mongodb",
-    "ormlite",
-    "rbatis",
-    "sea-orm",
-    "sea-query",
-    "welds",
-];
 
 /// The limits of each Rust app; the first ones hide the most.
 const LIMITS: [&str; 7] = [
@@ -35,7 +24,7 @@ pub(super) fn way_limits(crates: &[Crate]) -> Vec<String> {
     let all = all.filter(|(_, followed)| *followed);
     let used: BTreeSet<&str> = all
         .flat_map(|(item, _)| {
-            let names = QUERY_LIBRARIES.into_iter();
+            let names = BUILDERS.into_iter();
             names.filter(|name| item.normal.contains(*name))
         })
         .collect();
