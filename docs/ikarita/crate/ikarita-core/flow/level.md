@@ -38,7 +38,7 @@ Indirect: 2 more parts, through the parts above.
 
 - [module `ikarita-core::flow::ends`](ends.md) · approximate · `use` line · [`crates/core/src/flow/ends.rs:8`](../../../../../crates/core/src/flow/ends.rs#L8)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

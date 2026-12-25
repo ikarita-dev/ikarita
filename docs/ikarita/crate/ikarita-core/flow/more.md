@@ -31,7 +31,7 @@ None.
 
 - [module `ikarita-core::flow::level`](level.md) · approximate · path in the code · [`crates/core/src/flow/level.rs:180`](../../../../../crates/core/src/flow/level.rs#L180)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

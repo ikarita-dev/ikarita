@@ -34,7 +34,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-core::flow::outside`](outside.md) · approximate · `use` line · [`crates/core/src/flow/outside.rs:9`](../../../../../crates/core/src/flow/outside.rs#L9)
 - [module `ikarita-core::flow::pages`](pages.md) · approximate · `use` line · [`crates/core/src/flow/pages.rs:7`](../../../../../crates/core/src/flow/pages.rs#L7)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 

@@ -35,7 +35,7 @@ None.
 - [module `ikarita-core::flow::more`](more.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:9`](../../../../../crates/core/src/flow/more.rs#L9)
 - [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/texts.rs:5`](../../../../../crates/core/src/flow/texts.rs#L5)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

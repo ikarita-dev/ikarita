@@ -17,30 +17,12 @@ use super::outside::sends_mail;
 use super::pages::pages;
 use super::source::{OTHERS, Source, inside, joined};
 use super::texts::{path_of, store_word, summary, tops};
-use crate::request::{app_of, apps_that_answer};
+use crate::request::app_of;
 use crate::run::ReaderFacts;
 use crate::tree::{Reason, TreeFacts};
 
-/// The flows of the Apps whose reader follows the code of a request with no
-/// fixed names, by App.
-pub(crate) fn flows(map: &Map, all: &[ReaderFacts], listed: &TreeFacts) -> Vec<Flow> {
-    let mut flows = Vec::new();
-    for reader in all.iter().filter(|reader| reader.facts.can_reach) {
-        let mut starts: BTreeMap<&StableName, Vec<&RouteStart>> = BTreeMap::new();
-        for start in &reader.facts.starts {
-            if let Some(app) = app_of(map, &start.owner) {
-                starts.entry(&app.name).or_default().push(start);
-            }
-        }
-        let graph = Graph::new(&reader.facts.steps);
-        for (app, starts) in starts {
-            flows.extend(flow(map, reader, listed, &graph, app, &starts));
-        }
-    }
-    flows
-}
-
-fn flow(
+/// The flow of one App; `None` when no folder has its code.
+pub(super) fn flow(
     map: &Map,
     reader: &ReaderFacts,
     listed: &TreeFacts,
@@ -56,8 +38,8 @@ fn flow(
     let ending = ending_of(&starts.first()?.way_in);
     // The App is its manifest, and its code is in several folders (33e).
     let is_module = ending_of(path) != ending;
-    if home == folder && !is_module || apps_that_answer(map).contains(&&app.name) {
-        // No folder for the code, or the picture has its request (33a).
+    if home == folder && !is_module {
+        // No folder for the code.
         return None;
     }
     let is_code = |path: &str| ending_of(path) == ending;
