@@ -12,7 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Addresses to check
 
-A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. An address that uses it only through an interface of a library, a function that a library or a template calls, a function that the code keeps in a field or a list, or a job or a goroutine that does not start in the request is not in this list.
+A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. This list can miss an address. The map does not follow a call through an interface of a library, a field or a list. It also does not follow a function that a library or a template calls, or a job or a goroutine that starts outside the request.
 
 ## What the map did not look for
 

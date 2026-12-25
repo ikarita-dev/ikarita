@@ -82,8 +82,8 @@ impl RequestFacts {
     }
 }
 
-/// What the list of the addresses of a file can miss: one sentence, and one
-/// for the routes of the libraries that the reader does not read.
+/// What the list of the addresses of a file can miss, in short sentences,
+/// with one for the routes of the libraries that the reader does not read.
 fn can_miss(packages: &[ReadPackage], middleware: bool) -> String {
     let around = if middleware {
         "the middleware of a router, "
@@ -91,7 +91,7 @@ fn can_miss(packages: &[ReadPackage], middleware: bool) -> String {
         ""
     };
     let mut text = format!(
-        "An address that uses it only through {around}an interface of a library, a function that a library or a template calls, a function that the code keeps in a field or a list, or a job or a goroutine that does not start in the request is not in this list."
+        "This list can miss an address. The map does not follow a call through {around}an interface of a library, a field or a list. It also does not follow a function that a library or a template calls, or a job or a goroutine that starts outside the request."
     );
     let others = not_followed(packages);
     let others: Vec<&str> = others

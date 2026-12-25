@@ -4,7 +4,7 @@ title: "ikarita spec 33e — the path of a request in a Go app"
 description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
 tags: [ikarita, spec, reader, go, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T12:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:53:00+09:00" }
 ---
 
 A Go app has a folder for each feature, as a Rust app. So its picture is the
@@ -188,12 +188,13 @@ The card and the committed map say which addresses can use a file, as for Rust
    interface whose types have different methods, or a function that the code
    takes from a list or a map of its package. A type that only embeds another
    one has the same method, so it adds no doubt.
-3. One sentence says what the list can miss: the middleware of a router (only
-   when a router has some), an interface of a library, a function that a
-   library or a template calls, a function in a field or a list, and a job or a
-   goroutine that does not start in the request. When the module also uses a
-   library of the third column of the first table for routes, a second sentence
-   names it.
+3. Short sentences say what the list can miss: `This list can miss an address.
+   The map does not follow a call through the middleware of a router, an
+   interface of a library, a field or a list. It also does not follow a function
+   that a library or a template calls, or a job or a goroutine that starts
+   outside the request.` The middleware is there only when a router has some.
+   When the module also uses a library of the third column of the first table
+   for routes, one more sentence names it.
 4. In the committed map, the page of a package has one line for each file
    directly in its folder ([09c](/spec/09c-committed-map-pages.md)).
 

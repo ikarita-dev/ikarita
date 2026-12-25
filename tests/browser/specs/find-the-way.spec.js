@@ -123,3 +123,27 @@ test('an app whose addresses the map cannot follow keeps its rows as text', asyn
   await expect(card(page).locator('button.entry-label')).toHaveCount(0);
   await expect(field(page)).toHaveCount(0);
 });
+
+// The map does not have the way of an address for Rust and Go yet.
+for (const [name, app, answers, from] of [
+  ['desk', 'crate:library-desk', 'module:library-desk::books', 'module:library-desk::clock'],
+  ['stock', 'go-module:.', 'go-package:cmd/desk', 'go-package:internal/clock'],
+]) {
+  test(`the page of ${name} promises no way: no field, no mark, and a row of the list selects its code`, async ({ page }) => {
+    const watched = await watch(page, pages()[name]);
+    for (const part of [app, answers]) {
+      await open(page, pages()[name], `sel=${part}`);
+      await expect(card(page).locator('.entry-label').first()).toBeVisible();
+      await expect(card(page).locator('button.entry-label')).toHaveCount(0);
+      await expect(field(page)).toHaveCount(0);
+      await expect(page.locator('#map .l4 .inside', { hasText: 'URL' })).toHaveCount(0);
+    }
+    await open(page, pages()[name], `view=impact&sel=${from}`);
+    const row = card(page).locator('.to-check .route').first();
+    await expect(row).toHaveAttribute('title', /^Select /);
+    await row.click();
+    await expect(page.locator('#map.follows')).toHaveCount(0);
+    await expect(card(page).locator('h2')).not.toContainText('clock');
+    expect(await watched.all()).toEqual([]);
+  });
+}
