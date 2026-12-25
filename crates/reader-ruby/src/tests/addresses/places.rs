@@ -158,3 +158,41 @@ fn a_class_below_one_with_the_same_name_has_its_actions() {
         ],
     );
 }
+
+/// A gem has `current_user`, and one class below has its own: the pages of
+/// the other classes do not run it for sure.
+#[test]
+fn a_method_of_a_class_below_is_approximate() {
+    let facts = app(&[
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  get \"a\", to: \"rooms#index\"\n  get \"b\", to: \"desks#index\"\nend\n",
+        ),
+        (
+            "app/controllers/application_controller.rb",
+            "class ApplicationController < ActionController::Base\n  include Signed\n\n  def account\n    current_user\n  end\n\n  def sign\n    Wax.new\n  end\nend\n",
+        ),
+        // A module with one class: that class has the method.
+        (
+            "app/controllers/concerns/signed.rb",
+            "module Signed\n  def signed\n    sign\n  end\nend\n",
+        ),
+        (
+            "app/controllers/rooms_controller.rb",
+            "class RoomsController < ApplicationController\n  def index\n    account\n    signed\n  end\nend\n",
+        ),
+        (
+            "app/controllers/desks_controller.rb",
+            "class DesksController < ApplicationController\n  def index\n  end\n\n  def current_user\n    Ink.new\n  end\nend\n",
+        ),
+        ("app/services/ink.rb", "class Ink\nend\n"),
+        ("app/services/wax.rb", "class Wax\nend\n"),
+    ]);
+    check(
+        &facts,
+        &[
+            ("GET /a", "app/services/ink.rb", "approximate"),
+            ("GET /a", "app/services/wax.rb", "exact"),
+        ],
+    );
+}

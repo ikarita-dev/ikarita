@@ -28,9 +28,9 @@ impl<'f> Follow<'f> {
             if found {
                 return value;
             }
-            // A module calls a method of the class that has it.
-            let users = self.classes.method_of_users(here.path, name);
-            let sure = users.len() == 1;
+            // A module calls a method of the class that has it. A class calls
+            // one of a class below: another class below does not run it.
+            let (users, sure) = self.classes.method_of_users(here.path, name);
             for (owner, _) in &users {
                 out(Stop::member(owner, name), sure);
             }

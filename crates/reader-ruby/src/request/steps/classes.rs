@@ -30,6 +30,8 @@ pub(super) struct Class<'f> {
     pub role: Role,
     /// The files of the modules, then the one of the class above.
     pub bases: Vec<&'f str>,
+    /// The files of the classes above, without the modules.
+    pub above: Vec<&'f str>,
     /// True when the class above is of a gem and not of Rails itself.
     pub of_gem: bool,
     /// True for `class Engine < Rails::Engine`: its body runs one time, when
@@ -99,13 +101,15 @@ impl<'f> Classes<'f> {
                     }
                 }
                 let mut of_gem = false;
+                let mut classes = Vec::new();
                 for decl in &file.decls {
                     let above = decl.superclass.as_ref();
                     let found = index.above(file, decl);
                     let is_rails = |name: &String| name.contains("ActionController::");
                     of_gem |= found.is_none() && above.is_some_and(|own| !is_rails(own));
-                    bases.extend(found.and_then(|path| paths.get(path)));
+                    classes.extend(found.and_then(|path| paths.get(path)));
                 }
+                bases.extend(&classes);
                 bases.retain(|base| base != path);
                 let inside = |name: &str| at_or_below(&in_folder(folder, name), path);
                 let mut above = file.decls.iter().filter_map(|own| own.superclass.as_ref());
@@ -131,6 +135,7 @@ impl<'f> Classes<'f> {
                         file,
                         role,
                         bases,
+                        above: classes,
                         of_gem,
                         starts_app,
                         names: Names::of(file, role),
@@ -259,13 +264,25 @@ impl<'f> Classes<'f> {
         })
     }
 
-    /// The method that the classes with this module have.
-    pub(super) fn method_of_users(&self, path: &str, name: &str) -> Vec<(&'f str, &'f Member)> {
+    /// The method that the classes with this module, or below this class,
+    /// have; true when only one class with the module can have it.
+    pub(super) fn method_of_users(
+        &self,
+        path: &str,
+        name: &str,
+    ) -> (Vec<(&'f str, &'f Member)>, bool) {
         let users = self.users.get(path).map_or(&[][..], Vec::as_slice);
-        users
-            .iter()
-            .filter_map(|user| self.method(user, name))
-            .collect()
+        let mut is_below = false;
+        let mut found = Vec::new();
+        for user in users {
+            if let Some(own) = self.method(user, name) {
+                let class = self.all.get(user);
+                is_below |= class.is_some_and(|class| class.above.contains(&path));
+                found.push(own);
+            }
+        }
+        let sure = found.len() == 1 && !is_below;
+        (found, sure)
     }
 
     /// The macros of a class with the ones of the classes above, the
