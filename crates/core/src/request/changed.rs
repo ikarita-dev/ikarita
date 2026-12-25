@@ -43,7 +43,10 @@ impl<'a> Changed<'a> {
         let files = changes.iter().flat_map(|part| &part.files);
         Changed {
             parts: marked.map(|part| &part.part).collect(),
-            files: files.map(String::as_str).chain(other.iter().copied()).collect(),
+            files: files
+                .map(String::as_str)
+                .chain(other.iter().copied())
+                .collect(),
         }
     }
 

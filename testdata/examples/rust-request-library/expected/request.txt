@@ -22,11 +22,13 @@ GET /admin/export/{table}
 GET /admin/late
   answer src/admin.rs late
   code crates/ledger/src/late.rs late
+  query crates/ledger/src/late.sql
   read loans
   read members
 
 GET /admin/visits
   answer src/admin.rs visits
+  query queries/count_visits.sql
   read visits
 
 GET /books

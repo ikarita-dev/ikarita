@@ -185,7 +185,9 @@ pub fn page_change(now: &CoreMap, before: &CoreMap) -> Change {
 pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> Vec<Level> {
     let folders = folders(&now.map);
     let changes = before.map(|before| parts::part_changes(now, before).0);
-    let changed = changes.as_deref().map(|changes| Changed::with(changes, files));
+    let changed = changes
+        .as_deref()
+        .map(|changes| Changed::with(changes, files));
     let before = before.map(|before| &before.map);
     let levels = levels_with(&now.map, before, Some(&folders), changed.as_ref());
     with_flows(levels, now, before, changed.as_ref())

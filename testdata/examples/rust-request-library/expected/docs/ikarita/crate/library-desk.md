@@ -53,6 +53,8 @@ None.
 
 ## Addresses to check
 
+- `crates/ledger/src/late.sql`: `/admin/late`
+- `queries/count_visits.sql`: `/admin/visits`
 - `templates/books/list.html`: `/books`
 - `templates/books/show.html`: `/books/{id}`
 - `templates/layout.html`: `/books`, `/books/{id}`, `/members`

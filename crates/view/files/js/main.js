@@ -249,7 +249,7 @@ function startMap(data) {
     }
     showSelection(svg, state.sel, state.view !== 'impact');
     lightPart(svg, hovered, hovered !== null, impact);
-    showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label);
+    showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label, impact && drawn.get(state.sel)?.quiet && routeCount(models.plain.nodes.get(state.sel), world));
     tree.show({ ...state });
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);

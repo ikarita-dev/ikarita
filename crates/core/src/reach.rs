@@ -110,8 +110,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         // The files with the route and with each router that it passes.
         let routers = [&start.place.path, &start.way_in];
         let routers = routers.into_iter().chain(&start.through);
-        let mut files: BTreeMap<&str, bool> =
-            routers.map(|path| (path.as_str(), true)).collect();
+        let mut files: BTreeMap<&str, bool> = routers.map(|path| (path.as_str(), true)).collect();
         for (to, sure) in to.iter().flat_map(|to| [(*to, true), (*to, false)]) {
             for at in graph.walk(to, sure, &mut seen) {
                 files.entry(graph.paths[at]).or_insert(sure);

@@ -76,12 +76,6 @@ Not on the map: 1 configuration file.
 
 None.
 
-## Addresses to check
-
-- `bootstrap/app.php`: `/up`
-- `routes/kitchen.php`: `/kitchen/oven/{oven}/open`
-- `routes/web.php`: More than 16 routes
-
 ## Neighbours
 
 ```mermaid

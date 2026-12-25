@@ -60,7 +60,10 @@ impl Routers<'_, '_> {
         if !budget.steps(1) || !budget.bytes(prefix.len()) {
             return false;
         }
-        if !listed.seen.insert((Rc::as_ptr(router), place, prefix.to_owned())) {
+        if !listed
+            .seen
+            .insert((Rc::as_ptr(router), place, prefix.to_owned()))
+        {
             return true;
         }
         match router.as_ref() {

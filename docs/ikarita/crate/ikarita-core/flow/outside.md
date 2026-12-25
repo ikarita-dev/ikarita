@@ -31,7 +31,7 @@ Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:13`](../../../../../crates/core/src/flow/facts.rs#L13)
+- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:14`](../../../../../crates/core/src/flow/facts.rs#L14)
 - [module `ikarita-core::flow::level`](level.md) · approximate · `use` line · [`crates/core/src/flow/level.rs:10`](../../../../../crates/core/src/flow/level.rs#L10)
 
 Indirect: 1 more part, through the parts above.

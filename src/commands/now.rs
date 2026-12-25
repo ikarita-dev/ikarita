@@ -202,7 +202,11 @@ impl<'a> Now<'a> {
         let (all, _) = EntryFiles::load_all(root, &repository.paths).ok()?;
         let mut now = self.map.clone();
         all.put_into(&mut now, root).ok()?;
-        let views = Views::of(&now, self.before.as_ref(), &changed_paths(&self.entries, false));
+        let views = Views::of(
+            &now,
+            self.before.as_ref(),
+            &changed_paths(&self.entries, false),
+        );
         let leaving = match &self.leaving {
             Some(leaving) => {
                 let mut map = leaving.map.clone();
@@ -246,7 +250,11 @@ impl<'a> Now<'a> {
             compared: header.compared.clone(),
             ..*header
         };
-        let views_there = Views::of(map, self.before.as_ref(), &changed_paths(&self.entries, true));
+        let views_there = Views::of(
+            map,
+            self.before.as_ref(),
+            &changed_paths(&self.entries, true),
+        );
         let tree_there = self.tree(true, map, &views_there);
         let sent = snapshot_json(&other, map, &views_there, &tree_there, &[]);
         // The text of a snapshot always parses.

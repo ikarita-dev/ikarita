@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
     FactKind, Map, Part, Role, RouteStart, StableName, Stop, TableAccess, is_browser_file,
+    is_query_file,
 };
 
 use super::Flow;
@@ -156,7 +157,7 @@ fn flow(
     let in_static = |path: &str| statics.iter().any(|part| below(path, part.name.key()));
     let others = reached.iter().map(|stop| stop.path.as_str());
     let (loaded, shown): (BTreeSet<&str>, BTreeSet<&str>) = others
-        .filter(|path| !is_code(path))
+        .filter(|path| !is_code(path) && !is_query_file(path))
         .partition(|path| in_static(path) || is_browser_file(path));
     let pages = pages(&shown, &files, home, folder);
     let taken = [

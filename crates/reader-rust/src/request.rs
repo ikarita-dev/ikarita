@@ -7,8 +7,8 @@ use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::repo_path::folders_below;
 use ikarita_model::{
-    Budget, EntryPoint, Interface, NotFollowed, NotLookedFor, PartFact, Place, ReadFact, RouteStart, ServedFact,
-    StableName, StepFact, Stop, TableFact,
+    Budget, EntryPoint, Interface, NotFollowed, NotLookedFor, PartFact, Place, ReadFact,
+    RouteStart, ServedFact, StableName, StepFact, Stop, TableFact,
 };
 
 mod follow;
@@ -133,7 +133,8 @@ pub(crate) fn request_facts(
         let unit = Place::file(unit.map_or("", |part| part.code.path.as_str()));
         facts.entries.extend(budget.entry(PATTERN, unit));
         front.extend(found.routes.iter().filter_map(|(route, _)| route.answer));
-        let to = |(route, _): &(AxumRoute, Vec<usize>)| module_part(&index, codes, krate, route.answer);
+        let to =
+            |(route, _): &(AxumRoute, Vec<usize>)| module_part(&index, codes, krate, route.answer);
         let to: Vec<Option<StableName>> = found.routes.iter().map(to).collect();
         give(
             &index,

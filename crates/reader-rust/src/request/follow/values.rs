@@ -44,6 +44,8 @@ pub(crate) struct Reached {
     pub tables: BTreeMap<TableUse, bool>,
     /// The types with a template.
     pub templates: BTreeSet<usize>,
+    /// The files with the SQL that it runs.
+    pub queries: BTreeSet<String>,
 }
 
 /// The values and what the function reaches.
