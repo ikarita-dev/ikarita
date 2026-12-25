@@ -144,7 +144,7 @@ function startMap(data) {
   // And the text of a file (`read.js`, 34a).
   world.read = data.served ? globalThis.{{NAME}}Reader?.({ element, paths: models.plain.paths }) : null;
   // And the reasons of the changes (`why.js`).
-  const why = data.served ? globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, holdsPath, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world,
+  const why = data.served ? globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world,
     redraw: () => go({ ...state, sel: null }, { replace: true, redraw: true }) }) : null;
   const tree = makeTree(byId('aside'), {
     models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,

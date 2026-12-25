@@ -156,11 +156,11 @@ function reachSection(part, world) {
 }
 
 // The number of the addresses, the words and the rows of the list.
-function checkRows(numbers, mine, used, can, world) {
+function checkRows(numbers, mine, used, can, world, most = REACH_ROWS) {
   const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
   const rows = routeGroups(sure.concat(unsure), world.ways).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
   const mixed = sure.length > 0;
-  const first = Math.min(REACH_ROWS, many ? rows.filter((row) => row.sure).length : rows.length);
+  const first = Math.min(most, many ? rows.filter((row) => row.sure).length : rows.length);
   const hints = [
     mixed && `Each of these routes ${can ? 'can use' : 'uses'} ${used}${unsure.length > 0 && !many ? '; with the word approximate, the code does not say it for sure' : ''}.`,
     many && `Many ${mixed ? 'other ' : ''}routes can use ${used}; the code does not say which.`,
@@ -176,13 +176,13 @@ function checkRows(numbers, mine, used, can, world) {
 
 // The addresses that use a file of `world.reach.changed`, in each app; null
 // for none.
-function checkSection(world) {
+function checkSection(world, most) {
   const { changed, files, routes, can } = world.reach;
   const numbers = routeNumbers(null, world, true);
   if (numbers.size === 0) return null;
   const used = files.filter(([path]) => changed.has(path));
   const words = used.length === 1 ? used[0][0].split('/').slice(-2).join('/') : `one of the ${used.length} changed files`;
-  return section('to-check', 'Addresses to check', ...checkRows(numbers, routes.map(() => true), words, can.size > 0, world));
+  return section('to-check', 'Addresses to check', ...checkRows(numbers, routes.map(() => true), words, can.size > 0, world, most));
 }
 
 const answers = (part, world) => insideParts(part.name, world.parts).concat(part)

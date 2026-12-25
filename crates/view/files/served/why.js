@@ -4,12 +4,16 @@
 // shared page and no page in a file has them.
 
 const FIRST_ROWS = 40;
+// With more addresses, only the way to the marked boxes is bright.
+const FEW_ADDRESSES = 10;
+// The rows of the addresses on the card, so that the places show too.
+const CARD_ADDRESSES = 6;
 // Rows of the list "Parts" whose files run in no request.
 const QUIET_WORDS = /^(documents|test code|CI)$/;
 // A document or a test in a folder of code.
 const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\/)(tests?|__tests__)\//;
 
-function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world, redraw }) {
+function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, docText, svg, world, redraw }) {
   let commits = [];
   let chosen = null;
   const about = document.getElementById('note');
@@ -56,6 +60,92 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
       folders.set(name, [...(folders.get(name) || []), path]);
     }
     return [...folders].map(([name, paths]) => ({ name, paths, quiet: !name.endsWith('/') || paths.every((path) => QUIET_FILE.test(path)) }));
+  }
+
+  // The place of a box in the picture.
+  function placeOf(box) {
+    const { e: x, f: y } = box.transform.baseVal.consolidate().matrix;
+    const { width, height } = box.querySelector('.shape').getBBox();
+    return { x, y, right: x + width, end: y + height };
+  }
+
+  // One line of a column that several boxes share: where it starts, its
+  // upright part, and its arrows. Null for the line of the request.
+  function sharedLine(group) {
+    const starts = [...group.querySelector('.path').getAttribute('d').matchAll(/M([\d.]+) ([\d.]+)H([\d.]+)/g)].map((found) => found.slice(1).map(Number));
+    if (starts.length === 0) return null;
+    const [[, , middle]] = starts;
+    const heads = [...group.querySelectorAll('.head')].map((node) => ({ node, tip: node.getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number) }));
+    return { group, middle, from: starts.filter(([x]) => x !== middle).map(([x, y]) => [x, y]), heads };
+  }
+  const isAt = (box, y) => box.y <= y && y <= box.end;
+
+  // The boxes with the code that answers the addresses of these files.
+  function answersOf(reach, holds) {
+    const numbers = [...routeNumbers(null, { ...world, reach }, true, holds).keys()];
+    const paths = numbers.map((number) => world.ways.code.get(number)?.path).filter(Boolean);
+    // For Go, the map knows only the part that has the address.
+    const owners = new Set(numbers.filter((number) => !world.ways.code.has(number)).map((number) => reach.routes[number].owner));
+    return { numbers, paths, boxes: boxes.filter((place) => paths.some(place.holds) || owners.has(place.part)) };
+  }
+
+  // From the request through the routes to the places of the commit that an
+  // address reaches, as when a person follows one address. Up to
+  // `FEW_ADDRESSES`, the code that answers them is on the way too.
+  function paintPath(commit) {
+    const { reach } = only(commit);
+    const all = answersOf(reach);
+    const [request, ...shared] = svg.querySelectorAll('.request');
+    if (!request || all.numbers.length === 0) return;
+    const few = all.numbers.length <= FEW_ADDRESSES;
+    const reached = reach.files.map(([path]) => path).filter((path) => reach.changed.has(path));
+    const at = new Map(boxes.map((place) => [place, placeOf(place.box)]));
+    const starts = (place, [x, y]) => Math.abs(at.get(place).x - x) < 4 && isAt(at.get(place), y);
+    const ends = (place, [x, y]) => Math.abs(at.get(place).right - x) < 4 && isAt(at.get(place), y);
+    const tip = request.querySelector('.head').getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number);
+    const routes = boxes.find((place) => starts(place, tip));
+    if (!routes) return;
+    request.classList.add('why-way');
+    const marked = boxes.filter(({ holds }) => reached.some(holds));
+    const way = new Set([routes, ...marked, ...(few ? all.boxes : [])]);
+    // The pairs of boxes with a bright line, from the last column back.
+    const lines = shared.map(sharedLine).filter(Boolean).reverse();
+    const next = new Set(way);
+    for (const { group, middle, from, heads } of lines) {
+      for (const { node, tip: to } of heads) {
+        const target = [...next].find((place) => starts(place, to));
+        if (!target) continue;
+        const callers = from.length === 1 ? [routes] : answersOf(reach, target.holds).boxes.filter((place) => place !== target);
+        for (const point of from.filter((own) => callers.some((place) => ends(place, own)))) {
+          node.before(svgElement('path', { class: 'why-path', d: `M${point.join(' ')}H${middle}V${to[1]}H${to[0] - 6}` }));
+          node.classList.add('why-near');
+          group.querySelector('.line-word').classList.add('why-near');
+          next.add(callers.find((place) => ends(place, point)));
+        }
+      }
+    }
+    const names = new Set([...way].map(({ part }) => part.name));
+    const templates = (name) => world.parts.get(name)?.word === 'templates' && reached.some(holdsPath(world.parts.get(name), world));
+    for (const line of svg.querySelectorAll('.line:not(.quiet-line), .line-word[data-to]')) {
+      const { from, to } = line.dataset;
+      line.classList.toggle('why-near', (names.has(from) && names.has(to)) || templates(to));
+    }
+    for (const { box } of way) if (!box.matches('.marked')) box.classList.add('why-near');
+    // The code that answers, when it is behind the row `+n more`: a line of
+    // the routes goes to this row.
+    const hidden = (few ? all.paths : reached.filter((path) => all.paths.includes(path))).filter((path) => !boxes.some(({ holds }) => holds(path)));
+    const rows = [...svg.querySelectorAll('.more-row')].map((node) => ({ node, holds: holdsPath(world.parts.get(node.dataset.part) || { name: '', code: {} }, world) }))
+      .filter(({ holds }) => hidden.some(holds)).slice(-1);
+    for (const { node } of rows) {
+      const { x, y, height } = node.parentNode;
+      const { right, y: top, end } = at.get(routes);
+      const [left, middle] = [x.baseVal.value, y.baseVal.value + height.baseVal.value / 2];
+      const frame = [...svg.querySelectorAll('.open-folder')].find((box) => box.dataset.part === node.dataset.part);
+      const turn = frame ? placeOf(frame).x - 9 : right + 14;
+      request.append(svgElement('path', { class: 'why-path', d: `M${right} ${(top + end) / 2 + 12}H${turn}V${middle}H${left - 7}` }), svgElement('path', { class: 'head', d: arrowHead({ x: left - 1, y: middle }) }));
+      node.classList.add('why-near');
+      for (const word of svg.querySelectorAll('.line-word[data-from]')) if (word.dataset.from === routes.part.name && word.textContent === 'runs') word.classList.add('why-near');
+    }
   }
 
   function row(commit) {
@@ -109,10 +199,10 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
         element('div', 'card-buttons', [actionButton('card-button', 'All changes', () => choose(null)), step('Newer', commits[at - 1]), step('Older', commits[at + 1])]),
       ]),
       section('why', 'Why', null, commit.body ? docText(commit.body) : element('p', 'none-here', 'no reason given')),
+      checkSection(only(commit), CARD_ADDRESSES) || section('to-check', 'Addresses to check', null, element('p', 'none-here', 'The map found no address that uses this change.')),
       section('where', 'Where', plural(commit.files.length, 'file'), [
         [...places, ...otherFolders(commit, places)].sort((a, b) => a.quiet - b.quiet).map(({ name, quiet, paths }) => place(name, quiet, paths)),
       ]),
-      checkSection(only(commit)) || section('to-check', 'Addresses to check', null, element('p', 'none-here', 'The map found no address that uses this change.')),
     ];
   }
 
@@ -128,13 +218,6 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
       clearMarks(svg);
       svg.classList.add('shows-commit');
       for (const { box, quiet } of places) markBox(box, { classes: quiet ? ['m-changed', 'why-quiet'] : ['m-changed'], word: '~ changed', quiet });
-      const names = new Set(places.filter(({ quiet }) => !quiet).map(({ part }) => part.name));
-      const near = new Set();
-      for (const line of svg.querySelectorAll('.line:not(.quiet-line), .line-word[data-to]')) {
-        const on = names.has(line.dataset.to);
-        line.classList.toggle('why-near', on);
-        if (on) near.add(line.dataset.from);
-      }
       // The row `+n more` speaks of this change only.
       for (const more of svg.querySelectorAll('.more-row')) {
         const holds = holdsPath(world.parts.get(more.dataset.part) || { name: '', code: {} }, world);
@@ -142,15 +225,9 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
         more.textContent = more.textContent.replace(/, \d+ changed$/, '') + (inside ? ', changed inside' : '');
         more.classList.toggle('why-inside', inside);
       }
-      // The arrow of the columns that ends at a marked box.
-      const ends = places.map(({ box }) => box.querySelector('.shape').getBoundingClientRect());
-      for (const head of svg.querySelectorAll('.request .head')) {
-        const { right, top, bottom } = head.getBoundingClientRect();
-        head.classList.toggle('why-near', ends.some((end) => Math.abs(end.left - right) < 6 && end.top <= top && end.bottom >= bottom));
-      }
-      for (const box of svg.querySelectorAll('.box:not(.marked, .path-box)')) box.classList.toggle('why-near', near.has(box.dataset.part));
       markRows(svg, only(chosen).reach);
       paintReach(svg, only(chosen), null);
+      paintPath(chosen);
       return true;
     },
     show(card) {

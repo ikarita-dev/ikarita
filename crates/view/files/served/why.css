@@ -21,7 +21,8 @@
 /* Only the places of the commit are strong; the boxes on both sides of
    them say where on the path they are. */
 .shows-commit .box:not(.marked, .path-box, .open-folder) { opacity: 0.42; }
-.shows-commit .box.why-near:not(.marked) { opacity: 0.8; }
+.shows-commit .box.why-near:not(.marked) { opacity: 1; }
+.shows-commit .box.why-near:not(.marked) .shape { stroke: var(--accent); stroke-width: 1.8; }
 .shows-commit .box.why-quiet { opacity: 0.6; }
 .shows-commit .line:not(.why-near) { display: none; }
 .shows-commit .frame-row:not(:has(.row-sign)) { opacity: 0.42; }
@@ -29,6 +30,10 @@
 .shows-commit .line.why-near { opacity: 0.9; }
 .why-place summary { cursor: pointer; }
 .shows-commit .request :is(.path, .head) { opacity: 0.25; }
-.shows-commit .request .head.why-near { opacity: 1; }
+.shows-commit .request .head.why-near, .shows-commit .request.why-way :is(.path, .head) { opacity: 1; }
+.shows-commit .request.why-way .path, .why-path { fill: none; stroke: var(--accent); stroke-width: 2.4; }
+.shows-commit .request.why-way .line-word, .shows-commit .line-word.why-near { opacity: 1; font-weight: 700; fill: var(--text); }
+.shows-commit .line.why-near { --lw: 2.4; }
 .shows-commit .more-row { opacity: 0.6; }
 .shows-commit .more-row.why-inside { opacity: 1; font-weight: 700; color: var(--changed); }
+.shows-commit .more-row.why-near { opacity: 1; font-weight: 700; }
