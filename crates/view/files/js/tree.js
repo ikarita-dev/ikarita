@@ -24,7 +24,9 @@ function makeTree(aside, world) {
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree, say);
   // Only the change view has removed rows (12d).
   const { models } = world;
-  const expanded = new Set([...models.plain.opened, ...models.change.opened]);
+  const expanded = new Set(models.plain.opened);
+  // Its own rows that are open at the start, one time.
+  const openChange = once(() => models.change.opened.filter((key) => !models.plain.opened.includes(key)).forEach((key) => expanded.add(key)) || true);
   let state = { view: 'structure', open: null, sel: null };
   let focusKey = null;
   let lit = null;
@@ -141,6 +143,7 @@ function makeTree(aside, world) {
   function show(next) {
     const moved = next.open !== state.open || next.sel !== state.sel;
     state = next;
+    if (state.view === 'change') openChange();
     if (moved) {
       for (const part of [state.open, state.sel]) if (part !== null) above(part).forEach((key) => expanded.add(key));
       if (!tree.contains(document.activeElement)) focusKey = null;

@@ -17,8 +17,7 @@ function startGround() {
 }
 
 function startMap(data) {
-  // First: the list gives some parts the path of their code (12d).
-  const models = { plain: treeModel(data, false), change: treeModel(data, true) };
+  const models = treeModels(data);
   nameFrames(data, models.plain);
   // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
@@ -130,12 +129,13 @@ function startMap(data) {
   }
   const levelOne = () => go({ ...state, open: null, sel: null });
 
+  const reach = once(() => readReach(data, parts, models.change));
   const world = {
     get view() { return state.view; },
     nodes: models.plain.nodes,
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
-    reach: readReach(data, parts, models.change),
+    get reach() { return reach(); },
     ways: readWays(data),
     limits: limitsOf(data.now.notLookedFor, models.plain, parts),
     leftOut: (data.now.leftOut || []).reduce((all, item) => all.set(item.app, [...(all.get(item.app) || []), item]), new Map()),
