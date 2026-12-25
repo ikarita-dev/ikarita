@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 96 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 98 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 

@@ -36,13 +36,13 @@ None.
 - [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/mail.rs:7`](../../../../crates/reader-ruby/src/mail.rs#L7)
 - [module `ikarita-reader-ruby::paths`](paths.md) · approximate · `use` line · [`crates/reader-ruby/src/mail.rs:8`](../../../../crates/reader-ruby/src/mail.rs#L8)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-ruby::services`](services.md) · approximate · `use` line · [`crates/reader-ruby/src/services.rs:16`](../../../../crates/reader-ruby/src/services.rs#L16)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Neighbours
 

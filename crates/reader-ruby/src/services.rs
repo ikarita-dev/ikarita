@@ -14,6 +14,7 @@ use crate::child::{Kind, RbFiles, Read};
 use crate::entries::{ENV_DYNAMIC, NO_ENGINE, entry};
 use crate::index::Index;
 use crate::mail::{ACTION_MAILER, deliveries, is_mailer};
+use crate::named;
 use crate::parse::{Gem as GemCall, Gemfile, RequireKind};
 use crate::paths::{in_folder, is_rb};
 use crate::run::Run;
@@ -83,6 +84,7 @@ pub(crate) fn services(
     }
     let mut adapters_of: Vec<(Vec<String>, Option<Place>)> = Vec::new();
     let mut mail_of = Vec::new();
+    let mut store_of = Vec::new();
     for (at, app) in run.apps.list.iter().enumerate() {
         let path = in_folder(&app.folder, "config/database.yml");
         let found = if repo.binary_search(&path).is_ok() {
@@ -103,6 +105,7 @@ pub(crate) fn services(
         declared(&mut out, run, at, &apps[at], &found, schema.as_ref());
         adapters_of.push((found, schema));
         mail_of.push(deliveries(repo, &app.folder, files)?);
+        store_of.push(named::store(repo, &app.folder, files)?);
     }
     let mut used: BTreeMap<(&StableName, &str), Gem<'_>> = BTreeMap::new();
     let mut variables: BTreeMap<(&StableName, String), (u32, &str)> = BTreeMap::new();
@@ -116,7 +119,9 @@ pub(crate) fn services(
                 Read::Code { file, .. } => file,
                 _ => continue,
             };
-            let mut gems: Vec<(&'static str, u32)> = Vec::new();
+            let sign_ins = named::sign_ins(file);
+            let mut gems: Vec<(&'static str, u32)> =
+                sign_ins.filter(|(gem, _)| all.contains(*gem)).collect();
             for reference in &file.references {
                 let name = reference.name.trim_start_matches("::");
                 let segments: Vec<&str> = name.split("::").collect();
@@ -161,7 +166,11 @@ pub(crate) fn services(
                     gems.push((row.package, require.line));
                 }
             }
-            for (package, line) in gems {
+            let gems = gems.into_iter().map(|(gem, line)| (gem, line, path));
+            let store = store_of[at].as_ref();
+            let store = store.filter(|own| own.chooser == *path && all.contains(own.package));
+            let store = store.map(|own| (own.package, own.line, &own.path));
+            for (package, line, path) in gems.chain(store) {
                 let item = used.entry((&part.name, package)).or_insert(Gem {
                     from: &part.name,
                     package,

@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:98`](../../../../../crates/reader-ruby/src/parse/walk.rs#L98)
 - [module `ikarita-reader-ruby::parse::model`](model.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:130`](../../../../../crates/reader-ruby/src/parse/walk.rs#L130)
 - [module `ikarita-reader-ruby::parse::settings`](settings.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:122`](../../../../../crates/reader-ruby/src/parse/walk.rs#L122)
-- [module `ikarita-reader-ruby::parse::shown`](shown.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:244`](../../../../../crates/reader-ruby/src/parse/walk.rs#L244)
+- [module `ikarita-reader-ruby::parse::shown`](shown.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:247`](../../../../../crates/reader-ruby/src/parse/walk.rs#L247)
 
 Indirect: 1 more part, through the parts above.
 

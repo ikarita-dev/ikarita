@@ -27,18 +27,20 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:8`](../../../../../crates/core/src/request/data.rs#L8)
 - [module `ikarita-core::flow`](../flow.md) · approximate · `use` line · [`crates/core/src/request/data.rs:12`](../../../../../crates/core/src/request/data.rs#L12)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:13`](../../../../../crates/core/src/request/data.rs#L13)
+- [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:11`](../../../../../crates/core/src/request/data.rs#L11)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/data.rs:10`](../../../../../crates/core/src/request/data.rs#L10)
-- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:137`](../../../../../crates/core/src/request/data.rs#L137)
+- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:144`](../../../../../crates/core/src/request/data.rs#L144)
 - [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/request/data.rs:14`](../../../../../crates/core/src/request/data.rs#L14)
 
 Indirect: 14 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line · [`crates/core/src/request/alone.rs:9`](../../../../../crates/core/src/request/alone.rs#L9)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:14`](../../../../../crates/core/src/request/level.rs#L14)
 - [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:178`](../../../../../crates/core/src/request/numbers.rs#L178)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

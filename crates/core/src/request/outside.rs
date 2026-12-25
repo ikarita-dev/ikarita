@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 
 use ikarita_model::StableName;
 
-use super::shapes::{GRID, Rect, on_grid};
+use super::shapes::{GRID, Rect, on_grid, text_width};
 use crate::levels::{Band, LevelPicture, PictureBox};
 use crate::places::outside_size;
 
@@ -56,6 +56,9 @@ fn in_rows<T>(items: Vec<T>, width: i32, size: impl Fn(&T) -> (bool, i32)) -> Ve
 
 /// The room for the words of a service: its box has no line of facts.
 const NOTE: i32 = 14;
+/// The width of ten letters of these words, and the room beside them.
+const NOTE_LETTERS: i32 = 72;
+const NOTE_SIDES: i32 = 44;
 
 fn note(item: &PictureBox, notes: &Notes) -> i32 {
     let has_words = item.outside && notes.contains_key(&item.part);
@@ -104,7 +107,10 @@ pub(super) fn place<'a>(
     let sized = |item: &PictureBox| {
         let (width, height) = outside_size(picture, item);
         let height = height.ceil() as i32 + note(item, notes);
-        (on_grid(width.ceil() as i32), height)
+        // The name of the file is not cut: `package in composer.json`.
+        let words = notes.get(&item.part).filter(|_| item.outside);
+        let words = words.map_or(0, |words| text_width(words, NOTE_LETTERS) + NOTE_SIDES);
+        (on_grid((width.ceil() as i32).max(words)), height)
     };
     let mut list: Vec<(bool, i32, &PictureBox)> = boxes
         .iter()
@@ -122,7 +128,9 @@ pub(super) fn place<'a>(
     let rows = in_rows(list.collect(), frame.width, |item| (item.0, item.2));
     let mut placed = Vec::new();
     let mut y = frame.bottom() + BELOW;
-    for row in rows {
+    for mut row in rows {
+        // A store beside the services is near the box that asks it too.
+        row.sort_by_key(|item| item.1);
         let width: i32 = row.iter().map(|item| item.2 + GAP).sum::<i32>() - GAP;
         let used: Vec<i32> = row
             .iter()

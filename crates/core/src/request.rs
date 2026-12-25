@@ -3,6 +3,7 @@
 //! lines, and the places of all of them. An App with no way in keeps the
 //! picture of 08a.
 
+mod alone;
 mod changed;
 mod data;
 mod deeper;

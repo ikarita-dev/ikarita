@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use ikarita_model::{CONFIG_FOLDER, Map, Part, Role, StableName, Station};
 
 use super::level::shown_lines;
-use super::{Item, Request, app_of};
+use super::{Item, Request, alone, app_of};
 use crate::flow::{main_tables, notes, service_word};
 use crate::levels::{Band, Level, PictureBox};
 use crate::run::ReaderFacts;
@@ -30,7 +30,7 @@ pub(super) fn says_more(kind: &str) -> bool {
     kind.starts_with("ruby-") || kind.starts_with("php-")
 }
 
-fn find<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
+pub(super) fn find<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
     let at = map.parts.binary_search_by(|part| part.name.cmp(name));
     at.ok().map(|at| &map.parts[at])
 }
@@ -130,6 +130,13 @@ fn add(level: &mut Level, map: &Map, app: &Part, tables: &[Table]) {
         .collect();
     name_services(request, &lines, map);
     level.facts.relations = shown_lines(&level.lines, &request.lines);
+    let uses = alone::uses(map, &app.name);
+    let more = alone::notes(level, &uses);
+    if let Some(request) = &mut level.request {
+        for (name, words) in more {
+            request.notes.entry(name).or_insert(words);
+        }
+    }
 }
 
 /// `7 tables: repairs, bikes, customers +4`.

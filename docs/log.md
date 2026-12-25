@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-26
+
+- The picture of a request has a box for each outside service, database and store of the App, also when only a package names it (33f, D898), and the page opens at the only App that answers when this App mounts its own engine (D899). The lead opened a private Rails app and found both. OmniAuth and Active Storage are read now, by their names only. The new examples are `ruby-rails-services` and `ruby-rails-mounts`. It is on `release/0.1.0-alpha.31`; nothing is published.
+
 ## 2026-12-25
 
 - After a zoom to the complete picture, a change of the view could stop the page: the motion read a place such as `-4e-14` as two numbers. All versions before `0.1.0-alpha.31` have this fault. The repair and its test are on `release/0.1.0-alpha.31`.
