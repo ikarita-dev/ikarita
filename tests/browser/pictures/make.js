@@ -6,6 +6,7 @@
 //
 //   node tests/browser/pictures/make.js
 //   node tests/browser/pictures/make.js service   (only step 5)
+//   node tests/browser/pictures/make.js guide     (only step 6)
 //
 // 1. A scratch copy of example-shop, with example-shop-before as the
 //    compared point, gives the snapshot of the live map of the home page:
@@ -25,6 +26,7 @@
 // 5. The card of the service Stripe of `services-catalog`, with `Used
 //    for` (22d, D322), from a page of `open --out`: the view of this
 //    build, so a branch can make it before a release.
+// 6. Two pictures of the guide "Read the map": see guide.js.
 
 const fs = require('node:fs');
 const os = require('node:os');
@@ -33,6 +35,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('@playwright/test');
 const { NAME, BINARY, ROOT, ScratchRepo } = require('../support/repo');
 const { startService, stop } = require('../support/service');
+const { guidePictures } = require('./guide');
 
 const SITE = path.join(ROOT, 'share-service', 'site');
 const IMG = path.join(SITE, 'img');
@@ -266,10 +269,15 @@ async function main() {
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'site-pictures-')));
   let service = null;
   let browser = null;
-  if (process.argv[2] === 'service') {
+  const tools = { mapPage, openMap, save };
+  const alone = {
+    service: () => servicePicture(browser, scratch),
+    guide: () => guidePictures(browser, scratch, tools),
+  }[process.argv[2]];
+  if (alone) {
     browser = await chromium.launch();
     try {
-      await servicePicture(browser, scratch);
+      await alone();
     } finally {
       await browser.close();
       fs.rmSync(scratch, { recursive: true, force: true });
@@ -296,6 +304,7 @@ async function main() {
     await pictures(browser, service.origin, link.trim());
     await requestPicture(browser, scratch);
     await servicePicture(browser, scratch);
+    await guidePictures(browser, scratch, tools);
   } finally {
     if (browser) await browser.close();
     if (service) await stop(service.child);

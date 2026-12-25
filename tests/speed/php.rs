@@ -7,20 +7,19 @@
 //! (at most 1 second for the release build) is measured on the computer of
 //! the measures of 19a.
 
+use crate::count;
 use crate::harness::TestRepo;
-use crate::{alone, map_in_time};
 
 /// The path and the text of the file `n`: it names the class of the next
 /// file with a `use`, and the class of its own namespace 60 files on with
 /// none.
-fn php_file(n: usize) -> (String, String) {
+fn php_file(n: usize, all: usize) -> (String, String) {
     let space = |n: usize| {
         let folder = ["Models", "Services", "Http\\Controllers"][n % 3];
         format!("App\\{folder}\\Area{}", n % 20)
     };
-    let next = (n + 1) % 1_000;
-    let near = (n + 60) % 1_020;
-    let near = if near < 1_000 { near } else { n };
+    let next = (n + 1) % all;
+    let near = if n + 60 < all { n + 60 } else { n };
     let methods: String = (0..45)
         .map(|k| {
             format!(
@@ -63,13 +62,13 @@ fn php_file(n: usize) -> (String, String) {
 
 /// The routes of the controllers: a resource and one more route for each,
 /// in the group of its area.
-fn routes() -> String {
+fn routes(all: usize) -> String {
     let mut text = String::from("<?php\n\nuse Illuminate\\Support\\Facades\\Route;\n\n");
     for area in 0..20 {
         text.push_str(&format!(
             "Route::prefix('area{area}')->group(function () {{\n"
         ));
-        for n in (0..1_000).filter(|n| n % 3 == 2 && n % 20 == area) {
+        for n in (0..all).filter(|n| n % 3 == 2 && n % 20 == area) {
             let class = format!("\\App\\Http\\Controllers\\Area{area}\\Item{n}::class");
             text.push_str(&format!(
                 "    Route::resource('item{n}', {class});\n    Route::get('item{n}/{{item}}/step', [{class}, 'step1']);\n"
@@ -81,10 +80,10 @@ fn routes() -> String {
 }
 
 /// A schedule for each thirtieth class.
-fn schedules() -> String {
+fn schedules(all: usize) -> String {
     let mut text = String::from("<?php\n\nuse Illuminate\\Support\\Facades\\Schedule;\n\n");
-    for n in (1..1_000).step_by(30) {
-        let (path, _) = php_file(n);
+    for n in (1..all).step_by(30) {
+        let (path, _) = php_file(n, all);
         let class = path
             .trim_start_matches("app/")
             .trim_end_matches(".php")
@@ -96,10 +95,7 @@ fn schedules() -> String {
     text
 }
 
-#[test]
-fn a_thousand_php_files_have_their_map_in_time() {
-    let _alone = alone();
-    let repo = TestRepo::new();
+pub fn write(repo: &TestRepo, all: usize) {
     repo.write(
         "composer.json",
         r#"{ "name": "acme/large", "type": "project", "require": { "laravel/framework": "^13.0" }, "autoload": { "psr-4": { "App\\": "app/" } } }"#,
@@ -109,8 +105,8 @@ fn a_thousand_php_files_have_their_map_in_time() {
         "config/database.php",
         "<?php\n\nreturn ['default' => 'mysql'];\n",
     );
-    for n in 0..1_000 {
-        let (path, text) = php_file(n);
+    for n in 0..all {
+        let (path, text) = php_file(n, all);
         repo.write(&path, &text);
         if n % 3 == 2 {
             for view in ["index", "show"] {
@@ -119,25 +115,26 @@ fn a_thousand_php_files_have_their_map_in_time() {
             }
         }
     }
-    repo.write("routes/web.php", &routes());
-    repo.write("routes/console.php", &schedules());
-    repo.commit_all();
-    let ran = map_in_time(&repo, "php");
-    let count = |word: &str| ran.stdout.matches(word).count();
+    repo.write("routes/web.php", &routes(all));
+    repo.write("routes/console.php", &schedules(all));
+}
+
+/// The map has each part and each fact: a fast map with less in it is no
+/// fast map.
+pub fn check(map: &str, all: usize) {
+    let controllers = (0..all).filter(|n| n % 3 == 2).count();
+    assert_eq!(count(map, "\"kind\":\"php-file\""), all, "each PHP file");
+    // Each file names the next one; all but 60 name one of their namespace.
+    assert_eq!(count(map, "\"class-name\""), all + all - 60);
+    // A controller has 8 routes of `Route::resource` and one more.
     assert_eq!(
-        count("\"kind\": \"php-file\"") + count("\"kind\":\"php-file\""),
-        1_000,
-        "each PHP file is a part"
+        count(map, "\"laravel-route\""),
+        controllers * 9,
+        "each route"
     );
-    // Each file names the next one; 980 files name one of their namespace.
-    assert_eq!(count("\"class-name\""), 1_000 + 980);
-    // 333 controllers with 8 routes of `Route::resource` and one more.
-    assert_eq!(count("\"laravel-route\""), 333 * 9, "each route");
-    assert_eq!(count("\"laravel-view\""), 333 * 2, "each view");
-    assert_eq!(
-        count("\"kind\": \"laravel-schedule\"") + count("\"kind\":\"laravel-schedule\""),
-        34
-    );
-    assert!(ran.stdout.contains("web-address:area10.dev"), "an address");
-    assert!(ran.stdout.contains("database:mysql"), "the models use it");
+    assert_eq!(count(map, "\"laravel-view\""), controllers * 2, "each view");
+    let schedules = (1..all).step_by(30).count();
+    assert_eq!(count(map, "\"kind\":\"laravel-schedule\""), schedules);
+    assert!(map.contains("web-address:area10.dev"), "an address");
+    assert!(map.contains("database:mysql"), "the models use it");
 }

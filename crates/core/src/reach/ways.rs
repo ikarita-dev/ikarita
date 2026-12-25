@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, HashMap};
 
 use ikarita_model::{Facts, FunctionLines, Map, Place, Role, StableName, Stop, TableAccess};
 
-use super::{Graph, Reached};
+use super::{Graph, Reached, Seen};
 
 /// What a function does at a line, for a person who follows an address.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -105,16 +105,20 @@ impl<'f> Uses<'f> {
 
     /// Adds the way of one route. A class around a function does not run
     /// its other functions: they are no part of the way.
-    pub(super) fn follow(&self, graph: &Graph<'f>, number: u32, to: &'f Stop, ways: &mut Ways) {
+    pub(super) fn follow(
+        &self,
+        graph: &Graph<'f>,
+        seen: &mut Seen,
+        number: u32,
+        (to, start): (&'f Stop, usize),
+        ways: &mut Ways,
+    ) {
         if let Some(own) = self.functions.get(to) {
             function(ways, own).answers.push(number);
         }
-        let Some(start) = graph.at.get(to) else {
-            return;
-        };
         let mut best: BTreeMap<usize, bool> = BTreeMap::new();
         for sure in [true, false] {
-            for at in graph.walk(Some(*start), sure, true) {
+            for at in graph.walk(start, sure, true, seen) {
                 best.entry(at).or_insert(sure);
             }
         }

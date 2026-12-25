@@ -23,7 +23,7 @@ function wayBoxes(svg, way, { lines }, world) {
       if (tables) (own.names[kind] ||= new Set()).add(name);
     };
     for (const { path, name } of uses) {
-      const own = holders.find(({ part }) => holdsPath(part, path));
+      const own = holders.find(({ part }) => holdsPath(part)(path));
       if (own?.box.matches('.open-folder')) hidden.push({ frame: own, path, number });
       else if (own) {
         if (!own.files.includes(path)) own.files.push(path);
@@ -33,7 +33,7 @@ function wayBoxes(svg, way, { lines }, world) {
     }
     for (const own of boxes) {
       const is = own.part.name;
-      own.asks ||= asks.some(({ from }) => from === is) && [...way.reached.keys()].some((path) => holdsPath(own.part, path));
+      own.asks ||= asks.some(({ from }) => from === is) && [...way.reached.keys()].some(holdsPath(own.part));
       for (const { name } of names) if (tables ? own.asks || asks.some(({ to }) => to === is) : name === is) add(own, name);
     }
   }
@@ -90,14 +90,14 @@ function paintWay(svg, way, title, places, world) {
   svg.classList.add('follows');
   for (const own of on) paintBox(own, way, title);
   paintHidden(svg, hidden);
-  for (const box of svg.querySelectorAll('.open-folder')) if (way.steps.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), path)))) box.classList.add('on-way');
+  for (const box of svg.querySelectorAll('.open-folder')) if (way.steps.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part))(path)))) box.classList.add('on-way');
   const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
   // The routes send the address to its code, or with no code to its page.
   const sends = on.find(({ first }) => first === 'routes')?.part.name;
   const target = way.steps.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
   for (const node of svg.querySelectorAll('.line:not(.quiet-line), .line-word[data-to]')) {
     const { from, to } = node.dataset;
-    if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), target.uses[0].path)))) continue;
+    if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to))(target.uses[0].path)))) continue;
     node.classList.add('on-way');
     const [use, ...other] = node.matches('.line-word') ? Object.keys(on.find(({ part }) => part.role === 'data' && part.name === to)?.names || {}) : [];
     if (!use || other.length > 0) continue;

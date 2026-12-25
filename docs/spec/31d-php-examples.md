@@ -4,7 +4,7 @@ title: "ikarita spec 31d — the PHP reader: examples, tests, data, order of wor
 description: "The made-up example repositories of release A of the PHP reader (a Laravel app, a Symfony app, a CakePHP app, a plain library, a monorepo, a website with no composer.json, descriptions, class names, files with errors), the tests, the change of the map data and of the committed map, the order of work in slices with a checkpoint for the owner, the size and the speed goal, and the risks. The fourth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:29:48+09:00" }
 ---
 
 This file is the fourth of seven files on the PHP reader (release A). All
@@ -206,7 +206,7 @@ you see what a change of a model can break?"
   default: less than 300 bytes (an estimate). The limit of D162 holds.
 - **The speed** (D318): a new speed test of 1 000 files of 5 KB in one
   Laravel app that name each other: at most 1 second in the release build
-  on the computer of the measures of 19a. It runs alone (D495, D496).
+  on the computer of the measures of 19a. It runs alone (D495), and in the debug build it compares two sizes and the other languages (D800, 16b).
   Built in `tests/speed/php.rs`. Measured on 2026-12-24: **0.87 to 0.89 s**
   in the release build (1.10 s in the first run), 1.4 s in the debug build.
   The measures of releases B and C are in 31e and 31f.

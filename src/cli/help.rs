@@ -239,9 +239,11 @@ Usage: {NAME} share [position] [--days <n>] [--service <address>]
                      [--since <revision>] [--json]
        {NAME} share --list [--json]
 
-The snapshot is what \"{NAME} open\" shows now. It is locked on this
-computer, and the key is only in the link. Each person who has the
-complete link can open the map until the link stops.
+The snapshot is the map of \"{NAME} open\" without the files that are in no
+commit; only new code with its own box and a new manifest stay. It never
+holds the text of a file. It is locked on this computer, and the key is
+only in the link. Each person who has the complete link can open the map
+until the link stops.
 
 Arguments:
   position              Where the link opens: the text after # in the
