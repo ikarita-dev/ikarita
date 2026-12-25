@@ -282,22 +282,22 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 720,
+      "width": 825,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 188,
+        "x": 83.2,
         "y": 134,
-        "width": 501.4,
+        "width": 711,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 202,
+        "x": 97.2,
         "y": 148,
         "width": 178.4,
         "height": 28,
-        "text": "Rails app . · 2 inside"
+        "text": "Rails app . · 3 inside"
       },
       "path": [
         {
@@ -317,7 +317,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 64C431.7 95 291.2 95 291.2 126L291.2 142L291.2 148",
+      "contains": "M431.7 64C431.7 95 186.4 95 186.4 126L186.4 142L186.4 148",
       "boxes": [
         {
           "part": "ruby-folder:app",
@@ -325,7 +325,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 242.2,
+          "x": 123.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 361.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -377,10 +388,21 @@
       ],
       "lines": [
         {
+          "from": "config-folder:config",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M463.2 298C463.2 321 508.1 321 508.1 344L508.1 456L508.1 468L508.1 484C508.1 511.5 605.1 511.5 605.1 539",
+          "arrow": {
+            "x": 605.1,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
           "from": "ruby-folder:app",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M286.1 298C286.1 321 225.2 321 225.2 344L225.2 456L225.2 468L225.2 484C225.2 511.5 130.2 511.5 130.2 539",
+          "path": "M167.1 298C167.1 321 186.1 321 186.1 344L186.1 456L186.1 468L186.1 484C186.1 511.5 130.2 511.5 130.2 539",
           "arrow": {
             "x": 130.2,
             "y": 546,
@@ -391,7 +413,7 @@
           "from": "ruby-folder:app",
           "to": "ruby-folder:lib",
           "removed": false,
-          "path": "M324.8 298C324.8 321.5 344.2 321.5 344.2 345",
+          "path": "M244.6 298C244.6 321.5 344.2 321.5 344.2 345",
           "arrow": {
             "x": 344.2,
             "y": 352,
@@ -402,7 +424,7 @@
           "from": "ruby-folder:app",
           "to": "service:s3",
           "removed": false,
-          "path": "M363.6 298C363.6 321 461.6 321 461.6 344L461.6 456L461.6 468L461.6 484C461.6 511.5 358.4 511.5 358.4 539",
+          "path": "M205.8 298C205.8 321 225.2 321 225.2 344L225.2 456L225.2 468L225.2 484C225.2 511.5 358.4 511.5 358.4 539",
           "arrow": {
             "x": 358.4,
             "y": 546,
@@ -413,9 +435,9 @@
           "from": "ruby-folder:app",
           "to": "service:stripe",
           "removed": false,
-          "path": "M402.3 298C402.3 321 464.8 321 464.8 344L464.8 456L464.8 468L464.8 484C464.8 511.5 572.4 511.5 572.4 539",
+          "path": "M283.3 298C283.3 321 463.2 321 463.2 344L463.2 456L463.2 468L463.2 484C463.2 511.5 539.7 511.5 539.7 539",
           "arrow": {
-            "x": 572.4,
+            "x": 539.7,
             "y": 546,
             "direction": "down"
           }
@@ -426,56 +448,51 @@
         "boxes": [
           [
             "HomebrewFormula",
-            500.4,
+            605.2,
             182
           ],
           [
             "bin",
-            500.4,
+            605.2,
             232
           ],
           [
-            "config",
-            500.4,
+            "db",
+            605.2,
             282
           ],
           [
-            "db",
-            500.4,
-            332
-          ],
-          [
             "test/models",
-            500.4,
-            382
+            605.2,
+            332
           ]
         ]
       }
     },
     {
       "open": "ruby-folder:app",
-      "width": 895,
+      "width": 1058,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 67.2,
+        "x": 30,
         "y": 134,
-        "width": 760,
+        "width": 998,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 81.2,
+        "x": 44,
         "y": 148,
         "width": 171.2,
         "height": 28,
-        "text": "folder app · 5 inside"
+        "text": "folder app · 6 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 270.7,
+          "x": 352.5,
           "y": 30,
           "width": 141,
           "height": 34
@@ -483,7 +500,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 445.7,
+          "x": 527.5,
           "y": 30,
           "width": 72,
           "height": 34
@@ -491,13 +508,13 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 551.7,
+          "x": 633.5,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M587.7 64C587.7 95 166.8 95 166.8 126L166.8 142L166.8 148",
+      "contains": "M669.5 64C669.5 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "js-folder:app/javascript",
@@ -505,7 +522,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 226.2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -516,7 +533,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 464.2,
+          "x": 546,
           "y": 202,
           "width": 204,
           "height": 96
@@ -527,7 +544,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 107.2,
+          "x": 70,
           "y": 352,
           "width": 204,
           "height": 96
@@ -538,7 +555,18 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 345.2,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "template-folder:app/views",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
           "y": 352,
           "width": 204,
           "height": 96
@@ -549,7 +577,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 583.2,
+          "x": 784,
           "y": 352,
           "width": 204,
           "height": 96
@@ -560,7 +588,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 30,
+          "x": 111.8,
           "y": 546,
           "width": 172,
           "height": 54
@@ -571,7 +599,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 236,
+          "x": 317.8,
           "y": 546,
           "width": 200.4,
           "height": 54
@@ -582,7 +610,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 470.4,
+          "x": 552.2,
           "y": 546,
           "width": 172,
           "height": 54
@@ -593,7 +621,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 676.4,
+          "x": 758.2,
           "y": 546,
           "width": 188,
           "height": 54
@@ -604,9 +632,9 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-folder:app/jobs",
           "removed": false,
-          "path": "M617.9 298C617.9 321.5 685.2 321.5 685.2 345",
+          "path": "M706.1 298C706.1 321.5 886 321.5 886 345",
           "arrow": {
-            "x": 685.2,
+            "x": 886,
             "y": 352,
             "direction": "down"
           }
@@ -615,9 +643,9 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M566.2 298C566.2 321.5 447.2 321.5 447.2 345",
+          "path": "M628.6 298C628.6 321.5 410 321.5 410 345",
           "arrow": {
-            "x": 447.2,
+            "x": 410,
             "y": 352,
             "direction": "down"
           }
@@ -626,9 +654,20 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-folder:app/services",
           "removed": false,
-          "path": "M514.5 298C514.5 321.5 209.2 321.5 209.2 345",
+          "path": "M589.9 298C589.9 321.5 172 321.5 172 345",
           "arrow": {
-            "x": 209.2,
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views",
+          "removed": false,
+          "path": "M667.4 298C667.4 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
             "y": 352,
             "direction": "down"
           }
@@ -637,9 +676,9 @@
           "from": "ruby-folder:app/jobs",
           "to": "service:s3",
           "removed": false,
-          "path": "M685.2 448L685.2 468L685.2 484C685.2 511.5 770.4 511.5 770.4 539",
+          "path": "M886 448L886 468L886 484C886 511.5 852.2 511.5 852.2 539",
           "arrow": {
-            "x": 770.4,
+            "x": 852.2,
             "y": 546,
             "direction": "down"
           }
@@ -648,9 +687,9 @@
           "from": "ruby-folder:app/models",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M408.4 448L408.4 468L408.4 484C408.4 511.5 336.2 511.5 336.2 539",
+          "path": "M371.2 448L371.2 468L371.2 484C371.2 511.5 418 511.5 418 539",
           "arrow": {
-            "x": 336.2,
+            "x": 418,
             "y": 546,
             "direction": "down"
           }
@@ -659,9 +698,9 @@
           "from": "ruby-folder:app/models",
           "to": "ruby-folder:lib",
           "removed": false,
-          "path": "M486 448L486 468L486 484C486 511.5 556.4 511.5 556.4 539",
+          "path": "M448.8 448L448.8 468L448.8 484C448.8 511.5 638.2 511.5 638.2 539",
           "arrow": {
-            "x": 556.4,
+            "x": 638.2,
             "y": 546,
             "direction": "down"
           }
@@ -670,9 +709,9 @@
           "from": "ruby-folder:app/services",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M311.2 400L338.2 400",
+          "path": "M274 400L301 400",
           "arrow": {
-            "x": 345.2,
+            "x": 308,
             "y": 400,
             "direction": "right"
           }
@@ -681,9 +720,9 @@
           "from": "ruby-folder:app/services",
           "to": "service:stripe",
           "removed": false,
-          "path": "M209.2 448L209.2 468L209.2 484C209.2 511.5 116 511.5 116 539",
+          "path": "M172 448L172 468L172 484C172 511.5 197.8 511.5 197.8 539",
           "arrow": {
-            "x": 116,
+            "x": 197.8,
             "y": 546,
             "direction": "down"
           }
@@ -692,18 +731,18 @@
     },
     {
       "open": "ruby-folder:app/controllers",
-      "width": 645,
+      "width": 851,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 61.2,
+        "x": 164.2,
         "y": 134,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 75.2,
+        "x": 178.2,
         "y": 148,
         "width": 221.6,
         "height": 28,
@@ -713,7 +752,7 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 64.8,
+          "x": 167.8,
           "y": 30,
           "width": 141,
           "height": 34
@@ -721,7 +760,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 239.8,
+          "x": 342.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -729,7 +768,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 345.8,
+          "x": 448.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -737,13 +776,13 @@
         {
           "name": "ruby-folder:app/controllers",
           "text": "controllers",
-          "x": 451.8,
+          "x": 554.8,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M515.7 64C515.7 95 186 95 186 126L186 142L186 148",
+      "contains": "M618.7 64C618.7 95 289 95 289 126L289 142L289 148",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
@@ -751,7 +790,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 101.2,
+          "x": 204.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -762,7 +801,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 339.2,
+          "x": 442.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -799,6 +838,17 @@
           "y": 396,
           "width": 172.4,
           "height": 54
+        },
+        {
+          "part": "template-folder:app/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 648.4,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -806,7 +856,7 @@
           "from": "ruby-file:app/controllers/orders_controller.rb",
           "to": "ruby-folder:app/jobs",
           "removed": false,
-          "path": "M389.5 298L389.5 318L389.5 334C389.5 361.5 116 361.5 116 389",
+          "path": "M486.1 298L486.1 318L486.1 334C486.1 361.5 116 361.5 116 389",
           "arrow": {
             "x": 116,
             "y": 396,
@@ -817,7 +867,7 @@
           "from": "ruby-file:app/controllers/orders_controller.rb",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M441.2 298L441.2 318L441.2 334C441.2 361.5 322 361.5 322 389",
+          "path": "M524.8 298L524.8 318L524.8 334C524.8 361.5 322 361.5 322 389",
           "arrow": {
             "x": 322,
             "y": 396,
@@ -828,9 +878,20 @@
           "from": "ruby-file:app/controllers/orders_controller.rb",
           "to": "ruby-folder:app/services",
           "removed": false,
-          "path": "M492.9 298L492.9 318L492.9 334C492.9 361.5 528.2 361.5 528.2 389",
+          "path": "M563.6 298L563.6 318L563.6 334C563.6 361.5 528.2 361.5 528.2 389",
           "arrow": {
             "x": 528.2,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/controllers/orders_controller.rb",
+          "to": "template-folder:app/views",
+          "removed": false,
+          "path": "M602.3 298L602.3 318L602.3 334C602.3 361.5 734.4 361.5 734.4 389",
+          "arrow": {
+            "x": 734.4,
             "y": 396,
             "direction": "down"
           }
@@ -1644,6 +1705,98 @@
           "path": "M206.5 172C206.5 203 256.1 203 256.1 234L256.1 250L256.1 248L256.1 292C256.1 297.5 206.5 297.5 206.5 303",
           "arrow": {
             "x": 206.5,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "template-folder:app/views",
+      "width": 528,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 93.4,
+        "y": 242,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 107.4,
+        "y": 256,
+        "width": 207.2,
+        "height": 28,
+        "text": "templates views · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-shop",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 205,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 311,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "template-folder:app/views",
+          "text": "views",
+          "x": 417,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M457.5 64C457.5 87 378.9 87 378.9 110L378.9 180C378.9 207 211 207 211 234L211 250L211 256",
+      "boxes": [
+        {
+          "part": "ruby-folder:app/controllers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 166.1,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "template-folder:app/views/orders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 162,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views/orders",
+          "removed": false,
+          "path": "M264 172C264 203 331.6 203 331.6 234L331.6 250L331.6 248L331.6 292C331.6 297.5 264 297.5 264 303",
+          "arrow": {
+            "x": 264,
             "y": 310,
             "direction": "down"
           }

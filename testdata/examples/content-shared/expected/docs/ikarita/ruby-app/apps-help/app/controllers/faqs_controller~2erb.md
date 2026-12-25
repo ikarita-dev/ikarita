@@ -26,14 +26,16 @@ x-ikarita-format: "1"
 
 ## Used by
 
-None.
+- [settings `apps/help/config`](../../config.md) · exact · 1 relation of a part inside · [`apps/help/config/routes.rb:2`](../../../../../../apps/help/config/routes.rb#L2)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  ruby_app__apps_help__config["settings config"]:::outside
   ruby_app__apps_help__app__controllers__faqs_Ucontroller_T2erb["Ruby file faqs_controller.rb"]:::this
   ruby_app__apps_help__app__models["Rails models models"]:::outside
+  ruby_app__apps_help__config --> ruby_app__apps_help__app__controllers__faqs_Ucontroller_T2erb
   ruby_app__apps_help__app__controllers__faqs_Ucontroller_T2erb -.-> ruby_app__apps_help__app__models
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

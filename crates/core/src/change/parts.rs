@@ -160,10 +160,20 @@ fn same_fields(old: &Part, new: &Part) -> bool {
         && old.label == new.label
         && old.outputs == new.outputs
         && old.tags == new.tags
-        && old.facts == new.facts
+        && facts(old) == facts(new)
         && texts(old.description.as_ref()) == texts(new.description.as_ref())
         && points(old) == points(new)
         && pages(old) == pages(new)
+}
+
+/// The facts of a part: the file that sets the engine of a data store has no
+/// line here.
+fn facts(part: &Part) -> Vec<(ikarita_model::FactName, String)> {
+    let value = |fact: &ikarita_model::Fact| fact.chooser().map(|place| place.path);
+    let facts = part.facts.iter();
+    facts
+        .map(|fact| (fact.name, value(fact).unwrap_or_else(|| fact.value.clone())))
+        .collect()
 }
 
 /// The entry points of a part with no place, sorted.

@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 > The shop: orders, payments and receipts for small sellers.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 None.
@@ -54,11 +52,12 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 0 related parts outside and 1 relation.
+This part has 3 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
   subgraph ruby_app___Aroot ["Rails app . · website"]
+    ruby_app___Aroot__config["settings config"]
     ruby_app___Aroot__app["folder app"]
     ruby_app___Aroot__lib["folder lib"]
   end
@@ -69,6 +68,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `config`](@root/config.md) · Settings: files `1 .rb`. · uses 0, used by 0
 - [folder `app`](@root/app.md) · No description yet. · uses 1, used by 0
 
 ### Row 2

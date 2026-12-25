@@ -1,0 +1,169 @@
+# The descriptions of the parts of this repository. Write them with: ikarita describe
+
+["config-folder:config"]
+text = "The settings of the app: the addresses, the database, the e-mails and the work at a fixed time."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:16+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:b18573fe257a4ebb"
+
+["js-folder:app/javascript"]
+text = "The small scripts of the pages: the search of the customers and the parts of a repair."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:15+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:dacf137609daa192"
+
+["js-folder:app/javascript/controllers"]
+text = "One Stimulus controller for each part of a page that reacts in the browser."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:16+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:ae9747499ba2157b"
+
+["route-file:config/routes.rb"]
+text = "Gives each address of the workshop to the controller that answers it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:16+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:13885f68bd00911a"
+
+["ruby-folder:app"]
+text = "All the code of the workshop: what answers a request, the data, the e-mails and the pages."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:11+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:bd60c25b96e6c61c"
+
+["ruby-folder:app/controllers"]
+text = "Answers each request of the staff: it finds the records, changes them and shows a page. Each page needs a signed-in mechanic, except the sign-in page."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:11+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:9a5a3bf6b0b43fae"
+
+["ruby-folder:app/helpers"]
+text = "Small functions that write money and dates in the same form on each page."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:14+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:ec52b4c3a378002d"
+
+["ruby-folder:app/jobs"]
+text = "The work that runs with no request, at a fixed time."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:14+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:785b56297f2ec31d"
+
+["ruby-folder:app/mailers"]
+text = "Writes the e-mails to the customers: the bike is ready, the invoice, and a reminder to collect the bike."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:15+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:16fb7e7f1ea5cb93"
+
+["ruby-folder:app/models"]
+text = "The data of the workshop and its rules: a customer brings a bike, a mechanic repairs it, and an invoice asks for the money."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:11+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:f7b8ebeacdf4b7e5"
+
+["ruby-folder:app/services"]
+text = "The work that needs an outside service. Today it is the payment of an invoice with Stripe."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:15+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:f66da75361aca26b"
+
+["static-folder:app/assets"]
+text = "The style of the pages."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:15+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:37ede3156a171061"
+
+["static-folder:public"]
+text = "The files that the web server sends as they are: the pages of an error and the icon."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:16+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:bb56d891b5e81051"
+
+["template-folder:app/views"]
+text = "The pages that the staff see, the parts that pages share, and the text of the e-mails."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:12+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:bdb1edf033cc9dfc"
+
+["template-folder:app/views/bikes"]
+text = "The pages of the bikes: the list, one bike with its repairs, and the form."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:12+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:f9a01c96d34199b8"
+
+["template-folder:app/views/customers"]
+text = "The pages of the customers: the search, one customer with the bikes, and the form."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:12+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:8e2437bfc6553659"
+
+["template-folder:app/views/invoice_mailer"]
+text = "The e-mail with the invoice of a repair."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:14+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:e05c43eab5ffa26b"
+
+["template-folder:app/views/invoices"]
+text = "The list of the invoices, and the page of one invoice with the button that starts the payment."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:24+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:295f8f1756b6091b"
+
+["template-folder:app/views/layouts"]
+text = "The frame around each page and around each e-mail."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:13+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:aa64a60655a1f5af"
+
+["template-folder:app/views/parts"]
+text = "The pages of the stock: the list of the parts and the form."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:13+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:f58c914113c606d8"
+
+["template-folder:app/views/repair_mailer"]
+text = "The e-mails that say that a bike is ready, and that it still waits."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:14+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:fad3528071e61f48"
+
+["template-folder:app/views/repairs"]
+text = "The pages of the repairs: the board of the open work, one repair, and its form."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:13+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:ba315b5681c2381d"
+
+["template-folder:app/views/sessions"]
+text = "The page where a mechanic signs in."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:13+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:5d334b4af0a8f537"
+
+["template-folder:app/views/shared"]
+text = "The pieces that more than one page shows, such as the errors of a form."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:13+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:b057932d5c1570ce"

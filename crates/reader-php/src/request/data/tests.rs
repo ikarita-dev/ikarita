@@ -3,6 +3,8 @@ use ikarita_model::{Facts, TableAccess};
 use crate::child::PhpFiles;
 use crate::{facts, run};
 
+mod models;
+
 const CAKE: &str = r#"{ "name": "shop/shop", "require": { "cakephp/cakephp": "^5.0" }, "autoload": { "psr-4": { "App\\": "src/" } } }"#;
 const LARAVEL: &str = r#"{ "name": "shop/shop", "require": { "laravel/framework": "^12.0" }, "autoload": { "psr-4": { "App\\": "app/" } } }"#;
 

@@ -12,8 +12,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 # The new crates of this version, after the crate that they need at the
-# same version, in the order of their dependencies. 0.1.0-alpha.30 adds
-# no crate (nor did 0.1.0-alpha.24 to 0.1.0-alpha.29), so the list is empty
+# same version, in the order of their dependencies. 0.1.0-alpha.32 adds
+# no crate (nor did 0.1.0-alpha.24 to 0.1.0-alpha.31), so the list is empty
 # and the job `crates` publishes all fifteen with Trusted Publishing. 0.1.0-alpha.23 listed "ikarita-model
 # ikarita-reader-python" here, 0.1.0-alpha.21 and 0.1.0-alpha.22 had an
 # empty list, 0.1.0-alpha.20 listed

@@ -1,0 +1,1248 @@
+{
+  "format": 9,
+  "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb, 1 .yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb",
+        "config/database.yml"
+      ]
+    },
+    {
+      "name": "config-folder:gems/members/config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:gems/members",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "activerecord in Gemfile"
+        },
+        {
+          "name": "package",
+          "value": "pg in Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "config/database.yml:2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "go-module:cli",
+      "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
+      "label": "cli",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Command cli prints the next concert.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Command cli prints the next concert.",
+          "place": {
+            "path": "cli/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:cli",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": ".",
+      "parent": "go-module:cli",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Command cli prints the next concert.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Command cli prints the next concert.",
+          "place": {
+            "path": "cli/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/main.go"
+      ]
+    },
+    {
+      "name": "js-app:site",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "website",
+      "label": "site",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "site/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "site/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "site/index.html",
+        "site/package.json"
+      ]
+    },
+    {
+      "name": "js-file:site/main.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "main.js",
+      "parent": "js-app:site",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "site/main.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "site/main.js"
+      ]
+    },
+    {
+      "name": "route-file:config/routes.rb",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.rb",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "3"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.rb"
+      ]
+    },
+    {
+      "name": "route-file:gems/members/config/routes.rb",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.rb",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:gems/members/config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/members/config/routes.rb"
+      ]
+    },
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [
+        {
+          "name": "module",
+          "value": "Choir"
+        }
+      ],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile"
+      ]
+    },
+    {
+      "name": "ruby-app:gems/members",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails engine",
+      "label": "members",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The pages of the members",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The pages of the members",
+          "place": {
+            "path": "gems/members/members.gemspec",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /members/*",
+          "pattern": "rails-mount",
+          "place": {
+            "path": "gems/members/lib/members/engine.rb",
+            "line": 3
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "gems/members/members.gemspec",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/members/members.gemspec"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/application_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/application_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/concerts_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "concerts_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "The concerts: the list and one concert.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The concerts: the list and one concert.",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 3
+          },
+          "page": "concerts/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /concerts",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 3
+          },
+          "page": "concerts/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /concerts/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 7
+          },
+          "page": "concerts/show.html.erb"
+        }
+      ],
+      "pages": [
+        {
+          "label": "concerts/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/concerts/index.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "concerts/show.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/concerts/show.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/concerts_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/concerts_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/application_record.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_record.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/application_record.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/concert.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "concert.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A concert of the choir, with its poster.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A concert of the choir, with its poster.",
+          "place": {
+            "path": "app/models/concert.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/concert.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/concert.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/singer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "singer.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A person who sings in the choir.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A person who sings in the choir.",
+          "place": {
+            "path": "app/models/singer.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/singer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/singer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "voices_controller.rb",
+      "parent": "ruby-folder:gems/members/app/controllers/members",
+      "outputs": [],
+      "description": {
+        "summary": "The voices of the choir.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The voices of the choir.",
+          "place": {
+            "path": "gems/members/app/controllers/members/voices_controller.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /voices",
+          "pattern": "rails-route",
+          "place": {
+            "path": "gems/members/app/controllers/members/voices_controller.rb",
+            "line": 4
+          },
+          "page": "members/voices/index.html.erb"
+        }
+      ],
+      "pages": [
+        {
+          "label": "members/voices/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "gems/members/app/views/members/voices/index.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "gems/members/app/controllers/members/voices_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/members/app/controllers/members/voices_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:gems/members/lib/members.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "members.rb",
+      "parent": "ruby-folder:gems/members/lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/lib/members.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/members/lib/members.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:gems/members/lib/members/engine.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "engine.rb",
+      "parent": "ruby-folder:gems/members/lib/members",
+      "outputs": [],
+      "description": {
+        "summary": "The pages of the members, for the app that mounts them.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The pages of the members, for the app that mounts them.",
+          "place": {
+            "path": "gems/members/lib/members/engine.rb",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/lib/members/engine.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/members/lib/members/engine.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "stations": [
+        "answer"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "stations": [
+        "data"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/members/app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:gems/members",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/app/controllers/members/voices_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/members/app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "stations": [
+        "answer"
+      ],
+      "parent": "ruby-folder:gems/members/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/app/controllers/members/voices_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/members/app/controllers/members",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "members",
+      "parent": "ruby-folder:gems/members/app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/app/controllers/members/voices_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/members/lib",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "ruby-app:gems/members",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/lib/members.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:gems/members/lib/members",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "members",
+      "parent": "ruby-folder:gems/members/lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/lib/members/engine.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:app/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "stations": [
+        "page"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .erb"
+        },
+        {
+          "name": "folders",
+          "value": "concerts"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/concerts/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:app/views/concerts",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "concerts",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/concerts/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/concerts/index.html.erb",
+        "app/views/concerts/show.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:gems/members/app/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "stations": [
+        "page"
+      ],
+      "parent": "ruby-folder:gems/members/app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        },
+        {
+          "name": "folders",
+          "value": "members"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/app/views/members/voices/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:gems/members/app/views/members",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "members",
+      "parent": "template-folder:gems/members/app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        },
+        {
+          "name": "folders",
+          "value": "voices"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/app/views/members/voices/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:gems/members/app/views/members/voices",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "voices",
+      "parent": "template-folder:gems/members/app/views/members",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "gems/members/app/views/members/voices/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "gems/members/app/views/members/voices/index.html.erb"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/concerts_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 3
+          },
+          "name": "GET /concerts"
+        }
+      ]
+    },
+    {
+      "from": "route-file:gems/members/config/routes.rb",
+      "to": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "gems/members/config/routes.rb",
+            "line": 2
+          },
+          "name": "GET /voices"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 4
+          },
+          "name": "pg"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "ruby-app:gems/members",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "Gemfile",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/concerts_controller.rb",
+      "to": "ruby-file:app/models/concert.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 4
+          },
+          "name": "Concert"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/concerts_controller.rb",
+      "to": "template-folder:app/views/concerts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 3
+          },
+          "name": "concerts/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/application_record.rb",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/models/application_record.rb",
+            "line": 1
+          },
+          "name": "activerecord"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+      "to": "template-folder:gems/members/app/views/members/voices",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "gems/members/app/controllers/members/voices_controller.rb",
+            "line": 4
+          },
+          "name": "members/voices/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:gems/members/lib/members.rb",
+      "to": "ruby-file:gems/members/lib/members/engine.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "gems/members/lib/members.rb",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:gems/members/lib/members/engine.rb",
+      "to": "ruby-file:gems/members/lib/members.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "gems/members/lib/members/engine.rb",
+            "line": 4
+          },
+          "name": "Members"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "scripts",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

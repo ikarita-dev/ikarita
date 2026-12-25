@@ -40,9 +40,9 @@ function filesSection(part, world) {
   });
 }
 
-// The file that sets the engine of a data store, or undefined.
+// The file that sets the engine of a data store with no line, or undefined.
 function chooser(part) {
-  return (part.facts.find((fact) => fact.name === 'schema' || fact.name === 'default-of') || {}).value;
+  return part.facts.find((fact) => fact.name === 'schema' || fact.name === 'default-of')?.value.replace(/:\d+$/, '');
 }
 
 const nearestApp = (part, parts) => [part, ...partsAbove(part, parts)].find((up) => up.role === 'app');

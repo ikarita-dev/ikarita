@@ -41,7 +41,10 @@ pub fn package(fact: &PackageFact) -> String {
         fact.variants.join(","),
         fact.schema
             .as_ref()
-            .map_or_else(String::new, |s| format!(" schema {s}")),
+            .map_or_else(String::new, |s| match s.line {
+                Some(line) => format!(" schema {}:{line}", s.path),
+                None => format!(" schema {}", s.path),
+            }),
     )
 }
 

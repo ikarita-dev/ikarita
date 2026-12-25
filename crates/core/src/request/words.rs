@@ -18,6 +18,20 @@ pub(super) struct Taken<'a> {
 }
 
 impl Taken<'_> {
+    /// No other line is so near that a person can read the word for it.
+    fn is_alone(&self, rect: &Rect, own: &[(i32, i32)], away: i32) -> bool {
+        let wide = Rect {
+            x: rect.x - away,
+            y: rect.y - away,
+            width: rect.width + 2 * away,
+            height: rect.height + 2 * away,
+        };
+        let others = self.routes.iter().filter(|route| route.as_slice() != own);
+        !others
+            .flat_map(|route| route.windows(2))
+            .any(|pair| wide.is_crossed(pair[0], pair[1]))
+    }
+
     fn is_free(&self, rect: &Rect, borders: bool) -> bool {
         let crossed = |route: &Vec<(i32, i32)>| {
             route
@@ -55,7 +69,7 @@ pub(super) fn place(word: &str, route: &[(i32, i32)], taken: &Taken) -> Option<R
         route.windows(2).map(|pair| (pair[0], pair[1])).collect();
     // The longest segment first; a stable sort keeps the order of the route.
     segments.sort_by_key(|(a, b)| std::cmp::Reverse((a.0 - b.0).abs() + (a.1 - b.1).abs()));
-    for borders in [true, false] {
+    for (borders, alone) in [(true, 2 * GRID), (true, GRID), (true, 0), (false, 0)] {
         for &(a, b) in &segments {
             let middle = ((a.0 + b.0) / 2, (a.1 + b.1) / 2);
             let half = ((a.0 - b.0).abs() + (a.1 - b.1).abs()) / 2;
@@ -76,7 +90,7 @@ pub(super) fn place(word: &str, route: &[(i32, i32)], taken: &Taken) -> Option<R
                             width,
                             height: HEIGHT,
                         };
-                        if taken.is_free(&rect, borders) {
+                        if taken.is_free(&rect, borders) && taken.is_alone(&rect, route, alone) {
                             return Some(rect);
                         }
                     }

@@ -169,7 +169,7 @@ the code does not name, and the lines of each function.
 
 # The data
 
-The snapshot is version 16 (D850, D900). Its key `ways` has one row for each file:
+The snapshot is version 17 (D850, D900). Its key `ways` has one row for each file:
 
 ```text
 [path, [[line, routes]], [[name, line, routes, uses]], [first, joined]]

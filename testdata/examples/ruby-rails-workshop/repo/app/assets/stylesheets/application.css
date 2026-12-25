@@ -1,0 +1,35 @@
+:root {
+  --ink: #1d2320;
+  --line: #d6dcd8;
+  --accent: #0f6b4f;
+}
+
+body {
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1rem;
+}
+
+nav {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.notice {
+  color: var(--accent);
+}

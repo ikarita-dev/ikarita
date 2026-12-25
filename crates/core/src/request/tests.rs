@@ -10,9 +10,12 @@ use crate::tests::name;
 
 use super::Look;
 
+mod alone;
 mod changed;
 mod maps;
+mod rails;
 mod tops;
+mod words;
 
 use maps::{cake, laravel};
 

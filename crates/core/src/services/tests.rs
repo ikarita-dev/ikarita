@@ -175,7 +175,7 @@ fn a_database_has_its_feature_and_its_schema_in_its_facts() {
     );
     prisma.variants = vec!["postgresql".to_owned()];
     prisma.version = None;
-    prisma.schema = Some("web/prisma/schema.prisma".to_owned());
+    prisma.schema = Some(Place::file("web/prisma/schema.prisma"));
     let all = [
         reader(ReaderId::Js, vec![prisma], Vec::new()),
         reader(ReaderId::Rust, vec![sqlx], Vec::new()),

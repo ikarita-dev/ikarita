@@ -155,11 +155,29 @@ function snapshotThirteen() {
 
 // A snapshot of version 14 with map data of format 9 (D850), as a share of
 // 0.1.0-alpha.29 holds it: the live map of example-shop that
-// 0.1.0-alpha.29 made for its site, kept as it was. The next version writes
+// 0.1.0-alpha.29 made for its site, kept as it was. 0.1.0-alpha.30 writes
 // a snapshot 15 (D849), so its view refuses this snapshot, and the view of
 // 0.1.0-alpha.29 opens it.
 function snapshotFourteen() {
   return keptSnapshot('snapshot-14.json');
+}
+
+// A snapshot of version 15 with map data of format 9 (D849), as a share of
+// 0.1.0-alpha.30 holds it: the live map of example-shop that
+// 0.1.0-alpha.30 made for its site, kept as it was. 0.1.0-alpha.31 writes
+// a snapshot 16 (D897), so its view refuses this snapshot, and the view of
+// 0.1.0-alpha.30 opens it.
+function snapshotFifteen() {
+  return keptSnapshot('snapshot-15.json');
+}
+
+// A snapshot of version 16 with map data of format 9 (D897), as a share of
+// 0.1.0-alpha.31 holds it: the live map of example-shop that
+// 0.1.0-alpha.31 made for its site, kept as it was. 0.1.0-alpha.32 writes
+// a snapshot 17 (D900), so its view refuses this snapshot, and the view of
+// 0.1.0-alpha.31 opens it.
+function snapshotSixteen() {
+  return keptSnapshot('snapshot-16.json');
 }
 
 function keptSnapshot(file) {
@@ -176,7 +194,8 @@ function keptSnapshot(file) {
 // 0.1.0-alpha.15, 0.1.0-alpha.16 and 0.1.0-alpha.17, a snapshot 8 in
 // 0.1.0-alpha.18, a snapshot 9 in 0.1.0-alpha.19, a snapshot 10 in
 // 0.1.0-alpha.20 to 0.1.0-alpha.26, a snapshot 12 in 0.1.0-alpha.27, a
-// snapshot 13 in 0.1.0-alpha.28, and a snapshot 14 in 0.1.0-alpha.29. A release that adds a view to
+// snapshot 13 in 0.1.0-alpha.28, a snapshot 14 in 0.1.0-alpha.29, a
+// snapshot 15 in 0.1.0-alpha.30, and a snapshot 16 in 0.1.0-alpha.31. A release that adds a view to
 // share-service/assets/v/ adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
@@ -207,6 +226,8 @@ const OLDER_FORMS = {
   '0.1.0-alpha.27': 'older-twelve',
   '0.1.0-alpha.28': 'older-thirteen',
   '0.1.0-alpha.29': 'older-fourteen',
+  '0.1.0-alpha.30': 'older-fifteen',
+  '0.1.0-alpha.31': 'older-sixteen',
 };
 
 function olderForm(version) {
@@ -223,4 +244,4 @@ function hasVersionLine(version) {
   return !NO_VERSION_LINE.has(version);
 }
 
-module.exports = { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, snapshotTwelve, snapshotThirteen, snapshotFourteen, olderForm, hasVersionLine };
+module.exports = { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, snapshotTwelve, snapshotThirteen, snapshotFourteen, snapshotFifteen, snapshotSixteen, olderForm, hasVersionLine };

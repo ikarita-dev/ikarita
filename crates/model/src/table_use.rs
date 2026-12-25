@@ -29,6 +29,14 @@ pub struct FunctionLines {
     pub last: u32,
 }
 
+/// The table of a model of a framework (33f): the class of this file has the
+/// rows of the table. It does not say that a request uses the table.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ModelTable {
+    pub path: String,
+    pub table: String,
+}
+
 /// One table that a function can read or write.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct TableFact {

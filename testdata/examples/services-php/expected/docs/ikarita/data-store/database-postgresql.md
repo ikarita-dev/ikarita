@@ -26,7 +26,7 @@ x-ikarita-format: "1"
 
 - Package: `ext-pgsql in plain/db.php`
 - Package: `laravel/framework in chosen/composer.json`
-- engine by default (the environment can change it): [`chosen/.env.example`](../../../chosen/.env.example)
+- engine by default (the environment can change it): [`chosen/.env.example:2`](../../../chosen/.env.example#L2)
 - Variable with its name: `DATABASE_URL`
 
 ## Not known from the code

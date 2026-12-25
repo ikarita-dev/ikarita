@@ -286,3 +286,36 @@ fn a_slow_request_is_closed_and_a_real_one_is_answered() {
     assert!(start.elapsed() < Duration::from_secs(15));
     thread.join().expect("the server");
 }
+
+/// 29c, "Save": each load of the page asks if git ignores a description
+/// file. The opening of the repository there made a person wait up to half
+/// a second for the page, because it lists each file.
+#[cfg(unix)]
+#[test]
+fn a_load_of_the_page_makes_one_call_of_git() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let root = folder("one-call");
+    let bin = root.join("bin");
+    let calls = root.join("calls.txt");
+    std::fs::create_dir(&bin).expect("folder");
+    // Exit code 1 of `git check-ignore`: git ignores no path of the list.
+    std::fs::write(
+        bin.join("git"),
+        format!("#!/bin/sh\necho \"$*\" >> '{}'\nexit 1\n", calls.display()),
+    )
+    .expect("the fake git");
+    std::fs::set_permissions(bin.join("git"), std::fs::Permissions::from_mode(0o755))
+        .expect("executable");
+    let map = include_str!("../../testdata/examples/ruby-rails-esbuild/expected/map.json");
+    let map = ikarita_model::Map::from_json(map).expect("a map");
+    let env = vec![("PATH".into(), bin.into_os_string())];
+    let files = super::describe::Editor::new(root.clone(), env)
+        .files(&map)
+        .expect("the description files");
+    assert!(!files.is_empty());
+    let calls = std::fs::read_to_string(calls).expect("the calls");
+    assert_eq!(calls.lines().count(), 1, "{calls}");
+    assert!(calls.contains("check-ignore"), "{calls}");
+    let _ = std::fs::remove_dir_all(&root);
+}

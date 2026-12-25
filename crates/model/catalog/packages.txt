@@ -10,7 +10,8 @@
 # provider. The lib is the name of the library of a crate in the code, when
 # it is not the package name with `-` changed to `_`; for a gem, it is the
 # constant that the code names (`Aws::S3`), and each gem has one. The
-# variant of `activerecord` is an adapter of `config/database.yml`. For a
+# variant of `activerecord` is an adapter of `config/database.yml`; the one of
+# `actionmailer` is a `delivery_method` of the app. For a
 # package of Packagist, the lib is its namespace (`Aws\S3`); an extension of
 # PHP (`ext-pdo_mysql`) is a package too, and can have no lib. The variant
 # is a service of AWS, or an engine of a framework (`mysql`, `pgsql`). For a
@@ -499,6 +500,16 @@ pypi        | wandb                                           | -             | 
 pypi        | weaviate-client                                 | -             | weaviate | weaviate
 pypi        | workos                                          | -             | workos | workos
 rubygems    | ably                                            | -             | Ably | ably
+rubygems    | actionmailer                                    | mailgun       | ActionMailer::Base | mailgun
+rubygems    | actionmailer                                    | mailjet       | ActionMailer::Base | mailjet
+rubygems    | actionmailer                                    | mailjet_api   | ActionMailer::Base | mailjet
+rubygems    | actionmailer                                    | postmark      | ActionMailer::Base | postmark
+rubygems    | actionmailer                                    | resend        | ActionMailer::Base | resend
+rubygems    | actionmailer                                    | sendgrid_actionmailer | ActionMailer::Base | sendgrid
+rubygems    | actionmailer                                    | ses           | ActionMailer::Base | amazon-ses
+rubygems    | actionmailer                                    | ses_v2        | ActionMailer::Base | amazon-ses
+rubygems    | actionmailer                                    | sesv2         | ActionMailer::Base | amazon-ses
+rubygems    | actionmailer                                    | smtp          | ActionMailer::Base | smtp
 rubygems    | activerecord                                    | mysql2        | ActiveRecord::Base | mysql
 rubygems    | activerecord                                    | postgis       | ActiveRecord::Base | postgresql
 rubygems    | activerecord                                    | postgresql    | ActiveRecord::Base | postgresql
@@ -508,17 +519,21 @@ rubygems    | activerecord                                    | trilogy       | 
 rubygems    | activerecord                                    | -             | ActiveRecord::Base | -
 rubygems    | algolia                                         | -             | Algolia | algolia
 rubygems    | anthropic                                       | -             | Anthropic | anthropic
+rubygems    | aws-actionmailer-ses                            | -             | Aws::ActionMailer::SES | amazon-ses
 rubygems    | aws-sdk-s3                                      | -             | Aws::S3 | s3
 rubygems    | aws-sdk-ses                                     | -             | Aws::SES | amazon-ses
 rubygems    | aws-sdk-sesv2                                   | -             | Aws::SESV2 | amazon-ses
 rubygems    | aws-sdk-sqs                                     | -             | Aws::SQS | amazon-sqs
 rubygems    | azure-storage-blob                              | -             | Azure::Storage::Blob | azure-blob-storage
+rubygems    | brevo                                           | -             | Brevo | brevo
 rubygems    | bugsnag                                         | -             | Bugsnag | bugsnag
 rubygems    | bunny                                           | -             | Bunny | rabbitmq
 rubygems    | cloudinary                                      | -             | Cloudinary | cloudinary
 rubygems    | elasticsearch                                   | -             | Elasticsearch | elasticsearch
 rubygems    | google-cloud-storage                            | -             | Google::Cloud::Storage | google-cloud-storage
 rubygems    | mailgun-ruby                                    | -             | Mailgun | mailgun
+rubygems    | mailgun_rails                                   | -             | Mailgun | mailgun
+rubygems    | mailjet                                         | -             | Mailjet | mailjet
 rubygems    | meilisearch                                     | -             | Meilisearch | meilisearch
 rubygems    | mixpanel-ruby                                   | -             | Mixpanel | mixpanel
 rubygems    | mongo                                           | -             | Mongo | mongodb
@@ -532,6 +547,7 @@ rubygems    | openai                                          | -             | 
 rubygems    | pg                                              | -             | PG | postgresql
 rubygems    | posthog-ruby                                    | -             | PostHog | posthog
 rubygems    | postmark                                        | -             | Postmark | postmark
+rubygems    | postmark-rails                                  | -             | PostmarkRails | postmark
 rubygems    | pusher                                          | -             | Pusher | pusher
 rubygems    | rdkafka                                         | -             | Rdkafka | kafka
 rubygems    | redis                                           | -             | Redis | redis
@@ -539,6 +555,7 @@ rubygems    | resend                                          | -             | 
 rubygems    | rollbar                                         | -             | Rollbar | rollbar
 rubygems    | ruby-kafka                                      | -             | Kafka | kafka
 rubygems    | ruby-openai                                     | -             | OpenAI | openai
+rubygems    | sendgrid-actionmailer                           | -             | SendGridActionMailer | sendgrid
 rubygems    | sendgrid-ruby                                   | -             | SendGrid | sendgrid
 rubygems    | sentry-rails                                    | -             | Sentry | sentry
 rubygems    | sentry-ruby                                     | -             | Sentry | sentry

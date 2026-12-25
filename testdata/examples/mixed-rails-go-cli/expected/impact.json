@@ -135,6 +135,11 @@
     "open": "ruby-app:.",
     "selected": [
       {
+        "part": "config-folder:config",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "ruby-app:.",
         "boxes": [],
         "lines": []

@@ -376,38 +376,13 @@
     ]
   },
   {
-    "open": "js-folder:app/views",
-    "selected": [
-      {
-        "part": "js-folder:app/views",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "js-folder:app/views/pwa",
-        "boxes": [],
-        "lines": []
-      }
-    ]
-  },
-  {
-    "open": "js-folder:app/views/pwa",
-    "selected": [
-      {
-        "part": "js-file:app/views/pwa/service-worker.js",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "js-folder:app/views/pwa",
-        "boxes": [],
-        "lines": []
-      }
-    ]
-  },
-  {
     "open": "ruby-app:.",
     "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [],
+        "lines": []
+      },
       {
         "part": "ruby-app:.",
         "boxes": [
@@ -524,11 +499,6 @@
             "mark": "uses-direct"
           }
         ]
-      },
-      {
-        "part": "js-folder:app/views",
-        "boxes": [],
-        "lines": []
       },
       {
         "part": "ruby-folder:app",
@@ -659,6 +629,11 @@
             "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "template-folder:app/views",
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -827,6 +802,36 @@
             "mark": "used-by-indirect"
           }
         ]
+      }
+    ]
+  },
+  {
+    "open": "template-folder:app/views",
+    "selected": [
+      {
+        "part": "template-folder:app/views",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "template-folder:app/views/pwa",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "template-folder:app/views/pwa",
+    "selected": [
+      {
+        "part": "js-file:app/views/pwa/service-worker.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "template-folder:app/views/pwa",
+        "boxes": [],
+        "lines": []
       }
     ]
   }

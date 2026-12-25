@@ -56,10 +56,12 @@ pub(crate) fn nest(all: &mut [ReaderFacts]) {
             }
             let path = part.name.key();
             let own = part.parent.as_ref();
+            // A program in the folder of the App (D440) holds only its own.
+            let of_app = own.and_then(|own| folder(parts.get(own)?));
             let up = parts
                 .values()
                 .filter(|up| up.name != part.name && up.role == Role::Inside)
-                .filter(|up| app_of(&parts, up) == own)
+                .filter(|up| app_of(&parts, up) == own && folder(up) != of_app)
                 .filter_map(|up| Some((below(folder(up)?, path)?, &up.name)))
                 .min_by_key(|(rest, name)| (rest.len(), *name));
             if let Some((rest, up)) = up {
@@ -76,8 +78,8 @@ pub(crate) fn nest(all: &mut [ReaderFacts]) {
     }
 }
 
-/// The lines to the pages that another reader has, and the station of their
-/// folder.
+/// The lines to the pages and the scripts that another reader has, and the
+/// station of their folder.
 pub(crate) fn shown(all: &mut [ReaderFacts]) -> Vec<Use> {
     let facts: Vec<_> = all
         .iter_mut()
@@ -90,11 +92,15 @@ pub(crate) fn shown(all: &mut [ReaderFacts]) -> Vec<Use> {
             let Some(own) = folder(part).map(str::to_owned) else {
                 continue;
             };
-            if own == fact.root && !part.stations.contains(&Station::Page) {
-                part.stations.push(Station::Page);
+            let station = match fact.fact {
+                FactKind::LoadsScript => Station::Browser,
+                _ => Station::Page,
+            };
+            if own == fact.root && !part.stations.contains(&station) {
+                part.stations.push(station);
                 part.stations.sort_unstable();
             }
-            // Only a folder of the pages, not the App.
+            // Only a folder of these files, not the App.
             let in_root = own == fact.root || below(&fact.root, &own).is_some();
             if in_root
                 && let Some(rest) = below(&own, &fact.path)
@@ -108,7 +114,7 @@ pub(crate) fn shown(all: &mut [ReaderFacts]) -> Vec<Use> {
         uses.extend(deepest.map(|(_, to)| Use {
             from: fact.from,
             to,
-            fact: FactKind::ShowsPage,
+            fact: fact.fact,
             place: fact.place,
             name: Some(fact.name),
         }));

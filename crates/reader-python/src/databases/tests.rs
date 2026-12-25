@@ -11,7 +11,7 @@ fn engine_of(files: &[(&str, &str)]) -> (Vec<String>, Option<String>, Option<u32
     let engine = engine(&repo, &run, 0, &kept, &code).expect("an engine");
     (
         engine.variants,
-        engine.file,
+        engine.file.map(|place| place.path),
         engine.default.and_then(|place| place.line),
     )
 }

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T20:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,13 +14,14 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.29` (2026-12-25, run 51747034206), tag
-  `v0.1.0-alpha.29` on `9c49a5e5`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.31` (2026-12-26, run 51810857086), tag
+  `v0.1.0-alpha.31` on `806d79dc`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.30` on `release/0.1.0-alpha.30`: the
-  path of a request and the addresses to check for Rust and Go (I6), and the
-  addresses on the card of an App that follow their way
-  (`feat/find-the-way`).
+- **Prepared, not published:** `0.1.0-alpha.32` on `release/0.1.0-alpha.32`: the
+  way of one address for Rust with Axum (I4), the first picture when several Apps
+  answer, a faster first picture, and the words about an LLM (I11).
+- **In work:** Next.js with the new home page (I9), and where and why a change was
+  made (I10).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -28,13 +29,12 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.30` (with
-  `feat/rust-request` and `feat/go-request`, I6 of the
-  [initiatives](/initiatives.md)), `feat/find-the-way`, and for the releases
-  after it `feat/rails-request`, `fix/ruby-bare-ampersand`,
-  `feat/follow-rust` and `feat/next-request`, and the branches of the audit
-  (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.29`, for example
+- **Branches with work on them:** `release/0.1.0-alpha.32` (with
+  `feat/follow-rust`, `fix/first-picture-page` and `docs/no-llm`), and for the
+  releases after it `feat/home-page` (with `feat/next-request` and
+  `feat/next-addresses`), `feat/change-reasons` and `feat/rails-addresses`, and
+  the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.31`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -51,7 +51,21 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.30`** (prepared, not published): the path of a request and the
+- **`0.1.0-alpha.32`** (prepared, not published): the way of one address for Rust
+  with Axum ([35b](/spec/35b-follow-one-address-rust.md), D900 to D905); the App in
+  the root folder is the first picture when it answers most of the addresses (D909);
+  the first picture of the page shows sooner (12g). The style and the script have at
+  most 209 000 bytes (D906). Map data format 9, snapshot 17. No new crate. The owner
+  has not confirmed the decisions of the lead.
+- **`0.1.0-alpha.31`** (run 51810857086): the path of a request for Rails
+  ([33f](/spec/33f-request-map-rails.md)); the names of the tables and the words of
+  the services for CakePHP and Laravel (D894); the line of the file that chooses a
+  database (D896); two forms of new Ruby (D895); the page of the local server
+  comes sooner (29c); a box for each service and store of the App (D898), and the
+  first picture of an App with its own engine (D899); only changed files give
+  addresses to check (D924). Map data format 9, snapshot 16.
+  No new crate. The owner has not confirmed the decisions of the lead, but D888.
+- **`0.1.0-alpha.30`** (run 51802895703): the path of a request and the
   addresses to check for Rust with Axum ([33c](/spec/33c-request-map-rust.md)) and
   for Go with net/http, chi, Gin, Echo and gorilla/mux
   ([33e](/spec/33e-request-map-go.md)); each address on a card follows its way,
@@ -130,7 +144,7 @@ and the newest entries of the [log](/log.md).
   ([29a](/spec/29a-description-file.md) to
   [29c](/spec/29c-description-file-page.md)).
 
-The map data is format 9 (D770) and the snapshot is version 15 (D849). A share of
+The map data is format 9 (D770) and the snapshot is version 17 (D900). A share of
 an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
@@ -147,10 +161,10 @@ app and what a person does not need to understand it.
 
 The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
-1. **The way of one address for Rust, then Go** (I4 of the
-   [initiatives](/initiatives.md)), after `0.1.0-alpha.30`.
+1. **The way of one address for Go** (I4 of the
+   [initiatives](/initiatives.md)); Rust has it in `0.1.0-alpha.32`.
 2. **The other frameworks** ([33b](/spec/33b-request-map-work.md), "The
-   releases"): Rails, Django, Symfony, FastAPI and Flask, then Next.js, Astro,
+   releases"): Django, Symfony, FastAPI and Flask, then Next.js, Astro,
    SvelteKit and Nuxt.
 3. **A command `ikarita uninstall`** (section 4). It needs a spec first.
 
@@ -170,8 +184,8 @@ The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
   repositories), #20 (polish the grid of dots; it waits for the end of the
   holidays).
 - **Sizes:** the data and the HTML of the page `example-fleet` are 283 928 of
-  285 000 bytes. The page script and style in mode `local` are 169 626 of
-  192 000 bytes, with no comments (D785). The page of one very large app is 11.8 MB.
+  285 000 bytes. The page script and style in mode `local` are 196 359 of
+  200 000 bytes, with no comments (D785, D880). The page of one very large app is 11.8 MB.
 - **An idea, not built:** a speed test that compares 500 and 1 000 files on one
   machine, so that it finds a slower tool and not a slower machine.
 - **A share of the button `Share`** has no list: when its message is closed, a

@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 > The help desk of the shop.
 
-Not on the map: 2 configuration files.
-
 ## Entry points and pages
 
 - REST `GET /faqs` · [Ruby file `apps/help/app/controllers/faqs_controller.rb`](apps-help/app/controllers/faqs_controller~2erb.md) · [`apps/help/app/controllers/faqs_controller.rb:3`](../../../apps/help/app/controllers/faqs_controller.rb#L3)
@@ -45,14 +43,16 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
   data_store__content_folder_content[("content folder content")]:::outside
   subgraph ruby_app__apps_help ["Rails app apps/help · website"]
+    ruby_app__apps_help__config["settings config"]
     ruby_app__apps_help__app["folder app"]
   end
+  ruby_app__apps_help__config --> ruby_app__apps_help__app
   ruby_app__apps_help__app -.-> data_store__content_folder_content
   classDef outside stroke-dasharray:4 3
 ```
@@ -61,4 +61,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `apps/help/app`](apps-help/app.md) · No description yet. · uses 1, used by 0
+- [settings `apps/help/config`](apps-help/config.md) · Settings: files `1 .rb`. · uses 1, used by 0
+
+### Row 2
+
+- [folder `apps/help/app`](apps-help/app.md) · No description yet. · uses 1, used by 1

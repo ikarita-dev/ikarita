@@ -12,11 +12,9 @@
 
 const { test, expect } = require('@playwright/test');
 const { pages, fileUrl } = require('../support/page');
+const { LIMIT, firstPicture, median, listed, newLoads } = require('../support/speed');
 
 const RUNS = 5;
-
-// The most time of the first picture, in ms (D339).
-const LIMIT = 300;
 
 // How many times slower the CPU runs. Another rate stands for another
 // machine: the result must be the same (`SPEED_TEST_CPU=8`).
@@ -31,55 +29,11 @@ const REFERENCE = 260;
 // The runs of each page that the test compares.
 const COMPARED = 9;
 
-const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
-
 test.skip(({ browserName }) => browserName !== 'chromium', 'The speed is measured with Chromium (12g).');
-
-// The page draws in its main script, at the end of the body, so before
-// the event DOMContentLoaded; the measure starts when the file is read
-// (`responseEnd` of the navigation) and ends at the first frame after the
-// first SVG of the level is in the page. `extra` keeps the page at work for
-// that part of the time that it took until then.
-function watchFirstPicture(extra) {
-  new MutationObserver((records, observer) => {
-    const map = document.getElementById('map');
-    if (map && map.querySelector('.box')) {
-      observer.disconnect();
-      const drawn = performance.now();
-      const end = drawn + extra * (drawn - performance.getEntriesByType('navigation')[0].responseEnd);
-      while (performance.now() < end);
-      requestAnimationFrame(() => { window.__drawn = performance.now(); });
-    }
-  }).observe(document, { childList: true, subtree: true });
-}
-
-// The time of the first picture of a file in a new page, so each run is a
-// new page load (a second `goto` to the same address only moves to its
-// `#`). With `slower`, Chromium runs the CPU that many times slower (CDP).
-// With `extra`, the page works that part of its own time longer.
-async function firstPicture(context, file, { slower, extra } = {}) {
-  const page = await context.newPage();
-  await page.addInitScript(watchFirstPicture, extra || 0);
-  if (slower) {
-    const cdp = await context.newCDPSession(page);
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: slower });
-  }
-  await page.goto(`${fileUrl(file)}#`);
-  await page.waitForFunction(() => window.__drawn !== undefined);
-  const [time, origin] = await page.evaluate(() => [
-    window.__drawn - performance.getEntriesByType('navigation')[0].responseEnd,
-    performance.timeOrigin,
-  ]);
-  await page.close();
-  return { time, origin };
-}
-
-const newLoads = (runs) => expect(new Set(runs.map((run) => run.origin)).size, 'each run is a new page load').toBe(runs.length);
-const listed = (times) => times.map((time) => time.toFixed(1)).join(', ');
 
 test('the first picture of example-fleet shows in less than 300 ms', async ({ context }) => {
   const runs = [];
-  for (let run = 0; run < RUNS; run += 1) runs.push(await firstPicture(context, pages().fleet));
+  for (let run = 0; run < RUNS; run += 1) runs.push(await firstPicture(context, `${fileUrl(pages().fleet)}#`));
   newLoads(runs);
   const times = runs.map((run) => run.time);
   console.log(`first picture: median ${median(times).toFixed(1)} ms of ${listed(times)}`);
@@ -103,7 +57,7 @@ test(`the first picture of example-fleet shows in less than 300 ms with the CPU 
   for (let run = 0; run < COMPARED; run += 1) {
     for (let at = 0; at < kinds.length; at += 1) {
       const [kind, file, how] = kinds[(run + at) % kinds.length];
-      runs[kind].push(await firstPicture(context, file, { slower: SLOWER, ...how }));
+      runs[kind].push(await firstPicture(context, `${fileUrl(file)}#`, { slower: SLOWER, ...how }));
     }
   }
   newLoads(Object.values(runs).flat());

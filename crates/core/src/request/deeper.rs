@@ -4,7 +4,7 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{FactKind, Map, Part, Role, StableName};
+use ikarita_model::{FactKind, Map, Part, Role, StableName, Station};
 
 use crate::levels::{Level, LevelPicture};
 use crate::places::{LevelPlaces, places};
@@ -25,6 +25,21 @@ pub(crate) fn app_of<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
         part = find(map, part.parent.as_ref()?)?;
     }
     None
+}
+
+/// The Apps with a way in and with the code that answers.
+pub(crate) fn apps_that_answer(map: &Map) -> Vec<&StableName> {
+    let with = |station: Station| -> BTreeSet<&StableName> {
+        let own = map.parts.iter();
+        own.filter(|part| part.stations.contains(&station))
+            .filter_map(|part| Some(&app_of(map, &part.name)?.name))
+            .collect()
+    };
+    let answers = with(Station::Answer);
+    with(Station::WayIn)
+        .into_iter()
+        .filter(|app| answers.contains(app))
+        .collect()
 }
 
 /// The Apps with a station.

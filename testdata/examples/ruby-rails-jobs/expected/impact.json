@@ -403,6 +403,59 @@
     ]
   },
   {
+    "open": "config-folder:config",
+    "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "open": "js-folder:app/javascript",
     "selected": [
       {
@@ -745,18 +798,57 @@
     "open": "ruby-app:.",
     "selected": [
       {
-        "part": "recurring-task:water_plants",
+        "part": "config-folder:config",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/javascript",
         "boxes": [
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-folder:app/controllers",
             "mark": "uses-direct"
           },
           {
-            "part": "service:openai",
+            "part": "ruby-folder:app/models",
             "mark": "uses-indirect"
           },
           {
             "part": "service:posthog",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/javascript",
+            "to": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/javascript",
+            "to": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "recurring-task:water_plants",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:openai",
             "mark": "uses-indirect"
           },
           {
@@ -771,96 +863,199 @@
         "lines": [
           {
             "from": "recurring-task:water_plants",
-            "to": "ruby-folder:app",
+            "to": "ruby-folder:app/jobs",
             "mark": "uses-direct"
           },
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/jobs",
+            "to": "ruby-folder:app/services",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
             "to": "service:openai",
             "mark": "uses-indirect"
           },
           {
-            "from": "ruby-folder:app",
-            "to": "service:posthog",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/services",
             "to": "web-address:sensorly.dev",
             "mark": "uses-indirect"
           },
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/services",
             "to": "web-address:skyfacts.dev",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
             "mark": "uses-indirect"
           }
         ]
       },
       {
         "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers",
         "boxes": [
           {
-            "part": "recurring-task:water_plants",
+            "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
           {
-            "part": "service:openai",
-            "mark": "uses-direct"
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
           },
           {
-            "part": "service:posthog",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "web-address:sensorly.dev",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "web-address:skyfacts.dev",
+            "part": "ruby-folder:app/models",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "recurring-task:water_plants",
-            "to": "ruby-folder:app",
+            "from": "js-folder:app/javascript",
+            "to": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
           },
           {
-            "from": "ruby-folder:app",
-            "to": "service:openai",
-            "mark": "uses-direct"
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
           },
           {
-            "from": "ruby-folder:app",
-            "to": "service:posthog",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:app",
-            "to": "web-address:sensorly.dev",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:app",
-            "to": "web-address:skyfacts.dev",
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "ruby-folder:app",
+        "part": "ruby-folder:app/jobs",
         "boxes": [
           {
             "part": "recurring-task:water_plants",
             "mark": "used-by-direct"
           },
           {
-            "part": "service:openai",
+            "part": "ruby-folder:app/services",
             "mark": "uses-direct"
           },
           {
-            "part": "service:posthog",
+            "part": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:sensorly.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:skyfacts.dev",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "recurring-task:water_plants",
+            "to": "ruby-folder:app/jobs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/jobs",
+            "to": "ruby-folder:app/services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "web-address:sensorly.dev",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "web-address:skyfacts.dev",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "js-folder:app/javascript",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/javascript",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/services",
+        "boxes": [
+          {
+            "part": "recurring-task:water_plants",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/jobs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:openai",
             "mark": "uses-direct"
           },
           {
@@ -875,26 +1070,26 @@
         "lines": [
           {
             "from": "recurring-task:water_plants",
-            "to": "ruby-folder:app",
+            "to": "ruby-folder:app/jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/jobs",
+            "to": "ruby-folder:app/services",
             "mark": "used-by-direct"
           },
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/services",
             "to": "service:openai",
             "mark": "uses-direct"
           },
           {
-            "from": "ruby-folder:app",
-            "to": "service:posthog",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/services",
             "to": "web-address:sensorly.dev",
             "mark": "uses-direct"
           },
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/services",
             "to": "web-address:skyfacts.dev",
             "mark": "uses-direct"
           }
@@ -908,18 +1103,27 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-folder:app/jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/services",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "recurring-task:water_plants",
-            "to": "ruby-folder:app",
+            "to": "ruby-folder:app/jobs",
             "mark": "used-by-indirect"
           },
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/jobs",
+            "to": "ruby-folder:app/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
             "to": "service:openai",
             "mark": "used-by-direct"
           }
@@ -929,22 +1133,13 @@
         "part": "service:posthog",
         "boxes": [
           {
-            "part": "recurring-task:water_plants",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "ruby-folder:app",
+            "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "recurring-task:water_plants",
-            "to": "ruby-folder:app",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "ruby-folder:app",
+            "from": "js-folder:app/javascript",
             "to": "service:posthog",
             "mark": "used-by-direct"
           }
@@ -958,18 +1153,27 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-folder:app/jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/services",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "recurring-task:water_plants",
-            "to": "ruby-folder:app",
+            "to": "ruby-folder:app/jobs",
             "mark": "used-by-indirect"
           },
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/jobs",
+            "to": "ruby-folder:app/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
             "to": "web-address:sensorly.dev",
             "mark": "used-by-direct"
           }
@@ -983,18 +1187,27 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-folder:app/jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/services",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "recurring-task:water_plants",
-            "to": "ruby-folder:app",
+            "to": "ruby-folder:app/jobs",
             "mark": "used-by-indirect"
           },
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-folder:app/jobs",
+            "to": "ruby-folder:app/services",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
             "to": "web-address:skyfacts.dev",
             "mark": "used-by-direct"
           }
@@ -1005,6 +1218,31 @@
   {
     "open": "ruby-folder:app",
     "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
       {
         "part": "js-folder:app/javascript",
         "boxes": [
@@ -1095,6 +1333,10 @@
         "part": "ruby-folder:app",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "recurring-task:water_plants",
             "mark": "used-by-direct"
           },
@@ -1116,6 +1358,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "service:posthog",
@@ -1147,6 +1394,10 @@
         "part": "ruby-folder:app/controllers",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
@@ -1156,6 +1407,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-folder:app/controllers",
@@ -1224,6 +1480,10 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-indirect"
           },
@@ -1233,6 +1493,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-folder:app/controllers",
@@ -1421,6 +1686,45 @@
     "open": "ruby-folder:app/controllers",
     "selected": [
       {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers/api",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers/api",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "js-folder:app/javascript",
         "boxes": [
           {
@@ -1468,6 +1772,10 @@
         "part": "ruby-file:app/controllers/plants_controller.rb",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
@@ -1477,6 +1785,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-file:app/controllers/plants_controller.rb",
@@ -1493,6 +1806,10 @@
         "part": "ruby-folder:app/controllers",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
@@ -1502,6 +1819,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-file:app/controllers/plants_controller.rb",
@@ -1528,6 +1855,10 @@
         "part": "ruby-folder:app/controllers/api",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
@@ -1537,6 +1868,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-folder:app/controllers/api",
@@ -1553,6 +1889,10 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-indirect"
           },
@@ -1566,6 +1906,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-file:app/controllers/plants_controller.rb",
@@ -1593,6 +1943,31 @@
   {
     "open": "ruby-folder:app/controllers/api",
     "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
       {
         "part": "js-folder:app/javascript",
         "boxes": [
@@ -1622,6 +1997,10 @@
         "part": "ruby-file:app/controllers/api/readings_controller.rb",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
@@ -1631,6 +2010,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",
@@ -1647,6 +2031,10 @@
         "part": "ruby-folder:app/controllers/api",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
@@ -1656,6 +2044,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",
@@ -1672,6 +2065,10 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-indirect"
           },
@@ -1681,6 +2078,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "js-folder:app/javascript",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",

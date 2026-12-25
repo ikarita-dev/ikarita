@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
 
 use ikarita_core::{entry_text, revision};
+use ikarita_git::Git;
 use ikarita_git::{CommitError, Committed};
 use ikarita_model::{Map, NAME, Role};
 use serde_json::{Value, json};
@@ -88,7 +89,10 @@ impl Editor {
             })
             .collect();
         let paths: Vec<String> = files.values().map(|file| (*file).to_owned()).collect();
-        let ignored = self.repository().ok()?.ignored(&paths).ok()?;
+        // Each load of the page asks this. So it is one call of git, and not
+        // the opening of the repository, which lists all its files.
+        let git = Git::find(&self.env, &self.root).ok()?;
+        let ignored = git.ignored(&self.root, &paths).ok()?;
         Some(
             files
                 .into_iter()

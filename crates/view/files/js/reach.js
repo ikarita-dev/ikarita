@@ -22,8 +22,9 @@ function readReach(data, parts, { paths, nodes }) {
     apps: new Map(),
     totals: new Map(),
     notFollowed: data.notFollowed || [],
+    // The place of a part is no source: it can be a file that did not change.
     changed: new Set([
-      ...changed.flatMap((item) => item.files || (parts.has(item.part) ? [parts.get(item.part).code.path] : [])),
+      ...changed.flatMap((item) => item.files || []),
       ...files.map(([path]) => path).filter((path) => signs.has(path)),
     ]),
   };

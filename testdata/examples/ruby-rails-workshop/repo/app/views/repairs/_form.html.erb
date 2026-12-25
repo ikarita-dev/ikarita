@@ -1,0 +1,25 @@
+<%= form_with model: repair do |form| %>
+  <%= render "shared/errors", record: repair %>
+  <p><%= form.label :bike_id %> <%= form.collection_select :bike_id, Bike.order(:brand), :id, :label %></p>
+  <p><%= form.label :mechanic_id %> <%= form.collection_select :mechanic_id, Mechanic.order(:name), :id, :name %></p>
+  <p><%= form.label :work %> <%= form.text_area :work %></p>
+  <p><%= form.label :hours %> <%= form.number_field :hours, step: 0.25, min: 0 %></p>
+  <p><%= form.label :due_on %> <%= form.date_field :due_on %></p>
+
+  <fieldset data-controller="fitted-parts">
+    <legend>Parts</legend>
+    <div data-fitted-parts-target="rows">
+      <%= form.fields_for :fitted_parts do |row| %>
+        <%= render "fitted_part", row: row %>
+      <% end %>
+    </div>
+    <template data-fitted-parts-target="template">
+      <%= form.fields_for :fitted_parts, FittedPart.new, child_index: "NEW_ROW" do |row| %>
+        <%= render "fitted_part", row: row %>
+      <% end %>
+    </template>
+    <button type="button" data-action="fitted-parts#add">Add a part</button>
+  </fieldset>
+
+  <%= form.submit "Save" %>
+<% end %>

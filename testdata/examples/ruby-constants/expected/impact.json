@@ -45,6 +45,11 @@
     "open": "ruby-app:.",
     "selected": [
       {
+        "part": "config-folder:config",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "ruby-app:.",
         "boxes": [
           {
@@ -97,6 +102,11 @@
   {
     "open": "ruby-app:other",
     "selected": [
+      {
+        "part": "config-folder:other/config",
+        "boxes": [],
+        "lines": []
+      },
       {
         "part": "ruby-app:other",
         "boxes": [],

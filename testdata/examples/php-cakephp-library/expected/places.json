@@ -270,7 +270,7 @@
           "height": 96,
           "look": "large",
           "name": "Model/",
-          "text": "3 tables, 1 in `Entity/`"
+          "text": "3 tables: loans, books, authors"
         },
         {
           "part": "template-folder:templates",
@@ -336,7 +336,8 @@
           "x": 492,
           "y": 612,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "4 tables"
         }
       ],
       "lines": [

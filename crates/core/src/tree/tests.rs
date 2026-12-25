@@ -37,8 +37,9 @@ fn core(map: Map, folders: &[(&str, &str)], reasons: &[(&str, Reason)]) -> CoreM
                 .collect::<BTreeMap<_, _>>(),
         },
         reach: Default::default(),
-        flows: Vec::new(),
         from_files: Vec::new(),
+        flows: Vec::new(),
+        tables: Default::default(),
     }
 }
 

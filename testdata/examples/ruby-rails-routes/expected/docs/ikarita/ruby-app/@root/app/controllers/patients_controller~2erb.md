@@ -34,18 +34,23 @@ x-ikarita-format: "1"
 ## Uses
 
 - [Rails models `app/models`](../models.md) · approximate · 1 relation of a part inside · [`app/controllers/patients_controller.rb:4`](../../../../../../app/controllers/patients_controller.rb#L4)
+- [templates `app/views`](../views.md) · exact · 1 relation of a part inside · [`app/controllers/patients_controller.rb:3`](../../../../../../app/controllers/patients_controller.rb#L3)
 
 ## Used by
 
-None.
+- [settings `config`](../../config.md) · exact · 1 relation of a part inside · [`config/routes.rb:12`](../../../../../../config/routes.rb#L12)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  ruby_app___Aroot__config["settings config"]:::outside
   ruby_app___Aroot__app__controllers__patients_Ucontroller_T2erb["Ruby file patients_controller.rb"]:::this
   ruby_app___Aroot__app__models["Rails models models"]:::outside
+  ruby_app___Aroot__app__views["templates views"]:::outside
+  ruby_app___Aroot__config --> ruby_app___Aroot__app__controllers__patients_Ucontroller_T2erb
   ruby_app___Aroot__app__controllers__patients_Ucontroller_T2erb -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__controllers__patients_Ucontroller_T2erb --> ruby_app___Aroot__app__views
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

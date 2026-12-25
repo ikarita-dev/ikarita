@@ -1,0 +1,1650 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-module:cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:site",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-app:gems/members",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-app:.",
+            "to": "ruby-app:gems/members",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:gems/members",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "ruby-app:gems/members",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "config-folder:config",
+    "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "config-folder:gems/members/config",
+    "selected": [
+      {
+        "part": "config-folder:gems/members/config",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:gems/members/config/routes.rb",
+            "to": "ruby-folder:gems/members/app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:gems/members/config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:gems/members/config/routes.rb",
+            "to": "ruby-folder:gems/members/app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/app",
+        "boxes": [
+          {
+            "part": "route-file:gems/members/config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:gems/members/config/routes.rb",
+            "to": "ruby-folder:gems/members/app",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-module:cli",
+    "selected": [
+      {
+        "part": "go-module:cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:cli",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:site",
+    "selected": [
+      {
+        "part": "js-app:site",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:site/main.js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.rb",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/concerts",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/concerts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/concerts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views/concerts",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/concerts",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:gems/members",
+    "selected": [
+      {
+        "part": "config-folder:gems/members/config",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "route-file:gems/members/config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:gems/members/app/views/members",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:gems/members/config/routes.rb",
+            "to": "ruby-folder:gems/members/app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:gems/members",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:gems/members/app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:gems/members/app/controllers",
+        "boxes": [
+          {
+            "part": "route-file:gems/members/config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views/members",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:gems/members/config/routes.rb",
+            "to": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/lib",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "template-folder:gems/members/app/views",
+        "boxes": [
+          {
+            "part": "route-file:gems/members/config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:gems/members/config/routes.rb",
+            "to": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:gems/members/app/views/members",
+        "boxes": [
+          {
+            "part": "route-file:gems/members/config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:gems/members/config/routes.rb",
+            "to": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app",
+    "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/controllers",
+    "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/concerts_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/concerts_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/concerts_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/concerts_controller.rb",
+            "to": "template-folder:app/views",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/application_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/concerts_controller.rb",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/concerts_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/concerts_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/concerts_controller.rb",
+            "to": "template-folder:app/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/concerts_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/concerts_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/concerts_controller.rb",
+            "to": "template-folder:app/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/concerts_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/concerts_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/concerts_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/concerts_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "ruby-file:app/controllers/concerts_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/concerts_controller.rb",
+            "to": "template-folder:app/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/application_record.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/concert.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/concert.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/singer.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/concert.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/concert.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/models/concert.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:gems/members/app",
+    "selected": [
+      {
+        "part": "config-folder:gems/members/config",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-folder:gems/members/app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/app",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/app/controllers",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:gems/members/app/views",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:gems/members/app/controllers",
+    "selected": [
+      {
+        "part": "config-folder:gems/members/config",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app/controllers/members",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-folder:gems/members/app/controllers/members",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers/members",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/app/controllers",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-folder:gems/members/app/controllers/members",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers/members",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/app/controllers/members",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-folder:gems/members/app/controllers/members",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers/members",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:gems/members/app/views",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:gems/members/app/controllers/members",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-folder:gems/members/app/controllers/members",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:gems/members/app/controllers/members",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:gems/members/app/controllers/members",
+    "selected": [
+      {
+        "part": "config-folder:gems/members/config",
+        "boxes": [
+          {
+            "part": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/app/controllers/members",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:gems/members/app/views",
+        "boxes": [
+          {
+            "part": "config-folder:gems/members/config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:gems/members/config",
+            "to": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+            "to": "template-folder:gems/members/app/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:gems/members/lib",
+    "selected": [
+      {
+        "part": "ruby-file:gems/members/lib/members.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/lib/members",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:gems/members/lib/members.rb",
+            "to": "ruby-folder:gems/members/lib/members",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/lib/members",
+            "to": "ruby-file:gems/members/lib/members.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/lib",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:gems/members/lib/members",
+        "boxes": [
+          {
+            "part": "ruby-file:gems/members/lib/members.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:gems/members/lib/members.rb",
+            "to": "ruby-folder:gems/members/lib/members",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:gems/members/lib/members",
+            "to": "ruby-file:gems/members/lib/members.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:gems/members/lib/members",
+    "selected": [
+      {
+        "part": "ruby-file:gems/members/lib/members.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:gems/members/lib/members/engine.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:gems/members/lib/members.rb",
+            "to": "ruby-file:gems/members/lib/members/engine.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:gems/members/lib/members/engine.rb",
+            "to": "ruby-file:gems/members/lib/members.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:gems/members/lib/members/engine.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:gems/members/lib/members.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:gems/members/lib/members.rb",
+            "to": "ruby-file:gems/members/lib/members/engine.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:gems/members/lib/members/engine.rb",
+            "to": "ruby-file:gems/members/lib/members.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:gems/members/lib/members",
+        "boxes": [
+          {
+            "part": "ruby-file:gems/members/lib/members.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:gems/members/lib/members.rb",
+            "to": "ruby-file:gems/members/lib/members/engine.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:gems/members/lib/members/engine.rb",
+            "to": "ruby-file:gems/members/lib/members.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "template-folder:app/views",
+    "selected": [
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "template-folder:app/views/concerts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/concerts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/concerts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views/concerts",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/concerts",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "template-folder:gems/members/app/views",
+    "selected": [
+      {
+        "part": "ruby-folder:gems/members/app/controllers",
+        "boxes": [
+          {
+            "part": "template-folder:gems/members/app/views/members",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:gems/members/app/views",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:gems/members/app/views/members",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "template-folder:gems/members/app/views/members",
+    "selected": [
+      {
+        "part": "ruby-folder:gems/members/app/controllers",
+        "boxes": [
+          {
+            "part": "template-folder:gems/members/app/views/members/voices",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members/voices",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:gems/members/app/views/members",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members/voices",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:gems/members/app/views/members/voices",
+        "boxes": [
+          {
+            "part": "ruby-folder:gems/members/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:gems/members/app/controllers",
+            "to": "template-folder:gems/members/app/views/members/voices",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

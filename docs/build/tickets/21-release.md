@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T20:17:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
 ---
 
 ## Question
@@ -872,8 +872,66 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.30` is prepared on `release/0.1.0-alpha.30`, on
-2026-12-25; nothing is published. It has the path of a request and the addresses
+The release `0.1.0-alpha.32` is prepared on `release/0.1.0-alpha.32`, on
+2026-12-26; nothing is published. It has the way of one address for Rust with Axum
+(`35b`, D900 to D905), the first picture when several Apps answer (`33f`, D909), a
+faster first picture (`12g`) and the words about an LLM (`30b`). It adds no crate.
+The map data keeps format 9 and the snapshot has version 17 (D900):
+
+- **The size.** The style and the script have 208 909 bytes in the mode `local`. The
+  limit is 209 000 bytes (D906).
+- **Texts.** The table of the README and the guide "Read the map" say that Rust with
+  Axum has the way of one address. The home page says that ikarita itself uses no
+  LLM.
+- **A repository on `0.1.0-alpha.31`.** A release build of `0.1.0-alpha.31` made the
+  map of each example that it can read (188 of 194). A release build of this branch
+  then ran on each.
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.31` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - Only the version changes in the maps. No page comes, no page goes, and no text
+    of a description is lost.
+
+The release `0.1.0-alpha.31` is published on 2026-12-26 (run 51810857086, the tag
+on 806d79dc). It has the path of a request for Rails (`33f`,
+D881 to D889), the names of the tables and the words of the services for CakePHP
+and Laravel (D894), the line of the file that chooses a database (D896), and two
+valid forms that stopped the Ruby reader (`27a`, D895). It also has a box for each
+service and store of the App (D898), the first picture of an App with its own
+engine (D899), and only changed files give addresses to check (D924). It adds no
+crate. The map
+data keeps format 9 and the snapshot has version 16 (D897):
+
+- **Texts.** The table of the README has a column for Rails: the path of a request
+  yes, the addresses to check and the way of one address not yet. The guide "Read
+  the map" names Rails in "Follow a request through an app". The picture
+  `request.webp` is new, for the names of the tables. The text of the home page
+  did not change.
+- **A repository on an older version.** The published binary of `0.1.0-alpha.29`
+  (its checksum compared) and a release build of `0.1.0-alpha.30` at 454c43e1 made
+  the map of each example that they can read (180 of 186). A release build of this
+  branch then ran on each.
+  - `check` on the old map gives exit 1, and `check` of the older version on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - From `0.1.0-alpha.30`, only the version and the line on the path of a request
+    change in 152 examples. In 11 more, the page of a database names a line of the
+    settings file too. The other 16 are Ruby apps, or have one.
+  - No text of a description is lost. A Rails app gets new pages for its routes,
+    its settings and its views.
+  - The examples `ruby-rails-services` and `ruby-rails-mounts` came later. The two
+    older versions and a new release build ran on them, with the same exit codes and
+    no text lost.
+- **The page of the local server.** Two release builds of this branch, before and
+  after the repair (29c), sent the same map in turn, 11 loads each (macOS arm64).
+  The first picture of ikarita itself takes 190 ms and not 517 ms, and the one of
+  `ruby-rails-workshop` 75 ms and not 178 ms.
+
+The release `0.1.0-alpha.30` is published on 2026-12-26 (run 51802895703, the tag
+on 1cb4f78b). The first commit of `main` was 454c43e1: its browser job reached the
+limit of 30 minutes two times, and a Rust app with one source file showed an empty
+page. Both were repaired before the tag. Before each release, open the smallest app
+of each language (`tests/browser/specs/smallest.spec.js`). It has the path of a request and the addresses
 to check for Rust with Axum (`33c`, `33d`) and for Go with net/http, chi, Gin,
 Echo and gorilla/mux (`33e`), and the way of an address from each card (`35a`,
 D890 to D892). It adds no crate. The map data keeps format 9 and the snapshot has

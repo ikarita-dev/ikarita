@@ -26,14 +26,16 @@ No description yet.
 
 ## Used by
 
-None.
+- [settings `config`](config.md) · exact · 1 relation of a part inside · [`config/routes.rb:2`](../../../../config/routes.rb#L2)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  ruby_app___Aroot__config["settings config"]
   data_store__content_folder_content[("content folder content")]:::outside
   ruby_app___Aroot__app["folder app"]:::this
+  ruby_app___Aroot__config --> ruby_app___Aroot__app
   ruby_app___Aroot__app -.-> data_store__content_folder_content
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
@@ -41,15 +43,17 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 2 relations.
+This part has 2 parts inside, 2 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
+  ruby_app___Aroot__config["settings config"]:::outside
   data_store__content_folder_content[("content folder content")]:::outside
   subgraph ruby_app___Aroot__app ["folder app"]
     ruby_app___Aroot__app__controllers["Rails controllers controllers"]
     ruby_app___Aroot__app__models["Rails models models"]
   end
+  ruby_app___Aroot__config --> ruby_app___Aroot__app__controllers
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__models
   ruby_app___Aroot__app__models -.-> data_store__content_folder_content
   classDef outside stroke-dasharray:4 3
@@ -59,7 +63,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Rails controllers `app/controllers`](app/controllers.md) · No description yet. · uses 1, used by 0
+- [Rails controllers `app/controllers`](app/controllers.md) · No description yet. · uses 1, used by 1
 
 ### Row 2
 

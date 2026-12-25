@@ -304,7 +304,7 @@
           "height": 96,
           "look": "large",
           "name": "Controller/",
-          "text": "1 file for `/api`, 4 files for `/`"
+          "text": "5 files for 10 URLs"
         },
         {
           "part": "php-folder:src/Command",

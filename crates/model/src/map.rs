@@ -209,6 +209,23 @@ impl PartialOrd for Page {
     }
 }
 
+impl Fact {
+    /// The file that sets the engine of a data store, with its line when the
+    /// value has one: `config/app.php:12`. Else `None`.
+    #[must_use]
+    pub fn chooser(&self) -> Option<Place> {
+        if !matches!(self.name, FactName::Schema | FactName::DefaultOf) {
+            return None;
+        }
+        let with_line = self.value.rsplit_once(':');
+        let with_line = with_line.and_then(|(path, line)| Some((path, line.parse().ok()?)));
+        Some(match with_line {
+            Some((path, line)) => Place::line(path, line),
+            None => Place::file(&self.value),
+        })
+    }
+}
+
 impl Place {
     /// A place with a line.
     #[must_use]

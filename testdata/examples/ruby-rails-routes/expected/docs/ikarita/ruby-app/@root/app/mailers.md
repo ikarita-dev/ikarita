@@ -22,11 +22,13 @@ No description yet.
 
 ## Uses
 
-None.
+- [templates `app/views`](views.md) · exact · 1 relation of a part inside · [`app/mailers/appointment_mailer.rb:3`](../../../../../app/mailers/appointment_mailer.rb#L3)
 
 ## Used by
 
 - [Rails controllers `app/controllers`](controllers.md) · approximate · 1 relation of a part inside · [`app/controllers/appointments_controller.rb:8`](../../../../../app/controllers/appointments_controller.rb#L8)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -34,21 +36,25 @@ None.
 flowchart TB
   ruby_app___Aroot__app__controllers["Rails controllers controllers"]
   ruby_app___Aroot__app__mailers["Rails mailers mailers"]:::this
+  ruby_app___Aroot__app__views["templates views"]
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__mailers
+  ruby_app___Aroot__app__mailers --> ruby_app___Aroot__app__views
   classDef this stroke-width:3px
 ```
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
   ruby_app___Aroot__app__controllers["Rails controllers controllers"]:::outside
+  ruby_app___Aroot__app__views["templates views"]:::outside
   subgraph ruby_app___Aroot__app__mailers ["Rails mailers mailers"]
     ruby_app___Aroot__app__mailers__application_Umailer_T2erb["Ruby file application_mailer.rb"]
     ruby_app___Aroot__app__mailers__appointment_Umailer_T2erb["Ruby file appointment_mailer.rb"]
   end
+  ruby_app___Aroot__app__mailers__appointment_Umailer_T2erb --> ruby_app___Aroot__app__views
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__mailers__appointment_Umailer_T2erb
   classDef outside stroke-dasharray:4 3
 ```
@@ -58,4 +64,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Ruby file `app/mailers/application_mailer.rb`](mailers/application_mailer~2erb.md) · No description yet. · uses 0, used by 0
-- [Ruby file `app/mailers/appointment_mailer.rb`](mailers/appointment_mailer~2erb.md) · Sends the reminder of an appointment. · uses 0, used by 1
+- [Ruby file `app/mailers/appointment_mailer.rb`](mailers/appointment_mailer~2erb.md) · Sends the reminder of an appointment. · uses 1, used by 1

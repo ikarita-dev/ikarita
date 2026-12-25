@@ -3,7 +3,7 @@
 use crate::kind::PartKind;
 use crate::map::Place;
 use crate::stable_name::StableName;
-use crate::values::Role;
+use crate::values::{FactKind, Role};
 
 /// A folder of files that the code reads while the app runs (28a, D502):
 /// a data part on level 1. Only the core gives it, from the `ReadFact`s of
@@ -49,17 +49,20 @@ pub struct ReadFact {
     pub place: Place,
 }
 
-/// One page that code shows, whose file can be a part of another reader
-/// (33b, need 3): the page of Vue that a controller of Laravel shows. The
-/// core finds its folder.
+/// One file for the browser that code names, and that can be a part of
+/// another reader (33b, need 3): the page of Vue that a controller of
+/// Laravel shows, or the script that a view of Rails loads (33f). The core
+/// finds its folder.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct ShownFact {
     /// The part that holds the call.
     pub from: StableName,
-    /// The file of the page, and the folder that holds all such pages.
+    /// `ShowsPage` for a page, `LoadsScript` for a script.
+    pub fact: FactKind,
+    /// The file, and the folder that holds all such files.
     pub path: String,
     pub root: String,
-    /// The name of the page, as the card shows it.
+    /// The name of the file, as the card shows it.
     pub name: String,
     pub place: Place,
 }

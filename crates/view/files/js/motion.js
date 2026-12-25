@@ -10,7 +10,8 @@ const MOTION_MS = 200;
 const SAMPLES = 40;
 let motionRun = 0;
 
-const numbersOf = (text) => (text || '').split(/[\s,()a-zA-Z]+/).filter(Boolean).map(Number);
+// A place can be as small as `-4e-14`: its `e` is a part of the number.
+const numbersOf = (text) => ((text || '').match(/-?[\d.]+(?:e[-+]?\d+)?/g) || []).map(Number);
 const between = (a, b, t) => a + (b - a) * t;
 const keyOf = (line) => lineKey(line.dataset.from, line.dataset.to);
 // The opacity at the time p; at the end no attribute stays, as in a jump.

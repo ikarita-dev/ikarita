@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:27+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -104,7 +104,7 @@ The owner prefers small releases (D213). Each one helps a person alone.
 | A | The list "Parts" is the complete tree, with the reason of each folder with no box. Each language. | Find each folder, and see why it has no box |
 | B | The frames, the stations, the words, the card of the routes: **CakePHP and Laravel** | See the path of a request in the first picture |
 | C | The addresses to check after a change, for CakePHP and Laravel | Know which addresses to test |
-| D | Rails, Django, Symfony, FastAPI and Flask | The same for these apps |
+| D | Rails ([33f](/spec/33f-request-map-rails.md)), Django, Symfony, FastAPI and Flask | The same for these apps |
 | E | Next.js, Astro, SvelteKit, Nuxt, Go and Rust | The same for these apps |
 
 Each release has a picture of a real app, in ink only, that the owner

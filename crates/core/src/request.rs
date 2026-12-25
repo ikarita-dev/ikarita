@@ -3,7 +3,9 @@
 //! lines, and the places of all of them. An App with no way in keeps the
 //! picture of 08a.
 
+mod alone;
 mod changed;
+mod data;
 mod deeper;
 mod drawing;
 mod head;
@@ -21,17 +23,18 @@ mod shapes;
 mod tests;
 mod words;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{StableName, Station};
 
 pub(crate) use changed::Changed;
 pub use changed::More;
 pub(crate) use changed::choose_rows;
-pub(crate) use deeper::app_of;
+pub(crate) use data::{Tables, tables, with_data};
+pub(crate) use deeper::{app_of, apps_that_answer};
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
-pub(crate) use numbers::{add_urls, files as kinds_of_files};
+pub(crate) use numbers::{add_urls, files as kinds_of_files, paths_by_app};
 pub(crate) use places::{decimal, path_of as drawn, places};
 pub(crate) use shapes::{Rect, on_grid, text_width};
 
@@ -47,6 +50,8 @@ pub struct Request {
     pub lines: Vec<LineLook>,
     /// The lines of the compared map between the boxes of this picture.
     pub before: BTreeSet<(StableName, StableName)>,
+    /// The words on a box outside the App: `7 tables` (33f).
+    pub notes: BTreeMap<StableName, String>,
 }
 
 /// The size of an item (33a, "The three sizes of an item"); a frame is an
@@ -90,6 +95,8 @@ pub struct Item {
     /// True when it holds code that calls an outside service: its box stays
     /// before the box of another folder (D776).
     pub calls: bool,
+    /// True when an answer to a request shows a page in it (33f).
+    pub answers: bool,
 }
 
 /// One file or folder of a frame that needs no box of its own.

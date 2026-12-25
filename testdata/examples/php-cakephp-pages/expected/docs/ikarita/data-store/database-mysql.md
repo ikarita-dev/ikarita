@@ -27,7 +27,7 @@ x-ikarita-format: "1"
 ## What it does
 
 - Package: `cakephp/cakephp in composer.json`
-- engine by default (the environment can change it): [`config/app.php`](../../../config/app.php)
+- engine by default (the environment can change it): [`config/app.php:4`](../../../config/app.php#L4)
 
 ## Not known from the code
 

@@ -31,8 +31,8 @@ x-ikarita-format: "1"
 - Package: `doctrine/orm ^3.8 in driver/composer.json`
 - Package: `ext-pdo_mysql in plain/db.php`
 - Package: `laravel/framework in fixed/composer.json`
-- engine set in: [`driver/config/packages/doctrine.yaml`](../../../driver/config/packages/doctrine.yaml)
-- engine set in: [`fixed/config/database.php`](../../../fixed/config/database.php)
+- engine set in: [`driver/config/packages/doctrine.yaml:3`](../../../driver/config/packages/doctrine.yaml#L3)
+- engine set in: [`fixed/config/database.php:3`](../../../fixed/config/database.php#L3)
 
 ## Not known from the code
 

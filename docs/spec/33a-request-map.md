@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:49:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:30:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -74,7 +74,7 @@ for its path of a request (D782).
 | CakePHP | `config/routes.php` | `src/Controller/` | `src/Model/` | `templates/` | `webroot/` |
 | Laravel | `routes/` | `app/Http/Controllers/` | `app/Models/` | `resources/views/` | `public/` |
 | Symfony | `config/routes.yaml`, or the controllers with route attributes | `src/Controller/` | `src/Entity/`, `src/Repository/` | `templates/` | `public/` |
-| Rails | `config/routes.rb` | `app/controllers/` | `app/models/` | `app/views/` | `public/` |
+| Rails | `config/routes.rb` | `app/controllers/` | `app/models/` | `app/views/` | `app/javascript/`, else `app/assets/`, else `public/` ([33f](/spec/33f-request-map-rails.md)) |
 | Django | each `urls.py` | `views.py` or `views/` | `models.py` or `models/` | `templates/` | `static/` |
 | FastAPI, Flask | the files with routes | the same files | the files with database models | `templates/` | the static folder |
 | Next.js, Astro, SvelteKit, Nuxt | the folder of the pages (`app/`, `pages/`, `src/pages/`, `src/routes/`) | the same folder | the files that a page or a route imports and that use a database | the same folder | `public/`, `static/` |
@@ -265,6 +265,9 @@ of the App. The card of a changed file says:
   to the methods that show them or use it, to the routes. The first 16 rows
   show, the exact ones first, then `+N more`.
 
+In the view Change, only the files that changed count (D924). The place of a
+part can be another file: a Go package has one of its files as its place.
+
 One line says what the routes use: `Each of these routes uses loans.php.`,
 for a folder with more changed files `one of the 3 changed files`. A route
 with the word `approximate` can use the file, but the code does not say it
@@ -309,7 +312,7 @@ the card (D781). The size of the picture does not change when a card opens (D331
 # What the map did not look for
 
 One general entry says that the map looks for the path of a request only in
-Axum of Rust, CakePHP, Laravel and the Go routers of [33e](/spec/33e-request-map-go.md) (D782): `the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux`.
+Axum of Rust, CakePHP, Laravel, Rails and the Go routers of [33e](/spec/33e-request-map-go.md) (D782, D889): `the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux`.
 The entries of today stay.
 
 # Related
