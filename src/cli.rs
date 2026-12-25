@@ -15,6 +15,7 @@ use crate::commands::describe::describe;
 use crate::commands::open::{Options, open};
 use crate::commands::share::{self, list, share};
 use crate::commands::{Run, check::check, hooks::hooks, map::map, skill::skill, unshare::unshare};
+use crate::defects::caught;
 use crate::errors::ErrorMessage;
 use crate::hook::hook;
 use crate::merge_driver::merge_driver;
@@ -71,7 +72,7 @@ pub fn run(context: Context) -> i32 {
     let out_colour = colour(context.out_terminal, &context.env);
     let err_colour = colour(context.err_terminal, &context.env);
     let mut output = Output::new(context.out, context.err, out_colour, err_colour);
-    let (code, json) = match parse(&args) {
+    let done = caught(|| match parse(&args) {
         Parsed::Help(topic) => {
             output.result(&help::help(topic, &context.version));
             (Ok(0), false)
@@ -155,7 +156,9 @@ pub fn run(context: Context) -> i32 {
                 Command::Hook { words, json } => (Ok(hook(&mut run, &words, json)), json),
             }
         }
-    };
+    });
+    let json = args.iter().any(|arg| arg == "--json");
+    let (code, json) = done.unwrap_or_else(|error| (Err(error), json));
     let code = match code {
         Ok(code) => code,
         Err(error) => {

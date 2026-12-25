@@ -37,7 +37,7 @@ None.
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:14`](../../../../src/output.rs#L14)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:20`](../../../../src/serve/describe.rs#L20)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Neighbours
 

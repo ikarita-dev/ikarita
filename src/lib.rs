@@ -11,6 +11,7 @@ pub mod cli;
 pub mod commands;
 pub mod comment_reader;
 pub mod compare;
+pub mod defects;
 pub mod description_file;
 pub mod descriptions;
 pub mod errors;
@@ -40,13 +41,6 @@ pub mod snapshot_map;
 pub mod tree_json;
 pub mod version;
 pub mod write;
-
-/// Installs a panic hook that prints nothing. A panic is a defect: the
-/// core catches the panic of a reader and gives the error `internal`, so
-/// no line `thread … panicked` reaches standard error.
-pub fn quiet_panics() {
-    std::panic::set_hook(Box::new(|_| {}));
-}
 
 /// Deletes the temporary files of the tool and stops with the exit code
 /// `128 + n` on the signals `SIGINT`, `SIGTERM` and `SIGHUP` (10a). It

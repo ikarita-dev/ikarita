@@ -14,6 +14,7 @@ use serde::Serialize;
 
 use crate::commands::Run;
 use crate::compare::Action;
+use crate::defects::caught;
 use crate::messages::{EVENTS, commit_not_replaced, hook_failed, index_not_updated};
 use crate::output::{Warning, json_document};
 use events::{Failure, State, run_event};
@@ -44,7 +45,9 @@ pub fn hook(run: &mut Run, words: &[String], json: bool) -> i32 {
     let event = words.first().map(String::as_str);
     let mut state = State::default();
     if let Some(event) = event.filter(|event| EVENTS.contains(event)) {
-        match run_event(run, event, &words[1..], &mut state) {
+        // A defect of the tool must not stop the commit (D73).
+        let done = caught(|| run_event(run, event, &words[1..], &mut state));
+        match done.unwrap_or_else(|error| Err(Failure::Map(error))) {
             Ok(()) => {}
             Err(Failure::Map(error)) => run.output.warning(hook_failed(&error)),
             Err(Failure::Replace { commit, reason }) => {

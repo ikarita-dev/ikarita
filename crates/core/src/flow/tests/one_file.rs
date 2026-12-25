@@ -54,3 +54,20 @@ fn the_page_has_the_picture_that_it_opens() {
     let change = page_change(&core, &core);
     assert_eq!(change.levels.len(), 2);
 }
+
+/// The words of a request need its lines, and a flow has other lines: the
+/// two in one App stopped the tool (33h, D941).
+#[test]
+fn an_app_with_the_picture_of_a_request_keeps_it() {
+    let core = core(&FOLDERS);
+    let mut levels = made_levels(&core, None);
+    let app = Some(name("crate:shop"));
+    let own = levels.iter_mut().find(|level| level.open == app);
+    let own = own.expect("the level of the App");
+    own.flow = None;
+    own.request = Some(crate::request::Request::default());
+    let levels = crate::flow::with_flows(levels, &core, None, None);
+    let own = levels.iter().find(|level| level.open == app);
+    let own = own.expect("the level of the App");
+    assert!(own.request.is_some() && own.flow.is_none());
+}
