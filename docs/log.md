@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- The release `0.1.0-alpha.28` is published (run 51693389937, the tag on b71abb11): the text of a file in the map (34a), and for CakePHP and Laravel the addresses to check after a change (33a). The new speed tests passed in their first round on the Intel Mac of GitHub. The owner accepted the form of the picture of a Rust app (33c), a picture that gets smaller while a person follows an address, never below 75 % (an exception to D331), and up to 256 000 bytes for the style and the script when a feature needs it (D748). The decisions are written on the branches of I4 and I6.
 - `0.1.0-alpha.28` is prepared on `release/0.1.0-alpha.28`; nothing is published. A person reads a file in the map (34a), and for CakePHP and Laravel the map names the addresses to check after a change (33a). The help of `ikarita share` says what the snapshot leaves out, the skill names the section `Addresses to check`, and the guide has both. The update from `0.1.0-alpha.27` changes only the version in 170 of 177 examples, and makes no text old. The record is in [ticket 21](/build/tickets/21-release.md).
 - The addresses to check (I1), the page with no comments (I2) and the file reader (I7) are merged. A new initiative, I8 of the [initiatives](/initiatives.md): the picture of the impact in a full folder is a net of lines and must become readable.
 - The list of the addresses to check says what it can miss (D793), and the view Change shows a changed folder or file that a full frame hid (D794). Both are on the branch `feat/pages-to-check`.
