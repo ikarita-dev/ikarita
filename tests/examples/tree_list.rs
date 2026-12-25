@@ -91,10 +91,7 @@ fn check_folder(
                 let (word, name) = parsed(list, text);
                 // A reason that is the name of the file is not in the list (D758).
                 let repeats = ["settings.yml", "style.css"].contains(&name);
-                // The descriptions that the map itself reads.
-                let is_own = path.starts_with(&ikarita_core::map_folder());
-                let is_hidden = path.contains('.') || name.starts_with('.');
-                if word == Some("") && !is_hidden && !repeats && !is_own {
+                if word == Some("") && !path.contains('.') && !name.starts_with('.') && !repeats {
                     return Err(format!("{path}{name} has no reason"));
                 }
                 found.push(name.to_owned());

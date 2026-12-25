@@ -79,15 +79,10 @@ pub fn check_folder(folder: &Path, run: &Run) -> Vec<String> {
     if examples.is_empty() {
         return vec![format!("{} exists and has no example", folder.display())];
     }
-    // An example whose `repo/` already has a map tests the safety rule of
-    // `map`, with its own procedure in a git repository (09e, "The test of
-    // the safety rule"; `tests/commands/safety.rs`). A folder with only
-    // descriptions is no map.
-    examples.retain(|example| {
-        let map = example.join("repo").join(map_folder());
-        let mut own = fs::read_dir(map).into_iter().flatten().flatten();
-        own.all(|entry| entry.file_name() == "descriptions")
-    });
+    // An example whose `repo/` already has the map folder tests the
+    // safety rule of `map`, with its own procedure in a git repository
+    // (09e, "The test of the safety rule"; `tests/commands/safety.rs`).
+    examples.retain(|example| !example.join("repo").join(map_folder()).exists());
     examples
         .iter()
         .filter_map(|example| check_example(example, run).err())
