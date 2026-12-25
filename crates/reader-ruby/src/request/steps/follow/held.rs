@@ -145,7 +145,8 @@ impl<'f> Follow<'f> {
             return *known;
         }
         let run = running(self.classes, here.path, action);
-        let run = run.iter().filter(|(own, _)| own != action);
+        // The last callback that sets the name wins.
+        let run = run.iter().rev().filter(|(own, _)| own != action);
         let members: Vec<_> = run
             .filter_map(|(own, _)| self.classes.method(here.path, own))
             .filter(|(_, own)| own.sets.iter().any(|(own, _)| own == name))

@@ -74,10 +74,11 @@ const MANY: [&str; 38] = [
     "to_a",
     "load",
 ];
-const SAME: [&str; 16] = [
+const SAME: [&str; 17] = [
     "tap",
     "reload",
     "becomes",
+    "becomes!",
     "presence",
     "dup",
     "clone",

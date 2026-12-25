@@ -172,3 +172,32 @@ fn a_class_that_is_only_named_does_not_run() {
         ],
     );
 }
+
+/// `becomes!` gives a record of the class that it names, and the callback
+/// that runs last says what the action has.
+#[test]
+fn a_record_that_becomes_another_class_runs_its_callbacks() {
+    let facts = app(&[
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  resources :rooms, only: :update\nend\n",
+        ),
+        (
+            "app/controllers/rooms_controller.rb",
+            "class RoomsController < ApplicationController\n  before_action :set_room\n  before_action :open_room\n\n  def update\n    @room.update!(name: \"a\")\n  end\n\n  private\n\n  def set_room\n    @room = Room.find(1)\n  end\n\n  def open_room\n    @room = @room.becomes!(OpenRoom)\n  end\nend\n",
+        ),
+        (
+            "app/models/room.rb",
+            "class Room < ApplicationRecord\nend\n",
+        ),
+        (
+            "app/models/open_room.rb",
+            "class OpenRoom < Room\n  after_save_commit { Card.new }\nend\n",
+        ),
+        ("app/services/card.rb", "class Card\nend\n"),
+    ]);
+    check(
+        &facts,
+        &[("PATCH /rooms/:id", "app/services/card.rb", "approximate")],
+    );
+}

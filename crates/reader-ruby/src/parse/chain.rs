@@ -21,7 +21,7 @@ const LOADS: [&str; 6] = [
     "left_outer_joins",
 ];
 /// The calls whose first argument says what they use.
-const WITH_ARGUMENT: [&str; 7] = [
+const WITH_ARGUMENT: [&str; 9] = [
     "render",
     "authorize",
     "policy",
@@ -29,6 +29,8 @@ const WITH_ARGUMENT: [&str; 7] = [
     "send",
     "public_send",
     "merge",
+    "becomes",
+    "becomes!",
 ];
 
 /// Where a chain starts.
