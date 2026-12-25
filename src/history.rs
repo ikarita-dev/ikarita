@@ -7,6 +7,7 @@
 //! - `record_look`: the one function that records a look (13a);
 //! - `old_map`: the map of the compared commit, from its exported tree or
 //!   from the cache (13a);
+//! - `addresses`: the ways of the addresses at a commit (36b);
 //! - `ages`: the age of each description (13b);
 //! - `code_links`: the links to the code (12e);
 //! - `remove_old_folders`: the cleanup of the temporary folders (13a).
@@ -14,6 +15,7 @@
 //! `open` reads the history only through this module; `map`, `check` and
 //! the hook never read it (D69).
 
+mod addresses;
 pub(crate) mod ages;
 pub(crate) mod links;
 pub mod looks;
@@ -27,7 +29,7 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::Duration;
 
-use ikarita_core::map_folder;
+use ikarita_core::{Addresses, map_folder};
 use ikarita_git::{Git, Reason, StatusEntry};
 use ikarita_model::Map;
 
@@ -35,6 +37,7 @@ use crate::errors::ErrorMessage;
 use crate::messages::of_git;
 use crate::repository::Repository;
 
+pub use addresses::of_map as addresses_of_map;
 pub use ages::{AgeState, DescriptionAge};
 pub use looks::Look;
 pub use old_map::OldMap;
@@ -202,6 +205,26 @@ impl<'a> History<'a> {
             self.path.clone(),
             commit,
         )
+    }
+
+    /// The first parent of a commit; none for a commit with no parent.
+    ///
+    /// # Errors
+    ///
+    /// `git-failed`.
+    pub fn parent(&self, commit: &str) -> Result<Option<String>, ErrorMessage> {
+        self.git
+            .revision(self.top, &format!("{commit}^"))
+            .map_err(|error| of_git(&error))
+    }
+
+    /// The ways of the addresses at a commit (36b).
+    ///
+    /// # Errors
+    ///
+    /// The error of the export, of a reader or of the core.
+    pub fn addresses(&self, commit: &str) -> Result<Addresses, ErrorMessage> {
+        addresses::of_commit(self.git, self.top, self.path.clone(), commit)
     }
 
     /// The age of each description of the map of now (13b), sorted by

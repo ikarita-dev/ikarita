@@ -43,7 +43,7 @@ Indirect: 25 more parts, through the parts above.
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
 - [module `ikarita-core::request`](request.md) · approximate · 5 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Neighbours
 

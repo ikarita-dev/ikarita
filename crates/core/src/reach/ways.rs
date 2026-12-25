@@ -23,6 +23,8 @@ pub enum WayUse {
 /// One function on the way of an address.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct WayFunction {
+    /// Its last line; 0 for a line outside all functions.
+    pub last: u32,
     /// The routes that it answers.
     pub answers: Vec<u32>,
     /// By line, the routes that can come there.
@@ -195,7 +197,9 @@ impl<'f> Uses<'f> {
 fn function<'w>(ways: &'w mut Ways, own: &FunctionLines) -> &'w mut WayFunction {
     let file = ways.entry(own.at.path.clone()).or_default();
     let key = (own.first, own.name.clone());
-    file.functions.entry(key).or_default()
+    let made = file.functions.entry(key).or_default();
+    made.last = own.last;
+    made
 }
 
 /// The places where the code uses a service outside the repository.

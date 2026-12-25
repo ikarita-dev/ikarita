@@ -1,0 +1,266 @@
+//! What each address does now that it did not do before (36b): the ways of the addresses at two points of the code, and what is different between them.
+//!
+//! It works for each reader that gives the way of an address (35a): nothing
+//! here knows a language or a framework.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use ikarita_model::StableName;
+
+use crate::build::CoreMap;
+use crate::code_text::CommentReader;
+use crate::entries::Code;
+use crate::error::CoreError;
+use crate::reach::{Reached, WayUse, routes};
+use crate::request::app_of;
+use crate::source::FileBytes;
+
+/// The App and the address with no names of its parameters: `/books/{id}`
+/// and `/books/{book}` are one address.
+type Key = (StableName, String);
+
+/// One function on the way of an address.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+struct Function {
+    /// The hash of its code with no comments: a function that only moves
+    /// keeps it.
+    code: String,
+    name: String,
+}
+
+/// The way of one address at one point.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+struct Way {
+    /// The address as the code writes it.
+    label: String,
+    /// Each use, with true when the code says it for sure.
+    uses: BTreeMap<WayUse, bool>,
+    functions: BTreeSet<Function>,
+}
+
+/// The ways of all addresses at one point of the code.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Addresses {
+    ways: BTreeMap<Key, Way>,
+    /// The words of each service.
+    labels: BTreeMap<StableName, String>,
+}
+
+/// One use that an address has at only one of the two points.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Used {
+    pub what: WayUse,
+    /// False when the code does not say it for sure.
+    pub sure: bool,
+    /// The words of a service; else none.
+    pub label: Option<String>,
+}
+
+/// One address whose way or whose code is different.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct AddressChange {
+    pub app: StableName,
+    pub label: String,
+    pub new: Vec<Used>,
+    pub no_longer: Vec<Used>,
+    /// The names of the changed functions on its way.
+    pub functions: Vec<String>,
+}
+
+/// What is different between two points.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Differs {
+    /// True when the map has the way of an address at one of the points.
+    pub follows: bool,
+    /// The addresses that use something else.
+    pub changed: Vec<AddressChange>,
+    /// The addresses whose code changed and that use the same things. A
+    /// rule in this code can be different: the map does not see it.
+    pub same_way: Vec<AddressChange>,
+    /// The addresses that only the later map has.
+    pub new: Vec<(StableName, String)>,
+    /// The addresses that only the earlier map has. The map can have lost one
+    /// that the app still answers, so nobody may say that it is gone.
+    pub not_found: Vec<(StableName, String)>,
+}
+
+/// The address with no names of its parameters: the names of `{id}`, of
+/// `{id:[0-9]+}` and of `:id` change nothing for a person.
+fn plain(label: &str) -> String {
+    let mut out = String::with_capacity(label.len());
+    let mut rest = label;
+    while let Some(first) = rest.chars().next() {
+        let after = &rest[first.len_utf8()..];
+        let starts_step = out.ends_with('/');
+        rest = match first {
+            '{' if after.contains('}') => {
+                let (name, after) = after.split_once('}').unwrap_or((after, ""));
+                out.push_str(if name.starts_with('*') { "{*}" } else { "{}" });
+                if name.ends_with('?') {
+                    out.push('?');
+                }
+                after
+            }
+            ':' if starts_step => {
+                out.push_str("{}");
+                after.trim_start_matches(|c: char| c.is_alphanumeric() || c == '_')
+            }
+            first => {
+                out.push(first);
+                after
+            }
+        };
+    }
+    out
+}
+
+/// The ways of the addresses of a map. `files` and `comments` read the code
+/// of the same point.
+///
+/// # Errors
+///
+/// `ReadFailed` for a file that cannot be read.
+pub fn addresses(
+    made: &CoreMap,
+    files: &dyn FileBytes,
+    comments: &dyn CommentReader,
+) -> Result<Addresses, CoreError> {
+    let (map, reach) = (&made.map, &made.reach);
+    let all: Vec<Option<(Key, &str)>> = routes(map)
+        .map(|(owner, label)| {
+            let app = app_of(map, owner)?.name.clone();
+            Some(((app, plain(label)), label))
+        })
+        .collect();
+    let mut found = Addresses::default();
+    // Two routes can have one address: a page and an API, each with GET.
+    let way = |ways: &mut BTreeMap<Key, Way>, number: u32, act: &mut dyn FnMut(&mut Way)| {
+        let route = usize::try_from(number).ok().and_then(|at| all.get(at));
+        if let Some(Some((key, label))) = route {
+            let own = ways.entry(key.clone()).or_insert_with(|| Way {
+                label: (*label).to_owned(),
+                ..Way::default()
+            });
+            act(own);
+        }
+    };
+    let with_code = reach.ways.iter();
+    let with_code = with_code.filter(|(_, file)| !file.functions.is_empty());
+    let paths = with_code.map(|(path, _)| path.clone()).collect();
+    let code = Code::of(paths, files, comments)?;
+    for (path, file) in &reach.ways {
+        for number in file.routes.values().flatten() {
+            way(&mut found.ways, *number, &mut |_| ());
+        }
+        for ((first, name), own) in &file.functions {
+            let function = (own.last > 0).then(|| Function {
+                code: code.line("lines", path, Some((*first, own.last))),
+                name: name.clone(),
+            });
+            let mut numbers: BTreeSet<u32> = own.answers.iter().copied().collect();
+            for ((_, what), Reached { sure, approximate }) in &own.uses {
+                for (list, is_sure) in [(sure, true), (approximate, false)] {
+                    numbers.extend(list);
+                    for number in list {
+                        way(&mut found.ways, *number, &mut |way| {
+                            *way.uses.entry(what.clone()).or_default() |= is_sure;
+                        });
+                    }
+                }
+            }
+            for number in numbers {
+                way(&mut found.ways, number, &mut |way| {
+                    way.functions.extend(function.clone());
+                });
+            }
+        }
+    }
+    let services = map.parts.iter();
+    let services = services.map(|part| (part.name.clone(), part.label.clone()));
+    let used: BTreeSet<&StableName> = found
+        .ways
+        .values()
+        .flat_map(|way| way.uses.keys())
+        .filter_map(|what| match what {
+            WayUse::Calls(name) => Some(name),
+            _ => None,
+        })
+        .collect();
+    found.labels = services.filter(|(name, _)| used.contains(name)).collect();
+    Ok(found)
+}
+
+impl Addresses {
+    /// What this way uses and `other` does not.
+    fn only(&self, way: &Way, other: &Way) -> Vec<Used> {
+        let uses = way.uses.iter();
+        uses.filter(|(what, _)| !other.uses.contains_key(what))
+            .map(|(what, sure)| Used {
+                what: what.clone(),
+                sure: *sure,
+                label: match what {
+                    WayUse::Calls(name) => self.labels.get(name).cloned(),
+                    _ => None,
+                },
+            })
+            .collect()
+    }
+
+    /// The addresses that `other` does not have.
+    fn missing_in(&self, other: &Addresses) -> Vec<(StableName, String)> {
+        let ways = self.ways.iter();
+        ways.filter(|(key, _)| !other.ways.contains_key(key))
+            .map(|((app, _), way)| (app.clone(), way.label.clone()))
+            .collect()
+    }
+}
+
+/// The names of the functions of `after` whose code `before` does not have;
+/// with none, the ones that are only in `before`.
+fn changed_functions(before: &Way, after: &Way) -> Vec<String> {
+    let only = |own: &Way, other: &Way| -> Vec<String> {
+        let codes: BTreeSet<&str> = other.functions.iter().map(|own| &*own.code).collect();
+        let own = own.functions.iter();
+        let own = own.filter(|own| !codes.contains(&*own.code));
+        let names: BTreeSet<&String> = own.map(|own| &own.name).collect();
+        names.into_iter().cloned().collect()
+    };
+    let now = only(after, before);
+    if now.is_empty() {
+        only(before, after)
+    } else {
+        now
+    }
+}
+
+/// What is different for the addresses between two points.
+#[must_use]
+pub fn differs(before: &Addresses, after: &Addresses) -> Differs {
+    let mut found = Differs {
+        follows: !before.ways.is_empty() || !after.ways.is_empty(),
+        new: after.missing_in(before),
+        not_found: before.missing_in(after),
+        ..Differs::default()
+    };
+    for (key, now) in &after.ways {
+        let Some(old) = before.ways.get(key) else {
+            continue;
+        };
+        let change = AddressChange {
+            app: key.0.clone(),
+            label: now.label.clone(),
+            new: after.only(now, old),
+            no_longer: before.only(old, now),
+            functions: changed_functions(old, now),
+        };
+        if !change.new.is_empty() || !change.no_longer.is_empty() {
+            found.changed.push(change);
+        } else if !change.functions.is_empty() {
+            found.same_way.push(change);
+        }
+    }
+    found
+}
+
+#[cfg(test)]
+mod tests;

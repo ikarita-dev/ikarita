@@ -31,6 +31,17 @@ fn folder(name: &str) -> PathBuf {
     root
 }
 
+#[test]
+fn only_a_known_change_has_a_difference() {
+    let site = site(folder("differs"));
+    let ask = |path: &str| site.answer(&request("GET", path, &[HOST, WITH_KEY], b""));
+    let answer = ask("/differs/now");
+    assert_eq!((answer.status, answer.kind), (200, "application/json"));
+    for path in ["/differs", "/differs/", "/differs/HEAD", "/differs/../a"] {
+        assert_eq!(ask(path).status, 404, "{path}");
+    }
+}
+
 /// The site of a map with no part and no repository.
 fn site(root: PathBuf) -> Site<'static> {
     Site {
@@ -51,6 +62,9 @@ fn site(root: PathBuf) -> Site<'static> {
         },
         remake: Box::new(|_| None),
         reasons: Box::new(|| serde_json::json!({ "commits": [] })),
+        differs: Box::new(|commit| {
+            (commit == "now").then(|| serde_json::json!({ "follows": true }))
+        }),
         files: std::sync::Mutex::default(),
         forward: Box::new(|call| {
             Ok(client::Answer {
@@ -122,6 +136,7 @@ fn each_call_but_the_page_needs_the_key() {
             ("POST", "/commit"),
             ("POST", "/share"),
             ("POST", "/read"),
+            ("GET", "/differs/now"),
         ] {
             let answer = site.answer(&request(method, path, &headers, b"{}"));
             assert_eq!(answer.status, 403, "{method} {path} {key:?}");

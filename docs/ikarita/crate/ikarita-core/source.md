@@ -29,9 +29,10 @@ None.
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:31`](../../../../crates/core/src/build.rs#L31)
 - [module `ikarita-core::content`](content.md) · approximate · `use` line · [`crates/core/src/content.rs:12`](../../../../crates/core/src/content.rs#L12)
+- [module `ikarita-core::differs`](differs.md) · approximate · `use` line · [`crates/core/src/differs.rs:16`](../../../../crates/core/src/differs.rs#L16)
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:15`](../../../../crates/core/src/entries.rs#L15)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 
@@ -39,10 +40,12 @@ Indirect: 23 more parts, through the parts above.
 flowchart TB
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__content["module content"]
+  crate__ikarita_core__differs["module differs"]
   crate__ikarita_core__entries["module entries"]
   crate__ikarita_core__source["module source"]:::this
   crate__ikarita_core__build -.-> crate__ikarita_core__source
   crate__ikarita_core__content -.-> crate__ikarita_core__source
+  crate__ikarita_core__differs -.-> crate__ikarita_core__source
   crate__ikarita_core__entries -.-> crate__ikarita_core__source
   classDef this stroke-width:3px
 ```

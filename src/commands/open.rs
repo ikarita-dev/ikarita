@@ -3,6 +3,7 @@
 //! the browser (D61, D89).
 
 mod browser;
+mod differs;
 mod page_file;
 mod reasons;
 mod result;

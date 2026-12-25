@@ -187,7 +187,7 @@ fn parts_inside(map: &Map) -> BTreeMap<&StableName, Vec<&StableName>> {
 }
 
 /// The files of some parts, with their comments.
-struct Code(BTreeMap<String, (Vec<u8>, Option<Comments>)>);
+pub(crate) struct Code(BTreeMap<String, (Vec<u8>, Option<Comments>)>);
 
 impl Code {
     fn read<'m>(
@@ -198,7 +198,15 @@ impl Code {
         let paths: BTreeSet<&String> = parts
             .flat_map(|part| part.files.iter().chain(part.span.as_ref().map(|s| &s.path)))
             .collect();
-        let paths: Vec<String> = paths.into_iter().cloned().collect();
+        Code::of(paths.into_iter().cloned().collect(), files, comments)
+    }
+
+    /// The files with these paths.
+    pub(crate) fn of(
+        paths: Vec<String>,
+        files: &dyn FileBytes,
+        comments: &dyn CommentReader,
+    ) -> Result<Code, CoreError> {
         let found = comments.comments(&paths);
         let mut all = BTreeMap::new();
         for (path, comments) in paths.into_iter().zip(found) {
@@ -214,7 +222,7 @@ impl Code {
     /// The line of a file, or of some of its lines: `code` and the hash of
     /// its code when its reader found the comments, else `word` and the
     /// hash of its bytes.
-    fn line(&self, word: &str, path: &str, lines: Option<(u32, u32)>) -> String {
+    pub(crate) fn line(&self, word: &str, path: &str, lines: Option<(u32, u32)>) -> String {
         let Some((bytes, comments)) = self.0.get(path) else {
             return format!("{word} none\n");
         };
