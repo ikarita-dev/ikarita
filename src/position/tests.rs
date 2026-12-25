@@ -17,7 +17,7 @@ fn each_reason_of_the_steps_1_to_3() {
     );
     assert_eq!(
         reason("k=1"),
-        "the position 'k=1' is not valid: 'k' is not a key of a position (view, open, sel)."
+        "the position 'k=1' is not valid: 'k' is not a key of a position (view, open, sel, follow)."
     );
     assert_eq!(
         reason("sel=a&sel=b"),
@@ -78,12 +78,37 @@ fn the_canonical_text_of_the_examples_of_12f() {
 #[test]
 fn step_4_needs_a_part_of_the_map() {
     let position = Position::parse("open=&sel=crate:x").expect("a position");
-    assert!(position.check(|name| name == "crate:x").is_ok());
-    let error = position.check(|_| false).expect_err("not a part");
+    assert!(position.check(|name| name == "crate:x", |_| false).is_ok());
+    let error = position
+        .check(|_| false, |_| false)
+        .expect_err("not a part");
     assert_eq!(
         error.message,
         "the position 'open=&sel=crate:x' is not valid: crate:x is not a part of this map."
     );
+}
+
+#[test]
+fn an_address_that_the_page_follows() {
+    let text = "follow=GET%20/books/%7Bid%7D";
+    let position = Position::parse(text).expect("a position");
+    assert_eq!(position.follow.as_deref(), Some("GET /books/{id}"));
+    assert_eq!(position.canonical(None), text);
+    assert!(
+        position
+            .check(|_| false, |own| own == "GET /books/{id}")
+            .is_ok()
+    );
+    let error = position.check(|_| true, |_| false).expect_err("no address");
+    assert!(
+        error
+            .message
+            .ends_with("GET /books/{id} is not an address that this map can follow.")
+    );
+    for other in ["sel=a", "view=change"] {
+        let message = reason(&format!("follow=a&{other}"));
+        assert!(message.ends_with("'follow' cannot be together with 'sel' or 'view'."));
+    }
 }
 
 #[test]

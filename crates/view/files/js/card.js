@@ -22,28 +22,28 @@ function cardHead(part, removed, box, world) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
     append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
   }
-  const buttons = [];
   const outside = box && box.classList.contains('outside');
   const inside = box && !outside && !box.classList.contains('open-part') && !removed
     ? insideOf(world.levels.get(part.name), world.view === 'change') : 0;
-  if (inside > 0) {
-    buttons.push(cardButton(`Open · ${plural(inside, 'part', 'parts')} inside`, true, (keyboard) => world.open(part.name, keyboard)));
-  }
-  if (outside) buttons.push(cardButton('Go to this part', true, () => world.show(part.name)));
   const { path, line } = part.code;
-  if (world.read && !removed && path && !hasFiles(part)) buttons.push(cardButton('Read the file', false, () => world.read(path, line)));
-  buttons.push(cardButton('Close', false, () => world.close()));
-  append(head, element('div', 'card-buttons', buttons));
-  return head;
+  return append(head, element('div', 'card-buttons', [
+    inside > 0 && cardButton(`Open · ${plural(inside, 'part')} inside`, true, (keyboard) => world.open(part.name, keyboard)),
+    outside && cardButton('Go to this part', true, () => world.show(part.name)),
+    world.read && !removed && path && !hasFiles(part) && cardButton('Read the file', false, () => world.read(path, line)),
+    cardButton('Close', false, () => world.close()),
+  ]));
 }
+
+// The change of a part, in the change view.
+const changeOf = (part, world) => world.view === 'change' && world.change && world.change.part(part.name);
 
 // Each item on its line (28a).
 const itemLines = (items) => items.map((item) => element('div', null, item[0] === '+' ? item : element('code', null, item)));
 
 // At most 5 changed files (D507).
 function changedFiles(part, world) {
-  const { files } = (world.view === 'change' && world.change && world.change.part(part.name)) || {};
-  return files && element('li', 'fact', [`${plural(files.length, 'file', 'files')} changed:`,
+  const { files } = changeOf(part, world) || {};
+  return files && element('li', 'fact', [`${plural(files.length, 'file')} changed:`,
     itemLines(files.length > 5 ? [...files.slice(0, 5), `+${files.length - 5} more`] : files)]);
 }
 
@@ -55,11 +55,9 @@ function aboutSection(part, removed, world) {
   const text = part.description;
   const bare = !isCode(part) || hasFacts(part);
   if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || element('p', 'none-here', 'None.')));
-  let content = [];
-  if (!text) {
-    content.push(element('p', 'no-description', 'No description yet.'),
-      element('p', 'agent-will', 'Your agent will describe this part the next time it changes it.'));
-  } else {
+  let content = [element('p', 'no-description', 'No description yet.'),
+    element('p', 'agent-will', 'Your agent will describe this part the next time it changes it.')];
+  if (text) {
     // The text of the description file, then the texts of the code. Two
     // texts, or an app with an output, name their sources (D117, D516).
     const { descriptionFile: own, manifestDescription: manifest, docComment: doc } = text;
@@ -70,42 +68,42 @@ function aboutSection(part, removed, world) {
   }
   const age = text && !removed ? world.ages.get(part.name) : null;
   if (ageWords(age)) {
-    const changed = world.view === 'change' && world.change && world.change.part(part.name);
+    const changed = changeOf(part, world);
     content.push(element('p', changed && changed.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age),
       age.commit ? { title: age.commit } : null));
   }
-  if (!removed) content = [world.edit(part, content)];
-  // The base class and the module of Ruby code (D424, D426).
-  if (facts) content.push(facts);
-  const quiet = removed ? null : leftOutLine(world.leftOut.get(part.name) || []);
-  if (quiet) content.push(element('p', 'left-out', quiet));
-  if (removed) content.push(element('p', 'removed-since', `Removed since ${(world.compared.commit || '').slice(0, 7)}.`));
-  return section('about', 'What it does', null, content);
+  const quiet = !removed && leftOutLine(world.leftOut.get(part.name) || []);
+  return section('about', 'What it does', null, [
+    removed ? content : world.edit(part, content),
+    // The base class and the module of Ruby code (D424, D426).
+    facts,
+    quiet && element('p', 'left-out', quiet),
+    removed && element('p', 'removed-since', `Removed since ${(world.compared.commit || '').slice(0, 7)}.`),
+  ]);
 }
 
 // In the order of the small card; the large card puts "Uses" and "Used
 // by" in its second column.
 function cardSections(part, removed, world) {
   if (part.quiet) return element('div', 'card-columns', element('div', 'column-a', quietSections(part, world)));
-  const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
-  // "Used for" comes first: what the app uses the service for (D322).
-  if (!removed && (part.role === 'outside' || part.role === 'data')) left.unshift(usedForSection(part, world));
-  if (!removed) left.unshift(reachSection(part, world), routesSection(part, world), filesSection(part, world));
   const unknown = !hasFiles(part) && NOT_KNOWN[part.role];
-  if (unknown) {
+  const left = [
+    !removed && [
+      reachSection(part, world), routesSection(part, world), filesSection(part, world),
+      // "Used for" comes first: what the app uses the service for (D322).
+      (part.role === 'outside' || part.role === 'data') && usedForSection(part, world),
+    ],
+    part.folder ? insideSection(part, world) : aboutSection(part, removed, world),
     // A host in the code does not prove a call in production (D308).
-    const lines = part.facts.some((fact) => fact.name === 'host') ? [...unknown, NOT_KNOWN_HOST] : unknown;
-    left.push(section('not-known', 'Not known from the code', null, element('ul', 'not-known-list', lines.map((text) => element('li', null, text)))));
-  }
-  if (part.tags.length > 0) {
-    left.push(section('tags', 'Tags', null, element('div', 'tag-list', part.tags.map((tag) => element('span', 'tag', tag)))));
-  }
-  if (!removed) left.push(entrySection(part, world));
-  left.push(section('code', 'Code', null, [
-    element('div', null, placeNode(world.links, hasFiles(part) || (hasFacts(part) && part.code.path !== pathOf(part)) ? { path: `${pathOf(part)}/`, line: null } : part.code, removed)),
-    element('p', 'stable-name', [part.folder ? 'Name: ' : 'Stable name: ', element('code', null, part.name)]),
-  ]));
-  if (!removed) left.push(limitSection(world.limits.get(part.name), world.links));
+    unknown && notKnown('Not known from the code', hasFact(part, 'host') ? [...unknown, NOT_KNOWN_HOST] : unknown),
+    part.tags.length > 0 && section('tags', 'Tags', null, element('div', 'tag-list', part.tags.map((tag) => element('span', 'tag', tag)))),
+    !removed && entrySection(part, world),
+    section('code', 'Code', null, [
+      element('div', null, placeNode(world.links, hasFiles(part) || (hasFacts(part) && part.code.path !== pathOf(part)) ? { path: `${pathOf(part)}/`, line: null } : part.code, removed)),
+      element('p', 'stable-name', [part.folder ? 'Name: ' : 'Stable name: ', element('code', null, part.name)]),
+    ]),
+    !removed && limitSection(world.limits.get(part.name), world.links),
+  ];
   // A removed part has no neighbours of now (12e).
   const near = removed ? { uses: [], usedBy: [] } : neighboursOf(part, world);
   return element('div', 'card-columns', [element('div', 'column-a', left), element('div', 'column-b', [
@@ -134,24 +132,38 @@ function makeCard(stage, covered, onSize) {
     size.title = words;
     icon.setAttribute('d', on ? SMALLER : LARGER);
   }
+  const below = () => !large() && card.offsetTop > stage.clientHeight / 4;
   size.addEventListener('click', () => {
     setLarge(!large());
     onSize(large());
   });
   setLarge(false);
+  function fill(key, label, nodes) {
+    card.hidden = false;
+    card.setAttribute('aria-label', label);
+    content.replaceChildren();
+    append(content, nodes);
+    if (shown !== key) body.scrollTop = 0;
+    shown = key;
+  }
   return {
     // No card for null; the next card is small.
     show(part, removed, box, world) {
-      card.hidden = part === null;
       if (part === null) {
+        card.hidden = true;
         setLarge(false);
         shown = null;
         return;
       }
-      card.setAttribute('aria-label', `Card of ${part.label}`);
-      content.replaceChildren(cardHead(part, removed, box, world), cardSections(part, removed, world));
-      if (shown !== part.name) body.scrollTop = 0;
-      shown = part.name;
+      card.classList.remove('of-way');
+      fill(part.name, `Card of ${part.label}`, [cardHead(part, removed, box, world), cardSections(part, removed, world)]);
+    },
+    // The card of an address (35a), small at first; `focus` for the keyboard.
+    showWay(way, title, world, focus) {
+      setLarge(false);
+      card.classList.add('of-way');
+      fill(way, `Card of the address ${title}`, wayCard(way, title, world));
+      if (focus) content.querySelector('.card-button').focus();
     },
     isLarge: large,
     makeSmall() {
@@ -159,6 +171,8 @@ function makeCard(stage, covered, onSize) {
       onSize(false);
     },
     // The width of the stage right of the small card, 390 px; else 0 (12b).
-    room: () => (card.hidden || large() ? 0 : stage.clientWidth - card.offsetLeft),
+    room: () => (card.hidden || large() || below() ? 0 : stage.clientWidth - card.offsetLeft),
+    // The height over the card of an address in a narrow window (35a).
+    height: () => (below() ? card.offsetTop : Infinity),
   };
 }

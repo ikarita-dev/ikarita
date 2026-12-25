@@ -8,6 +8,7 @@ const { write } = require('./write');
 
 const APPS = {
   cakephp: ['php-cakephp-library', ['config/aa_secretzq.php', 'templates/Books/aa_secretzq.php', 'templates/secretzq/a.php', 'webroot/aa_secretzq.css']],
+  workshop: ['php-cakephp-workshop', ['config/aa_secretzq.php', 'templates/Repairs/aa_secretzq.php']],
   laravel: ['content-laravel', ['config/aa_secretzq.php', 'content/aa_secretzq.md', 'resources/views/recipes/aa_secretzq.blade.php', 'public/secretzq.css']],
   rails: ['content-rails', ['content/aa_secretzq.yml', 'public/aa_secretzq.html', 'config/secretzq.yml']],
   next: ['content-next', ['content/lessons/aa_secretzq.mdx', 'public/secretzq/a.svg', 'public/aa_secretzq.svg']],

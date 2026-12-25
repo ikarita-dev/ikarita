@@ -122,7 +122,10 @@ impl<'a> Now<'a> {
         });
         let views = Views::of(&now, before.as_ref());
         // The position, step 4: before the page and before any request.
-        position.check(|name| views.knows(&now.map, name))?;
+        position.check(
+            |name| views.knows(&now.map, name),
+            |label| now.reach.follows(&now.map, label),
+        )?;
         let uncommitted = !status.is_empty();
         let commit = commit(&history, &point)?;
         let links = |map: &Map| {

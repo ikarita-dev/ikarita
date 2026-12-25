@@ -196,8 +196,12 @@ function drawLevel(svg, view, entering) {
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
   const words = svgElement('g', { class: 'words' }, [
     places.request && requestNode(places.request),
-    places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => wordNode(line.word)),
-    (places.rows || []).map((row) => rowNode(row, view.open, parts.get(row.part))),
+    places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
+    (places.rows || []).map((row) => {
+      const node = rowNode(row, view.open, parts.get(row.part));
+      if (row.more) node.firstChild.dataset.part = row.part;
+      return node;
+    }),
   ]);
   const path = pathGroup(places, all, data.open, view.go, view.texts);
   if (entering) {
@@ -254,7 +258,7 @@ function showSelection(svg, name, lines) {
   for (const box of svg.querySelectorAll('.box')) {
     const chosen = box.dataset.part === name;
     box.classList.toggle('selected', chosen);
-    box.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    box.setAttribute('aria-pressed', chosen);
   }
   const chosen = name === null || !lines ? [] : linesOf(svg, name);
   for (const line of svg.querySelectorAll('.line')) line.classList.toggle('chosen', chosen.includes(line));

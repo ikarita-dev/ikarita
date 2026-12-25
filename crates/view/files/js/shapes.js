@@ -6,21 +6,21 @@ function roundedRectangle(w, h, r) {
     + `H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
 }
 
-// { path, extra } of a part; `extra` is null for a shape with no extra
+// { path, extra } of a part; no `extra` for a shape with no extra
 // line.
 function shapeOf(part, w, h) {
   const cut = part.form === 'cut';
   switch (part.role) {
     case 'app':
-      if (cut) return { path: `M12 0H${w - 12}L${w} 12V${h - 12}L${w - 12} ${h}H12L0 ${h - 12}V12Z`, extra: null };
-      return { path: roundedRectangle(w, h, 11), extra: null };
+      if (cut) return { path: `M12 0H${w - 12}L${w} 12V${h - 12}L${w - 12} ${h}H12L0 ${h - 12}V12Z` };
+      return { path: roundedRectangle(w, h, 11) };
     case 'inside':
       if (cut) return { path: `M0 0H${w - 15}L${w} 15V${h}H0Z`, extra: `M${w - 15} 0V15H${w}` };
-      return { path: roundedRectangle(w, h, 2.5), extra: null };
+      return { path: roundedRectangle(w, h, 2.5) };
     case 'outside':
-      return { path: `M12 0H${w}L${w - 12} ${h}H0Z`, extra: null };
+      return { path: `M12 0H${w}L${w - 12} ${h}H0Z` };
     case 'job':
-      return { path: `M0 0H${w - 12}L${w} ${h / 2}L${w - 12} ${h}H0Z`, extra: null };
+      return { path: `M0 0H${w - 12}L${w} ${h / 2}L${w - 12} ${h}H0Z` };
     default: {
       const r = h < 70 ? 5 : 8;
       return {

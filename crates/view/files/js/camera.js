@@ -17,6 +17,8 @@ function placeDots(stage, x, y, k) {
   stage.style.setProperty('--dot-y', `${(-y * k) % step}px`);
 }
 
+const factsHeight = (stage) => stage.querySelector('.facts')?.offsetHeight ?? 0;
+
 // `room()`: the room of the small card at the right of the stage, or 0.
 function makeCamera(stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
@@ -28,6 +30,9 @@ function makeCamera(stage, svg, percent, room) {
   let automatic = false;
   // The room of the card at the last fit (D326).
   let fitRoom = 0;
+  // While the page follows an address (35a): the boxes of its way, the width
+  // of the list that closed, and the height over the card.
+  let way = null;
 
   function size() {
     return { cw: stage.clientWidth, ch: stage.clientHeight };
@@ -56,19 +61,47 @@ function makeCamera(stage, svg, percent, room) {
     const H = camera.height;
     if (cw === 0 || ch === 0 || W === 0 || H === 0) return;
     // The line of facts lies over the bottom of the stage.
-    const facts = stage.querySelector('.facts');
-    const ah = ch - (facts ? facts.offsetHeight : 0) - 8;
+    const ah = ch - factsHeight(stage) - 8;
     // The card never changes k: a readable picture goes under the card,
     // from 8 px at the left; else it is centred left of the card (D331).
     fitRoom = room();
-    const k = Math.max(Math.min((cw - 16) / W, ah / H, LARGEST_FIT), 0.01);
-    camera.k = k;
-    camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;
-    camera.y = -Math.max(0, ah / k - H) * 0.35;
+    const scale = (width, height) => Math.max(Math.min((width - 16) / W, height / H, LARGEST_FIT), 0.01);
+    if (way) fitWay(Math.min(cw - fitRoom, window.innerWidth), Math.min(ah, way.height()), scale);
+    else {
+      const k = scale(cw, ah);
+      camera.k = k;
+      camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;
+      camera.y = -Math.max(0, ah / k - H) * 0.35;
+    }
     fitted = true;
     apply();
     if (after) after();
     automatic = true;
+  }
+
+  // The way of an address left of the card: at the scale of the wide stage
+  // when it fits, else smaller, but never below 75 % of the scale with the
+  // list; then the most of its boxes show (35a).
+  function fitWay(width, height, scale) {
+    // The stage has a new width: first the picture at its scale.
+    apply();
+    const s = stage.getBoundingClientRect();
+    const boxes = way.nodes.map((node) => {
+      const r = (node.querySelector('.shape') || node).getBoundingClientRect();
+      return [[(r.left - s.left) / camera.k + camera.x, r.width / camera.k], [(r.top - s.top) / camera.k + camera.y, r.height / camera.k]];
+    });
+    const sides = [[width, camera.width, 0.5], [height, camera.height, 0.35]].map(([room, whole, part], at) => {
+      const own = boxes.map((box) => box[at]).sort((a, b) => a[0] - b[0]);
+      return { room: room - 24, whole, part, own, length: Math.max(...own.map(([from, size]) => from + size)) - own[0][0] };
+    });
+    const k = Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length))));
+    camera.k = k;
+    [camera.x, camera.y] = sides.map(({ room, whole, part, own, length }) => {
+      if (whole * k <= room) return (whole - (room + 24) / k) * part;
+      if (length * k <= room) return Math.min(own[0][0], Math.max(0, own[0][0] + length - room / k)) - 12 / k;
+      const shown = ([at]) => own.filter(([from, size]) => from >= at && (from + size - at) * k <= room).length;
+      return own.reduce((best, box) => (shown(box) > shown(best) ? box : best))[0] - 12 / k;
+    });
   }
 
   // A new size of the stage, not of the window (the note, 12b): the first
@@ -152,6 +185,10 @@ function makeCamera(stage, svg, percent, room) {
     isActive: () => framed && active,
     release: () => activate(false),
     scaleAtCentre,
+    // { nodes, list, height }, or null for no address.
+    setWay(next) {
+      way = next;
+    },
     moveBy,
     shift,
     setPicture(width, height) {
@@ -167,8 +204,7 @@ function makeCamera(stage, svg, percent, room) {
 function revealBox(stage, box, camera, room) {
   const s = stage.getBoundingClientRect();
   const r = box.querySelector('.shape').getBoundingClientRect();
-  const facts = stage.querySelector('.facts');
-  const bottom = s.bottom - (facts ? facts.offsetHeight : 0);
+  const bottom = s.bottom - factsHeight(stage);
   const by = (low, high, start, end) => {
     if (low >= start && high <= end) return 0;
     return low < start || high - low > end - start - 32 ? start + 16 - low : end - 16 - high;

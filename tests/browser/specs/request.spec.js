@@ -58,7 +58,7 @@ test('the line of a small box shows only with it', async ({ page }) => {
   expect(await quiet.evaluateAll((lines) => lines.some((line) => getComputedStyle(line).display !== 'none'))).toBe(true);
 });
 
-test('the field of the routes takes an address, a path or a part of one, and a route selects its code', async ({ page }) => {
+test('the field of the routes takes an address, a path or a part of one, and a route follows the address', async ({ page }) => {
   await open(page, pages().orders);
   await box(page, 'route-file:routes').click();
   const field = page.locator('.route-field');
@@ -71,7 +71,7 @@ test('the field of the routes takes an address, a path or a part of one, and a r
   }
   await field.fill('/orders/7');
   await page.locator('.route').click();
-  expect((await shown(page)).sel).toBe('php-file:app/Http/Controllers/OrderController.php');
+  await expect(page.locator('.card h2')).toHaveText('GET /orders/{order}');
 });
 
 test('one App in a subfolder: the page opens the App, and the picture above it has the other top folders', async ({ page }) => {

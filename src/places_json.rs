@@ -169,6 +169,8 @@ struct SnapshotBox<'a> {
     part: &'a StableName,
     band: &'static str,
     removed: bool,
+    /// Only there when it is true (D850).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
     change_only: bool,
     x: Number,
     y: Number,

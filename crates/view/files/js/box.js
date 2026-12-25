@@ -27,30 +27,22 @@ function labelLines(label, room) {
 // the badges.
 function levelText(part, ending, width, readers) {
   const wraps = part.label.length * LABEL_CHAR > width - 22;
-  const lines = [
+  const words = part.line || (part.description && part.description.summary);
+  const facts = !isCode(part) || hasFacts(part);
+  return [
     element('div', 'l1', [
       markWord('mark-word'),
       kindNodes(part),
       outputWords(part).map((word) => element('span', 'chip', word)),
     ]),
-    wraps ? element('div', 'label wraps', labelLines(part.label, width - 22)) : element('div', 'label', part.label),
+    element('div', wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
+    element('div', words || facts ? 'summary' : 'summary none',
+      words ? withCode(words) : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
+    isCode(part) && [markWord('stale-word'), element('div', 'l4', [
+      element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
+      ending,
+    ])],
   ];
-  if (part.line) {
-    lines.push(element('div', 'summary', withCode(part.line)));
-  } else if (part.description) {
-    lines.push(element('div', 'summary', withCode(part.description.summary)));
-  } else if (!isCode(part) || hasFacts(part)) {
-    lines.push(element('div', 'summary', boxFacts(part, width, wraps ? 1 : 2, readers)));
-  } else {
-    lines.push(element('div', 'summary none', 'no description yet'));
-  }
-  if (!isCode(part)) return lines;
-  lines.push(markWord('stale-word'));
-  lines.push(element('div', 'l4', [
-    element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
-    ending,
-  ]));
-  return lines;
 }
 
 // One package (D438), or the first fact of a data store or a folder, with

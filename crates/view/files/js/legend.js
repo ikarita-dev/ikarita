@@ -50,8 +50,7 @@ function noDescriptionEntry(data) {
   const code = data.now.parts.filter((part) => isCode(part) && !hasFiles(part));
   const n = code.filter((part) => !part.description).length;
   if (n === 0) return [];
-  const many = code.length === 1 ? 'part' : 'parts';
-  return [['none', `The part has no description. This map has ${n} of ${code.length} ${many} with no description.`]];
+  return [['none', `The part has no description. This map has ${n} of ${plural(code.length, 'part')} with no description.`]];
 }
 
 // The shapes of the roles with a sign, when the map has such a part (D216).
@@ -79,7 +78,7 @@ function olderMap() {
 function showLegend(node, data, view, places) {
   const has = (test) => places.boxes.some(test);
   const entries = FRAME_ENTRIES.concat(
-    has((place) => place.part.startsWith('dir:')) ? [FOLDER_ENTRY] : [],
+    has((place) => place.part.startsWith('dir:') && place.look !== 'frame') ? [FOLDER_ENTRY] : [],
     has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
     VIEW_ENTRIES[view], roleEntries(data), noDescriptionEntry(data),
   );

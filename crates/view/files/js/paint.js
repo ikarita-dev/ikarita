@@ -36,7 +36,7 @@ function countBox(box, words) {
   else if (badges) {
     badges.prepend(node);
     // Beside the button of a large folder: `208 routes`, never a cut number.
-    if (node.offsetWidth > badges.clientWidth) node.textContent = plural(parseInt(words, 10), 'route', 'routes');
+    if (node.offsetWidth > badges.clientWidth) node.textContent = plural(parseInt(words, 10), 'route');
   }
   else box.querySelector('.mark-word').after(node);
   box.classList.add('counted');
@@ -111,13 +111,14 @@ function paintImpact(svg, impact) {
   clearMarks(svg);
   if (impact === null) return;
   svg.classList.add('has-focus');
+  const classes = (mark) => [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'];
   const labels = new Map([...svg.querySelectorAll('.box')].map((box) => [box.dataset.part, (box.querySelector('.label') || box).textContent]));
   for (const box of svg.querySelectorAll('.box')) {
     const name = box.dataset.part;
     const mark = box.classList.contains('open-part') ? null : impact.boxes.get(name);
     if (mark) {
       markBox(box, {
-        classes: [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'],
+        classes: classes(mark),
         word: impactWord(mark),
         quiet: !mark.direct,
         way: !mark.direct && wayWords(impact, name, (part) => labels.get(part)),
@@ -133,7 +134,7 @@ function paintImpact(svg, impact) {
   for (const line of svg.querySelectorAll('.line')) {
     const mark = impact.lines.get(lineKey(line.dataset.from, line.dataset.to));
     if (!mark) continue;
-    line.classList.add('marked', mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect');
+    line.classList.add('marked', ...classes(mark));
     marked.push(line);
   }
   raiseLines(marked.filter((line) => line.classList.contains('indirect')));

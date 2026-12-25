@@ -7,9 +7,19 @@ function section(cls, title, count, content) {
 }
 
 // The first 30 rows, then the rest behind `and N more` (D314).
+// What the map cannot say, one line for each fact.
+function notKnown(title, lines) {
+  return section('not-known', title, null, element('ul', 'not-known-list', lines.map((text) => element('li', null, text))));
+}
+
+// The rows after the first ones, closed.
+function moreRows(words, rows) {
+  return element('details', 'more-items', [element('summary', null, words), rows]);
+}
+
 function longList(cls, rows) {
   return [element('ul', cls, rows.slice(0, 30)),
-    rows.length > 30 && element('details', 'more-items', [element('summary', null, `and ${rows.length - 30} more`), element('ul', cls, rows.slice(30))])];
+    rows.length > 30 && moreRows(`and ${rows.length - 30} more`, element('ul', cls, rows.slice(30)))];
 }
 
 // The lines of now of the level of the parent, and the parts at depth 2
@@ -47,7 +57,7 @@ function neighbourSection(cls, title, items, indirect, world) {
   });
   return section(cls, title, items.length, [
     rows.length > 0 ? element('ul', 'neighbours', rows) : element('p', 'none-here', 'None in this picture.'),
-    indirect > 0 && element('p', 'indirect-count', `Indirect: ${plural(indirect, 'more part', 'more parts')}, through the parts above.`),
+    indirect > 0 && element('p', 'indirect-count', `Indirect: ${plural(indirect, 'more part')}, through the parts above.`),
   ]);
 }
 

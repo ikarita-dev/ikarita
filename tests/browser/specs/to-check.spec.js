@@ -20,7 +20,8 @@ test('a changed template: the card names each address that shows it, and the fil
   await expect(section(page).locator('.route-page').first()).toHaveText('Books/view.php');
   // The mark is a sign on the box, and complete words on the card.
   await expect(page.locator('.card .card-marks')).toHaveText('~ changed');
-  await section(page).locator('.route').first().click();
+  // The name of the file selects the file, a row follows its address (35a).
+  await section(page).locator('.route-group .owner').first().click();
   await expect(page.locator('.card h2')).toHaveText('BooksController.php');
 });
 

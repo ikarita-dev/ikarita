@@ -17,6 +17,8 @@ pub struct Position {
     pub view: Option<String>,
     pub open: Option<String>,
     pub sel: Option<String>,
+    /// The label of an address that the page follows (35a).
+    pub follow: Option<String>,
 }
 
 impl Position {
@@ -43,9 +45,10 @@ impl Position {
                 "view" => &mut position.view,
                 "open" => &mut position.open,
                 "sel" => &mut position.sel,
+                "follow" => &mut position.follow,
                 _ => {
                     return Err(bad(format!(
-                        "'{key}' is not a key of a position (view, open, sel)"
+                        "'{key}' is not a key of a position (view, open, sel, follow)"
                     )));
                 }
             };
@@ -63,17 +66,34 @@ impl Position {
                 "'{view}' is not a view (structure, change, impact)"
             )));
         }
+        if position.follow.is_some() && (position.sel.is_some() || position.view.is_some()) {
+            return Err(bad(
+                "'follow' cannot be together with 'sel' or 'view'".to_owned()
+            ));
+        }
         Ok(position)
     }
 
     /// Step 4, after the map is made: the value of `open` (when not empty)
     /// and of `sel` must name a part of the map of now, or a part that the
-    /// change data shows as removed. `known` says if a name is such a part.
+    /// change data shows as removed. `known` says if a name is such a part,
+    /// and `followed` if the map can follow an address.
     ///
     /// # Errors
     ///
-    /// `bad-position`: `<name> is not a part of this map`.
-    pub fn check(&self, known: impl Fn(&str) -> bool) -> Result<(), ErrorMessage> {
+    /// `bad-position`: `<name> is not a part of this map`, or `<label> is not
+    /// an address that this map can follow`.
+    pub fn check(
+        &self,
+        known: impl Fn(&str) -> bool,
+        followed: impl Fn(&str) -> bool,
+    ) -> Result<(), ErrorMessage> {
+        if let Some(label) = self.follow.as_deref().filter(|label| !followed(label)) {
+            return Err(bad_position(
+                &self.text,
+                &format!("{label} is not an address that this map can follow"),
+            ));
+        }
         let names = [
             self.open.as_deref().filter(|name| !name.is_empty()),
             self.sel.as_deref(),
@@ -90,7 +110,7 @@ impl Position {
     }
 
     /// The canonical text (12f): the keys in the order `view`, `open`,
-    /// `sel`, each value encoded, with each key that has its default left
+    /// `sel`, `follow`, each value encoded, with each key that has its default left
     /// out. `home_open` is the open part of home (07b).
     #[must_use]
     pub fn canonical(&self, home_open: Option<&str>) -> String {
@@ -109,6 +129,9 @@ impl Position {
         }
         if let Some(sel) = &self.sel {
             items.push(format!("sel={}", encode(sel)));
+        }
+        if let Some(follow) = &self.follow {
+            items.push(format!("follow={}", encode(follow)));
         }
         items.join("&")
     }

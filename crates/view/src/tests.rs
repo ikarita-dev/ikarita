@@ -206,7 +206,7 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0", Mode::File);
-    assert!(code.contains("const SNAPSHOT_VERSION = 13;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 14;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 
@@ -265,7 +265,7 @@ fn the_words_of_a_mark_are_inside_the_box() {
     }
     let code = read("js/box.js");
     assert!(code.contains("element('div', 'l1', [\n      markWord('mark-word'),"));
-    assert!(code.contains("lines.push(markWord('stale-word'));"));
+    assert!(code.contains("isCode(part) && [markWord('stale-word'), element('div', 'l4', ["));
     assert!(read("js/level.js").contains(
         "svgElement('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }"
     ));
@@ -283,11 +283,9 @@ fn only_a_new_size_of_the_window_fits_the_picture_again() {
     assert!(main.contains("window.addEventListener('resize', () => {\n    if (camera.isAutomatic() || pendingFit) fit();"));
     // D326, D331: a card that opens or closes at the automatic fit fits
     // again, with the same zoom.
-    assert!(
-        main.contains(
-            "if (level || (view && camera.isAutomatic()) || camera.roomChanged()) fit();"
-        )
-    );
+    assert!(main.contains(
+        "if (level || other || (view && camera.isAutomatic()) || camera.roomChanged()) fit();"
+    ));
     assert!(read("js/camera.js").contains("roomChanged: () => automatic && fitRoom !== room(),"));
     assert!(main.contains("new ResizeObserver(() => camera.follow()).observe(stage);"));
     assert!(!main.contains("ResizeObserver(() => camera.fit())"));
@@ -309,8 +307,12 @@ fn the_card_keeps_the_zoom_and_the_move_to_a_box_uses_the_width_that_the_card_le
         "a large level keeps the full width"
     );
     assert!(
-        camera.contains("const k = Math.max(Math.min((cw - 16) / W, ah / H, LARGEST_FIT), 0.01);")
+        camera.contains("const scale = (width, height) => Math.max(Math.min((width - 16) / W, height / H, LARGEST_FIT), 0.01);")
     );
+    // The full width, but for the way of an address (D854), which has its
+    // own function and never goes below 75 % of the scale before.
+    assert!(camera.contains("    else {\n      const k = scale(cw, ah);\n      camera.k = k;"));
+    assert!(camera.contains("scale(stage.clientWidth - way.list, height) * 0.75"));
     assert!(camera.contains("camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;"));
     assert!(camera.contains("Math.max(x, Math.min(camera.x + 8 / camera.k, end))"));
     assert!(read("js/level.js").contains(
