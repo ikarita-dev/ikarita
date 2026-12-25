@@ -131,7 +131,13 @@ fn a_class_that_is_only_named_does_not_run() {
         ),
         (
             "app/services/finder.rb",
-            "class Finder < Base\n  LIMIT = 5\n\n  def call\n    Ink.new\n  end\nend\n",
+            "class Finder < Base\n  include Words\n\n  LIMIT = 5\n\n  def call\n    Ink.new\n  end\n\n  def load\n    Gem::Preloader.new(1).call\n  end\nend\n",
+        ),
+        ("app/services/words.rb", "module Words\nend\n"),
+        // It takes the same module, and calls an object of its own.
+        (
+            "app/services/runner.rb",
+            "class Runner\n  include Words\n\n  def run(job)\n    job.call\n  end\nend\n",
         ),
         (
             "app/services/sources.rb",

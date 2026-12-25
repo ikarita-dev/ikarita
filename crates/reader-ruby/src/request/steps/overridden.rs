@@ -5,7 +5,7 @@
 use std::collections::{HashMap, HashSet};
 
 use super::classes::{Classes, Role};
-use crate::parse::{Chain, Root};
+use crate::parse::{Chain, Macro, Root};
 
 /// The names that the files call.
 pub(super) struct Overridden<'f> {
@@ -31,6 +31,22 @@ fn open_calls<'f>(chain: &'f Chain, is_class: bool) -> impl Iterator<Item = &'f 
     })
 }
 
+/// True for `Preloader`, and not for `RUNNER`, which can hold any object.
+fn is_class_name(name: &str) -> bool {
+    let last = name.rsplit("::").next().unwrap_or(name);
+    last.chars().any(|own| own.is_ascii_lowercase())
+}
+
+/// The modules that the classes of a file take in.
+fn modules(macros: &[Macro]) -> HashSet<&str> {
+    let taken = macros
+        .iter()
+        .filter(|own| matches!(own.name.as_str(), "include" | "prepend" | "extend"));
+    taken
+        .flat_map(|own| own.args.iter().map(String::as_str))
+        .collect()
+}
+
 impl<'f> Overridden<'f> {
     pub(super) fn new(classes: &Classes<'f>) -> Self {
         let mut all = Overridden {
@@ -49,6 +65,7 @@ impl<'f> Overridden<'f> {
                     .iter()
                     .flat_map(|own| own.args.iter().map(String::as_str)),
             );
+            let modules = modules(&inside.macros);
             for member in &inside.members {
                 let nesting = &inside.nestings[member.nesting as usize];
                 let sets = member.sets.iter().map(|(_, chain)| chain);
@@ -56,7 +73,13 @@ impl<'f> Overridden<'f> {
                     let mut is_class = false;
                     match &chain.root {
                         Root::Const(name) => {
-                            if let Some(to) = classes.of(name, nesting) {
+                            // A class of a gem is a known class too.
+                            is_class = is_class_name(name);
+                            // `include Words` gives no object of `Words`.
+                            let is_taken = member.name.is_empty()
+                                && chain.links.is_empty()
+                                && modules.contains(name.as_str());
+                            if let Some(to) = classes.of(name, nesting).filter(|_| !is_taken) {
                                 is_class = true;
                                 let by = all.named_by.entry(to).or_default();
                                 if by.last() != Some(&path) {
