@@ -72,6 +72,14 @@ function requestPages(scratch, out) {
     pages[name] = out(scratch, `${name}.html`);
     ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
   }
+  // The payments change after the first commit: a file that the folder of
+  // another route comes before, and the page that uses it.
+  const paid = ScratchRepo.ofExample(scratch, 'paid', 'js-next-workshop', 'paid');
+  for (const file of ['lib/payments.ts', 'app/api/payments/route.ts']) fs.appendFileSync(path.join(paid.root, file), '\n// A change.\n');
+  write(paid.root, Object.fromEntries(['parts', 'tools', 'staff', 'days'].flatMap((name) => ['a', 'b', 'c', 'd', 'e'].map((page) => [`app/stock/${name}/${page}/page.tsx`, 'import { Price } from "@/components/price";\nexport default function Page() { return <Price cents={1} />; }\n']))));
+  paid.commitAll();
+  pages.paid = out(scratch, 'paid.html');
+  paid.run(['open', '--out', pages.paid, '--since', 'HEAD~1']);
   return pages;
 }
 

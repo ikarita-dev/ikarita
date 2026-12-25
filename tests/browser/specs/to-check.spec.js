@@ -138,3 +138,46 @@ test('the view Change shows a changed folder and file that a full frame hides, a
   await expect(area).toHaveCount(0);
   expect(await places()).toEqual([...before]);
 });
+
+// An app whose folders are its addresses (33g): one row for each address.
+const next = (page, position, name = 'cycles') => open(page, pages()[name], position);
+const rows = async (page) => (await section(page).locator('.route').allInnerTexts()).map((row) => row.split(/\s*\n+\s*/).filter(Boolean).join(' '));
+
+test('Next.js: a piece, a layout and the code before the routes name their addresses', async ({ page }) => {
+  await next(page, 'view=impact&open=js-folder:components&sel=js-file:components/repair-status.tsx');
+  await expect(section(page).locator('.count-chip')).toHaveText('4 of 12 routes');
+  expect(await rows(page)).toEqual(['/ page', '/bikes/[id] page', '/repairs page', '/repairs/[id] page']);
+  await expect(section(page).locator('.not-in-list')).toHaveText('An address that uses it only through a URL that the code makes from a variable, a rewrite or a job is not in this list.');
+  // The code of the browser that calls an address leads to its code.
+  await next(page, 'view=impact&open=js-folder:db&sel=js-file:db/bikes.ts');
+  expect(await rows(page)).toEqual(['/api/bikes GET', '/bikes page', '/bikes/[id] page', '/repairs/new page']);
+  await next(page, 'view=impact&sel=js-file:proxy.ts');
+  await expect(section(page).locator('.count-chip')).toHaveText('8 of 12 routes');
+  await next(page, 'view=impact&open=js-folder:app&sel=js-file:app/layout.tsx');
+  await expect(section(page).locator('.count-chip')).toHaveText('10 of 12 routes');
+  // All addresses are one row; a click shows them.
+  await next(page, 'view=impact&sel=js-folder:db');
+  await expect(section(page).locator('.route-hint')).toHaveText('Each route of the app uses a file of this folder.');
+  expect(await rows(page)).toEqual(['Every address 12 routes']);
+  await section(page).locator('.route').click();
+  await expect(section(page).locator('.route')).toHaveCount(12);
+  await section(page).locator('.route', { hasText: '/login' }).click();
+  await expect(page.locator('.card h2')).toHaveText('page.tsx');
+});
+
+test('Next.js: a long list says a folder one time, and a row keeps its address under a mark', async ({ page }) => {
+  await next(page, 'view=impact&open=js-folder:components&sel=js-file:components/price.tsx', 'paid');
+  await expect(section(page).locator('.count-chip')).toHaveText('21 of 32 routes');
+  expect(await rows(page)).toEqual(['/invoices/[id] page', '/stock/… 20 routes']);
+  await next(page, 'view=impact&sel=js-folder:lib');
+  await expect(box(page, 'js-folder:app/login').locator('.item-text')).toBeVisible();
+  await expect(box(page, 'js-folder:app/login').locator('.route-count')).toHaveCount(0);
+});
+
+test('Next.js: a change counts only the files that changed, not the first file of their folder', async ({ page }) => {
+  await next(page, 'view=change&sel=js-folder:lib', 'paid');
+  await expect(section(page).locator('.route-hint')).toHaveText('Each of these routes uses payments.ts.');
+  expect(await rows(page)).toEqual(['/api/payments POST', '/invoices/[id] page']);
+  await next(page, 'view=change&sel=js-folder:app/api', 'paid');
+  expect(await rows(page)).toEqual(['/api/payments POST']);
+});
