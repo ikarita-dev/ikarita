@@ -142,20 +142,34 @@ fn facts_of(tree: &Tree) -> Result<Facts, String> {
 
 #[test]
 fn each_request_of_the_example_reaches_what_a_person_found_in_the_code() {
-    let example =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples/rust-request-library");
-    let files = snapshot(&example.join("repo")).expect("the example can be read");
-    let copy = RepoCopy::of(&files).expect("the example can be copied");
-    let facts = facts_of(&copy.tree).expect("the reader gives facts");
+    let facts = compared("rust-request-library");
     // Each request comes in where the routers are joined.
     let mut starts = facts.starts.iter();
     assert!(starts.all(|start| start.way_in == "src/routes.rs"));
+}
+
+/// The files for the browser have no fixed address in the page: a function
+/// of the App gives it.
+#[test]
+fn a_page_loads_the_files_that_the_program_holds() {
+    compared("rust-request-embedded");
+}
+
+/// The facts of an example, after the comparison with its file.
+fn compared(name: &str) -> Facts {
+    let example = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("testdata/examples")
+        .join(name);
+    let files = snapshot(&example.join("repo")).expect("the example can be read");
+    let copy = RepoCopy::of(&files).expect("the example can be copied");
+    let facts = facts_of(&copy.tree).expect("the reader gives facts");
     let expected = fs::read_to_string(example.join("expected/request.txt"));
     let expected = expected.expect("the file is there");
     let expected: Vec<&str> = expected.lines().filter(|line| !is_comment(line)).collect();
     let expected = format!("{}\n", expected.join("\n").trim());
     let found = request_text(&facts);
     assert!(found == expected, "{}", difference(&expected, &found));
+    facts
 }
 
 fn is_comment(line: &str) -> bool {

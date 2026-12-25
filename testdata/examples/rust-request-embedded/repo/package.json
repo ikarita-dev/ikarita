@@ -1,0 +1,6 @@
+{
+  "name": "notice-board-assets",
+  "private": true,
+  "scripts": { "build": "esbuild assets/source/app.js --outfile=assets/generated/app.js" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

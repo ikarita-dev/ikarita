@@ -1,0 +1,674 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 751,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 691,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "rust-request-embedded · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-embedded",
+          "x": 197.1,
+          "y": 30,
+          "width": 187.8,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "crate:notice-board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:smtp",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 189,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:notice-board",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M210.8 298C210.8 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:notice-board",
+          "to": "service:smtp",
+          "removed": false,
+          "path": "M133.2 298C133.2 321 172 321 172 344L172 456C172 475.5 291 475.5 291 495",
+          "arrow": {
+            "x": 291,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "assets",
+            552,
+            182,
+            "4 parts inside"
+          ],
+          [
+            "templates",
+            552,
+            232
+          ]
+        ]
+      }
+    },
+    {
+      "open": "crate:notice-board",
+      "width": 900,
+      "height": 532,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 792,
+        "height": 300,
+        "heightNow": 300
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 313,
+        "height": 28,
+        "text": "crate notice-board · 2 files at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-embedded",
+          "x": 301.3,
+          "y": 12,
+          "width": 187.8,
+          "height": 34
+        },
+        {
+          "name": "crate:notice-board",
+          "text": "notice-board",
+          "x": 523.1,
+          "y": 12,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M590.9 46V60",
+      "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 516,
+          "height": 252,
+          "look": "frame",
+          "name": "src/",
+          "text": "4 files"
+        },
+        {
+          "part": "dir:templates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 672,
+          "y": 96,
+          "width": 192,
+          "height": 72,
+          "look": "frame",
+          "name": "templates/"
+        },
+        {
+          "part": "module:notice-board::pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 102,
+          "look": "large",
+          "name": "pages/",
+          "text": "2 URLs in 1 file\n/, /notices\n1 table: notices\nshows 1 page",
+          "kind": "routes"
+        },
+        {
+          "part": "module:notice-board::assets",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 270,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "assets.rs",
+          "text": "1"
+        },
+        {
+          "part": "file:src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 306,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "main.rs",
+          "text": "program"
+        },
+        {
+          "part": "module:notice-board::mail",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 360,
+          "y": 132,
+          "width": 228,
+          "height": 44,
+          "look": "large",
+          "name": "mail.rs",
+          "kind": "e-mails",
+          "aside": "for pages/"
+        },
+        {
+          "part": "dir:assets",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 672,
+          "y": 216,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "assets/",
+          "text": "2 .js, 1 .css, 1 other",
+          "kind": "static folder"
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 412,
+          "width": 204,
+          "height": 96,
+          "text": "1 table"
+        },
+        {
+          "part": "service:smtp",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 384,
+          "y": 412,
+          "width": 180,
+          "height": 68,
+          "text": "host in the settings"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:src",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M198 348L198 405",
+          "arrow": {
+            "x": 198,
+            "y": 412,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 206,
+            "y": 394
+          }
+        },
+        {
+          "from": "dir:src",
+          "to": "dir:templates",
+          "removed": false,
+          "path": "M612 114L665 114",
+          "arrow": {
+            "x": 672,
+            "y": 114,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 620,
+            "y": 105
+          }
+        },
+        {
+          "from": "dir:src",
+          "to": "service:smtp",
+          "removed": false,
+          "path": "M474 348L474 405",
+          "arrow": {
+            "x": 474,
+            "y": 412,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:templates",
+          "to": "dir:assets",
+          "removed": false,
+          "path": "M768 168L768 209",
+          "arrow": {
+            "x": 768,
+            "y": 216,
+            "direction": "down"
+          },
+          "word": {
+            "text": "loads scripts",
+            "x": 776,
+            "y": 198
+          }
+        },
+        {
+          "from": "module:notice-board::assets",
+          "to": "dir:assets",
+          "removed": false,
+          "path": "M300 284L334 284Q342 284 342 292L342 334Q342 342 350 342L634 342Q642 342 642 334L642 248Q642 240 650 240L665 240",
+          "arrow": {
+            "x": 672,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:notice-board::mail",
+          "to": "service:smtp",
+          "removed": false,
+          "path": "M474 176L474 405",
+          "arrow": {
+            "x": 474,
+            "y": 412,
+            "direction": "down"
+          },
+          "word": {
+            "text": "sends e-mails",
+            "x": 482,
+            "y": 394
+          }
+        },
+        {
+          "from": "module:notice-board::pages",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M300 222L334 222Q342 222 342 230L342 358Q342 366 334 366L206 366Q198 366 198 374L198 405",
+          "arrow": {
+            "x": 198,
+            "y": 412,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:notice-board::pages",
+          "to": "module:notice-board::assets",
+          "removed": false,
+          "path": "M300 222L334 222Q342 222 342 230L342 276Q342 284 334 284L307 284",
+          "arrow": {
+            "x": 300,
+            "y": 284,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:notice-board::pages",
+          "to": "module:notice-board::mail",
+          "removed": false,
+          "path": "M300 222L334 222Q342 222 342 214L342 164Q342 156 350 156L353 156",
+          "arrow": {
+            "x": 360,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "rows": [
+        {
+          "part": "dir:templates",
+          "text": "board.html",
+          "x": 672,
+          "y": 132,
+          "width": 192
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 222H342M342 156V222M342 156H353",
+            "arrows": [
+              {
+                "x": 360,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 308,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 258
+          }
+        ],
+        "summary": "2 URLs in 1 file · a request can reach 1 table · 1 page shown"
+      }
+    },
+    {
+      "open": "js-app:.",
+      "width": 694,
+      "height": 352,
+      "rowCount": 3,
+      "frame": {
+        "x": 52.5,
+        "y": 134,
+        "width": 611,
+        "height": 216,
+        "heightNow": 216
+      },
+      "head": {
+        "x": 66.5,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Node.js program notice-board-assets · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-embedded",
+          "x": 90,
+          "y": 30,
+          "width": 187.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "notice-board-assets",
+          "x": 311.8,
+          "y": 30,
+          "width": 190.2,
+          "height": 34
+        }
+      ],
+      "contains": "M406.9 64C406.9 95 220.5 95 220.5 126L220.5 142L220.5 148",
+      "boxes": [
+        {
+          "part": "dir:assets",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 129,
+          "y": 188,
+          "width": 289,
+          "height": 150,
+          "look": "frame",
+          "name": "assets/"
+        },
+        {
+          "part": "js-folder:assets",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 194,
+          "y": 226,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "src",
+            494.5,
+            182,
+            "3 parts inside"
+          ],
+          [
+            "templates",
+            494.5,
+            232
+          ]
+        ]
+      }
+    },
+    {
+      "open": "js-folder:assets",
+      "width": 577,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 125,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 139,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder assets · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-embedded",
+          "x": 30,
+          "y": 30,
+          "width": 187.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "notice-board-assets",
+          "x": 251.8,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:assets",
+          "text": "assets",
+          "x": 458,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M502.4 64C502.4 95 235.4 95 235.4 126L235.4 142L235.4 148",
+      "boxes": [
+        {
+          "part": "js-folder:assets/source",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 186.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:assets/source",
+      "width": 683,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 178,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 192,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder source · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-embedded",
+          "x": 30,
+          "y": 30,
+          "width": 187.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "notice-board-assets",
+          "x": 251.8,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:assets",
+          "text": "assets",
+          "x": 458,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:assets/source",
+          "text": "source",
+          "x": 564,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M608.4 64C608.4 95 288.4 95 288.4 126L288.4 142L288.4 148",
+      "boxes": [
+        {
+          "part": "js-file:assets/source/app.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 239.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

@@ -172,6 +172,10 @@ pub struct Level {
     /// The picture of the view Change, when it has other boxes: a full
     /// frame of this one hides something that changed (33a).
     pub in_change: Option<Box<Level>>,
+    /// The picture with each helper, when `+N more` hides some (33c): the
+    /// page draws it after a click on this row, and in the view Impact when
+    /// the selected part or a direct neighbour of it is hidden.
+    pub in_full: Option<Box<Level>>,
 }
 
 impl Level {

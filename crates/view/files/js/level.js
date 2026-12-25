@@ -190,7 +190,7 @@ function drawLevel(svg, view, entering) {
       ...look,
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
-    }) : boxGroup(place, place.look ? { ...part, label: place.name, line: place.text } : { ...part, label: place.name || part.label, chosen: places.request }, look);
+    }) : boxGroup(place, { ...part, label: place.name || part.label, line: place.text, chosen: !place.look && places.request }, look);
     boxes.appendChild(group);
   }
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
@@ -198,7 +198,7 @@ function drawLevel(svg, view, entering) {
     places.request && requestNode(places.request),
     places.flow && [places.flow.shared.map(sharedNode), places.flow.captions.map(wordNode)],
     places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => wordNode(line.word)),
-    (places.rows || []).map((row) => rowNode(row, view.open, parts.get(row.part))),
+    (places.rows || []).map((row) => rowNode(row, places.flow ? view.unfold : view.open, parts.get(row.part))),
   ]);
   const path = pathGroup(places, all, data.open, view.go, view.texts);
   if (entering) {

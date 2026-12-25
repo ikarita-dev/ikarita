@@ -82,6 +82,7 @@ function outsideText(part) {
       element('span', 'label', part.label),
       element('span', 'chip outside-word', 'outside'),
     ]),
+    part.line && element('div', 'fact-line', part.line),
     markWord('stale-word'),
   ];
 }

@@ -18,6 +18,7 @@ postmark               | outside | Postmark             | email service        |
 mailgun                | outside | Mailgun              | email service        | MAILGUN_
 amazon-ses             | outside | Amazon SES           | email service        | SES_
 zeptomail              | outside | ZeptoMail            | email service        | ZEPTOMAIL_
+smtp                   | outside | SMTP                 | e-mail server        | SMTP_
 twilio                 | outside | Twilio               | SMS service          | TWILIO_
 vonage                 | outside | Vonage               | SMS service          | VONAGE_
 openai                 | outside | OpenAI               | AI service           | OPENAI_

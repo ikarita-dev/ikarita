@@ -31,7 +31,7 @@ None.
 ## Uses
 
 - [content folder `skill`](../data-store/content-folder-skill.md) · approximate · reads `skill`, 1 relation of a part inside · [`src/skill.rs:19`](../../../src/skill.rs#L19)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 37 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 38 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 9 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 25 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 88 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
@@ -45,7 +45,7 @@ None.
 - [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 11 relations of parts inside · [`Cargo.toml:92`](../../../Cargo.toml#L92)
 - [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:90`](../../../Cargo.toml#L90)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

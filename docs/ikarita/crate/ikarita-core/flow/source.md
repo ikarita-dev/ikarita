@@ -28,7 +28,7 @@ None.
 ## Used by
 
 - [module `ikarita-core::flow::asks`](asks.md) · approximate · `use` line · [`crates/core/src/flow/asks.rs:9`](../../../../../crates/core/src/flow/asks.rs#L9)
-- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:12`](../../../../../crates/core/src/flow/facts.rs#L12)
+- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:15`](../../../../../crates/core/src/flow/facts.rs#L15)
 
 ## Neighbours
 

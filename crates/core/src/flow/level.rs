@@ -7,10 +7,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{FactKind, Map, Relation, Role, StableName};
 
 use super::ends::find;
-use super::{Browser, Flow, FlowBox, FlowPicture, folder_box};
+use super::outside::{notes, service_word, sql_store};
+use super::{Flow, FlowBox, FlowPicture, folder_box};
 use crate::build::CoreMap;
 use crate::levels::{Band, Level, LevelLine, PictureBox, RelationKey};
-use crate::request::{Changed, LineLook, choose_rows};
+use crate::request::{Changed, LineLook, More, choose_rows};
 
 pub(super) type Pair = (StableName, StableName);
 
@@ -31,20 +32,27 @@ pub(crate) fn with_flows(
             continue;
         };
         let maker = Maker { flow, now, before };
-        let plain = maker.level(level, None);
-        if changed.is_some() {
-            let other = maker.level(level, changed);
-            if other.flow != plain.flow {
-                *level = Level {
-                    in_change: Some(Box::new(other)),
-                    ..plain
-                };
-                continue;
-            }
-        }
+        let mut plain = maker.level(level, None);
+        let other = changed.map(|_| maker.level(level, changed));
+        let other = other.filter(|other| other.flow != plain.flow);
+        plain.in_full = in_full(other.as_ref().unwrap_or(&plain)).map(Box::new);
+        plain.in_change = other.map(Box::new);
         *level = plain;
     }
     levels
+}
+
+/// The same picture with each helper, when it hides some.
+fn in_full(level: &Level) -> Option<Level> {
+    let flow = level.flow.as_ref().filter(|flow| !flow.hidden.is_empty())?;
+    Some(Level {
+        flow: Some(FlowPicture {
+            hidden: BTreeSet::new(),
+            more_helpers: More::default(),
+            ..flow.clone()
+        }),
+        ..level.clone()
+    })
 }
 
 /// One line in the work.
@@ -114,7 +122,7 @@ impl<'a> Maker<'a> {
             .map(|item| (&item.part, item.removed))
             .chain([(&source, false)])
             .chain(pages.iter().map(|name| (name, false)))
-            .chain(flow.browser.iter().map(|browser| (&browser.part, false)))
+            .chain(flow.browsers.iter().map(|browser| (&browser.part, false)))
             .map(|(part, removed)| PictureBox {
                 part: part.clone(),
                 band: Band::Code,
@@ -150,6 +158,8 @@ impl<'a> Maker<'a> {
             .collect();
         let mut facts = level.facts;
         facts.outside = outside.iter().filter(|item| !item.removed).count();
+        let names: Vec<StableName> = outside.iter().map(|item| item.part.clone()).collect();
+        let notes = notes(map, &names, flow.tables);
         all.extend(outside);
         all.sort_by(|a, b| a.part.cmp(&b.part));
         let is_quiet = |line: &Line| line.look.as_ref().is_none_or(|look| look.quiet);
@@ -166,6 +176,7 @@ impl<'a> Maker<'a> {
             }));
             made.push(level_line(from, to, &line));
         }
+        let (hidden, more_helpers) = super::more::hidden(flow, &boxes, changed);
         let mut pages = flow.pages.clone();
         let more = pages
             .as_mut()
@@ -180,7 +191,10 @@ impl<'a> Maker<'a> {
                 boxes,
                 pages,
                 more: more.unwrap_or_default(),
-                browser: flow.browser.clone(),
+                hidden,
+                more_helpers,
+                browsers: flow.browsers.clone(),
+                notes,
                 lines: looks,
                 tops: flow.tops.clone(),
                 summary: flow.summary.clone(),
@@ -212,18 +226,14 @@ impl<'a> Maker<'a> {
                 .or_default()
                 .look = shown(Some("shows"));
         }
-        if let Some(Browser {
-            part: browser,
-            loads,
-            ..
-        }) = &self.flow.browser
-        {
-            let (from, word) = match (pages, loads) {
-                (Some(pages), Some(loads)) => (pages, loads.as_str()),
+        for (number, browser) in self.flow.browsers.iter().enumerate() {
+            // Only the first one is under the pages.
+            let (from, word) = match (pages, &browser.loads) {
+                (Some(pages), Some(loads)) if number == 0 => (pages, loads.as_str()),
                 _ => (source, "serves"),
             };
             lines
-                .entry((from.clone(), browser.clone()))
+                .entry((from.clone(), browser.part.clone()))
                 .or_default()
                 .look = shown(Some(word));
         }
@@ -232,11 +242,7 @@ impl<'a> Maker<'a> {
             name == source
                 || boxes.iter().any(|item| item.part == *name)
                 || Some(name) == pages
-                || self
-                    .flow
-                    .browser
-                    .as_ref()
-                    .is_some_and(|own| own.part == *name)
+                || self.flow.browsers.iter().any(|own| own.part == *name)
         };
         let mut ends: BTreeMap<StableName, Vec<Pair>> = BTreeMap::new();
         for (from, to) in lines.keys() {
@@ -248,6 +254,8 @@ impl<'a> Maker<'a> {
                 }
             }
         }
+        let store = sql_store(&self.now.map, ends.keys());
+        let store = store.as_ref();
         for (end, pairs) in ends {
             let Some(part) = find(&self.now.map, &end).or_else(|| find(self.before?, &end)) else {
                 continue;
@@ -289,28 +297,17 @@ impl<'a> Maker<'a> {
             } else {
                 (end.clone(), source.clone())
             };
-            let is_store = part.role == Role::Data && !part.is_folder_part();
             let line = lines.entry(pair).or_default();
             line.behind = behind;
             line.removed = removed;
-            line.look = shown(self.flow.store_word.as_deref().filter(|_| is_store));
+            line.look = shown(
+                self.flow
+                    .store_word
+                    .as_deref()
+                    .filter(|_| store == Some(&end)),
+            );
         }
     }
-}
-
-/// What the App does with a service, by the kind of the service.
-fn service_word(word: &str) -> Option<&'static str> {
-    [
-        ("email", "sends e-mails"),
-        ("payment", "takes payments"),
-        ("sign-in", "signs in"),
-        ("SMS", "sends messages"),
-        ("storage", "keeps files"),
-        ("AI", "asks"),
-    ]
-    .iter()
-    .find(|(kind, _)| word.split(' ').any(|own| own == *kind))
-    .map_or(Some("calls"), |(_, does)| Some(*does))
 }
 
 fn level_line(from: StableName, to: StableName, line: &Line) -> LevelLine {

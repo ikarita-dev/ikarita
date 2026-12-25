@@ -49,6 +49,12 @@ test('a click on a quiet box does the same as a click on its row: the card has t
   expect(await page.locator('#facts').textContent()).toBe(before);
 });
 
+test('a click on `+N more` opens the folder', async ({ page }) => {
+  await open(page, pages().crowded);
+  await page.locator('#map .more-row').first().click();
+  expect((await shown(page)).open).toBe('config-folder:config');
+});
+
 test('the line of a small box shows only with it', async ({ page }) => {
   await open(page, pages().orders);
   const quiet = page.locator('#map .quiet-line');

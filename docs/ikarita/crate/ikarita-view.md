@@ -37,7 +37,6 @@ None.
 
 ## Uses
 
-- [content folder `crates/view/files`](../data-store/content-folder-crates~2fview~2ffiles.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:136`](../../../crates/view/src/lib.rs#L136)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line · [`crates/view/Cargo.toml:13`](../../../crates/view/Cargo.toml#L13)
 
 Indirect: 1 more part, through the parts above.
@@ -51,13 +50,11 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
-  data_store__content_folder_crates_T2fview_T2ffiles[("content folder crates/view/files")]
   crate__ikarita("crate ikarita · library, binary")
   crate__ikarita_model("crate ikarita-model · library")
   crate__ikarita_view("crate ikarita-view · library"):::this
   crate__xtask("crate xtask · binary")
   crate__ikarita --> crate__ikarita_view
-  crate__ikarita_view -.-> data_store__content_folder_crates_T2fview_T2ffiles
   crate__ikarita_view --> crate__ikarita_model
   crate__xtask --> crate__ikarita_view
   classDef this stroke-width:3px
@@ -65,11 +62,10 @@ flowchart TB
 
 ## Inside
 
-This part has 4 parts inside, 3 related parts outside and 4 relations.
+This part has 5 parts inside, 2 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
-  data_store__content_folder_crates_T2fview_T2ffiles[("content folder crates/view/files")]:::outside
   crate__ikarita("crate ikarita · library, binary"):::outside
   crate__xtask("crate xtask · binary"):::outside
   subgraph crate__ikarita_view ["crate ikarita-view · library"]
@@ -77,11 +73,12 @@ flowchart TB
     crate__ikarita_view__policy["module policy"]
     crate__ikarita_view__served["module served"]
     crate__ikarita_view__service["module service"]
+    crate__ikarita_view__static_folder_files["static folder files"]
   end
   crate__ikarita -.-> crate__ikarita_view__served
   crate__xtask -.-> crate__ikarita_view__service
-  crate__ikarita_view__served -.-> data_store__content_folder_crates_T2fview_T2ffiles
   crate__ikarita_view__served -.-> crate__ikarita_view__comments
+  crate__ikarita_view__served --> crate__ikarita_view__static_folder_files
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -96,3 +93,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita-view::comments`](ikarita-view/comments.md) · Leaves out the comment lines of the script and the style in each delivery of the page, so a person downloads less and the source keeps its explanations. · uses 0, used by 1
+- [static folder `crates/view/files`](ikarita-view/static-folder-files.md) · Static folder: files `38 .js, 12 .css, 1 .html`. · uses 0, used by 1

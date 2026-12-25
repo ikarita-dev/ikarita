@@ -31,6 +31,7 @@ struct Made {
 
 /// Adds the static folder of each served folder that needs one.
 pub(crate) fn add_served(all: &mut [ReaderFacts], files: &[String]) {
+    super::held::add_held(all, files);
     if all.iter().all(|facts| facts.facts.served.is_empty()) {
         return;
     }

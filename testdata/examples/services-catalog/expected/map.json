@@ -577,6 +577,36 @@
       "files": []
     },
     {
+      "name": "service:smtp",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "e-mail server",
+      "label": "SMTP",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "nodemailer ^6.9.14 in web/package.json"
+        },
+        {
+          "name": "variable",
+          "value": "SMTP_HOST"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/package.json",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "service:stripe",
       "kind": "service",
       "role": "outside",
@@ -705,6 +735,21 @@
     },
     {
       "from": "js-app:web",
+      "to": "service:smtp",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/package.json",
+            "line": 8
+          },
+          "name": "nodemailer"
+        }
+      ]
+    },
+    {
+      "from": "js-app:web",
       "to": "service:stripe",
       "exact": true,
       "found": [
@@ -723,6 +768,21 @@
             "line": 9
           },
           "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/mail.ts",
+      "to": "service:smtp",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/src/mail.ts",
+            "line": 2
+          },
+          "name": "nodemailer"
         }
       ]
     },

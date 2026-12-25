@@ -56,6 +56,10 @@ impl LevelPicture {
                 }
             }
         }
+        let carried = |folder: &TopFolder| {
+            let part = folder.part.and_then(|at| map.parts.get(at));
+            part.map(|part| &part.name)
+        };
         self.quiet = top
             .folders
             .iter()
@@ -66,6 +70,8 @@ impl LevelPicture {
                 };
                 !self.boxes.iter().any(|item| is_folder(item.part.as_str()))
                     && !drawn.iter().any(|(part, path)| has_box(folder, part, path))
+                    // The row of `src/` is the crate of the root folder (D839).
+                    && !drawn.iter().any(|(part, _)| carried(folder) == Some(&part.name))
             })
             .cloned()
             .collect();

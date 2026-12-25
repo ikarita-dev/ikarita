@@ -18,6 +18,9 @@ pub(super) struct SnapshotLevel<'a> {
     /// The picture of the view Change, when it has other boxes.
     #[serde(skip_serializing_if = "Option::is_none")]
     changed: Option<Picture<'a>>,
+    /// The picture with each helper, when the first one hides some (33c).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    full: Option<Picture<'a>>,
 }
 
 #[derive(Serialize)]
@@ -35,29 +38,43 @@ impl<'a> Picture<'a> {
     }
 }
 
-/// The places of each level, and of its picture of the view Change.
-pub(super) struct Placed(Vec<(LevelPlaces, Option<LevelPlaces>)>);
+/// The places of each level, of its picture of the view Change, and of its
+/// picture with each helper.
+pub(super) struct Placed(Vec<[Option<LevelPlaces>; 3]>);
+
+/// The pictures of a level, in the order of `SnapshotLevel`.
+fn pictures(level: &Level) -> [Option<&Level>; 3] {
+    [
+        Some(level),
+        level.in_change.as_deref(),
+        level.in_full.as_deref(),
+    ]
+}
 
 impl Placed {
     pub(super) fn of(now: &CoreMap, views: &Views, repository: &str, tree: &PartTree) -> Self {
-        let changed = |level: &Level| {
-            let level = level.in_change.as_deref()?;
-            Some(level.page_places(&now.map, &now.tree, repository, tree))
-        };
-        let places = views.places(now, repository, tree).into_iter();
-        Placed(places.zip(views.levels.iter().map(changed)).collect())
+        let placed = |level: &Level| level.page_places(&now.map, &now.tree, repository, tree);
+        let all = views.levels.iter();
+        let all = all.map(|level| pictures(level).map(|own| own.map(placed)));
+        Placed(all.collect())
     }
 
     pub(super) fn levels<'a>(&'a self, views: &'a Views, now: &'a Map) -> Vec<SnapshotLevel<'a>> {
         let all = views.levels.iter().zip(&self.0);
-        all.map(|(level, (placed, changed))| SnapshotLevel {
-            open: level.open.as_ref(),
-            picture: Picture::of(level, placed, now),
-            changed: level
-                .in_change
-                .as_deref()
-                .zip(changed.as_ref())
-                .map(|(level, placed)| Picture::of(level, placed, now)),
+        all.filter_map(|(level, placed)| {
+            let mut made = pictures(level)
+                .into_iter()
+                .zip(placed)
+                .map(|(own, placed)| {
+                    let (own, placed) = own.zip(placed.as_ref())?;
+                    Some(Picture::of(own, placed, now))
+                });
+            Some(SnapshotLevel {
+                open: level.open.as_ref(),
+                picture: made.next()??,
+                changed: made.next()?,
+                full: made.next()?,
+            })
         })
         .collect()
     }

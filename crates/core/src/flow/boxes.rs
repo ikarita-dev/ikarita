@@ -153,7 +153,7 @@ fn lines(child: &Child, column: Column, most: &BTreeMap<&str, usize>) -> Vec<Str
                 child
                     .services
                     .iter()
-                    .next()
+                    .find(|(_, mail)| !mail)
                     .map(|(name, _)| format!("asks {name}")),
             );
         }

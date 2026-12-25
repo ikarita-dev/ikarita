@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:10:00+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -56,7 +56,7 @@ the reader is, and the card of the open part has its content.
   name of the repository, the label of a folder with its final `/`
   (`crates/`), as the head, the tree and the path of the bar write it
   (D267), or the label of a part. Its width is 24 + 7.8 × n points,
-  where n is the number of characters of the text, at most 30; at least
+  where n is the number of characters of the text, at most 60 (the name of a Go module is an address); at least
   72. A longer text is cut with `…` in the page; its title has the whole
   text. A character of the monospace font at 13px is 7.8 points; the core
   uses the number of characters, not a font, so the width is the same on

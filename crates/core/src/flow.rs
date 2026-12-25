@@ -10,6 +10,8 @@ mod facts;
 mod layout;
 mod level;
 mod lines;
+mod more;
+mod outside;
 mod pages;
 mod places;
 mod roads;
@@ -64,6 +66,13 @@ pub struct FlowBox {
     pub removed: bool,
 }
 
+impl FlowBox {
+    /// The number of the parts that use a helper: the most used is first.
+    fn users(&self) -> usize {
+        self.small.parse().unwrap_or(0)
+    }
+}
+
 /// The folder of the pages, with its rows.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Pages {
@@ -75,6 +84,8 @@ pub struct Pages {
 /// The folder of the files for the browser.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Browser {
+    /// Its path from the root.
+    pub path: String,
     pub part: StableName,
     pub name: String,
     pub kind: String,
@@ -97,9 +108,11 @@ pub struct Flow {
     /// The real pairs that a request passes: who runs or asks whom.
     pub asks: BTreeSet<(StableName, StableName)>,
     pub pages: Option<Pages>,
-    pub browser: Option<Browser>,
+    pub browsers: Vec<Browser>,
     /// `reads and writes`, by what the SQL of the requests does.
     pub store_word: Option<String>,
+    /// The number of the tables that a request can reach.
+    pub tables: usize,
     /// The words of a folder at the top that a request reaches.
     pub tops: BTreeMap<String, String>,
     /// The counts of the line at the bottom.
@@ -115,7 +128,12 @@ pub struct FlowPicture {
     pub pages: Option<Pages>,
     /// How many rows of the pages the picture does not draw.
     pub more: More,
-    pub browser: Option<Browser>,
+    /// The helpers that the picture does not draw, and the row for them.
+    pub hidden: BTreeSet<StableName>,
+    pub more_helpers: More,
+    pub browsers: Vec<Browser>,
+    /// The words on a box outside the App: `49 tables`.
+    pub notes: BTreeMap<StableName, String>,
     /// The look of each line of the level, at the same position.
     pub lines: Vec<LineLook>,
     pub tops: BTreeMap<String, String>,
@@ -134,11 +152,15 @@ impl FlowPicture {
     /// the ones that a request reaches (33c). `home` is the folder of the App.
     pub(crate) fn name_tops(&self, home: &str, quiet: &mut Vec<TopFolder>) {
         let pages = self.pages.as_ref().map(|pages| pages.path.as_str());
-        let open = [Some(self.source.as_str()), pages];
+        let browsers = self.browsers.iter().map(|own| own.path.as_str());
+        let open: Vec<&str> = std::iter::once(self.source.as_str())
+            .chain(pages)
+            .chain(browsers)
+            .collect();
         quiet.retain(|folder| {
             let is_open =
                 |path: &str| folder.path == path || folder.path.starts_with(&format!("{path}/"));
-            !open.into_iter().flatten().any(is_open)
+            !open.iter().copied().any(is_open)
         });
         for folder in quiet {
             let own = if home == "." {

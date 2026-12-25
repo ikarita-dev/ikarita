@@ -58,8 +58,10 @@ pub(super) struct Layout<'a> {
     pub columns: Vec<Lane>,
     pub boxes: Vec<Placed<'a>>,
     pub caption: Option<(i32, i32)>,
+    /// The row `+N more` under the helpers.
+    pub more: Option<Rect>,
     pub pages: Option<Rect>,
-    pub browser: Option<Rect>,
+    pub browsers: Vec<Rect>,
     pub quiet: Vec<(&'a TopFolder, Rect)>,
     pub outside: Vec<(&'a PictureBox, Rect, usize)>,
 }
@@ -158,8 +160,9 @@ impl<'a> Layout<'a> {
             columns: Vec::new(),
             boxes: Vec::new(),
             caption: None,
+            more: None,
             pages: None,
-            browser: None,
+            browsers: Vec::new(),
             quiet: Vec::new(),
             outside: Vec::new(),
         };
@@ -187,7 +190,10 @@ impl<'a> Layout<'a> {
             (right, low) = (rect.right(), rect.bottom() + 48);
             layout.pages = Some(rect);
         }
-        if let Some(browser) = &flow.browser {
+        if let Some(pages) = layout.pages {
+            bottom = bottom.max(pages.bottom());
+        }
+        for browser in &flow.browsers {
             let rect = Rect {
                 x: layout.source.right() + PAGES_GAP,
                 y: low,
@@ -196,9 +202,8 @@ impl<'a> Layout<'a> {
             };
             right = right.max(rect.right());
             bottom = bottom.max(rect.bottom());
-            layout.browser = Some(rect);
-        } else if let Some(pages) = layout.pages {
-            bottom = bottom.max(pages.bottom());
+            low = rect.bottom() + MARGIN;
+            layout.browsers.push(rect);
         }
         bottom += PAD;
         layout.frame.width = right + PAD - LEFT;
@@ -215,7 +220,9 @@ impl<'a> Layout<'a> {
     fn columns(&mut self, flow: &'a FlowPicture, all: bool) -> i32 {
         let top = self.source.y + HEAD;
         let mut columns: [Vec<&FlowBox>; 3] = Default::default();
-        for item in flow.boxes.iter().filter(|item| all || !item.removed) {
+        let is_shown =
+            |item: &&FlowBox| (all || !item.removed) && !flow.hidden.contains(&item.part);
+        for item in flow.boxes.iter().filter(is_shown) {
             let at = match item.column {
                 Column::WayIn | Column::Helper => 0,
                 Column::Answers => 1,
@@ -227,6 +234,7 @@ impl<'a> Layout<'a> {
             (
                 item.column != Column::WayIn,
                 item.removed,
+                std::cmp::Reverse(item.users()),
                 item.name.as_str(),
             )
         });
@@ -270,6 +278,16 @@ impl<'a> Layout<'a> {
                     is_last: number + 1 == count,
                 });
                 y += high + GAP;
+            }
+            if at == 0 && flow.more_helpers.count > 0 {
+                let height = ROW;
+                self.more = Some(Rect {
+                    x,
+                    y,
+                    width,
+                    height,
+                });
+                y += ROW + GAP;
             }
             bottom = bottom.max(y - GAP);
             let lane = x + width + if gap == ASKS_GAP { 42 } else { 24 };

@@ -112,11 +112,11 @@ fn boxes(flow: &FlowPicture, layout: &Layout) -> Vec<BoxPlace> {
             ..place
         });
     }
-    if let Some((browser, rect)) = flow.browser.as_ref().zip(layout.browser) {
+    for (browser, rect) in flow.browsers.iter().zip(&layout.browsers) {
         boxes.push(BoxPlace {
             kind: Some(browser.kind.clone()),
             text: some(browser.lines.join("\n")),
-            ..box_place(&browser.part, &browser.name, Look::Large, &rect)
+            ..box_place(&browser.part, &browser.name, Look::Large, rect)
         });
     }
     boxes.extend(layout.outside.iter().map(|(item, rect, row)| BoxPlace {
@@ -126,32 +126,56 @@ fn boxes(flow: &FlowPicture, layout: &Layout) -> Vec<BoxPlace> {
         row: 1 + row,
         look: None,
         name: None,
+        text: flow.notes.get(&item.part).cloned(),
         ..box_place(&item.part, "", Look::Large, rect)
     }));
     boxes
 }
 
 fn rows(flow: &FlowPicture, layout: &Layout) -> Vec<RowPlace> {
-    let Some((pages, rect)) = flow.pages.as_ref().zip(layout.pages) else {
-        return Vec::new();
+    let row = |part: &str, text: &str, note: Option<&String>, more: bool, x, y, width| RowPlace {
+        part: folder_box(part),
+        text: text.to_owned(),
+        note: note.cloned(),
+        more,
+        x: decimal(x),
+        y: decimal(y),
+        width: decimal(width),
     };
-    let more = (flow.more.count > 0).then(|| (flow.more.text(), None, true));
-    let rows = pages
-        .rows
-        .iter()
-        .map(|row| (row.name.clone(), row.note.clone(), false));
-    rows.chain(more)
-        .zip(0..)
-        .map(|((text, note, more), at)| RowPlace {
-            part: folder_box(&pages.path),
-            text,
-            note,
-            more,
-            x: decimal(rect.x),
-            y: decimal(rect.y + 36 + at * 24),
-            width: decimal(rect.width),
-        })
-        .collect()
+    let mut rows = Vec::new();
+    if let Some((pages, rect)) = flow.pages.as_ref().zip(layout.pages) {
+        let mut y = rect.y + 36;
+        for own in &pages.rows {
+            let note = own.note.as_ref();
+            rows.push(row(
+                &pages.path,
+                &own.name,
+                note,
+                false,
+                rect.x,
+                y,
+                rect.width,
+            ));
+            y += 24;
+        }
+        if flow.more.count > 0 {
+            let text = flow.more.text();
+            rows.push(row(&pages.path, &text, None, true, rect.x, y, rect.width));
+        }
+    }
+    if let Some(rect) = layout.more {
+        let text = flow.more_helpers.text();
+        rows.push(row(
+            &flow.source,
+            &text,
+            None,
+            true,
+            rect.x,
+            rect.y,
+            rect.width,
+        ));
+    }
+    rows
 }
 
 fn lines(picture: &LevelPicture, flow: &FlowPicture, layout: &Layout, all: bool) -> Vec<LinePlace> {

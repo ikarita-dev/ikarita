@@ -1,0 +1,5 @@
+<!doctype html>
+<title>Board</title>
+<link rel="stylesheet" href="{{ self.asset("board.css") }}">
+<script type="module" src="{{ self.asset("app.js") }}"></script>
+{% for title in titles %}<p>{{ title }}</p>{% endfor %}

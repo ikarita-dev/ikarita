@@ -43,7 +43,7 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 8 parts and 6 relations.
+The top of the repository has 9 parts and 7 relations.
 
 ```mermaid
 flowchart TB
@@ -54,12 +54,14 @@ flowchart TB
   js_app__web("Vite website web")
   outside_service__service_posthog[/"analytics service PostHog"/]
   outside_service__service_sendgrid[/"email service SendGrid"/]
+  outside_service__service_smtp[/"e-mail server SMTP"/]
   outside_service__service_stripe[/"payment service Stripe"/]
   crate__api --> crate__shared
   crate__api --> data_store__database_postgresql
   crate__api --> outside_service__service_stripe
   go_module__tools_mailer --> outside_service__service_sendgrid
   js_app__web --> outside_service__service_posthog
+  js_app__web --> outside_service__service_smtp
   js_app__web --> outside_service__service_stripe
 ```
 
@@ -69,7 +71,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [crate `api`](crate/api.md) · library · The API of the shop. · uses 3, used by 0
 - [Go module `tools/mailer`](go-module/tools-mailer.md) · Command mailer sends the mails of the shop. · uses 1, used by 0
-- [Vite website `web`](js-app/web.md) · The shop website. · uses 2, used by 0
+- [Vite website `web`](js-app/web.md) · The shop website. · uses 3, used by 0
 
 ### Row 2
 
@@ -83,4 +85,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [analytics service `PostHog`](outside-service/service-posthog.md) · Analytics service. · uses 0, used by 1
 - [email service `SendGrid`](outside-service/service-sendgrid.md) · Email service. · uses 0, used by 1
+- [e-mail server `SMTP`](outside-service/service-smtp.md) · E-mail server. · uses 0, used by 1
 - [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 2

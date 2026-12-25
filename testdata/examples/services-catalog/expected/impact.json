@@ -67,6 +67,10 @@
             "mark": "uses-direct"
           },
           {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:stripe",
             "mark": "uses-direct"
           }
@@ -75,6 +79,11 @@
           {
             "from": "js-app:web",
             "to": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:web",
+            "to": "service:smtp",
             "mark": "uses-direct"
           },
           {
@@ -112,6 +121,22 @@
           {
             "from": "go-module:tools/mailer",
             "to": "service:sendgrid",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:smtp",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "service:smtp",
             "mark": "used-by-direct"
           }
         ]
@@ -456,6 +481,10 @@
             "mark": "uses-direct"
           },
           {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:stripe",
             "mark": "uses-direct"
           }
@@ -464,6 +493,11 @@
           {
             "from": "js-folder:web/src",
             "to": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:web/src",
+            "to": "service:smtp",
             "mark": "uses-direct"
           },
           {
@@ -481,6 +515,10 @@
             "mark": "uses-direct"
           },
           {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:stripe",
             "mark": "uses-direct"
           }
@@ -489,6 +527,11 @@
           {
             "from": "js-folder:web/src",
             "to": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:web/src",
+            "to": "service:smtp",
             "mark": "uses-direct"
           },
           {
@@ -510,6 +553,22 @@
           {
             "from": "js-folder:web/src",
             "to": "service:posthog",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:smtp",
+        "boxes": [
+          {
+            "part": "js-folder:web/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "service:smtp",
             "mark": "used-by-direct"
           }
         ]
@@ -541,9 +600,18 @@
           {
             "part": "js-file:web/src/main.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-file:web/src/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-file:web/src/main.ts",
             "to": "js-file:web/src/mail.ts",
@@ -571,11 +639,20 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "service:stripe",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-file:web/src/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
           {
             "from": "js-file:web/src/main.ts",
             "to": "js-file:web/src/mail.ts",
@@ -666,11 +743,20 @@
             "mark": "uses-direct"
           },
           {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:stripe",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-file:web/src/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-file:web/src/main.ts",
             "to": "service:stripe",
@@ -710,6 +796,31 @@
             "from": "js-file:web/src/track.ts",
             "to": "service:posthog",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:smtp",
+        "boxes": [
+          {
+            "part": "js-file:web/src/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/mail.ts",
+            "to": "service:smtp",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/mail.ts",
+            "mark": "used-by-indirect"
           }
         ]
       },

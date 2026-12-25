@@ -48,7 +48,43 @@ function quietPlaces(places, model) {
   return boxes.map(([path, x, y, inside]) => ({ part: model.nodes.get(model.paths.get(path)).key, x, y, width, inside }));
 }
 
-// A row of a frame; a click on `+N more` opens the folder.
+// The pictures of a level: the first one, the one of the view Change and the
+// one with each helper (33c).
+const picturesOf = (level) => [level, level.changed, level.full].filter(Boolean);
+
+// True when `+N more` hides the selected part or a direct neighbour of it.
+function needsAll({ places, full }, sel) {
+  const shown = new Set(places.boxes.map((place) => place.part));
+  const isHidden = (name) => !shown.has(name);
+  return full.places.boxes.some((place) => place.part === sel && isHidden(sel))
+    || full.places.lines.some((line) => (line.from === sel && isHidden(line.to)) || (line.to === sel && isHidden(line.from)));
+}
+
+// The picture of each level in a view: a level can have its own one for the
+// view Change (33a), and one with each helper (33c).
+function makePictures(levels) {
+  const all = new Map(levels.map((level) => [level.open ?? '', level]));
+  // The App whose `+N more` of the helpers the person opened.
+  let unfolded = null;
+  return {
+    has: (open) => all.has(open),
+    of(open, view, sel = null) {
+      const level = all.get(open ?? '');
+      if (level && level.full && (unfolded === open || (view === 'impact' && needsAll(level, sel)))) return { open: level.open, ...level.full };
+      return level && view === 'change' && level.changed ? { open: level.open, ...level.changed } : level;
+    },
+    // True when `+N more` of this folder is the one of the helpers: the
+    // picture with each helper does not have it.
+    opensAll(open, folder) {
+      const { full } = all.get(open ?? '');
+      return Boolean(full) && !(full.places.rows || []).some((row) => row.more && row.part === folder);
+    },
+    showAll: (open) => { unfolded = open; },
+  };
+}
+
+// A row of a frame; a click on `+N more` opens the folder, in the list for a
+// folder with no picture of its own, and for the helpers in the picture (33c).
 function rowNode(row, open, holder) {
   const content = row.more ? actionButton('more-row', row.text, () => open(row.part))
     : element('div', 'frame-row', [pathName(row.text, 'row-name'), row.note && element('span', 'item-text', row.note)], { 'data-path': `${pathOf(holder)}/${row.text}` });
@@ -83,10 +119,11 @@ function nameFrames({ folders, levels }, { nodes, paths }) {
   const boxes = new Set(folders.map((folder) => folder.name));
   const named = (name) => (name.startsWith('file:') ? `/${name.slice(5)}`
     : name.startsWith('dir:') && !boxes.has(name) ? nodes.get(paths.get(name.slice(4)))?.key ?? name : name);
-  for (const { places } of levels.flatMap((level) => [level, level.changed || level])) {
+  for (const { places } of levels.flatMap(picturesOf)) {
     const y = places.now?.y;
     for (const name of Object.keys(y || {})) y[named(name)] = y[name];
-    for (const { boxes: all, lines } of [places, places.now || {}]) {
+    for (const { boxes: all, lines, rows } of [places, places.now || {}]) {
+      for (const row of places.flow ? rows || [] : []) row.part = named(row.part);
       for (const place of all || []) {
         if (place.look === 'frame') place.name ??= `${place.part.split(/[:/]/).pop()}/`;
         place.part = named(place.part);
@@ -126,7 +163,9 @@ function sharedNode({ path, arrows, word }) {
 // list: the quiet ones, and the open one around the parts (D839).
 function quietParts(levels, model) {
   const { nodes } = model;
-  return levels.flatMap((level) => [...quietPlaces(level.places, model), ...level.places.boxes.filter((place) => place.look === 'frame' || /^(dir:|\/)/.test(place.part))]
+  const isFolder = (place) => place.look === 'frame' || /^(dir:|\/)/.test(place.part);
+  return levels.flatMap((level) => picturesOf(level)
+    .flatMap(({ places }) => [...quietPlaces(places, model), ...places.boxes.filter(isFolder)])
     .filter(({ part }) => nodes.has(part) && !nodes.get(part).part)
     .map(({ part }) => folderPart(part, nodes.get(part).label, level.open, part.startsWith('dir:') ? `${part.slice(4)}/` : part.slice(1), { quiet: nodes.get(part) })));
 }

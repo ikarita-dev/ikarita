@@ -51,13 +51,9 @@ impl<'l, 'a> Roads<'l, 'a> {
         if let Some((_, rect, row)) = layout.outside.iter().find(|(item, ..)| item.part == *name) {
             return Some(Spot::Below(*rect, *row));
         }
-        if self
-            .flow
-            .browser
-            .as_ref()
-            .is_some_and(|browser| browser.part == *name)
-        {
-            return layout.browser.map(Spot::Browser);
+        let mut browsers = self.flow.browsers.iter().zip(&layout.browsers);
+        if let Some((_, rect)) = browsers.find(|(own, _)| own.part == *name) {
+            return Some(Spot::Browser(*rect));
         }
         if self
             .flow

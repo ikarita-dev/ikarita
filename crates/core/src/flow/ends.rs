@@ -66,12 +66,7 @@ impl Maker<'_> {
             let home = files.find_map(|file| homes.get(&StableName::from_text(&file)));
             return Some(home.map_or(End::App, |home| End::Box(home.clone())));
         }
-        if self
-            .flow
-            .browser
-            .as_ref()
-            .is_some_and(|browser| browser.part == *name)
-        {
+        if self.flow.browsers.iter().any(|own| own.part == *name) {
             return Some(End::Box(name.clone()));
         }
         let mut at = find(map, name)?;

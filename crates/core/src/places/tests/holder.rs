@@ -58,6 +58,7 @@ fn picture(removed: bool) -> LevelPicture {
                 name: "src/".to_owned(),
                 text: "2 parts inside".to_owned(),
                 is_counted: true,
+                part: None,
             },
             parts: held
                 .iter()
