@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-php/src/request/data.rs:7`](../../../../../crates/reader-php/src/request/data.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/reader-php/src/request/data.rs:7`](../../../../../crates/reader-php/src/request/data.rs#L7)
 - [module `ikarita-reader-php::apps`](../apps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/data.rs:11`](../../../../../crates/reader-php/src/request/data.rs#L11)
 - [module `ikarita-reader-php::cake`](../cake.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/request/data/lookup.rs:10`](../../../../../crates/reader-php/src/request/data/lookup.rs#L10)
 - [module `ikarita-reader-php::parse`](../parse.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-php/src/request/data.rs:12`](../../../../../crates/reader-php/src/request/data.rs#L12)
@@ -34,7 +34,7 @@ Indirect: 14 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/steps.rs:7`](../../../../../crates/reader-php/src/request/steps.rs#L7)
+- [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/steps.rs:9`](../../../../../crates/reader-php/src/request/steps.rs#L9)
 
 Indirect: 3 more parts, through the parts above.
 
@@ -44,7 +44,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 6 related parts outside and 19 relations.
+This part has 7 parts inside, 6 related parts outside and 20 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -54,6 +54,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-php::request::data::cake`](data/cake.md) · The calls of CakePHP that read and write a table (35a). · uses 3, used by 0
 - [module `ikarita-reader-php::request::data::follow`](data/follow.md) · The values of one method, in the order of its code, and the result of a method that it calls (35a). · uses 4, used by 0
+- [module `ikarita-reader-php::request::data::models`](data/models.md) · Finds the table of each model of a CakePHP or Laravel app, for the table names on the box of the models. · uses 1, used by 0
 
 ### Row 2
 

@@ -29,7 +29,7 @@ use ikarita_model::{StableName, Station};
 pub(crate) use changed::Changed;
 pub use changed::More;
 pub(crate) use changed::choose_rows;
-pub(crate) use data::{tables, with_data};
+pub(crate) use data::{Tables, tables, with_data};
 pub(crate) use deeper::{app_of, apps_that_answer};
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;

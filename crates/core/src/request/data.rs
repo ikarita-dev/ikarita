@@ -15,12 +15,19 @@ use crate::run::ReaderFacts;
 
 /// The tables of the models of each App: the ones that the most parts use
 /// are first.
-pub(crate) type Tables = BTreeMap<StableName, Vec<String>>;
+pub(crate) type Tables = BTreeMap<StableName, Vec<Table>>;
 
-/// True for an App whose picture has these words. The pictures of CakePHP
-/// and Laravel get them in a step of their own (33f).
+/// One table, with its models.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Table {
+    pub name: String,
+    pub models: BTreeSet<StableName>,
+}
+
+/// True for an App whose picture has these words: Rails, CakePHP and
+/// Laravel (33f).
 pub(super) fn says_more(kind: &str) -> bool {
-    kind.starts_with("ruby-")
+    kind.starts_with("ruby-") || kind.starts_with("php-")
 }
 
 fn find<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
@@ -32,7 +39,7 @@ fn find<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
 pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
     let mut facts = all
         .iter()
-        .flat_map(|reader| &reader.facts.tables)
+        .flat_map(|reader| &reader.facts.model_tables)
         .peekable();
     if facts.peek().is_none() {
         return Tables::new();
@@ -47,24 +54,29 @@ pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
     for relation in &map.relations {
         *users.entry(&relation.to).or_default() += 1;
     }
-    let mut found: BTreeMap<&StableName, BTreeMap<&str, usize>> = BTreeMap::new();
-    let mut seen = BTreeSet::new();
-    for fact in facts.filter(|fact| fact.sure) {
-        let Some(part) = parts.get(fact.from.path.as_str()) else {
+    let mut found: BTreeMap<&StableName, BTreeMap<&str, BTreeSet<&StableName>>> = BTreeMap::new();
+    for fact in facts {
+        let Some(part) = parts.get(fact.path.as_str()) else {
             continue;
         };
         let app = app_of(map, &part.name).filter(|app| says_more(app.kind.as_str()));
-        if let Some(app) = app
-            && seen.insert((&part.name, &fact.table))
-        {
+        if let Some(app) = app {
             let own = found.entry(&app.name).or_default();
-            *own.entry(&fact.table).or_default() += users.get(&part.name).copied().unwrap_or(0);
+            own.entry(&fact.table).or_default().insert(&part.name);
         }
     }
-    let in_order = |own: BTreeMap<&str, usize>| {
-        let mut own: Vec<(&str, usize)> = own.into_iter().collect();
-        own.sort_by_key(|(name, users)| (Reverse(*users), *name));
-        own.into_iter().map(|(name, _)| name.to_owned()).collect()
+    let in_order = |own: BTreeMap<&str, BTreeSet<&StableName>>| {
+        let mut own: Vec<(&str, BTreeSet<&StableName>)> = own.into_iter().collect();
+        let count = |models: &BTreeSet<&StableName>| -> usize {
+            models.iter().filter_map(|model| users.get(model)).sum()
+        };
+        own.sort_by_key(|(name, models)| (Reverse(count(models)), *name));
+        own.into_iter()
+            .map(|(name, models)| Table {
+                name: name.to_owned(),
+                models: models.into_iter().cloned().collect(),
+            })
+            .collect()
     };
     found
         .into_iter()
@@ -105,13 +117,11 @@ pub(super) fn notes_of(
     notes(map, &ends, tables)
 }
 
-fn add(level: &mut Level, map: &Map, app: &Part, tables: &[String]) {
+fn add(level: &mut Level, map: &Map, app: &Part, tables: &[Table]) {
     let Some(request) = &mut level.request else {
         return;
     };
-    if !tables.is_empty() {
-        name_tables(&mut request.items, &words(tables));
-    }
+    name_tables(&mut request.items, map, tables);
     request.notes = notes_of(map, app, &level.boxes, tables.len());
     let lines: Vec<(&StableName, &StableName)> = level
         .lines
@@ -131,13 +141,28 @@ fn words(tables: &[String]) -> String {
     }
 }
 
-fn name_tables(items: &mut [Item], words: &str) {
+/// The box of the models names the tables of the models in its folder.
+fn name_tables(items: &mut [Item], map: &Map, tables: &[Table]) {
     for item in items {
-        name_tables(&mut item.items, words);
-        if item.look == super::Look::Large && item.stations.first() == Some(&Station::Data) {
-            item.text = Some(words.to_owned());
+        name_tables(&mut item.items, map, tables);
+        if item.look != super::Look::Large || item.stations.first() != Some(&Station::Data) {
+            continue;
+        }
+        let own = tables.iter().filter(|table| {
+            let mut models = table.models.iter();
+            models.any(|model| is_below(map, model, &item.part))
+        });
+        let own: Vec<String> = own.map(|table| table.name.clone()).collect();
+        if !own.is_empty() {
+            item.text = Some(words(&own));
         }
     }
+}
+
+/// True for a part in a folder, at any depth, and for the folder.
+fn is_below(map: &Map, part: &StableName, folder: &StableName) -> bool {
+    let above = |name: &StableName| find(map, name)?.parent.as_ref();
+    std::iter::successors(Some(part), |name| above(name)).any(|name| name == folder)
 }
 
 /// The words of the lines to the services. The settings of a service are

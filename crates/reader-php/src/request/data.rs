@@ -16,6 +16,7 @@ mod follow;
 mod here;
 mod laravel;
 mod lookup;
+mod models;
 mod names;
 
 pub(crate) use here::Found;
@@ -168,6 +169,7 @@ impl<'c> Tables<'c> {
         for own in all.iter().filter(|own| own.line.len() > 1) {
             self.one(own, true, &mut out);
         }
+        self.of_models(&all, &mut out.0);
         out
     }
 

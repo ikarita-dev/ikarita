@@ -25,7 +25,7 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/tables.rs:7`](../../../../crates/reader-ruby/src/tables.rs#L7)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/tables.rs:8`](../../../../crates/reader-ruby/src/tables.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/reader-ruby/src/tables.rs:8`](../../../../crates/reader-ruby/src/tables.rs#L8)
 - [module `ikarita-reader-ruby::associations`](associations.md) · approximate · `use` line · [`crates/reader-ruby/src/tables.rs:10`](../../../../crates/reader-ruby/src/tables.rs#L10)
 - [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/tables.rs:11`](../../../../crates/reader-ruby/src/tables.rs#L11)
 - [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · `use` line · [`crates/reader-ruby/src/tables.rs:12`](../../../../crates/reader-ruby/src/tables.rs#L12)

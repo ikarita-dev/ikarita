@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{OpenQuery, Place, StepFact, Stop, TableAccess, TableFact};
+use ikarita_model::{ModelTable, OpenQuery, Place, StepFact, Stop, TableAccess, TableFact};
 
 use super::super::steps::Steps;
 use super::{Data, Own};
@@ -13,6 +13,8 @@ pub(crate) struct Found {
     pub uses: BTreeSet<TableFact>,
     /// The queries whose table the code does not name.
     pub open: BTreeSet<OpenQuery>,
+    /// The tables of the models.
+    pub models: Vec<ModelTable>,
 }
 
 /// What one method does: `out` is `None` when only its result counts.
