@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:46:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:26:52+09:00" }
 ---
 
 ## Question
@@ -872,8 +872,8 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.33` is prepared on `release/0.1.0-alpha.33`, on
-2026-12-26; nothing is published. It has where and why the code changed (`36a`, D930
+The release `0.1.0-alpha.33` is published on 2026-12-26 (run 51852969635, the tag
+on 549f7b04). It has where and why the code changed (`36a`, D930
 to D939). It adds no crate. The map data keeps format 9 and the snapshot keeps
 version 17: the messages of the commits are in no snapshot (D935).
 
