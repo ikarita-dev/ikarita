@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+- The releases `0.1.0-alpha.30` (run 51802895703, the tag on 1cb4f78b) and `0.1.0-alpha.31` (run 51810857086, the tag on 806d79dc) are published. The first one shows how a request moves through a Rust app and a Go app, with the addresses to check, and finds the way of an address from each card. The second one shows it for Rails, names the tables of the models, gives each outside service a box, and opens the local page sooner.
+- The owner accepted the form of "where and why" (the view Change lists the commits with their reason; one commit shows its places and the addresses to check) and asked if a language model writes the text. The answer is no: the reason is the message of the commit, and the page must say so. The owner chose the words for the site and the README: "ikarita itself uses no LLM. It reads your code and draws the map."
 - The picture of a request has a box for each outside service, database and store of the App, also when only a package names it (33f, D898), and the page opens at the only App that answers when this App mounts its own engine (D899). The lead opened a private Rails app and found both. OmniAuth and Active Storage are read now, by their names only. The new examples are `ruby-rails-services` and `ruby-rails-mounts`. It is on `release/0.1.0-alpha.31`; nothing is published.
 
 ## 2026-12-25

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T03:52:50+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,13 +14,12 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.29` (2026-12-25, run 51747034206), tag
-  `v0.1.0-alpha.29` on `9c49a5e5`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.31` (2026-12-26, run 51810857086), tag
+  `v0.1.0-alpha.31` on `806d79dc`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Final:** `0.1.0-alpha.30` (1cb4f78b).
-- **Prepared, not published:** `0.1.0-alpha.31` on `release/0.1.0-alpha.31`: the
-  path of a request for Rails (I9), the names of the tables and the words of the
-  services for CakePHP and Laravel, and the repair of the Ruby reader.
+- **In work:** `0.1.0-alpha.32` on `release/0.1.0-alpha.32`: the way of one
+  address for Rust with Axum, and a faster first picture. After it: Next.js with
+  the new home page (I9), and where and why a change was made (I10).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -28,12 +27,12 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.31` (with
-  `feat/rails-request`, `fix/ruby-bare-ampersand` and `feat/table-names`), and
-  for the releases after it `feat/follow-rust` (`0.1.0-alpha.32`) and
-  `feat/next-request`, and the branches of the audit
-  (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.30`, for example
+- **Branches with work on them:** `release/0.1.0-alpha.32` (with
+  `feat/follow-rust`, `fix/first-picture-page` and `docs/no-llm`), and for the
+  releases after it `feat/home-page` (with `feat/next-request` and
+  `feat/next-addresses`), `feat/change-reasons` and `feat/rails-addresses`, and
+  the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.31`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -50,7 +49,7 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.31`** (prepared, not published): the path of a request for Rails
+- **`0.1.0-alpha.31`** (run 51810857086): the path of a request for Rails
   ([33f](/spec/33f-request-map-rails.md)); the names of the tables and the words of
   the services for CakePHP and Laravel (D894); the line of the file that chooses a
   database (D896); two forms of new Ruby (D895); the page of the local server
@@ -58,7 +57,7 @@ and the newest entries of the [log](/log.md).
   first picture of an App with its own engine (D899); only changed files give
   addresses to check (D924). Map data format 9, snapshot 16.
   No new crate. The owner has not confirmed the decisions of the lead, but D888.
-- **`0.1.0-alpha.30`** (final): the path of a request and the
+- **`0.1.0-alpha.30`** (run 51802895703): the path of a request and the
   addresses to check for Rust with Axum ([33c](/spec/33c-request-map-rust.md)) and
   for Go with net/http, chi, Gin, Echo and gorilla/mux
   ([33e](/spec/33e-request-map-go.md)); each address on a card follows its way,
