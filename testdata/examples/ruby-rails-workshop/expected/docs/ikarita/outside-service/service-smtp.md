@@ -22,7 +22,7 @@ x-ikarita-format: "1"
 ## What it does
 
 - Package: `actionmailer in Gemfile`
-- engine set in: [`config/environments/production.rb`](../../../config/environments/production.rb)
+- engine set in: [`config/environments/production.rb:5`](../../../config/environments/production.rb#L5)
 - Variable with its name: `SMTP_ADDRESS`
 - Variable with its name: `SMTP_PASSWORD`
 - Variable with its name: `SMTP_USERNAME`
