@@ -17,7 +17,6 @@ function startGround() {
 }
 
 function startMap(data) {
-  // First: the list gives some parts the path of their code (12d).
   const models = treeModels(data);
   nameFrames(data, models.plain);
   // The folders are parts of the page with the role `folder` (20a); the

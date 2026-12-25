@@ -118,6 +118,7 @@ function treeModel(data, changed) {
 }
 
 // The rows of now, and the ones of the change view for the first that asks.
+// Call it first: the rows give some parts the path of their code (12d).
 function treeModels(data) {
   const change = once(() => treeModel(data, true));
   return { plain: treeModel(data, false), get change() { return change(); } };
