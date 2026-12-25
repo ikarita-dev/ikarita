@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T20:17:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:43:15+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,31 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.31` is prepared on `release/0.1.0-alpha.31`, on
+2026-12-25; nothing is published. It has the path of a request for Rails (`33f`,
+D881 to D889), the names of the tables and the words of the services for CakePHP
+and Laravel (D894), the line of the file that chooses a database (D896), and two
+valid forms that stopped the Ruby reader (`27a`, D895). It adds no crate. The map
+data keeps format 9 and the snapshot has version 16 (D897):
+
+- **Texts.** The table of the README has a column for Rails: the path of a request
+  yes, the addresses to check and the way of one address not yet. The guide "Read
+  the map" names Rails in "Follow a request through an app". The picture
+  `request.webp` is new, for the names of the tables. The text of the home page
+  did not change.
+- **A repository on an older version.** The published binary of `0.1.0-alpha.29`
+  (its checksum compared) and a release build of `0.1.0-alpha.30` at 454c43e1 made
+  the map of each example that they can read (180 of 186). A release build of this
+  branch then ran on each.
+  - `check` on the old map gives exit 1, and `check` of the older version on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - From `0.1.0-alpha.30`, only the version and the line on the path of a request
+    change in 152 examples. In 11 more, the page of a database names a line of the
+    settings file too. The other 16 are Ruby apps, or have one.
+  - No text of a description is lost. A Rails app gets new pages for its routes,
+    its settings and its views.
 
 The release `0.1.0-alpha.30` is prepared on `release/0.1.0-alpha.30`, on
 2026-12-25; nothing is published. It has the path of a request and the addresses
