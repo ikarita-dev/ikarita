@@ -239,7 +239,11 @@ impl<'f, 'a> Routers<'f, 'a> {
                         let Some(Step::Text(text, _)) = item.steps.get(*path as usize) else {
                             return on;
                         };
-                        let inner = router(*inner)?;
+                        // The other routes stay when the reader does not
+                        // find this router.
+                        let Some(inner) = router(*inner) else {
+                            return on;
+                        };
                         let module = self.follower.index.functions[function].module;
                         let mut prefix = self.follower.fixed(text, module);
                         if prefix.contains(HOLE) {

@@ -320,3 +320,17 @@ fn a_function_that_gets_the_handler_gives_the_route_its_code() {
             .any(|own| own.to.member.as_deref() == Some("help"))
     );
 }
+
+#[test]
+fn a_router_that_is_not_known_does_not_hide_the_others() {
+    let found = routes(&[(
+        "src/lib.rs",
+        "fn r() { Router::new().nest(\"/api\", Router::new().nest(\"/a\", a()).nest(\"/b\", other::b()).nest(\"/c\", c())) }
+        fn a() -> Router { Router::new().route(\"/one\", get(h)) }
+        fn c() -> Router { Router::new().route(\"/two\", get(h)) } fn h() {}",
+    )]);
+    assert_eq!(
+        found,
+        ["GET /api/a/one src/lib.rs:2", "GET /api/c/two src/lib.rs:3"]
+    );
+}
