@@ -72,10 +72,15 @@ The committed map changes one time:
   "Addresses to check".
 - **With Go,** they get this section too, and the routes get their complete address:
   `GET /admin/stock` and not `GET /stock`. The routes of Gin, Echo and gorilla/mux
-  are new on the map.
-- Your descriptions stay as they are, and none becomes old by the update
-  itself. Two kinds of text can say "The code changed after this text" with no
-  change of the code: a text in a folder that git ignores, and a text that comes
+  are new on the map. A folder that the code serves from a constant or a setting
+  can get its box.
+- **With Rust,** a static folder that the program holds gets its box.
+- **With a library that sends e-mails by SMTP,** for example nodemailer, PHPMailer
+  or lettre, the app gets the box `SMTP`.
+- Your descriptions stay as they are. The text of an app can say "The code
+  changed after this text" when this version finds a new box inside the app: read
+  this text again. Two other kinds of text can say it with no change of the code: a
+  text in a folder that git ignores, and a text that comes
   later from a branch of an older version. Write such a text again.
 - Then each person of the team needs `0.1.0-alpha.30`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
