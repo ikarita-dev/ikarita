@@ -4,7 +4,7 @@ title: "ikarita spec 30b — the install by an agent: setup.md and its place on 
 description: "The first way to install and to use ikarita: the person pastes one line into a coding agent, and the agent reads https://ikarita.dev/setup.md. The rules and the steps of that runbook, the line, its places on the home page, in the guide and in the README, how a robot finds the pages for agents, the routes and the tests."
 tags: [ikarita, spec, install, agent, site]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:03:38+09:00" }
 ---
 
 This file specifies the install by an agent. Most software engineers work
@@ -76,11 +76,9 @@ them. Not covered: Windows (D108), and an agent that cannot run commands.
 - **The hero.** The owner chose these words, so that nobody thinks that the tool
   needs an LLM: `ikarita itself uses no LLM. It reads your code and draws the
   map.` stands below the lede, with nothing about descriptions beside it. The
-  hero has one action: the green button `Install` (`#install`), which goes to
-  the line to copy (D943). In the bar of the home page, `Install` is a quiet
-  button, so that the first screen has one green button; on the other pages it
-  is green. `GitHub` is in the bar on a wide window, and in the footer on each
-  width.
+  hero has no button (D943). The green button `Install` of the bar, on each width,
+  goes to the line to copy. `GitHub` is in the bar on a wide window, and in the
+  footer on each width.
 - **Install.** The title, with the platforms on its line: they are true for the
   two ways. Then `With your agent`: the line with `Copy`, and below it `Nothing
   is installed or changed until you say yes.`; `What your agent will do` in
