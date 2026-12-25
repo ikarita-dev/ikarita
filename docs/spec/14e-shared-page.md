@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:03:38+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -236,10 +236,11 @@ the `Copy` buttons, which show only with the script.
   because a page of a map has a minimum width of 1024 px (D107), and loads no live map.
 - **The same app in Next.js and in Rails** (D925). Next.js shows first, with
   no choice. The choice is in the dark frame, in a column
-  of its own at the left of the map: two buttons, one above the other, and the
-  selected one has the green of the views in the map (D943). So it covers no box,
+  of its own at the left of the map: two small names, one above the other, and the
+  selected one has a thin green border and green text (D943). So it covers no box,
   no line, no card and no bar of the map, at each place and size of the picture.
-  Under 1180 px it is a row over the map, so that the map keeps its 1024 px. They
+  Under 1180 px it is a row over the map, so that the map keeps its 1024 px; the
+  target of each name is 44 px high there. They
   are two radio buttons in a group with the name `The same app in` for a screen
   reader, and the arrow keys work. The page loads one live map at a
   time, and the change of the app makes no step in the history. The commit
@@ -279,7 +280,7 @@ the `Copy` buttons, which show only with the script.
   colour. The lede says what the visitor gets, and one quiet line below it
   names the languages that ikarita reads (D246, D927). The owner said yes to
   the page on 2026-12-26, with its first sentence as it is. The hero has one column, with the title on one line at 1000 px and more,
-  and one action: the button `Install` (30b, D943). There is no window with commands: Install, Share and the guide
+  and no button: `Install` is in the bar (30b, D943). There is no window with commands: Install, Share and the guide
   have them. So the tabs and the start of the map are in the first screen at
   1440 x 900; on a phone, the tabs start there. The `og:image:alt` of each page names the title.
 - **What ikarita needs** (D247) is at Install (`In your terminal`), and in
@@ -348,7 +349,7 @@ the `Copy` buttons, which show only with the script.
    with the live map at their position and no jump of the page, each view complete after each other tab; the
    close pictures at their own size; `Copy`;
    the title, the subtitle and the lede of the hero in the first screen
-   (D240); the one action of the hero, and each platform with its name, its status and
+   (D240); no button in the hero, and each platform with its name, its status and
    its tooltip on focus and on hover, at each width below (D202);
    the menu of the guide with the keyboard, and without JavaScript; no
    sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;

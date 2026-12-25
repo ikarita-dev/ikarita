@@ -26,18 +26,18 @@ test('the line for an agent is the same in each place, and is shown as it is cop
   }
 });
 
-test('the hero has one action, and Install starts with the way with the agent', async ({ page }) => {
+test('the hero has no button, and Install starts with the way with the agent', async ({ page }) => {
   await page.goto(at('/'));
-  expect(await page.locator('.hero a, .hero button').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['#install']);
+  await expect(page.locator('.hero').locator('a, button')).toHaveCount(0);
   const install = page.locator('#install');
   expect(await install.locator('h3').allTextContents()).toEqual(['With your agent', 'In your terminal']);
   await expect(install.locator('.agent-steps li')).toHaveCount(4);
   await expect(install.locator('.agent-ask + .agent-promise')).toHaveText(PROMISE);
   const never = install.locator('.agent-never');
   for (const words of ['No sudo', 'no password', 'no change in your code', 'unless you ask for a link']) await expect(never).toContainText(words);
-  // The green button goes to the line to copy: a visitor sees it with no
+  // The green button of the bar goes to the line to copy: a visitor sees it with no
   // more scroll, and it is as high as a button.
-  await page.locator('.hero').getByRole('link', { name: 'Install' }).click();
+  await page.locator('.bar').getByRole('link', { name: 'Install' }).click();
   await expect(install.locator('.agent-promise')).toBeInViewport({ ratio: 1 });
   const line = await install.locator('.agent-ask').boundingBox();
   expect(line.height).toBeLessThanOrEqual(46);

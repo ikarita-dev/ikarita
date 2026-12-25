@@ -106,7 +106,7 @@ test('the hero says the languages under its main sentence, and Install the platf
 });
 
 // The words of the hero were chosen by the owner (D240): the title, then
-// the subtitle. The button and the start of the map stay in the first
+// the subtitle. The tabs and the start of the map stay in the first
 // screen of a desktop.
 test('the hero has its title, its subtitle and its lede, and fits the first screen', async ({ page }) => {
   await page.goto(at('/'));
@@ -117,7 +117,7 @@ test('the hero has its title, its subtitle and its lede, and fits the first scre
   await expect(page.locator('.hero .subtitle + .lede')).toBeVisible();
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Understand any codebase at a glance\.$/);
   const bottom = async (selector) => { const box = await page.locator(selector).boundingBox(); return box.y + box.height; };
-  for (const selector of ['.hero .actions', '.hero .languages', '.map-top']) expect(await bottom(selector), selector).toBeLessThanOrEqual(900);
+  for (const selector of ['.hero .languages', '.tabs', '.map-top']) expect(await bottom(selector), selector).toBeLessThanOrEqual(900);
   expect((await page.locator('.frame').boundingBox()).y).toBeLessThanOrEqual(590);
 });
 

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:34:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:03:38+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -18,8 +18,8 @@ and the newest entries of the [log](/log.md).
   `v0.1.0-alpha.33` on `549f7b04`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
 - **Prepared, not published:** `0.1.0-alpha.34` on `release/0.1.0-alpha.34`:
-  Next.js with the new home page (I9). The owner looks at the last pictures of the
-  home page first.
+  Next.js with the new home page (I9). The owner confirmed the home page on
+  2026-12-26 (D943).
 - **In work:** what an address does now that it did not do before (I12): the owner
   accepted the form. The addresses to check for Rails (I9).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
