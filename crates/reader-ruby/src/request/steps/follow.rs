@@ -140,6 +140,11 @@ impl<'f> Follow<'f> {
         for member in &inside.members {
             let from = Stop::member(path, &member.name);
             steps.add(&from, body.clone(), true);
+            // Its body and its blocks run when the app starts.
+            let is_method = !member.name.is_empty() && !member.name.contains(' ');
+            if class.starts_app && !is_method {
+                continue;
+            }
             let here = Here {
                 path,
                 member,

@@ -28,6 +28,18 @@ pub(super) struct Class<'f> {
     pub bases: Vec<&'f str>,
     /// True when the class above is of a gem and not of Rails itself.
     pub of_gem: bool,
+    /// True for `class Engine < Rails::Engine`: its body runs one time, when
+    /// the app starts, and not for a request.
+    pub starts_app: bool,
+}
+
+/// True for the class of Rails that starts an app, an engine or a gem.
+fn starts_app(above: &str) -> bool {
+    let above = above.trim_start_matches("::");
+    matches!(
+        above,
+        "Rails::Engine" | "Rails::Railtie" | "Rails::Application"
+    )
 }
 
 pub(super) struct Classes<'f> {
@@ -97,6 +109,7 @@ impl<'f> Classes<'f> {
                 bases.retain(|base| base != path);
                 let inside = |name: &str| at_or_below(&in_folder(folder, name), path);
                 let mut above = file.decls.iter().filter_map(|own| own.superclass.as_ref());
+                let starts_app = above.clone().any(|above| starts_app(above));
                 let role = if above.any(|above| above.ends_with("CurrentAttributes")) {
                     Role::Current
                 } else if inside("app/controllers") {
@@ -120,6 +133,7 @@ impl<'f> Classes<'f> {
                         role,
                         bases,
                         of_gem,
+                        starts_app,
                     },
                 );
             }
