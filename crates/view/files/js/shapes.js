@@ -71,7 +71,7 @@ function roleSign(role, name) {
 // label, and the name of its role when it has a sign.
 function partName(part) {
   const sign = ROLE_SIGNS[part.role];
-  return `${part.word} ${part.label}${sign && sign[0] ? `, ${sign[0]}` : ''}`;
+  return `${part.word} ${part.label}${sign?.[0] ? `, ${sign[0]}` : ''}`;
 }
 
 // The arrow head: a triangle with its tip at the arrow point (12b).

@@ -27,7 +27,7 @@ function labelLines(label, room) {
 // the badges.
 function levelText(part, ending, width, readers) {
   const wraps = part.label.length * LABEL_CHAR > width - 22;
-  const words = part.line || (part.description && part.description.summary);
+  const words = part.line || part.description?.summary;
   const facts = !isCode(part) || hasFacts(part);
   return [
     element('div', 'l1', [

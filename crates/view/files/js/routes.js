@@ -66,7 +66,7 @@ function routeGroups(routes, ways) {
   for (const { owner, item: { label, page = '—' }, sure, number } of routes) {
     const [method, path] = label.split(/ (.*)/s);
     const code = ways.code.get(number);
-    const key = [owner.name, path, page, code && code.path, code && code.name].join('\n');
+    const key = [owner.name, path, page, code?.path, code?.name].join('\n');
     const row = rows.get(key) || { owner, path, page, methods: '', number: ways.routes.has(number) ? number : null };
     row.sure ||= sure;
     if (method !== 'ANY') row.methods += ` ${method}`;

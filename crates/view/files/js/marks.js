@@ -43,7 +43,7 @@ function changeMark(change, levelChange, name) {
   const part = change.part(name);
   // A folder changes only inside (20a).
   if (box.mark === 'changed' && (part ? part.change !== 'changed' : name.startsWith('dir:'))) mark.word = CHANGED_INSIDE;
-  if (box.mark !== 'may-be-affected' && part && part.descriptionNotUpdated) mark.stale = true;
+  if (box.mark !== 'may-be-affected' && part?.descriptionNotUpdated) mark.stale = true;
   return mark;
 }
 
@@ -53,7 +53,7 @@ function levelAbove(name, parts, levels) {
   for (let up = name; up !== null;) {
     up = (parts.get(up) || { parent: null }).parent;
     const level = levels.get(up ?? '');
-    if (level && level.places.boxes.some((place) => place.part === name)) return level;
+    if (level?.places.boxes.some((place) => place.part === name)) return level;
   }
   return null;
 }
@@ -121,7 +121,7 @@ function impactMarks(level, selected) {
   for (const [name, d] of usedBy) {
     const other = boxes.get(name);
     // In both walks: the direct one, else "used by" (07d).
-    if (other && other.direct && d > 1) continue;
+    if (other?.direct && d > 1) continue;
     boxes.set(name, { uses: false, direct: d === 1 });
   }
   const own = new Set(seeds);
@@ -201,11 +201,11 @@ function comparedTitle(compared) {
 // The mark of a row of the tree (12c, "The marks in the tree").
 function markInTree(name, view, change, removed, impact) {
   const item = view === 'change' && change ? change.part(name) : null;
-  const kind = item && item.change ? item.change : (view === 'change' && removed.has(name) && 'removed');
+  const kind = item?.change ? item.change : (view === 'change' && removed.has(name) && 'removed');
   if (CHANGE_MARKS[kind] && kind !== 'may-be-affected') {
     return { ...CHANGE_MARKS[kind], sign: CHANGE_MARKS[kind].word[0], light: false };
   }
-  if (item && item.changedInside) return { cls: 'm-changed', word: CHANGED_INSIDE, sign: '~', light: true };
+  if (item?.changedInside) return { cls: 'm-changed', word: CHANGED_INSIDE, sign: '~', light: true };
   const mark = view === 'impact' && impact ? impact.boxes.get(name) : null;
   return mark && { cls: mark.uses ? 'i-uses' : 'i-usedby', word: impactWord(mark), sign: mark.uses ? '▼' : '▲', light: !mark.direct };
 }

@@ -221,7 +221,7 @@ for (const width of [1024, 390]) {
 
 test.describe('with the local server', () => {
   test.use({ offline: false });
-  test('a page of the local server opens the place of a step', async ({ page }) => {
+  test('a page of the local server opens the place of a step at its line, and each other file', async ({ page }) => {
     const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'follow-')));
     const server = await serve(ScratchRepo.ofExample(scratch, 'workshop', 'php-cakephp-workshop', 'workshop'), ['open', `follow=${encode(CLOSE)}`]);
     try {
@@ -229,6 +229,17 @@ test.describe('with the local server', () => {
       await expect(page.locator('.card h2')).toHaveText('/repairs/{id}/close');
       await page.getByRole('button', { name: 'src/Controller/RepairsController.php:31' }).click();
       await expect(page.locator('.read')).toContainText('public function close');
+      // The text is at the line, and the line is marked.
+      await expect(page.locator('.read-numbers b')).toHaveText('31');
+      await expect(page.locator('.read-numbers b')).toBeInViewport();
+      // A place opens over the way; Escape goes back to the same address.
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.card h2')).toHaveText('/repairs/{id}/close');
+      // A folder of the other files opens to its files, each one a link.
+      const passes = page.locator('.card .passes');
+      await passes.getByText('templates/layout/').click();
+      await passes.getByRole('button', { name: 'templates/layout/default.php' }).click();
+      await expect(page.locator('.read')).toContainText('templates/layout/default.php');
     } finally {
       await stop(server);
       fs.rmSync(scratch, { recursive: true, force: true });

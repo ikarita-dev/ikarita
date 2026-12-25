@@ -61,7 +61,7 @@ function onlyFolder(name, levels, parts, all) {
   const inner = levels.get(name);
   const inside = inner ? insideBoxes(inner).filter((place) => all || !place.changeOnly) : [];
   const part = inside.length === 1 ? parts.get(inside[0].part) : null;
-  return part && part.word === 'folder' && levels.has(part.name) ? part.name : null;
+  return part?.word === 'folder' && levels.has(part.name) ? part.name : null;
 }
 
 // The frame of a view: `frame.height` in the change view, else
@@ -241,7 +241,7 @@ function lightPart(svg, name, on, impact) {
   for (const node of svg.querySelectorAll('.box.lit, .line.lit')) node.classList.remove('lit');
   const kept = on ? null : svg.querySelector('.box:focus-visible');
   const part = kept ? kept.dataset.part : on && name;
-  const way = part && impact && impact.boxes.has(part) ? wayTo(impact, part) : null;
+  const way = part && impact?.boxes.has(part) ? wayTo(impact, part) : null;
   svg.classList.toggle('shows-way', way !== null);
   if (part) {
     for (const box of svg.querySelectorAll('.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');

@@ -8,7 +8,7 @@ const MAP_FORMAT = 9;
 // The view knows `snapshot` and `now.format` (14a, "The encoding"; 14e,
 // step 5).
 function knownSnapshot(data) {
-  return Boolean(data && data.snapshot === SNAPSHOT_VERSION && data.now && data.now.format === MAP_FORMAT);
+  return Boolean(data?.snapshot === SNAPSHOT_VERSION && data.now?.format === MAP_FORMAT);
 }
 
 // The text of the snapshot, which `Share` sends: the block, or its text

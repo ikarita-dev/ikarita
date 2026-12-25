@@ -53,7 +53,7 @@ function resolvePosition(found, map) {
   let sel = null;
   // An address (35a) has its own picture: no other key but the App counts.
   if (found.follow) {
-    const follow = found.follow.value === null ? null : map.routeOf(found.follow.value, found.open && found.open.value);
+    const follow = found.follow.value === null ? null : map.routeOf(found.follow.value, found.open?.value);
     if (follow) return { position: { ...home, ...follow }, notices };
     notices.push(`This map cannot follow the address ${found.follow.shown}. The page shows home.`);
     return { position: home, notices };

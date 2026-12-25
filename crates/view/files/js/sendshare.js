@@ -42,9 +42,9 @@ function sharedSnapshot(position) {
     else delete holder[last];
   }
   for (const { description } of [...data.now.parts, ...(data.change ? data.change.removedParts : [])]) {
-    const own = description && description.descriptionFile;
+    const own = description?.descriptionFile;
     // `<tool>/<model>` and `unknown` stay.
-    if (own && own.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
+    if (own?.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
   }
   return `${JSON.stringify({ ...data, mode: 'shared', start: position, descriptionFiles: null, served: false })}\n`;
 }
@@ -90,7 +90,7 @@ async function askService(service, path, init) {
       ...init, headers, credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', signal,
     });
   } catch (error) {
-    throw sendFailure(error && error.name === 'TimeoutError' ? 'timeout' : key ? 'stopped' : 'network');
+    throw sendFailure(error?.name === 'TimeoutError' ? 'timeout' : key ? 'stopped' : 'network');
   }
   // The server names a failure of its own request with 502 or 504.
   if (key && [502, 504].includes(response.status)) throw sendFailure(response.status === 504 ? 'timeout' : 'network');
@@ -100,7 +100,7 @@ async function askService(service, path, init) {
 
 function refusal(status, body) {
   if (status === 429) return sendFailure('too-many');
-  const error = body && body.error;
+  const error = body?.error;
   const message = error && typeof error.message === 'string' ? error.message.slice(0, 300) : '';
   return message ? sendFailure('refused', message) : sendFailure('answer');
 }
@@ -179,7 +179,7 @@ function sendReason(error, service) {
     browser: 'This browser cannot lock the map: it needs the Web Crypto API and CompressionStream.',
     stopped: 'The map server stopped. Run {{NAME}} open again to share.',
   };
-  return reasons[error && error.message] || 'The page could not read its map.';
+  return reasons[error?.message] || 'The page could not read its map.';
 }
 
 // The command of the share at the position (14c).

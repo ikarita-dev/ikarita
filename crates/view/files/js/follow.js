@@ -94,6 +94,9 @@ function stepWords(step, { answer }, world) {
 
 const firstRows = (rows, first, one) => [rows.slice(0, first), rows.length > first && moreRows(`+${plural(rows.length - first, one)}`, rows.slice(first))];
 
+// A place that opens its file: over the map on the local page, at its line.
+const placeLink = (world, place, text) => (world.read ? actionButton('place link', breakable(text), () => world.read(place.path, place.line)) : placeNode(world.links, place));
+
 // The places of a step, first one for each name. With more than one name in
 // the step, each place has its own.
 function stepPlaces(step, world) {
@@ -106,23 +109,25 @@ function stepPlaces(step, world) {
   const said = new Set();
   const isNew = new Set([...places.values()].filter(({ names }) => names.filter((name) => !said.has(name) && said.add(name)).length > 0));
   const rows = [...places].sort(([, a], [, b]) => isNew.has(b) - isNew.has(a)).map(([text, place]) => element('div', 'way-place', [
-    world.read ? actionButton('place link', breakable(text), () => world.read(place.path, place.line)) : placeNode(world.links, place),
+    placeLink(world, place, text),
     element('span', 'way-names', ` ${place.names.join(', ')}`),
   ]));
   return firstRows(rows, 3, 'more place');
 }
 
-// The folders of the other files, the ones with the most files first.
-function passedSection({ steps, reached }) {
+// The folders of the other files, the ones with the most files first. A
+// folder opens to its files.
+function passedSection({ steps, reached }, world) {
   const named = new Set(steps.flatMap(({ uses }) => uses.map(({ path }) => path)));
   const folders = new Map();
   for (const path of reached.keys()) {
     const folder = path.slice(0, path.lastIndexOf('/') + 1) || './';
-    if (!named.has(path)) folders.set(folder, (folders.get(folder) || 0) + 1);
+    if (!named.has(path)) folders.set(folder, [...(folders.get(folder) || []), path]);
   }
-  const all = [...folders].sort((a, b) => b[1] - a[1] || codeOrder(a[0], b[0]));
-  const rows = all.map(([folder, count]) => element('div', 'fact', [breakable(folder), element('span', 'way-names', ` ${plural(count, 'file')}`)]));
-  return rows.length > 0 && section('passes', 'Other files that it passes', all.reduce((sum, [, count]) => sum + count, 0), firstRows(rows, 5, 'more folder'));
+  const all = [...folders].sort((a, b) => b[1].length - a[1].length || codeOrder(a[0], b[0]));
+  const rows = all.map(([folder, files]) => moreRows([breakable(folder), element('span', 'way-names', ` ${plural(files.length, 'file')}`)],
+    files.map((path) => element('div', 'way-place', placeLink(world, { path, line: null }, path)))));
+  return rows.length > 0 && section('passes', 'Other files that it passes', all.reduce((sum, [, files]) => sum + files.length, 0), firstRows(rows, 5, 'more folder'));
 }
 
 // The card of an address.
@@ -137,7 +142,7 @@ function wayCard(way, title, world) {
       element('span', 'way-number', step.number, { 'aria-hidden': 'true' }),
       element('div', null, [element('p', null, stepWords(step, way, world)), stepPlaces(step, world)]),
     ])))),
-    passedSection(way),
+    passedSection(way, world),
     notKnown('What the map does not follow', NOT_ON_THE_WAY),
   ];
 }

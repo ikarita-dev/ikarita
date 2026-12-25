@@ -71,7 +71,7 @@ const VERSION_LINE = 'Version: {{NAME}} {{VERSION}}';
 // `open` only, never in a share (D497).
 function olderMap() {
   const meta = document.querySelector('meta[name="{{NAME}}-map-older"]');
-  return meta && meta.content;
+  return meta?.content;
 }
 
 // For the view and the picture (20b).

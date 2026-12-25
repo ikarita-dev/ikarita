@@ -24,7 +24,7 @@ function startMap(data) {
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
   for (const level of data.levels) {
-    for (const place of level.open && level.open.startsWith('dir:') ? level.places.boxes : []) {
+    for (const place of level.open?.startsWith('dir:') ? level.places.boxes : []) {
       if (place.removed && place.band === 'code' && !held.has(place.part)) held.set(place.part, level.open);
     }
   }
@@ -175,7 +175,7 @@ function startMap(data) {
 
   function drawMap(entering) {
     const level = levelOf(state.open);
-    const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.box') : null;
+    const focused = document.activeElement?.closest?.('.box');
     const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
     drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go }, entering);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
@@ -298,7 +298,7 @@ function startMap(data) {
   svg.addEventListener('click', (event) => {
     const box = event.target.closest('.box');
     if (event.detail === 2 && first) return openLevel(first);
-    if ((first = box && box.dataset.part)) toggle(box);
+    if ((first = box?.dataset.part)) toggle(box);
   });
   svg.addEventListener('keydown', (event) => {
     const box = event.target.closest('.box');
@@ -308,7 +308,7 @@ function startMap(data) {
     }
   });
   const light = (on) => (event) => {
-    const box = event.target.closest && event.target.closest('.box');
+    const box = event.target.closest?.('.box');
     if (box && !(event.relatedTarget && box.contains(event.relatedTarget))) {
       lightPart(svg, box.dataset.part, on, impact);
       tree.markFromMap(box.dataset.part, on);

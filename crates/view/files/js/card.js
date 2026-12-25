@@ -22,7 +22,7 @@ function cardHead(part, removed, box, world) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
     append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
   }
-  const outside = box && box.classList.contains('outside');
+  const outside = box?.classList.contains('outside');
   const inside = box && !outside && !box.classList.contains('open-part') && !removed
     ? insideOf(world.levels.get(part.name), world.view === 'change') : 0;
   const { path, line } = part.code;
@@ -61,7 +61,7 @@ function aboutSection(part, removed, world) {
     // The text of the description file, then the texts of the code. Two
     // texts, or an app with an output, name their sources (D117, D516).
     const { descriptionFile: own, manifestDescription: manifest, docComment: doc } = text;
-    const texts = [[own, 'the description file'], [manifest, manifest && manifest.file], [doc, 'the doc comment']].filter(([block]) => block);
+    const texts = [[own, 'the description file'], [manifest, manifest?.file], [doc, 'the doc comment']].filter(([block]) => block);
     const named = texts.length > 1 || (!own && part.outputs.length > 0);
     content = texts.map(([block, from]) => element('div', 'text-block', [
       named && element('div', 'text-from', `From ${from}`), docText(block.text), block === own && writtenLine(own, world.links)]));
@@ -69,7 +69,7 @@ function aboutSection(part, removed, world) {
   const age = text && !removed ? world.ages.get(part.name) : null;
   if (ageWords(age)) {
     const changed = changeOf(part, world);
-    content.push(element('p', changed && changed.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age),
+    content.push(element('p', changed?.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age),
       age.commit ? { title: age.commit } : null));
   }
   const quiet = !removed && leftOutLine(world.leftOut.get(part.name) || []);
