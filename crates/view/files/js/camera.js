@@ -220,7 +220,7 @@ function followDrag(svg, camera, onClick) {
   const framed = inFrame();
   let press = null;
   svg.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || event.target.closest('.box, .crumb')) return;
+    if (event.button !== 0 || event.target.closest('.box, .crumb, .more-row')) return;
     const still = framed && event.pointerType === 'touch';
     press = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false, still };
     if (still) return;

@@ -49,6 +49,11 @@ impact that you can read in a full folder.
   stopped when the `go.mod` asked for a newer Go than the computer has. Now it
   reads the packages from the files, downloads nothing and prints a warning.
 
+Fixed:
+
+- In `0.1.0-alpha.27` and `0.1.0-alpha.28`, a mouse click on `+N more` in the
+  picture of a CakePHP or a Laravel app opened nothing. Now it opens the folder.
+
 **These frameworks have no address to follow yet:** Symfony, Rails, Django,
 FastAPI, Flask, Next.js, Nuxt, SvelteKit, Astro, Express, and the libraries of Go
 and Rust. Rust is next. For these, a click on an address selects the file of its

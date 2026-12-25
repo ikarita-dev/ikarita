@@ -859,6 +859,9 @@ keeps format 9 and the snapshot has version 14 (D850):
   - A text that `0.1.0-alpha.28` wrote stays, with no mark that the code
     changed: 185 texts in seven examples (three with PHP, one each with
     Rust, Python and Ruby, and `example-shop`), by `map` and by the hook.
+- **A repaired fault.** In `0.1.0-alpha.27` and `0.1.0-alpha.28` a mouse click on
+  `+N more` in the picture of a request opened nothing, because the move of the
+  picture took the pointer first. A browser test clicks it now.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
