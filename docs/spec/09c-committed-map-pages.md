@@ -326,7 +326,7 @@ templates and a file of code have it, and only when a route reaches them:
 - A folder of templates has one line for each file that is in no part
   inside. A file of code has one line, with no name.
 - The page of a Go package has one line for each file directly in its folder
-  that a route can reach, because these files have no page (D872).
+  that a route can reach, because these files have no page (D875).
 - An address is there one time, with no method. With more than 16 addresses
   the line is `More than 16 routes`. The section has no total.
 - A file whose routes are only its own entry points has no section, and the

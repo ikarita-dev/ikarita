@@ -1,5 +1,5 @@
 //! The functions that a variable of a package keeps in a list or a map
-//! (33e, D872): `var rules = map[string]rule{"trim": {apply: trim}}`.
+//! (33e, D875): `var rules = map[string]rule{"trim": {apply: trim}}`.
 
 use std::collections::HashSet;
 

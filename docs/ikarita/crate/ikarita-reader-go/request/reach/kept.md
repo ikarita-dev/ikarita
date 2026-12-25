@@ -23,7 +23,7 @@ Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit bd2454f.
 The doc comment:
 
 > The functions that a variable of a package keeps in a list or a map
-> (33e, D872): `var rules = map[string]rule{"trim": {apply: trim}}`.
+> (33e, D875): `var rules = map[string]rule{"trim": {apply: trim}}`.
 
 ## Entry points and pages
 

@@ -88,7 +88,7 @@ impl LevelPicture {
             let holder = self.holder.as_ref().map(|holder| &holder.folder);
             self.quiet.retain(|folder| Some(folder) != holder);
         }
-        // The name of the open App is above the picture (D871).
+        // The name of the open App is above the picture (D874).
         if let Some(app) = self.open.as_ref().and_then(find) {
             let long = format!("part of {} {}", app.word, app.label);
             for folder in self.quiet.iter_mut().filter(|own| own.text == long) {

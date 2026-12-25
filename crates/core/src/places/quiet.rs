@@ -41,7 +41,7 @@ pub struct QuietPlace {
     pub x: Decimal,
     pub y: Decimal,
     /// The words of the box, when the row of the list has no reason (D773) or
-    /// has more words than the box has room for (D871).
+    /// has more words than the box has room for (D874).
     pub inside: Option<String>,
 }
 
@@ -79,7 +79,7 @@ fn wide(text: &str, step: i32) -> i32 {
 
 /// The width that a quiet box with this name and this text needs.
 pub(crate) fn quiet_width(name: &str, text: Option<&str>) -> i32 {
-    // `part of the Go module` is never cut (D871).
+    // `part of the Go module` is never cut (D874).
     let most = match text {
         Some(text) if text.starts_with(PART_OF) => MOST,
         _ => MOST_REASON,

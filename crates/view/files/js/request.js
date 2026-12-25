@@ -36,7 +36,7 @@ function itemGroup(place, part, look) {
 }
 
 // A quiet box (D759): the name and the reason of its row in the list, or
-// how much is inside (D773). The title has the complete reason (D871).
+// how much is inside (D773). The title has the complete reason (D874).
 function quietGroup(place, part, node) {
   return itemGroup({ ...place, look: 'small', height: QUIET_HEIGHT, name: node.label, text: place.inside || node.why, more: node.why }, part, {});
 }

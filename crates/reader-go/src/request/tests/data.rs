@@ -53,7 +53,7 @@ func x(w http.ResponseWriter, r *http.Request) { own.store.Save(); own.sender.Se
     );
 }
 
-/// D872: a value of the running program chooses the function.
+/// D875: a value of the running program chooses the function.
 #[test]
 fn a_function_in_a_map_or_a_list_of_the_package() {
     let code = with(

@@ -74,7 +74,7 @@ fn a_folder_with_no_reason_says_how_much_is_in_it() {
     assert_eq!(quiet.boxes[0].inside.as_deref(), Some("152 files"));
 }
 
-/// D871: the first word when two have no room; the list has both.
+/// D874: the first word when two have no room; the list has both.
 #[test]
 fn a_long_reason_is_never_cut() {
     let map = no_request();

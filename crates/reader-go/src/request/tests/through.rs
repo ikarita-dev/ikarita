@@ -1,9 +1,9 @@
 //! The files whose routers a route passes, and what the list of the
-//! addresses can miss (33e, D872).
+//! addresses can miss (33e, D875).
 
 use super::*;
 
-/// D872: a change of a file that makes a router, or puts one in another
+/// D875: a change of a file that makes a router, or puts one in another
 /// one, can change the address.
 #[test]
 fn a_route_names_the_files_of_its_routers() {

@@ -326,7 +326,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D759, D778 | A click, a double click and the keys |
 | D772 | The reasons (`CI`) |
 | D870 | The reasons (a root package) |
-| D871 | The words of a quiet box in the picture |
+| D874 | The words of a quiet box in the picture |
 | D755 | The reasons; A click, a double click and the keys |
 | D756 | Expanded rows |
 | D429 | The row of a part (the root folder); The path |

@@ -57,7 +57,7 @@ pub(crate) struct RequestFacts {
 }
 
 impl RequestFacts {
-    /// The sentence for each module with code that a request passes (D872).
+    /// The sentence for each module with code that a request passes (D875).
     /// `modules` are the names of the modules with their files.
     pub(crate) fn not_followed(
         &self,

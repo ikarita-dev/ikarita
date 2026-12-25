@@ -138,7 +138,7 @@ code is in `internal/`, in `cmd/`, in folders at the top or in the folder of
    Its reason says what is in it: `styles`, `settings`, `HTML of the app`. Only
    when nothing says it, the reason is the module (D870): the box says `part of the Go module`, and
    the card and the title have its name. A box with two reasons and no room for
-   both says the first one (D871).
+   both says the first one (D874).
 7. The code of another App below the folder (a second `go.mod`, a web app in
    `ui/`) is not in the frame.
 8. When only the way in asks for data, the line `asks` starts at the way in.
@@ -179,7 +179,7 @@ reasons of the folders.
 # The addresses to check
 
 The card and the committed map say which addresses can use a file, as for Rust
-(33c, D835, D872).
+(33c, D835, D875).
 
 1. A route has the files that its steps reach. It has also the file with the
    route, and each file that makes one of its routers or puts one in another
@@ -285,8 +285,8 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 | D868 | The files that no request passes are one box, and a folder that is mostly not drawn keeps its quiet box |
 | D869 | The path of a served folder from the outlines, also after a setting |
 | D870 | A folder below a root package says what is in it |
-| D871 | The reason of a quiet box is never cut |
-| D872 | The addresses to check |
+| D874 | The reason of a quiet box is never cut |
+| D875 | The addresses to check |
 
 # Related
 
