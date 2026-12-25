@@ -12,17 +12,39 @@ use crate::child::{Kind, RbFiles, Read};
 use crate::index::{Index, underscore};
 use crate::parse::{Decl, SettingKind};
 use crate::paths::{at_or_below, below, in_folder};
+use crate::run::Run;
+use crate::word::is_rails;
 
 const RECORD: &str = "ActiveRecord::Base";
 /// The most base classes above a class that count.
 const BASES: usize = 16;
 
-/// The tables of the models of one Rails app: `kept` are its files.
+/// The tables of the models of each Rails app: `kept` are the files of each
+/// App, with its index and its inflection rules.
 ///
 /// # Errors
 ///
 /// `ReadFailed` when a schema cannot be read.
-pub(crate) fn tables(
+pub(crate) fn of_apps(
+    repo: &[String],
+    run: &Run,
+    kept: &[Vec<&str>],
+    index: &[Index],
+    rules: &[Inflections],
+    files: &mut RbFiles,
+) -> Result<Vec<TableFact>, ReaderError> {
+    let mut all = Vec::new();
+    for (at, app) in run.apps.list.iter().enumerate() {
+        if is_rails(run.words[at].word) {
+            let own = tables(repo, &app.folder, &kept[at], &index[at], &rules[at], files)?;
+            all.extend(own);
+        }
+    }
+    Ok(all)
+}
+
+/// The tables of one App.
+fn tables(
     repo: &[String],
     folder: &str,
     kept: &[&str],

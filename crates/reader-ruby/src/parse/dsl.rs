@@ -10,7 +10,7 @@ use ikarita_model::HOLE;
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Tree};
 
-use super::walk::constant_path;
+use super::constant::constant_path;
 use super::{first_error, fixed_text, line_of, text};
 
 /// The most calls of one file (as `Budget::ITEMS` of 03c).

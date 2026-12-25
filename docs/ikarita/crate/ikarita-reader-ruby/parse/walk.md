@@ -26,34 +26,19 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-ruby::parse::doc`](doc.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parse/walk.rs:11`](../../../../../crates/reader-ruby/src/parse/walk.rs#L11)
-- [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:97`](../../../../../crates/reader-ruby/src/parse/walk.rs#L97)
-- [module `ikarita-reader-ruby::parse::model`](model.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:129`](../../../../../crates/reader-ruby/src/parse/walk.rs#L129)
-- [module `ikarita-reader-ruby::parse::settings`](settings.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:121`](../../../../../crates/reader-ruby/src/parse/walk.rs#L121)
-- [module `ikarita-reader-ruby::parse::shown`](shown.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:243`](../../../../../crates/reader-ruby/src/parse/walk.rs#L243)
+- [module `ikarita-reader-ruby::parse::constant`](constant.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/walk.rs:11`](../../../../../crates/reader-ruby/src/parse/walk.rs#L11)
+- [module `ikarita-reader-ruby::parse::doc`](doc.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parse/walk.rs:12`](../../../../../crates/reader-ruby/src/parse/walk.rs#L12)
+- [module `ikarita-reader-ruby::parse::env`](env.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:98`](../../../../../crates/reader-ruby/src/parse/walk.rs#L98)
+- [module `ikarita-reader-ruby::parse::model`](model.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:130`](../../../../../crates/reader-ruby/src/parse/walk.rs#L130)
+- [module `ikarita-reader-ruby::parse::settings`](settings.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:122`](../../../../../crates/reader-ruby/src/parse/walk.rs#L122)
+- [module `ikarita-reader-ruby::parse::shown`](shown.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:244`](../../../../../crates/reader-ruby/src/parse/walk.rs#L244)
 
 Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::parse::dsl`](dsl.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/dsl.rs:13`](../../../../../crates/reader-ruby/src/parse/dsl.rs#L13)
+None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_ruby__parse__doc["module doc"]
-  crate__ikarita_reader_ruby__parse__dsl["module dsl"]
-  crate__ikarita_reader_ruby__parse__env["module env"]
-  crate__ikarita_reader_ruby__parse__model["module model"]
-  crate__ikarita_reader_ruby__parse__settings["module settings"]
-  crate__ikarita_reader_ruby__parse__shown["module shown"]
-  crate__ikarita_reader_ruby__parse__walk["module walk"]:::this
-  crate__ikarita_reader_ruby__parse__dsl -.-> crate__ikarita_reader_ruby__parse__walk
-  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__doc
-  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__env
-  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__model
-  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__settings
-  crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__shown
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

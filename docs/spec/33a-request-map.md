@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -73,7 +73,7 @@ for its path of a request (D782).
 | CakePHP | `config/routes.php` | `src/Controller/` | `src/Model/` | `templates/` | `webroot/` |
 | Laravel | `routes/` | `app/Http/Controllers/` | `app/Models/` | `resources/views/` | `public/` |
 | Symfony | `config/routes.yaml`, or the controllers with route attributes | `src/Controller/` | `src/Entity/`, `src/Repository/` | `templates/` | `public/` |
-| Rails | `config/routes.rb` | `app/controllers/` | `app/models/` | `app/views/` | `public/` |
+| Rails | `config/routes.rb` | `app/controllers/` | `app/models/` | `app/views/` | `app/javascript/`, else `app/assets/`, else `public/` ([33f](/spec/33f-request-map-rails.md)) |
 | Django | each `urls.py` | `views.py` or `views/` | `models.py` or `models/` | `templates/` | `static/` |
 | FastAPI, Flask | the files with routes | the same files | the files with database models | `templates/` | the static folder |
 | Next.js, Astro, SvelteKit, Nuxt | the folder of the pages (`app/`, `pages/`, `src/pages/`, `src/routes/`) | the same folder | the files that a page or a route imports and that use a database | the same folder | `public/`, `static/` |

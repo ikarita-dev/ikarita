@@ -9,6 +9,7 @@ use tree_sitter::{Node, Parser, Tree};
 
 mod address;
 mod collect;
+mod constant;
 mod doc;
 mod dsl;
 mod env;

@@ -9,8 +9,9 @@ use ikarita_model::{
 };
 
 use super::super::data::{tables, with_data};
+use super::changed::core;
 use super::maps::{at, files, made, part, uses};
-use crate::levels::{Level, page_levels};
+use crate::levels::{Level, page_home, page_levels};
 use crate::places::checks::problems;
 use crate::places::{LevelPlaces, places};
 use crate::run::ReaderFacts;
@@ -293,4 +294,21 @@ fn the_line_to_a_service_starts_at_the_code_that_calls_it() {
         word(mailers, "template-folder:app/views/mailer"),
         (None, true)
     );
+}
+
+#[test]
+fn the_page_starts_in_the_only_app_that_answers_in_the_root_folder() {
+    let mut core = core(rails(1), &[]);
+    let app = name("ruby-app:.");
+    assert_eq!(page_home(&core), Some(app.clone()));
+    // Beside a program that answers no request.
+    let mut other = part(&APP, "tool", "tool", None);
+    other.name = name("node-app:tool");
+    core.map.parts.push(other);
+    core.map.sort();
+    core.tree.folders.insert(app.clone(), ".".to_owned());
+    assert_eq!(page_home(&core), Some(app.clone()));
+    // In a folder of the repository, the two are equal.
+    core.tree.folders.insert(app, "web".to_owned());
+    assert_eq!(page_home(&core), None);
 }

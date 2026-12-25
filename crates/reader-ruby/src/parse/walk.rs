@@ -8,6 +8,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 
 use tree_sitter::{Node, Tree};
 
+use super::constant::constant_path;
 use super::doc::{self, Comments};
 use super::{
     Decl, REFERENCES, RbFile, Reference, Require, RequireKind, first_error, fixed_text, line_of,
@@ -320,34 +321,4 @@ impl<'s> Walk<'s> {
         super::env::link(&mut self.file.locals, &self.file.env);
         self.file
     }
-}
-
-/// The text of a constant path (`Order`, `Billing::Refund`, `::Order`);
-/// `None` when a scope is not a constant (`self.class::X`).
-pub(super) fn constant_path(node: Node<'_>, source: &str) -> Option<String> {
-    let mut names: Vec<&str> = Vec::new();
-    let mut current = node;
-    let top = loop {
-        match current.kind() {
-            "constant" => {
-                names.push(text(current, source));
-                break false;
-            }
-            "scope_resolution" => {
-                let name = current.child_by_field_name("name")?;
-                if name.kind() != "constant" {
-                    return None;
-                }
-                names.push(text(name, source));
-                match current.child_by_field_name("scope") {
-                    None => break true,
-                    Some(scope) => current = scope,
-                }
-            }
-            _ => return None,
-        }
-    };
-    names.reverse();
-    let path = names.join("::");
-    Some(if top { format!("::{path}") } else { path })
 }

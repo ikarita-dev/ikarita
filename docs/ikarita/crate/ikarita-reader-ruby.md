@@ -63,7 +63,7 @@ flowchart TB
 
 ## Inside
 
-This part has 28 parts inside, 2 related parts outside and 154 relations.
+This part has 28 parts inside, 2 related parts outside and 156 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -83,7 +83,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::apps`](ikarita-reader-ruby/apps.md) · The Apps of a repository (27a, "The Apps"; D402): a gem, a Rails app, a Rack app and a Ruby program, found in this order; each step sees only the folders that the steps before did not take. · uses 4, used by 8
 - [module `ikarita-reader-ruby::jobs`](ikarita-reader-ruby/jobs.md) · The jobs of the declared schedules (27e, "Jobs from declared schedules"; D206, D418): the tasks of `config/recurring.yml` of Solid Queue, the keys of the schedule of sidekiq-cron and sidekiq-scheduler, and the `every` blocks of `config/schedule.rb` of whenever. · uses 11, used by 1
 - [module `ikarita-reader-ruby::request`](ikarita-reader-ruby/request.md) · The path of a request in a Rails app and in a Rails engine (33f): the way in, the controllers, the models, the views and the files for the browser, with the lines between them. · uses 11, used by 2
-- [module `ikarita-reader-ruby::tables`](ikarita-reader-ruby/tables.md) · The table of each model of a Rails app (33f). · uses 7, used by 1
+- [module `ikarita-reader-ruby::tables`](ikarita-reader-ruby/tables.md) · The table of each model of a Rails app (33f). · uses 9, used by 1
 
 ### Row 4
 
@@ -94,7 +94,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-reader-ruby::entries`](ikarita-reader-ruby/entries.md) · What the Ruby reader did not look for (27a, "The entries of what the map did not look for"; 27c; D46): the texts and their entries. · uses 6, used by 6
-- [module `ikarita-reader-ruby::run`](ikarita-reader-ruby/run.md) · One run of the reader before its facts: the Apps, their words, the plan of each code file, the parse of the kept files and the files that a `require` brings back (27b). · uses 8, used by 8
+- [module `ikarita-reader-ruby::run`](ikarita-reader-ruby/run.md) · One run of the reader before its facts: the Apps, their words, the plan of each code file, the parse of the kept files and the files that a `require` brings back (27b). · uses 8, used by 9
 
 ### Row 6
 
@@ -114,7 +114,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::index`](ikarita-reader-ruby/~69ndex.md) · The constants of an App (27c, "Constants by the naming rule of Zeitwerk"; D403, D407): the name of each kept file from its root, the full name of each `class` and `module`, the owner of a known name, and the file of a reference by the lexical nesting of Ruby. · uses 1, used by 8
 - [module `ikarita-reader-ruby::routes`](ikarita-reader-ruby/routes.md) · The routes of a Rails app or engine (27e, "The routes"; D415): the calls of `config/routes.rb` and of each `config/routes/<name>.rb` that a `draw :name` names, as data, with the scopes of Rails around them. · uses 4, used by 3
 - [module `ikarita-reader-ruby::views`](ikarita-reader-ruby/views.md) · The views of a Rails app as pages (27e, "The views as pages"; D416): each template `app/views/<folder>/<name>.<handler>` whose folder names a kept controller or mailer file is a page of that file. · uses 2, used by 1
-- [module `ikarita-reader-ruby::word`](ikarita-reader-ruby/word.md) · The word, the outputs and the tags of an App (27a, "The word, the outputs and the tags"; D32, D204, D242). · uses 4, used by 11
+- [module `ikarita-reader-ruby::word`](ikarita-reader-ruby/word.md) · The word, the outputs and the tags of an App (27a, "The word, the outputs and the tags"; D32, D204, D242). · uses 4, used by 12
 
 ### Row 9
 

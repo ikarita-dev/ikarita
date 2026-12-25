@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -739,12 +739,21 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D858 | 2026-12-25 | **When `go` is missing or older than the `go.mod` asks for, the map is made from the files** ([05a](/spec/05a-go-reader.md), "When go cannot answer"; it narrows D59 for Go). `ikarita map` gave no map for an app whose `go.mod` asked for a newer patch version of Go than the computer had. The reader applies the rules of `go list` itself, downloads nothing, and prints the warning `read-from-files`. The map is the same with and without `go`, so it has no line about the computer: such a line would make `check` fail on the next one. Proposed by the lead; the owner has not confirmed it. |
 | D859 | 2026-12-25 | **`calls through a trait` is an entry of the Rust reader, not a general entry** (02b, 04d; it changes D45). It stood in the map of each app, also of a Go, a Ruby or a website app, whose languages have no such call. Proposed by the lead; the owner has not confirmed it. |
 | D880 | 2026-12-25 | **The limit of the style and the script is 200 000 bytes, not 192 000** (12g; it amends D748 and D857, which lets it go up to 256 000 bytes when a feature needs it). Two features came together: follow one address (35a) and the picture of a request for Rust and Go (33c). The page has 196 359 bytes in the mode `local`, 186 331 in the mode `file` and 192 974 in the mode `shared`. No code was there two times. The path of a request for Rails adds nothing to it. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
+| D881 | 2026-12-25 | **A folder that holds the code that answers and the pages has two columns** (33f): the code at the left, the pages and the scripts at the right. Rails has the two in `app/`. A request goes from the left to the right, also in one folder. The rule names no framework. Proposed by the lead; the owner has not confirmed it. |
+| D882 | 2026-12-25 | **When the picture is too large, the folders of the pages leave before the other folders of `app/`** (33f). The jobs, the mailers, the services and the helpers are where the data goes. A row of the settings that chooses the database leaves after the other rows. Proposed by the lead; the owner has not confirmed it. |
+| D883 | 2026-12-25 | **The box of the models says the names of its tables, the most used first, and the database says how many** (33f, D844): `7 tables: repairs, bikes, customers +4`. A person knows an app by its tables, not by a number of files. It shows for Rails; CakePHP and Laravel get it in a step of their own. Proposed by the lead; the owner has not confirmed it. |
+| D884 | 2026-12-25 | **A table of a Rails model needs a proof** (33f): `self.table_name =` with a fixed text, or a schema of the app that has the conventional name. With no proof the map says nothing. It is the fact of 33d (`TableFact`), and no new one. Proposed by the lead; the owner has not confirmed it. |
+| D885 | 2026-12-25 | **The way of the e-mails of Rails comes from the settings of production** (33f, 21b, D846): a known `delivery_method` gives its service, `:smtp` or the settings of a server give the box `E-MAIL SERVER`, and the methods for development give nothing. The catalog has 16 more rows and the targets Mailjet and Brevo. Proposed by the lead; the owner has not confirmed it. |
+| D886 | 2026-12-25 | **A line to a service starts at the code that calls it, not at the settings that hold its key** (33f). The line of the settings shows when a person selects one of its ends, or when no code has a line. It holds for Rails now, with the words `takes payments` and `sends e-mails`. Proposed by the lead; the owner has not confirmed it. |
+| D887 | 2026-12-25 | **The first picture is the only App that answers requests, when it is in the root folder**, also with other Apps in the repository (33f, 07b). I6 has this rule for Rust; now it is the same for each framework. Proposed by the lead; the owner has not confirmed it. |
+| D888 | 2026-12-25 | **Rails comes before Next.js on the home page** (I9): first the path of a request for Rails, then a new example on the home page (`ruby-rails-workshop`), then Next.js. Confirmed by the owner on 2026-12-25. |
+| D889 | 2026-12-25 | **The general entry of D782 names Rails too**: `the path of a request in an app of a framework other than CakePHP, Laravel and Rails`. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
-- D880 and the numbers after it come from the path of a request for Rails (I9, 33f) on 2026-12-25; D880 is the size of the page after the join of I4 and I6.
+- D880 and the numbers after it come from the path of a request for Rails (I9, 33f) on 2026-12-25; D880 is the size of the page after the join of I4 and I6. The owner confirmed D888; the lead proposed the others.
 - D858 and D859 come from two faults that the study of the path of a request for Go found (I6), on 2026-12-25.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.

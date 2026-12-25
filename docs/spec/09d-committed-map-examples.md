@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: examples"
 description: "Gives two files of the committed map of example-shop byte for byte, the README and the page of the crate shop-api, written exactly by the rules of the committed map; the tests are in 09e."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:14:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
 ---
 
 This file is the fourth of five files on the committed map. It gives two
