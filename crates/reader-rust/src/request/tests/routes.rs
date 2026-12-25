@@ -334,3 +334,13 @@ fn a_router_that_is_not_known_does_not_hide_the_others() {
         ["GET /api/a/one src/lib.rs:2", "GET /api/c/two src/lib.rs:3"]
     );
 }
+
+#[test]
+fn a_router_that_a_cfg_condition_chooses_keeps_its_prefix() {
+    let found = routes(&[(
+        "src/lib.rs",
+        "fn r() { Router::new().nest(\"/api\", { #[cfg(feature = \"x\")] { x() } #[cfg(not(feature = \"x\"))] { Router::new() } }) }
+        fn x() -> Router { Router::new().route(\"/one\", get(h)) } fn h() {}",
+    )]);
+    assert_eq!(found, ["GET /api/one src/lib.rs:2"]);
+}

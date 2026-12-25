@@ -199,6 +199,8 @@ impl<'i, 'a> Body<'i, 'a> {
     pub(super) fn block(&mut self, block: &Block) -> Option<At> {
         let mark = self.mark();
         let mut value = None;
+        // `#[cfg(a)] { one() } #[cfg(not(a))] { two() }`: the value of each.
+        let mut chosen = Vec::new();
         for statement in &block.stmts {
             value = None;
             match statement {
@@ -215,7 +217,11 @@ impl<'i, 'a> Body<'i, 'a> {
                 Stmt::Item(item) => self.items.item(item),
                 Stmt::Expr(expr, end) => {
                     let at = self.value(expr);
-                    if end.is_none() {
+                    let is_choice = matches!(expr, syn::Expr::Block(own)
+                        if own.attrs.iter().any(|own| own.path().is_ident("cfg")));
+                    if end.is_none() && is_choice {
+                        chosen.extend(at);
+                    } else if end.is_none() {
                         value = at;
                     }
                 }
@@ -228,7 +234,8 @@ impl<'i, 'a> Body<'i, 'a> {
             }
         }
         self.back_to(mark);
-        value
+        chosen.extend(value);
+        self.either(chosen)
     }
 
     /// Gives the variables of a pattern their values.
