@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-go/src/folders.rs:8`](../../../../crates/reader-go/src/folders.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-go/src/folders.rs:8`](../../../../crates/reader-go/src/folders.rs#L8)
 - [module `ikarita-reader-go::address`](address.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/folders/path.rs:9`](../../../../crates/reader-go/src/folders/path.rs#L9)
 - [module `ikarita-reader-go::modules`](modules.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/folders/resolve.rs:11`](../../../../crates/reader-go/src/folders/resolve.rs#L11)
 - [module `ikarita-reader-go::package`](package.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/folders/resolve.rs:12`](../../../../crates/reader-go/src/folders/resolve.rs#L12)
@@ -48,7 +48,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 4 parts inside, 7 related parts outside and 14 relations.
+This part has 5 parts inside, 7 related parts outside and 15 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -56,6 +56,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-reader-go::folders::found`](folders/found.md) · What one Go file says of its folders: the JSON of the parse child. · uses 1, used by 0
 - [module `ikarita-reader-go::folders::resolve`](folders/resolve.md) · The folders of all the Go packages (28a, D713, D715): where each path starts, and what each folder of `//go:embed` is for, through the names of the packages. · uses 6, used by 0
 
 ### Row 2
