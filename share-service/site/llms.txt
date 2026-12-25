@@ -46,6 +46,10 @@ to wait for a yes. This page is the reference of the commands.
 - For Laravel, CakePHP and Rust with Axum: the way of one address in the page of `{{NAME}} open`:
   the route, the code, the tables that it can read and write, and the page. The
   card says what the map does not follow. Not yet for another framework.
+- In the change view of `{{NAME}} open` in a terminal: the commits since the
+  compared commit, each with the reason from its message, its places and its
+  addresses to check. {{NAME}} writes no reason itself: write it in the body of
+  each commit. A shared map never holds a message.
 - The text of a file, at a click, only in `{{NAME}} open` in a terminal. A
   shared map never holds it.
 - For TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust: each content folder that the code

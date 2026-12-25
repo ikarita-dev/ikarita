@@ -68,6 +68,15 @@ A commit names each changed part with no description. `{{NAME}} check` in CI
 fails on them only with `required = true` in `{{NAME}}.toml`. Never change
 that setting by yourself.
 
+## Write the reason of a commit
+
+`{{NAME}} open` shows each commit with its reason beside the places that it
+changed. Write the reason in the body of each commit: what was wrong or
+missing for the user, in words that a person who reads no code understands.
+Do not say what the code does. Good: "A call that nobody ended could use all
+the money of a customer." Never invent a reason: ask the person. Keep the
+style of the repository for the subject.
+
 ## The map folder
 
 - `{{NAME}}` owns `docs/{{NAME}}/` and the block from `<!-- {{NAME}}:start`

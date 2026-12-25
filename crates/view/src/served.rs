@@ -1,21 +1,23 @@
 //! The parts of the page that need the local server: the edit of a
 //! description (29c; D526) and the text of a file (34a). Only the server
 //! sends their scripts and styles, next to the page. No delivery of the page
-//! holds them, so the limit of 213 000 bytes of each delivery stays (D336);
+//! holds them, so the limit of 216 000 bytes of each delivery stays (D336);
 //! each part has its own limit, with no minification.
 
 /// The most bytes of the style and the script of each part, in the order of
-/// `FILES`: the edit, the text of a file.
-pub const LIMITS: [usize; 2] = [24_000, 16_000];
+/// `FILES`: the edit, the text of a file, the reasons of the changes.
+pub const LIMITS: [usize; 3] = [24_000, 16_000, 20_000];
 
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";
 
-const FILES: [(&str, &str, &str); 4] = [
+const FILES: [(&str, &str, &str); 6] = [
     ("/edit.css", CSS, include_str!("../files/served/edit.css")),
     ("/edit.js", JS, include_str!("../files/served/edit.js")),
     ("/read.css", CSS, include_str!("../files/served/read.css")),
     ("/read.js", JS, include_str!("../files/served/read.js")),
+    ("/why.css", CSS, include_str!("../files/served/why.css")),
+    ("/why.js", JS, include_str!("../files/served/why.js")),
 ];
 
 /// One file that only the local server sends.
@@ -116,9 +118,9 @@ mod tests {
             &"0".repeat(64),
             None,
         );
-        assert!(page.contains("<link rel=\"stylesheet\" href=\"/edit.css\"><link rel=\"stylesheet\" href=\"/read.css\">"));
+        assert!(page.contains("<link rel=\"stylesheet\" href=\"/edit.css\"><link rel=\"stylesheet\" href=\"/read.css\"><link rel=\"stylesheet\" href=\"/why.css\">"));
         assert!(page.contains(
-            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script>"
+            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script src=\"/why.js\"></script>\n<script>"
         ));
         assert!(policy.contains("script-src 'self' 'sha256-"));
         assert!(policy.contains("style-src 'self' 'sha256-"));

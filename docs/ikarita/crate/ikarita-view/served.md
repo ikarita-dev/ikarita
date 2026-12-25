@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 > The parts of the page that need the local server: the edit of a
 > description (29c; D526) and the text of a file (34a). Only the server
 > sends their scripts and styles, next to the page. No delivery of the page
-> holds them, so the limit of 213 000 bytes of each delivery stays (D336);
+> holds them, so the limit of 216 000 bytes of each delivery stays (D336);
 > each part has its own limit, with no minification.
 
 ## Entry points and pages
@@ -26,12 +26,12 @@ None.
 
 ## Uses
 
-- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:39`](../../../../crates/view/src/served.rs#L39)
+- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:41`](../../../../crates/view/src/served.rs#L41)
 - [static folder `crates/view/files`](static-folder-files.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:15`](../../../../crates/view/src/served.rs#L15)
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:71`](../../../../src/commands/open/served.rs#L71)
+- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:72`](../../../../src/commands/open/served.rs#L72)
 
 ## Neighbours
 

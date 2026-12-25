@@ -38,7 +38,7 @@ host or vendor:
 - The repository is public: put no private fact in a file (no personal name,
   no local path, no e-mail, no name or code of a private project).
 
-<!-- ikarita:start 0.1.0-alpha.32 -->
+<!-- ikarita:start 0.1.0-alpha.33 -->
 ## The map of this repository (ikarita)
 
 `docs/ikarita/` is the map of the architecture of this repository. The tool
@@ -54,6 +54,9 @@ Before you change code:
    in the same change. The first sentence says what the part does for the
    app. Never add description comments to code files.
 3. Never edit `docs/ikarita/` by hand.
+4. In the body of each commit, say what was wrong or missing for the user,
+   in plain words, not what the code does. Never invent this reason. Keep
+   the style of the repository for the subject.
 
 Each commit prints the changed parts with no description. ikarita writes
 this block and keeps it current: do not edit it.

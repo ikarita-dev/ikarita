@@ -17,7 +17,7 @@ fn each_reason_of_the_steps_1_to_3() {
     );
     assert_eq!(
         reason("k=1"),
-        "the position 'k=1' is not valid: 'k' is not a key of a position (view, open, sel, follow)."
+        "the position 'k=1' is not valid: 'k' is not a key of a position (view, open, sel, commit, follow)."
     );
     assert_eq!(
         reason("sel=a&sel=b"),
@@ -108,6 +108,20 @@ fn an_address_that_the_page_follows() {
     for other in ["sel=a", "view=change"] {
         let message = reason(&format!("follow=a&{other}"));
         assert!(message.ends_with("'follow' cannot be together with 'sel' or 'view'."));
+    }
+}
+
+#[test]
+fn a_commit_of_the_change_view_and_no_commit_in_a_map_that_leaves() {
+    let text = "view=change&open=crate:x&commit=0123456789";
+    let position = Position::parse(text).expect("a position");
+    assert_eq!(position.canonical(None), text);
+    assert_eq!(
+        position.leaving().canonical(None),
+        "view=change&open=crate:x"
+    );
+    for other in ["", "&view=impact"] {
+        assert!(reason(&format!("commit=now{other}")).ends_with("'commit' needs 'view=change'."));
     }
 }
 

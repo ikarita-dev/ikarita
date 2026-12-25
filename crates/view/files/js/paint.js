@@ -5,7 +5,7 @@ const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
   'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'seed', 'stale'];
 
 function clearMarks(svg) {
-  svg.classList.remove('has-focus', 'many-marks', 'shows-way');
+  svg.classList.remove('has-focus', 'many-marks', 'shows-way', 'shows-commit');
   for (const node of svg.querySelectorAll('.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
   for (const word of svg.querySelectorAll('.mark-word, .stale-word')) {
     word.hidden = true;

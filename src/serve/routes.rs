@@ -58,6 +58,8 @@ pub struct Site<'a> {
     /// The map of the page, for the names of its parts.
     pub map: ikarita_model::Map,
     pub remake: Remake<'a>,
+    /// The reasons of the changes (36a). They are data: the key guards them.
+    pub reasons: Box<dyn Fn() -> serde_json::Value + Send + Sync + 'a>,
 }
 
 /// The most bytes of the body of a request to the path.
@@ -143,6 +145,7 @@ impl Site<'_> {
             ("POST", "/commit") => self
                 .editor
                 .commit(&request.body, &self.map, |part| self.file_of(part)),
+            ("GET", "/reasons") => Answer::json(200, &(self.reasons)()),
             ("POST", "/read") => self.reader.answer(&request.body),
             ("POST", "/share") => self.share_post(request),
             ("DELETE", _) if path.starts_with("/share/") => {

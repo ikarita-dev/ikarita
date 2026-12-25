@@ -5,6 +5,7 @@
 
 mod config;
 mod hostile;
+mod reasons;
 
 use std::fs;
 use std::path::{Path, PathBuf};

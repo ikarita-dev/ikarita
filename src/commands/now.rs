@@ -85,6 +85,11 @@ impl<'a> Now<'a> {
         let (all, _) = EntryFiles::load_all(&repository.root, &repository.paths)?;
         all.put_into(&mut now, &repository.root)?;
         let status = history.uncommitted()?;
+        let start = if leaves {
+            position.leaving()
+        } else {
+            position.clone()
+        };
         let mut other = without_hidden(run, repository, &now, &status, &all)?;
         if leaves && let Some(map) = other.take() {
             now = map;
@@ -162,7 +167,7 @@ impl<'a> Now<'a> {
             repository,
             commit,
             uncommitted,
-            start: position.canonical(views.home_open.as_ref().map(|name| name.as_str())),
+            start: start.canonical(views.home_open.as_ref().map(|name| name.as_str())),
             compared: point.compared(failure.as_deref()),
             ages,
             code_links,

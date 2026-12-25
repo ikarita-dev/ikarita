@@ -4,7 +4,7 @@ title: "ikarita spec 33g — the path of a request in a Next.js app"
 description: "The first picture of a Next.js app: the folder that is its own addresses, the code that runs before it, the folders that it asks, the pieces of its pages and the way back from the browser; the facts of the JavaScript reader behind it, which apps it covers, what the map does not follow, the addresses to check after a change, the example js-next-workshop and the comparison with three public apps."
 tags: [ikarita, spec, reader, javascript, nextjs, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:54:23+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -203,7 +203,9 @@ name in the file, the complete file is approximate.
 methods at the right. The file has no row of its own, because each address has a file. A
 list with more than 16 rows says a folder one time when all its addresses use the
 file: `/websites/… · 26 routes`. When each address of the app uses it, there is one row:
-`Every address · 12 routes`. A click opens such a row. In the picture, a row with its own
+`Every address · 12 routes`. A click opens such a row. The title, the boxes, `+N more`
+and the number in such a row count paths: `GET` and `POST` of one path are one address
+(D939). The card of one change ([36a](/spec/36a-where-and-why.md)) has the same rows. In the picture, a row with its own
 address keeps it under a mark and has no number of routes.
 
 **What the list can miss** is one sentence at its end: `An address that uses it only through
