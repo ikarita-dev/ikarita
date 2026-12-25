@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 > The clinic: patients, appointments and the notes of the staff.
 
-Not on the map: 4 configuration files.
-
 ## Entry points and pages
 
 - REST `ANY /jobs/*` · [`config/routes.rb:37`](../../../config/routes.rb#L37)
@@ -65,7 +63,7 @@ Not on the map: 4 configuration files.
 
 ## Uses
 
-- [Redis database `Redis`](../data-store/database-redis.md) · exact · package `sidekiq` · [`Gemfile:5`](../../../Gemfile#L5)
+- [Redis database `Redis`](../data-store/database-redis.md) · exact · package `sidekiq`, and 1 relation of a part inside · [`Gemfile:5`](../../../Gemfile#L5)
 - [Rails engine `engines/reports`](engines-reports.md) · exact · package dependency · [`Gemfile:6`](../../../Gemfile#L6)
 
 ## Used by
@@ -86,17 +84,26 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_redis[("Redis database Redis")]:::outside
   subgraph ruby_app___Aroot ["Rails app . · website"]
+    ruby_app___Aroot__config["settings config"]
     ruby_app___Aroot__app["folder app"]
   end
+  ruby_app___Aroot__config --> data_store__database_redis
+  ruby_app___Aroot__config --> ruby_app___Aroot__app
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `app`](@root/app.md) · No description yet. · uses 0, used by 0
+- [settings `config`](@root/config.md) · Settings: files `2 .rb`. · uses 2, used by 0
+
+### Row 2
+
+- [folder `app`](@root/app.md) · No description yet. · uses 0, used by 1

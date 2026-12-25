@@ -37,6 +37,7 @@ Indirect: 15 more parts, through the parts above.
 - [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:19`](../../../../crates/reader-ruby/src/facts.rs#L19)
 - [module `ikarita-reader-ruby::folders`](folders.md) · approximate · `use` line · [`crates/reader-ruby/src/folders.rs:9`](../../../../crates/reader-ruby/src/folders.rs#L9)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parts.rs:14`](../../../../crates/reader-ruby/src/parts.rs#L14)
+- [module `ikarita-reader-ruby::request`](request.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/request/folders.rs:14`](../../../../crates/reader-ruby/src/request/folders.rs#L14)
 - [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/run.rs:14`](../../../../crates/reader-ruby/src/run.rs#L14)
 
 Indirect: 12 more parts, through the parts above.
@@ -52,6 +53,7 @@ flowchart TB
   crate__ikarita_reader_ruby__keep["module keep"]:::this
   crate__ikarita_reader_ruby__parts["module parts"]
   crate__ikarita_reader_ruby__paths["module paths"]
+  crate__ikarita_reader_ruby__request["module request"]
   crate__ikarita_reader_ruby__run["module run"]
   crate__ikarita_reader_ruby__word["module word"]
   crate__ikarita_reader_ruby__facts -.-> crate__ikarita_reader_ruby__keep
@@ -62,6 +64,7 @@ flowchart TB
   crate__ikarita_reader_ruby__keep -.-> crate__ikarita_reader_ruby__paths
   crate__ikarita_reader_ruby__keep -.-> crate__ikarita_reader_ruby__word
   crate__ikarita_reader_ruby__parts -.-> crate__ikarita_reader_ruby__keep
+  crate__ikarita_reader_ruby__request -.-> crate__ikarita_reader_ruby__keep
   crate__ikarita_reader_ruby__run -.-> crate__ikarita_reader_ruby__keep
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

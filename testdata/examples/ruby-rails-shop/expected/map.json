@@ -2,6 +2,40 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .rb, 1 .yml"
+        },
+        {
+          "name": "folders",
+          "value": "initializers"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb",
+        "config/database.yml",
+        "config/initializers/stripe.rb"
+      ]
+    },
+    {
       "name": "database:postgresql",
       "kind": "database",
       "role": "data",
@@ -185,9 +219,6 @@
         "Gemfile",
         "bin/rails",
         "config.ru",
-        "config/application.rb",
-        "config/database.yml",
-        "config/initializers/stripe.rb",
         "package.json"
       ]
     },
@@ -553,9 +584,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "app/views/orders/show.html.erb"
-      ]
+      "files": []
     },
     {
       "name": "ruby-folder:app/controllers",
@@ -761,9 +790,82 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "template-folder:app/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        },
+        {
+          "name": "folders",
+          "value": "orders"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/orders/show.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:app/views/orders",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "orders",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/orders/show.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/orders/show.html.erb"
+      ]
     }
   ],
   "relations": [
+    {
+      "from": "config-folder:config",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/initializers/stripe.rb",
+            "line": 1
+          },
+          "name": "stripe"
+        }
+      ]
+    },
     {
       "from": "ruby-app:.",
       "to": "database:postgresql",
@@ -821,14 +923,6 @@
             "line": 9
           },
           "name": "stripe"
-        },
-        {
-          "fact": "package",
-          "place": {
-            "path": "config/initializers/stripe.rb",
-            "line": 1
-          },
-          "name": "stripe"
         }
       ]
     },
@@ -874,6 +968,21 @@
             "line": 8
           },
           "name": "Billing::Refund"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/orders_controller.rb",
+      "to": "template-folder:app/views/orders",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/orders_controller.rb",
+            "line": 3
+          },
+          "name": "orders/show.html.erb"
         }
       ]
     },
@@ -1046,6 +1155,13 @@
     {
       "text": "the path of a request in an app of a framework other than CakePHP and Laravel",
       "place": null
+    },
+    {
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "config/application.rb",
+        "line": null
+      }
     }
   ],
   "leftOut": [
@@ -1057,11 +1173,6 @@
     {
       "app": "ruby-app:.",
       "reason": "scripts",
-      "files": 2
-    },
-    {
-      "app": "ruby-app:.",
-      "reason": "configuration",
       "files": 2
     },
     {

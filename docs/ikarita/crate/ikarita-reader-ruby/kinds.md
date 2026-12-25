@@ -33,26 +33,10 @@ None.
 - [module `ikarita-reader-ruby::folders`](folders.md) · approximate · `use` line · [`crates/reader-ruby/src/folders.rs:10`](../../../../crates/reader-ruby/src/folders.rs#L10)
 - [module `ikarita-reader-ruby::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:18`](../../../../crates/reader-ruby/src/jobs.rs#L18)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line · [`crates/reader-ruby/src/parts.rs:15`](../../../../crates/reader-ruby/src/parts.rs#L15)
+- [module `ikarita-reader-ruby::request`](request.md) · approximate · 3 relations of parts inside · [`crates/reader-ruby/src/request/folders.rs:15`](../../../../crates/reader-ruby/src/request/folders.rs#L15)
 
 Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_ruby__entry_Upoints["module entry_points"]
-  crate__ikarita_reader_ruby__facts["module facts"]
-  crate__ikarita_reader_ruby__folders["module folders"]
-  crate__ikarita_reader_ruby__jobs["module jobs"]
-  crate__ikarita_reader_ruby__kinds["module kinds"]:::this
-  crate__ikarita_reader_ruby__parts["module parts"]
-  crate__ikarita_reader_ruby__entry_Upoints -.-> crate__ikarita_reader_ruby__kinds
-  crate__ikarita_reader_ruby__facts -.-> crate__ikarita_reader_ruby__kinds
-  crate__ikarita_reader_ruby__folders -.-> crate__ikarita_reader_ruby__kinds
-  crate__ikarita_reader_ruby__jobs -.-> crate__ikarita_reader_ruby__kinds
-  crate__ikarita_reader_ruby__kinds -.-> crate__ikarita_model
-  crate__ikarita_reader_ruby__parts -.-> crate__ikarita_reader_ruby__kinds
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

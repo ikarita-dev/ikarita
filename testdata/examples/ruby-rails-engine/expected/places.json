@@ -70,13 +70,13 @@
     },
     {
       "open": "ruby-app:app-host",
-      "width": 567,
+      "width": 582,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 506.8,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -85,13 +85,13 @@
         "y": 148,
         "width": 228.8,
         "height": 28,
-        "text": "Rails app app-host · 1 inside"
+        "text": "Rails app app-host · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-engine",
-          "x": 63.9,
+          "x": 143.5,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -99,21 +99,32 @@
         {
           "name": "ruby-app:app-host",
           "text": "app-host",
-          "x": 254.5,
+          "x": 334.1,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M306.7 64C306.7 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M386.3 64C386.3 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
+        {
+          "part": "config-folder:app-host/config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "ruby-folder:app-host/app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 109.4,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -124,7 +135,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 125.2,
+          "x": 204.8,
           "y": 396,
           "width": 172.4,
           "height": 54
@@ -135,24 +146,14 @@
           "from": "ruby-folder:app-host/app",
           "to": "ruby-app:gems/accounts",
           "removed": false,
-          "path": "M211.4 298L211.4 318L211.4 334L211.4 389",
+          "path": "M410 298L410 318L410 334C410 361.5 291 361.5 291 389",
           "arrow": {
-            "x": 211.4,
+            "x": 291,
             "y": 396,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 120,
-        "boxes": [
-          [
-            "app-host/config",
-            392.8,
-            182
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "ruby-app:gems/accounts",

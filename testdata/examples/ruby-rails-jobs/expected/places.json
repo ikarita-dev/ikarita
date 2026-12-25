@@ -201,6 +201,90 @@
       ]
     },
     {
+      "open": "config-folder:config",
+      "width": 430,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 44.3,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 58.3,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "settings config · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-jobs",
+          "x": 30,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 205,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "config-folder:config",
+          "text": "config",
+          "x": 311,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M355.4 64C355.4 95 161.9 95 161.9 126L161.9 142L161.9 148",
+      "boxes": [
+        {
+          "part": "route-file:config/routes.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 112.9,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:app",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 128.9,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app",
+          "removed": false,
+          "path": "M214.9 298L214.9 318L214.9 334L214.9 389",
+          "arrow": {
+            "x": 214.9,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
       "open": "js-folder:app/javascript",
       "width": 567,
       "height": 630,
@@ -504,74 +588,159 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 989,
-      "height": 588,
-      "rowCount": 5,
+      "width": 924,
+      "height": 822,
+      "rowCount": 2,
       "frame": {
-        "x": 338.2,
-        "y": 242,
-        "width": 456.4,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 816,
+        "height": 504,
+        "heightNow": 504
       },
       "head": {
-        "x": 352.2,
-        "y": 256,
-        "width": 178.4,
+        "x": 108,
+        "y": 94,
+        "width": 254,
         "height": 28,
-        "text": "Rails app . · 1 inside"
+        "text": "Rails app . · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-jobs",
-          "x": 370.9,
-          "y": 30,
+          "x": 368.5,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 545.9,
-          "y": 30,
+          "x": 543.5,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M581.9 64C581.9 87 613.2 87 613.2 110L613.2 180C613.2 207 441.4 207 441.4 234L441.4 250L441.4 256",
+      "contains": "M579.5 58V84",
       "boxes": [
         {
-          "part": "recurring-task:water_plants",
-          "band": "uses-level",
+          "part": "config-folder:config",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 392.6,
-          "y": 118,
-          "width": 203.6,
-          "height": 54
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 276,
+          "height": 264,
+          "look": "frame",
+          "name": "config/"
+        },
+        {
+          "part": "route-file:config/routes.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 180,
+          "width": 228,
+          "height": 96,
+          "look": "large",
+          "name": "routes.rb",
+          "text": "3 URLs"
         },
         {
           "part": "ruby-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 392.4,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 444,
+          "y": 132,
+          "width": 420,
+          "height": 408,
+          "look": "frame",
+          "name": "app/"
+        },
+        {
+          "part": "ruby-folder:app/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 468,
+          "y": 180,
+          "width": 372,
+          "height": 96,
+          "look": "large",
+          "name": "controllers/",
+          "text": "2 files for 3 URLs"
+        },
+        {
+          "part": "js-folder:app/javascript",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 309,
+          "width": 132,
+          "height": 30,
+          "look": "small",
+          "name": "javascript/"
+        },
+        {
+          "part": "ruby-folder:app/jobs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 684,
+          "y": 309,
+          "width": 132,
+          "height": 30,
+          "look": "small",
+          "name": "jobs/"
+        },
+        {
+          "part": "ruby-folder:app/services",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 345,
+          "width": 132,
+          "height": 30,
+          "look": "small",
+          "name": "services/"
+        },
+        {
+          "part": "ruby-folder:app/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 468,
+          "y": 420,
+          "width": 372,
+          "height": 96,
+          "look": "large",
+          "name": "models/",
+          "text": "2 models"
         },
         {
           "part": "service:openai",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 30,
-          "y": 504,
-          "width": 172,
+          "row": 1,
+          "x": 216,
+          "y": 648,
+          "width": 180,
           "height": 54
         },
         {
@@ -579,10 +748,10 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 236,
-          "y": 504,
-          "width": 185.2,
+          "row": 1,
+          "x": 432,
+          "y": 648,
+          "width": 192,
           "height": 54
         },
         {
@@ -590,10 +759,10 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 455.2,
-          "y": 504,
-          "width": 234.8,
+          "row": 1,
+          "x": 660,
+          "y": 648,
+          "width": 240,
           "height": 54
         },
         {
@@ -601,79 +770,179 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 724,
-          "y": 504,
-          "width": 234.8,
+          "row": 1,
+          "x": 420,
+          "y": 744,
+          "width": 240,
+          "height": 54
+        },
+        {
+          "part": "recurring-task:water_plants",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 696,
+          "y": 744,
+          "width": 204,
           "height": 54
         }
       ],
       "lines": [
         {
-          "from": "recurring-task:water_plants",
-          "to": "ruby-folder:app",
+          "from": "js-folder:app/javascript",
+          "to": "ruby-folder:app/controllers",
           "removed": false,
-          "path": "M494.4 172C494.4 203 547.6 203 547.6 234L547.6 250L547.6 248L547.6 292C547.6 297.5 494.4 297.5 494.4 303",
+          "path": "M540 312L524 312Q516 312 516 304L516 283",
           "arrow": {
-            "x": 494.4,
-            "y": 310,
-            "direction": "down"
-          }
+            "x": 516,
+            "y": 276,
+            "direction": "up"
+          },
+          "quiet": true
         },
         {
-          "from": "ruby-folder:app",
-          "to": "service:openai",
-          "removed": false,
-          "path": "M436.3 406L436.3 426L436.3 442C436.3 469.5 116 469.5 116 497",
-          "arrow": {
-            "x": 116,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "ruby-folder:app",
+          "from": "js-folder:app/javascript",
           "to": "service:posthog",
           "removed": false,
-          "path": "M475 406L475 426L475 442C475 469.5 328.6 469.5 328.6 497",
+          "path": "M540 336L428 336Q420 336 420 344L420 654Q420 660 426 660L425 660",
           "arrow": {
-            "x": 328.6,
-            "y": 504,
-            "direction": "down"
+            "x": 432,
+            "y": 660,
+            "direction": "right"
           }
         },
         {
-          "from": "ruby-folder:app",
+          "from": "recurring-task:water_plants",
+          "to": "ruby-folder:app/jobs",
+          "removed": false,
+          "path": "M900 756L906 756Q912 756 912 750L912 344Q912 336 904 336L823 336",
+          "arrow": {
+            "x": 816,
+            "y": 336,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M360 228L461 228",
+          "arrow": {
+            "x": 468,
+            "y": 228,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 399,
+            "y": 219
+          }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M528 276L528 413",
+          "arrow": {
+            "x": 528,
+            "y": 420,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 490,
+            "y": 352
+          }
+        },
+        {
+          "from": "ruby-folder:app/jobs",
+          "to": "ruby-folder:app/services",
+          "removed": false,
+          "path": "M816 324L822 324Q828 324 828 330L828 340Q828 348 820 348L679 348",
+          "arrow": {
+            "x": 672,
+            "y": 348,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/services",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M540 372L416 372Q408 372 408 380L408 654Q408 660 402 660L403 660",
+          "arrow": {
+            "x": 396,
+            "y": 660,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "ruby-folder:app/services",
           "to": "web-address:sensorly.dev",
           "removed": false,
-          "path": "M513.8 406L513.8 426L513.8 442C513.8 469.5 572.6 469.5 572.6 497",
+          "path": "M672 372L844 372Q852 372 852 380L852 641",
           "arrow": {
-            "x": 572.6,
-            "y": 504,
+            "x": 852,
+            "y": 648,
             "direction": "down"
           }
         },
         {
-          "from": "ruby-folder:app",
+          "from": "ruby-folder:app/services",
           "to": "web-address:skyfacts.dev",
           "removed": false,
-          "path": "M552.5 406L552.5 426L552.5 442C552.5 469.5 841.4 469.5 841.4 497",
+          "path": "M672 360L916 360Q924 360 924 368L924 724Q924 732 916 732L654 732Q648 732 648 738L648 737",
           "arrow": {
-            "x": 841.4,
-            "y": 504,
+            "x": 648,
+            "y": 744,
             "direction": "down"
           }
         }
       ],
-      "quiet": {
-        "width": 120,
-        "boxes": [
-          [
-            "config",
-            650.6,
-            290
-          ]
-        ]
+      "rows": [
+        {
+          "part": "config-folder:config",
+          "text": "application.rb",
+          "x": 132,
+          "y": 288,
+          "width": 228
+        },
+        {
+          "part": "config-folder:config",
+          "text": "importmap.rb",
+          "x": 132,
+          "y": 312,
+          "width": 228
+        },
+        {
+          "part": "config-folder:config",
+          "text": "recurring.yml",
+          "x": 132,
+          "y": 336,
+          "width": 228
+        },
+        {
+          "part": "config-folder:config",
+          "text": "schedule.rb",
+          "x": 132,
+          "y": 360,
+          "width": 228
+        }
+      ],
+      "request": {
+        "path": "M12 228L125 228",
+        "arrow": {
+          "x": 132,
+          "y": 228,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 219
+        }
       }
     },
     {
@@ -721,15 +990,26 @@
           "height": 34
         }
       ],
-      "contains": "M634.9 64C634.9 87 375.6 87 375.6 110L375.6 180C375.6 207 214 207 214 234L214 250L214 256",
+      "contains": "M634.9 64C634.9 87 478.6 87 478.6 110L478.6 180C478.6 207 214 207 214 234L214 250L214 256",
       "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 289.6,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "recurring-task:water_plants",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 392.6,
+          "x": 495.6,
           "y": 118,
           "width": 203.6,
           "height": 54
@@ -836,12 +1116,23 @@
       ],
       "lines": [
         {
+          "from": "config-folder:config",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M375.6 172C375.6 203 335 203 335 234L335 250L335 248L335 292C335 297 256.4 297 256.4 302L256.4 414C256.4 433.5 217.6 433.5 217.6 453",
+          "arrow": {
+            "x": 217.6,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
           "from": "js-folder:app/javascript",
           "to": "ruby-folder:app/controllers",
           "removed": false,
-          "path": "M336.6 406C336.6 429.5 256.4 429.5 256.4 453",
+          "path": "M336.6 406C336.6 429.5 295.2 429.5 295.2 453",
           "arrow": {
-            "x": 256.4,
+            "x": 295.2,
             "y": 460,
             "direction": "down"
           }
@@ -861,7 +1152,7 @@
           "from": "recurring-task:water_plants",
           "to": "ruby-folder:app/jobs",
           "removed": false,
-          "path": "M494.4 172C494.4 203 578.9 203 578.9 234L578.9 250L578.9 248L578.9 292C578.9 297.5 613.4 297.5 613.4 303",
+          "path": "M597.4 172C597.4 203 608.8 203 608.8 234L608.8 250L608.8 248L608.8 292C608.8 297.5 613.4 297.5 613.4 303",
           "arrow": {
             "x": 613.4,
             "y": 310,
@@ -978,15 +1269,26 @@
           "height": 34
         }
       ],
-      "contains": "M603.5 64C603.5 87 521 87 521 110L521 180C521 207 154.8 207 154.8 234L154.8 250L154.8 256",
+      "contains": "M603.5 64C603.5 87 402 87 402 110L402 180C402 207 154.8 207 154.8 234L154.8 250L154.8 256",
       "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 213,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "js-folder:app/javascript",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 316,
+          "x": 419,
           "y": 118,
           "width": 188,
           "height": 54
@@ -1038,12 +1340,34 @@
       ],
       "lines": [
         {
+          "from": "config-folder:config",
+          "to": "ruby-file:app/controllers/plants_controller.rb",
+          "removed": false,
+          "path": "M266.3 172C266.3 203 377.8 203 377.8 234L377.8 250L377.8 248L377.8 292C377.8 297.5 371.2 297.5 371.2 303",
+          "arrow": {
+            "x": 371.2,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "config-folder:config",
+          "to": "ruby-folder:app/controllers/api",
+          "removed": false,
+          "path": "M331.7 172C331.7 203 546.8 203 546.8 234L546.8 250L546.8 248L546.8 292C546.8 297.5 609.2 297.5 609.2 303",
+          "arrow": {
+            "x": 609.2,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
           "from": "js-folder:app/javascript",
           "to": "ruby-file:app/controllers/plants_controller.rb",
           "removed": false,
-          "path": "M374.3 172C374.3 203 410 203 410 234L410 250L410 248L410 292L410 303",
+          "path": "M477.3 172C477.3 203 439.9 203 439.9 234L439.9 250L439.9 248L439.9 292C439.9 297.5 448.8 297.5 448.8 303",
           "arrow": {
-            "x": 410,
+            "x": 448.8,
             "y": 310,
             "direction": "down"
           }
@@ -1052,9 +1376,9 @@
           "from": "js-folder:app/javascript",
           "to": "ruby-folder:app/controllers/api",
           "removed": false,
-          "path": "M445.7 172C445.7 203 579 203 579 234L579 250L579 248L579 292C579 297.5 648 297.5 648 303",
+          "path": "M548.7 172C548.7 203 608.9 203 608.9 234L608.9 250L608.9 248L608.9 292C608.9 297.5 686.8 297.5 686.8 303",
           "arrow": {
-            "x": 648,
+            "x": 686.8,
             "y": 310,
             "direction": "down"
           }
@@ -1144,15 +1468,26 @@
           "height": 34
         }
       ],
-      "contains": "M596.8 64C596.8 87 462.5 87 462.5 110L462.5 180C462.5 207 278.4 207 278.4 234L278.4 250L278.4 256",
+      "contains": "M596.8 64C596.8 87 545.4 87 545.4 110L545.4 180C545.4 207 278.4 207 278.4 234L278.4 250L278.4 256",
       "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 134.4,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "js-folder:app/javascript",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 237.4,
+          "x": 340.4,
           "y": 118,
           "width": 188,
           "height": 54
@@ -1182,12 +1517,23 @@
       ],
       "lines": [
         {
+          "from": "config-folder:config",
+          "to": "ruby-file:app/controllers/api/readings_controller.rb",
+          "removed": false,
+          "path": "M220.4 172C220.4 203 379.4 203 379.4 234L379.4 250L379.4 248L379.4 292C379.4 297.5 292.6 297.5 292.6 303",
+          "arrow": {
+            "x": 292.6,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
           "from": "js-folder:app/javascript",
           "to": "ruby-file:app/controllers/api/readings_controller.rb",
           "removed": false,
-          "path": "M331.4 172C331.4 203 381 203 381 234L381 250L381 248L381 292C381 297.5 331.4 297.5 331.4 303",
+          "path": "M434.4 172C434.4 203 382.6 203 382.6 234L382.6 250L382.6 248L382.6 292C382.6 297.5 370.2 297.5 370.2 303",
           "arrow": {
-            "x": 331.4,
+            "x": 370.2,
             "y": 310,
             "direction": "down"
           }

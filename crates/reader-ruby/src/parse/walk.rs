@@ -34,6 +34,9 @@ struct Walk<'s> {
     nestings: HashMap<Vec<String>, u32>,
     seen: HashSet<(String, u32)>,
     defs: BTreeSet<String>,
+    /// The kinds of the nodes above the cursor: `Node::parent` searches from
+    /// the root, so the walk keeps them itself.
+    above: Vec<&'static str>,
 }
 
 /// The facts of a tree.
@@ -52,11 +55,9 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> RbFile {
         nestings: HashMap::from([(Vec::new(), 0)]),
         seen: HashSet::new(),
         defs: BTreeSet::new(),
+        above: Vec::new(),
     };
     let mut cursor = tree.walk();
-    // The kinds of the nodes above the cursor: `Node::parent` searches from
-    // the root, so the walk keeps them itself.
-    let mut above: Vec<&'static str> = Vec::new();
     loop {
         let node = cursor.node();
         while walk
@@ -66,17 +67,17 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> RbFile {
         {
             walk.scopes.pop();
         }
-        let parent = above.last().copied();
+        let parent = walk.above.last().copied();
         let descend = node.start_byte() < limit && walk.node(node, cursor.field_name(), parent);
         if descend && cursor.goto_first_child() {
-            above.push(node.kind());
+            walk.above.push(node.kind());
             continue;
         }
         while !cursor.goto_next_sibling() {
             if !cursor.goto_parent() {
                 return walk.finish();
             }
-            above.pop();
+            walk.above.pop();
         }
     }
 }
@@ -211,6 +212,7 @@ impl<'s> Walk<'s> {
             + self.file.env.len()
             + self.file.associations.len()
             + self.file.defs.len()
+            + self.file.shown.len()
             >= REFERENCES;
         self.file.over |= full;
         full
@@ -226,7 +228,13 @@ impl<'s> Walk<'s> {
             self.autoload_lib(arguments);
             return;
         }
-        if node.child_by_field_name("receiver").is_some() {
+        let receiver = node.child_by_field_name("receiver");
+        if !self.full() {
+            let receiver = receiver.map(|receiver| text(receiver, self.source));
+            let shown = super::shown::names(node, name, receiver, &self.above, self.source);
+            self.file.shown.extend(shown);
+        }
+        if receiver.is_some() {
             return;
         }
         let nesting = self.nesting_of(node);

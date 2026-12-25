@@ -24,6 +24,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - the path of a request in an app of a framework other than CakePHP and Laravel
+- the way in of this app: no pattern of this tool knows its routes
+  - [`app-host/config/application.rb`](../../app-host/config/application.rb)
+  - [`gems/accounts/accounts.gemspec`](../../gems/accounts/accounts.gemspec)
 
 ## Descriptions
 

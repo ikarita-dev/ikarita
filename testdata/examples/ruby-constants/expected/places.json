@@ -90,20 +90,21 @@
           [
             "config",
             552,
-            232
+            232,
+            "1 file"
           ]
         ]
       }
     },
     {
       "open": "ruby-app:.",
-      "width": 536,
+      "width": 745,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 475.4,
+        "width": 685,
         "height": 192,
         "heightNow": 192
       },
@@ -112,13 +113,13 @@
         "y": 148,
         "width": 178.4,
         "height": 28,
-        "text": "Rails app . · 1 inside"
+        "text": "Rails app . · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-constants",
-          "x": 66.6,
+          "x": 171.4,
           "y": 30,
           "width": 133.2,
           "height": 34
@@ -126,21 +127,32 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 233.8,
+          "x": 338.6,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M269.8 64C269.8 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M374.6 64C374.6 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "ruby-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 84.2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -151,7 +163,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 100.2,
+          "x": 205,
           "y": 396,
           "width": 172,
           "height": 54
@@ -162,9 +174,9 @@
           "from": "ruby-folder:app",
           "to": "service:stripe",
           "removed": false,
-          "path": "M186.2 298L186.2 318L186.2 334L186.2 389",
+          "path": "M410 298L410 318L410 334C410 361.5 291 361.5 291 389",
           "arrow": {
-            "x": 186.2,
+            "x": 291,
             "y": 396,
             "direction": "down"
           }
@@ -174,28 +186,23 @@
         "width": 139,
         "boxes": [
           [
-            "config",
-            342.4,
-            182
-          ],
-          [
             "other",
-            342.4,
-            232,
-            "4 parts inside"
+            552,
+            182,
+            "5 parts inside"
           ]
         ]
       }
     },
     {
       "open": "ruby-app:other",
-      "width": 546,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 485.2,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -204,13 +211,13 @@
         "y": 148,
         "width": 207.2,
         "height": 28,
-        "text": "Rails app other · 1 inside"
+        "text": "Rails app other · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-constants",
-          "x": 76.5,
+          "x": 166.9,
           "y": 30,
           "width": 133.2,
           "height": 34
@@ -218,37 +225,38 @@
         {
           "name": "ruby-app:other",
           "text": "other",
-          "x": 243.7,
+          "x": 334.1,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M284.2 64C284.2 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M374.6 64C374.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
+        {
+          "part": "config-folder:other/config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "ruby-folder:other/app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 98.6,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 120,
-        "boxes": [
-          [
-            "other/config",
-            371.2,
-            182
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "ruby-folder:app",

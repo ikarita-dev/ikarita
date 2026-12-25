@@ -239,13 +239,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 517,
+      "width": 582,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 456.4,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
@@ -254,13 +254,13 @@
         "y": 148,
         "width": 178.4,
         "height": 28,
-        "text": "Rails app . · 1 inside"
+        "text": "Rails app . · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-importmap",
-          "x": 43.2,
+          "x": 148,
           "y": 30,
           "width": 180,
           "height": 34
@@ -268,37 +268,38 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 257.2,
+          "x": 362,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M293.2 64C293.2 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M398 64C398 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "ruby-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 84.2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 120,
-        "boxes": [
-          [
-            "config",
-            342.4,
-            182
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "ruby-folder:app",

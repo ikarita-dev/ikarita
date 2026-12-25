@@ -18,8 +18,6 @@ x-ikarita-format: "1"
 
 The `description` in `reports.gemspec`: The monthly reports of the clinic.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 - REST `ANY /reports/*` · [`engines/reports/lib/reports/engine.rb:2`](../../../engines/reports/lib/reports/engine.rb#L2)
@@ -46,19 +44,25 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 0 related parts outside and 0 relations.
+This part has 3 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
   subgraph ruby_app__engines_reports ["Rails engine engines/reports · library"]
+    ruby_app__engines_reports__config["settings config"]
     ruby_app__engines_reports__app["folder app"]
     ruby_app__engines_reports__lib["folder lib"]
   end
+  ruby_app__engines_reports__config --> ruby_app__engines_reports__app
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `engines/reports/app`](engines-reports/app.md) · No description yet. · uses 0, used by 0
+- [settings `engines/reports/config`](engines-reports/config.md) · Settings: files `1 .rb`. · uses 1, used by 0
 - [folder `engines/reports/lib`](engines-reports/lib.md) · No description yet. · uses 0, used by 0
+
+### Row 2
+
+- [folder `engines/reports/app`](engines-reports/app.md) · No description yet. · uses 0, used by 1

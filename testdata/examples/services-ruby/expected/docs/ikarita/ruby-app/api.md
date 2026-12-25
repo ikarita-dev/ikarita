@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 > The public API of the orders.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 None.
@@ -51,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 3 related parts outside and 3 relations.
+This part has 2 parts inside, 3 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
@@ -59,6 +57,7 @@ flowchart TB
   data_store__database_redis[("Redis database Redis")]:::outside
   data_store__database_sqlite[("SQLite database SQLite")]:::outside
   subgraph ruby_app__api ["Rails app api · website"]
+    ruby_app__api__config["settings config"]
     ruby_app__api__app["folder app"]
   end
   ruby_app__api__app --> data_store__database_postgresql
@@ -71,4 +70,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `api/config`](api/config.md) · Settings: files `1 .rb, 1 .yml`. · uses 0, used by 0
 - [folder `api/app`](api/app.md) · No description yet. · uses 3, used by 0

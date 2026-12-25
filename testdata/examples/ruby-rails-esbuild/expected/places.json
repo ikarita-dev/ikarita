@@ -112,7 +112,8 @@
           [
             "config",
             552,
-            232
+            232,
+            "1 file"
           ],
           [
             "public",
@@ -473,175 +474,29 @@
       ]
     },
     {
-      "open": "js-folder:app/views",
-      "width": 552,
-      "height": 328,
-      "rowCount": 3,
-      "frame": {
-        "x": 119.5,
-        "y": 134,
-        "width": 312.4,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 133.5,
-        "y": 148,
-        "width": 178.4,
-        "height": 28,
-        "text": "Rails views · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "ruby-rails-esbuild",
-          "x": 30,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "ruby-folder:app",
-          "text": "app",
-          "x": 334.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/views",
-          "text": "views",
-          "x": 440.4,
-          "y": 30,
-          "width": 81,
-          "height": 34
-        }
-      ],
-      "contains": "M480.9 64C480.9 95 222.7 95 222.7 126L222.7 142L222.7 148",
-      "boxes": [
-        {
-          "part": "js-folder:app/views/pwa",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 173.7,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        }
-      ],
-      "lines": []
-    },
-    {
-      "open": "js-folder:app/views/pwa",
-      "width": 649,
-      "height": 328,
-      "rowCount": 3,
-      "frame": {
-        "x": 171.6,
-        "y": 134,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 185.6,
-        "y": 148,
-        "width": 171.2,
-        "height": 28,
-        "text": "folder pwa · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "ruby-rails-esbuild",
-          "x": 30,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "ruby-folder:app",
-          "text": "app",
-          "x": 334.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/views",
-          "text": "views",
-          "x": 440.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/views/pwa",
-          "text": "pwa",
-          "x": 546.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        }
-      ],
-      "contains": "M582.4 64C582.4 95 271.2 95 271.2 126L271.2 142L271.2 148",
-      "boxes": [
-        {
-          "part": "js-file:app/views/pwa/service-worker.js",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 222.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        }
-      ],
-      "lines": []
-    },
-    {
       "open": "ruby-app:.",
-      "width": 771,
-      "height": 502,
+      "width": 1009,
+      "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 711,
-        "height": 214,
-        "heightNow": 214
+        "width": 949,
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 178.4,
         "height": 28,
-        "text": "Rails app . · 2 inside"
+        "text": "Rails app . · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-rails-esbuild",
-          "x": 155.8,
+          "x": 274.8,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -649,16 +504,16 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 354.2,
+          "x": 473.2,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M390.2 64C390.2 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M509.2 64C509.2 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
-          "part": "ruby-folder:app",
+          "part": "config-folder:config",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -669,7 +524,7 @@
           "height": 96
         },
         {
-          "part": "static-folder:public",
+          "part": "ruby-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -680,13 +535,24 @@
           "height": 96
         },
         {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "service:anthropic",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 97.9,
-          "y": 418,
+          "x": 216.9,
+          "y": 396,
           "width": 180.2,
           "height": 54
         },
@@ -696,8 +562,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 312.1,
-          "y": 418,
+          "x": 431.1,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -707,10 +573,10 @@
           "from": "ruby-folder:app",
           "to": "service:anthropic",
           "removed": false,
-          "path": "M133.2 298L133.2 340L133.2 356C133.2 383.5 188 383.5 188 411",
+          "path": "M371.2 298L371.2 318L371.2 334C371.2 361.5 307 361.5 307 389",
           "arrow": {
-            "x": 188,
-            "y": 418,
+            "x": 307,
+            "y": 396,
             "direction": "down"
           }
         },
@@ -718,10 +584,10 @@
           "from": "ruby-folder:app",
           "to": "service:twilio",
           "removed": false,
-          "path": "M210.8 298L210.8 340L210.8 356C210.8 383.5 398.1 383.5 398.1 411",
+          "path": "M448.8 298L448.8 318L448.8 334C448.8 361.5 517.1 361.5 517.1 389",
           "arrow": {
-            "x": 398.1,
-            "y": 418,
+            "x": 517.1,
+            "y": 396,
             "direction": "down"
           }
         }
@@ -731,19 +597,14 @@
         "boxes": [
           [
             "cli-site",
-            552,
+            790,
             182,
             "1 part inside"
           ],
           [
-            "config",
-            552,
-            232
-          ],
-          [
             "test/javascript",
-            552,
-            282
+            790,
+            232
           ]
         ]
       }
@@ -796,7 +657,7 @@
       "contains": "M562.2 64C562.2 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
-          "part": "js-folder:app/views",
+          "part": "ruby-folder:app/controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -807,7 +668,7 @@
           "height": 96
         },
         {
-          "part": "ruby-folder:app/controllers",
+          "part": "js-folder:app/javascript",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -818,7 +679,7 @@
           "height": 96
         },
         {
-          "part": "js-folder:app/javascript",
+          "part": "template-folder:app/views",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -867,7 +728,7 @@
           "from": "js-folder:app/javascript",
           "to": "service:anthropic",
           "removed": false,
-          "path": "M609.2 298C609.2 321 529 321 529 344L529 456L529 468L529 484C529 511.5 307 511.5 307 539",
+          "path": "M371.2 298C371.2 321 291 321 291 344L291 456L291 468L291 484C291 511.5 307 511.5 307 539",
           "arrow": {
             "x": 307,
             "y": 546,
@@ -878,7 +739,7 @@
           "from": "js-folder:app/javascript",
           "to": "service:twilio",
           "removed": false,
-          "path": "M686.8 298C686.8 321 594.2 321 594.2 344L594.2 456L594.2 468L594.2 484C594.2 511.5 549.8 511.5 549.8 539",
+          "path": "M448.8 298C448.8 321 529 321 529 344L529 456L529 468L529 484C529 511.5 549.8 511.5 549.8 539",
           "arrow": {
             "x": 549.8,
             "y": 546,
@@ -889,7 +750,7 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M410 298L410 345",
+          "path": "M172 298C172 321.5 410 321.5 410 345",
           "arrow": {
             "x": 410,
             "y": 352,
@@ -1136,6 +997,152 @@
           }
         }
       ]
+    },
+    {
+      "open": "template-folder:app/views",
+      "width": 552,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 105.1,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 119.1,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "templates views · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-esbuild",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "template-folder:app/views",
+          "text": "views",
+          "x": 440.4,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M480.9 64C480.9 95 222.7 95 222.7 126L222.7 142L222.7 148",
+      "boxes": [
+        {
+          "part": "template-folder:app/views/pwa",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 173.7,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "template-folder:app/views/pwa",
+      "width": 649,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 160.8,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 174.8,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "templates pwa · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-esbuild",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "template-folder:app/views",
+          "text": "views",
+          "x": 440.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "template-folder:app/views/pwa",
+          "text": "pwa",
+          "x": 546.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M582.4 64C582.4 95 271.2 95 271.2 126L271.2 142L271.2 148",
+      "boxes": [
+        {
+          "part": "js-file:app/views/pwa/service-worker.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 222.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
     }
   ],
   "compared": null

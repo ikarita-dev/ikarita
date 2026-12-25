@@ -63,34 +63,47 @@ None.
 
 ## Used by
 
-None.
+- [settings `config`](config.md) · exact · 10 relations of parts inside · [`config/routes.rb:25`](../../../../config/routes.rb#L25)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app___Aroot__config["settings config"]
+  ruby_app___Aroot__app["folder app"]:::this
+  ruby_app___Aroot__config --> ruby_app___Aroot__app
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 2 relations.
+This part has 4 parts inside, 1 related part outside and 5 relations.
 
 ```mermaid
 flowchart TB
+  ruby_app___Aroot__config["settings config"]:::outside
   subgraph ruby_app___Aroot__app ["folder app"]
     ruby_app___Aroot__app__controllers["Rails controllers controllers"]
     ruby_app___Aroot__app__mailers["Rails mailers mailers"]
     ruby_app___Aroot__app__models["Rails models models"]
+    ruby_app___Aroot__app__views["templates views"]
   end
+  ruby_app___Aroot__config --> ruby_app___Aroot__app__controllers
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__mailers
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__controllers --> ruby_app___Aroot__app__views
+  ruby_app___Aroot__app__mailers --> ruby_app___Aroot__app__views
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [Rails controllers `app/controllers`](app/controllers.md) · No description yet. · uses 2, used by 0
+- [Rails controllers `app/controllers`](app/controllers.md) · No description yet. · uses 3, used by 1
 
 ### Row 2
 
-- [Rails mailers `app/mailers`](app/mailers.md) · No description yet. · uses 0, used by 1
+- [Rails mailers `app/mailers`](app/mailers.md) · No description yet. · uses 1, used by 1
 - [Rails models `app/models`](app/models.md) · No description yet. · uses 0, used by 1
+- [templates `app/views`](app/views.md) · Templates: files `9 .erb, 1 .jbuilder`. · uses 0, used by 2

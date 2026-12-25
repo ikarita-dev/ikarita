@@ -90,6 +90,59 @@
     ]
   },
   {
+    "open": "config-folder:apps/help/config",
+    "selected": [
+      {
+        "part": "config-folder:apps/help/config",
+        "boxes": [
+          {
+            "part": "ruby-folder:apps/help/app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:apps/help/config/routes.rb",
+            "to": "ruby-folder:apps/help/app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:apps/help/config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:apps/help/app",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:apps/help/config/routes.rb",
+            "to": "ruby-folder:apps/help/app",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app",
+        "boxes": [
+          {
+            "part": "route-file:apps/help/config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:apps/help/config/routes.rb",
+            "to": "ruby-folder:apps/help/app",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "open": "dir:apps",
     "selected": [
       {
@@ -451,61 +504,17 @@
     "open": "ruby-app:apps/help",
     "selected": [
       {
+        "part": "config-folder:apps/help/config",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "content-folder:content",
         "boxes": [
           {
-            "part": "ruby-folder:apps/help/app",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:apps/help/app",
-            "to": "content-folder:content",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-app:apps/help",
-        "boxes": [
-          {
-            "part": "content-folder:content",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:apps/help/app",
-            "to": "content-folder:content",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:apps/help/app",
-        "boxes": [
-          {
-            "part": "content-folder:content",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:apps/help/app",
-            "to": "content-folder:content",
-            "mark": "uses-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "ruby-folder:apps/help/app",
-    "selected": [
-      {
-        "part": "content-folder:content",
-        "boxes": [
+            "part": "route-file:apps/help/config/routes.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "part": "ruby-folder:apps/help/app/controllers",
             "mark": "used-by-indirect"
@@ -516,6 +525,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:apps/help/config/routes.rb",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-folder:apps/help/app/controllers",
             "to": "ruby-folder:apps/help/app/models",
@@ -529,20 +543,48 @@
         ]
       },
       {
-        "part": "ruby-folder:apps/help/app",
+        "part": "route-file:apps/help/config/routes.rb",
         "boxes": [
           {
             "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
             "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
+            "from": "route-file:apps/help/config/routes.rb",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "ruby-folder:apps/help/app/models",
             "to": "content-folder:content",
-            "mark": "uses-direct"
+            "mark": "uses-indirect"
           }
         ]
+      },
+      {
+        "part": "ruby-app:apps/help",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:apps/help/app",
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-folder:apps/help/app/controllers",
@@ -552,11 +594,20 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "route-file:apps/help/config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-folder:apps/help/app/models",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:apps/help/config/routes.rb",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-folder:apps/help/app/controllers",
             "to": "ruby-folder:apps/help/app/models",
@@ -577,11 +628,186 @@
             "mark": "uses-direct"
           },
           {
+            "part": "route-file:apps/help/config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-folder:apps/help/app/controllers",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:apps/help/config/routes.rb",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:apps/help/app",
+    "selected": [
+      {
+        "part": "config-folder:apps/help/config",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "config-folder:apps/help/config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app",
+        "boxes": [
+          {
+            "part": "config-folder:apps/help/config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app/controllers",
+        "boxes": [
+          {
+            "part": "config-folder:apps/help/config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/controllers",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:apps/help/app/models",
+        "boxes": [
+          {
+            "part": "config-folder:apps/help/config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-folder:apps/help/app/controllers",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-folder:apps/help/app/controllers",
             "to": "ruby-folder:apps/help/app/models",
@@ -600,14 +826,48 @@
     "open": "ruby-folder:apps/help/app/controllers",
     "selected": [
       {
+        "part": "config-folder:apps/help/config",
+        "boxes": [
+          {
+            "part": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:apps/help/app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "to": "ruby-folder:apps/help/app/models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
         "boxes": [
+          {
+            "part": "config-folder:apps/help/config",
+            "mark": "used-by-direct"
+          },
           {
             "part": "ruby-folder:apps/help/app/models",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
             "to": "ruby-folder:apps/help/app/models",
@@ -619,11 +879,20 @@
         "part": "ruby-folder:apps/help/app/controllers",
         "boxes": [
           {
+            "part": "config-folder:apps/help/config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-folder:apps/help/app/models",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
             "to": "ruby-folder:apps/help/app/models",
@@ -635,11 +904,20 @@
         "part": "ruby-folder:apps/help/app/models",
         "boxes": [
           {
+            "part": "config-folder:apps/help/config",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:apps/help/config",
+            "to": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
             "to": "ruby-folder:apps/help/app/models",

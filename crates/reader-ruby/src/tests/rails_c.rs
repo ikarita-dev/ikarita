@@ -196,9 +196,8 @@ fn a_file_that_cannot_be_read_and_a_gem_that_is_not_named() {
         "default: &default\n  a:\n    class: CleanupJob\nproduction:\n  <<: *default\n",
     ));
     let facts = read(&files);
-    assert!(!facts.parts.iter().any(|p| p.kind.as_str() != "ruby-app"
-        && p.kind.as_str() != "ruby-folder"
-        && p.kind.as_str() != "ruby-file"));
+    let known = ["ruby-app", "ruby-folder", "ruby-file", "config-folder"];
+    assert!(facts.parts.iter().all(|p| known.contains(&p.kind.as_str())));
     assert!(
         facts
             .not_looked_for
@@ -258,7 +257,7 @@ fn the_addresses_of_a_file_and_of_an_initializer() {
     assert_eq!(
         list,
         [
-            ("ruby-app:.", "hooks.pondly.dev", true, Some(1)),
+            ("config-folder:config", "hooks.pondly.dev", true, Some(1)),
             (
                 "ruby-file:app/services/weather.rb",
                 "api.skyfacts.dev",

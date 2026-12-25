@@ -67,7 +67,8 @@
           [
             "config",
             552,
-            232
+            232,
+            "1 file"
           ],
           [
             "lib",
@@ -80,13 +81,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 815,
+      "width": 1053,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 755,
+        "width": 993,
         "height": 192,
         "heightNow": 192
       },
@@ -95,13 +96,13 @@
         "y": 148,
         "width": 178.4,
         "height": 28,
-        "text": "Rails app . · 2 inside"
+        "text": "Rails app . · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "ruby-descriptions",
-          "x": 159.7,
+          "x": 278.7,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -109,16 +110,16 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 350.3,
+          "x": 469.3,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M386.3 64C386.3 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M505.3 64C505.3 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
-          "part": "ruby-folder:app",
+          "part": "config-folder:config",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -129,12 +130,23 @@
           "height": 96
         },
         {
-          "part": "ruby-folder:lib",
+          "part": "ruby-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "ruby-folder:lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
           "y": 202,
           "width": 204,
           "height": 96
@@ -145,14 +157,9 @@
         "width": 209,
         "boxes": [
           [
-            "config",
-            552,
-            182
-          ],
-          [
             "gems/only-description",
-            552,
-            232,
+            790,
+            182,
             "3 parts inside"
           ]
         ]

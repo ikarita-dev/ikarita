@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 > The trip planner: maps, stops and plans of a trip.
 
-Not on the map: 2 configuration files.
-
 ## Entry points and pages
 
 None.

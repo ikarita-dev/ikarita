@@ -68,11 +68,11 @@ fn the_gems_of_the_catalog_are_declared_by_the_app_and_used_by_the_files() {
     assert_eq!(
         packages(&facts),
         [
+            "config-folder:config stripe used [] 1",
             "ruby-app:. aws-sdk-s3 declared [] 5",
             "ruby-app:. omniauth-google-oauth2 declared [] 6",
             "ruby-app:. pg declared [] 2",
             "ruby-app:. sidekiq declared [] 4",
-            "ruby-app:. stripe used [] 1",
             "ruby-app:. stripe declared [] 3",
             "ruby-file:app/models/application_record.rb activerecord used [\"postgresql\", \"sqlite3\"] 1",
             "ruby-file:app/services/stripe_sync.rb stripe used [] 3",
@@ -130,7 +130,7 @@ fn each_read_of_env_with_a_fixed_name_is_a_variable() {
     assert_eq!(
         variables,
         [
-            "ruby-app:. STRIPE_SECRET_KEY",
+            "config-folder:config STRIPE_SECRET_KEY",
             "ruby-file:app/services/upload.rb AWS_REGION",
         ]
     );

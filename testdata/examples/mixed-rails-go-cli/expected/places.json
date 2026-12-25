@@ -156,7 +156,8 @@
           [
             "config",
             552,
-            232
+            232,
+            "1 file"
           ],
           [
             "lib",
@@ -222,13 +223,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 529,
+      "width": 738,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 468.4,
+        "width": 678,
         "height": 342,
         "heightNow": 342
       },
@@ -237,13 +238,13 @@
         "y": 148,
         "width": 178.4,
         "height": 28,
-        "text": "Rails app . · 2 inside"
+        "text": "Rails app . · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "mixed-rails-go-cli",
-          "x": 51,
+          "x": 155.8,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -251,21 +252,32 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 249.4,
+          "x": 354.2,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M285.4 64C285.4 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M390.2 64C390.2 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "ruby-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 84.2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -276,7 +288,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 84.2,
+          "x": 189,
           "y": 352,
           "width": 204,
           "height": 96
@@ -287,9 +299,9 @@
           "from": "ruby-folder:app",
           "to": "ruby-folder:lib",
           "removed": false,
-          "path": "M186.2 298L186.2 345",
+          "path": "M410 298C410 321.5 291 321.5 291 345",
           "arrow": {
-            "x": 186.2,
+            "x": 291,
             "y": 352,
             "direction": "down"
           }
@@ -300,14 +312,9 @@
         "boxes": [
           [
             "cli",
-            342.4,
+            552,
             182,
             "1 part inside"
-          ],
-          [
-            "config",
-            342.4,
-            232
           ]
         ]
       }

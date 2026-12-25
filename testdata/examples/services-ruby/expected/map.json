@@ -2,6 +2,63 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:admin/config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:admin",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "admin/config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "admin/config/application.rb"
+      ]
+    },
+    {
+      "name": "config-folder:api/config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:api",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb, 1 .yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api/config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/config/application.rb",
+        "api/config/database.yml"
+      ]
+    },
+    {
       "name": "database:postgresql",
       "kind": "database",
       "role": "data",
@@ -133,8 +190,7 @@
       },
       "span": null,
       "files": [
-        "admin/Gemfile",
-        "admin/config/application.rb"
+        "admin/Gemfile"
       ]
     },
     {
@@ -178,9 +234,7 @@
       },
       "span": null,
       "files": [
-        "api/Gemfile",
-        "api/config/application.rb",
-        "api/config/database.yml"
+        "api/Gemfile"
       ]
     },
     {
@@ -702,17 +756,6 @@
       "place": null
     }
   ],
-  "leftOut": [
-    {
-      "app": "ruby-app:admin",
-      "reason": "configuration",
-      "files": 1
-    },
-    {
-      "app": "ruby-app:api",
-      "reason": "configuration",
-      "files": 1
-    }
-  ],
+  "leftOut": [],
   "notRead": []
 }

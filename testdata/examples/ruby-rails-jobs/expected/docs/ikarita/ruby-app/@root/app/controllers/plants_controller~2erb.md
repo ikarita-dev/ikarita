@@ -28,15 +28,18 @@ x-ikarita-format: "1"
 
 ## Used by
 
+- [settings `config`](../../config.md) · exact · 1 relation of a part inside · [`config/routes.rb:2`](../../../../../../config/routes.rb#L2)
 - [browser code `app/javascript`](../javascript.md) · approximate · 1 relation of a part inside · [`app/javascript/controllers/reading_controller.js:8`](../../../../../../app/javascript/controllers/reading_controller.js#L8)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  ruby_app___Aroot__config["settings config"]:::outside
   ruby_app___Aroot__app__javascript["browser code javascript"]:::outside
   ruby_app___Aroot__app__controllers__plants_Ucontroller_T2erb["Ruby file plants_controller.rb"]:::this
   ruby_app___Aroot__app__models["Rails models models"]:::outside
+  ruby_app___Aroot__config --> ruby_app___Aroot__app__controllers__plants_Ucontroller_T2erb
   ruby_app___Aroot__app__javascript -.-> ruby_app___Aroot__app__controllers__plants_Ucontroller_T2erb
   ruby_app___Aroot__app__controllers__plants_Ucontroller_T2erb -.-> ruby_app___Aroot__app__models
   classDef this stroke-width:3px

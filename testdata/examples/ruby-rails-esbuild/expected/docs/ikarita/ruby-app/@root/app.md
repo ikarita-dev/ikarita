@@ -52,9 +52,9 @@ flowchart TB
   outside_service__service_twilio[/"SMS service Twilio"/]:::outside
   subgraph ruby_app___Aroot__app ["folder app"]
     ruby_app___Aroot__app__javascript["browser code javascript"]
-    ruby_app___Aroot__app__views["Rails views views"]
     ruby_app___Aroot__app__controllers["Rails controllers controllers"]
     ruby_app___Aroot__app__models["Rails models models"]
+    ruby_app___Aroot__app__views["templates views"]
   end
   ruby_app___Aroot__app__javascript --> outside_service__service_anthropic
   ruby_app___Aroot__app__javascript --> outside_service__service_twilio
@@ -68,8 +68,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [browser code `app/javascript`](app/javascript.md) · No description yet. · uses 2, used by 0
-- [Rails views `app/views`](app/views.md) · No description yet. · uses 0, used by 0
 - [Rails controllers `app/controllers`](app/controllers.md) · No description yet. · uses 1, used by 0
+- [templates `app/views`](app/views.md) · Templates: files `1 .js`. · uses 0, used by 0
 
 ### Row 2
 

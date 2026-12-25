@@ -28,6 +28,8 @@ None.
 
 - [Rails controllers `apps/help/app/controllers`](controllers.md) · approximate · 1 relation of a part inside · [`apps/help/app/controllers/faqs_controller.rb:4`](../../../../../apps/help/app/controllers/faqs_controller.rb#L4)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

@@ -2,6 +2,62 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb"
+      ]
+    },
+    {
+      "name": "config-folder:other/config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:other",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "other/config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "other/config/application.rb"
+      ]
+    },
+    {
       "name": "ruby-app:.",
       "kind": "ruby-app",
       "role": "app",
@@ -30,8 +86,7 @@
       },
       "span": null,
       "files": [
-        "Gemfile",
-        "config/application.rb"
+        "Gemfile"
       ]
     },
     {
@@ -63,8 +118,7 @@
       },
       "span": null,
       "files": [
-        "other/Gemfile",
-        "other/config/application.rb"
+        "other/Gemfile"
       ]
     },
     {
@@ -943,17 +997,6 @@
       "place": null
     }
   ],
-  "leftOut": [
-    {
-      "app": "ruby-app:.",
-      "reason": "configuration",
-      "files": 1
-    },
-    {
-      "app": "ruby-app:other",
-      "reason": "configuration",
-      "files": 1
-    }
-  ],
+  "leftOut": [],
   "notRead": []
 }

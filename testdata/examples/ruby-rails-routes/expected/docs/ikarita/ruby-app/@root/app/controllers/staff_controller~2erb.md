@@ -30,8 +30,15 @@ None.
 
 ## Used by
 
-None.
+- [settings `config`](../../config.md) · exact · 1 relation of a part inside · [`config/routes.rb:21`](../../../../../../config/routes.rb#L21)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app___Aroot__config["settings config"]:::outside
+  ruby_app___Aroot__app__controllers__staff_Ucontroller_T2erb["Ruby file staff_controller.rb"]:::this
+  ruby_app___Aroot__config --> ruby_app___Aroot__app__controllers__staff_Ucontroller_T2erb
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

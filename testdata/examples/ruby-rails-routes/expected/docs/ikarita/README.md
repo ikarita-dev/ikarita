@@ -10,6 +10,21 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Rails app `.`](ruby-app/@root.md):
+
+- The way in: [routes `config/routes.rb`](ruby-app/@root/config/routes~2erb.md) · URLs: 22, 9 of them under /patients
+- The code that answers: [Rails controllers `app/controllers`](ruby-app/@root/app/controllers.md)
+- The data: [Rails models `app/models`](ruby-app/@root/app/models.md)
+- The pages: [templates `app/views`](ruby-app/@root/app/views.md)
+
+In [Rails engine `engines/reports`](ruby-app/engines-reports.md):
+
+- The way in: [routes `engines/reports/config/routes.rb`](ruby-app/engines-reports/config/routes~2erb.md) · URLs: 2
+- The code that answers: [Rails controllers `engines/reports/app/controllers`](ruby-app/engines-reports/app/controllers.md)
+- The pages: [templates `engines/reports/app/views`](ruby-app/engines-reports/app/views.md)
+
 ## What the map did not look for
 
 - SQL tables

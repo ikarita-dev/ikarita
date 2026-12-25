@@ -2,6 +2,34 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb"
+      ]
+    },
+    {
       "name": "database:postgresql",
       "kind": "database",
       "role": "data",
@@ -169,8 +197,7 @@
       "span": null,
       "files": [
         "Gemfile",
-        "config.ru",
-        "config/application.rb"
+        "config.ru"
       ]
     },
     {
@@ -608,12 +635,6 @@
       "place": null
     }
   ],
-  "leftOut": [
-    {
-      "app": "ruby-app:.",
-      "reason": "configuration",
-      "files": 1
-    }
-  ],
+  "leftOut": [],
   "notRead": []
 }

@@ -36,11 +36,11 @@ Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · path in the code · [`crates/reader-ruby/src/entries.rs:60`](../../../../crates/reader-ruby/src/entries.rs#L60)
-- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/entry_points.rs:21`](../../../../crates/reader-ruby/src/entry_points.rs#L21)
+- [module `ikarita-reader-ruby::entries`](entries.md) · approximate · path in the code · [`crates/reader-ruby/src/entries.rs:64`](../../../../crates/reader-ruby/src/entries.rs#L64)
+- [module `ikarita-reader-ruby::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/entry_points.rs:22`](../../../../crates/reader-ruby/src/entry_points.rs#L22)
 - [module `ikarita-reader-ruby::inflections`](inflections.md) · approximate · `use` line · [`crates/reader-ruby/src/inflections.rs:12`](../../../../crates/reader-ruby/src/inflections.rs#L12)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 

@@ -38,6 +38,7 @@ Indirect: 16 more parts, through the parts above.
 - [module `ikarita-reader-ruby::describe`](describe.md) · approximate · `use` line · [`crates/reader-ruby/src/describe.rs:9`](../../../../crates/reader-ruby/src/describe.rs#L9)
 - [module `ikarita-reader-ruby::keep`](keep.md) · approximate · `use` line · [`crates/reader-ruby/src/keep.rs:9`](../../../../crates/reader-ruby/src/keep.rs#L9)
 - [module `ikarita-reader-ruby::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/parts.rs:11`](../../../../crates/reader-ruby/src/parts.rs#L11)
+- [module `ikarita-reader-ruby::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/reader-ruby/src/request.rs:9`](../../../../crates/reader-ruby/src/request.rs#L9)
 - [module `ikarita-reader-ruby::require`](require.md) · approximate · `use` line · [`crates/reader-ruby/src/require.rs:5`](../../../../crates/reader-ruby/src/require.rs#L5)
 - [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/run.rs:11`](../../../../crates/reader-ruby/src/run.rs#L11)
 - [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/word.rs:8`](../../../../crates/reader-ruby/src/word.rs#L8)

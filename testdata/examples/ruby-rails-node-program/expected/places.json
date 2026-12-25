@@ -74,18 +74,18 @@
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 71.9,
+        "x": 31.9,
         "y": 134,
-        "width": 442,
+        "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 85.9,
+        "x": 45.9,
         "y": 148,
         "width": 308,
         "height": 28,
-        "text": "Node.js program trip-planner-agent · 1 inside"
+        "text": "Node.js program trip-planner-agent · 2 inside"
       },
       "path": [
         {
@@ -113,15 +113,26 @@
           "height": 34
         }
       ],
-      "contains": "M464.6 64C464.6 95 239.9 95 239.9 126L239.9 142L239.9 148",
+      "contains": "M464.6 64C464.6 95 199.9 95 199.9 126L199.9 142L199.9 148",
       "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 71.9,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "js-folder:agent",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 190.9,
+          "x": 309.9,
           "y": 202,
           "width": 204,
           "height": 96
@@ -143,7 +154,7 @@
           "from": "js-folder:agent",
           "to": "service:openai",
           "removed": false,
-          "path": "M292.9 298L292.9 318L292.9 334L292.9 389",
+          "path": "M411.9 298L411.9 318L411.9 334C411.9 361.5 292.9 361.5 292.9 389",
           "arrow": {
             "x": 292.9,
             "y": 396,
@@ -545,7 +556,8 @@
           [
             "config",
             342.4,
-            232
+            232,
+            "2 files"
           ]
         ]
       }

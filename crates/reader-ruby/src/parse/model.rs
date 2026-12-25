@@ -35,11 +35,12 @@ pub(crate) struct Association {
     pub nesting: u32,
 }
 
-/// One `def` with its name and line.
+/// One `def` with its name, its line and its last line.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct Def {
     pub name: String,
     pub line: u32,
+    pub last: u32,
 }
 
 /// The association of a call with no receiver, or `None`.
@@ -99,5 +100,6 @@ pub(super) fn def(node: Node<'_>, source: &str) -> Option<Def> {
     Some(Def {
         name: text(name, source).to_owned(),
         line: line_of(node),
+        last: u32::try_from(node.end_position().row).map_or(u32::MAX, |row| row.saturating_add(1)),
     })
 }

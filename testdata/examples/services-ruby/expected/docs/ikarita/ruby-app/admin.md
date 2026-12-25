@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 > The back office of the shop.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 None.
@@ -48,13 +46,14 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 2 related parts outside and 2 relations.
+This part has 2 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
   outside_service__service_s3[/"object storage S3 storage"/]:::outside
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph ruby_app__admin ["Rails app admin · website"]
+    ruby_app__admin__config["settings config"]
     ruby_app__admin__app["folder app"]
   end
   ruby_app__admin__app --> outside_service__service_s3
@@ -66,4 +65,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `admin/config`](admin/config.md) · Settings: files `1 .rb`. · uses 0, used by 0
 - [folder `admin/app`](admin/app.md) · No description yet. · uses 2, used by 0

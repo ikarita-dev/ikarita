@@ -40,6 +40,11 @@
     "open": "js-app:.",
     "selected": [
       {
+        "part": "config-folder:config",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-app:.",
         "boxes": [
           {

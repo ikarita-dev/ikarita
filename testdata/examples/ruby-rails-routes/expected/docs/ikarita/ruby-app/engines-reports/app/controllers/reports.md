@@ -23,29 +23,43 @@ No description yet.
 
 ## Uses
 
-None.
+- [templates `engines/reports/app/views`](../views.md) · exact · 1 relation of a part inside · [`engines/reports/app/controllers/reports/summaries_controller.rb:4`](../../../../../../engines/reports/app/controllers/reports/summaries_controller.rb#L4)
 
 ## Used by
 
-None.
+- [settings `engines/reports/config`](../../config.md) · exact · 1 relation of a part inside · [`engines/reports/config/routes.rb:2`](../../../../../../engines/reports/config/routes.rb#L2)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app__engines_reports__config["settings config"]:::outside
+  ruby_app__engines_reports__app__controllers__reports["folder reports"]:::this
+  ruby_app__engines_reports__app__views["templates views"]:::outside
+  ruby_app__engines_reports__config --> ruby_app__engines_reports__app__controllers__reports
+  ruby_app__engines_reports__app__controllers__reports --> ruby_app__engines_reports__app__views
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  ruby_app__engines_reports__config["settings config"]:::outside
+  ruby_app__engines_reports__app__views["templates views"]:::outside
   subgraph ruby_app__engines_reports__app__controllers__reports ["folder reports"]
     ruby_app__engines_reports__app__controllers__reports__summaries_Ucontroller_T2erb["Ruby file summaries_controller.rb"]
   end
+  ruby_app__engines_reports__config --> ruby_app__engines_reports__app__controllers__reports__summaries_Ucontroller_T2erb
+  ruby_app__engines_reports__app__controllers__reports__summaries_Ucontroller_T2erb --> ruby_app__engines_reports__app__views
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [Ruby file `engines/reports/app/controllers/reports/summaries_controller.rb`](reports/summaries_controller~2erb.md) · Shows the summary of each month. · uses 0, used by 0
+- [Ruby file `engines/reports/app/controllers/reports/summaries_controller.rb`](reports/summaries_controller~2erb.md) · Shows the summary of each month. · uses 1, used by 1

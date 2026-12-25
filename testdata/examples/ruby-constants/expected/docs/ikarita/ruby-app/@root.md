@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 No description yet.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 None.
@@ -45,12 +43,13 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph ruby_app___Aroot ["Rails app . · website"]
+    ruby_app___Aroot__config["settings config"]
     ruby_app___Aroot__app["folder app"]
   end
   ruby_app___Aroot__app --> outside_service__service_stripe
@@ -61,4 +60,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `config`](@root/config.md) · Settings: files `1 .rb`. · uses 0, used by 0
 - [folder `app`](@root/app.md) · No description yet. · uses 1, used by 0

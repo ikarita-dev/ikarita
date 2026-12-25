@@ -28,28 +28,33 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None.
+- [settings `apps/help/config`](../config.md) · exact · 1 relation of a part inside · [`apps/help/config/routes.rb:2`](../../../../../apps/help/config/routes.rb#L2)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  ruby_app__apps_help__config["settings config"]:::outside
   ruby_app__apps_help__app__controllers["Rails controllers controllers"]:::this
   ruby_app__apps_help__app__models["Rails models models"]
+  ruby_app__apps_help__config --> ruby_app__apps_help__app__controllers
   ruby_app__apps_help__app__controllers -.-> ruby_app__apps_help__app__models
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 1 part inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  ruby_app__apps_help__config["settings config"]:::outside
   ruby_app__apps_help__app__models["Rails models models"]:::outside
   subgraph ruby_app__apps_help__app__controllers ["Rails controllers controllers"]
     ruby_app__apps_help__app__controllers__faqs_Ucontroller_T2erb["Ruby file faqs_controller.rb"]
   end
+  ruby_app__apps_help__config --> ruby_app__apps_help__app__controllers__faqs_Ucontroller_T2erb
   ruby_app__apps_help__app__controllers__faqs_Ucontroller_T2erb -.-> ruby_app__apps_help__app__models
   classDef outside stroke-dasharray:4 3
 ```
@@ -58,4 +63,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Ruby file `apps/help/app/controllers/faqs_controller.rb`](controllers/faqs_controller~2erb.md) · Shows the questions and their answers. · uses 1, used by 0
+- [Ruby file `apps/help/app/controllers/faqs_controller.rb`](controllers/faqs_controller~2erb.md) · Shows the questions and their answers. · uses 1, used by 1

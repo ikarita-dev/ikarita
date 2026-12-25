@@ -15,6 +15,7 @@ mod env;
 mod gemfile;
 mod model;
 mod reads;
+mod shown;
 mod walk;
 
 pub(crate) use address::FoundAddress;
@@ -24,6 +25,7 @@ pub(crate) use env::{EnvRead, LocalAddress};
 pub(crate) use gemfile::{Gem, Gemfile, Gemspec};
 pub(crate) use model::{Association, Def};
 pub(crate) use reads::{FoundRead, Start as ReadStart};
+pub(crate) use shown::{ShownKind, ShownName};
 
 /// The most references and requires of one file that count (27a).
 pub(crate) const REFERENCES: usize = 10_000;
@@ -93,8 +95,10 @@ pub(crate) struct RbFile {
     pub locals: Vec<LocalAddress>,
     /// The associations of a model (27e, D417).
     pub associations: Vec<Association>,
-    /// The first line of each `def` name (27e, D415).
+    /// The lines of each `def` name (27e, D415).
     pub defs: Vec<Def>,
+    /// The templates that the code names (33f).
+    pub shown: Vec<ShownName>,
     /// The addresses of the strings (22a, 27e, D419).
     pub addresses: Vec<FoundAddress>,
     /// The first line of a string whose host is not a fixed text (D302).

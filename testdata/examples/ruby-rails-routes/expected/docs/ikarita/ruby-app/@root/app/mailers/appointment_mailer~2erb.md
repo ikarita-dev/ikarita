@@ -23,7 +23,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-None.
+- [templates `app/views`](../views.md) · exact · 1 relation of a part inside · [`app/mailers/appointment_mailer.rb:3`](../../../../../../app/mailers/appointment_mailer.rb#L3)
 
 ## Used by
 
@@ -35,6 +35,8 @@ None.
 flowchart TB
   ruby_app___Aroot__app__mailers__appointment_Umailer_T2erb["Ruby file appointment_mailer.rb"]:::this
   ruby_app___Aroot__app__controllers["Rails controllers controllers"]:::outside
+  ruby_app___Aroot__app__views["templates views"]:::outside
+  ruby_app___Aroot__app__mailers__appointment_Umailer_T2erb --> ruby_app___Aroot__app__views
   ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__mailers__appointment_Umailer_T2erb
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

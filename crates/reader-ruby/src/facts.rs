@@ -21,6 +21,7 @@ use crate::kinds::{RUBY_APP, RUBY_FILE};
 use crate::parts::{name, parts};
 use crate::paths::{folders_below, in_folder, is_rb};
 use crate::rails::is_app_base;
+use crate::request;
 use crate::run::Run;
 use crate::word::{is_gem, is_rails};
 
@@ -210,7 +211,22 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         own: &own,
         rules: &rules,
     };
-    list.extend(entry_points::add(&context, files, &mut parts)?);
+    parts.extend(crate::folders::static_folders(repo, run)?);
+    let folders = request::add_folders(repo, run, &mut parts)?;
+    let found = entry_points::add(&context, files, &mut parts)?;
+    list.extend(found.entries);
+    let of_request = request::lines(repo, files, &folders, &found.pages, &found.answers, &parts)?;
+    request::add_stations(
+        files,
+        &by_app,
+        &folders,
+        &found.pages,
+        &found.answers,
+        &of_request,
+        &mut parts,
+    );
+    list.extend(entries::no_way_in(run, &parts));
+    all.extend(of_request.uses);
     for part in &mut parts {
         let found = part.own_files.first().and_then(|path| bases.get(path));
         if part.kind.as_str() == RUBY_FILE.value
@@ -263,7 +279,6 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
     if !run.apps.list.is_empty() {
         list.push(entry(ANCESTORS, None));
     }
-    parts.extend(crate::folders::static_folders(repo, run)?);
     let own_files: BTreeSet<&String> = parts
         .iter()
         .flat_map(|part| part.own_files.iter())
@@ -279,6 +294,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         .plan
         .iter()
         .filter_map(|(path, code)| match code.plan {
+            Plan::Left(_) if own_files.contains(path) => None,
             Plan::Left(reason) => Some((path.clone(), reason)),
             Plan::Kept | Plan::Outside => None,
         })
@@ -288,6 +304,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         .filter(|path| !is_rb(path) && !run.plan.contains_key(*path))
     {
         if let Some(at) = run.apps.owner(path)
+            && !request::is_template(run, at, path)
             && let Some(reason) = by_folder(&folders_below(&run.apps.list[at].folder, path))
         {
             not_owned.push(path.clone());
@@ -320,6 +337,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         hosts,
         folder_words,
         reads,
+        shown: of_request.shown,
         ..Facts::default()
     };
     facts.sort();

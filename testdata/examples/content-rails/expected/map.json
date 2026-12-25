@@ -2,6 +2,35 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb, 1 .yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb",
+        "config/settings.yml"
+      ]
+    },
+    {
       "name": "content-folder:content",
       "kind": "content-folder",
       "role": "data",
@@ -31,6 +60,37 @@
       "span": null,
       "files": [
         "content/faq.yml"
+      ]
+    },
+    {
+      "name": "route-file:config/routes.rb",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.rb",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.rb"
       ]
     },
     {
@@ -74,10 +134,7 @@
       },
       "span": null,
       "files": [
-        "Gemfile",
-        "config/application.rb",
-        "config/routes.rb",
-        "config/settings.yml"
+        "Gemfile"
       ]
     },
     {
@@ -223,6 +280,9 @@
       "form": "plain",
       "word": "Rails controllers",
       "label": "controllers",
+      "stations": [
+        "answer"
+      ],
       "parent": "ruby-folder:app",
       "outputs": [],
       "description": null,
@@ -293,6 +353,21 @@
     }
   ],
   "relations": [
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/faqs_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 2
+          },
+          "name": "GET /faqs"
+        }
+      ]
+    },
     {
       "from": "ruby-file:app/controllers/faqs_controller.rb",
       "to": "ruby-file:app/models/faq.rb",
@@ -374,12 +449,6 @@
       "place": null
     }
   ],
-  "leftOut": [
-    {
-      "app": "ruby-app:.",
-      "reason": "configuration",
-      "files": 2
-    }
-  ],
+  "leftOut": [],
   "notRead": []
 }

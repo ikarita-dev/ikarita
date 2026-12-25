@@ -129,8 +129,10 @@ fn a_rails_app_gives_its_folders_files_and_constant_lines() {
         Some("The shop: orders, payments and receipts.")
     );
     assert_eq!(app.code.path, "config/application.rb");
+    // The files of `config/` belong to the part of that folder (33f).
     assert!(
-        app.own_files
+        part(&facts, "config-folder:config")
+            .own_files
             .contains(&"config/initializers/stripe.rb".to_owned())
     );
     assert_eq!(
@@ -138,7 +140,6 @@ fn a_rails_app_gives_its_folders_files_and_constant_lines() {
         [
             (LeftOutReason::Tests, 1),
             (LeftOutReason::Scripts, 2),
-            (LeftOutReason::Configuration, 2),
             (LeftOutReason::Packaging, 1),
         ]
     );
@@ -154,7 +155,7 @@ fn a_rails_app_gives_its_folders_files_and_constant_lines() {
     ] {
         assert!(names.contains(&name), "{name} in {names:?}");
     }
-    assert_eq!(facts.parts.len(), 1 + 7 + 8, "{names:?}");
+    assert_eq!(facts.parts.len(), 1 + 1 + 7 + 8, "{names:?}");
     assert_eq!(
         part(&facts, "ruby-file:app/models/order.rb")
             .doc_comment
