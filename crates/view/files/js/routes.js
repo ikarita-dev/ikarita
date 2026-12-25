@@ -16,8 +16,9 @@ function folderRows(node, world, note) {
 function quietSections(part, world) {
   const { why } = part.quiet;
   return [
+    reachSection(part, world),
     why && section('about', 'Why it has no part on the map', null, element('p', null, `${why[0].toUpperCase()}${why.slice(1)}.`)),
-    folderRows(part.quiet, world, (node) => node.why),
+    folderRows(part.quiet, world, (node) => routeCount(node, world) || node.why),
   ];
 }
 
@@ -73,14 +74,15 @@ function routeGroups(routes) {
   return [...rows.values()].sort((a, b) => codeOrder(a.owner.code.path || '', b.owner.code.path || '') || codeOrder(a.path, b.path));
 }
 
-// The code, then each of its routes; `quiet` names no approximate row.
-function routeGroup(owner, rows, world, quiet = true) {
+// The code, then each of its routes; `quiet` names no approximate row, and
+// `paged` says that the map knows the page of a route, or that it has none.
+function routeGroup(owner, rows, world, quiet = true, paged = true) {
   const words = (cls, text) => element('span', cls, breakable(text, /(?<=[/_])/));
   return element('div', 'route-group', [
     element('div', null, partLink(owner, 'owner', world.go)),
     rows.map(({ path, page, methods, sure }) => actionButton('route', [
       append(words('', path), element('span', 'route-method', [methods, !quiet && !sure && ' approximate'])),
-      words('route-page', page),
+      paged && words('route-page', page),
     ], () => world.go(owner.name), { title: `Select ${owner.label}` })),
   ]);
 }

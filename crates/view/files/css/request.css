@@ -37,6 +37,7 @@
 .station .text { padding: 7px 11px 0; }
 .has-flow .station .label { margin: 0; line-height: 17px; }
 .station .l1 { flex-wrap: nowrap; height: 20px; margin: -2px 0 -3px; }
+.flow.counted .kind { display: none; }
 .aside-word { flex-shrink: 0; margin-left: auto; color: var(--quiet); }
 .fact-line { overflow: hidden; line-height: 14.5px; white-space: nowrap; text-overflow: ellipsis; color: var(--soft); }
 /* The words "description not updated" take the place of the last line. */

@@ -137,7 +137,7 @@ function nameFrames({ folders, levels }, { nodes, paths }) {
 // the name, and one line for each fact.
 function flowBox(place, part, look) {
   const label = partName(part);
-  return svgElement('g', boxAttributes(place, 'box station', label, part.name), [
+  return svgElement('g', boxAttributes(place, 'box station flow', label, part.name), [
     svgElement('path', { class: 'shape', d: roundedRectangle(place.width, place.height, 2.5) }),
     placedText(place, '', [
       element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
