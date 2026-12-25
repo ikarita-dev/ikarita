@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:00:37+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -184,14 +184,15 @@ card always says `can`:
 | --- | --- |
 | a table that a request reaches | `can read orders`, `can write orders`, `can read or write orders` |
 | a page | `can show orders/list.html` |
-| a file that a change impacts | `Pages to check`, as in 33a, with the line `A request can reach this file.` |
+| a file that a change impacts | `Addresses to check`, as in 33a, with the line `Each of these routes can use this file.` |
 
-- The card explains it one time: `"Can" means: the code of this URL can
+- The card explains it one time: `"Can" means: the code of the route can
   reach it. A request does not always do it.`
 - **A step that the code does not decide is approximate**, and its row has
-  the word `perhaps`: a call through a trait with more than one
+  the word `approximate`: a call through a trait with more than one
   implementation in the repository. The map gives each one, and never
-  chooses.
+  chooses. A template that a `{% match %}` of another template chooses is
+  approximate too (D873).
 - **A name alone is never a step.** The map follows a call only when the
   written types or paths say which function it is. A call that it cannot
   follow gives no step. The entry of the list "What the map did not look
@@ -199,6 +200,32 @@ card always says `can`:
 - The check of the sign-in is on the card and not in the picture, because
   almost each URL has it. A check that a handler takes as a parameter (an
   extractor) is a step. A check in a layer is not read, and the map says so.
+
+# The addresses to check
+
+The section of [33a](/spec/33a-request-map.md) is on the card in the views
+Impact and Change, and on the pages of the committed map (D871). For a Rust
+app:
+
+- **A route uses each file that joins its routers** (D872): a change of a
+  `.nest` in one of them changes the address.
+- **The code of a library crate** has the routes of the apps that reach it.
+- **The folder of the templates** has no part. Its card has the section too,
+  and each of its rows says how many routes can show it. In the view Change,
+  a changed row has the sign `~`, also a row that `+N more` hides at rest.
+- **A file with SQL** that the code holds (`include_str!`, `query_file!`) has
+  its addresses on the page of the App.
+- The column with the page of a route is not there: a route can show more
+  than one template.
+- On a box of `src/`, the number of routes to check takes the place of the
+  number of URLs. So the button `N inside ›` and the words `for ...` stay.
+
+**What the list can miss** is one sentence at its end: `An address that uses
+it only through a layer, a job, a function that a template calls or a trait
+of a library is not in this list.` When the app uses a library whose routes
+the map does not read (utoipa-axum, aide, actix-web, Rocket, Warp, Poem), the
+sentence also says: `The map does not read the routes of utoipa-axum: many
+addresses can be missing.`
 
 # What the map covers
 
@@ -228,7 +255,7 @@ already says.
 
 # Decisions covered
 
-D830 to D839 and D844 to D849, in [decisions](/decisions.md).
+D830 to D839, D844 to D849 and D871 to D873, in [decisions](/decisions.md).
 
 # Related
 

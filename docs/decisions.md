@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:34:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:00:37+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -728,6 +728,9 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D847 | 2026-12-25 | **`accounts.google.com` is its own service, `Google sign-in`** (22b), with the line `signs in`: the host has no other purpose. Each other host of Google stays `Google APIs`, with the line `calls`. A better word than `calls` needs a kind that says the purpose with certainty. Proposed by the lead; the owner has not confirmed it. |
 | D848 | 2026-12-25 | **At most 12 rows of helpers, then `+N more`** (33c): the helpers with the most users stay, a click shows the others in the picture, and the views Change and Impact never hide a changed one, the selected one or a direct neighbour of it. **The stores and the services stand in one row** when the row is at most a quarter wider than the App: a line to a second row crosses the words of the first. Proposed by the lead; the owner has not confirmed it. |
 | D849 | 2026-12-25 | **The snapshot is version 14** (14a): the places can have the keys of 33c, and `removed` and `changeOnly` are there only when they are true. The view of `0.1.0-alpha.28` does not know these keys. Proposed by the lead; the owner has not confirmed it. |
+| D871 | 2026-12-25 | **The addresses to check are there for a Rust app too, with the word `can`** (33c, it extends D792 and D835). The card in Impact and Change says `Each of these routes can use this file.`, and one time what `can` means. A library crate has the routes of the apps that reach it. The files with no part (the templates, the files with SQL) are on the card of their folder and on the page of the App in the committed map. The snapshot has the key `canReach`. Proposed by the lead; the owner has not confirmed it. |
+| D872 | 2026-12-25 | **A route passes each file that joins its routers** (33c). A change of a prefix in one of them changes the address, so the address is one to check. Proposed by the lead; the owner has not confirmed it. |
+| D873 | 2026-12-25 | **A template that a `{% match %}` chooses is approximate, and the card names a router library that the map does not read.** The code does not prove which template a route shows. In an app with utoipa-axum most addresses can be missing, and a short list with no word about it would be false. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
@@ -735,7 +738,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.
 - D785 is the first decision of the initiatives of the lead ([initiatives](/initiatives.md)), on 2026-12-25.
-- D830–D839 are the rules of the path of a request for a Rust app (33c, 33d, initiative I6), on 2026-12-25, after a picture of two real apps. The owner confirmed the form of the picture (D830) on 2026-12-25; the lead proposed the others, and the owner has not confirmed them. D844–D849 are the corrections after these pictures. The numbers D785 to D829 belong to the other initiatives.
+- D830–D839 are the rules of the path of a request for a Rust app (33c, 33d, initiative I6), on 2026-12-25, after a picture of two real apps. The owner confirmed the form of the picture (D830) on 2026-12-25; the lead proposed the others, and the owner has not confirmed them. D844–D849 are the corrections after these pictures, and D871–D873 are the addresses to check for Rust. The numbers D785 to D829 belong to the other initiatives.
 - D800 and D801 come from the repair of the speed tests on 2026-12-25 (initiative I3). The lead proposed them; the owner has not confirmed them.
 - D759 is a decision of the owner. D770–D784 come from the build of release B of 33a (the path of a request for CakePHP and Laravel) on 2026-12-24. The lead proposed them; the owner has not confirmed them.
 - D713–D719 come from the build of release B of the content folders and the static folders (28a, 28b). The lead proposed them; the owner has not confirmed them.

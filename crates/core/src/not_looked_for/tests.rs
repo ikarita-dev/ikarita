@@ -37,7 +37,7 @@ fn the_general_entries_are_always_present() {
             "services that the code reaches by an address from configuration or a variable",
             "tests, examples, benchmarks and build scripts",
             "the difference between a read and a write",
-            "the path of a request in an app of a framework other than CakePHP and Laravel",
+            "the path of a request in an app of a framework other than CakePHP, Laravel and Axum",
         ]
     );
 }

@@ -38,7 +38,7 @@ A page with the section "Addresses to check" names the addresses that can use it
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP and Laravel
+- the path of a request in an app of a framework other than CakePHP, Laravel and Axum
 - which Rust code a cfg condition or a feature turns off
 - worker::Router routes that are not in one chain from Router::new
 

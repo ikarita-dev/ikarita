@@ -1,6 +1,6 @@
 //! The routes of axum (33d, "The routes").
 
-use super::routes;
+use super::{facts_of, routes};
 
 fn find(text: &str) -> Vec<String> {
     routes(&[("src/lib.rs", text)])
@@ -251,4 +251,35 @@ fn the_module_of_the_handler_owns_the_route() {
         .iter()
         .filter(|part| !part.entry_points.is_empty());
     assert_eq!(with_routes.count(), 2);
+}
+
+#[test]
+fn a_route_passes_each_file_that_joins_its_routers() {
+    let (_, request) = facts_of(&[
+        (
+            "src/lib.rs",
+            "mod shop;\nmod items;\nfn r() { Router::new().nest(\"/shop\", shop::router()).route(\"/up\", get(up)); }\nfn up() {}",
+        ),
+        (
+            "src/shop.rs",
+            "pub fn router() -> Router { Router::new().merge(crate::items::router()) }",
+        ),
+        (
+            "src/items.rs",
+            "pub fn router() -> Router { Router::new().route(\"/list\", get(list)) }\nfn list() {}",
+        ),
+    ]);
+    let files = request.starts.iter().map(|start| {
+        let through: Vec<&str> = start.through.iter().map(String::as_str).collect();
+        format!("{} {} {}", start.label, start.way_in, through.join(" "))
+    });
+    let mut files: Vec<String> = files.collect();
+    files.sort();
+    assert_eq!(
+        files,
+        [
+            "GET /shop/list src/lib.rs src/items.rs src/shop.rs",
+            "GET /up src/lib.rs "
+        ]
+    );
 }

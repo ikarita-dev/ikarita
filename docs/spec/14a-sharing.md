@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:00:37+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -85,7 +85,7 @@ snapshot; a new run makes a new one.
 
 **From the path of a request** the snapshot is version 12: its `now` is map data of format 9, and the places have the optional keys of the frames, the rows, the words and the quiet boxes ([08a](/spec/08a-places-rows.md), "The output"; D770).
 
-**From the addresses to check** the snapshot is version 13: the key `reach` after `now` has one row for each file that a route reaches, `[path, [exact, approximate]]`, sorted by path (D786). Each of the two lists has the first and the last number of each run of routes: `[0, 3, 7, 7]` is 0, 1, 2, 3 and 7. The number of a route is its place in the list of the entry points `rest` of `now.parts`, in their order. The key is not there when the map follows no request. The key `notFollowed` after it has one row for each App with such a way, `[App, end of the paths, sentence]` (D793). A level whose first picture hides something that changed has the key `changed`, `{ places, data }`: the picture of the view Change (D794). The other views never read it.
+**From the addresses to check** the snapshot is version 13: the key `reach` after `now` has one row for each file that a route reaches, `[path, [exact, approximate]]`, sorted by path (D786). Each of the two lists has the first and the last number of each run of routes: `[0, 3, 7, 7]` is 0, 1, 2, 3 and 7. The number of a route is its place in the list of the entry points `rest` of `now.parts`, in their order. The key is not there when the map follows no request. The key `notFollowed` after it has one row for each App with such a way, `[App, end of the paths, sentence]` (D793). The key `canReach` after it is the list of the Apps whose routes can reach a file and do not always do it (33c, D871); it is not there when it is empty. A level whose first picture hides something that changed has the key `changed`, `{ places, data }`: the picture of the view Change (D794). The other views never read it.
 
 **From the path of a request for Rust** the snapshot is version 14 (D849): the places can have the optional keys of [33c](/spec/33c-request-map-rust.md) (`flow`, `kind`, `aside`, [08a](/spec/08a-places-rows.md)). A level whose `+N more` hides helpers has the key `full`, `{ places, data }`: the picture with each one. `removed` and `changeOnly` of a box and `removed` of a line are there only when they are true, so the page of `example-fleet` is smaller.
 
@@ -117,6 +117,7 @@ Snapshot {
   now:         SnapshotMap      // the map data of the working folder
   reach:       [[string, [[integer], [integer]]]]  // optional
   notFollowed: [[string, string, string]]  // optional
+  canReach: [string]                       // optional
   compared:    Compared         // the compared point, or why there is none
   change:      Change | null    // the change data
   levels:      [SnapshotLevel]  // the places and the data of each level
