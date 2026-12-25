@@ -38,7 +38,7 @@ Indirect: 24 more parts, through the parts above.
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:26`](../../../../crates/core/src/build.rs#L26)
 - [module `ikarita-core::calls`](calls.md) · approximate · `use` line · [`crates/core/src/calls.rs:12`](../../../../crates/core/src/calls.rs#L12)
 - [module `ikarita-core::check`](check.md) · approximate · `use` line · [`crates/core/src/check.rs:13`](../../../../crates/core/src/check.rs#L13)
-- [module `ikarita-core::flow`](flow.md) · approximate · 1 relation of a part inside · [`crates/core/src/flow/facts.rs:15`](../../../../crates/core/src/flow/facts.rs#L15)
+- [module `ikarita-core::flow`](flow.md) · approximate · 1 relation of a part inside · [`crates/core/src/flow/facts.rs:16`](../../../../crates/core/src/flow/facts.rs#L16)
 - [module `ikarita-core::folder_parts`](folder_parts.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/folder_parts.rs:14`](../../../../crates/core/src/folder_parts.rs#L14)
 - [module `ikarita-core::hosted`](hosted.md) · approximate · `use` line · [`crates/core/src/hosted.rs:17`](../../../../crates/core/src/hosted.rs#L17)
 - [module `ikarita-core::join`](join.md) · approximate · `use` line · [`crates/core/src/join.rs:13`](../../../../crates/core/src/join.rs#L13)

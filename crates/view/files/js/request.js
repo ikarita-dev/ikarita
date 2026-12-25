@@ -12,10 +12,10 @@ function pathIcon(folder) {
 }
 
 // A name with a quiet final `/`, after its icon.
-function pathName(name, cls) {
+function pathName(name, cls, isFrame) {
   const folder = name.endsWith('/');
   // The title of a box is its own tooltip.
-  return [pathIcon(folder), element('span', cls, folder ? [name.slice(0, -1), element('span', 'slash', '/')] : name, cls === 'label' ? null : { title: name })];
+  return [pathIcon(folder || isFrame), element('span', cls, folder ? [name.slice(0, -1), element('span', 'slash', '/')] : name, cls === 'label' ? null : { title: name })];
 }
 
 // An open folder, or a small item. `look` is the one of `boxGroup`.
@@ -23,7 +23,7 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const head = [pathName(place.name, 'label'), markWord('mark-word'), markWord('stale-word')];
+  const head = [pathName(place.name, 'label', frame), markWord('mark-word'), markWord('stale-word')];
   const end = frame && !place.text ? look.insideCount > 0 && insideButton(look.insideCount, look.open)
     : place.text && element('span', 'item-text', withCode(place.text));
   return svgElement('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
@@ -71,7 +71,7 @@ function requestNode({ path, arrow, word }) {
 // A folder as a part of the page (20a).
 function folderPart(name, label, parent, path, more) {
   return [name, {
-    name, role: 'folder', word: 'folder', label, parent, ...more,
+    name, role: 'folder', word: path.endsWith('/') ? 'folder' : 'file', label, parent, ...more,
     facts: [], outputs: [], tags: [], entryPoints: [], pages: [], code: { path, line: null },
   }];
 }
@@ -80,10 +80,13 @@ function folderPart(name, label, parent, path, more) {
 // carries a part (`src/` of a crate), the frame is the box of this part. The
 // key of the row of a file starts with `/`.
 function nameFrames({ folders, levels }, { nodes, paths }) {
+  let open;
   const boxes = new Set(folders.map((folder) => folder.name));
-  const named = (name) => (name.startsWith('file:') ? `/${name.slice(5)}`
+  const named = (name) => (name === 'dir:.' ? open : name.startsWith('file:') ? `/${name.slice(5)}`
     : name.startsWith('dir:') && !boxes.has(name) ? nodes.get(paths.get(name.slice(4)))?.key ?? name : name);
-  for (const { places } of levels.flatMap((level) => [level, level.changed || level])) {
+  for (const { places, app } of levels.flatMap((level) => [level, level.changed || level].map(({ places: own }) => ({ places: own, app: level.open })))) {
+    open = app;
+    for (const row of [...places.rows || [], ...places.now?.rows || []]) row.part = named(row.part);
     const y = places.now?.y;
     for (const name of Object.keys(y || {})) y[named(name)] = y[name];
     for (const { boxes: all, lines } of [places, places.now || {}]) {

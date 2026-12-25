@@ -4,8 +4,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{Interface, Part, StableName};
+use ikarita_model::{Interface, Output, Part, StableName};
 
+use super::source::{OTHERS, inside, joined};
 use super::texts::{aside, count, main_tables, url_starts};
 use super::{Column, FlowBox, folder_box};
 
@@ -13,7 +14,9 @@ use super::{Column, FlowBox, folder_box};
 #[derive(Default)]
 pub(super) struct Child<'a> {
     /// The module of the folder or the file itself.
-    part: Option<&'a Part>,
+    pub part: Option<&'a Part>,
+    /// The files of code in it.
+    pub files: usize,
     pub urls: BTreeSet<&'a str>,
     /// How many texts of it name each table, with a request.
     pub tables: BTreeMap<&'a str, usize>,
@@ -24,6 +27,8 @@ pub(super) struct Child<'a> {
     /// Each outside service that it calls, and whether it sends e-mails.
     pub services: BTreeSet<(&'a str, bool)>,
     is_command: bool,
+    /// True for the folder of a program: `cmd/shop/`.
+    is_program: bool,
 }
 
 impl<'a> Child<'a> {
@@ -31,8 +36,10 @@ impl<'a> Child<'a> {
     pub(super) fn see(&mut self, part: &'a Part, source: &str, name: &str) {
         let mut entries = part.entry_points.iter();
         self.is_command |= entries.any(|own| own.interface == Interface::Cli);
-        let rest = part.code.path.strip_prefix(source).unwrap_or_default();
-        let rest = rest.strip_prefix('/').unwrap_or_default();
+        self.is_program |= self
+            .part
+            .is_some_and(|own| own.outputs.contains(&Output::Binary));
+        let rest = inside(source, &part.code.path).unwrap_or_default();
         let stem = name.strip_suffix('/').unwrap_or(name);
         // `orders.rs` or `orders/mod.rs`: at most one file below.
         let depth = rest.matches('/').count();
@@ -47,12 +54,20 @@ impl<'a> Child<'a> {
 
 /// The file that starts the program or the library: it uses each part, so
 /// it is no user of a helper.
-fn root_word(name: &str) -> Option<&'static str> {
+fn root_word(name: &str, child: Option<&Child>) -> Option<&'static str> {
+    // A program with the code of a URL is a part of the path.
+    if child.is_some_and(|child| child.is_program && child.urls.is_empty()) {
+        return Some("program");
+    }
     match name.split('.').next() {
         Some("main") => Some("program"),
         Some("lib") => Some("library"),
         _ => (name == "bin/").then_some("programs"),
     }
+}
+
+fn is_root(children: &BTreeMap<String, Child>, name: &str) -> bool {
+    root_word(name, children.get(name)).is_some()
 }
 
 /// The ones that a request passes, or that such a one uses.
@@ -70,7 +85,7 @@ fn touched<'c>(children: &'c BTreeMap<String, Child>, way_in: &str) -> BTreeSet<
                     && child
                         .users
                         .iter()
-                        .any(|user| found.contains(user.as_str()) && root_word(user).is_none())
+                        .any(|user| found.contains(user.as_str()) && !is_root(children, user))
             })
             .map(|(name, _)| name.as_str())
             .collect();
@@ -107,8 +122,8 @@ pub(super) fn boxes(
         };
         let part = child.part.map_or_else(
             || match name.strip_suffix('/') {
-                Some(folder) => folder_box(&format!("{source}/{folder}")),
-                None => StableName::from_text(&format!("file:{source}/{name}")),
+                Some(folder) => folder_box(&joined(source, folder)),
+                None => StableName::from_text(&format!("file:{}", joined(source, name))),
             },
             |part| part.name.clone(),
         );
@@ -120,7 +135,7 @@ pub(super) fn boxes(
             kind: kind(child, column),
             aside: None,
             lines: lines(child, column, &most),
-            small: small(name, child, column, touched.contains(name.as_str())),
+            small: small(children, name, column, touched.contains(name.as_str())),
             calls: !child.services.is_empty() && column != Column::Helper,
             removed: false,
         };
@@ -167,11 +182,18 @@ fn lines(child: &Child, column: Column, most: &BTreeMap<&str, usize>) -> Vec<Str
             return lines;
         }
     }
-    lines.extend(pages.map(|pages| format!("shows {pages}")));
+    // The kind says the number of the pages when nothing else is in the box.
+    let is_said = column == Column::Asked && child.tables.is_empty() && child.services.is_empty();
+    lines.extend(
+        pages
+            .filter(|_| !is_said)
+            .map(|pages| format!("shows {pages}")),
+    );
     lines
 }
 
-fn small(name: &str, child: &Child, column: Column, touched: bool) -> String {
+fn small(children: &BTreeMap<String, Child>, name: &str, column: Column, touched: bool) -> String {
+    let child = &children[name];
     match column {
         Column::Answers if !child.tables.is_empty() => {
             format!(
@@ -180,10 +202,11 @@ fn small(name: &str, child: &Child, column: Column, touched: bool) -> String {
                 count(child.tables.len(), "table", "tables")
             )
         }
-        Column::Helper => match root_word(name) {
+        Column::Helper if name == OTHERS => count(child.files, "file", "files"),
+        Column::Helper => match root_word(name, Some(child)) {
             Some(word) => word.to_owned(),
             None if touched => {
-                let users = child.users.iter().filter(|user| root_word(user).is_none());
+                let users = child.users.iter().filter(|user| !is_root(children, user));
                 users.count().max(1).to_string()
             }
             None if child.is_command => "command".to_owned(),
@@ -198,6 +221,15 @@ pub(super) fn name_askers(
     boxes: &mut BTreeMap<String, FlowBox>,
     asks: &BTreeSet<(String, String)>,
 ) {
+    // `for api/` for `internal/api/`, when no other box has this last name.
+    let last = |name: &str| {
+        let end = name.trim_end_matches('/');
+        name[end.rfind('/').map_or(0, |at| at + 1)..].to_owned()
+    };
+    let mut times: BTreeMap<String, usize> = BTreeMap::new();
+    for name in boxes.keys() {
+        *times.entry(last(name)).or_default() += 1;
+    }
     for (name, item) in boxes
         .iter_mut()
         .filter(|(_, item)| item.column == Column::Asked)
@@ -205,7 +237,14 @@ pub(super) fn name_askers(
         let askers: BTreeSet<String> = asks
             .iter()
             .filter(|(_, to)| to == name)
-            .map(|(from, _)| from.clone())
+            .map(|(from, _)| {
+                let short = last(from);
+                if times[&short] == 1 {
+                    short
+                } else {
+                    from.clone()
+                }
+            })
             .collect();
         if !askers.is_empty() {
             item.aside = Some(aside(&askers, &item.kind));

@@ -8,9 +8,10 @@ use ikarita_model::{FactKind, Map, Part, Role, RouteStart, StableName, Stop, Tab
 use super::Flow;
 use super::asks::{Graph, asked_for};
 use super::boxes::{Child, boxes};
-use super::pages::{for_browser, pages};
-use super::source::Source;
-use super::texts::{count, path_of};
+use super::module::{add_users, ending_of, frame_name, held, other_apps, pages_of_module};
+use super::pages::{for_browser, loads, pages};
+use super::source::{OTHERS, Source, inside, joined};
+use super::texts::{path_of, summary};
 use crate::request::app_of;
 use crate::run::ReaderFacts;
 use crate::tree::{Reason, TreeFacts};
@@ -49,23 +50,19 @@ fn flow(
 ) -> Option<Flow> {
     let app = part(map, app)?;
     let own = |part: &&Part| app_of(map, &part.name).is_some_and(|own| own.name == app.name);
-    let (folder, file) = app.code.path.rsplit_once('/')?;
+    let path = app.code.path.as_str();
+    let folder = path.rsplit_once('/').map_or(".", |(folder, _)| folder);
     let home = listed.folders.get(&app.name).map_or(".", String::as_str);
-    if home == folder {
+    let ending = ending_of(&starts.first()?.way_in);
+    // The App is its manifest, and its code is in several folders (33e).
+    let is_module = ending_of(path) != ending;
+    if home == folder && !is_module {
         // The code is not in a folder of its own.
         return None;
     }
-    let ending = file.rsplit_once('.').map_or("", |(_, ending)| ending);
-    let is_code = |path: &str| path.rsplit_once('.').is_some_and(|(_, own)| own == ending);
-    let below = |path: &str, folder: &str| {
-        folder == "."
-            || path
-                .strip_prefix(folder)
-                .is_some_and(|rest| rest.starts_with('/'))
-    };
+    let is_code = |path: &str| ending_of(path) == ending;
+    let below = |path: &str, folder: &str| inside(folder, path).is_some();
     let files: Vec<&str> = listed.reasons.keys().map(String::as_str).collect();
-    let source = Source::new(folder, &files);
-
     // 1. What the requests of the App reach.
     let handlers: BTreeSet<&Stop> = starts
         .iter()
@@ -75,25 +72,53 @@ fn flow(
     let tables = &reader.facts.tables;
     let tables = tables.iter().filter(|table| reached.contains(&table.from));
 
-    // 2. The folders and the files of `src/`.
+    // 2. The folders and the files of `src/`, or of the module.
+    let others = if is_module {
+        other_apps(map, listed, home)
+    } else {
+        Vec::new()
+    };
+    let is_left = |path: &str| matches!(listed.reasons.get(path), Some(Reason::Left(_)));
+    let is_own = |path: &&&str| {
+        below(path, folder)
+            && is_code(path)
+            && !is_left(path)
+            && !others.iter().any(|other| below(path, other))
+    };
+    let code: Vec<&str> = files.iter().filter(is_own).copied().collect();
+    let source = if is_module {
+        let mut on_path: BTreeSet<&str> = reached.iter().map(|stop| stop.path.as_str()).collect();
+        on_path.extend(starts.iter().map(|start| start.way_in.as_str()));
+        Source::of_module(folder, &code, |path| on_path.contains(path))
+    } else {
+        Source::new(folder, &files)
+    };
     let mut children: BTreeMap<String, Child> = BTreeMap::new();
-    for path in files.iter().filter(|path| is_code(path)) {
-        let left = matches!(listed.reasons.get(*path), Some(Reason::Left(_)));
-        if let Some(name) = source.child(path).filter(|_| !left) {
-            children.entry(name).or_default();
-        }
+    for name in code.iter().filter_map(|path| source.child(path)) {
+        children.entry(name).or_default().files += 1;
     }
     let mut homes: BTreeMap<StableName, String> = BTreeMap::new();
+    let mut split = None;
     for part in map
         .parts
         .iter()
         .filter(own)
         .filter(|part| part.name != app.name)
     {
+        if source.is_split(part) {
+            split = Some(part);
+            continue;
+        }
         let Some(name) = source.child(&part.code.path) else {
             continue;
         };
+        if source.is_module() && !children.contains_key(&name) {
+            continue;
+        }
         let child = children.entry(name.clone()).or_default();
+        if source.is_box(part, &name) {
+            child.part = Some(part);
+        }
         child.see(part, folder, &name);
         homes.insert(part.name.clone(), name);
     }
@@ -116,6 +141,17 @@ fn flow(
         .iter()
         .max_by_key(|(name, count)| (**count, std::cmp::Reverse(*name)));
     let way_in = most.map(|(name, _)| name.clone())?;
+    if let Some(part) = split {
+        // The files of the folder of the module are in several boxes. One of
+        // them is the box of the part.
+        let direct = |name: &&String| !name.ends_with('/');
+        let own = [OTHERS, way_in.as_str()].map(str::to_owned);
+        let mut own = own.iter().chain(children.keys()).filter(direct);
+        if let Some(name) = own.find(|name| children.contains_key(*name)).cloned() {
+            homes.insert(part.name.clone(), name.clone());
+            children.entry(name).or_default().part = Some(part);
+        }
+    }
     for stop in &reached {
         if let Some(child) = source
             .child(&stop.path)
@@ -155,6 +191,7 @@ fn flow(
         .collect();
     for (from, to) in graph.steps() {
         if shown.contains(to.path.as_str())
+            && is_code(&from.path)
             && reached.contains(from)
             && let Some(child) = source
                 .child(&from.path)
@@ -163,22 +200,30 @@ fn flow(
             child.pages.insert(&to.path);
         }
     }
-    let loaded: Vec<&str> = reached
-        .iter()
-        .map(|stop| stop.path.as_str())
-        .filter(|path| in_browser(path))
+    // Not a layout or a part of a page.
+    let direct: BTreeSet<&str> = children
+        .values()
+        .flat_map(|child| &child.pages)
+        .copied()
         .collect();
-    let loads = if loaded.iter().any(|path| path.ends_with("js")) {
-        Some("loads scripts")
-    } else {
-        (!loaded.is_empty()).then_some("loads styles")
-    };
+    if is_module {
+        // A page can be in a folder with code: `internal/views/a.templ`.
+        for path in &shown {
+            let own = source.child(path);
+            if let Some(child) = own.and_then(|own| children.get_mut(&own)) {
+                child.pages.insert(path);
+            }
+        }
+    }
+    let loads = loads(&reached, in_browser);
 
     // 4. Who uses and who asks whom.
     for relation in &map.relations {
+        let is_split = |name: &StableName| split.is_some_and(|part| part.name == *name);
         let home = |name: &StableName, path: &str| match homes.get(name) {
-            Some(home) => Some(home.clone()),
-            None => (*name == app.name).then(|| source.child(path)).flatten(),
+            Some(home) if !is_split(name) => Some(home.clone()),
+            _ if *name == app.name || is_split(name) => source.child(path),
+            _ => None,
         };
         for found in &relation.found {
             let Some(from) = home(&relation.from, &found.place.path) else {
@@ -200,6 +245,9 @@ fn flow(
             }
         }
     }
+    if is_module {
+        add_users(&mut children, graph, &reached, &source);
+    }
     let mut made = boxes(&children, folder, &way_in);
     let columns: HashMap<&str, _> = made
         .iter()
@@ -216,13 +264,7 @@ fn flow(
     // 5. The words of the folders at the top.
     let mut tops: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for (path, from) in found.outside {
-        let own = if home == "." {
-            Some(path)
-        } else {
-            path.strip_prefix(home)
-                .and_then(|rest| rest.strip_prefix('/'))
-        };
-        if let Some((top, _)) = own
+        if let Some((top, _)) = inside(home, path)
             .filter(|_| is_code(path))
             .and_then(|own| own.split_once('/'))
         {
@@ -230,26 +272,7 @@ fn flow(
         }
     }
     let paths: BTreeSet<&str> = starts.iter().map(|start| path_of(&start.label)).collect();
-    let mut summary = vec![format!(
-        "{} in {}",
-        count(paths.len(), "URL", "URLs"),
-        count(places.len(), "file", "files")
-    )];
-    if !all_tables.is_empty() {
-        summary.push(format!(
-            "a request can reach {}",
-            count(all_tables.len(), "table", "tables")
-        ));
-    }
-    // Not a layout or a part of a page.
-    let direct: BTreeSet<&str> = children
-        .values()
-        .flat_map(|child| &child.pages)
-        .copied()
-        .collect();
-    if !direct.is_empty() {
-        summary.push(format!("{} shown", count(direct.len(), "page", "pages")));
-    }
+    let summary = summary(paths.len(), places.len(), all_tables.len(), direct.len());
     let way = made.get_mut(&way_in)?;
     way.lines.insert(0, summary[0].clone());
     let part_of = |name: &String| made.get(name).map(|item| item.part.clone());
@@ -260,20 +283,55 @@ fn flow(
     // The code of the App itself, by its file.
     for (name, item) in made.iter().filter(|(name, _)| !name.ends_with('/')) {
         homes.insert(
-            StableName::from_text(&format!("file:{folder}/{name}")),
+            StableName::from_text(&format!("file:{}", joined(folder, name))),
             item.part.clone(),
         );
     }
+    if let Some(item) = made.get(OTHERS) {
+        let is_other = |path: &&&str| source.child(path).as_deref() == Some(OTHERS);
+        let others = code.iter().filter(is_other);
+        let name = |path: &&str| StableName::from_text(&format!("file:{path}"));
+        homes.extend(others.map(|path| (name(path), item.part.clone())));
+    }
+    let (pages, held) = if is_module {
+        let boxes: Vec<String> = made
+            .keys()
+            .filter_map(|name| Some(joined(folder, name.strip_suffix('/')?)))
+            .chain(browser.map(|part| part.name.key().to_owned()))
+            .collect();
+        let pages = pages_of_module(&shown, &files, home, &boxes);
+        let is_drawn = |path: &str| {
+            let is_page = pages.as_ref().is_some_and(|pages| below(path, &pages.path));
+            is_page || in_browser(path) || code.binary_search(&path).is_ok()
+        };
+        let seen = files.iter().copied().filter(|path| !is_left(path));
+        let held = held(seen, home, made.keys(), is_drawn);
+        (pages, held)
+    } else {
+        (pages(&shown, &files, home, folder), BTreeSet::new())
+    };
+    let name = if is_module {
+        frame_name(map.parts.iter().filter(own))
+    } else {
+        format!("{}/", folder.rsplit('/').next().unwrap_or_default())
+    };
     Some(Flow {
         app: app.name.clone(),
         source: folder.to_owned(),
-        files: files.iter().filter(|path| below(path, folder)).count(),
+        name,
+        held,
+        split: split.map(|part| part.name.clone()),
+        files: if is_module {
+            code.len()
+        } else {
+            files.iter().filter(|path| below(path, folder)).count()
+        },
         homes,
         asks: asks
             .iter()
             .filter_map(|(a, b)| Some((part_of(a)?, part_of(b)?)))
             .collect(),
-        pages: pages(&shown, &files, home, folder),
+        pages,
         browser: browser.map(|part| for_browser(part, loads)),
         store_word: match (reads, writes) {
             (true, true) => Some("reads and writes"),

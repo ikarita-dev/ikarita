@@ -11,6 +11,25 @@ pub(super) fn count(number: usize, one: &str, many: &str) -> String {
     format!("{number} {}", if number == 1 { one } else { many })
 }
 
+/// The counts of the line at the bottom.
+pub(super) fn summary(urls: usize, files: usize, tables: usize, pages: usize) -> Vec<String> {
+    let mut summary = vec![format!(
+        "{} in {}",
+        count(urls, "URL", "URLs"),
+        count(files, "file", "files")
+    )];
+    if tables > 0 {
+        summary.push(format!(
+            "a request can reach {}",
+            count(tables, "table", "tables")
+        ));
+    }
+    if pages > 0 {
+        summary.push(format!("{} shown", count(pages, "page", "pages")));
+    }
+    summary
+}
+
 /// The path of a route: its label with no method.
 pub(super) fn path_of(label: &str) -> &str {
     label.split_once(' ').map_or(label, |(_, path)| path)

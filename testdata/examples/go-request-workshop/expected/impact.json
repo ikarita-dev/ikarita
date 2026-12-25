@@ -13,13 +13,74 @@
     "open": "go-module:.",
     "selected": [
       {
+        "part": "dir:.",
+        "boxes": [
+          {
+            "part": "dir:web/templates",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:web/static",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:.",
+            "to": "dir:web/templates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:web/templates",
+            "to": "static-folder:web/static",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:web/templates",
+        "boxes": [
+          {
+            "part": "static-folder:web/static",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:.",
+            "to": "dir:web/templates",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:web/templates",
+            "to": "static-folder:web/static",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "go-module:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "dir:web/templates",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:web/templates",
+            "to": "static-folder:web/static",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "go-package:cmd/board",
         "boxes": [
+          {
+            "part": "go-package:cmd/desk",
+            "mark": "used-by-direct"
+          },
           {
             "part": "go-package:internal/clock",
             "mark": "uses-direct"
@@ -30,6 +91,11 @@
             "from": "go-package:cmd/board",
             "to": "go-package:internal/clock",
             "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/board",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -37,7 +103,23 @@
         "part": "go-package:cmd/desk",
         "boxes": [
           {
+            "part": "go-package:cmd/board",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:cmd/kiosk",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:cmd/status",
+            "mark": "uses-direct"
+          },
+          {
             "part": "go-package:internal/clock",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "go-package:internal/models",
             "mark": "uses-indirect"
           },
           {
@@ -71,6 +153,26 @@
         ],
         "lines": [
           {
+            "from": "go-package:cmd/board",
+            "to": "go-package:internal/clock",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/board",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/kiosk",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/status",
+            "mark": "uses-direct"
+          },
+          {
             "from": "go-package:cmd/desk",
             "to": "go-package:internal/pages",
             "mark": "uses-direct"
@@ -101,6 +203,21 @@
             "mark": "uses-direct"
           },
           {
+            "from": "go-package:cmd/kiosk",
+            "to": "go-package:internal/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "go-package:cmd/status",
+            "to": "go-package:internal/clock",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "go-package:cmd/status",
+            "to": "go-package:internal/notify",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "go-package:internal/stock",
             "to": "go-package:internal/clock",
             "mark": "uses-indirect"
@@ -116,11 +233,20 @@
         "part": "go-package:cmd/kiosk",
         "boxes": [
           {
+            "part": "go-package:cmd/desk",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "go-package:internal/models",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/kiosk",
+            "mark": "used-by-direct"
+          },
           {
             "from": "go-package:cmd/kiosk",
             "to": "go-package:internal/models",
@@ -132,6 +258,10 @@
         "part": "go-package:cmd/status",
         "boxes": [
           {
+            "part": "go-package:cmd/desk",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "go-package:internal/clock",
             "mark": "uses-direct"
           },
@@ -141,6 +271,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/status",
+            "mark": "used-by-direct"
+          },
           {
             "from": "go-package:cmd/status",
             "to": "go-package:internal/clock",
@@ -181,6 +316,16 @@
           },
           {
             "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/board",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/status",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:cmd/desk",
             "to": "go-package:internal/stock",
             "mark": "used-by-indirect"
           },
@@ -200,11 +345,20 @@
         "part": "go-package:internal/models",
         "boxes": [
           {
+            "part": "go-package:cmd/desk",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "go-package:cmd/kiosk",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/kiosk",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "go-package:cmd/kiosk",
             "to": "go-package:internal/models",
@@ -231,6 +385,11 @@
         "lines": [
           {
             "from": "go-package:cmd/desk",
+            "to": "go-package:cmd/status",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:cmd/desk",
             "to": "go-package:internal/stock",
             "mark": "used-by-indirect"
           },
@@ -245,11 +404,6 @@
             "mark": "used-by-direct"
           }
         ]
-      },
-      {
-        "part": "go-package:internal/notify/mocknotify",
-        "boxes": [],
-        "lines": []
       },
       {
         "part": "go-package:internal/pages",
@@ -353,11 +507,20 @@
         "part": "static-folder:web/static",
         "boxes": [
           {
+            "part": "dir:web/templates",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "go-package:cmd/desk",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "dir:web/templates",
+            "to": "static-folder:web/static",
+            "mark": "used-by-direct"
+          },
           {
             "from": "go-package:cmd/desk",
             "to": "static-folder:web/static",

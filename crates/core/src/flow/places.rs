@@ -74,12 +74,11 @@ fn some(text: String) -> Option<String> {
 }
 
 fn boxes(flow: &FlowPicture, layout: &Layout) -> Vec<BoxPlace> {
-    let top = flow.source.rsplit('/').next().unwrap_or_default();
     let mut boxes = vec![BoxPlace {
         text: Some(super::texts::count(flow.files, "file", "files")),
         ..box_place(
             &folder_box(&flow.source),
-            &format!("{top}/"),
+            &flow.name,
             Look::Frame,
             &layout.source,
         )

@@ -176,6 +176,8 @@ impl<'a> Layout<'a> {
                 .rows
                 .iter()
                 .map(|row| wide(&row.name, row.note.as_deref().unwrap_or("")));
+            let name = 22 + 21 + 14 + text_width(&pages.name, NAME);
+            let widths = widths.chain([name]);
             let rows =
                 i32::try_from(pages.rows.len()).unwrap_or(0) + i32::from(flow.more.count > 0);
             let rect = Rect {

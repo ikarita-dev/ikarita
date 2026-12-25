@@ -8,6 +8,8 @@ use ikarita_model::{
     TableFact,
 };
 
+mod module;
+
 use super::layout::{HIGHEST, height, sizes};
 use super::texts::for_whom;
 use super::{Column, Flow, FlowBox, flows};

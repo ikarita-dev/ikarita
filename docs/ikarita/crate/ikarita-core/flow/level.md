@@ -30,6 +30,8 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/level.rs:12`](../../../../../crates/core/src/flow/level.rs#L12)
 - [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/level.rs:13`](../../../../../crates/core/src/flow/level.rs#L13)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-core::flow::ends`](ends.md) · approximate · `use` line · [`crates/core/src/flow/ends.rs:8`](../../../../../crates/core/src/flow/ends.rs#L8)

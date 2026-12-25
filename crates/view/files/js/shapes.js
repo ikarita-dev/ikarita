@@ -57,7 +57,8 @@ const ROLE_SIGNS = {
 
 function kindNodes(part) {
   const word = element('span', 'kind', part.word);
-  const sign = ROLE_SIGNS[part.role];
+  // A file of a picture has the role of a folder and no sign.
+  const sign = part.word !== 'file' && ROLE_SIGNS[part.role];
   return sign ? [roleSign(part.role, sign[0]), word] : [word];
 }
 
@@ -70,7 +71,8 @@ function roleSign(role, name) {
 // The name of a part for a title and for a screen reader: its word and its
 // label, and the name of its role when it has a sign.
 function partName(part) {
-  const sign = ROLE_SIGNS[part.role];
+  // A file of a picture has the role of a folder and no sign.
+  const sign = part.word !== 'file' && ROLE_SIGNS[part.role];
   return `${part.word} ${part.label}${sign && sign[0] ? `, ${sign[0]}` : ''}`;
 }
 

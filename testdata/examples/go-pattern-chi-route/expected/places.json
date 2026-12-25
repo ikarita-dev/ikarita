@@ -47,64 +47,86 @@
     },
     {
       "open": "go-module:.",
-      "width": 502,
-      "height": 478,
-      "rowCount": 4,
+      "width": 624,
+      "height": 264,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 442,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 60,
+        "width": 516,
+        "height": 180,
+        "heightNow": 180
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 308,
+        "x": 96,
+        "y": 64,
+        "width": 402,
         "height": 28,
-        "text": "Go module example.com/chiroutes · 2 inside"
+        "text": "Go module example.com/chiroutes · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "go-pattern-chi-route",
-          "x": 41.1,
-          "y": 30,
+          "x": 132.1,
+          "y": 12,
           "width": 180,
           "height": 34
         },
         {
           "name": "go-module:.",
           "text": "example.com/chiroutes",
-          "x": 255.1,
-          "y": 30,
+          "x": 346.1,
+          "y": 12,
           "width": 205.8,
           "height": 34
         }
       ],
-      "contains": "M358 64C358 95 198 95 198 126L198 142L198 148",
+      "contains": "M449 46V60",
       "boxes": [
+        {
+          "part": "dir:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 132,
+          "look": "frame",
+          "name": "Go packages",
+          "text": "2 files"
+        },
         {
           "part": "go-package:api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 149,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "api/",
+          "text": "16 URLs in 2 files\n/orders, /metrics, /products",
+          "kind": "routes"
         },
         {
           "part": "go-package:admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 149,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "admin/",
+          "text": "/admin",
+          "kind": "12 URLs"
         }
       ],
       "lines": [
@@ -112,14 +134,49 @@
           "from": "go-package:api",
           "to": "go-package:admin",
           "removed": false,
-          "path": "M251 298L251 345",
+          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
           "arrow": {
-            "x": 251,
-            "y": 352,
-            "direction": "down"
-          }
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156V156M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [],
+        "summary": "16 URLs in 2 files"
+      }
     }
   ],
   "compared": null

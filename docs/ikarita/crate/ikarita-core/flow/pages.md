@@ -29,7 +29,8 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:11`](../../../../../crates/core/src/flow/facts.rs#L11)
+- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:12`](../../../../../crates/core/src/flow/facts.rs#L12)
+- [module `ikarita-core::flow::module`](module.md) · approximate · `use` line · [`crates/core/src/flow/module.rs:11`](../../../../../crates/core/src/flow/module.rs#L11)
 
 ## Neighbours
 
@@ -37,10 +38,12 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__flow__facts["module facts"]
+  crate__ikarita_core__flow__module["module module"]
   crate__ikarita_core__flow__pages["module pages"]:::this
   crate__ikarita_core__flow__texts["module texts"]
   crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__flow__facts -.-> crate__ikarita_core__flow__pages
+  crate__ikarita_core__flow__module -.-> crate__ikarita_core__flow__pages
   crate__ikarita_core__flow__pages -.-> crate__ikarita_model
   crate__ikarita_core__flow__pages -.-> crate__ikarita_core__flow__texts
   crate__ikarita_core__flow__pages -.-> crate__ikarita_core__request

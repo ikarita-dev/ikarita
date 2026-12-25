@@ -107,6 +107,24 @@ pub(super) fn shared_lines(
             layout.columns[first.column].lane,
             word("asks", first.rect.right() + 8, y),
         ));
+    } else if let (Some(way_in), Some(first)) = (of(Column::WayIn).find(asks), asked.first()) {
+        // Only the way in asks: its line goes under the boxes that answer.
+        let before = layout.columns[first.column - 1];
+        let low = layout.source.bottom() - 6;
+        let start = (way_in.rect.right(), out(way_in));
+        let lane = layout.columns[way_in.column].lane;
+        let lead = [start, (lane, start.1), (lane, low), (before.lane + 7, low)];
+        let ends: Vec<_> = asked.iter().map(|own| starts(own)).collect();
+        let line = shared(
+            &[(before.lane, low)],
+            &ends,
+            before.lane,
+            word("asks", before.right + 8, into(first) - 9),
+        );
+        lines.extend(line.map(|line| SharedPlace {
+            path: format!("{}{}", drawn(&lead).0, line.path),
+            ..line
+        }));
     }
     lines
 }

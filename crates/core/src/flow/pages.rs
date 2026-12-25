@@ -1,9 +1,9 @@
 //! The folder of the pages with its rows, and the folder of the files for the
 //! browser (33c).
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-use ikarita_model::{FactName, Part};
+use ikarita_model::{FactName, Part, Stop};
 
 use super::texts::count;
 use super::{Browser, Pages};
@@ -38,10 +38,19 @@ pub(super) fn pages(
     if source == path || source.starts_with(&format!("{path}/")) {
         return None;
     }
+    Some(Pages {
+        name: format!("{top}/"),
+        rows: rows(files, &path),
+        path,
+    })
+}
+
+/// The folders and the files directly in a folder.
+pub(super) fn rows(files: &[&str], path: &str) -> Vec<Row> {
     let mut rows: BTreeMap<(bool, String), usize> = BTreeMap::new();
     for file in files {
         let Some(rest) = file
-            .strip_prefix(&path)
+            .strip_prefix(path)
             .and_then(|rest| rest.strip_prefix('/'))
         else {
             continue;
@@ -56,11 +65,7 @@ pub(super) fn pages(
         note: (!is_file).then(|| count(files, "file", "files")),
         name,
     };
-    Some(Pages {
-        name: format!("{top}/"),
-        path,
-        rows: rows.into_iter().map(row).collect(),
-    })
+    rows.into_iter().map(row).collect()
 }
 
 /// The folder of the files for the browser, with the kinds of its files.
@@ -80,4 +85,19 @@ pub(super) fn for_browser(part: &Part, loads: Option<&str>) -> Browser {
             .collect(),
         loads: loads.map(str::to_owned),
     }
+}
+
+/// The word of the line from the pages to the files for the browser.
+pub(super) fn loads(
+    reached: &HashSet<&Stop>,
+    in_browser: impl Fn(&str) -> bool,
+) -> Option<&'static str> {
+    let paths = reached.iter().map(|stop| stop.path.as_str());
+    let mut loaded = paths.filter(|path| in_browser(path)).peekable();
+    loaded.peek()?;
+    Some(if loaded.any(|path| path.ends_with("js")) {
+        "loads scripts"
+    } else {
+        "loads styles"
+    })
 }

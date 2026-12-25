@@ -10,6 +10,7 @@ mod facts;
 mod layout;
 mod level;
 mod lines;
+mod module;
 mod pages;
 mod places;
 mod roads;
@@ -90,7 +91,14 @@ pub struct Flow {
     pub app: StableName,
     /// The path of `src/` from the root, and the number of its files.
     pub source: String,
+    /// The name of its frame: `src/`, or `Go packages` for a module whose
+    /// code is in several folders.
+    pub name: String,
     pub files: usize,
+    /// The folders at the top of a module that the picture shows.
+    pub(crate) held: BTreeSet<String>,
+    /// The part of the folder of a module, whose files are in several boxes.
+    pub(crate) split: Option<StableName>,
     pub boxes: Vec<FlowBox>,
     /// The boxes of the parts below each box, and of the files of the App.
     pub(crate) homes: BTreeMap<StableName, StableName>,
@@ -110,7 +118,9 @@ pub struct Flow {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct FlowPicture {
     pub source: String,
+    pub name: String,
     pub files: usize,
+    pub(crate) held: BTreeSet<String>,
     pub boxes: Vec<FlowBox>,
     pub pages: Option<Pages>,
     /// How many rows of the pages the picture does not draw.
@@ -134,8 +144,15 @@ impl FlowPicture {
     /// the ones that a request reaches (33c). `home` is the folder of the App.
     pub(crate) fn name_tops(&self, home: &str, quiet: &mut Vec<TopFolder>) {
         let pages = self.pages.as_ref().map(|pages| pages.path.as_str());
-        let open = [Some(self.source.as_str()), pages];
+        // The frame of a module is no folder at the top.
+        let is_module = !self.name.ends_with('/');
+        let source = (!is_module).then_some(self.source.as_str());
+        let open = [source, pages];
         quiet.retain(|folder| {
+            let top = source::inside(home, &folder.path).and_then(|own| own.split('/').next());
+            if top.is_some_and(|top| self.held.contains(top)) {
+                return false;
+            }
             let is_open =
                 |path: &str| folder.path == path || folder.path.starts_with(&format!("{path}/"));
             !open.into_iter().flatten().any(is_open)

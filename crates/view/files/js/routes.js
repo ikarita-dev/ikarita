@@ -16,7 +16,7 @@ function folderRows(node, world, note) {
 function quietSections(part, world) {
   const { why } = part.quiet;
   return [
-    why && section('about', 'Why it has no part on the map', null, element('p', null, `${why[0].toUpperCase()}${why.slice(1)}.`)),
+    why && section('about', 'Why it has no part on the map', null, element('p', null, `${why[0].toUpperCase()}${why.slice(1).replace(/\.$/, '')}.`)),
     folderRows(part.quiet, world, (node) => node.why),
   ];
 }
