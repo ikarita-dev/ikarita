@@ -28,7 +28,7 @@ const PAD: i32 = 24;
 /// The space between two columns: a line with its word passes there.
 const COLUMN_GAP: i32 = 60;
 /// The same beside a folder that is its own routes: `requests` comes back.
-const WIDE_GAP: i32 = 96;
+const WIDE_GAP: i32 = 120;
 /// The same between the two columns inside a frame.
 const INNER_GAP: i32 = 72;
 /// The space between two large items of a column.

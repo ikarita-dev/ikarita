@@ -186,12 +186,22 @@ impl<'a> Drawing<'a> {
         }
         let ends = self.ends();
         let look = |at: usize| self.request.lines.get(at);
-        for quiet in [false, true] {
+        // The lines back to the folder of the routes are first: between two
+        // columns with many lines, their word needs its place.
+        let whole = self.layout.boxes.iter().find(|placed| placed.item.whole);
+        let is_back = |from: &StableName, to: &StableName| {
+            whole.is_some_and(|whole| {
+                let from = ends.get(from).filter(|from| !from.frame);
+                *to == whole.item.part && from.is_some_and(|from| from.rect.x > whole.rect.x)
+            })
+        };
+        for (quiet, back) in [(false, true), (false, false), (true, false)] {
             // The line to the answer first, then by the order of the path.
             let mut order: Vec<(usize, usize)> = Vec::new();
             for (at, line) in self.picture.lines.iter().enumerate() {
                 let shows = self.all || !line.removed;
-                if shows && look(at).is_some_and(|look| look.quiet == quiet) {
+                let is_now = quiet || is_back(&line.from, &line.to) == back;
+                if shows && is_now && look(at).is_some_and(|look| look.quiet == quiet) {
                     let rank = ends.get(&line.from).map_or(usize::MAX, |end| end.number);
                     order.push((rank, at));
                 }
