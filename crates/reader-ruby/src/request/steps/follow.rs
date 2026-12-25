@@ -10,7 +10,7 @@ use ikarita_model::Stop;
 use super::classes::{Classes, Role};
 use super::overridden::Overridden;
 use super::{Context, Steps, named};
-use crate::parse::{Chain, Link, Member, Root};
+use crate::parse::{Chain, Member, Root};
 use crate::paths::{at_or_below, in_folder};
 use crate::request::Pages;
 
@@ -222,7 +222,8 @@ impl<'f> Follow<'f> {
             Root::Name(link) => self.name(here, link, out),
             Root::Other => None,
         };
-        for link in &chain.links {
+        for (at, link) in chain.links.iter().enumerate() {
+            self.rich_text(here, own, &chain.links[at..], out);
             own = match self.becomes(here, link) {
                 Some(value) => Some(Value {
                     is_new: own.and_then(|own| own.is_new),
@@ -232,20 +233,6 @@ impl<'f> Follow<'f> {
             };
         }
         own
-    }
-
-    /// The class that `@room.becomes!(Rooms::Open)` names.
-    fn becomes(&self, here: &Here<'_>, link: &Link) -> Option<Value<'f>> {
-        if !matches!(link.name.as_str(), "becomes" | "becomes!") {
-            return None;
-        }
-        let argument = link.argument.as_deref()?;
-        let named = matches!(argument.root, Root::Const(_)) && argument.links.is_empty();
-        let class = self.value(here, argument, &mut |_, _| {});
-        class.filter(|_| named).map(|class| Value {
-            form: Form::One,
-            ..class
-        })
     }
 
     /// The object of a method.

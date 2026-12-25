@@ -4,12 +4,56 @@
 use ikarita_model::Stop;
 
 use super::super::classes::Role;
-use super::{Follow, Form, Here, Out};
+use super::{Follow, Form, Here, Out, Value};
 use crate::index::underscore;
-use crate::parse::Link;
+use crate::parse::{Link, Root};
 use crate::request::views::{format, in_format};
 
+/// The view that Action Text puts around each text. Its installer adds it.
+const RICH_TEXT: &str = "layouts/action_text/contents/_content";
+
 impl<'f> Follow<'f> {
+    /// The class that `@room.becomes!(Rooms::Open)` names.
+    pub(super) fn becomes(&self, here: &Here<'_>, link: &Link) -> Option<Value<'f>> {
+        if !matches!(link.name.as_str(), "becomes" | "becomes!") {
+            return None;
+        }
+        let argument = link.argument.as_deref()?;
+        let named = matches!(argument.root, Root::Const(_)) && argument.links.is_empty();
+        let class = self.value(here, argument, &mut |_, _| {});
+        class.filter(|_| named).map(|class| Value {
+            form: Form::One,
+            ..class
+        })
+    }
+
+    /// `message.body.to_s`, and `message.body` in a view, show a text of
+    /// `has_rich_text :body` in its layout.
+    pub(super) fn rich_text(
+        &self,
+        here: &Here<'_>,
+        on: Option<Value<'f>>,
+        links: &[Link],
+        out: Out<'_>,
+    ) {
+        let (Some(on), Some((text, rest))) = (on, links.split_first()) else {
+            return;
+        };
+        let is_shown = rest.first().map_or(here.view, |next| {
+            matches!(next.name.as_str(), "to_s" | "html_safe")
+        });
+        if !is_shown || on.form != Form::One {
+            return;
+        }
+        let line = self.classes.line(on.path);
+        let mut line = line.iter().filter_map(|path| self.classes.get(path));
+        if line.any(|class| class.names.rich_texts.contains(text.name.as_str())) {
+            for view in self.pages.views.named(RICH_TEXT) {
+                out(Stop::file(view), on.sure);
+            }
+        }
+    }
+
     /// The calls that name a file by a rule: `render @repairs` shows
     /// `repairs/_repair`, and `authorize @repair` asks `RepairPolicy`.
     pub(super) fn special(&self, here: &Here<'_>, link: &Link, out: Out<'_>) {
