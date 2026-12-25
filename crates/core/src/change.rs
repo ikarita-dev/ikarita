@@ -12,8 +12,8 @@ use std::collections::HashMap;
 use ikarita_model::{EntryPoint, Map, Page, Part, StableName};
 
 use crate::build::CoreMap;
-use crate::flow::with_flows;
-use crate::levels::{Folders, Level, folders, levels_with, page_levels};
+use crate::flow::{Flow, with_flows};
+use crate::levels::{Folders, Level, folders, levels_with};
 use crate::request::Changed;
 
 pub use folders::FolderChange;
@@ -189,7 +189,13 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
         .as_deref()
         .map(|changes| Changed::with(changes, files));
     let before = before.map(|before| &before.map);
-    let levels = levels_with(&now.map, before, Some(&folders), changed.as_ref());
+    let levels = levels_with(
+        &now.map,
+        before,
+        Some(&folders),
+        changed.as_ref(),
+        &now.flows,
+    );
     with_flows(levels, now, before, changed.as_ref())
 }
 
@@ -197,7 +203,9 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
 /// picture of each App whose reader follows its requests (33c).
 #[must_use]
 pub fn made_levels(now: &CoreMap, compared: Option<&Map>) -> Vec<Level> {
-    with_flows(page_levels(&now.map, compared), now, compared, None)
+    let folders = folders(&now.map);
+    let levels = levels_with(&now.map, compared, Some(&folders), None, &now.flows);
+    with_flows(levels, now, compared, None)
 }
 
 fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Change {
@@ -213,9 +221,10 @@ fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Ch
         marks.insert(&counts.folder, *mark);
     }
     let stores = level::Stores::new(&now.map, &before.map);
-    let before_lines = level::lines_by_open(&levels_with(&before.map, None, folders, None));
+    let before_lines = level::lines_by_open(&levels_with(&before.map, None, folders, None, &[]));
     let changed = Changed::of(&parts);
-    let mut levels = levels_with(&now.map, Some(&before.map), folders, Some(&changed));
+    let flows: &[Flow] = if folders.is_some() { &now.flows } else { &[] };
+    let mut levels = levels_with(&now.map, Some(&before.map), folders, Some(&changed), flows);
     // The committed map keeps one picture for each part (33b).
     if folders.is_some() {
         levels = with_flows(levels, now, Some(&before.map), Some(&changed));

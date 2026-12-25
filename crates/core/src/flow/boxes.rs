@@ -102,6 +102,14 @@ fn touched<'c>(children: &'c BTreeMap<String, Child>, way_in: &str) -> BTreeSet<
     }
 }
 
+/// The box of a module whose files are in several boxes.
+pub(super) fn first_file(children: &BTreeMap<String, Child>, way_in: &str) -> Option<String> {
+    let own = [OTHERS, way_in].into_iter();
+    let mut own = own.chain(children.keys().map(String::as_str));
+    let own = own.find(|name| !name.ends_with('/') && children.contains_key(*name));
+    own.map(str::to_owned)
+}
+
 pub(super) fn boxes(
     children: &BTreeMap<String, Child>,
     source: &str,

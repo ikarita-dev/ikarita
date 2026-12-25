@@ -1,0 +1,56 @@
+//! An App with one source file: it has no part inside, and the page still
+//! has a picture to open (33c).
+
+use super::*;
+
+const FILE: &str = "src/main.rs";
+
+fn small() -> CoreMap {
+    let app = name("crate:shop");
+    let maker = MapMaker::new().tops(&["crate:shop"]);
+    let map = maker
+        .with("crate:shop", |part| part.code = Place::file(FILE))
+        .build();
+    let facts = Facts {
+        can_reach: true,
+        starts: vec![RouteStart {
+            owner: app.clone(),
+            label: "GET /orders".to_owned(),
+            place: Place::file(FILE),
+            way_in: FILE.to_owned(),
+            through: Vec::new(),
+            to: Some(Stop::member(FILE, "orders")),
+        }],
+        ..Facts::default()
+    };
+    let mut core = core(&FOLDERS);
+    core.tree.reasons = [(FILE.to_owned(), Reason::Kind("a file"))].into();
+    let reader = ReaderId::Rust;
+    core.flows = flows(&map, &[ReaderFacts { reader, facts }], &core.tree);
+    core.map = map;
+    core
+}
+
+#[test]
+fn the_file_is_the_box_of_the_app() {
+    let core = small();
+    let app = name("crate:shop");
+    let own = own(&core.flows[0], "main.rs");
+    assert_eq!((&own.part, own.column), (&app, Column::WayIn));
+}
+
+#[test]
+fn the_page_has_the_picture_that_it_opens() {
+    let core = small();
+    let home = page_home(&core);
+    assert_eq!(home, Some(name("crate:shop")));
+    for levels in [
+        made_levels(&core, None),
+        view_levels(&core, Some(&core), &[]),
+    ] {
+        let level = levels.iter().find(|level| level.open == home);
+        assert!(level.is_some_and(|level| level.flow.is_some()));
+    }
+    let change = page_change(&core, &core);
+    assert_eq!(change.levels.len(), 2);
+}

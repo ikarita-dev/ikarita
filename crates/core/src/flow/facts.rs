@@ -10,7 +10,7 @@ use ikarita_model::{
 
 use super::Flow;
 use super::asks::{Graph, asked_for};
-use super::boxes::{Child, boxes, part};
+use super::boxes::{Child, boxes, first_file, part};
 use super::browser::for_browser;
 use super::module::{add_users, ending_of, frame_name, held, other_apps, pages_of_module};
 use super::outside::sends_mail;
@@ -142,16 +142,20 @@ fn flow(
         .iter()
         .max_by_key(|(name, count)| (**count, std::cmp::Reverse(*name)));
     let way_in = most.map(|(name, _)| name.clone())?;
-    if let Some(part) = split {
-        // The files of the folder of the module are in several boxes. One of
-        // them is the box of the part.
-        let direct = |name: &&String| !name.ends_with('/');
-        let own = [OTHERS, way_in.as_str()].map(str::to_owned);
-        let mut own = own.iter().chain(children.keys()).filter(direct);
-        if let Some(name) = own.find(|name| children.contains_key(*name)).cloned() {
-            homes.insert(part.name.clone(), name.clone());
-            children.entry(name).or_default().part = Some(part);
-        }
+    let is_alone = !map
+        .parts
+        .iter()
+        .any(|part| part.parent.as_ref() == Some(&app.name));
+    let own_box = match split {
+        Some(part) => first_file(&children, &way_in).map(|name| (part, name)),
+        None if is_alone => source.child(path).map(|name| (app, name)),
+        None => None,
+    };
+    // The box of the module, or of the App when no part is inside: it has
+    // the card and the mark of this part.
+    if let Some((part, name)) = own_box.filter(|(_, name)| children.contains_key(name)) {
+        homes.insert(part.name.clone(), name.clone());
+        children.entry(name).or_default().part = Some(part);
     }
     for stop in &reached {
         if let Some(child) = source
