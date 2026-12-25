@@ -478,13 +478,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 1260,
+      "width": 1272,
       "height": 908,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 1152,
+        "width": 1164,
         "height": 540,
         "heightNow": 540
       },
@@ -499,7 +499,7 @@
         {
           "name": null,
           "text": "ruby-rails-workshop",
-          "x": 520.9,
+          "x": 526.9,
           "y": 24,
           "width": 172.2,
           "height": 34
@@ -507,13 +507,13 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 727.1,
+          "x": 733.1,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M763.1 58V84",
+      "contains": "M769.1 58V84",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -550,7 +550,7 @@
           "row": 0,
           "x": 468,
           "y": 132,
-          "width": 732,
+          "width": 744,
           "height": 444,
           "look": "frame",
           "name": "app/"
@@ -563,7 +563,7 @@
           "row": 0,
           "x": 912,
           "y": 180,
-          "width": 264,
+          "width": 276,
           "height": 192,
           "look": "frame",
           "name": "views/"
@@ -576,7 +576,7 @@
           "row": 0,
           "x": 936,
           "y": 225,
-          "width": 216,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "bikes/",
@@ -590,7 +590,7 @@
           "row": 0,
           "x": 936,
           "y": 261,
-          "width": 216,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "customers/",
@@ -604,7 +604,7 @@
           "row": 0,
           "x": 936,
           "y": 297,
-          "width": 216,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "invoice_mailer/",
@@ -618,7 +618,7 @@
           "row": 0,
           "x": 912,
           "y": 420,
-          "width": 264,
+          "width": 276,
           "height": 96,
           "look": "large",
           "name": "javascript/",
@@ -1089,7 +1089,7 @@
           "more": true,
           "x": 936,
           "y": 336,
-          "width": 216
+          "width": 228
         }
       ],
       "request": {

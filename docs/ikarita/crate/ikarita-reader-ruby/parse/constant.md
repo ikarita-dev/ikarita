@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-ruby::parse::constant"
-description: "The path of a constant (27c): `Billing::Refund`, as the code writes it."
+description: "Reads the path of a constant in Ruby code, for example Billing::Refund, for the walk of a file and for the calls of Rails."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-ruby/src/parse/constant.rs`](../../../../../crates/reader-ruby/src/parse/constant.rs)
 
 ## What it does
+
+The description file:
+
+> Reads the path of a constant in Ruby code, for example Billing::Refund, for the walk of a file and for the calls of Rails.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 820e8f6.
+
+The doc comment:
 
 > The path of a constant (27c): `Billing::Refund`, as the code writes it.
 

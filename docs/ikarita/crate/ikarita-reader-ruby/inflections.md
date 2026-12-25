@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-ruby::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/inflections.rs:11`](../../../../crates/reader-ruby/src/inflections.rs#L11)
 - [module `ikarita-reader-ruby::routes`](routes.md) · approximate · `use` line · [`crates/reader-ruby/src/inflections.rs:12`](../../../../crates/reader-ruby/src/inflections.rs#L12)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 

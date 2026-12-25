@@ -271,3 +271,16 @@ fn an_app_whose_routes_no_controller_answers_has_no_station() {
     let engine = "Rails.application.routes.draw do\n  mount Other::Engine => \"/other\"\nend\n";
     assert!(stations(&app(&[("config/routes.rb", engine)])).is_empty());
 }
+
+#[test]
+fn a_helper_that_reads_a_setting_of_the_e_mails_sends_none() {
+    let helper = (
+        "app/helpers/links_helper.rb",
+        "module LinksHelper\n  def options = ActionMailer::Base.default_url_options\nend\n",
+    );
+    let facts = app(&[helper]);
+    let mut own = facts.packages.iter();
+    assert!(own.any(|fact| fact.name == "actionmailer"));
+    let from_helper = |fact: &&ikarita_model::PackageFact| fact.place.path.contains("helpers");
+    assert_eq!(facts.packages.iter().find(from_helper), None);
+}

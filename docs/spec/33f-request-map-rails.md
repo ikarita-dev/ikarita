@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:47:13+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -86,7 +86,7 @@ table, because each model can do the two.
 
 ## The e-mails
 
-The class `ActionMailer::Base` gives a line from the mailers to the service of
+A class below `ActionMailer::Base` gives a line from the mailers to the service of
 the e-mails (D885). The reader reads only names, never a value:
 
 1. `delivery_method` with a symbol in `config/environments/production.rb`,

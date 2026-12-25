@@ -28,6 +28,7 @@ mod inflections;
 mod jobs;
 mod keep;
 mod kinds;
+mod mail;
 mod parse;
 mod parts;
 mod paths;

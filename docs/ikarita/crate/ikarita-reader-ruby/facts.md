@@ -45,7 +45,7 @@ None.
 - [module `ikarita-reader-ruby::tables`](tables.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:327`](../../../../crates/reader-ruby/src/facts.rs#L327)
 - [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/facts.rs:26`](../../../../crates/reader-ruby/src/facts.rs#L26)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 

@@ -24,7 +24,7 @@ pub(super) fn need(item: &Item) -> i32 {
         }
         Look::Small => {
             let text = item.text.as_deref().map_or(0, |t| text_width(t, TEXT) + 16);
-            small_name(&item.name) + 42 + text
+            small_name(&item.name) + 44 + text
         }
         Look::Frame => {
             let rows = item.rows.iter().map(|row| {
