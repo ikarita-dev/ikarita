@@ -64,14 +64,15 @@
 <h2 id="impact"><a href="#impact">See what uses what</a></h2>
 <p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. A strong mark is a direct relation, a light mark an indirect one. Point at a part with a light mark to see its way to the part that you selected.</p>
 <h3 id="addresses">Addresses to check</h3>
-<p>For a CakePHP or a Laravel app, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
+<p>For a CakePHP, a Laravel or a Rust app with Axum, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/addresses.webp" width="380" height="373" loading="lazy" alt="The card of the folder templates/element: Addresses to check, 5 of 9 routes. Each address has the controller that answers it and the page that it shows."></figure>
 <ul class="g-list">
 <li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page.</li>
 <li><code>approximate</code>: the address can use the file, but the code does not say it for sure.</li>
 <li>A sentence at the end says what the list can miss, for example an association of another table, an event or a queue.</li>
 <li>The pages in <code>docs/{{NAME}}/</code> have the same section, so an agent can read it before a change.</li>
-<li>Not yet for another framework. Rust is next.</li>
+<li>In a Rust app the card says that a route <em>can</em> use the file: its code can reach it, and a request does not always do it. The card does not name the page.</li>
+<li>Not yet for another framework. Go is next.</li>
 </ul>
 </section>
 <section aria-labelledby="pages">
@@ -142,7 +143,7 @@
 <ul class="g-list">
 <li>A Laravel, Symfony or CakePHP app, another PHP program with a <code>composer.json</code>, a Composer package and a plain PHP website are apps with their own box. {{NAME}} runs no PHP code and needs no <code>php</code> and no <code>composer</code>.</li>
 <li>The app is one box: the JavaScript that it builds, for example <code>resources/js</code> or <code>assets/</code>, is inside. A program or a website with its own <code>package.json</code> in the folder of the app is a part of its own.</li>
-<li>The first picture of a Laravel or a CakePHP app follows a request from the left to the right: the routes, the code that answers, the pages, and below them the data and the files for the browser. Each one is in the frame of its folder. Select the routes and paste a URL to find its code and its page. The picture below this list is an example. An app of Symfony or of another framework does not have this picture yet: it has a box for each top folder.</li>
+<li>The first picture of a Laravel or a CakePHP app follows a request from the left to the right: the routes, the code that answers, the pages, and below them the data and the files for the browser. Each one is in the frame of its folder. Select the routes and paste a URL to find its code and its page. The picture below this list is an example. The first picture of a Rust app with Axum does the same with the folders of <code>src/</code>. An app of Symfony or of another framework does not have this picture yet: it has a box for each top folder.</li>
 <li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. The migrations, the tests and <code>vendor/</code> are no parts: a small quiet box says why. In a Laravel or a CakePHP app, each folder of templates and the folder of the settings are parts.</li>
 <li>A class name gives a line to the file of the class, by the rules of PHP and of Composer. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
 <li>Each route is an entry point of the file of its controller, for example <code>GET /orders/{order}</code> on <code>OrderController.php</code>, at the line of its method. It comes from the route files of Laravel, the <code>Route</code> attributes and the route files of Symfony, and <code>config/routes.php</code> of CakePHP with its fallbacks. A route with its code in the route file is on the card of the app. A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
@@ -201,7 +202,7 @@
 <li>content folders that the code names by a path that is not a fixed text</li>
 <li>a static folder that a configuration of the framework moves</li>
 <li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
-<li>the path of a request in an app of a framework other than CakePHP and Laravel</li>
+<li>the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
 <p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>

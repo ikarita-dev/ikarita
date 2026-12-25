@@ -3,6 +3,10 @@
 // - `desk`: the library with a folder for each feature, with 14 more small
 //   files, so that `+N more` hides some helpers. `clock.rs` uses each
 //   of them, and the last commit changes `note12.rs`.
+// - `check`: the library with 14 more folders of templates, so that `+N more`
+//   hides some rows. The last commit changes two templates, one of them in a
+//   row that is hidden at rest, a route file and the library crate. It has a
+//   second file `pages.rs`, and a second app with the same root folder.
 // - `board`: the app that holds its scripts in the program and sends e-mails.
 
 const fs = require('node:fs');
@@ -21,9 +25,25 @@ function rustPages(scratch, out) {
   desk.commitAll();
   fs.appendFileSync(source('note12.rs'), 'pub const MORE: &str = "more";\n');
   desk.commitAll();
+  const check = ScratchRepo.ofExample(scratch, 'check', 'rust-request-library', 'check');
+  write(check.root, Object.fromEntries(NOTES.map((name, at) => [`templates/part${name.slice(4)}/row.html`, `<p>${at}</p>\n`])));
+  write(check.root, {
+    'package.json': '{ "name": "desk-tools", "main": "tools.js" }\n',
+    'tools.js': 'module.exports = 1;\n',
+    'src/loans/pages.rs': '//! The late loans.\n\npub async fn late() -> String {\n    crate::clock::today()\n}\n',
+  });
+  const loans = path.join(check.root, 'src/loans/mod.rs');
+  const text = fs.readFileSync(loans, 'utf8').replace('pub fn router', 'mod pages;\n\npub fn router')
+    .replace('.route("/loans", post(lend))', '.route("/loans", post(lend))\n        .route("/loans/late", axum::routing::get(pages::late))');
+  fs.writeFileSync(loans, text);
+  check.commitAll();
+  for (const file of ['templates/part12/row.html', 'templates/parts/book_row.html']) fs.appendFileSync(path.join(check.root, file), '<p>more</p>\n');
+  for (const file of ['src/session.rs', 'crates/ledger/src/change.rs']) fs.appendFileSync(path.join(check.root, file), '\nconst MORE: u8 = 1;\n');
+  check.commitAll();
   const board = ScratchRepo.ofExample(scratch, 'board', 'rust-request-embedded', 'board');
-  const pages = { desk: out(scratch, 'desk.html'), board: out(scratch, 'board.html') };
+  const pages = { desk: out(scratch, 'desk.html'), check: out(scratch, 'check.html'), board: out(scratch, 'board.html') };
   desk.run(['open', '--out', pages.desk, '--since', 'HEAD~1']);
+  check.run(['open', '--out', pages.check, '--since', 'HEAD~1']);
   board.run(['open', '--out', pages.board]);
   return pages;
 }

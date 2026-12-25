@@ -11,6 +11,7 @@ use ikarita_model::{
 };
 
 mod follow;
+mod not_followed;
 mod outline;
 mod reach;
 mod templates;
@@ -26,6 +27,7 @@ use crate::patterns::Owners;
 use crate::uses::lookup;
 use follow::{Answer, AxumRoute, Follower, Index, Routers};
 use ikarita_model::sql::{self, Schema};
+use not_followed::not_followed;
 use outline::Step;
 use reach::reach;
 use templates::Templates;
@@ -40,9 +42,6 @@ pub(crate) const OVER_STEPS: &str = "Rust files with functions over the limit of
 
 /// The entry of an SQL text whose table is not fixed.
 pub(crate) const OPEN_TABLE: &str = "SQL with a table name that is not a fixed text";
-
-/// What the list of the addresses of a file can miss (33c).
-const NOT_FOLLOWED: &str = "An address that uses it only through a layer, a job, a function that a template calls or a trait of a library is not in this list.";
 
 /// The files of the tree.
 pub(crate) struct Files<'a> {
@@ -144,15 +143,7 @@ pub(crate) fn request_facts(
         );
     }
     if !facts.starts.is_empty() {
-        let all = codes.iter().zip(followed(crates));
-        let all = all.filter(|(_, followed)| *followed);
-        facts.not_followed = all
-            .map(|(code, _)| NotFollowed {
-                app: code.name.clone(),
-                ending: ".rs".to_owned(),
-                text: NOT_FOLLOWED.to_owned(),
-            })
-            .collect();
+        facts.not_followed = not_followed(crates, codes);
     }
     let reached = reach(&follower, front, &mut facts);
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();

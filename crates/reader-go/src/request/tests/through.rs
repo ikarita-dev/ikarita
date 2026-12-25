@@ -102,7 +102,9 @@ func main() {{
         "{all}"
     );
     assert!(
-        all.ends_with(" The routes of httprouter are not read."),
+        all.ends_with(
+            " The map does not read the routes of httprouter: many addresses can be missing."
+        ),
         "{all}"
     );
     let none = facts(&[("main.go", "package main\n\nfunc main() {}\n")]);

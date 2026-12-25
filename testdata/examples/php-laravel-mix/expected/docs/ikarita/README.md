@@ -33,7 +33,7 @@ In [Laravel app `bookings`](php-app/@root.md):
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP and Laravel
+- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - the way in of this app: no pattern of this tool knows its routes
   - [`composer.json`](../../composer.json)
 

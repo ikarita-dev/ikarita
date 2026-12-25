@@ -55,6 +55,7 @@
 .route-field:focus { outline: 1px solid var(--text); }
 .route-hint, .not-in-list { margin-top: 6px !important; font-size: 11.5px; color: var(--quiet); }
 .route-group { padding: 8px 0 4px; border-top: 1px dashed var(--line); content-visibility: auto; contain-intrinsic-size: auto 120px; }
+.owner-path { margin-left: 8px; font-size: 11px; color: var(--quiet); overflow-wrap: anywhere; }
 .route { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 2px 0; border: 0; background: none; font: 11.5px/1.35 var(--mono); text-align: left; color: var(--text); overflow-wrap: anywhere; cursor: pointer; }
 .route:hover { background: var(--panel-3); }
 .route-method { color: var(--quiet); }

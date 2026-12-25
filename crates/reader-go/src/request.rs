@@ -96,10 +96,13 @@ fn can_miss(packages: &[ReadPackage], middleware: bool) -> String {
     let others = not_followed(packages);
     let others: Vec<&str> = others
         .into_iter()
-        .filter(|own| own.starts_with("routes of "))
+        .filter_map(|own| own.strip_prefix("routes of "))
         .collect();
     if !others.is_empty() {
-        text.push_str(&format!(" The {} are not read.", others.join(", the ")));
+        text.push_str(&format!(
+            " The map does not read the routes of {}: many addresses can be missing.",
+            others.join(" and ")
+        ));
     }
     text
 }

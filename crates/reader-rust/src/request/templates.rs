@@ -67,7 +67,7 @@ impl<'a> Templates<'a> {
             let Some(text) = (self.files.read)(&path) else {
                 continue;
             };
-            for name in named(&text) {
+            for (name, sure) in named(&text) {
                 // A path of a template starts at the template folder, or
                 // beside the template.
                 let beside = || {
@@ -76,7 +76,7 @@ impl<'a> Templates<'a> {
                 };
                 let beside = beside();
                 if let Some(to) = self.file(&krate, &name).or(beside) {
-                    add(steps, &path, &to, true);
+                    add(steps, &path, &to, sure);
                     front.push((krate.clone(), to));
                 }
             }
@@ -137,15 +137,22 @@ fn folders_of(files: &Files<'_>, krate: &str) -> Vec<String> {
     full.collect()
 }
 
-/// The names of other templates in the tags `{% … %}`.
-fn named(text: &str) -> Vec<String> {
+/// The names of other templates in the tags `{% … %}`. A template inside a
+/// `{% match %}` is one of several, so it is not sure.
+fn named(text: &str) -> Vec<(String, bool)> {
     let mut names = Vec::new();
+    let mut choices = 0_usize;
     for tag in text.split("{%").skip(1) {
         let tag = tag.split("%}").next().unwrap_or_default();
         let tag = tag.trim_start_matches(['-', '+', '~']).trim_start();
+        match tag.split(|c: char| !c.is_alphabetic()).next() {
+            Some("match") => choices += 1,
+            Some("endmatch") => choices = choices.saturating_sub(1),
+            _ => {}
+        }
         let rest = NAMES.iter().find_map(|name| tag.strip_prefix(name));
         if let Some(rest) = rest.filter(|rest| rest.starts_with([' ', '"', '\n', '\t'])) {
-            names.extend(quoted(rest.trim_start()));
+            names.extend(quoted(rest.trim_start()).map(|name| (name, choices == 0)));
         }
     }
     names
@@ -159,7 +166,24 @@ mod tests {
     fn the_templates_that_a_template_names() {
         let text = r#"{% extends "base.html" %}{%- include 'parts/row.html' -%}
 {% if included %}{% endif %}
-"#;
-        assert_eq!(named(text), ["base.html", "parts/row.html"]);
+{% match kind %}{% when "one" %}{% include "one.html" %}{% endmatch %}{% include "all.html" %}
+<script defer src="/static/app.js?v={{ version }}"></script>
+<script data-src="/no.js"></script><link rel="stylesheet" href='/static/a.css'>
+<script src="{{ url }}"></script><script type="module" src="{{ self.asset("own.js") }}"></script>
+<link rel="icon" href="{{ asset("icon.svg") }}"><script src='{{ pick("a.js", "b.js") }}'></script><script>let src = "/x.js";</script>"#;
+        let names = named(text);
+        let names: Vec<(&str, bool)> = names
+            .iter()
+            .map(|(name, sure)| (name.as_str(), *sure))
+            .collect();
+        assert_eq!(
+            names,
+            [
+                ("base.html", true),
+                ("parts/row.html", true),
+                ("one.html", false),
+                ("all.html", true)
+            ]
+        );
     }
 }
