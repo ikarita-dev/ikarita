@@ -13,6 +13,7 @@ function readReach(data, parts) {
   const changed = (data.change ? data.change.parts : []).filter((item) => item.change === 'changed' || item.change === 'new');
   return {
     routes,
+    numbers: new Map(routes.map(({ item, number }) => [item, number])),
     apps: new Map(),
     totals: new Map(),
     files: data.reach || [],
