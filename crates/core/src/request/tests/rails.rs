@@ -296,6 +296,26 @@ fn the_line_to_a_service_starts_at_the_code_that_calls_it() {
     );
 }
 
+/// The folder of the text of the e-mails is under `+N more`, and the map
+/// knows no mail service: the line goes to the folder of the pages.
+#[test]
+fn the_e_mails_show_when_the_folder_of_their_text_has_no_box() {
+    let mut map = rails(12);
+    let smtp = name("service:smtp");
+    map.parts.retain(|part| part.name != smtp);
+    map.relations.retain(|relation| relation.to != smtp);
+    let drawn = placed(&map);
+    let hidden = name("template-folder:app/views/mailer");
+    assert!(drawn.boxes.iter().all(|item| item.part != hidden));
+    let mut lines = drawn.lines.iter().filter(|line| {
+        line.from == name("ruby-folder:app/mailers")
+            && line.word.as_ref().map(|word| word.text.as_str()) == Some("sends e-mails")
+    });
+    let line = lines.next().expect("the line of the e-mails");
+    assert_eq!(line.to, name("template-folder:app/views"));
+    assert!(!line.quiet && lines.next().is_none());
+}
+
 #[test]
 fn the_page_starts_in_the_only_app_that_answers_in_the_root_folder() {
     let mut core = core(rails(1), &[]);

@@ -76,11 +76,13 @@ for (const ground of ['ink', 'paper']) {
         }
       }
     }
-    // On an outside box the chip shows whole, also after a long word.
+    // On an outside box the chip shows whole, also after a long word; a job
+    // has none (D890).
     await goTo(page, canonical({ open: 'ruby-folder:shop/app/models' }, data.homeOpen));
     const cut = await page.locator('#map .box.outside').evaluateAll((all) => all.filter((item) => {
-      const chip = item.querySelector('.outside-word').getBoundingClientRect();
-      return chip.right > item.querySelector('.l2').getBoundingClientRect().right + 0.5;
+      const chip = item.querySelector('.outside-word');
+      if (item.classList.contains('job')) return chip !== null;
+      return chip.getBoundingClientRect().right > item.querySelector('.l2').getBoundingClientRect().right + 0.5;
     }).length);
     expect(cut).toBe(0);
     problems.push(...await watched.all());

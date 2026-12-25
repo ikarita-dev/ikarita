@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:58:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:00:14+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -41,7 +41,10 @@ chooses the database leaves after the other rows.
 
 **The pages of a request come first** (D882). In the folder of the views, the
 folders that an action shows stay before the layouts, the shared pieces and
-the text of the e-mails. This holds for each framework.
+the text of the e-mails. This holds for each framework. When the folder of the
+text of the e-mails has no box and no line to a mail service shows, the line
+`sends e-mails` goes to the folder of the views: data that leaves the app always
+shows.
 
 **A word is near no other line** (33b). When it can, the word of a line keeps
 two steps of the grid from each other line, then one step, then none.
@@ -172,4 +175,4 @@ it is a view of the database.
 
 # The decisions
 
-D881 to D889, in [the decisions](/decisions.md).
+D881 to D890, in [the decisions](/decisions.md).

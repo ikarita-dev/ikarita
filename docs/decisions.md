@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:58:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:00:14+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -748,6 +748,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D887 | 2026-12-25 | **The first picture is the only App that answers requests, when it is in the root folder**, also with other Apps in the repository (33f, 07b). I6 has this rule for Rust; now it is the same for each framework. Proposed by the lead; the owner has not confirmed it. |
 | D888 | 2026-12-25 | **Rails comes before Next.js on the home page** (I9): first the path of a request for Rails, then a new example on the home page (`ruby-rails-workshop`), then Next.js. Confirmed by the owner on 2026-12-25. |
 | D889 | 2026-12-25 | **The general entry of D782 names Rails too**: `the path of a request in an app of a framework other than CakePHP, Laravel and Rails`. Proposed by the lead; the owner has not confirmed it. |
+| D890 | 2026-12-25 | **The box of a job has no chip `outside`** (12b, D95), in each language. Its schedule or its code is in the repository, so a person read the word wrong. Each kind with the role `job` comes from a file of the repository. An outside service and a web address keep the chip. The legend does not change: it explains a related part outside the picture. Decided by the lead; the owner has not confirmed it. |
 
 # Notes
 

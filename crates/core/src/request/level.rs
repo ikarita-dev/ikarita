@@ -101,8 +101,8 @@ pub(crate) fn with_request(
     best
 }
 
-/// The parts that call an outside service with a name: a web address says
-/// less than a folder of the App.
+/// The parts that call an outside service with a name, or that send e-mails:
+/// a web address says less than a folder of the App.
 fn callers(map: &Map) -> HashSet<&StableName> {
     let is_service = |name: &StableName| {
         let found = map.parts.binary_search_by(|part| part.name.cmp(name));
@@ -111,7 +111,14 @@ fn callers(map: &Map) -> HashSet<&StableName> {
             part.role == Role::Outside && part.kind.as_str() != addresses::KIND
         })
     };
-    let calls = map.relations.iter().filter(|r| is_service(&r.to));
+    let sends = |relation: &Relation| {
+        let mut found = relation.found.iter();
+        found.any(|found| found.fact == FactKind::SendsMail)
+    };
+    let calls = map
+        .relations
+        .iter()
+        .filter(|r| is_service(&r.to) || sends(r));
     calls.map(|relation| &relation.from).collect()
 }
 

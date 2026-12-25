@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:00:14+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -206,7 +206,8 @@ outside the open part (D95). Its box is 172 × 54 points, filled
 of 11 px at the top (13 px for a data store), 10 px at the sides and 6 px
 at the bottom (with the word `description not updated`: see
 [The views](/spec/12c-page-views.md)), and two lines only: line 1 with the kind word and the chip
-`outside` (a 1 px dashed border `--faint`, `--quiet`, weight 500; no
+`outside`, which a job does not have, because its schedule or its code is in
+the repository (D890) (a 1 px dashed border `--faint`, `--quiet`, weight 500; no
 output chip; a kind word that is too long for its room is cut with `…`, so the
 chip shows whole: the room is 91 px, 67 px for a job and 60 px for an
 outside service, and a character of the monospace font is 6.2 px; each

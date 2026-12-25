@@ -65,14 +65,15 @@ function boxFacts(part, width, lines, readers) {
   return facts.flatMap(([word, value], index) => [index > 0 ? ' · ' : '', `${word} `, element('code', null, value)]);
 }
 
-// The kind word, then the label with the chip `outside`. The box is wide
+// The kind word, then the label with the chip `outside`, but for a job: its
+// schedule is in the repository (D890). The box is wide
 // enough for both lines (D435).
 function outsideText(part) {
   return [
     element('div', 'l1', [markWord('mark-word'), kindNodes(part)]),
     element('div', 'l2', [
       element('span', 'label', part.label),
-      element('span', 'chip outside-word', 'outside'),
+      part.role !== 'job' && element('span', 'chip outside-word', 'outside'),
     ]),
     part.line && element('div', 'fact-line', part.line),
     markWord('stale-word'),
