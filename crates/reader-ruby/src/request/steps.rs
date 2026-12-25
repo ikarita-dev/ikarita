@@ -49,6 +49,14 @@ impl Steps {
             *known |= sure;
         }
     }
+
+    /// True when a step starts at this stop. The steps are in the order of
+    /// their starts, and no stop is before the one with no text.
+    fn starts_at(&self, from: &Stop) -> bool {
+        let first = (from.clone(), Stop::file(""));
+        let mut after = self.0.range(first..);
+        after.next().is_some_and(|((own, _), _)| own == from)
+    }
 }
 
 /// The views of each Rails app: their Ruby code is read too.
@@ -125,7 +133,7 @@ fn steps(
             let action = answer.action.as_deref().unwrap_or_default();
             // A view with no method is an action too.
             let from = Stop::member(&answer.file, action);
-            let has_view = || steps.0.keys().any(|(own, _)| *own == from);
+            let has_view = || steps.starts_at(&from);
             if classes.has_action(&answer.file, action) || has_view() {
                 own.push(answer);
             } else {
