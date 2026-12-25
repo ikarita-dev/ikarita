@@ -56,17 +56,6 @@ pub(super) struct Classes<'f> {
     lines: RefCell<HashMap<&'f str, std::rc::Rc<Vec<&'f str>>>>,
 }
 
-/// The names around a declaration, the nearest first.
-fn around(name: &str) -> Vec<String> {
-    let mut found = Vec::new();
-    let mut outer = name;
-    while let Some((up, _)) = outer.rsplit_once("::") {
-        found.push(up.to_owned());
-        outer = up;
-    }
-    found
-}
-
 impl<'f> Classes<'f> {
     pub(super) fn new(context: &Context<'f>, at: usize) -> Self {
         let mut index = context.indexes[at].clone();
@@ -112,7 +101,7 @@ impl<'f> Classes<'f> {
                 let mut of_gem = false;
                 for decl in &file.decls {
                     let above = decl.superclass.as_ref();
-                    let found = above.and_then(|above| index.resolve(above, &around(&decl.name)));
+                    let found = above.and_then(|above| index.above(&decl.name, above));
                     let is_rails = |name: &String| name.contains("ActionController::");
                     of_gem |= found.is_none() && above.is_some_and(|own| !is_rails(own));
                     bases.extend(found.and_then(|path| paths.get(path)));

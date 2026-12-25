@@ -145,13 +145,7 @@ pub(super) fn levels<'f>(
         else {
             break;
         };
-        let mut nesting = Vec::new();
-        let mut outer = decl.name.as_str();
-        while let Some((up, _)) = outer.rsplit_once("::") {
-            nesting.push(up.to_owned());
-            outer = up;
-        }
-        match index.resolve(above, &nesting) {
+        match index.above(&decl.name, above) {
             Some(up) => up.clone_into(&mut own),
             None => {
                 let name = above.trim_start_matches("::").strip_suffix("Controller");

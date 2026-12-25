@@ -189,6 +189,20 @@ impl Index {
             .find_map(|full| self.owner(&full))
     }
 
+    /// The file of the class above a class. `class Api::Rooms < Rooms` has
+    /// `Rooms` above it, not itself.
+    pub(crate) fn above(&self, class: &str, superclass: &str) -> Option<&str> {
+        let mut nesting = Vec::new();
+        let mut outer = class;
+        while let Some((up, _)) = outer.rsplit_once("::") {
+            if format!("{up}::{superclass}") != class {
+                nesting.push(up.to_owned());
+            }
+            outer = up;
+        }
+        self.resolve(superclass, &nesting)
+    }
+
     /// The file of a reference in a file, with its nesting (the full
     /// names around it, innermost first), or `None` (27c, "The
     /// resolution").
