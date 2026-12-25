@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:45:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -775,6 +775,12 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D898 | 2026-12-26 | **The picture of a request has a box for each outside service, database and store of the App** (33f; it adds to D886). A service with only a package had no box in a Rails, a CakePHP or a Laravel app, and the picture did not say it. Now it has a box with no line and the words `package in Gemfile`. In Rails, a way to sign in with OmniAuth and the store of the files of production are a use of their gem, with a line from the settings. Asked by the lead; the owner has not confirmed it. |
 | D899 | 2026-12-26 | **A library, and an App that another App has as a package, do not stop the first picture** (33f, 07b; it corrects D887). A Rails app that mounts its own engine opened at the level of the repository, because the engine has routes too. Asked by the lead; the owner has not confirmed it. |
 | D924 | 2026-12-25 | **Only a file that changed counts for the addresses to check of a change** (33a, 33e; it corrects D786). The place of a part can be a file that did not change: the place of a Go package is one of its files, so a change of `db.go` also named the addresses of `tools.sql.go`. The list `Parts` has the sign of each changed file, and the view takes only these files. Proposed by the lead; the owner has not confirmed it. |
+| D950 | 2026-12-26 | **The addresses to check for Rails** (33h; it uses D835 and D871). A changed model, view, helper, service, job, e-mail or script names the routes that can use it. The word `approximate` is there when only a name suggests the class, or when more than one class can have the method. A name that suggests no model gives no address. One sentence says what the list can miss: a gem, and an object that the code does not name. Proposed by the lead; the owner has not confirmed it. |
+| D951 | 2026-12-26 | **An App has one picture, and a stop of the tool always has a message** (10d, 33h). An App with the picture of a request gets no second picture of its flow: two of them stopped the tool. The tool hid the text of each defect and gave a message only for a defect of a reader. Now each defect gives the error `internal` with its place, also as JSON, and a hook of git shows it as a warning. Asked by the lead; the owner has not confirmed it. |
+| D952 | 2026-12-26 | **The code that starts an app or an engine gives no address** (33h). Each route needs the body of `Rails::Engine`, `Rails::Railtie` and `Rails::Application`, so the list would have all addresses and help nobody. When the code of a route also reaches the file, the route stays. Asked by the lead; the owner has not confirmed it. |
+| D953 | 2026-12-26 | **`with_options` in the routes gives its options to the calls in its block** (27e; it corrects D415). The published versions left them out: they named routes that the app does not have, and missed the ones of `concerns:`. `only:` and `except:` of `scope` and `namespace` count too. Asked by the lead; the owner has not confirmed it. |
+| D954 | 2026-12-26 | **A file `test_<x>.rb` in `app/` of a Rails app is code** (27b). Rails loads each file of `app/`, for example `test_notifications_controller.rb`. The map left it out as a test, with its routes. Proposed by the lead; the owner has not confirmed it. |
+| D955 | 2026-12-26 | **A callback of a model has only the addresses that cause its event** (33h): a check, a save, a creation, a change, a delete or a touch. `save(validate: false)` runs no check, and a `save` in `unless new_record?` creates nothing. A validator has the addresses that check a record, not each address that uses the model. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

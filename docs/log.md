@@ -2,6 +2,9 @@
 
 ## 2026-12-26
 
+- The addresses to check for Rails (I9, [33h](/spec/33h-request-map-rails-addresses.md), D950, D952, D955) are built on the branch `feat/rails-addresses`; the version is not raised and nothing is published. A changed model, view, helper, service, job, e-mail or script of a Rails app names the routes that can use it. The lists of five public apps were compared with the code in a random sample of 120 pairs.
+- A repair of the published versions: the Ruby reader left out `with_options` in `config/routes.rb` (27e, D953), so the map named routes that the app does not have and missed others. In a public app with 754 routes, 43 wrong ones are gone and 17 are new. A controller with a name such as `test_notifications_controller.rb` was left out as a test, with its routes; now it is on the map (27b, D954).
+- A repair of the published versions: the tool could stop with no message (10d, D951). It hid the text of each defect and showed it only for a reader. Now each defect has the error `internal` with its place, and a hook of git shows it as a warning. An engine that got two pictures for one App found this fault.
 - The picture of a request has a box for each outside service, database and store of the App, also when only a package names it (33f, D898), and the page opens at the only App that answers when this App mounts its own engine (D899). The lead opened a private Rails app and found both. OmniAuth and Active Storage are read now, by their names only. The new examples are `ruby-rails-services` and `ruby-rails-mounts`. It is on `release/0.1.0-alpha.31`; nothing is published.
 
 ## 2026-12-25

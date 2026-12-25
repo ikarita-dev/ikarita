@@ -61,7 +61,7 @@ What each app has now:
 | | CakePHP, Laravel | Ruby on Rails | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |
 | --- | --- | --- | --- | --- | --- |
 | The path of a request | yes | yes | yes | yes | no: a box for each top folder |
-| Addresses to check | yes | not yet | yes | yes | no |
+| Addresses to check | yes | yes | yes | yes | no |
 | Follow one address | yes | not yet | not yet | not yet | no |
 
 **Another framework** is, for example, Symfony, Django, FastAPI, Flask, Next.js,
@@ -681,11 +681,13 @@ The way of one address is only for CakePHP and Laravel. It does not have:
   reaches;
 - the queries that the page itself starts.
 
-"Addresses to check" is for the same apps as the path of a request, but not for
-Rails yet. The list does not have an address that uses the file only through:
+"Addresses to check" is for the same apps as the path of a request. The list does
+not have an address that uses the file only through:
 
 - in CakePHP and Laravel, an association or a relation of another table or model,
   a facade, an event, a queue, or a name that the code makes when it runs;
+- in Rails, a gem, an object that the code does not name, or the code that starts
+  the app or an engine;
 - in Rust, a layer, a job, a function that a template calls or a trait of a
   library;
 - in Go, the middleware of a router, an interface of a library, a function that a
