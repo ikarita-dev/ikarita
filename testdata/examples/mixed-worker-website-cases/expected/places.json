@@ -235,13 +235,13 @@
     },
     {
       "open": "crate:css-worker",
-      "width": 605,
+      "width": 608,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 46.2,
         "y": 134,
-        "width": 528.4,
+        "width": 531.4,
         "height": 192,
         "heightNow": 192
       },
@@ -286,12 +286,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 159,
         "boxes": [
           [
             "css/src",
             394.6,
-            182
+            182,
+            "part of the crate"
           ]
         ]
       }

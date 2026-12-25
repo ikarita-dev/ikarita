@@ -18,7 +18,7 @@ test('which URLs does a change of this file reach?', async ({ page }) => {
   // Two files have the name `pages`, and the path says which one.
   await expect(section(page).locator('.owner-path')).toHaveText(['src/books/pages.rs', 'src/loans/pages.rs']);
   await expect(section(page).locator('.route-hint')).toHaveText('Each of these routes can use this file. "Can" means: the code of the route can reach it. A request does not always do it.');
-  await expect(section(page).locator('.not-in-list')).toContainText('only through a layer, a job, a function that a template calls or a trait of a library');
+  await expect(section(page).locator('.not-in-list')).toHaveText('This list can miss an address. The map does not follow a layer, a job, a function that a template calls or a trait of a library.');
   // A route can show more than one template, so the list has no page and no dash.
   await expect(section(page).locator('.route-page')).toHaveCount(0);
   await expect(count(page, 'module:library-desk::clock')).toHaveText('3 of 13 routes');

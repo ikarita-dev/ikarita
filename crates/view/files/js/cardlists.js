@@ -101,14 +101,25 @@ function entrySection(part, world) {
   }
   if (items.length === 0) return null;
   const badges = new Map(INTERFACE_BADGES);
-  const rows = items.sort(itemOrder).map(({ item, owner, page, change }) => element('li', 'entry', [
+  // A click on an address follows it (35a), when the map can.
+  const numberOf = (item) => [world.reach.numbers.get(item)].find((number) => world.ways.routes.has(number));
+  const row = ({ item, owner, page, change }) => element('li', 'entry', [
     element('div', 'entry-head', [
       element('span', 'badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
-      element('span', 'entry-label', breakable(item.label)),
-      owner !== part && [' · ', partLink(owner, 'owner', world.go)],
+      numberOf(item) === undefined ? element('span', 'entry-label', breakable(item.label))
+        : actionButton('entry-label part-link', breakable(item.label), (event) => world.follow(numberOf(item), event.detail === 0), { title: 'Follow this address' }),
       change && element('span', `item-chip m-${change}`, change),
     ]),
-    element('div', 'entry-place', placeNode(world.links, item.place, change === 'removed')),
-  ]));
-  return section('entries', 'Entry points and pages', items.length, longList('entry-list', rows));
+    element('div', 'entry-place', [owner !== part && element('div', null, partLink(owner, 'owner', world.go)), placeNode(world.links, item.place, change === 'removed')]),
+  ]);
+  const list = (some) => longList('entry-list', some.map(row));
+  items.sort(itemOrder);
+  const title = 'Entry points and pages';
+  // The App, and each list that hides an address behind `and N more`.
+  return (part.role === 'app' || items.length > 30) && items.some(({ item }) => numberOf(item) !== undefined)
+    ? findSection('entries', title, null, (finds) => {
+      const found = items.filter(({ item }) => finds(item.label.replace(/^\S+ /, '')));
+      return [found.length, list(found)];
+    }, 'button.entry-label')
+    : section('entries', title, items.length, list(items));
 }

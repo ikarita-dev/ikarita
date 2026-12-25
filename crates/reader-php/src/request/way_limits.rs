@@ -1,5 +1,7 @@
 //! What the way of an address of a CakePHP or Laravel app does not follow (35a): the card of each address says it, also when the map found no gap.
 
+use ikarita_model::WayLimits;
+
 const LIMITS: [&str; 8] = [
     "the code before each address: sign-in, permissions, middleware",
     "events and jobs that this code starts",
@@ -11,6 +13,9 @@ const LIMITS: [&str; 8] = [
     "a service that a package calls: its card names the files",
 ];
 
-pub(crate) fn way_limits() -> Vec<String> {
-    LIMITS.into_iter().map(str::to_owned).collect()
+pub(crate) fn way_limits() -> WayLimits {
+    WayLimits {
+        left_out: LIMITS.into_iter().map(str::to_owned).collect(),
+        builders: Vec::new(),
+    }
 }

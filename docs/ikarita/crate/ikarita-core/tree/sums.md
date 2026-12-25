@@ -18,7 +18,7 @@ The description file:
 
 > Counts the reasons of the files of a folder and gives the reason of the folder, for example CI for .github/ with a workflow.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d. The code changed after this text.
 
 The doc comment:
 

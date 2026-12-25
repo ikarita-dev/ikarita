@@ -32,14 +32,14 @@ None.
 - [module `ikarita-reader-go::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/address.rs:14`](../../../../crates/reader-go/src/address.rs#L14)
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/address.rs:15`](../../../../crates/reader-go/src/address.rs#L15)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-go::folders`](folders.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/folders/path.rs:9`](../../../../crates/reader-go/src/folders/path.rs#L9)
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/parse.rs:7`](../../../../crates/reader-go/src/parse.rs#L7)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

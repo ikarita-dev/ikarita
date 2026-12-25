@@ -25,7 +25,7 @@ function element(tag, className, content, attributes) {
 
 // A path or a route that breaks only after a `/` (D444).
 function breakable(text, after = /(?<=\/)/) {
-  return text.split(after).map((piece) => [piece, element('wbr')]);
+  return text.split(after).map((piece, at) => [at > 0 && element('wbr'), piece]);
 }
 
 function svgElement(tag, attributes, content) {

@@ -18,6 +18,7 @@ function readReach(data, parts, { paths, nodes }) {
     routes, files, signs,
     // The apps whose routes "can" reach a file (33c, D835).
     can: new Set(data.canReach || []),
+    numbers: new Map(routes.map(({ item, number }) => [item, number])),
     apps: new Map(),
     totals: new Map(),
     notFollowed: data.notFollowed || [],

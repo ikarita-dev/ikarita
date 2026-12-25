@@ -2,13 +2,16 @@
 
 use std::collections::{HashMap, HashSet};
 
-use ikarita_model::repo_path::{at_or_below, below};
-use ikarita_model::{FolderCall, FolderFacts, FolderUse, folder_facts, not_fixed};
+use ikarita_model::repo_path::{at_or_below, below, join};
+use ikarita_model::{
+    FolderCall, FolderFacts, FolderUse, HOLE, NotLookedFor, folder_facts, not_fixed,
+};
 
 use super::embed::{Flow, Sink, SinkUse, Under};
 use crate::modules::Module;
 use crate::package::ReadPackage;
 use crate::paths::folder_of;
+use crate::request::open_texts;
 
 /// The most names between a use and its variable.
 const STEPS: usize = 6;
@@ -91,6 +94,27 @@ fn served<'p>(pattern: &'p str, under: &'p Under) -> Option<(&'p str, Option<&'p
     at_or_below(root, pattern).then(|| (pattern, Some(below(root, pattern))))
 }
 
+/// The path of a served folder, from the text of the code with its holes
+/// (33e, D869). The start can be a setting of the running program, as in
+/// `filepath.Join(cfg.StaticParent, "static")`: the usual value is the folder
+/// where the program starts, so the rest counts only when the repository has
+/// this folder.
+fn fixed_end<'t>(text: &'t str, starts: &[String], files: &[String]) -> Option<&'t str> {
+    let Some(rest) = text.strip_prefix(HOLE) else {
+        return (!text.contains(HOLE)).then_some(text);
+    };
+    let rest = rest.strip_prefix('/')?.trim_end_matches('/');
+    let is_here = |start: &String| {
+        let below = join(start, rest).map(|folder| format!("{folder}/"));
+        below.is_some_and(|below| {
+            let at = files.partition_point(|file| **file < *below);
+            files.get(at).is_some_and(|file| file.starts_with(&below))
+        })
+    };
+    let is_fixed = !rest.is_empty() && !rest.contains(HOLE);
+    (is_fixed && starts.iter().any(is_here)).then_some(rest)
+}
+
 /// The facts of the folders of all the packages. `owners` gives the module
 /// of each package.
 pub(crate) fn folder_calls(
@@ -108,8 +132,9 @@ pub(crate) fn folder_calls(
             }
         }
     }
+    let texts = open_texts(packages);
     let mut calls = Vec::new();
-    let mut entries = Vec::new();
+    let mut entries: Vec<NotLookedFor> = Vec::new();
     for (at, (package, owner)) in packages.iter().zip(owners).enumerate() {
         let folder = package.part.folder.as_ref().map_or(".", |f| f.as_str());
         let module = modules.get(*owner).map_or(".", |m| m.folder.as_str());
@@ -128,12 +153,18 @@ pub(crate) fn folder_calls(
                 let used = path.used.clone();
                 calls.push(call(path.line, starts, &path.path, path.open, used));
             }
-            let dynamic = [
-                (false, go.folders.read_dynamic),
-                (true, go.folders.serve_dynamic),
-            ];
-            for (serves, at) in dynamic {
-                entries.extend(at.map(|line| not_fixed(serves, file, line)));
+            let read = go.folders.read_dynamic;
+            entries.extend(read.map(|line| not_fixed(false, file, line)));
+            for open in &go.folders.serve_open {
+                let starts = [module, folder, "."].map(str::to_owned).to_vec();
+                let text = texts.get(&(file.as_str(), open.line));
+                match text.and_then(|text| fixed_end(text, &starts, files)) {
+                    Some(path) => {
+                        let used = FolderUse::Serve(open.at.clone());
+                        calls.push(call(open.line, starts, path, false, used));
+                    }
+                    None => entries.push(not_fixed(true, file, open.line)),
+                }
             }
             let beside = || vec![folder_of(file).to_owned()];
             for (index, embed) in go.folders.embeds.iter().enumerate() {
@@ -164,6 +195,10 @@ pub(crate) fn folder_calls(
         }
     }
     let mut facts = folder_facts(files, &calls);
+    // One entry for a file, at its first line.
+    entries.sort_by(|a, b| (&a.text, &a.place).cmp(&(&b.text, &b.place)));
+    let of = |entry: &NotLookedFor| entry.place.as_ref().map(|place| place.path.clone());
+    entries.dedup_by(|a, b| a.text == b.text && of(a) == of(b));
     facts.entries.extend(entries);
     facts
 }

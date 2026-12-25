@@ -187,6 +187,8 @@ impl<'a> Maker<'a> {
             facts,
             flow: Some(FlowPicture {
                 source: flow.source.clone(),
+                name: flow.name.clone(),
+                held: flow.held.clone(),
                 files: flow.files,
                 boxes,
                 pages,

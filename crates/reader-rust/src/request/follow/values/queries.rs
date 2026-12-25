@@ -5,10 +5,11 @@
 use std::collections::BTreeSet;
 
 use ikarita_model::Place;
+use ikarita_model::sql::is_sql;
 
 use super::run::Run;
 use crate::request::follow::names::{Def, Space};
-use crate::request::outline::{At, Names, Step, TextPart, TypeText, is_sql};
+use crate::request::outline::{At, Names, Step, TextPart, TypeText};
 use crate::request::words::{BUILDERS, ENTITY_CALLS, QUERY_CALLS, SQL_LIBRARIES};
 
 /// How many steps a text can pass.

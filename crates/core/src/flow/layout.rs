@@ -32,6 +32,8 @@ pub(super) const HIGHEST: i32 = 640;
 const NAME: i32 = 84;
 const SMALL_NAME: i32 = 76;
 pub(super) const TEXT: i32 = 66;
+/// A line of facts.
+const LINE: i32 = 68;
 const WIDEST: i32 = 312;
 
 /// One box of `src/`, with the lines that it has room for.
@@ -119,7 +121,8 @@ fn width(items: &[&FlowBox], least: i32) -> i32 {
     let need = |item: &&FlowBox| {
         let small =
             22 + 21 + 14 + text_width(&item.name, SMALL_NAME) + text_width(&item.small, TEXT);
-        let large = 22 + text_width(&item.name, NAME);
+        let lines = item.lines.iter().map(|line| text_width(line, LINE));
+        let large = 22 + text_width(&item.name, NAME).max(lines.max().unwrap_or(0));
         if item.column == Column::Helper {
             small
         } else {
@@ -171,6 +174,10 @@ impl<'a> Layout<'a> {
             layout.columns.last().map_or(0, |last| last.right) + LAST_GAP - source.x;
         let mut right = layout.source.right();
         let mut low = source.y;
+        // The pages and the static folders have one width: no name is cut.
+        let names = flow.browsers.iter();
+        let names = names.map(|own| 22 + text_width(&own.name, NAME)).max();
+        let least = on_grid(names.unwrap_or(0)).clamp(192, WIDEST);
         if let Some(pages) = &flow.pages {
             let wide = |name: &str, note: &str| {
                 22 + 21 + 14 + text_width(name, 70) + text_width(note, TEXT)
@@ -179,12 +186,14 @@ impl<'a> Layout<'a> {
                 .rows
                 .iter()
                 .map(|row| wide(&row.name, row.note.as_deref().unwrap_or("")));
+            let name = 22 + 21 + 14 + text_width(&pages.name, NAME);
+            let widths = widths.chain([name]);
             let rows =
                 i32::try_from(pages.rows.len()).unwrap_or(0) + i32::from(flow.more.count > 0);
             let rect = Rect {
                 x: layout.source.right() + PAGES_GAP,
                 y: source.y,
-                width: on_grid(widths.max().unwrap_or(0)).clamp(192, WIDEST),
+                width: on_grid(widths.max().unwrap_or(0)).clamp(least, WIDEST),
                 height: HEAD + rows * ROW + PAD,
             };
             (right, low) = (rect.right(), rect.bottom() + 48);
@@ -197,7 +206,7 @@ impl<'a> Layout<'a> {
             let rect = Rect {
                 x: layout.source.right() + PAGES_GAP,
                 y: low,
-                width: layout.pages.map_or(192, |pages| pages.width),
+                width: layout.pages.map_or(least, |pages| pages.width),
                 height: height(browser.lines.len()),
             };
             right = right.max(rect.right());

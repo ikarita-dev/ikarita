@@ -9,12 +9,12 @@ use crate::crates::Crate;
 use crate::parts::CrateCode;
 
 /// The ways that the reader follows in no Rust app.
-const NOT_FOLLOWED: &str = "An address that uses it only through a layer, a job, a function that a template calls or a trait of a library is not in this list.";
+const NOT_FOLLOWED: &str = "This list can miss an address. The map does not follow a layer, a job, a function that a template calls or a trait of a library.";
 
 /// The libraries that make routes in a form that the reader does not read.
 const OTHER_ROUTERS: [&str; 6] = ["actix-web", "aide", "poem", "rocket", "utoipa-axum", "warp"];
 
-/// The sentence of `NOT_FOLLOWED`, with the router libraries of the crates
+/// The words of `NOT_FOLLOWED`, with the router libraries of the crates
 /// with routes: most addresses of an app can be missing for them.
 fn not_followed_text(crates: &[Crate]) -> String {
     let with_axum = crates.iter().filter(|item| item.normal.contains("axum"));
@@ -35,7 +35,7 @@ fn not_followed_text(crates: &[Crate]) -> String {
     )
 }
 
-/// The sentence for each crate that the reader follows: also a library, whose
+/// The words for each crate that the reader follows: also a library, whose
 /// code the routes of another crate reach.
 pub(super) fn not_followed(crates: &[Crate], codes: &[CrateCode]) -> Vec<NotFollowed> {
     let text = not_followed_text(crates);

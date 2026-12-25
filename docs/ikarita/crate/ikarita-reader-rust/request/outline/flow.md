@@ -25,7 +25,7 @@ None.
 - [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/flow.rs:6`](../../../../../../crates/reader-rust/src/request/outline/flow.rs#L6)
 - [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/flow.rs:7`](../../../../../../crates/reader-rust/src/request/outline/flow.rs#L7)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 

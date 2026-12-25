@@ -24,13 +24,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/follow/values/queries.rs:7`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L7)
-- [module `ikarita-reader-rust::request::follow::names`](../names.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/follow/values/queries.rs:10`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L10)
-- [module `ikarita-reader-rust::request::follow::values::run`](run.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/queries.rs:9`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L9)
-- [module `ikarita-reader-rust::request::outline`](../../outline.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/follow/values/queries.rs:11`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L11)
-- [module `ikarita-reader-rust::request::words`](../../words.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/queries.rs:12`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L12)
-
-Indirect: 1 more part, through the parts above.
+- [crate `ikarita-model`](../../../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/request/follow/values/queries.rs:7`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L7)
+- [module `ikarita-reader-rust::request::follow::names`](../names.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/follow/values/queries.rs:11`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L11)
+- [module `ikarita-reader-rust::request::follow::values::run`](run.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/queries.rs:10`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L10)
+- [module `ikarita-reader-rust::request::outline`](../../outline.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/follow/values/queries.rs:12`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L12)
+- [module `ikarita-reader-rust::request::words`](../../words.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/queries.rs:13`](../../../../../../../crates/reader-rust/src/request/follow/values/queries.rs#L13)
 
 ## Used by
 

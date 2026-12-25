@@ -51,7 +51,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`.env.example:1`](../../.env.example#L1)
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Axum
+- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - views with a name that is not a fixed text
   - [`app/Http/Controllers/CakeController.php:42`](../../app/Http/Controllers/CakeController.php#L42)
 

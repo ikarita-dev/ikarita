@@ -5,11 +5,13 @@
 mod around;
 mod asks;
 mod boxes;
+mod browser;
 mod ends;
 mod facts;
 mod layout;
 mod level;
 mod lines;
+mod module;
 mod more;
 mod outside;
 mod pages;
@@ -101,7 +103,14 @@ pub struct Flow {
     pub app: StableName,
     /// The path of `src/` from the root, and the number of its files.
     pub source: String,
+    /// The name of its frame: `src/`, or `Go packages` for a module whose
+    /// code is in several folders.
+    pub name: String,
     pub files: usize,
+    /// The folders at the top of a module that the picture shows.
+    pub(crate) held: BTreeSet<String>,
+    /// The part of the folder of a module, whose files are in several boxes.
+    pub(crate) split: Option<StableName>,
     pub boxes: Vec<FlowBox>,
     /// The boxes of the parts below each box, and of the files of the App.
     pub(crate) homes: BTreeMap<StableName, StableName>,
@@ -123,7 +132,9 @@ pub struct Flow {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct FlowPicture {
     pub source: String,
+    pub name: String,
     pub files: usize,
+    pub(crate) held: BTreeSet<String>,
     pub boxes: Vec<FlowBox>,
     pub pages: Option<Pages>,
     /// How many rows of the pages the picture does not draw.
@@ -148,16 +159,24 @@ pub(crate) fn folder_box(path: &str) -> StableName {
 }
 
 impl FlowPicture {
+    /// True when the frame is not one folder: the code of a module (33e).
+    pub(crate) fn is_module(&self) -> bool {
+        !self.name.ends_with('/')
+    }
+
     /// The quiet boxes: not the folders that are open, and with the words of
     /// the ones that a request reaches (33c). `home` is the folder of the App.
     pub(crate) fn name_tops(&self, home: &str, quiet: &mut Vec<TopFolder>) {
         let pages = self.pages.as_ref().map(|pages| pages.path.as_str());
+        // The frame of a module is no folder at the top.
+        let source = (!self.is_module()).then_some(self.source.as_str());
         let browsers = self.browsers.iter().map(|own| own.path.as_str());
-        let open: Vec<&str> = std::iter::once(self.source.as_str())
-            .chain(pages)
-            .chain(browsers)
-            .collect();
+        let open: Vec<&str> = source.into_iter().chain(pages).chain(browsers).collect();
         quiet.retain(|folder| {
+            let top = source::inside(home, &folder.path).and_then(|own| own.split('/').next());
+            if top.is_some_and(|top| self.held.contains(top)) {
+                return false;
+            }
             let is_open =
                 |path: &str| folder.path == path || folder.path.starts_with(&format!("{path}/"));
             !open.iter().copied().any(is_open)

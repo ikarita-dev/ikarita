@@ -1,4 +1,5 @@
-// The repositories of the picture of a request in a Rust app (33c):
+// The repositories of the picture of a request in a Rust app (33c) and in a
+// Go app (33e):
 //
 // - `desk`: the library with a folder for each feature, with 14 more small
 //   files, so that `+N more` hides some helpers. `clock.rs` uses each
@@ -8,6 +9,7 @@
 //   row that is hidden at rest, a route file and the library crate. It has a
 //   second file `pages.rs`, and a second app with the same root folder.
 // - `board`: the app that holds its scripts in the program and sends e-mails.
+// - `stock`: the Go module with an app for each of the five libraries.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -41,10 +43,12 @@ function rustPages(scratch, out) {
   for (const file of ['src/session.rs', 'crates/ledger/src/change.rs']) fs.appendFileSync(path.join(check.root, file), '\nconst MORE: u8 = 1;\n');
   check.commitAll();
   const board = ScratchRepo.ofExample(scratch, 'board', 'rust-request-embedded', 'board');
-  const pages = { desk: out(scratch, 'desk.html'), check: out(scratch, 'check.html'), board: out(scratch, 'board.html') };
+  const stock = ScratchRepo.ofExample(scratch, 'stock', 'go-request-workshop', 'stock');
+  const pages = { desk: out(scratch, 'desk.html'), check: out(scratch, 'check.html'), board: out(scratch, 'board.html'), stock: out(scratch, 'stock.html') };
   desk.run(['open', '--out', pages.desk, '--since', 'HEAD~1']);
   check.run(['open', '--out', pages.check, '--since', 'HEAD~1']);
   board.run(['open', '--out', pages.board]);
+  stock.run(['open', '--out', pages.stock]);
   return pages;
 }
 

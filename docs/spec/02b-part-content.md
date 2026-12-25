@@ -274,7 +274,7 @@ The general entries of v0 are always present. No reader gives them:
 | `tests, examples, benchmarks and build scripts` | D35 |
 | `a static folder that a configuration of the framework moves` | D509 |
 | `pages that show a content folder through more than 6 steps, or with no line of the map` | D509 |
-| `the path of a request in an app of a framework other than CakePHP, Laravel and Axum` | D782 |
+| `the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux` | D782 |
 
 Each reader adds its own entries (see the reader files). The core adds
 the entry `binding names with no data store in a Wrangler file`, with the

@@ -1,0 +1,1004 @@
+{
+  "format": 9,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
+      "label": "example.com/workshop",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/migrations/001_tools.sql",
+        "db/migrations/002_visits.sql",
+        "go.mod",
+        "web/templates/head.html",
+        "web/templates/missing.html",
+        "web/templates/tools.html"
+      ]
+    },
+    {
+      "name": "go-package:cmd/board",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "cmd/board",
+      "parent": "go-module:.",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The board shows the news of the workshop on two old servers.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The board shows the news of the workshop on two old servers.",
+          "place": {
+            "path": "cmd/board/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "echo",
+        "gorilla/mux"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/news",
+          "pattern": "gorilla-mux-route",
+          "place": {
+            "path": "cmd/board/main.go",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /board/today",
+          "pattern": "echo-route",
+          "place": {
+            "path": "cmd/board/main.go",
+            "line": 22
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "HEAD /api/news",
+          "pattern": "gorilla-mux-route",
+          "place": {
+            "path": "cmd/board/main.go",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /api/news/{id}",
+          "pattern": "gorilla-mux-route",
+          "place": {
+            "path": "cmd/board/main.go",
+            "line": 17
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "cmd/board/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cmd/board/main.go"
+      ]
+    },
+    {
+      "name": "go-package:cmd/desk",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "cmd/desk",
+      "parent": "go-module:.",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The desk is the website of the workshop.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The desk is the website of the workshop.",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "chi"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /static/*",
+          "pattern": "chi-route",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 44
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "chi-route",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 34
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /admin",
+          "pattern": "chi-route",
+          "place": {
+            "path": "cmd/desk/admin.go",
+            "line": 20
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /admin/export/{table}",
+          "pattern": "chi-route",
+          "place": {
+            "path": "cmd/desk/admin.go",
+            "line": 21
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /loans/members/{id}",
+          "pattern": "chi-route",
+          "place": {
+            "path": "cmd/desk/tools.go",
+            "line": 47
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /tools",
+          "pattern": "chi-route",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 37
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /loans",
+          "pattern": "chi-route",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 40
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /tools/{id}",
+          "pattern": "chi-route",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 38
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "cmd/desk/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cmd/desk/admin.go",
+        "cmd/desk/main.go",
+        "cmd/desk/tools.go"
+      ]
+    },
+    {
+      "name": "go-package:cmd/kiosk",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "cmd/kiosk",
+      "parent": "go-module:.",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The kiosk takes the bookings of the workshop.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The kiosk takes the bookings of the workshop.",
+          "place": {
+            "path": "cmd/kiosk/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "gin",
+        "gorm"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /…/kiosk/bookings/:id",
+          "pattern": "gin-route",
+          "place": {
+            "path": "cmd/kiosk/main.go",
+            "line": 31
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /…/kiosk/bookings",
+          "pattern": "gin-route",
+          "place": {
+            "path": "cmd/kiosk/main.go",
+            "line": 29
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /…/kiosk/lamps",
+          "pattern": "gin-route",
+          "place": {
+            "path": "cmd/kiosk/main.go",
+            "line": 32
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /…/kiosk/bookings",
+          "pattern": "gin-route",
+          "place": {
+            "path": "cmd/kiosk/main.go",
+            "line": 30
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "cmd/kiosk/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cmd/kiosk/main.go"
+      ]
+    },
+    {
+      "name": "go-package:cmd/status",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "cmd/status",
+      "parent": "go-module:.",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The status server says if the workshop is open.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The status server says if the workshop is open.",
+          "place": {
+            "path": "cmd/status/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /status/open",
+          "pattern": "net-http-route",
+          "place": {
+            "path": "cmd/status/main.go",
+            "line": 27
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /status/bell",
+          "pattern": "net-http-route",
+          "place": {
+            "path": "cmd/status/main.go",
+            "line": 27
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "cmd/status/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cmd/status/main.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/clock",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/clock",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package clock gives the day in the time zone of the workshop.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package clock gives the day in the time zone of the workshop.",
+          "place": {
+            "path": "internal/clock/clock.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/clock/clock.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/clock/clock.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/models",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/models",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package models has the tables of the kiosk.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package models has the tables of the kiosk.",
+          "place": {
+            "path": "internal/models/models.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "gorm"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/models/models.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/models/models.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/notify",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/notify",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package notify tells a member about a loan.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package notify tells a member about a loan.",
+          "place": {
+            "path": "internal/notify/notify.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/notify/notify.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/notify/notify.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/notify/mocknotify",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/notify/mocknotify",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package mocknotify has a sender for the tests.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package mocknotify has a sender for the tests.",
+          "place": {
+            "path": "internal/notify/mocknotify/mock.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/notify/mocknotify/mock.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/notify/mocknotify/mock.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/pages",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/pages",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package pages shows the templates of the workshop.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package pages shows the templates of the workshop.",
+          "place": {
+            "path": "internal/pages/pages.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/pages/pages.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/pages/pages.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/paths",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/paths",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package paths has the addresses that more than one page uses.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package paths has the addresses that more than one page uses.",
+          "place": {
+            "path": "internal/paths/paths.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/paths/paths.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/paths/paths.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/stock",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/stock",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package stock says which tools a member can take.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package stock says which tools a member can take.",
+          "place": {
+            "path": "internal/stock/stock.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/stock/stock.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/stock/stock.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/store",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/store",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package store reads and writes the tables of the workshop.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package store reads and writes the tables of the workshop.",
+          "place": {
+            "path": "internal/store/tools.sql.go",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/tools.sql.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/store/db.go",
+        "internal/store/tools.sql.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/views",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/views",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package views has the pages that templ makes.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package views has the pages that templ makes.",
+          "place": {
+            "path": "internal/views/member_templ.go",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/views/member_templ.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/views/frame.templ",
+        "internal/views/frame_templ.go",
+        "internal/views/member.templ",
+        "internal/views/member_templ.go"
+      ]
+    },
+    {
+      "name": "static-folder:web/static",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "static",
+      "parent": "go-module:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css, 1 .js"
+        },
+        {
+          "name": "served-at",
+          "value": "/static"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/static/workshop.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/static/workshop.css",
+        "web/static/workshop.js"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:cmd/board",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/board/main.go",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/desk",
+      "to": "go-package:internal/pages",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 11
+          },
+          "name": null
+        },
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/desk/tools.go",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/desk",
+      "to": "go-package:internal/paths",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 12
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/desk",
+      "to": "go-package:internal/stock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 13
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/desk",
+      "to": "go-package:internal/store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/desk",
+      "to": "go-package:internal/views",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/desk/tools.go",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/desk",
+      "to": "static-folder:web/static",
+      "exact": true,
+      "found": [
+        {
+          "fact": "served-folder",
+          "place": {
+            "path": "cmd/desk/main.go",
+            "line": 44
+          },
+          "name": "web/static"
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/kiosk",
+      "to": "go-package:internal/models",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/kiosk/main.go",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/status",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/status/main.go",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:cmd/status",
+      "to": "go-package:internal/notify",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/status/main.go",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/stock",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/stock/stock.go",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/stock",
+      "to": "go-package:internal/notify",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/stock/stock.go",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Gin route patterns that the map cannot read",
+      "place": {
+        "path": "cmd/kiosk/main.go",
+        "line": 24
+      }
+    },
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "Go middleware that a router runs for a group of routes",
+      "place": null
+    },
+    {
+      "text": "JavaScript and TypeScript files outside a package and a website",
+      "place": {
+        "path": "web/static/workshop.js",
+        "line": null
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "SQL with a table name that is not a fixed text",
+      "place": {
+        "path": "internal/store/db.go",
+        "line": 21
+      }
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

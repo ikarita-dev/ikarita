@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the Go reader: entry-point patterns and what it did not look for"
-description: "The three entry-point patterns of the Go reader of ikarita v0 (net/http, chi, cobra), the entries of what the Go reader did not look for, and the example repositories that the Go reader needs."
+description: "The entry-point patterns of the Go reader of ikarita (the routes of five libraries, cobra), the entries of what the Go reader did not look for, and the example repositories that the Go reader needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T08:00:56+09:00" }
 ---
 
 This file is the third of three files on the Go reader. It specifies the
@@ -25,6 +25,9 @@ Each pattern is a separate small unit in the reader, with its own example
 | --- | --- | --- | --- |
 | `net-http-route` | none: runs on each Go package | `rest` | `GET /products/{id}` |
 | `chi-route` | `github.com/go-chi/chi`, or a path that starts with it and `/` | `rest` | `POST /orders` |
+| `gin-route` | `github.com/gin-gonic/gin` | `rest` | `GET /orders/:id` |
+| `echo-route` | `github.com/labstack/echo` (or with a major version) | `rest` | `GET /orders/:id` |
+| `gorilla-mux-route` | `github.com/gorilla/mux` | `rest` | `GET /orders/{id}` |
 | `cobra-command` | `github.com/spf13/cobra` exactly (or with a major version) | `cli` | `shop import` |
 
 - The unit of a pattern is one Go package: its built files that parse
@@ -54,143 +57,17 @@ Each pattern is a separate small unit in the reader, with its own example
   example `REST GET /products`, as in
   [The Rust reader: patterns](/spec/04d-rust-patterns.md).
 
-## The receiver rule
+# The routes
 
-The `net-http-route` and `chi-route` patterns call methods on a value. The
-pattern knows that the value is a mux or a router by the text only, with
-one rule. Each pattern gives a set of **types** and a set of
-**constructors**:
+From initiative I6, the reader joins the routers of different functions and
+packages, for five libraries. The rules, the calls and the limits are in
+[33e](/spec/33e-request-map-go.md) (D862). Each route is an entry point of
+the Go package that writes it, with the place of its pattern:
 
-| Pattern | Types | Constructors |
-| --- | --- | --- |
-| `net-http-route` | `http.ServeMux` | `http.NewServeMux` |
-| `chi-route` | `chi.Router`, `chi.Mux` | `chi.NewRouter`, `chi.NewMux` |
-
-1. A **known name** is each name in the unit that:
-   - is declared with a type of the set, or a pointer `*` to it: a
-     parameter, a named result, a `var` name or a struct field;
-   - is on the left side of `:=`, `=` or `var … =`, where the value at the
-     same position is a call of a constructor, `&T{…}` or `new(T)` for a
-     type T of the set, or a call `f(…)` of a function of the unit whose
-     first result type is a type of the set (or a pointer to it).
-2. A receiver **is a known value** when it is an identifier that is a
-   known name, or a selector `a.b` (any depth) whose last field is a known
-   name. For `net-http-route`, `http.DefaultServeMux` is also a known
-   value. For `chi-route`, a call `<known value>.With(…)` is also a known
-   value.
-3. The names are collected for the whole unit, not for one function. Two
-   values with the same name in two functions of one package are one
-   name. This is simple, and rarely wrong in real code. Each file gives a
-   summary: its functions whose first result type is a type of the set,
-   its known names, and each name whose value is a call `f(…)`; the call
-   gives a known name when `f` is one of the functions of the unit.
-
-## The pattern of a route
-
-A Go 1.22 pattern of `net/http` has the form `[METHOD ][HOST]/[PATH]`.
-The reader reads the value of a string literal in these steps:
-
-1. When the value has a space or a tab, the method is the text before the
-   first one, and the rest is the text after it, without spaces and tabs
-   at its start. Else the method is empty and the rest is the value.
-2. When the rest has no `/`, the pattern cannot be read.
-3. The label is `<METHOD> <rest>`: the method as written, or `ANY` when it
-   is empty. The host stays in the label, before the path.
-
-# net/http routes
-
-**Matches:** a `call_expression` with two arguments whose function is:
-
-- `http.HandleFunc` or `http.Handle` (the package functions);
-- `<receiver>.HandleFunc` or `<receiver>.Handle`, where the receiver is a
-  known value (the receiver rule, with the types of `net-http-route`).
-
-The first argument is the pattern. When it is a string literal, read it
-with "The pattern of a route". The **place** is the line of the first
-argument. **Interface type:** `rest`.
-
-**Does not match:** a pattern that is not a string literal, or that cannot
-be read: no entry point, and the entry `net/http route patterns that the
-map cannot read` with the place of the first argument. A method call on a
-mux that the receiver rule does not know (a mux from a map, from a method
-call, from a different package): no entry point; the fixed entry for
-`net/http` says so. The method `HEAD`, which Go adds to each `GET`, is not
-listed.
-
-```go
-package api
-
-import "net/http"
-
-func Routes(mux *http.ServeMux) {
-	mux.HandleFunc("GET /products/{id}", showProduct)
-	mux.Handle("/static/", files)
-}
-
-func init() { http.HandleFunc("example.com/health", health) }
-```
-
-Gives, owned by the Go package: `REST ANY /static/`,
-`REST ANY example.com/health`, `REST GET /products/{id}`.
-
-# chi routes
-
-**Matches:** a `call_expression` whose function is `<receiver>.<method>`,
-where the receiver is a known value (the receiver rule, with the types of
-`chi-route`):
-
-| Method | Arguments | Method of the label | Pattern |
-| --- | --- | --- | --- |
-| `Get`, `Post`, `Put`, `Delete`, `Patch`, `Head`, `Options`, `Connect`, `Trace` | 2 | the method name in capitals | argument 1 |
-| `Method`, `MethodFunc` | 3 | the string literal of argument 1, in capitals | argument 2 |
-| `Handle`, `HandleFunc` | 2 | the text before the first space or tab of argument 1, in capitals; `ANY` when there is none | the rest of argument 1, without spaces and tabs at its start |
-
-1. The pattern must be a string literal that starts with `/` (chi refuses
-   other patterns). For `Method` and `MethodFunc`, argument 1 must be a
-   string literal.
-2. **Prefixes.** The prefix of a route is the first argument of each call
-   `<known value>.Route(<prefix>, <x>)` and `<known value>.Mount(<prefix>,
-   <x>)` whose second argument `<x>` contains the route call in its syntax
-   tree, from the outside in. Remove one `/` at the end of each prefix,
-   join the prefixes, and add the pattern. A pattern `/` under a prefix
-   gives only the prefix, or `/` when the joined prefix is empty.
-3. `Group(func(r chi.Router) { … })` adds no prefix. The routes inside it
-   are found as each other route.
-4. `Mount` and `Route` give no entry point themselves.
-5. **Label:** `<METHOD> <full path>`, with the path as written (also
-   `{id}` and `*`). **Place:** the line of the pattern argument.
-   **Interface type:** `rest`.
-
-**Does not match:** a pattern, a prefix or a method that is not a string
-literal, or a pattern that does not start with `/`: no entry point for
-that call (for a prefix: the routes inside stay, with no part of that
-prefix), and the entry `chi route patterns that the map cannot read` with
-the place of that argument. A router that comes to `Mount` or `Route` from
-a variable or a function call is not joined: its routes are found where
-they are written, with no prefix, as for the Axum `.nest`. The fixed entry
-for chi says so. A known limit: a receiver that is a call of a constructor
-(`chi.NewRouter().Route(…)`) is not a known value, so neither its routes
-nor its prefix are read.
-
-```go
-func Router(svc *Service) chi.Router {
-	r := chi.NewRouter()
-	r.Get("/products", svc.list)
-	r.Route("/orders", func(r chi.Router) {
-		r.Post("/", svc.create)
-		r.With(auth).Get("/{id}", svc.show)
-		r.Method("delete", "/{id}", svc.cancel)
-	})
-	r.Group(func(r chi.Router) { r.Handle("/metrics", metrics) })
-	r.Mount("/admin", adminRouter())
-	return r
-}
-```
-
-Gives `REST ANY /metrics`, `REST DELETE /orders/{id}`,
-`REST GET /orders/{id}`, `REST GET /products`, `REST POST /orders`. The
-routes of `adminRouter()` are found in that function, with no prefix
-`/admin`.
+- **Label:** `<METHOD> <path>`, with each prefix; `ANY` when there is no
+  method. `net/http` keeps the method and the host as they are written.
+- A pattern that the reader cannot read gives no entry point, and the entry
+  of its library in the table below, with its place.
 
 # cobra commands
 
@@ -290,9 +167,11 @@ give them. The order is that of the model: by text, then by place.
 | --- | --- | --- |
 | a Go module exists | `Go code that build constraints exclude for linux/amd64` | null |
 | a Go module exists | `Go imports that a replace directive sends to a different module` | null |
-| a Go module exists | `net/http routes on a mux that the map does not know by its type or its constructor` | null |
 | a Go module exists | `static folders of Go code in a library other than net/http, Gin, Echo and Fiber` | null |
-| a Go package imports chi | `chi routes in a router that Mount or Route gets from a variable or a function` | null |
+| a router runs a middleware for a group of routes | `Go middleware that a router runs for a group of routes` | null |
+| a Go package imports a library that 33e names as not read | the entry of the library, for example `routes of Fiber` | null |
+| a function that a request reaches | `SQL with a table name that is not a fixed text` | the call |
+| a function that a request reaches | `Go templates whose name is not a fixed text` | the call |
 | a Go package imports cobra | `cobra command trees across Go packages` | null |
 | each case | `files with a syntax error` | the file, line null |
 | each file that a limit refuses (05a) | `files too large or too deeply nested to read` | the file, line null |
@@ -302,6 +181,8 @@ give them. The order is that of the model: by text, then by place.
 | each import of an ambiguous path | `Go imports of a path that two Go modules of the repository give` | the `import_spec` |
 | each case | `net/http route patterns that the map cannot read` | the argument |
 | each case | `chi route patterns that the map cannot read` | the argument |
+| each case | the same entry for Gin, Echo and gorilla/mux | the argument |
+| a file whose outline is over the budget (33e) | `Go files with functions over the limit of the map` | the file |
 | each case | `cobra subcommands that the map does not find` | the argument |
 | each case | `cobra commands whose Use is not a string literal` | the literal |
 | each file | the four entries of the folders of [28a](/spec/28a-content-and-static-folders.md) | the first call |
@@ -327,7 +208,8 @@ the complete list. The Go reader needs these examples of that list:
   `go-two-package-names`, `go-module-no-packages`, `go-tags`, and
   `mixed-root-folder`;
 - one example for each pattern: `go-pattern-net-http-route`,
-  `go-pattern-chi-route`, `go-pattern-cobra-command`.
+  `go-pattern-chi-route`, `go-pattern-cobra-command`;
+- `go-request-workshop`, for the five libraries of the routes ([33e](/spec/33e-request-map-go.md)).
 
 A `go` directive newer than the installed `go` is not an example, and a
 test with a `PATH` that has no `go` checks the message of a missing `go`
@@ -342,6 +224,7 @@ test with a `PATH` that has no `go` checks the message of a missing `go`
 | D77 | The example repositories of this reader |
 | D79 | Rules for each Go pattern; each pattern |
 | D106 | Rules for each Go pattern; UTCP and MCP |
+| D862 | The routes |
 
 # Related
 
@@ -352,3 +235,4 @@ test with a `PATH` that has no `go` checks the message of a missing `go`
 - [Example repositories](/spec/03b-example-repositories.md)
 - [The smaller examples](/spec/03d-small-examples.md)
 - [The Rust reader: patterns](/spec/04d-rust-patterns.md)
+- [The path of a request in a Go app](/spec/33e-request-map-go.md)

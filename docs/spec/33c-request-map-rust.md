@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:00:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:00+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -50,6 +50,9 @@ the name of a folder, and today it draws no path of a request:
   one frame, as a chain of folders in the tree. With one more program (a
   worker, a command, a module of another language) level 1 comes first,
   because it shows them all.
+- **A Go module has no `src/`.** Its frame is `Go packages`, by the rule of
+  [33e](/spec/33e-request-map-go.md) (D867). The rest of this file is the
+  same for it.
 - **A crate in the root folder** is the repository itself, so its picture
   comes first also with other programs: each one is in the quiet box of its
   top folder.
@@ -87,7 +90,7 @@ A mark on a box of `src/` is only its sign, as on a small box: the words `for
 
 When a column is too high for the window, the last line of the longest boxes
 goes first, then the boxes with the least to say become small ones. No box
-of the columns 2 and 3 goes away.
+of the columns 2 and 3 goes away. A column is as wide as its longest line of facts, so no line is cut.
 
 A folder that answers and is also asked is one box, in column 2. The two
 rules of 33a win: no box leaves its folder, and no name is made.
@@ -220,11 +223,11 @@ app:
 - On a box of `src/`, the number of routes to check takes the place of the
   number of URLs. So the button `N inside ›` and the words `for ...` stay.
 
-**What the list can miss** is one sentence at its end: `An address that uses
-it only through a layer, a job, a function that a template calls or a trait
-of a library is not in this list.` When the app uses a library whose routes
-the map does not read (utoipa-axum, aide, actix-web, Rocket, Warp, Poem), the
-sentence also says: `The map does not read the routes of utoipa-axum: many
+**What the list can miss** is at its end, in two short sentences: `This list
+can miss an address. The map does not follow a layer, a job, a function that a
+template calls or a trait of a library.` When the app uses a library whose routes
+the map does not read (utoipa-axum, aide, actix-web, Rocket, Warp, Poem), a third
+one says: `The map does not read the routes of utoipa-axum: many
 addresses can be missing.`
 
 # What the map covers

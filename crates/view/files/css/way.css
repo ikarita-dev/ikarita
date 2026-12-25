@@ -2,7 +2,7 @@
 .follows .box:not(.on-way, .path-box), .follows .frame-row:not(.on-way), .follows .more-row:not(.on-way) { opacity: 0.3; }
 .follows .open-folder:not(.on-way) { opacity: 0.5; }
 .follows .line:not(.on-way), .follows .line-word[data-to]:not(.on-way) { display: none; }
-.follows .line.on-way { --lw: 2.4; opacity: 1; }
+.follows .line.on-way { --lw: 2.4; display: inline; opacity: 1; }
 .follows .request * { opacity: 1; }
 .follows .off-way { display: none; }
 .on-way:not(.open-folder) .shape { stroke: var(--accent); stroke-width: 1.8; }

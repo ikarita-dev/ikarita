@@ -32,6 +32,14 @@ test('the words of the boxes and of the lines show completely', async ({ page })
   }
 });
 
+test('the name of a folder never says that it is a file', async ({ page }) => {
+  await open(page, pages().desk);
+  const titles = await page.locator('#map .box > title').evaluateAll((all) => all.map((item) => item.textContent.split(': ')[0]));
+  const plain = titles.filter((title) => /^(folder|file) /.test(title));
+  expect(plain.length).toBeGreaterThan(0);
+  expect(plain.filter((title) => title.startsWith('folder ') !== title.endsWith('/'))).toEqual([]);
+});
+
 test('data that leaves the app and the static folder show', async ({ page }) => {
   await open(page, pages().board);
   const words = await page.locator('#map .line-word').allTextContents();

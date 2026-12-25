@@ -11,7 +11,7 @@ function tableWords(word, names, room) {
 // What each box says: the numbers of its steps, its files and its tables.
 // `hidden` are the files with no box, each with the frame around it.
 function wayBoxes(svg, way, places, world) {
-  const boxes = [...svg.querySelectorAll('.box:not(.path-box)')].map((box) => ({ box, part: world.parts.get(box.dataset.part), steps: new Set(), kinds: new Set(), files: [], names: {} })).filter(({ part }) => part);
+  const boxes = [...svg.querySelectorAll('.box:not(.path-box)')].map((box) => ({ box, part: world.parts.get(box.dataset.part), steps: new Set(), kinds: new Set(), files: [], names: {}, calls: new Set() })).filter(({ part }) => part);
   // A box before the open folder around it: the name of a module is no path.
   const isFrame = ({ box }) => box.matches('.open-folder');
   const holders = boxes.filter(({ part }) => part.role !== 'data' && part.role !== 'outside').sort((a, b) => isFrame(a) - isFrame(b) || pathOf(b.part).length - pathOf(a.part).length);
@@ -31,6 +31,7 @@ function wayBoxes(svg, way, places, world) {
       else if (own) {
         if (!own.files.includes(path)) own.files.push(path);
         own.kinds.add(kind);
+        if (kind === 'calls') own.calls.add(name);
         add(own, name);
       }
     }
@@ -62,11 +63,12 @@ function boxWords({ box, files, names, kinds, asks }, way, title, room) {
 // The name of a box, then its words.
 function paintBox(own, way, title) {
   const { box, steps, files, kinds } = own;
-  const [icon, line, top, label] = ['.item-head .icon', '.item-line', '.l1', '.l2, .label'].map((cls) => box.querySelector(cls));
-  const words = boxWords(own, way, title, box.querySelector('foreignObject').width.baseVal.value / 6.7 - 4);
+  const [icon, line, top, label] = ['.item-head .icon, .quiet-box .icon', '.item-line', '.l1', '.l2, .label'].map((cls) => box.querySelector(cls));
+  const room = box.querySelector('foreignObject').width.baseVal.value / 6.7 - 4;
+  const words = boxWords(own, way, title, room);
   box.classList.add('on-way');
+  if (icon && !top) icon.replaceWith(wayNumbers(steps));
   if (line) {
-    icon?.replaceWith(wayNumbers(steps));
     line.querySelector('.item-text')?.remove();
     // What does not fit is not there: the name of the box stays complete.
     if (files.length > 0) line.append(element('span', 'item-text', words[0]?.text));
@@ -75,10 +77,16 @@ function paintBox(own, way, title) {
     for (const old of box.querySelectorAll('.summary, .fact-line')) old.remove();
     const rows = element('div', 'summary way-lines', words.map(({ text }) => element('div', null, text)));
     label.after(rows);
-    // A box keeps its size: the least important words go when they do not fit.
+    // A box keeps its size: the least important words go when they do not
+    // fit. A person must see that it writes too.
     const text = box.querySelector('.text');
-    const drops = words.map(({ keep: rank }, at) => ({ rank, at, row: rows.children[at] })).sort((a, b) => b.rank - a.rank || a.at - b.at);
-    while (drops.length > 0 && rows.offsetTop + rows.offsetHeight > text.offsetTop + text.offsetHeight) drops.pop().row.remove();
+    const isFull = () => rows.offsetTop + rows.offsetHeight > text.offsetTop + text.offsetHeight;
+    const drops = words.map(({ keep: rank }, at) => ({ rank, row: rows.children[at] })).sort((a, b) => b.rank - a.rank);
+    while (drops.length > 0 && isFull()) {
+      const last = drops.pop();
+      if (last.rank === 2 && drops.at(-1)?.rank === 2) drops.at(-1).row.textContent = tableWords('reads and writes', [...new Set(Object.values(own.names).flatMap((names) => [...names]))], room);
+      last.row.remove();
+    }
   }
   sayBox(box, `, step ${[...steps].join(' and ')} of this address${words[0] ? `: ${words.map(({ text }) => text).join(', ')}` : ''}`);
 }
@@ -150,11 +158,14 @@ function paintWay(svg, way, title, places, world) {
   paintFlow(svg, places);
   for (const box of svg.querySelectorAll('.open-folder')) if (way.steps.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
   const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
-  // The routes send the address to its code, or with no code to its page.
-  const sends = on.find(({ kinds }) => kinds.has('routes'))?.part.name;
+  // A box that has only the routes sends the address to its code, or with no
+  // code to its page.
+  const sends = on.find(({ kinds }) => kinds.has('routes') && kinds.size === 1)?.part.name;
   const target = way.steps.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
-  for (const node of svg.querySelectorAll('.line:not(.quiet-line), .line-word[data-to]')) {
+  for (const node of svg.querySelectorAll('.line, .line-word[data-to]')) {
     const { from, to } = node.dataset;
+    // A quiet line shows which box calls a service.
+    if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
     if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), world)(target.uses[0].path)))) continue;
     node.classList.add('on-way');
     const [use, ...other] = node.matches('.line-word') ? Object.keys(on.find(({ part }) => part.role === 'data' && part.name === to)?.names || {}) : [];
@@ -165,5 +176,5 @@ function paintWay(svg, way, title, places, world) {
     node.textContent = use;
     if (x + width <= line.getBBox().x + 2) node.setAttribute('x', x + width - node.getBBox().width);
   }
-  return [...svg.querySelectorAll('.box.on-way, .more-row.on-way, .request')];
+  return [...svg.querySelectorAll('.box.on-way, .more-row.on-way, .request:not(.off-way)')];
 }

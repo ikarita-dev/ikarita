@@ -27,7 +27,7 @@ None.
 - [module `ikarita-reader-rust::request::follow::values::run`](run.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/constants.rs:6`](../../../../../../../crates/reader-rust/src/request/follow/values/constants.rs#L6)
 - [module `ikarita-reader-rust::request::outline`](../../outline.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/values/constants.rs:9`](../../../../../../../crates/reader-rust/src/request/follow/values/constants.rs#L9)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

@@ -34,8 +34,9 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-core::places::output`](output.md) · approximate · `use` line · [`crates/core/src/places/output.rs:5`](../../../../../crates/core/src/places/output.rs#L5)
+- [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:9`](../../../../../crates/core/src/places/routes.rs#L9)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -46,6 +47,7 @@ flowchart TB
   crate__ikarita_core__places__items["module items"]
   crate__ikarita_core__places__layout["module layout"]
   crate__ikarita_core__places__output["module output"]
+  crate__ikarita_core__places__routes["module routes"]
   crate__ikarita_core__places__rows["module rows"]
   crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__places__holder -.-> crate__ikarita_core__levels
@@ -54,6 +56,7 @@ flowchart TB
   crate__ikarita_core__places__holder -.-> crate__ikarita_core__places__rows
   crate__ikarita_core__places__holder -.-> crate__ikarita_core__request
   crate__ikarita_core__places__output -.-> crate__ikarita_core__places__holder
+  crate__ikarita_core__places__routes -.-> crate__ikarita_core__places__holder
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

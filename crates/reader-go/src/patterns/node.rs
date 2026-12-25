@@ -57,7 +57,7 @@ pub(crate) fn field_children<'t>(node: Node<'t>, field: &str) -> Vec<Node<'t>> {
 #[derive(Clone, Copy)]
 pub(crate) enum Step<'t> {
     Enter(Node<'t>),
-    Leave(Node<'t>),
+    Leave,
 }
 
 /// Walks the node and each node inside it in source order, with the
@@ -78,7 +78,7 @@ pub(crate) fn walk_skipping<'t>(
             continue;
         }
         loop {
-            each(Step::Leave(cursor.node()));
+            each(Step::Leave);
             if cursor.goto_next_sibling() {
                 break;
             }

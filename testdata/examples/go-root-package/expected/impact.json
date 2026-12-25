@@ -1,0 +1,130 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "dir:.",
+        "boxes": [
+          {
+            "part": "dir:pages",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:static",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:.",
+            "to": "dir:pages",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:pages",
+            "to": "static-folder:static",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:pages",
+        "boxes": [
+          {
+            "part": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:.",
+            "to": "dir:pages",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:pages",
+            "to": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:main.go",
+        "boxes": [
+          {
+            "part": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:main.go",
+            "to": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-module:.",
+        "boxes": [
+          {
+            "part": "dir:pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:pages",
+            "to": "static-folder:static",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:assets/docs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "static-folder:static",
+        "boxes": [
+          {
+            "part": "dir:pages",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:main.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:pages",
+            "to": "static-folder:static",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:main.go",
+            "to": "static-folder:static",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

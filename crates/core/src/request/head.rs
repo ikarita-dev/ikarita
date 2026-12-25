@@ -3,7 +3,9 @@
 
 use ikarita_model::{Map, Part, Role, StableName};
 
+use crate::flow::FlowPicture;
 use crate::levels::{Band, FOLDER_PREFIX, Holder, LevelPicture, home_open};
+use crate::places::PART_OF;
 use crate::tree::{PartTree, TopFolder, TreeFacts};
 
 impl LevelPicture {
@@ -56,6 +58,8 @@ impl LevelPicture {
                 }
             }
         }
+        // The picture of a module says itself which folders it shows (33e).
+        let is_module = self.flow.as_ref().is_some_and(FlowPicture::is_module);
         let carried = |folder: &TopFolder| {
             let part = folder.part.and_then(|at| map.parts.get(at));
             part.map(|part| &part.name)
@@ -69,9 +73,11 @@ impl LevelPicture {
                     path.is_some_and(|path| rows_of(folder).any(|row| row == path))
                 };
                 !self.boxes.iter().any(|item| is_folder(item.part.as_str()))
-                    && !drawn.iter().any(|(part, path)| has_box(folder, part, path))
                     // The row of `src/` is the crate of the root folder (D839).
-                    && !drawn.iter().any(|(part, _)| carried(folder) == Some(&part.name))
+                    && (is_module
+                        || !drawn.iter().any(|(part, path)| {
+                            has_box(folder, part, path) || carried(folder) == Some(&part.name)
+                        }))
             })
             .cloned()
             .collect();
@@ -81,6 +87,14 @@ impl LevelPicture {
             self.holder = self.holder_of(&drawn, &top.folders);
             let holder = self.holder.as_ref().map(|holder| &holder.folder);
             self.quiet.retain(|folder| Some(folder) != holder);
+        }
+        // The name of the open App is above the picture (D874).
+        if let Some(app) = self.open.as_ref().and_then(find) {
+            let long = format!("part of {} {}", app.word, app.label);
+            for folder in self.quiet.iter_mut().filter(|own| own.text == long) {
+                folder.text = format!("{PART_OF}{}", app.word);
+                folder.is_counted = true;
+            }
         }
         if (self.request.is_some() || self.flow.is_some())
             && !top.files.is_empty()

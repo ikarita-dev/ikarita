@@ -457,7 +457,8 @@
           [
             "bootstrap",
             876,
-            360
+            360,
+            "part of the Laravel app"
           ],
           [
             "public",

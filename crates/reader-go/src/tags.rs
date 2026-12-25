@@ -37,9 +37,6 @@ const TAGS: &[(&str, &str)] = &[
     ("google.golang.org/grpc", "grpc"),
 ];
 
-/// The family of chi, which also turns on the chi entry of 05c.
-pub(crate) const CHI: &str = "github.com/go-chi/chi";
-
 /// The family of cobra, which also turns on the cobra entry of 05c.
 pub(crate) const COBRA: &str = "github.com/spf13/cobra";
 

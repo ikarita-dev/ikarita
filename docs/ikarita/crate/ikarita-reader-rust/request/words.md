@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · 4 relations of parts inside · [`crates/reader-rust/src/request/follow/routers/answers.rs:8`](../../../../../crates/reader-rust/src/request/follow/routers/answers.rs#L8)
 - [module `ikarita-reader-rust::request::outline`](outline.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:14`](../../../../../crates/reader-rust/src/request/outline/body.rs#L14)
 - [module `ikarita-reader-rust::request::reach`](reach.md) · approximate · `use` line · [`crates/reader-rust/src/request/reach.rs:10`](../../../../../crates/reader-rust/src/request/reach.rs#L10)
-- [module `ikarita-reader-rust::request::way_limits`](way_limits.md) · approximate · `use` line · [`crates/reader-rust/src/request/way_limits.rs:6`](../../../../../crates/reader-rust/src/request/way_limits.rs#L6)
+- [module `ikarita-reader-rust::request::way_limits`](way_limits.md) · approximate · `use` line · [`crates/reader-rust/src/request/way_limits.rs:8`](../../../../../crates/reader-rust/src/request/way_limits.rs#L8)
 
 Indirect: 2 more parts, through the parts above.
 

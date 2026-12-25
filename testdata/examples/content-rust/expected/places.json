@@ -436,13 +436,13 @@
     },
     {
       "open": "crate:guide",
-      "width": 553,
+      "width": 556,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 492.4,
+        "width": 495.4,
         "height": 192,
         "heightNow": 192
       },
@@ -487,12 +487,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 159,
         "boxes": [
           [
             "crates/guide/src",
             342.4,
-            182
+            182,
+            "part of the crate"
           ],
           [
             "crates/guide/tips",

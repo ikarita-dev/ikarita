@@ -28,7 +28,7 @@ None.
 - [module `ikarita-reader-rust::request::functions`](functions.md) · approximate · `use` line · [`crates/reader-rust/src/request/reach.rs:9`](../../../../../crates/reader-rust/src/request/reach.rs#L9)
 - [module `ikarita-reader-rust::request::words`](words.md) · approximate · `use` line · [`crates/reader-rust/src/request/reach.rs:10`](../../../../../crates/reader-rust/src/request/reach.rs#L10)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 

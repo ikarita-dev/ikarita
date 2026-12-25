@@ -17,7 +17,7 @@ function quietSections(part, world) {
   const { why } = part.quiet;
   return [
     reachSection(part, world),
-    why && section('about', 'Why it has no part on the map', null, element('p', null, `${why[0].toUpperCase()}${why.slice(1)}.`)),
+    why && section('about', 'Why it has no part on the map', null, element('p', null, `${why[0].toUpperCase()}${why.slice(1).replace(/\.$/, '')}.`)),
     folderRows(part.quiet, world, (node) => routeCount(node, world) || node.why),
   ];
 }
@@ -101,27 +101,23 @@ function routeList(rows, world, quiet = true, paged = true) {
   ]));
 }
 
-// All routes of the App, by the code that answers them, each with the page
-// that it shows (33a, "The routes").
-function routesSection(part, world) {
-  if (!hasFact(part, 'urls')) return null;
-  const app = nearestApp(part, world.parts);
-  const rows = routeGroups(world.reach.routes.filter(({ owner }) => nearestApp(owner, world.parts) === app), world.ways);
+// A section with the field that finds an address and its list (33a):
+// `rowsOf(finds)` gives how many the field finds and their rows, and `cls`
+// is the class of an address in a row.
+function findSection(name, title, hint, rowsOf, cls) {
   const list = element('div');
   const field = element('input', 'route-field', null, { placeholder: 'Paste or type a URL', 'aria-label': 'Paste or type a URL', spellcheck: 'false' });
-  const card = section('routes', 'All routes', '', [field, element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).'), list]);
+  const card = section(name, title, '', [field, hint, list]);
   const draw = () => {
-    const finds = routeFinder(field.value);
-    const found = rows.filter((row) => finds(row.path));
-    list.replaceChildren(...routeList(found, world));
-    const { size } = new Set(found.map((row) => row.path));
+    const [size, rows] = rowsOf(routeFinder(field.value));
+    list.replaceChildren();
+    append(list, size > 0 ? rows : element('p', 'none-here', 'No route of this app has this URL.'));
     card.querySelector('.count-chip').textContent = size;
-    if (size === 0) list.append(element('p', 'none-here', 'No route of this app has this URL.'));
   };
   field.addEventListener('input', draw);
   // Enter follows the only address that is left (35a).
   field.addEventListener('keydown', (event) => {
-    const only = list.querySelectorAll('.route');
+    const only = list.querySelectorAll(cls);
     if (event.key !== 'Enter' || only.length !== 1) return;
     // The same key must not press the button that gets the focus.
     event.preventDefault();
@@ -129,4 +125,17 @@ function routesSection(part, world) {
   });
   draw();
   return card;
+}
+
+// All routes of the App, by the code that answers them, each with the page
+// that it shows (33a, "The routes").
+function routesSection(part, world) {
+  if (!hasFact(part, 'urls')) return null;
+  const app = nearestApp(part, world.parts);
+  const rows = routeGroups(world.reach.routes.filter(({ owner }) => nearestApp(owner, world.parts) === app), world.ways);
+  const hint = element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
+  return findSection('routes', 'All routes', hint, (finds) => {
+    const found = rows.filter((row) => finds(row.path));
+    return [new Set(found.map((row) => row.path)).size, routeList(found, world)];
+  }, '.route');
 }

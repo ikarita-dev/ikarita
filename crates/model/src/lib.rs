@@ -17,6 +17,7 @@ mod kind;
 mod map;
 mod name;
 mod package;
+pub mod page_files;
 mod parse;
 mod parse_bound;
 mod path;
@@ -25,6 +26,7 @@ pub mod repo_path;
 mod request_path;
 mod route;
 mod runner;
+pub mod sql;
 mod stable_name;
 mod stack;
 mod table_use;
@@ -37,7 +39,7 @@ pub use address::{
 };
 pub use boundary::{
     Facts, FolderWord, FromFiles, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact,
-    UsesTarget,
+    UsesTarget, WayLimits,
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;

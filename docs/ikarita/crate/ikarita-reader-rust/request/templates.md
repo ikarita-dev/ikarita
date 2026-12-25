@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/request/templates.rs:7`](../../../../../crates/reader-rust/src/request/templates.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-rust/src/request/templates.rs:8`](../../../../../crates/reader-rust/src/request/templates.rs#L8)
 
 ## Used by
 

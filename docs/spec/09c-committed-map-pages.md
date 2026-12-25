@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:00:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:45:00+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -326,6 +326,8 @@ reaches them:
 
 - A folder of templates has one line for each file that is in no part
   inside. A file of code has one line, with no name.
+- The page of a Go package has one line for each file directly in its folder
+  that a route can reach, because these files have no page (D875).
 - The page of an App with no fixed folder names (33c) has one line for each
   file that is in no part, for example a template of a Rust app or a file with
   SQL. The line has the complete path (D871).

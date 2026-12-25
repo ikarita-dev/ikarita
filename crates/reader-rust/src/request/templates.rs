@@ -4,10 +4,11 @@
 
 use std::collections::{BTreeSet, HashMap};
 
+use ikarita_model::page_files::{self, joined, quoted};
 use ikarita_model::{ReadFact, ServedFact, StepFact, Stop, is_browser_file};
 use toml_edit::Document;
 
-use super::{Files, joined};
+use super::Files;
 
 /// The template folders of the crates, and what each template passes.
 pub(super) struct Templates<'a> {
@@ -79,13 +80,17 @@ impl<'a> Templates<'a> {
                     front.push((krate.clone(), to));
                 }
             }
-            for name in named_files(&text) {
+            for name in page_files::named(&text) {
                 if let Some(to) = self.named_file(&name) {
                     add(steps, &path, to, false);
                 }
             }
-            for address in browser_files(&text) {
-                if let Some((to, sure)) = self.browser_file(&krate, &address) {
+            for address in page_files::addresses(&text) {
+                if let Some((to, sure)) =
+                    page_files::file(&address, &[&krate, ""], self.served, &|path| {
+                        self.files.set.contains(path)
+                    })
+                {
                     add(steps, &path, &to, sure);
                 }
             }
@@ -101,31 +106,6 @@ impl<'a> Templates<'a> {
         };
         let mut found = self.named.iter().filter(is_it);
         found.next().filter(|_| found.next().is_none()).copied()
-    }
-
-    /// The file of an address of the site: in a folder that the code
-    /// serves at this address, else a file with the same path, which is
-    /// not sure.
-    fn browser_file(&self, krate: &str, address: &str) -> Option<(String, bool)> {
-        let address = address.split(['?', '#']).next()?;
-        let path = address
-            .strip_prefix('/')
-            .filter(|rest| !rest.starts_with('/'))?;
-        let holds = |full: &String| self.files.set.contains(full);
-        let served = self.served.iter().find_map(|own| {
-            let at = own.served_at.as_deref()?.trim_matches('/');
-            let rest = match path.strip_prefix(at) {
-                Some(rest) if at.is_empty() || rest.starts_with('/') => rest,
-                _ => return None,
-            };
-            joined(&own.to_path, rest.trim_start_matches('/')).filter(holds)
-        });
-        if let Some(served) = served {
-            return Some((served, true));
-        }
-        let folders = [krate, ""];
-        let mut same = folders.iter().filter_map(|folder| joined(folder, path));
-        same.find(holds).map(|same| (same, false))
     }
 }
 
@@ -178,69 +158,12 @@ fn named(text: &str) -> Vec<(String, bool)> {
     names
 }
 
-/// The addresses of `<script src>` and `<link href>` that are fixed.
-fn browser_files(text: &str) -> Vec<String> {
-    let values = addresses(text).into_iter().filter_map(quoted);
-    // `{{ … }}` is known only when the template runs; a version at the end
-    // does not change the file.
-    let fixed = |value: &String| {
-        let own = value.split(['?', '#']).next().unwrap_or_default();
-        !own.contains("{{")
-    };
-    values.filter(fixed).collect()
-}
-
-/// The names of the scripts and the styles in the addresses that a call
-/// gives: `src="{{ asset("app.js") }}"`.
-fn named_files(text: &str) -> Vec<String> {
-    let calls = addresses(text).into_iter().filter_map(|value| {
-        let call = value.trim_start_matches(['"', '\'']).trim_start();
-        let (call, _) = call.strip_prefix("{{")?.split_once("}}")?;
-        let start = call.find(['"', '\''])?;
-        let name = quoted(&call[start..])?;
-        // A call with two texts can be a choice.
-        let rest = &call[start + name.len() + 2..];
-        (is_browser_file(&name) && !rest.contains(['"', '\''])).then_some(name)
-    });
-    calls.collect()
-}
-
-/// The text after `src=` of each `<script>` and `href=` of each `<link>`.
-fn addresses(text: &str) -> Vec<&str> {
-    let mut found = Vec::new();
-    for (tag, attribute) in [("<script", "src"), ("<link", "href")] {
-        for part in text.split(tag).skip(1) {
-            let mut rest = part;
-            while let Some((before, after)) = rest.split_once(attribute) {
-                if before.contains('>') {
-                    break;
-                }
-                rest = after;
-                let starts = before.ends_with(char::is_whitespace);
-                let value = after.trim_start().strip_prefix('=');
-                if let Some(value) = value.filter(|_| starts) {
-                    found.push(value.trim_start());
-                    break;
-                }
-            }
-        }
-    }
-    found
-}
-
-/// The text in quotes at the start.
-fn quoted(text: &str) -> Option<String> {
-    let quote = text.chars().next().filter(|c| matches!(c, '"' | '\''))?;
-    let (inside, _) = text[1..].split_once(quote)?;
-    Some(inside.to_owned())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn the_templates_and_the_scripts_that_a_template_names() {
+    fn the_templates_that_a_template_names() {
         let text = r#"{% extends "base.html" %}{%- include 'parts/row.html' -%}
 {% if included %}{% endif %}
 {% match kind %}{% when "one" %}{% include "one.html" %}{% endmatch %}{% include "all.html" %}
@@ -262,10 +185,5 @@ mod tests {
                 ("all.html", true)
             ]
         );
-        assert_eq!(
-            browser_files(text),
-            ["/static/app.js?v={{ version }}", "/static/a.css"]
-        );
-        assert_eq!(named_files(text), ["own.js"]);
     }
 }

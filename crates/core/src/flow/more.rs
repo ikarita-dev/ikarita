@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 
 use ikarita_model::StableName;
 
+use super::source::joined;
 use super::{Column, Flow, FlowBox};
 use crate::request::{Changed, More};
 
@@ -26,8 +27,13 @@ pub(super) fn hidden(
         return (BTreeSet::new(), More::default());
     }
     let is_changed = |all: &Changed, item: &FlowBox| {
-        let own = |(part, home): (&StableName, &StableName)| *home == item.part && all.part(part);
-        all.path(&format!("{}/{}", flow.source, item.name)) || flow.homes.iter().any(own)
+        // The files of a box with no folder of its own are in `homes`.
+        let has = |name: &StableName| {
+            let file = name.as_str().strip_prefix("file:");
+            all.part(name) || file.is_some_and(|path| all.path(path))
+        };
+        let own = |(part, home): (&StableName, &StableName)| *home == item.part && has(part);
+        all.path(&joined(&flow.source, &item.name)) || flow.homes.iter().any(own)
     };
     let mut order: Vec<&FlowBox> = helpers;
     let is_kept = |item: &FlowBox| changed.is_some_and(|all| is_changed(all, item));

@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 12 relations of parts inside · [`crates/reader-php/src/request.rs:7`](../../../../crates/reader-php/src/request.rs#L7)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 13 relations of parts inside · [`crates/reader-php/src/request.rs:7`](../../../../crates/reader-php/src/request.rs#L7)
 - [module `ikarita-reader-php::apps`](apps.md) · approximate · 8 relations of parts inside · [`crates/reader-php/src/request/data.rs:11`](../../../../crates/reader-php/src/request/data.rs#L11)
 - [module `ikarita-reader-php::cake`](cake.md) · approximate · 3 relations of parts inside · [`crates/reader-php/src/request/data/lookup.rs:10`](../../../../crates/reader-php/src/request/data/lookup.rs#L10)
 - [module `ikarita-reader-php::child`](child.md) · approximate · 5 relations of parts inside · [`crates/reader-php/src/request/layouts.rs:8`](../../../../crates/reader-php/src/request/layouts.rs#L8)
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 13 parts inside, 14 related parts outside and 80 relations.
+This part has 13 parts inside, 14 related parts outside and 81 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -66,7 +66,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-php::request::lines`](request/lines.md) · Makes the lines on the path of a request: a route runs code, code shows a page or sends an e-mail, a template includes another one or loads a script, and code uses a setting. · uses 13, used by 0
 - [module `ikarita-reader-php::request::not_followed`](request/not_followed.md) · Says in one sentence which addresses the list of a CakePHP or Laravel class can miss, for example the ones that use a table only through an association. · uses 3, used by 1
 - [module `ikarita-reader-php::request::objects`](request/objects.md) · Knows the class behind each property, table and component of a CakePHP or Laravel class, and which method a call of it runs. · uses 5, used by 0
-- [module `ikarita-reader-php::request::way_limits`](request/way_limits.md) · What the way of an address of a CakePHP or Laravel app does not follow (35a): the card of each address says it, also when the map found no gap. · uses 0, used by 1
+- [module `ikarita-reader-php::request::way_limits`](request/way_limits.md) · What the way of an address of a CakePHP or Laravel app does not follow (35a): the card of each address says it, also when the map found no gap. · uses 1, used by 1
 
 ### Row 2
 

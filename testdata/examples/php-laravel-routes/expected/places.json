@@ -1168,7 +1168,8 @@
           [
             "bootstrap",
             108,
-            372
+            372,
+            "part of the Laravel app"
           ],
           [
             "packages/loyalty",
@@ -1181,13 +1182,13 @@
     },
     {
       "open": "php-app:packages/loyalty",
-      "width": 682,
+      "width": 757,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 622,
+        "width": 697,
         "height": 192,
         "heightNow": 192
       },
@@ -1232,12 +1233,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 231,
         "boxes": [
           [
             "packages/loyalty/routes",
             472,
-            182
+            182,
+            "part of the Composer package"
           ]
         ]
       }

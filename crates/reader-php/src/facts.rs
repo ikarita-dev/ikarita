@@ -175,7 +175,7 @@ pub(crate) fn facts(
         open_queries: asked.open,
         functions: asked.functions,
         not_followed: request::not_followed(&context, &apps),
-        way_limits: request::way_limits(),
+        way_limits: Some(request::way_limits()),
         not_owned,
         not_looked_for: list,
         ..Facts::default()

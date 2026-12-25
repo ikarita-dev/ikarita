@@ -41,6 +41,8 @@ pub enum Reason {
     Left(LeftOutReason),
     /// It belongs to this part.
     PartOf(StableName),
+    /// It is in the folder of this part, and nothing says what it is.
+    Near(StableName),
     /// What the file is, by its name: no reader makes a part of it.
     Kind(&'static str),
     /// Code of this language, which no reader reads (D209).

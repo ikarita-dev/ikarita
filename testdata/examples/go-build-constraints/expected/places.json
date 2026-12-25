@@ -47,13 +47,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 1000,
+      "width": 1029,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 940,
+        "width": 969,
         "height": 492,
         "heightNow": 492
       },
@@ -165,17 +165,19 @@
         }
       ],
       "quiet": {
-        "width": 156,
+        "width": 185,
         "boxes": [
           [
             "macos",
             790,
-            182
+            182,
+            "part of the Go module"
           ],
           [
             "sp ace",
             790,
-            232
+            232,
+            "part of the Go module"
           ]
         ]
       }

@@ -8,13 +8,13 @@ const sureOf = ([sure, unsure], number) => holdsNumber(sure, number) || (holdsNu
 
 // By the number of a route: `routes` the line that has it, `code` the
 // function that answers it.
-function readWays({ ways = [], wayLimits }) {
+function readWays({ ways = [], wayLimits = [] }) {
   const [routes, code] = [new Map(), new Map()];
   for (const [path, lines, functions] of ways) {
     for (const [line, runs] of lines) eachNumber(runs, (number) => routes.set(number, { path, line }));
     for (const [name, line, runs] of functions) eachNumber(runs, (number) => code.set(number, { path, name, line }));
   }
-  return { ways, routes, code, limits: new Map(wayLimits) };
+  return { ways, routes, code, limits: new Map(wayLimits.map(([app, leftOut, builders]) => [app, { leftOut, builders }])) };
 }
 
 // The names of the uses, each with true when one use is sure. First the ones
@@ -33,7 +33,7 @@ function wayNames(uses, answer, address) {
 
 // The steps of an address, in the order of their kinds: the routes, the
 // code, the tables, the services, the page. `reached` has each file.
-function wayOf(number, { ways: { ways, routes, code }, reach }) {
+function wayOf(number, { ways: { ways, routes, code, limits }, reach, parts }) {
   const { owner, item } = reach.routes[number];
   const answer = code.get(number) || {};
   const uses = { reads: [], writes: [], open: [], calls: [], shows: [] };
@@ -51,13 +51,17 @@ function wayOf(number, { ways: { ways, routes, code }, reach }) {
   const shown = page ? [{ path: page, sure: true }] : uses.shows.map(({ name, sure }) => ({ path: name, sure }));
   delete uses.shows;
   const pages = shown.map((own) => ({ ...own, line: null, name: item.page || pageName(own.path) }));
+  // No table does not say that the address uses none.
+  const { leftOut = [], builders = [] } = limits.get(nearestApp(owner, parts).name) || {};
+  const isHidden = builders.length > 0 && ['reads', 'writes', 'open'].every((kind) => uses[kind].length === 0);
   const steps = [
     { kind: 'routes', uses: [routes.get(number)] },
     { kind: 'code', uses: answer.path ? [answer] : [] },
     ...Object.entries(uses).filter(([, own]) => own.length > 0).map(([kind, own]) => ({ kind, uses: own, names: wayNames(own, answer, item.label) })),
+    isHidden && { kind: 'none', uses: [] },
     { kind: 'page', uses: pages, names: item.page && !page ? [{ name: item.page, sure: true }] : wayNames(pages, answer, item.label) },
-  ].map((step, at) => ({ ...step, number: at + 1 }));
-  return { owner, answer, steps, reached };
+  ].filter(Boolean).map((step, at) => ({ ...step, number: at + 1 }));
+  return { owner, answer, steps, reached, leftOut, builders };
 }
 
 // `a, b and c`, each name strong.
@@ -68,11 +72,14 @@ const useName = (step, name, world) => (step.kind === 'calls' ? world.parts.get(
 
 // The sentences of a step; a name that the code does not say for sure is
 // in its own one.
-function stepWords(step, { answer }, world) {
+function stepWords(step, { answer, builders, steps }, world) {
   const { kind, uses, names } = step;
   if (kind === 'routes') return [strongNames([fileName(uses[0].path)]), ' sends it to the code.'];
   if (kind === 'code') return answer.name ? [strongNames([answer.name]), ' answers it.'] : 'The map cannot name the code that answers it.';
-  if (kind === 'open') return `The map cannot name the table of ${plural(uses.length, 'query', 'queries')}. Perhaps it uses more tables.`;
+  const library = builders.length > 0 && ` This app asks its database with ${builders.join(' and ')}: the map reads only the text of SQL.`;
+  const hasTables = steps.some((own) => own.kind === 'reads' || own.kind === 'writes');
+  if (kind === 'none') return ['The map finds no table. Perhaps it uses some.', library];
+  if (kind === 'open') return [`The map cannot name the table of ${plural(uses.length, 'query', 'queries')}. Perhaps it uses ${hasTables ? 'more tables' : 'some'}.`, library];
   if (kind === 'page' && names.length === 0) return 'The map finds no page. It can answer with data, or go to another address.';
   const word = { reads: 'read', writes: 'write', calls: 'call', page: 'show' }[kind];
   const [sure, unsure] = [true, false].map((own) => names.filter((name) => name.sure === own).map(({ name }) => useName(step, name, world)));
@@ -136,6 +143,6 @@ function wayCard(way, title, world) {
       element('div', null, [element('p', null, stepWords(step, way, world)), stepPlaces(step, world)]),
     ])))),
     passedSection(way, world),
-    notKnown('What the map does not follow', world.ways.limits.get(nearestApp(way.owner, world.parts).name) || []),
+    notKnown('What the map does not follow', way.leftOut),
   ];
 }

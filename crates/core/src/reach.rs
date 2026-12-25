@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use ikarita_model::{Interface, Map, NotFollowed, RouteStart, StableName, Stop};
+use ikarita_model::{Interface, Map, NotFollowed, RouteStart, StableName, Stop, WayLimits};
 
 use crate::request::app_of;
 use crate::run::ReaderFacts;
@@ -47,7 +47,7 @@ pub struct Reach {
     /// What a person sees who follows one address (35a).
     pub ways: Ways,
     /// What the ways of an App leave out.
-    pub way_limits: BTreeMap<StableName, Vec<String>>,
+    pub way_limits: BTreeMap<StableName, WayLimits>,
 }
 
 impl Reach {
@@ -150,12 +150,16 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             continue;
         };
         let declared = &start.place;
-        let own = ways.entry(declared.path.clone()).or_default();
-        let line = own.routes.entry(declared.line.unwrap_or(1));
-        line.or_default().push(number);
-        if let Some(app) = app_of(map, &start.owner) {
-            let limits = || all[*reader].facts.way_limits.clone();
-            way_limits.entry(app.name.clone()).or_insert_with(limits);
+        // Only a reader that says what its ways leave out has ways.
+        let limits = all[*reader].facts.way_limits.as_ref();
+        if let Some(limits) = limits {
+            let own = ways.entry(declared.path.clone()).or_default();
+            let line = own.routes.entry(declared.line.unwrap_or(1));
+            line.or_default().push(number);
+            if let Some(app) = app_of(map, &start.owner) {
+                let own = way_limits.entry(app.name.clone());
+                own.or_insert_with(|| limits.clone());
+            }
         }
         // The best answer of each file: first the files with the route and with each router that it passes.
         let routers = [&start.place.path, &start.way_in];
@@ -170,7 +174,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         for (path, sure) in files {
             reach.entry(path).or_default().add(number, sure);
         }
-        if let Some(to) = to {
+        if let (Some(to), Some(_)) = (to, limits) {
             uses[*reader].follow(&graph, &mut seen, number, to, &mut ways);
         }
     }
