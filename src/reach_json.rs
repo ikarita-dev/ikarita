@@ -44,7 +44,7 @@ fn both(reached: &Reached) -> [Vec<u32>; 2] {
 }
 
 /// `[line, kind, name, sure, approximate]`: what a function does at a line
-/// and for which routes. The name is a table or a stable name; it is empty
+/// and for which routes. The name is a table, a page or a stable name; it is empty
 /// for a query whose table the code does not name. No value of a query.
 type UseData<'a> = (u32, &'static str, &'a str, Vec<u32>, Vec<u32>);
 
@@ -67,6 +67,7 @@ pub fn ways_data(reach: &Reach) -> Vec<WayData<'_>> {
                         WayUse::Reads(table) => ("reads", table.as_str()),
                         WayUse::Writes(table) => ("writes", table.as_str()),
                         WayUse::Open => ("open", ""),
+                        WayUse::Shows(page) => ("shows", page.as_str()),
                         WayUse::Calls(service) => ("calls", service.as_str()),
                     };
                     let [sure, approximate] = both(reached);

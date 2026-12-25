@@ -7,16 +7,18 @@ use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::repo_path::folders_below;
 use ikarita_model::{
-    Budget, EntryPoint, Interface, NotFollowed, NotLookedFor, PartFact, Place, ReadFact,
-    RouteStart, ServedFact, StableName, StepFact, Stop, TableFact,
+    Budget, EntryPoint, FunctionLines, Interface, NotFollowed, NotLookedFor, OpenQuery, PartFact,
+    Place, ReadFact, RouteStart, ServedFact, StableName, StepFact, Stop, TableFact,
 };
 
 mod follow;
+mod functions;
 mod not_followed;
 mod outline;
 mod reach;
 mod sql;
 mod templates;
+mod way_limits;
 mod words;
 
 pub(crate) use outline::{Outline, outline};
@@ -33,6 +35,7 @@ use outline::Step;
 use reach::reach;
 use sql::Schema;
 use templates::Templates;
+use way_limits::way_limits;
 
 pub(crate) use follow::{NOT_LITERAL, UNREADABLE};
 
@@ -57,8 +60,11 @@ pub(crate) struct RequestFacts {
     pub starts: Vec<RouteStart>,
     pub steps: Vec<StepFact>,
     pub tables: Vec<TableFact>,
+    pub open_queries: Vec<OpenQuery>,
+    pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
     pub not_followed: Vec<NotFollowed>,
+    pub way_limits: Vec<String>,
 }
 
 /// The crates that the reader follows: each one that uses axum, and the
@@ -146,6 +152,7 @@ pub(crate) fn request_facts(
     }
     if !facts.starts.is_empty() {
         facts.not_followed = not_followed(crates, codes);
+        facts.way_limits = way_limits(crates);
     }
     let reached = reach(&follower, front, &mut facts);
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();

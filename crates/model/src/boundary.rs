@@ -146,6 +146,9 @@ pub struct Facts {
     pub steps: Vec<StepFact>,
     /// The ways of a request that the steps leave out (33b).
     pub not_followed: Vec<NotFollowed>,
+    /// What the way of an address leaves out, one short text for each thing,
+    /// the most important first (35a).
+    pub way_limits: Vec<String>,
     /// True when the steps say what the code can reach, and not what each
     /// request does (33c, D835).
     pub can_reach: bool,

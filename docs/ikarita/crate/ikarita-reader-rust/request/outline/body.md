@@ -25,10 +25,10 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-rust::patterns`](../../patterns.md) · approximate · path in the code · [`crates/reader-rust/src/request/outline/body.rs:84`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L84)
+- [module `ikarita-reader-rust::patterns`](../../patterns.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:12`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L12)
 - [module `ikarita-reader-rust::request::outline::items`](items.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:10`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L10)
-- [module `ikarita-reader-rust::request::words`](../words.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:12`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L12)
-- [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:13`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L13)
+- [module `ikarita-reader-rust::request::words`](../words.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:13`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L13)
+- [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:14`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L14)
 
 Indirect: 3 more parts, through the parts above.
 

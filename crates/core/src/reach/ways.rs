@@ -2,7 +2,9 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use ikarita_model::{Facts, FunctionLines, Map, Place, Role, StableName, Stop, TableAccess};
+use ikarita_model::{
+    Facts, FunctionLines, Map, Place, Role, StableName, Stop, TableAccess, is_query_file,
+};
 
 use super::{Graph, Reached, Seen};
 
@@ -14,6 +16,8 @@ pub enum WayUse {
     /// A query whose table the code does not name.
     Open,
     Calls(StableName),
+    /// The path of a page that the function makes.
+    Shows(String),
 }
 
 /// One function on the way of an address.
@@ -56,7 +60,8 @@ pub(super) struct Uses<'f> {
 impl<'f> Uses<'f> {
     /// The uses of one reader.
     pub(super) fn of(map: &Map, facts: &'f Facts) -> Self {
-        let functions = facts.functions.iter().map(|own| (&own.at, own)).collect();
+        let functions: HashMap<&Stop, &FunctionLines> =
+            facts.functions.iter().map(|own| (&own.at, own)).collect();
         let mut by_path: HashMap<&str, Vec<&FunctionLines>> = HashMap::new();
         for own in &facts.functions {
             by_path.entry(&own.at.path).or_default().push(own);
@@ -99,6 +104,21 @@ impl<'f> Uses<'f> {
         for (place, name) in services(map) {
             let place = (&*place.path, place.line);
             add(None, place, WayUse::Calls(name.clone()), true);
+        }
+        // A PHP route has its page itself (33a).
+        for step in facts.steps.iter().filter(|_| facts.can_reach) {
+            let page = &step.to;
+            if page.member.is_some() || is_query_file(&page.path) {
+                continue;
+            }
+            if let Some(function) = functions.get(&step.from) {
+                at.entry(&step.from).or_default().push(Use {
+                    function,
+                    line: function.first,
+                    what: WayUse::Shows(page.path.clone()),
+                    sure: step.sure,
+                });
+            }
         }
         Uses { functions, at }
     }

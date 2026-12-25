@@ -3,9 +3,10 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{StepFact, Stop, TableFact};
+use ikarita_model::{OpenQuery, Place, StepFact, Stop, TableFact};
 
 use super::follow::{Answer, Follower, Value};
+use super::functions::functions;
 use super::{OPEN_TABLE, RequestFacts, entry, stop};
 
 /// The methods that axum calls for a parameter of a handler.
@@ -22,7 +23,7 @@ pub(super) fn reach(
     let mut steps: BTreeSet<StepFact> = BTreeSet::new();
     let mut templates = BTreeSet::new();
     let mut tables = BTreeSet::new();
-    let mut open = BTreeSet::new();
+    let mut open: BTreeSet<OpenQuery> = BTreeSet::new();
     let mut seen = vec![false; index.functions.len()];
     let mut front = Vec::new();
     for handler in handlers {
@@ -56,7 +57,10 @@ pub(super) fn reach(
         }
         for ((named, place), sure) in &reached.tables {
             let Some((table, access)) = named else {
-                open.insert(place.clone());
+                open.insert(OpenQuery {
+                    from: from.clone(),
+                    place: place.clone(),
+                });
                 continue;
             };
             tables.insert(TableFact {
@@ -76,8 +80,13 @@ pub(super) fn reach(
     }
     facts.steps.extend(steps);
     facts.tables.extend(tables);
-    let open = open.into_iter().map(|place| entry(OPEN_TABLE, place));
-    facts.entries.extend(open);
+    let places: BTreeSet<Place> = open.iter().map(|own| own.place.clone()).collect();
+    let entries = places.iter().map(|place| entry(OPEN_TABLE, place.clone()));
+    facts.entries.extend(entries);
+    let named = facts.tables.iter().map(|own| own.place.clone());
+    let queries = places.iter().cloned().chain(named).collect();
+    facts.functions.extend(functions(index, &seen, &queries));
+    facts.open_queries.extend(open);
     templates
 }
 

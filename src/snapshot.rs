@@ -24,7 +24,7 @@ use crate::tree_json::TreeData;
 
 /// The version of the snapshot document (14a): 15 since it holds the picture
 /// of a request with `src/` open (33c, D849).
-pub const SNAPSHOT: u32 = 15;
+pub const SNAPSHOT: u32 = 16;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -174,6 +174,9 @@ struct Snapshot<'a> {
     /// What a person sees who follows an address (35a, D850).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     ways: Vec<WayData<'a>>,
+    /// `[app, limits]`: what the ways of an App leave out (35a).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    way_limits: Vec<(&'a StableName, &'a Vec<String>)>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     not_followed: Vec<(&'a str, &'a str, &'a str)>,
     /// The Apps whose routes can reach a file, and do not always do it
@@ -284,6 +287,7 @@ pub fn snapshot_json(
         now: MapData::of(now, people, &tree.in_files),
         reach: reach_data(reach),
         ways: ways_data(reach),
+        way_limits: reach.way_limits.iter().collect(),
         not_followed: not_followed_data(reach),
         can_reach: reach.can.iter().collect(),
         compared: &header.compared,

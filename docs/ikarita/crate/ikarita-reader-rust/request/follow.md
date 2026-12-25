@@ -38,6 +38,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-rust::request::functions`](functions.md) · approximate · `use` line · [`crates/reader-rust/src/request/functions.rs:7`](../../../../../crates/reader-rust/src/request/functions.rs#L7)
 - [module `ikarita-reader-rust::request::reach`](reach.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/reach.rs:8`](../../../../../crates/reader-rust/src/request/reach.rs#L8)
 
 ## Neighbours

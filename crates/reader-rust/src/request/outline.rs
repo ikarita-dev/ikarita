@@ -103,6 +103,9 @@ pub(crate) struct Function {
     /// False for a function of a trait with no body.
     #[serde(rename = "b", default, skip_serializing_if = "is_false")]
     pub has_body: bool,
+    /// Its first and its last line, for the place of what it does (35a).
+    #[serde(rename = "l", default, skip_serializing_if = "Option::is_none")]
+    pub lines: Option<(u32, u32)>,
 }
 
 /// One step of a function. Its value is what the later steps name by its
@@ -145,6 +148,16 @@ pub(crate) enum Step {
     /// A closure of the outline that answers a route: its number.
     #[serde(rename = "l")]
     Closure(usize),
+}
+
+impl Step {
+    /// The line of a step that keeps it.
+    pub(crate) fn line(&self) -> Option<u32> {
+        match self {
+            Step::Text(_, line) | Step::File(_, _, line) => Some(*line),
+            _ => None,
+        }
+    }
 }
 
 /// A method call. Only the calls that make a route have their line.

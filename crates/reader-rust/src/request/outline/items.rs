@@ -14,7 +14,7 @@ use super::text::{has_sql, text_of};
 use super::{
     Constant, Function, Names, Outline, STEPS, TextPart, TraitOf, TypeItem, TypeKind, TypeText,
 };
-use crate::patterns::template_of;
+use crate::patterns::{line_of, template_of};
 use crate::source::unraw;
 
 /// The longest text of a constant that is not SQL.
@@ -214,6 +214,8 @@ impl Items {
         }
         body.whole(block);
         (made.steps, made.gives) = body.done();
+        let last = block.brace_token.span.close();
+        made.lines = Some((line_of(sig.fn_token.span), line_of(last)));
         self.outline.functions.push(made);
     }
 }

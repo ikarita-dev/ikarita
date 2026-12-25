@@ -20,6 +20,7 @@ mod shown;
 mod stations;
 mod steps;
 mod templates;
+mod way_limits;
 
 pub(crate) use folders::add as add_folders;
 pub(crate) use layouts::layouts;
@@ -27,6 +28,7 @@ pub(crate) use lines::{shown, uses};
 pub(crate) use not_followed::not_followed;
 pub(crate) use stations::{add as add_stations, is_mailer};
 pub(crate) use steps::{Context, steps};
+pub(crate) use way_limits::way_limits;
 
 /// True for a file in a folder of templates that is a part of the map.
 pub(crate) fn is_template(run: &crate::run::Run, path: &str) -> bool {

@@ -29,7 +29,7 @@ None.
 
 - [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/follow/values.rs:14`](../../../../../crates/reader-rust/src/request/follow/values.rs#L14)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

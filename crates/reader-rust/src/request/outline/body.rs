@@ -9,6 +9,7 @@ use syn::{Block, Pat, Stmt};
 
 use super::items::{Around, Items, names_of};
 use super::{At, Function, Names, Step, TypeText};
+use crate::patterns::line_of;
 use crate::request::words::{ELEMENT, is_same_call};
 use crate::source::unraw;
 
@@ -81,7 +82,7 @@ impl<'i, 'a> Body<'i, 'a> {
 
     /// A closure that answers a route: a function of the outline.
     pub(super) fn answer(&mut self, closure: &syn::ExprClosure) -> Option<At> {
-        let line = crate::patterns::line_of(closure.inputs_begin.span);
+        let line = line_of(closure.inputs_begin.span);
         let around = self.around;
         let module = self.items.module.clone();
         let mut body = Body::new(self.items, around);
@@ -101,6 +102,10 @@ impl<'i, 'a> Body<'i, 'a> {
         let value = body.value(&closure.body);
         body.gives.extend(value);
         let (steps, gives) = body.done();
+        let last = match &*closure.body {
+            syn::Expr::Block(own) => line_of(own.block.brace_token.span.close()),
+            _ => steps.iter().filter_map(Step::line).max().unwrap_or(line),
+        };
         let functions = &mut self.items.outline.functions;
         let number = functions.len();
         functions.push(Function {
@@ -111,6 +116,7 @@ impl<'i, 'a> Body<'i, 'a> {
             steps,
             gives,
             has_body: true,
+            lines: Some((line, last)),
             ..Function::default()
         });
         self.step(Step::Closure(number))

@@ -29,9 +29,9 @@ None.
 ## Used by
 
 - [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · 3 relations of parts inside · [`crates/reader-rust/src/request/follow/routers/answers.rs:8`](../../../../../crates/reader-rust/src/request/follow/routers/answers.rs#L8)
-- [module `ikarita-reader-rust::request::outline`](outline.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:12`](../../../../../crates/reader-rust/src/request/outline/body.rs#L12)
+- [module `ikarita-reader-rust::request::outline`](outline.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:13`](../../../../../crates/reader-rust/src/request/outline/body.rs#L13)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
