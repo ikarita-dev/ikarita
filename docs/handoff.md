@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:42:44+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,14 +14,13 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.31` (2026-12-26, run 51810857086), tag
-  `v0.1.0-alpha.31` on `806d79dc`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.32` (2026-12-26, run 51840106662), tag
+  `v0.1.0-alpha.32` on `a8c97e1f`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.32` on `release/0.1.0-alpha.32`: the
-  way of one address for Rust with Axum (I4), the first picture when several Apps
-  answer, a faster first picture, and the words about an LLM (I11).
-- **In work:** Next.js with the new home page (I9), and where and why a change was
-  made (I10).
+- **In work:** where and why a change was made (I10), in `0.1.0-alpha.33`. Then
+  Next.js with the new home page (I9), which goes live only after the owner's
+  yes, and the addresses to check for Rails (I9). The study of what an address
+  does now that it did not do before (I12) waits for the owner's decision.
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -29,12 +28,11 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.32` (with
-  `feat/follow-rust`, `fix/first-picture-page` and `docs/no-llm`), and for the
-  releases after it `feat/home-page` (with `feat/next-request` and
-  `feat/next-addresses`), `feat/change-reasons` and `feat/rails-addresses`, and
-  the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.31`, for example
+- **Branches with work on them:** `release/0.1.0-alpha.33` (with
+  `feat/change-reasons`), `feat/home-page` (with `feat/next-request` and
+  `feat/next-addresses`), `feat/rails-addresses`, `proto/address-before-after`,
+  and the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.32`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -51,7 +49,7 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.32`** (prepared, not published): the way of one address for Rust
+- **`0.1.0-alpha.32`** (run 51840106662): the way of one address for Rust
   with Axum ([35b](/spec/35b-follow-one-address-rust.md), D900 to D905); the App in
   the root folder is the first picture when it answers most of the addresses (D909);
   the first picture of the page shows sooner (12g). The style and the script have at

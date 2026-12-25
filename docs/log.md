@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The release `0.1.0-alpha.32` is published (run 51840106662, the tag on a8c97e1f): a person can follow one address in a Rust app with Axum, and the first picture shows sooner. The study of what an address does now that it did not do before is done (I12): a list by changed file is almost only noise, so it must go by function.
 - `0.1.0-alpha.32` is prepared on `release/0.1.0-alpha.32`; nothing is published. It has the way of one address for Rust with Axum (35b), the first picture when several Apps answer (D909), a faster first picture (12g) and the words about an LLM (I11). An update from `0.1.0-alpha.31` changes only the version in the committed map.
 - When several Apps answer, the page opens at the App in the root folder when it answers more than half of the addresses (33f, 07b, D909), on `release/0.1.0-alpha.32`. A small local server of a command line program beside a Rails app does not stop its picture.
 - `release/0.1.0-alpha.32` starts from `feat/follow-rust` and has the final `0.1.0-alpha.31`. The snapshot is version 17 (D900).

@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:42:44+09:00" }
 ---
 
 ## Question
@@ -872,8 +872,8 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.32` is prepared on `release/0.1.0-alpha.32`, on
-2026-12-26; nothing is published. It has the way of one address for Rust with Axum
+The release `0.1.0-alpha.32` is published on 2026-12-26 (run 51840106662, the tag
+on a8c97e1f). It has the way of one address for Rust with Axum
 (`35b`, D900 to D905), the first picture when several Apps answer (`33f`, D909), a
 faster first picture (`12g`) and the words about an LLM (`30b`). It adds no crate.
 The map data keeps format 9 and the snapshot has version 17 (D900):
