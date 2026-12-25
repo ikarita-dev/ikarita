@@ -1,42 +1,11 @@
-/* ikarita 0.1.0-alpha.33 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). */
+/* ikarita 0.1.0-alpha.34 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). */
 // The script of the site (D180). Each page works without it; it adds the
 // Copy buttons, the tabs of the live map, and the start place of a picture
 // that moves sideways on a phone. It writes no HTML (14e, "Safety").
 
-// The live map of the home page starts on the dark ground with its tree
-// hidden. The map reads both from the storage of this origin, which the
-// shared maps of this visitor also read; so the script sets them only
-// until the frame has loaded, then gives back the values of the visitor.
-// This line runs in <head>, before the frame is read.
-(function () {
-  if (location.pathname !== '/') return;
-  const keys = { 'ikarita.ground': 'ink', 'ikarita.tree': 'hidden' };
-  let kept = null;
-  try {
-    kept = {};
-    for (const [key, value] of Object.entries(keys)) {
-      kept[key] = localStorage.getItem(key);
-      localStorage.setItem(key, value);
-    }
-  } catch (error) {
-    return;
-  }
-  const giveBack = () => {
-    try {
-      for (const [key, value] of Object.entries(kept)) {
-        if (value === null) localStorage.removeItem(key);
-        else localStorage.setItem(key, value);
-      }
-    } catch (error) {
-      // A private window: nothing was kept.
-    }
-  };
-  document.addEventListener('DOMContentLoaded', () => {
-    const frame = document.querySelector('.frame iframe');
-    if (frame) frame.addEventListener('load', giveBack, { once: true });
-    else giveBack();
-  });
-})();
+// With this class the page shows the live map and the switch of the example
+// apps. Without the script it shows a picture of the first map.
+document.documentElement.classList.add('js');
 
 // On a phone, a picture that moves sideways starts at its part of the map.
 function panStart(scope) {
@@ -64,48 +33,106 @@ function wireCopy() {
   }
 }
 
-// Shows a position in the live map. The map moves to show a selected box
-// beside its card, and then it does not fit the next view by itself (D171).
-// So each tab first fits the map, and shows what a new load shows.
-function showPosition(frame, position) {
-  if (!frame || !frame.contentWindow) return;
-  const fit = frame.contentDocument && frame.contentDocument.getElementById('fit');
-  if (fit) fit.click();
-  frame.contentWindow.location.hash = position;
+// The live map starts on the dark ground with its tree hidden. The map reads
+// both from the storage of this origin, which the shared maps of this
+// visitor also read; so the script sets them only until the frame has
+// loaded, then gives back the values of the visitor.
+function loadMap(frame, address) {
+  const keys = { 'ikarita.ground': 'ink', 'ikarita.tree': 'hidden' };
+  const kept = {};
+  try {
+    for (const [key, value] of Object.entries(keys)) {
+      kept[key] = localStorage.getItem(key);
+      localStorage.setItem(key, value);
+    }
+  } catch (error) {
+    // A private window: the map takes its own start.
+  }
+  frame.addEventListener('load', () => {
+    try {
+      for (const [key, value] of Object.entries(kept)) {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      }
+    } catch (error) {
+      // A private window: nothing was kept.
+    }
+  }, { once: true });
+  // No step in the history: Back leaves the page.
+  frame.contentWindow.location.replace(address);
 }
 
-// The tabs of the home page: each sets the position of the live map, and
-// on a phone shows the picture of the same view. The arrow keys move
-// between the tabs.
-function wireTabs() {
-  const tabs = [...document.querySelectorAll('[role="tab"][data-position]')];
-  if (!tabs.length) return;
+// The example apps: the address of the live map of each one.
+const APPS = { next: ['/example', 'Next.js'], rails: ['/example/rails', 'Rails'] };
+
+// The home page: the tabs say what the map shows, and the switch says in
+// which app. One live map is loaded at a time, and none on a phone, which
+// shows a picture of the same view. The arrow keys move between the tabs.
+function wireMap() {
+  const tabs = [...document.querySelectorAll('[role="tab"][data-next]')];
   const frame = document.querySelector('.frame iframe');
-  const select = (tab, focus) => {
+  if (!tabs.length || !frame) return;
+  const wide = matchMedia('(min-width: 861px)');
+  const caption = document.querySelector('.caption');
+  const title = frame.title.replace(APPS.next[1], '');
+  let [app, tab, loaded] = ['next', tabs[0], null];
+  const show = () => {
     for (const other of tabs) {
       const on = other === tab;
       other.setAttribute('aria-selected', String(on));
       other.tabIndex = on ? 0 : -1;
       document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
     }
-    panStart(document.getElementById(tab.getAttribute('aria-controls')));
-    showPosition(frame, tab.dataset.position);
-    if (focus) tab.focus();
+    for (const shot of document.querySelectorAll('.map .small')) {
+      shot.hidden = shot.dataset.app !== app || shot.dataset.tab !== tab.id;
+      if (!shot.hidden) panStart(shot.parentNode);
+    }
+    const [address, name] = APPS[app];
+    caption.querySelector('.app-name').textContent = name;
+    caption.querySelector('a').href = address;
+    frame.title = title + name;
+    if (!wide.matches) return;
+    const position = tab.dataset[app];
+    if (loaded !== app) {
+      loadMap(frame, `${address}#${position}`);
+      loaded = app;
+      return;
+    }
+    // The map moves to show a selected box beside its card, and then it does
+    // not fit the next view by itself (D171): so each tab first fits it.
+    const fit = frame.contentDocument && frame.contentDocument.getElementById('fit');
+    if (fit) fit.click();
+    // No step in the history. An empty position would scroll the page to
+    // the frame, so each tab names its view.
+    frame.contentWindow.location.replace(`${address}#${position}`);
   };
-  tabs.forEach((tab, at) => {
-    tab.addEventListener('click', () => select(tab, false));
-    tab.addEventListener('keydown', (event) => {
+  tabs.forEach((own, at) => {
+    own.addEventListener('click', () => { tab = own; show(); });
+    own.addEventListener('keydown', (event) => {
       const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
       const to = { Home: 0, End: tabs.length - 1 }[event.key];
       if (step === undefined && to === undefined) return;
       event.preventDefault();
-      select(tabs[to === undefined ? (at + step + tabs.length) % tabs.length : to], true);
+      tab = tabs[to === undefined ? (at + step + tabs.length) % tabs.length : to];
+      show();
+      tab.focus();
     });
   });
+  for (const choice of document.querySelectorAll('.same-app input')) {
+    // Firefox keeps a choice after a reload.
+    if (choice.checked) app = choice.value;
+    choice.addEventListener('change', () => { app = choice.value; show(); });
+  }
+  // WebKit drops the ring of the focus when an arrow key changes the choice.
+  const group = document.querySelector('.same-app');
+  group.addEventListener('keydown', () => { group.dataset.keys = ''; });
+  group.addEventListener('pointerdown', () => { delete group.dataset.keys; });
+  wide.addEventListener('change', show);
+  show();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   wireCopy();
-  wireTabs();
+  wireMap();
   panStart(document);
 });

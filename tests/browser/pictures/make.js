@@ -25,7 +25,7 @@
 // 5. The card of the service Stripe of `services-catalog`, with `Used
 //    for` (22d, D322), from a page of `open --out`: the view of this
 //    build, so a branch can make it before a release.
-// 6. Two pictures of the guide "Read the map": see guide.js.
+// 6. Four pictures of the guide, with the local server: see guide.js.
 
 const fs = require('node:fs');
 const os = require('node:os');

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:22:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:01:31+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -273,8 +273,8 @@ the `Copy` buttons, which show only with the script.
   codebase at a glance.` (the one `<h1>`). Under it, the subtitle `The map
   of your code` is a paragraph, not a heading: smaller, in the accent
   colour. The lede says what the visitor gets, and one quiet line below it
-  names the languages that ikarita reads (D246, D927). The owner has not chosen
-  these two texts yet. At the right are the line for an agent, the buttons
+  names the languages that ikarita reads (D246, D927). The owner said yes to
+  the page on 2026-12-26, with its first sentence as it is. At the right are the line for an agent, the buttons
   `What it will do` and `Do it yourself` (30b, D690), and the line of the
   platforms. There is no window with commands: Install, Share and the guide
   have them. So the tabs and the start of the map are in the first screen at

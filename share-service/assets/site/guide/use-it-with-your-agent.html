@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.33 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.34 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Use it with your agent: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.33">
-<script src="/site/site.js?v=0.1.0-alpha.33"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.34">
+<script src="/site/site.js?v=0.1.0-alpha.34"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -72,7 +72,7 @@
 <p class="g-does">The agent runs <code>ikarita open</code>, and the map opens in your browser. It is the map of the code as it is now, also with no map in the repository. No file of your working folder changes.</p>
 <div class="command ask"><code>Give me a link to the map that I can send to a colleague.</code><button type="button" class="copy" data-copy="Give me a link to the map that I can send to a colleague." hidden>Copy</button></div>
 <p class="g-does">The agent runs <code>ikarita share <span class="nw">--days 7</span> <span class="nw">--json</span></code> and gives you the link. It stops after 7 days, and each person with the complete link can open the map. This also works when your agent runs in the cloud.</p>
-<div class="command ask"><code>I want to change shop-store. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change shop-store. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+<div class="command ask"><code>I want to change lib/payments.ts. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change lib/payments.ts. Which parts use it, and what can my change break?" hidden>Copy</button></div>
 <p class="g-does">The agent reads the page of the part, with “Used by” and “Uses”, then checks the code. Use the names of your own parts.</p>
 <div class="command ask"><code>Keep the map in this repository.</code><button type="button" class="copy" data-copy="Keep the map in this repository." hidden>Copy</button></div>
 <p class="g-does">The agent runs <code>ikarita map</code>. This one writes files into the repository, and git hooks then keep the map current at each commit. <a href="/guide/#map">What it writes</a></p>
@@ -92,7 +92,7 @@
 <p>These use the map in the repository, <code>docs/ikarita/</code>.</p>
 <div class="command ask"><code>Read the map in docs/ikarita/ and explain the architecture of this repository in ten lines.</code><button type="button" class="copy" data-copy="Read the map in docs/ikarita/ and explain the architecture of this repository in ten lines." hidden>Copy</button></div>
 <div class="command ask"><code>I want to add a discount code to an order. Which parts must change? Use the map, then check the code.</code><button type="button" class="copy" data-copy="I want to add a discount code to an order. Which parts must change? Use the map, then check the code." hidden>Copy</button></div>
-<div class="command ask"><code>Which parts use the database shop-production, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the database shop-production, and where in the code?" hidden>Copy</button></div>
+<div class="command ask"><code>Which parts use the table invoices, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the table invoices, and where in the code?" hidden>Copy</button></div>
 </section>
 <section aria-labelledby="after">
 <h2 id="after"><a href="#after">Ask after a change</a></h2>
