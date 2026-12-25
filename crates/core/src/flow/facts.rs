@@ -5,11 +5,12 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
     FactKind, Map, Part, Role, RouteStart, StableName, Stop, TableAccess, is_browser_file,
+    is_query_file,
 };
 
 use super::Flow;
 use super::asks::{Graph, asked_for};
-use super::boxes::{Child, boxes};
+use super::boxes::{Child, boxes, part};
 use super::browser::for_browser;
 use super::module::{add_users, ending_of, frame_name, held, other_apps, pages_of_module};
 use super::outside::sends_mail;
@@ -37,11 +38,6 @@ pub(crate) fn flows(map: &Map, all: &[ReaderFacts], listed: &TreeFacts) -> Vec<F
         }
     }
     flows
-}
-
-fn part<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
-    let at = map.parts.binary_search_by(|part| part.name.cmp(name));
-    at.ok().map(|at| &map.parts[at])
 }
 
 fn flow(
@@ -192,7 +188,7 @@ fn flow(
     let in_static = |path: &str| statics.iter().any(|part| below(path, part.name.key()));
     let others = reached.iter().map(|stop| stop.path.as_str());
     let (loaded, shown): (BTreeSet<&str>, BTreeSet<&str>) = others
-        .filter(|path| !is_code(path))
+        .filter(|path| !is_code(path) && !is_query_file(path))
         .partition(|path| in_static(path) || is_browser_file(path));
     // The folders that the picture shows with their code.
     let mut taken: Vec<String> = if is_module {

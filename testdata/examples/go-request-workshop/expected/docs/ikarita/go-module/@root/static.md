@@ -29,6 +29,11 @@ None.
 
 - [Go package `cmd/desk`](cmd-desk.md) · exact · serves `web/static` · [`cmd/desk/main.go:44`](../../../../cmd/desk/main.go#L44)
 
+## Addresses to check
+
+- `workshop.css`: `/tools`, `/…/kiosk/bookings`
+- `workshop.js`: `/tools`, `/…/kiosk/bookings`
+
 ## Neighbours
 
 ```mermaid

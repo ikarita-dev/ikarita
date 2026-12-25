@@ -321,6 +321,7 @@ pub(crate) fn add(
                     owner: part.clone(),
                     label: label.clone(),
                     way_in: declared.path.clone(),
+                    through: Vec::new(),
                     place: declared,
                     to: None,
                 },

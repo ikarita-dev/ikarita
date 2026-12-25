@@ -4,11 +4,17 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{Interface, Output, Part, StableName};
+use ikarita_model::{Interface, Map, Output, Part, StableName};
 
 use super::source::{OTHERS, inside, joined};
 use super::texts::{aside, count, main_tables, url_starts};
 use super::{Column, FlowBox, folder_box};
+
+/// The part with this name.
+pub(super) fn part<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
+    let at = map.parts.binary_search_by(|part| part.name.cmp(name));
+    at.ok().map(|at| &map.parts[at])
+}
 
 /// What one folder or file directly in `src/` holds.
 #[derive(Default)]

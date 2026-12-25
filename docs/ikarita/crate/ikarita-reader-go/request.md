@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 12 relations of parts inside · [`crates/reader-go/src/request.rs:9`](../../../../crates/reader-go/src/request.rs#L9)
 - [module `ikarita-reader-go::package`](package.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-go/src/request.rs:27`](../../../../crates/reader-go/src/request.rs#L27)
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 8 relations of parts inside · [`crates/reader-go/src/request/index.rs:9`](../../../../crates/reader-go/src/request/index.rs#L9)
-- [module `ikarita-reader-go::tags`](tags.md) · approximate · path in the code · [`crates/reader-go/src/request.rs:156`](../../../../crates/reader-go/src/request.rs#L156)
+- [module `ikarita-reader-go::tags`](tags.md) · approximate · path in the code · [`crates/reader-go/src/request.rs:157`](../../../../crates/reader-go/src/request.rs#L157)
 
 Indirect: 13 more parts, through the parts above.
 

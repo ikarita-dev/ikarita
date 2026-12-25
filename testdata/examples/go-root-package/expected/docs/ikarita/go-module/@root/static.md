@@ -29,6 +29,10 @@ None.
 
 - [Go package `.`](@root.md) · exact · serves `static` · [`main.go:23`](../../../../main.go#L23)
 
+## Addresses to check
+
+- `app.css`: `/`
+
 ## Neighbours
 
 ```mermaid

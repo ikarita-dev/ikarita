@@ -31,9 +31,10 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
-- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/reach.rs:8`](../../../../crates/core/src/reach.rs#L8)
 
-Indirect: 28 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Used by
 
@@ -50,10 +51,12 @@ flowchart TB
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__reach["module reach"]:::this
+  crate__ikarita_core__request["module request"]
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__build -.-> crate__ikarita_core__reach
   crate__ikarita_core__pages -.-> crate__ikarita_core__reach
   crate__ikarita_core__reach -.-> crate__ikarita_model
+  crate__ikarita_core__reach -.-> crate__ikarita_core__request
   crate__ikarita_core__reach -.-> crate__ikarita_core__run
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

@@ -1,7 +1,7 @@
 //! The steps of one function, one after the other: each one has a value,
 //! and it can reach a function, a table or a template.
 
-use ikarita_model::Place;
+use ikarita_model::{Place, is_query_file};
 
 use super::{Follower, Reached, Value};
 use crate::request::follow::names::{Def, Space};
@@ -61,8 +61,13 @@ impl Run<'_, '_> {
                     ikarita_model::repo_path::folder_of(self.file)
                 };
                 let full = ikarita_model::page_files::joined(folder, path);
-                if let Some(text) = full.and_then(|full| (self.follower.read)(&full)) {
+                if let Some(full) = full
+                    && let Some(text) = (self.follower.read)(&full)
+                {
                     self.tables(&text, &Place::line(self.file, *line));
+                    if is_query_file(&full) {
+                        self.reached.queries.insert(full);
+                    }
                 }
                 Value::Unknown
             }

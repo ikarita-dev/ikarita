@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T04:19:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:25:25+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -226,7 +226,7 @@ counts the wait for other programs.
 
 **What no speed test sees:** all languages together less than about 2.5 times
 slower; one language less than about 1.5 times slower; a square that adds less than
-about half of the work at 1 000 files; a cost that starts
+about half to two thirds of the work at 1 000 files; a cost that starts
 only above 1 000 files; the size of a real repository. The goal of 1 second
 (D318) is measured with the release build, by hand. A change that makes one
 language slower or faster on purpose needs a new usual number in
@@ -235,12 +235,13 @@ language slower or faster on purpose needs a new usual number in
 The speed tests are in their own test binary (D495). Cargo runs the test
 binaries one after the other, so no other test runs next to them. Each line
 is on the standard error of the test process, so the log of CI shows it:
-`speed: round 1 of 6: Python, growth (0.38 s to 1.19 s): 3.14 (at most 4)`.
+`speed: round 1 of 6: Python, growth (0.38 s to 1.19 s): 3.14 (at most 5)`.
 
 **The measures** (2026-12-25, a computer of 10 cores): 20 runs on the quiet
 computer and 20 runs with a loop on each core (a load of 17 to 53) all
 passed, and 39 of the 40 needed one round. The growth of a language was 1.95
-to 3.55. Its share was 0.90 to 1.08 of the usual one on the quiet computer and
+to 3.55. On the ARM runner of CI it was 3.63 to 4.19, because the start of the
+tool is a small part of the work there; so the limit is 5 and not 4. Its share was 0.90 to 1.08 of the usual one on the quiet computer and
 0.84 to 1.11 on the busy one. In three quiet runs other work probably started
 in the middle: the share was 0.72 to 1.46 in two of them, and the third one passed
 in its second round. Three runs on the slow cores only, up to 5 times slower,

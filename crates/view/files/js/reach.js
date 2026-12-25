@@ -5,50 +5,68 @@
 const REACH_ROWS = 16;
 
 // The routes in the order of their numbers, the files with the numbers of
-// their routes, and the changed files of the change view.
-function readReach(data, parts) {
+// their routes, and the changed files of the change view. `signs` has also
+// the ones that no route reaches; the list "Parts" knows them all.
+function readReach(data, parts, { paths, nodes }) {
   const all = data.now.parts.map((part) => parts.get(part.name));
   const routes = all.flatMap((owner) => owner.entryPoints.filter((item) => item.interface === 'rest').map((item) => ({ owner, item })));
   const changed = (data.change ? data.change.parts : []).filter((item) => item.change === 'changed' || item.change === 'new');
+  const files = data.reach || [];
+  const signs = new Set([...paths].filter(([, key]) => !nodes.get(key).folder && nodes.get(key).sign).map(([path]) => path));
   return {
-    routes,
+    routes, files, signs,
+    // The apps whose routes "can" reach a file (33c, D835).
+    can: new Set(data.canReach || []),
     apps: new Map(),
     totals: new Map(),
-    files: data.reach || [],
     notFollowed: data.notFollowed || [],
-    changed: new Set(changed.flatMap((item) => item.files || (parts.has(item.part) ? [parts.get(item.part).code.path] : []))),
+    changed: new Set([
+      ...changed.flatMap((item) => item.files || (parts.has(item.part) ? [parts.get(item.part).code.path] : [])),
+      ...files.map(([path]) => path).filter((path) => signs.has(path)),
+    ]),
   };
 }
 
 const pathsOf = (routes) => new Set(routes.map(({ item }) => item.label.replace(/^\S+ /, '')));
 
-// The routes of the app of a part, as true for each number. Null for the
-// app itself, for the way in, which has each route, and with no route.
+// The routes of the app of a part, as true for each number: for a library,
+// the ones of the apps that reach its code (33c). Null for an app with
+// routes, for the way in, which has each route, and with no route.
 function appRoutes(part, world) {
-  const app = (isCode(part) || part.folder) && nearestApp(part, world.parts);
-  if (!app || app === part || part.facts.some((fact) => fact.name === 'urls')) return null;
-  const { apps, routes } = world.reach;
+  const app = (isCode(part) || part.folder || part.quiet) && nearestApp(part, world.parts);
+  if (!app || part.facts.some((fact) => fact.name === 'urls')) return null;
+  const { apps, routes, can } = world.reach;
   if (!apps.has(app)) {
     const all = new Set(insideParts(app.name, world.parts).concat(app));
-    apps.set(app, routes.map(({ owner }) => all.has(owner)));
+    let mine = routes.map(({ owner }) => all.has(owner));
+    const isLibrary = can.size > 0 && !mine.includes(true);
+    if (isLibrary) {
+      const users = new Set([...routeNumbers(app, world).keys()].map((number) => nearestApp(routes[number].owner, world.parts)));
+      mine = routes.map(({ owner }) => users.has(nearestApp(owner, world.parts)));
+    }
+    apps.set(app, { mine, isLibrary });
   }
-  return apps.get(app).includes(true) ? apps.get(app) : null;
+  const { mine, isLibrary } = apps.get(app);
+  return mine.includes(true) && (app !== part || isLibrary) ? mine : null;
 }
 
+// The files of the parts of a part, for the one that is no folder.
+const codeOf = (part, world) => new Set([part, ...insideParts(part.name, world.parts)].map(({ code }) => code.path));
+
 // Says for each path if it is of the part.
-function holdsPath(part) {
+function holdsPath(part, world) {
   const folder = `${pathOf(part)}/`;
-  return (path) => path === part.code.path || path.startsWith(folder);
+  const files = codeOf(part, world);
+  return (path) => files.has(path) || path.startsWith(folder);
 }
 
 // The numbers of the routes that reach the files of a part, or of all with
 // no part, each with true when the code says it. `changed` takes only the
 // changed files.
-function routeNumbers(part, world, changed) {
+function routeNumbers(part, world, changed, holds = part && holdsPath(part, world)) {
   const found = new Map();
-  const holds = part && holdsPath(part);
   for (const [path, runs] of world.reach.files) {
-    if ((part && !holds(path)) || (changed && !world.reach.changed.has(path))) continue;
+    if ((holds && !holds(path)) || (changed && !world.reach.changed.has(path))) continue;
     runs.forEach((list, unsure) => {
       for (let at = 0; at < list.length; at += 2) {
         for (let number = list[at]; number <= list[at + 1]; number += 1) found.set(number, found.get(number) || !unsure);
@@ -73,12 +91,28 @@ function checkList(numbers, mine, { routes, totals }) {
 // Null for an app whose requests the map does not follow.
 const isFollowed = (mine, { files }) => files.some(([, runs]) => runs.some((list) => mine[list[0]]));
 
+// True when a route of the list "can" reach the file.
+const isCan = (mine, { can, routes }, { parts }) => can.size > 0 && routes.some(({ owner }, number) => mine[number] && can.has(nearestApp(owner, parts).name));
+
 // What each address uses, in the words of the card.
-function usedWords(part, world, changed) {
-  if (!changed) return pathOf(part) === part.code.path ? 'it' : 'a file of this folder';
-  const files = [...world.reach.changed].filter(holdsPath(part));
+function usedWords(part, world, changed, can) {
+  if (!changed) {
+    if (!can) return pathOf(part) === part.code.path ? 'it' : 'a file of this folder';
+    return part.quiet || codeOf(part, world).size > 1 || hasFiles(part) ? `a file of this ${part.word}` : 'this file';
+  }
+  const files = [...world.reach.changed].filter(holdsPath(part, world));
   if (files.length !== 1) return `one of the ${files.length} changed files`;
-  return files[0].split('/').pop();
+  // Many files of an app with no fixed names are `mod.rs`.
+  return files[0].split('/').slice(can ? -2 : -1).join('/');
+}
+
+// How many routes reach a file or a folder of the list with no part, for
+// its row on the card of its folder.
+function routeCount(node, world) {
+  const path = node.title.split(' · ')[0];
+  const numbers = routeNumbers(null, world, false, (file) => (node.folder ? file.startsWith(path) : file === path));
+  const { size } = pathsOf([...numbers.keys()].map((number) => world.reach.routes[number]));
+  return size > 0 && plural(size, 'route', 'routes');
 }
 
 // What the list of a class can miss (D788), in the words of the reader: not
@@ -87,7 +121,8 @@ function missingWords(part, world) {
   const app = nearestApp(part, world.parts);
   const { files, notFollowed } = world.reach;
   const own = app && !hasFiles(part) && !answers(part, world) && notFollowed.find(([name]) => name === app.name);
-  if (!own || ![[part.code.path], ...files].some(([path]) => path.endsWith(own[1]) && holdsPath(part)(path))) return null;
+  const holds = own && holdsPath(part, world);
+  if (!own || ![[part.code.path], ...files].some(([path]) => path.endsWith(own[1]) && holds(path))) return null;
   return element('p', 'not-in-list', own[2]);
 }
 
@@ -96,7 +131,8 @@ function reachSection(part, world) {
   const changed = world.view === 'change';
   if (!changed && world.view !== 'impact') return null;
   const mark = changed && world.change && world.change.part(part.name);
-  if (changed && !(mark && (mark.change === 'changed' || mark.change === 'new' || mark.changedInside))) return null;
+  if (changed && !(mark ? mark.change === 'changed' || mark.change === 'new' || mark.changedInside
+    : part.quiet && [...world.reach.changed].some(holdsPath(part, world)))) return null;
   const mine = appRoutes(part, world);
   if (!mine) return null;
   const quiet = (text) => section('to-check', 'Addresses to check', null, element('p', 'none-here', text));
@@ -106,21 +142,23 @@ function reachSection(part, world) {
       : quiet('The map does not know the addresses for this framework yet.');
   }
   const numbers = routeNumbers(part, world, changed);
-  const used = usedWords(part, world, changed);
+  const can = isCan(mine, world.reach, world);
+  const used = usedWords(part, world, changed, can);
   const missing = missingWords(part, world);
-  if (numbers.size === 0) return section('to-check', 'Addresses to check', null, [element('p', 'none-here', `The map found no route that uses ${used}.`), missing]);
+  if (numbers.size === 0) return section('to-check', 'Addresses to check', null, [element('p', 'none-here', `The map found no route that ${can ? 'can use' : 'uses'} ${used}.`), missing]);
   const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
   const rows = routeGroups(sure.concat(unsure)).sort((a, b) => Boolean(b.sure) - Boolean(a.sure));
   const mixed = sure.length > 0;
   const draw = (shown) => {
     const owners = [...new Set(shown.map((row) => row.owner))];
-    return owners.map((owner) => routeGroup(owner, shown.filter((row) => row.owner === owner), world, !mixed));
+    return owners.map((owner) => routeGroup(owner, shown.filter((row) => row.owner === owner), world, !mixed, !can));
   };
   const first = Math.min(REACH_ROWS, many ? rows.filter((row) => row.sure).length : rows.length);
   const hints = [
-    mixed && `Each of these routes uses ${used}${unsure.length > 0 && !many ? '; with the word approximate, the code does not say it for sure' : ''}.`,
+    mixed && `Each of these routes ${can ? 'can use' : 'uses'} ${used}${unsure.length > 0 && !many ? '; with the word approximate, the code does not say it for sure' : ''}.`,
     many && `Many ${mixed ? 'other ' : ''}routes can use ${used}; the code does not say which.`,
-    !mixed && !many && `Approximate: the code does not say that each of these routes uses ${used}.`,
+    !mixed && !many && `Approximate: the code does not say that each of these routes ${can ? 'can use' : 'uses'} ${used}.`,
+    can && '"Can" means: the code of the route can reach it. A request does not always do it.',
   ];
   return section('to-check', 'Addresses to check', words, [
     element('p', 'route-hint', hints.filter(Boolean).join(' ')),
@@ -133,11 +171,12 @@ function reachSection(part, world) {
 const answers = (part, world) => insideParts(part.name, world.parts).concat(part)
   .some(({ entryPoints }) => entryPoints.some((item) => item.interface === 'rest'));
 
-// The sign of each changed file and folder in a row of a frame: it has no box.
-function markRows(svg, { changed }) {
+// The sign of each changed file and folder in a row of a frame: it has no
+// box. `changed` has also the files of the map that the list hides.
+function markRows(svg, { changed, signs }) {
   for (const row of svg.querySelectorAll('.frame-row')) {
     const { path } = row.dataset;
-    const marked = path.endsWith('/') ? [...changed].some((file) => file.startsWith(path)) : changed.has(path);
+    const marked = path.endsWith('/') ? [...changed, ...signs].some((file) => file.startsWith(path)) : changed.has(path) || signs.has(path);
     if (marked) row.firstChild.replaceWith(element('span', 'row-sign', '~', { title: 'changed' }));
   }
 }

@@ -61,6 +61,7 @@ fn facts() -> Facts {
         label: label.to_owned(),
         place: Place::file("src/routes.rs"),
         way_in: "src/routes.rs".to_owned(),
+        through: Vec::new(),
         to: Some(Stop::member(&format!("src/{to}.rs"), "one")),
     };
     Facts {
@@ -229,7 +230,7 @@ fn a_removed_file_is_a_box_only_in_the_view_change() {
         .collect();
     assert_eq!(marks, [gone.as_str()]);
     assert!(
-        view_levels(&now, Some(&before))
+        view_levels(&now, Some(&before), &[])
             .iter()
             .any(|own| own.flow.is_some())
     );

@@ -86,10 +86,10 @@ pub struct Views {
 
 impl Views {
     /// The views of the map of now, with the map of the compared point
-    /// when there is one and it could be made.
+    /// when there is one and it could be made, and the changed files.
     #[must_use]
-    pub fn of(now: &CoreMap, before: Option<&CoreMap>) -> Views {
-        let mut all = view_levels(now, before);
+    pub fn of(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> Views {
+        let mut all = view_levels(now, before, files);
         all.sort_by(|a, b| a.open.cmp(&b.open));
         Views {
             change: before.map(|before| page_change(now, before)),
@@ -173,6 +173,10 @@ struct Snapshot<'a> {
     reach: ReachData<'a>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     not_followed: Vec<(&'a str, &'a str, &'a str)>,
+    /// The Apps whose routes can reach a file, and do not always do it
+    /// (33c, D835).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    can_reach: Vec<&'a StableName>,
     compared: &'a Compared,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
@@ -277,6 +281,7 @@ pub fn snapshot_json(
         now: MapData::of(now, people, &tree.in_files),
         reach: reach_data(reach),
         not_followed: not_followed_data(reach),
+        can_reach: reach.can.iter().collect(),
         compared: &header.compared,
         change: views
             .change

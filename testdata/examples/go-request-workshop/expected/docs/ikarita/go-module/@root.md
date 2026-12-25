@@ -45,6 +45,17 @@ None.
 
 None.
 
+## Addresses to check
+
+- `cmd/desk/admin.go`: `/admin`, `/admin/export/{table}`
+- `cmd/desk/tools.go`: `/loans`, `/loans/members/{id}`, `/tools`, `/tools/{id}`
+- `internal/store/db.go`: `/admin/export/{table}`, `/tools/{id}`
+- `internal/views/frame.templ`: `/loans/members/{id}`
+- `internal/views/member.templ`: `/loans/members/{id}`
+- `web/templates/head.html`: `/tools`, `/…/kiosk/bookings`
+- `web/templates/missing.html`: `/`
+- `web/templates/tools.html`: `/tools`, `/…/kiosk/bookings`
+
 ## Neighbours
 
 None.

@@ -187,6 +187,7 @@ impl ikarita_model::Reader for RustReader {
             facts.starts = request.starts;
             facts.steps = request.steps;
             facts.tables = request.tables;
+            facts.not_followed = request.not_followed;
             facts.not_looked_for.extend(request.entries);
             facts.not_looked_for.extend(folders.entries);
             let (used, variables, more) = extra.finish(&found);
@@ -212,6 +213,7 @@ impl ikarita_model::Reader for RustReader {
         facts.starts = parts.starts;
         facts.steps = parts.steps;
         facts.tables = parts.tables;
+        facts.not_followed = parts.not_followed;
         facts.can_reach = true;
         facts.not_owned = parts.not_owned;
         facts.left = parts.left;

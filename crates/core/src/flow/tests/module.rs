@@ -56,6 +56,7 @@ fn made() -> CoreMap {
         label: label.to_owned(),
         place: Place::file("cmd/shop/main.go"),
         way_in: "cmd/shop/main.go".to_owned(),
+        through: Vec::new(),
         to: Some(Stop::member(to, "one")),
     };
     let step = |from: &str, to: Stop| StepFact {

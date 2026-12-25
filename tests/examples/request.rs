@@ -75,6 +75,9 @@ pub fn request_text(facts: &Facts) -> String {
                 {
                     lines[1].insert(format!("page {sign}{}", stop.path));
                 }
+                None if stop.path.ends_with(".sql") => {
+                    lines[2].insert(format!("query {sign}{}", stop.path));
+                }
                 None => {
                     lines[2].insert(format!("browser {sign}{}", stop.path));
                 }

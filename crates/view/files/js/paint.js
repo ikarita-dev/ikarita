@@ -40,6 +40,9 @@ function countBox(box, words) {
   }
   else box.querySelector('.mark-word').after(node);
   box.classList.add('counted');
+  // In the place of the number of URLs, beside the button and `for ...`.
+  const line = node.closest('.flow .l1');
+  if (line && line.scrollWidth > line.clientWidth) node.textContent = plural(parseInt(words, 10), 'route', 'routes');
   sayBox(box, `${box.getAttribute('aria-label').slice(box.dataset.label.length)}, ${words}`);
 }
 

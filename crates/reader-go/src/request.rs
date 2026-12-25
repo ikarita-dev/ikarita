@@ -95,6 +95,7 @@ pub(crate) fn request_facts(
                 owner: packages[package].part.name.clone(),
                 label: route.label,
                 way_in: route.way_in,
+                through: Vec::new(),
                 place: route.place,
                 to: route.answer.as_ref().map(|answer| reach.stop(answer.unit)),
             });

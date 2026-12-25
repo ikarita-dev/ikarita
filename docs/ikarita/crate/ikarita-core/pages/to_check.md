@@ -33,6 +33,7 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/to_check.rs:5`](../../../../../crates/core/src/pages/to_check.rs#L5)
 - [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/to_check.rs:7`](../../../../../crates/core/src/pages/to_check.rs#L7)
 - [module `ikarita-core::reach`](../reach.md) · approximate · `use` line · [`crates/core/src/pages/to_check.rs:9`](../../../../../crates/core/src/pages/to_check.rs#L9)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/pages/to_check.rs:10`](../../../../../crates/core/src/pages/to_check.rs#L10)
 
 ## Used by
 
@@ -51,11 +52,13 @@ flowchart TB
   crate__ikarita_core__pages__text["module text"]
   crate__ikarita_core__pages__to_Ucheck["module to_check"]:::this
   crate__ikarita_core__reach["module reach"]:::outside
+  crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__pages__part_Upage -.-> crate__ikarita_core__pages__to_Ucheck
   crate__ikarita_core__pages__readme -.-> crate__ikarita_core__pages__to_Ucheck
   crate__ikarita_core__pages__to_Ucheck -.-> crate__ikarita_model
   crate__ikarita_core__pages__to_Ucheck -.-> crate__ikarita_core__pages__text
   crate__ikarita_core__pages__to_Ucheck -.-> crate__ikarita_core__reach
+  crate__ikarita_core__pages__to_Ucheck -.-> crate__ikarita_core__request
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

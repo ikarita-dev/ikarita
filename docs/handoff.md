@@ -1,9 +1,9 @@
 ---
 type: Handoff
-title: "Handoff — the state of 2026-12-24"
+title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:38:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:00:47+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,11 +14,9 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.27` (2026-12-25, run 51612677493), tag
-  `v0.1.0-alpha.27` on `2f03ecf3`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.28` (2026-12-25, run 51693389937), tag
+  `v0.1.0-alpha.28` on `b71abb11`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.28` on `release/0.1.0-alpha.28`
-  (section 2).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -26,9 +24,11 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.28`, `fix/speed-tests`
-  (I3 of the [initiatives](/initiatives.md)) and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.27`, for example
+- **Branches with work on them:** `feat/follow-address` (I4 of the
+  [initiatives](/initiatives.md), with `feat/clear-impact` (I8) inside),
+  `fix/go-version`, `feat/rust-request` and `feat/go-request` (I6), and the
+  branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.28`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -45,7 +45,7 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.28`** (prepared, not published): the text of a file in the map
+- **`0.1.0-alpha.28`** (run 51693389937): the text of a file in the map
   ([34a](/spec/34a-read-files.md), D810 to D815), and release C of the new map:
   the addresses to check after a change of a file, for CakePHP and Laravel
   ([33a](/spec/33a-request-map.md), D785 to D794). The view Change hides no

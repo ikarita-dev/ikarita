@@ -29,6 +29,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `pages/home.tmpl`: `/`
+
 ## Neighbours
 
 None.

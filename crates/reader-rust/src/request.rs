@@ -6,8 +6,8 @@ use std::cell::OnceCell;
 use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::{
-    Budget, EntryPoint, Interface, NotLookedFor, PartFact, Place, ReadFact, RouteStart, ServedFact,
-    StableName, StepFact, Stop, TableFact,
+    Budget, EntryPoint, Interface, NotFollowed, NotLookedFor, PartFact, Place, ReadFact,
+    RouteStart, ServedFact, StableName, StepFact, Stop, TableFact,
 };
 
 mod follow;
@@ -41,6 +41,9 @@ pub(crate) const OVER_STEPS: &str = "Rust files with functions over the limit of
 /// The entry of an SQL text whose table is not fixed.
 pub(crate) const OPEN_TABLE: &str = "SQL with a table name that is not a fixed text";
 
+/// What the list of the addresses of a file can miss (33c).
+const NOT_FOLLOWED: &str = "An address that uses it only through a layer, a job, a function that a template calls or a trait of a library is not in this list.";
+
 /// The files of the tree.
 pub(crate) struct Files<'a> {
     pub set: &'a BTreeSet<String>,
@@ -54,6 +57,7 @@ pub(crate) struct RequestFacts {
     pub steps: Vec<StepFact>,
     pub tables: Vec<TableFact>,
     pub entries: Vec<NotLookedFor>,
+    pub not_followed: Vec<NotFollowed>,
 }
 
 /// The crates that the reader follows: each one that uses axum, and the
@@ -127,7 +131,8 @@ pub(crate) fn request_facts(
         let unit = Place::file(unit.map_or("", |part| part.code.path.as_str()));
         facts.entries.extend(budget.entry(PATTERN, unit));
         front.extend(found.routes.iter().filter_map(|(route, _)| route.answer));
-        let to = |(route, _): &(AxumRoute, usize)| module_part(&index, codes, krate, route.answer);
+        let to =
+            |(route, _): &(AxumRoute, Vec<usize>)| module_part(&index, codes, krate, route.answer);
         let to: Vec<Option<StableName>> = found.routes.iter().map(to).collect();
         give(
             &index,
@@ -137,6 +142,17 @@ pub(crate) fn request_facts(
             &mut parts,
             &mut facts.starts,
         );
+    }
+    if !facts.starts.is_empty() {
+        let all = codes.iter().zip(followed(crates));
+        let all = all.filter(|(_, followed)| *followed);
+        facts.not_followed = all
+            .map(|(code, _)| NotFollowed {
+                app: code.name.clone(),
+                ending: ".rs".to_owned(),
+                text: NOT_FOLLOWED.to_owned(),
+            })
+            .collect();
     }
     let reached = reach(&follower, front, &mut facts);
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();
@@ -187,7 +203,7 @@ fn module_part(
 /// Gives each route to its part, and its start to the facts.
 fn give(
     index: &Index<'_>,
-    routes: Vec<(AxumRoute, usize)>,
+    routes: Vec<(AxumRoute, Vec<usize>)>,
     to: Vec<Option<StableName>>,
     krate: usize,
     parts: &mut Parts<'_>,
@@ -210,7 +226,7 @@ fn give(
         .enumerate()
         .map(|(at, part)| (part.name.clone(), at))
         .collect();
-    for (((route, top), to), at) in routes.into_iter().zip(to).zip(at) {
+    for (((route, through), to), at) in routes.into_iter().zip(to).zip(at) {
         let at = to.and_then(|to| names.get(&to).copied()).unwrap_or(at);
         let Some(part) = own.get_mut(at) else {
             continue;
@@ -222,11 +238,15 @@ fn give(
             pattern: PATTERN.to_owned(),
             place: route.place.clone(),
         });
+        let mut through = through.iter().map(|own| index.functions[*own].file);
+        let way_in = through.next().unwrap_or(&route.place.path).to_owned();
+        let through: BTreeSet<&str> = through.filter(|own| *own != way_in).collect();
         starts.push(RouteStart {
             owner: part.name.clone(),
             label: route.label,
             place: route.place,
-            way_in: index.functions[top].file.to_owned(),
+            way_in,
+            through: through.into_iter().map(str::to_owned).collect(),
             to: route.answer.map(|answer| stop(index, answer.function)),
         });
     }
