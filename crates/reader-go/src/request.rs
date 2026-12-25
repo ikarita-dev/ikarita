@@ -6,7 +6,8 @@ use std::cell::OnceCell;
 use std::collections::BTreeSet;
 
 use ikarita_model::{
-    EntryPoint, Interface, NotLookedFor, Place, RouteStart, ServedFact, StepFact, TableFact,
+    EntryPoint, Interface, NotFollowed, NotLookedFor, Place, RouteStart, ServedFact, StableName,
+    StepFact, TableFact,
 };
 
 mod folder_texts;
@@ -51,6 +52,56 @@ pub(crate) struct RequestFacts {
     pub steps: Vec<StepFact>,
     pub tables: Vec<TableFact>,
     pub entries: Vec<NotLookedFor>,
+    /// What the list of the addresses of a file can miss.
+    pub can_miss: Option<String>,
+}
+
+impl RequestFacts {
+    /// The sentence for each module with code that a request passes (D872).
+    /// `modules` are the names of the modules with their files.
+    pub(crate) fn not_followed(
+        &self,
+        modules: impl Iterator<Item = (StableName, BTreeSet<String>)>,
+    ) -> Vec<NotFollowed> {
+        let Some(text) = &self.can_miss else {
+            return Vec::new();
+        };
+        let starts = self.starts.iter().map(|own| own.place.path.as_str());
+        let steps = self.steps.iter();
+        let steps = steps.flat_map(|own| [own.from.path.as_str(), own.to.path.as_str()]);
+        let passed: BTreeSet<&str> = starts.chain(steps).collect();
+        let is_passed = |files: &BTreeSet<String>| files.iter().any(|own| passed.contains(&**own));
+        modules
+            .filter(|(_, files)| is_passed(files))
+            .map(|(app, _)| NotFollowed {
+                app,
+                ending: ".go".to_owned(),
+                text: text.clone(),
+            })
+            .collect()
+    }
+}
+
+/// What the list of the addresses of a file can miss: one sentence, and one
+/// for the routes of the libraries that the reader does not read.
+fn can_miss(packages: &[ReadPackage], middleware: bool) -> String {
+    let around = if middleware {
+        "the middleware of a router, "
+    } else {
+        ""
+    };
+    let mut text = format!(
+        "An address that uses it only through {around}an interface of a library, a function that a library or a template calls, a function that the code keeps in a field or a list, or a job or a goroutine that does not start in the request is not in this list."
+    );
+    let others = not_followed(packages);
+    let others: Vec<&str> = others
+        .into_iter()
+        .filter(|own| own.starts_with("routes of "))
+        .collect();
+    if !others.is_empty() {
+        text.push_str(&format!(" The {} are not read.", others.join(", the ")));
+    }
+    text
 }
 
 /// The path of the requests. It also gives each route to its part as an
@@ -64,6 +115,7 @@ pub(crate) fn request_facts(
 ) -> RequestFacts {
     let mut facts = RequestFacts::default();
     let mut points: Vec<(usize, EntryPoint)> = Vec::new();
+    let middleware;
     {
         let index = Index::new(packages);
         let values = Values::new(&index);
@@ -95,7 +147,7 @@ pub(crate) fn request_facts(
                 owner: packages[package].part.name.clone(),
                 label: route.label,
                 way_in: route.way_in,
-                through: Vec::new(),
+                through: route.through,
                 place: route.place,
                 to: route.answer.as_ref().map(|answer| reach.stop(answer.unit)),
             });
@@ -112,6 +164,7 @@ pub(crate) fn request_facts(
                 place: None,
             });
         }
+        middleware = found.middleware;
         let pages = reach.reach(answers, &mut facts);
         let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();
         templates.steps(pages, served, folders, &mut steps);
@@ -123,6 +176,9 @@ pub(crate) fn request_facts(
                 facts.entries.push(entry(OVER_STEPS, Place::file(path)));
             }
         }
+    }
+    if !facts.starts.is_empty() {
+        facts.can_miss = Some(can_miss(packages, middleware));
     }
     for (package, point) in points {
         packages[package].part.entry_points.push(point);

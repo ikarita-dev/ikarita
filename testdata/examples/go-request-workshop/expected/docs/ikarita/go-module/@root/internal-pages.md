@@ -29,6 +29,10 @@ None.
 
 - [Go package `cmd/desk`](cmd-desk.md) · exact · Go import · [`cmd/desk/main.go:11`](../../../../cmd/desk/main.go#L11)
 
+## Addresses to check
+
+- `pages.go`: `/`, `/tools`
+
 ## Neighbours
 
 ```mermaid

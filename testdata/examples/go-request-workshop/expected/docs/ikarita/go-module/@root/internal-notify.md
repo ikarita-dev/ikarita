@@ -32,6 +32,10 @@ None.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `notify.go`: approximate: `/loans`, `/status/bell`
+
 ## Neighbours
 
 ```mermaid

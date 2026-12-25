@@ -29,6 +29,11 @@ None.
 
 - [Go package `cmd/desk`](cmd-desk.md) · exact · Go import · [`cmd/desk/tools.go:9`](../../../../cmd/desk/tools.go#L9)
 
+## Addresses to check
+
+- `frame.templ`: `/loans/members/{id}`
+- `member.templ`: `/loans/members/{id}`
+
 ## Neighbours
 
 ```mermaid

@@ -1,7 +1,7 @@
 //! The functions behind a method of an interface: each type of the
 //! repository that has the methods that the interface asks.
 
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 use std::rc::Rc;
 
 use super::{Value, Values};
@@ -16,15 +16,21 @@ impl<'a> Values<'_, 'a> {
             Value::Function(own) => vec![(*own, true)],
             Value::Interface(ty, name) => {
                 let types = self.implementations(*ty);
-                let sure = types.len() == 1;
                 let methods =
                     types
                         .iter()
-                        .filter_map(|own| match self.index.member(&Ty::Own(*own), name) {
-                            Some(Member::Method(method)) => Some((method, sure)),
+                        .map(|own| match self.index.member(&Ty::Own(*own), name) {
+                            Some(Member::Method(method)) => Some(method),
                             _ => None,
                         });
-                methods.collect()
+                // A type that embeds another one gives the same method.
+                let methods: BTreeSet<Option<usize>> = methods.collect();
+                let sure = methods.len() == 1;
+                methods
+                    .into_iter()
+                    .flatten()
+                    .map(|own| (own, sure))
+                    .collect()
             }
             _ => Vec::new(),
         }

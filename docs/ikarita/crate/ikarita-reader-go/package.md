@@ -43,7 +43,7 @@ Indirect: 9 more parts, through the parts above.
 - [module `ikarita-reader-go::packages`](packages.md) · approximate · `use` line · [`crates/reader-go/src/packages.rs:14`](../../../../crates/reader-go/src/packages.rs#L14)
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/source.rs:110`](../../../../crates/reader-go/src/patterns/source.rs#L110)
 - [module `ikarita-reader-go::relations`](relations.md) · approximate · `use` line · [`crates/reader-go/src/relations.rs:9`](../../../../crates/reader-go/src/relations.rs#L9)
-- [module `ikarita-reader-go::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-go/src/request.rs:27`](../../../../crates/reader-go/src/request.rs#L27)
+- [module `ikarita-reader-go::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-go/src/request.rs:28`](../../../../crates/reader-go/src/request.rs#L28)
 
 Indirect: 3 more parts, through the parts above.
 

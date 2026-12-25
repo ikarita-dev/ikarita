@@ -14,6 +14,8 @@ use super::templates::{Files, Templates};
 use super::values::{Value, Values};
 use super::{OPEN_TABLE, OPEN_TEMPLATE, RequestFacts, entry};
 
+mod kept;
+
 pub(super) struct Reach<'r, 'i, 'a> {
     pub values: &'r Values<'i, 'a>,
     pub files: &'r Files<'r>,
@@ -166,10 +168,11 @@ impl Reach<'_, '_, '_> {
                     self.sql(function, at, *line, &mut own);
                 }
                 Step::Name(_) | Step::Select(..) if !parts.contains(&at) => {
-                    if let Some((global, at)) = self.values.global(function, at)
-                        && let Some((at, line)) = self.first_text(global, at)
-                    {
-                        self.sql(global, at, line, &mut own);
+                    if let Some((global, at)) = self.values.global(function, at) {
+                        self.kept(global, at, &mut own);
+                        if let Some((at, line)) = self.first_text(global, at) {
+                            self.sql(global, at, line, &mut own);
+                        }
                     }
                 }
                 _ => {}

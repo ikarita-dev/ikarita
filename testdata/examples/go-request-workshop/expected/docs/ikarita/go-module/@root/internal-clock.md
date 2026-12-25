@@ -33,6 +33,10 @@ None.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `clock.go`: `/board/today`, `/loans`, `/status/open`
+
 ## Neighbours
 
 ```mermaid

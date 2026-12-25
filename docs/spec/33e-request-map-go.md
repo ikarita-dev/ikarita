@@ -4,7 +4,7 @@ title: "ikarita spec 33e — the path of a request in a Go app"
 description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
 tags: [ikarita, spec, reader, go, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T12:40:00+09:00" }
 ---
 
 A Go app has a folder for each feature, as a Rust app. So its picture is the
@@ -176,6 +176,49 @@ with GORM, `net/http` with interfaces, and gorilla/mux with Echo. Its
 `go.mod`: the other files, the served folder with a setting before it, and the
 reasons of the folders.
 
+# The addresses to check
+
+The card and the committed map say which addresses can use a file, as for Rust
+(33c, D835, D872).
+
+1. A route has the files that its steps reach. It has also the file with the
+   route, and each file that makes one of its routers or puts one in another
+   one: a change there can change the address.
+2. The word `approximate` is there when the code does not prove the step: an
+   interface whose types have different methods, or a function that the code
+   takes from a list or a map of its package. A type that only embeds another
+   one has the same method, so it adds no doubt.
+3. One sentence says what the list can miss: the middleware of a router (only
+   when a router has some), an interface of a library, a function that a
+   library or a template calls, a function in a field or a list, and a job or a
+   goroutine that does not start in the request. When the module also uses a
+   library of the third column of the first table for routes, a second sentence
+   names it.
+4. In the committed map, the page of a package has one line for each file
+   directly in its folder ([09c](/spec/09c-committed-map-pages.md)).
+
+**The comparison**, on 2026-12-25: each address of each `.go` file of three
+public apps, with the call graph of a type checker
+(`golang.org/x/tools`, VTA). The list of the files is complete, not a sample.
+
+| App | Files of Go with addresses | Addresses in them | Approximate | Wrong with no `approximate` |
+| --- | --- | --- | --- | --- |
+| miniflux | 291 | 3767 | 16 | 0 |
+| wakapi | 144 | 1474 | 9 | 0 |
+| gotify | 39 | 340 | 0 | 0 |
+
+- The call graph confirms 5146 of the 5581 addresses. 57 more are in the file
+  with the route itself. The other 378 are in the five files that make the
+  routers, which rule 1 adds; these files were read by hand.
+- The 227 addresses of templates and browser files were compared by name: each
+  file has its name in another file of the same route.
+- The comparison found addresses that were missing. Two causes are corrected: a
+  call in `append(all, more(x)...)`, and a function in a map of the package.
+  The rest is what the sentence names: in gotify, the functions that run after
+  a user is deleted, and the sign-in check of a group of routes. One case is
+  open: in wakapi a generic function gives the handler of `/leaderboard`, so
+  the list of `main.go` does not have this address.
+
 # The measures
 
 The reader was compared with a type checker (`go/types` with a call graph) on
@@ -226,8 +269,6 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 - A content folder at the top (`content/`) is a quiet box with no line, as in
   33c. Its card names the package that reads it, but the view Impact puts no
   mark on the box of this package.
-- The section `Addresses to check` is not there for Go yet, as for Rust: its
-  words say `uses`, and these steps say `can` (D835).
 
 # The decisions
 
@@ -245,6 +286,7 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 | D869 | The path of a served folder from the outlines, also after a setting |
 | D870 | A folder below a root package says what is in it |
 | D871 | The reason of a quiet box is never cut |
+| D872 | The addresses to check |
 
 # Related
 

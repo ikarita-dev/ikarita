@@ -30,6 +30,10 @@ None.
 
 - [Go package `cmd/desk`](cmd-desk.md) · exact · Go import · [`cmd/desk/main.go:13`](../../../../cmd/desk/main.go#L13)
 
+## Addresses to check
+
+- `stock.go`: `/loans`
+
 ## Neighbours
 
 ```mermaid

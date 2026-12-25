@@ -93,6 +93,8 @@ impl Body<'_> {
                 Some(self.make(ty, &names, field("body")?, depth + 1))
             }
             "func_literal" => self.closure(node, depth),
+            // `append(all, more(own)...)`.
+            "variadic_argument" => self.expr(node.named_child(0)?, depth + 1),
             kind if kind.ends_with("_type") || kind == "type_identifier" => {
                 Some(self.push(Step::Typed(type_of(node, self.source))))
             }

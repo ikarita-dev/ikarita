@@ -126,6 +126,15 @@ impl Reader for GoReader {
             let folders: Vec<&str> = modules.iter().map(|own| own.folder.as_str()).collect();
             request_facts(&mut packages, &tree.files, &read, &folders_served, &folders)
         })?;
+        // The code of each module.
+        let files = modules.iter().enumerate().map(|(at, module)| {
+            let own = packages.iter().zip(&owners);
+            let own = own.filter(|(_, owner)| **owner == at);
+            let files = own.flat_map(|(package, _)| &package.content);
+            let files = files.map(|(path, _)| path.clone()).collect();
+            (module.name.clone(), files)
+        });
+        let not_followed = request.not_followed(files);
         not_looked_for.extend(request.entries);
         let mut parts: Vec<_> = modules
             .iter()
@@ -150,6 +159,7 @@ impl Reader for GoReader {
             starts: request.starts,
             steps: request.steps,
             tables: request.tables,
+            not_followed,
             can_reach: true,
             ..Facts::default()
         };

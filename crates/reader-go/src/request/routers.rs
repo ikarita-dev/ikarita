@@ -31,10 +31,19 @@ enum Key {
     Default,
 }
 
+/// A router around another one.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Around {
+    node: usize,
+    prefix: String,
+    /// The file that puts the one in the other.
+    file: Option<usize>,
+}
+
 struct Node {
     routes: Option<Routes>,
-    /// The routers around this one, each with its prefix.
-    around: Vec<(usize, String)>,
+    /// The routers around this one.
+    around: Vec<Around>,
     /// The node that is the same router.
     same: Option<usize>,
 }
@@ -65,6 +74,8 @@ pub(super) struct Route {
     pub file: usize,
     /// The file that makes the outer router of this route.
     pub way_in: String,
+    /// The other files that make its routers or put one in another.
+    pub through: Vec<String>,
     pub answer: Option<Answer>,
 }
 
@@ -198,9 +209,10 @@ impl<'v, 'i, 'a> Routers<'v, 'i, 'a> {
         }
     }
 
-    fn put(&mut self, inner: usize, around: usize, prefix: String) {
+    /// `file` puts a router in another one.
+    fn put(&mut self, inner: usize, node: usize, prefix: String, file: Option<usize>) {
         let inner = self.first(inner);
-        let own = (around, prefix);
+        let own = Around { node, prefix, file };
         if !self.nodes[inner].around.contains(&own) {
             self.nodes[inner].around.push(own);
         }
@@ -210,7 +222,7 @@ impl<'v, 'i, 'a> Routers<'v, 'i, 'a> {
     fn live(&self, routes: &[bool]) -> HashSet<usize> {
         let mut around: HashMap<usize, Vec<usize>> = HashMap::new();
         for at in 0..self.nodes.len() {
-            let own = self.nodes[at].around.iter().map(|own| self.first(own.0));
+            let own = self.nodes[at].around.iter().map(|own| self.first(own.node));
             around.entry(self.first(at)).or_default().extend(own);
         }
         for own in &self.mounted {
@@ -248,11 +260,15 @@ impl<'v, 'i, 'a> Routers<'v, 'i, 'a> {
         for (own, is_route) in std::mem::take(&mut self.mounted).into_iter().zip(routes) {
             match own.raw.node {
                 _ if is_route => self.raws.push(own.raw),
-                Some(node) => self.put(own.inner, node, own.prefix),
+                Some(node) => self.put(own.inner, node, own.prefix, Some(own.raw.file)),
                 None => {}
             }
         }
         self.labels()
+    }
+
+    fn file_of(&self, function: usize) -> Option<usize> {
+        Some(self.values.index.functions[function].file)
     }
 
     fn entry(&mut self, text: &'static str, function: usize, line: u32) {

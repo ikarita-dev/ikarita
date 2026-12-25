@@ -34,6 +34,10 @@ x-ikarita-format: "1"
 
 None.
 
+## Addresses to check
+
+- `router.go`: `/admin/cache`, `/admin/health`, `/admin/report`, `/admin/report/day`, `/admin/reports/month`, `/admin/reports/week`, `/admin/stock`, `/admin/stock/{id}`, `/admin/trace`, `/admin/tunnel`, `/admin/v1/users`, `/admin/v1/users/{id}/*`, `/metrics`, `/orders`, `/orders/{id}`, `/products`
+
 ## Neighbours
 
 ```mermaid

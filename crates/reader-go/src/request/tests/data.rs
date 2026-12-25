@@ -31,6 +31,7 @@ fn an_interface_goes_to_its_types_and_not_to_the_one_of_a_test() {
 type store interface{ Save() error }
 type disk struct{}
 func (disk) Save() error { return nil }
+type box struct{ *disk }
 type mockStore struct{}
 func (mockStore) Save() error { return nil }
 
@@ -49,6 +50,46 @@ func x(w http.ResponseWriter, r *http.Request) { own.store.Save(); own.sender.Se
     assert_eq!(
         steps(&[("main.go", &code)]),
         ["x > disk.Save", "x > ~mail.Send", "x > ~sms.Send"]
+    );
+}
+
+/// D872: a value of the running program chooses the function.
+#[test]
+fn a_function_in_a_map_or_a_list_of_the_package() {
+    let code = with(
+        r#"
+type rule struct{ least int; apply func(string) string }
+var shared = rule{apply: upper}
+var rules = map[string]rule{
+	"trim": {apply: trim},
+	"cut": {least: 1, apply: func(own string) string { return cut(own) }},
+	"upper": shared,
+}
+var checks = []func(string) string{lower}
+var other = []func(string) string{unused}
+func upper(own string) string { return own }
+func lower(own string) string { return own }
+func trim(own string) string { return own }
+func cut(own string) string { return own }
+func more(own string) []string { return nil }
+func unused(own string) string { return own }
+func x(w http.ResponseWriter, r *http.Request) {
+	if rule, ok := rules[r.URL.Path]; ok { rule.apply("a") }
+	for _, check := range checks { check("a") }
+	names := append([]string{}, more("a")...)
+}
+"#,
+    );
+    assert_eq!(
+        steps(&[("main.go", &code)]),
+        [
+            "closure at line 18 > cut",
+            "x > ~closure at line 18",
+            "x > ~lower",
+            "x > more",
+            "x > ~trim",
+            "x > ~upper"
+        ]
     );
 }
 

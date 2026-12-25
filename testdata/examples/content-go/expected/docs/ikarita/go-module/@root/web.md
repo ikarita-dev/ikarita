@@ -29,6 +29,10 @@ None.
 
 - [Go package `cmd/shop`](cmd-shop.md) · exact · Go import · [`cmd/shop/main.go:9`](../../../../cmd/shop/main.go#L9)
 
+## Addresses to check
+
+- `web.go`: `/`
+
 ## Neighbours
 
 ```mermaid

@@ -63,7 +63,7 @@ impl Routers<'_, '_, '_> {
             let given = arg.and_then(|arg| self.node(function, arg));
             let own = self.key(Key::Parameter(to.0, to.1, number), routes);
             match given {
-                Some(given) => self.put(own, given, String::new()),
+                Some(given) => self.put(own, given, String::new(), self.file_of(function)),
                 None if routes.is_some() => self.open(own),
                 None => {}
             }
@@ -160,7 +160,7 @@ impl Routers<'_, '_, '_> {
         };
         let own = self.key(Key::Parameter(to.0, to.1, 0), Some(Routes::Chi));
         match self.node(function, on) {
-            Some(around) => self.put(own, around, prefix),
+            Some(around) => self.put(own, around, prefix, self.file_of(function)),
             None => self.open(own),
         }
     }
@@ -210,7 +210,7 @@ impl Routers<'_, '_, '_> {
                 self.entry(routes.unreadable(), function, call.line);
                 // The routes of a router with an unknown prefix stay.
                 if let (Some((inner, _)), Some(node)) = (inner, node) {
-                    self.put(inner, node, ikarita_model::HOLE.to_string());
+                    self.put(inner, node, ikarita_model::HOLE.to_string(), Some(file));
                 }
                 continue;
             };

@@ -165,7 +165,7 @@ impl Routers<'_, '_, '_> {
         let around = self.node(function, on);
         let own = self.key(Key::Made(function, at), Some(routes));
         if let Some(around) = around {
-            self.put(own, around, prefix);
+            self.put(own, around, prefix, self.file_of(function));
         } else {
             self.open(own);
         }
@@ -175,7 +175,7 @@ impl Routers<'_, '_, '_> {
     /// A router whose place in the app is not known.
     pub(super) fn open(&mut self, node: usize) {
         let unknown = self.key(Key::Field(usize::MAX, String::new()), None);
-        self.put(node, unknown, ikarita_model::HOLE.to_string());
+        self.put(node, unknown, ikarita_model::HOLE.to_string(), None);
     }
 
     /// The text of an argument, with an entry when it is not fixed.
