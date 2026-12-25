@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:24:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:47:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -754,7 +754,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D873 | 2026-12-25 | **A template that a `{% match %}` chooses is approximate, and the card names a router library that the map does not read.** The code does not prove which template a route shows. In an app with utoipa-axum most addresses can be missing, and a short list with no word about it would be false. Proposed by the lead; the owner has not confirmed it. |
 | D874 | 2026-12-25 | **The reason of a quiet box is never cut** (12d, 33a; it details D759). A folder that is only a folder of the open App says `part of the Go module`, because the name of the App is above the picture. When two reasons have no room, the box says the first one. The title of the box, its card and the list have the complete words. Asked for by the lead; the owner has not confirmed it. |
 | D875 | 2026-12-25 | **"Addresses to check" for Go, in the form of Rust** (33e; it details D835). The files that make the routers of a route, or put one in another one, have its address. A step is approximate when an interface has different methods for it, or when the code takes the function from a list or a map. One sentence names what the list can miss. In the committed map, the page of a Go package has one line for each file directly in its folder. Asked for by the lead; the details are proposals; the owner has not confirmed them. |
-| D880 | 2026-12-25 | **The limit of the style and the script is 200 000 bytes, not 192 000** (12g; it amends D748 and D857, which lets it go up to 256 000 bytes when a feature needs it). Two features came together: follow one address (35a) and the picture of a request for Rust and Go (33c). The page has 199 259 bytes in the mode `local`, 189 231 in the mode `file` and 195 874 in the mode `shared`, with the addresses to check for Rust. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
+| D880 | 2026-12-25 | **The limit of the style and the script is 200 000 bytes, not 192 000** (12g; it amends D748 and D857, which lets it go up to 256 000 bytes when a feature needs it). Two features came together: follow one address (35a) and the picture of a request for Rust and Go (33c). The page has 199 489 bytes in the mode `local`, 189 461 in the mode `file` and 196 104 in the mode `shared`, with the addresses to check for Rust. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
 
 # Notes
 
