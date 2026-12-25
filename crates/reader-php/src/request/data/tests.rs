@@ -3,6 +3,8 @@ use ikarita_model::{Facts, TableAccess};
 use crate::child::PhpFiles;
 use crate::{facts, run};
 
+mod models;
+
 const CAKE: &str = r#"{ "name": "shop/shop", "require": { "cakephp/cakephp": "^5.0" }, "autoload": { "psr-4": { "App\\": "src/" } } }"#;
 const LARAVEL: &str = r#"{ "name": "shop/shop", "require": { "laravel/framework": "^12.0" }, "autoload": { "psr-4": { "App\\": "app/" } } }"#;
 
@@ -307,62 +309,4 @@ fn a_transaction_gives_what_its_closure_gives() {
     let body = "$order = DB::transaction(function (): Order { $order = new Order(); return $order; }); $order->tags;";
     let tables = vec!["r order_tag".to_owned(), "r tags".to_owned()];
     assert_eq!(laravel(body), (tables, 0));
-}
-
-/// The table of each model, with its file.
-fn models(facts: &Facts) -> Vec<(&str, &str)> {
-    let own = facts.model_tables.iter();
-    own.map(|fact| (fact.path.as_str(), fact.table.as_str()))
-        .collect()
-}
-
-#[test]
-fn a_model_has_its_table_and_a_base_class_only_with_a_proof() {
-    let base = "<?php namespace App\\Models; class Model extends \\Illuminate\\Database\\Eloquent\\Model {}";
-    let order = "<?php namespace App\\Models; class Order extends Model {}";
-    let user = "<?php namespace App\\Models; class User extends Model {}";
-    let admin =
-        "<?php namespace App\\Models; class Admin extends User { protected $table = 'staff'; }";
-    let desk = "<?php namespace App; use App\\Models\\User; class Desk { function all() { return User::all(); } }";
-    let mut files = vec![
-        ("composer.json", LARAVEL),
-        ("artisan", "<?php"),
-        ("app/Models/Model.php", base),
-        ("app/Models/Order.php", order),
-        ("app/Models/User.php", user),
-        ("app/Models/Admin.php", admin),
-    ];
-    let expected = [
-        ("app/Models/Admin.php", "staff"),
-        ("app/Models/Order.php", "orders"),
-    ];
-    assert_eq!(models(&facts_of(&files)), expected);
-    // Another file uses the table of the base class.
-    files.push(("app/Desk.php", desk));
-    let facts = facts_of(&files);
-    assert_eq!(models(&facts)[..2], expected);
-    assert_eq!(models(&facts)[2..], [("app/Models/User.php", "users")]);
-}
-
-#[test]
-fn a_table_class_of_cakephp_has_its_table_and_an_entity_has_none() {
-    let facts = facts_of(&[
-        ("composer.json", CAKE),
-        ("bin/cake.php", "<?php"),
-        (
-            "src/Model/Entity/Order.php",
-            "<?php namespace App\\Model\\Entity; class Order extends \\Cake\\ORM\\Entity {}",
-        ),
-        (
-            "src/Model/Table/OrdersTable.php",
-            "<?php namespace App\\Model\\Table; class OrdersTable extends \\Cake\\ORM\\Table {
-                function initialize(array $config): void { $this->setTable('shop_orders'); } }",
-        ),
-    ]);
-    assert_eq!(
-        models(&facts),
-        [("src/Model/Table/OrdersTable.php", "shop_orders")]
-    );
-    // The table of a model is no use of a request.
-    assert!(facts.tables.iter().all(|fact| fact.from.member.is_some()));
 }
