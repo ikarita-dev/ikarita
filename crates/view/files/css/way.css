@@ -4,10 +4,11 @@
 .follows .line:not(.on-way), .follows .line-word[data-to]:not(.on-way) { display: none; }
 .follows .line.on-way { --lw: 2.4; opacity: 1; }
 .follows .request * { opacity: 1; }
+.follows .off-way { display: none; }
 .on-way:not(.open-folder) .shape { stroke: var(--accent); stroke-width: 1.8; }
 .follows .inside, .follows .l4 { display: none; }
 .way-number { flex-shrink: 0; min-width: 15px; padding: 0 3px; background: var(--accent-fill); font: 700 10.5px/15px var(--mono); text-align: center; color: var(--bg); }
-.way-lines { display: block; font-weight: 700; color: var(--text); }
+.way-lines { display: block; flex-shrink: 0; font-weight: 700; color: var(--text); }
 .way-lines div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .on-way .item-text, .follows .more-row.on-way { color: var(--text); }
 .more-row.on-way { max-width: 100%; }

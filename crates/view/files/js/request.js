@@ -152,7 +152,7 @@ function flowBox(place, part, look) {
 
 // One line that several boxes share (33c, D833).
 function sharedNode({ path, arrows, word }) {
-  return svgElement('g', { class: 'request' }, [
+  return svgElement('g', { class: 'request shared' }, [
     svgElement('path', { class: 'path', d: path }),
     arrows.map((arrow) => svgElement('path', { class: 'head', d: arrowHead(arrow) })),
     wordNode(word),
