@@ -60,7 +60,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `apps/walk/app`](apps-walk/app.md) · No description yet. · uses 1, used by 0
+- [folder `apps/walk/app`](apps-walk/app.md) · Folder. · uses 1, used by 0
 
 ### Row 2
 

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder apps/web/app"
-description: "No description yet."
+description: "Folder."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+- URLs: `2`
 
 ## Entry points and pages
 

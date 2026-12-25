@@ -10,6 +10,14 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Next.js app `shop`](js-app/@root.md):
+
+- The way in: [folder `app`](js-app/@root/app.md) · URLs: 1
+- The code that answers: [folder `app`](js-app/@root/app.md)
+- The pages: [folder `app`](js-app/@root/app.md)
+
 ## What the map did not look for
 
 - SQL tables
@@ -26,7 +34,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-7 of 7 parts have no description.
+6 of 6 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -35,7 +43,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [TypeScript file `lib/alone.ts`](js-app/@root/lib/alone~2ets.md) · [`lib/alone.ts`](../../lib/alone.ts)
 - [TypeScript file `lib/mail.ts`](js-app/@root/lib/mail~2ets.md) · [`lib/mail.ts`](../../lib/mail.ts)
 - [TypeScript file `lib/only-tested.ts`](js-app/@root/lib/only~2dtested~2ets.md) · [`lib/only-tested.ts`](../../lib/only-tested.ts)
-- [folder `app`](js-app/@root/app.md) · [`app/page.tsx`](../../app/page.tsx)
 - [folder `lib`](js-app/@root/lib.md) · [`lib/alone.ts`](../../lib/alone.ts)
 
 ## The top of the repository

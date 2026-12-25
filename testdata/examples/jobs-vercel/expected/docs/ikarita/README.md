@@ -10,6 +10,14 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Next.js app `apps/web`](js-app/apps-web.md):
+
+- The way in: [folder `apps/web/app`](js-app/apps-web/app.md) · URLs: 2
+- The code that answers: [folder `apps/web/app`](js-app/apps-web/app.md)
+- The pages: [folder `apps/web/app`](js-app/apps-web/app.md)
+
 ## What the map did not look for
 
 - SQL tables
@@ -30,13 +38,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-7 of 8 parts have no description.
+6 of 7 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [TypeScript file `apps/web/app/api/cron/daily/route.ts`](js-app/apps-web/app/api/cron/daily/route~2ets.md) · [`apps/web/app/api/cron/daily/route.ts`](../../apps/web/app/api/cron/daily/route.ts)
 - [TypeScript file `apps/web/app/api/cron/weekly/route.ts`](js-app/apps-web/app/api/cron/weekly/route~2ets.md) · [`apps/web/app/api/cron/weekly/route.ts`](../../apps/web/app/api/cron/weekly/route.ts)
-- [folder `apps/web/app`](js-app/apps-web/app.md) · [`apps/web/app/api/cron/daily/route.ts`](../../apps/web/app/api/cron/daily/route.ts)
 - [folder `apps/web/app/api`](js-app/apps-web/app/api.md) · [`apps/web/app/api/cron/daily/route.ts`](../../apps/web/app/api/cron/daily/route.ts)
 - [folder `apps/web/app/api/cron`](js-app/apps-web/app/api/cron.md) · [`apps/web/app/api/cron/daily/route.ts`](../../apps/web/app/api/cron/daily/route.ts)
 - [folder `apps/web/app/api/cron/daily`](js-app/apps-web/app/api/cron/daily.md) · [`apps/web/app/api/cron/daily/route.ts`](../../apps/web/app/api/cron/daily/route.ts)

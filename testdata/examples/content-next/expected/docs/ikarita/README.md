@@ -10,6 +10,14 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Next.js app `school-web`](js-app/@root.md):
+
+- The way in: [folder `app`](js-app/@root/app.md) · URLs: 4
+- The code that answers: [folder `app`](js-app/@root/app.md)
+- The pages: [folder `app`](js-app/@root/app.md)
+
 ## What the map did not look for
 
 - SQL tables
@@ -26,11 +34,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-6 of 12 parts have no description.
+5 of 11 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
-- [folder `app`](js-app/@root/app.md) · [`app/api/search/route.ts`](../../app/api/search/route.ts)
 - [folder `app/api`](js-app/@root/app/api.md) · [`app/api/search/route.ts`](../../app/api/search/route.ts)
 - [folder `app/api/search`](js-app/@root/app/api/search.md) · [`app/api/search/route.ts`](../../app/api/search/route.ts)
 - [folder `app/learn`](js-app/@root/app/learn.md) · [`app/learn/[slug]/page.tsx`](../../app/learn/%5Bslug%5D/page.tsx)

@@ -410,7 +410,9 @@
       "outputs": [],
       "description": null,
       "facts": [],
-      "tags": [],
+      "tags": [
+        "runs in the browser"
+      ],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -572,10 +574,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:.",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "6"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [
@@ -896,10 +908,20 @@
       "form": "plain",
       "word": "folder",
       "label": "pages",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:legacy",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "3"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],

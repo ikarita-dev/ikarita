@@ -47,85 +47,130 @@
     },
     {
       "open": "js-app:.",
-      "width": 578,
-      "height": 478,
-      "rowCount": 4,
+      "width": 564,
+      "height": 300,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 517.4,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 456,
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 214.4,
+        "x": 108,
+        "y": 94,
+        "width": 291,
         "height": 28,
-        "text": "Next.js app shop · 2 inside"
+        "text": "Next.js app shop · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "js-one-time-helper",
-          "x": 68.4,
-          "y": 30,
+          "x": 176.2,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 266.8,
-          "y": 30,
+          "x": 374.6,
+          "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M303.4 64C303.4 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M411.2 58V84",
       "boxes": [
         {
           "part": "js-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 102.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 216,
+          "height": 96,
+          "look": "frame",
+          "name": "app/"
+        },
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 177,
+          "width": 168,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/"
         },
         {
           "part": "js-folder:lib",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 102.2,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 360,
+          "y": 132,
+          "width": 156,
+          "height": 42,
+          "look": "small",
+          "name": "lib/",
+          "text": "3 parts inside"
         }
       ],
       "lines": [
         {
+          "from": "js-file:app/page.tsx",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M300 180L306 180Q312 180 312 174L312 174Q312 168 318 168L353 168",
+          "arrow": {
+            "x": 360,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-folder:app",
           "to": "js-folder:lib",
           "removed": false,
-          "path": "M204.2 298L204.2 345",
+          "path": "M324 168L353 168",
           "arrow": {
-            "x": 204.2,
-            "y": 352,
-            "direction": "down"
-          }
+            "x": 360,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
       "quiet": {
-        "width": 145,
+        "width": 156,
         "boxes": [
           [
             "scripts",
-            378.4,
+            360,
             182
           ]
         ]

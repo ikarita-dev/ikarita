@@ -12,6 +12,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## The path of a request
 
+In [Next.js app `apps/web`](js-app/apps-web.md):
+
+- The way in: [folder `apps/web/app`](js-app/apps-web/app.md) · URLs: 1
+- The code that answers: [folder `apps/web/app`](js-app/apps-web/app.md)
+- The pages: [folder `apps/web/app`](js-app/apps-web/app.md)
+
 In [Rails app `apps/help`](ruby-app/apps-help.md):
 
 - The way in: [routes `apps/help/config/routes.rb`](ruby-app/apps-help/config/routes~2erb.md) · URLs: 1
@@ -34,12 +40,11 @@ In [Rails app `apps/help`](ruby-app/apps-help.md):
 
 ## Descriptions
 
-6 of 12 parts have no description.
+5 of 11 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [JavaScript file `packages/lessons/index.js`](js-app/packages-lessons/index~2ejs.md) · [`packages/lessons/index.js`](../../packages/lessons/index.js)
-- [folder `apps/web/app`](js-app/apps-web/app.md) · [`apps/web/app/learn/page.tsx`](../../apps/web/app/learn/page.tsx)
 - [folder `apps/web/app/learn`](js-app/apps-web/app/learn.md) · [`apps/web/app/learn/page.tsx`](../../apps/web/app/learn/page.tsx)
 - [folder `apps/help/app`](ruby-app/apps-help/app.md) · [`apps/help/app/controllers/faqs_controller.rb`](../../apps/help/app/controllers/faqs_controller.rb)
 - [Rails controllers `apps/help/app/controllers`](ruby-app/apps-help/app/controllers.md) · [`apps/help/app/controllers/faqs_controller.rb`](../../apps/help/app/controllers/faqs_controller.rb)

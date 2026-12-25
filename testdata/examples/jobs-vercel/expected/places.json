@@ -113,52 +113,119 @@
     },
     {
       "open": "js-app:apps/web",
-      "width": 556,
-      "height": 436,
-      "rowCount": 4,
+      "width": 504,
+      "height": 618,
+      "rowCount": 2,
       "frame": {
-        "x": 107.3,
-        "y": 242,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 396,
+        "height": 300,
+        "heightNow": 300
       },
       "head": {
-        "x": 121.3,
-        "y": 256,
-        "width": 207.2,
+        "x": 108,
+        "y": 94,
+        "width": 291,
         "height": 28,
-        "text": "Next.js app web · 1 inside"
+        "text": "Next.js app web · 2 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "jobs-vercel",
-          "x": 170,
-          "y": 30,
+          "x": 174.1,
+          "y": 24,
           "width": 109.8,
           "height": 34
         },
         {
           "name": "js-app:apps/web",
           "text": "web",
-          "x": 313.8,
-          "y": 30,
+          "x": 317.9,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M349.8 64C349.8 87 274 87 274 110L274 180C274 207 224.9 207 224.9 234L224.9 250L224.9 256",
+      "contains": "M353.9 58V84",
       "boxes": [
+        {
+          "part": "js-folder:apps/web/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 336,
+          "height": 204,
+          "look": "frame",
+          "name": "app/"
+        },
+        {
+          "part": "js-folder:apps/web/app/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 177,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "api/"
+        },
+        {
+          "part": "js-folder:apps/web/app/api/cron",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 213,
+          "width": 270,
+          "height": 30,
+          "look": "small",
+          "name": "cron/"
+        },
+        {
+          "part": "js-folder:apps/web/app/api/cron/daily",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 168,
+          "y": 249,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "daily/",
+          "text": "GET /api/cron/daily"
+        },
+        {
+          "part": "js-folder:apps/web/app/api/cron/weekly",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 168,
+          "y": 285,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "weekly/",
+          "text": "GET /api/cron/weekly"
+        },
         {
           "part": "vercel-cron:/api/cron/daily@apps/web",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 30,
-          "y": 118,
-          "width": 227,
+          "x": 156,
+          "y": 444,
+          "width": 228,
           "height": 54
         },
         {
@@ -167,21 +234,10 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 291,
-          "y": 118,
-          "width": 234.8,
+          "x": 156,
+          "y": 540,
+          "width": 240,
           "height": 54
-        },
-        {
-          "part": "js-folder:apps/web/app",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 175.9,
-          "y": 310,
-          "width": 204,
-          "height": 96
         }
       ],
       "lines": [
@@ -189,25 +245,62 @@
           "from": "vercel-cron:/api/cron/daily@apps/web",
           "to": "js-folder:apps/web/app",
           "removed": false,
-          "path": "M143.5 172C143.5 203 343.9 203 343.9 234L343.9 250L343.9 248L343.9 292C343.9 297.5 239.1 297.5 239.1 303",
+          "path": "M276 444L276 343",
           "arrow": {
-            "x": 239.1,
-            "y": 310,
-            "direction": "down"
+            "x": 276,
+            "y": 336,
+            "direction": "up"
           }
+        },
+        {
+          "from": "vercel-cron:/api/cron/daily@apps/web",
+          "to": "js-folder:apps/web/app/api/cron/daily",
+          "removed": false,
+          "path": "M384 456L424 456Q432 456 432 448L432 282Q432 276 426 276L427 276",
+          "arrow": {
+            "x": 420,
+            "y": 276,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "vercel-cron:/api/cron/weekly",
           "to": "js-folder:apps/web/app",
           "removed": false,
-          "path": "M408.4 172C408.4 203 347.1 203 347.1 234L347.1 250L347.1 248L347.1 292C347.1 297.5 316.7 297.5 316.7 303",
+          "path": "M156 552L150 552Q144 552 144 546L144 343",
           "arrow": {
-            "x": 316.7,
-            "y": 310,
-            "direction": "down"
+            "x": 144,
+            "y": 336,
+            "direction": "up"
           }
+        },
+        {
+          "from": "vercel-cron:/api/cron/weekly",
+          "to": "js-folder:apps/web/app/api/cron/weekly",
+          "removed": false,
+          "path": "M156 564L140 564Q132 564 132 556L132 320Q132 312 140 312L161 312",
+          "arrow": {
+            "x": 168,
+            "y": 312,
+            "direction": "right"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
     },
     {
       "open": "js-folder:apps/web/app",

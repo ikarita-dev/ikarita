@@ -1701,10 +1701,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:apps/guide",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -1743,10 +1753,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:apps/lessons",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -1806,10 +1826,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:apps/menu",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "2"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -1848,10 +1878,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:apps/pages",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "7"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -2037,10 +2077,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:apps/paths",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -2081,10 +2131,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:apps/shop",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -2123,10 +2183,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:apps/walk",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
@@ -2186,10 +2256,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:apps/web",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],

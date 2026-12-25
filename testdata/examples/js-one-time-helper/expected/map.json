@@ -136,10 +136,20 @@
       "form": "plain",
       "word": "folder",
       "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
       "parent": "js-app:.",
       "outputs": [],
       "description": null,
-      "facts": [],
+      "facts": [
+        {
+          "name": "urls",
+          "value": "1"
+        }
+      ],
       "tags": [],
       "entryPoints": [],
       "pages": [],

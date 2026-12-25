@@ -73,7 +73,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app`](@root/app.md) · No description yet. · uses 1, used by 2
+- [folder `app`](@root/app.md) · Folder. · uses 1, used by 2
 - [static folder `public`](@root/public.md) · Static folder: files `1 .html`. · uses 0, used by 0
 
 ### Row 2

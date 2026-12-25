@@ -10,6 +10,20 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Next.js app `shop`](js-app/@root.md):
+
+- The way in: [folder `app`](js-app/@root/app.md) · URLs: 6
+- The code that answers: [folder `app`](js-app/@root/app.md)
+- The pages: [folder `app`](js-app/@root/app.md)
+
+In [Next.js app `legacy`](js-app/legacy.md):
+
+- The way in: [folder `legacy/pages`](js-app/legacy/pages.md) · URLs: 3
+- The code that answers: [folder `legacy/pages`](js-app/legacy/pages.md)
+- The pages: [folder `legacy/pages`](js-app/legacy/pages.md)
+
 ## What the map did not look for
 
 - SQL tables
@@ -28,7 +42,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-35 of 37 parts have no description.
+33 of 35 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -49,7 +63,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [TypeScript file `legacy/pages/api/hello.ts`](js-app/legacy/pages/api/hello~2ets.md) · [`legacy/pages/api/hello.ts`](../../legacy/pages/api/hello.ts)
 - [TypeScript file `legacy/pages/blog/[id].tsx`](js-app/legacy/pages/blog/~5bid~5d~2etsx.md) · [`legacy/pages/blog/[id].tsx`](../../legacy/pages/blog/%5Bid%5D.tsx)
 - [TypeScript file `legacy/pages/index.tsx`](js-app/legacy/pages/index~2etsx.md) · [`legacy/pages/index.tsx`](../../legacy/pages/index.tsx)
-- [folder `app`](js-app/@root/app.md) · [`app/(shop)/cart/page.tsx`](../../app/%28shop%29/cart/page.tsx)
 - [folder `app/(shop)`](js-app/@root/app/~28shop~29.md) · [`app/(shop)/cart/page.tsx`](../../app/%28shop%29/cart/page.tsx)
 - [folder `app/(shop)/cart`](js-app/@root/app/~28shop~29/cart.md) · [`app/(shop)/cart/page.tsx`](../../app/%28shop%29/cart/page.tsx)
 - [folder `app/@modal`](js-app/@root/app/~40modal.md) · [`app/@modal/(.)photo/[id]/page.tsx`](../../app/@modal/%28.%29photo/%5Bid%5D/page.tsx)
@@ -64,7 +77,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [folder `app/blog`](js-app/@root/app/blog.md) · [`app/blog/[slug]/page.tsx`](../../app/blog/%5Bslug%5D/page.tsx)
 - [folder `app/blog/[slug]`](js-app/@root/app/blog/~5bslug~5d.md) · [`app/blog/[slug]/page.tsx`](../../app/blog/%5Bslug%5D/page.tsx)
 - [folder `components`](js-app/@root/components.md) · [`components/Form.tsx`](../../components/Form.tsx)
-- [folder `legacy/pages`](js-app/legacy/pages.md) · [`legacy/pages/index.tsx`](../../legacy/pages/index.tsx)
 - [folder `legacy/pages/api`](js-app/legacy/pages/api.md) · [`legacy/pages/api/hello.ts`](../../legacy/pages/api/hello.ts)
 - [folder `legacy/pages/blog`](js-app/legacy/pages/blog.md) · [`legacy/pages/blog/[id].tsx`](../../legacy/pages/blog/%5Bid%5D.tsx)
 

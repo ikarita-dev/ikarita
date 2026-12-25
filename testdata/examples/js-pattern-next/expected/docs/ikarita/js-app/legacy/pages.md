@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "folder legacy/pages"
-description: "No description yet."
+description: "Folder."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-No description yet.
+- URLs: `3`
 
 ## Entry points and pages
 

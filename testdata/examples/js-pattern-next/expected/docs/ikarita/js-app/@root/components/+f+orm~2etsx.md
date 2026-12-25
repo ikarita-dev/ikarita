@@ -11,6 +11,7 @@ x-ikarita-format: "1"
 
 - Kind: TypeScript file
 - Code: [`components/Form.tsx`](../../../../../components/Form.tsx)
+- Tags: `runs in the browser`
 
 ## What it does
 

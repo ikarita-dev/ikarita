@@ -10,6 +10,14 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Next.js app `apps/web`](js-app/apps-web.md):
+
+- The way in: [folder `apps/web/app`](js-app/apps-web/app.md) · URLs: 1
+- The code that answers: [folder `apps/web/app`](js-app/apps-web/app.md)
+- The pages: [folder `apps/web/app`](js-app/apps-web/app.md)
+
 ## What the map did not look for
 
 - JavaScript and TypeScript files outside a package and a website
@@ -28,7 +36,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-9 of 9 parts have no description.
+8 of 8 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -39,7 +47,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [TypeScript file `packages/money/src/index.ts`](js-app/packages-money/src/index~2ets.md) · [`packages/money/src/index.ts`](../../packages/money/src/index.ts)
 - [TypeScript file `packages/money/src/types.ts`](js-app/packages-money/src/types~2ets.md) · [`packages/money/src/types.ts`](../../packages/money/src/types.ts)
 - [JavaScript file `tools/report/main.mjs`](js-app/tools-report/main~2emjs.md) · [`tools/report/main.mjs`](../../tools/report/main.mjs)
-- [folder `apps/web/app`](js-app/apps-web/app.md) · [`apps/web/app/page.tsx`](../../apps/web/app/page.tsx)
 - [folder `packages/money/src`](js-app/packages-money/src.md) · [`packages/money/src/index.ts`](../../packages/money/src/index.ts)
 
 ## The top of the repository

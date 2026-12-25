@@ -261,11 +261,20 @@
           {
             "part": "js-folder:apps/web/app",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/web/app/learn",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-folder:apps/web/app",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/web/app/learn",
             "to": "js-app:packages/lessons",
             "mark": "used-by-direct"
           }
@@ -282,6 +291,22 @@
         "lines": [
           {
             "from": "js-folder:apps/web/app",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/web/app/learn",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app/learn",
             "to": "js-app:packages/lessons",
             "mark": "uses-direct"
           }

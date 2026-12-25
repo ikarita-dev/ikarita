@@ -1,0 +1,6605 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:.",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:smtp",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:smtp",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/customers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/customers/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/login",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/customers",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/customers/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/customers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/customers/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/login",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/customers",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/customers/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/layout.tsx",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:proxy.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes/[id]",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/customers",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/customers",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/customers/[id]",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/customers/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/invoices",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/invoices/[id]",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/login",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/[id]",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/new",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/customers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/customers/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/login",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/customers",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/customers/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/login",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:smtp",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/login",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:smtp",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/login",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:public",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app",
+    "selected": [
+      {
+        "part": "js-file:app/layout.tsx",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/customers",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes",
+        "boxes": [
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/customers",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/customers",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/invoices",
+        "boxes": [
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/login",
+        "boxes": [
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs",
+        "boxes": [
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/invoices",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/customers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/invoices",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/customers",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/login",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/api",
+    "selected": [
+      {
+        "part": "js-folder:app/api",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/bikes",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/payments",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/payments",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api/bikes",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api/bikes",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/bikes",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api/bikes",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api/payments",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/payments",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/payments",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-folder:app/api/bikes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/bikes",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api/bikes",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-folder:app/api/bikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api/payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/bikes",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api/payments",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api/bikes",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-folder:app/api/payments",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/payments",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/api/bikes",
+    "selected": [
+      {
+        "part": "js-file:app/api/bikes/route.ts",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/bikes/route.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-file:app/api/bikes/route.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api/bikes",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/bikes/route.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-file:app/api/bikes/route.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/api/bikes/route.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/bikes/route.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-file:app/api/bikes/route.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/api/bikes/route.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/bikes/route.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-file:app/api/bikes/route.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/api/payments",
+    "selected": [
+      {
+        "part": "js-file:app/api/payments/route.ts",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/payments/route.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/api/payments/route.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api/payments",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/payments/route.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/api/payments/route.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/api/payments/route.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/payments/route.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-file:app/api/payments/route.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/payments/route.ts",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/bikes",
+    "selected": [
+      {
+        "part": "js-file:app/bikes/page.tsx",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes/[id]",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/bikes/[id]",
+    "selected": [
+      {
+        "part": "js-file:app/bikes/[id]/page.tsx",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes/[id]",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/customers",
+    "selected": [
+      {
+        "part": "js-file:app/customers/page.tsx",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/customers/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/customers",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/customers/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/customers/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/customers/[id]",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/customers/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/customers/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/customers/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/customers/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/customers/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/customers/[id]",
+    "selected": [
+      {
+        "part": "js-file:app/customers/[id]/page.tsx",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/customers/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/customers/[id]",
+        "boxes": [
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/customers/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/customers/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/customers/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/invoices",
+    "selected": [
+      {
+        "part": "js-folder:app/invoices",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/invoices/[id]",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/invoices/[id]",
+    "selected": [
+      {
+        "part": "js-file:app/invoices/[id]/actions.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/invoices/[id]/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/invoices/[id]/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-file:app/invoices/[id]/actions.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/invoices/[id]/page.tsx",
+        "boxes": [
+          {
+            "part": "js-file:app/invoices/[id]/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/invoices/[id]/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-file:app/invoices/[id]/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/invoices/[id]",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/invoices/[id]/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/invoices/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/invoices/[id]/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/invoices/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/invoices/[id]/actions.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-file:app/invoices/[id]/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-file:app/invoices/[id]/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/invoices/[id]/page.tsx",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/invoices/[id]/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/invoices/[id]/page.tsx",
+            "to": "js-file:app/invoices/[id]/actions.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/login",
+    "selected": [
+      {
+        "part": "js-file:app/login/actions.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/login/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/login/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/login/page.tsx",
+            "to": "js-file:app/login/actions.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/login/page.tsx",
+        "boxes": [
+          {
+            "part": "js-file:app/login/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/login/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/login/page.tsx",
+            "to": "js-file:app/login/actions.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/login",
+        "boxes": [
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/login/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-file:app/login/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/login/page.tsx",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/login/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/login/page.tsx",
+            "to": "js-file:app/login/actions.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/repairs",
+    "selected": [
+      {
+        "part": "js-file:app/repairs/page.tsx",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/[id]",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/new",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/repairs/[id]",
+    "selected": [
+      {
+        "part": "js-file:app/repairs/[id]/actions.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/[id]/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/[id]/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-file:app/repairs/[id]/actions.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/repairs/[id]/page.tsx",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/[id]/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/[id]/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-file:app/repairs/[id]/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/[id]",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/[id]/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/[id]/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/repairs/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/[id]/actions.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-file:app/repairs/[id]/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/[id]/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/repairs/[id]/page.tsx",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/[id]/actions.ts",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/repairs/[id]/page.tsx",
+            "to": "js-file:app/repairs/[id]/actions.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/repairs/new",
+    "selected": [
+      {
+        "part": "js-file:app/repairs/new/actions.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/repairs/new/page.tsx",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/new",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:components",
+    "selected": [
+      {
+        "part": "js-file:components/bike-search.tsx",
+        "boxes": [
+          {
+            "part": "js-file:components/price.tsx",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:components/repair-form.tsx",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:components/repair-status.tsx",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:components/bike-search.tsx",
+            "to": "js-folder:app",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/bike-search.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/price.tsx",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/repair-form.tsx",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/repair-status.tsx",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:components/price.tsx",
+        "boxes": [
+          {
+            "part": "js-file:components/bike-search.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:components/bike-search.tsx",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/bike-search.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/price.tsx",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:components/repair-form.tsx",
+        "boxes": [
+          {
+            "part": "js-file:components/bike-search.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:components/bike-search.tsx",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/bike-search.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/repair-form.tsx",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:components/repair-status.tsx",
+        "boxes": [
+          {
+            "part": "js-file:components/bike-search.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:components/bike-search.tsx",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/bike-search.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/repair-status.tsx",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "js-file:components/bike-search.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:components/price.tsx",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:components/repair-form.tsx",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:components/repair-status.tsx",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:components/bike-search.tsx",
+            "to": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/bike-search.tsx",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/price.tsx",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/repair-form.tsx",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/repair-status.tsx",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:components/bike-search.tsx",
+            "to": "js-folder:app",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/bike-search.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/price.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/repair-form.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/repair-status.tsx",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:db",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:db/bikes.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/customers.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/invoices.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/bikes.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/invoices.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/bikes.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/bikes.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/client.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/bikes.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/customers.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/invoices.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/bikes.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/invoices.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/customers.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/invoices.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/invoices.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/repairs.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/schema.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/bikes.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/customers.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/invoices.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/bikes.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/invoices.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/bikes.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/customers.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/invoices.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/bikes.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/customers.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/invoices.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/bikes.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/invoices.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/bikes.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/invoices.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/customers.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/customers.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/customers.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/customers.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:lib",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/mail.ts",
+        "boxes": [
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/payments.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/session.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:smtp",
+        "boxes": [
+          {
+            "part": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  }
+]
