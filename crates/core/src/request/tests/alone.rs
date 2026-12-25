@@ -1,7 +1,7 @@
 //! The services and the stores with no call that a reader found (33a,
 //! D898), and the engine that an App mounts (D899).
 
-use ikarita_model::{FactKind, Map, Output, Role, Station};
+use ikarita_model::{EntryPoint, FactKind, Interface, Map, Output, Part, Role, Station};
 
 use super::super::data::{Tables, with_data};
 use super::changed::core;
@@ -82,6 +82,9 @@ fn an_engine_that_the_app_mounts_does_not_stop_the_first_picture() {
     let mut routes = answers.next().expect("the controllers").clone();
     routes.stations.push(Station::WayIn);
     routes.name = name("php-folder:gems/members/app");
+    // As many addresses as the App: none has more than half (D909).
+    let all = map.parts.iter().flat_map(|part| part.entry_points.clone());
+    routes.entry_points = all.collect();
     routes.parent = Some(engine.name.clone());
     map.parts.extend([engine, routes]);
     map.sort();
@@ -103,4 +106,56 @@ fn an_engine_that_the_app_mounts_does_not_stop_the_first_picture() {
         part.outputs = vec![Output::Library];
     }
     assert_eq!(page_home(&core), Some(name(APP)));
+}
+
+/// A second App in `cli/` with a small local server: a command line program.
+fn with_program(root: usize, program: usize) -> crate::build::CoreMap {
+    let mut map = cake(1);
+    let place = map.parts[0].code.clone();
+    let routes = |start: &str, number: usize| -> Vec<EntryPoint> {
+        let entry = |at: usize| EntryPoint {
+            interface: Interface::Rest,
+            label: format!("GET /{start}{at}"),
+            pattern: "test".to_owned(),
+            place: place.clone(),
+            page: None,
+        };
+        (0..number).map(entry).collect()
+    };
+    let is_app = |part: &&Part| part.name == name(APP);
+    let mut cli = map.parts.iter().find(is_app).expect("the App").clone();
+    cli.name = name("go-module:cli");
+    cli.code.path = "cli/go.mod".to_owned();
+    for part in &mut map.parts {
+        part.entry_points.clear();
+    }
+    let is_answer = |part: &&mut Part| part.stations.contains(&Station::Answer);
+    let answers = map.parts.iter_mut().find(is_answer);
+    let answers = answers.expect("the controllers");
+    answers.entry_points = routes("orders", root);
+    let mut server = answers.clone();
+    server.stations.push(Station::WayIn);
+    server.name = name("go-package:cli/server");
+    server.parent = Some(cli.name.clone());
+    server.entry_points = routes("local", program);
+    map.parts.extend([cli, server]);
+    map.sort();
+    let mut core = core(map, &[]);
+    let folders = &mut core.tree.folders;
+    folders.insert(name(APP), ".".to_owned());
+    folders.insert(name("go-module:cli"), "cli".to_owned());
+    core
+}
+
+#[test]
+fn a_small_server_of_a_program_does_not_stop_the_first_picture() {
+    assert_eq!(page_home(&with_program(9, 3)), Some(name(APP)));
+    // Half of the addresses is not more than half: the person chooses.
+    assert_eq!(page_home(&with_program(3, 3)), None);
+    assert_eq!(page_home(&with_program(2, 9)), None);
+    // Only the App in the root folder can be the first picture this way.
+    let mut core = with_program(9, 3);
+    let folders = &mut core.tree.folders;
+    folders.insert(name(APP), "web".to_owned());
+    assert_eq!(page_home(&core), None);
 }

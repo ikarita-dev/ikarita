@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:50:00+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -92,6 +92,14 @@ and it is in the root folder, its picture is the first picture, also when the
 repository has other Apps (D887). This is the rule of I6 for each framework. A
 library, and an engine or another App that this App has as a package, answer only
 inside an App: they do not count (D899).
+
+When several Apps answer, the App in the root folder is the first picture when it
+answers more than half of the addresses of the repository (D909). An example is a
+Rails app, and beside it a command line program in `cli/` with a small local
+server. The other App stays in the picture as the box of its folder. The addresses
+of a library, or of an App that another App has as a package, do not count. With
+half of the addresses or less, and with no App in the root folder, level 1 shows
+all the Apps first.
 
 # The facts of the Ruby reader
 
