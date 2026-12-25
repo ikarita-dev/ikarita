@@ -243,7 +243,8 @@ impl Running {
             let new = self.rest.get(searched..).unwrap_or_default();
             if let Some(end) = new.iter().position(|byte| *byte == b'\n') {
                 let end = searched + end;
-                let mut line: Vec<u8> = self.rest.drain(..=end).collect();
+                let after = self.rest.split_off(end + 1);
+                let mut line = std::mem::replace(&mut self.rest, after);
                 line.pop();
                 return Ok(line);
             }
