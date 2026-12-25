@@ -3,8 +3,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{
-    Fact, FactKind, FactName, Facts, PackageFact, Place, ReaderError, StableName, Station, Stop,
-    TableAccess, TableFact, UsesFact, UsesTarget,
+    Fact, FactKind, FactName, Facts, ModelTable, PackageFact, Place, ReaderError, StableName,
+    Station, Stop, TableAccess, TableFact, UsesFact, UsesTarget,
 };
 
 use crate::apps::Owner;
@@ -235,6 +235,13 @@ fn tables(
             });
         }
     }
+    // The files with the schema and the ones that ask it, for the words of
+    // their folder.
+    let own = found.iter().map(|own| ModelTable {
+        path: own.from.path.clone(),
+        table: own.table.clone(),
+    });
+    facts.model_tables.extend(own);
     facts.tables.extend(found);
     // A file that takes only a type of the client asks nothing: the client
     // stays with the files that ask, and with the file that they import.

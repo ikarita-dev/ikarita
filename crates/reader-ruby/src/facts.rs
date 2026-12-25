@@ -324,9 +324,9 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
     list.extend(jobs.entries);
     parts.extend(jobs.parts);
     all.extend(jobs.uses);
-    let tables = crate::tables::of_apps(repo, run, &by_app, &own, &rules, files)?;
+    let model_tables = crate::tables::of_apps(repo, run, &by_app, &own, &rules, files)?;
     let mut facts = Facts {
-        tables,
+        model_tables,
         parts,
         uses: all,
         not_owned,

@@ -189,6 +189,7 @@ pub(super) fn add(
             place: Place::file(path),
             way_in: (*path).to_owned(),
             to: Some(from),
+            through: Vec::new(),
         });
     }
     let all = steps.into_iter();

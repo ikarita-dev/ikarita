@@ -16,7 +16,7 @@ pub struct TopFolder {
     /// Why no part is in it; for a folder with a part or with no reason, the
     /// number of its parts or of its files (D773).
     pub text: String,
-    /// True when `text` is such a number.
+    /// True when `text` is such a number, or other words than the row has.
     pub is_counted: bool,
     /// The part that the row carries, by its position in the map.
     pub part: Option<usize>,

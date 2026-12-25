@@ -22,7 +22,7 @@
         },
         {
           "name": "schema",
-          "value": "by-address/db.py"
+          "value": "by-address/db.py:3"
         }
       ],
       "tags": [],
@@ -68,7 +68,7 @@
         },
         {
           "name": "default-of",
-          "value": "by-example/.env.example"
+          "value": "by-example/.env.example:2"
         },
         {
           "name": "variable",
@@ -106,7 +106,7 @@
         },
         {
           "name": "default-of",
-          "value": "django-choice/site/settings.py"
+          "value": "django-choice/site/settings.py:3"
         }
       ],
       "tags": [],
@@ -786,7 +786,7 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
       "place": null
     }
   ],

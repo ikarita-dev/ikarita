@@ -153,3 +153,40 @@ fn the_map_says_one_time_which_addresses_can_be_missing() {
         assert!(named[0].ends_with("README.md"), "{example}: {named:?}");
     }
 }
+
+/// A route of a Rust app "can" use a file (33c): also a file that joins the
+/// routers, a file of a library crate, a template and a file with SQL.
+#[test]
+fn each_file_of_an_axum_app_names_the_addresses_to_check() {
+    let snapshot = snapshot_of("rust-request-library");
+    assert_eq!(
+        snapshot["canReach"],
+        serde_json::json!(["crate:library-desk"])
+    );
+    let found = reached(&snapshot);
+    for (file, routes) in [
+        ("templates/parts/book_row.html", "/books /books/{id}"),
+        ("templates/layout.html", "/books /books/{id} /members"),
+        ("static/members.js", "/members"),
+        ("src/clock.rs", "/books /members"),
+        // Only an argument of the handlers names this type.
+        ("src/session.rs", "/books /loans"),
+        // Two types have the method, and the code chooses when it runs.
+        ("src/notify.rs", "~/members/{id}/remind"),
+        // It joins the routers of the books and answers no route itself.
+        (
+            "src/books/mod.rs",
+            "/books /books /books/search /books/{id}",
+        ),
+        ("crates/ledger/src/change.rs", "/loans /loans/{id}"),
+        ("crates/ledger/src/late.sql", "/admin/late"),
+        ("queries/count_visits.sql", "/admin/visits"),
+    ] {
+        assert_eq!(found.get(file).map(String::as_str), Some(routes), "{file}");
+    }
+    assert_eq!(found["src/routes.rs"].split(' ').count(), 13);
+    // A command shows the report, and no route does.
+    assert!(!found.contains_key("src/report.rs"));
+    let missed = snapshot["notFollowed"].as_array().expect("the sentences");
+    assert_eq!(missed.len(), 2, "the app and its library crate");
+}

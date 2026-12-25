@@ -24,7 +24,9 @@ function makeTree(aside, world) {
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree, say);
   // Only the change view has removed rows (12d).
   const { models } = world;
-  const expanded = new Set([...models.plain.opened, ...models.change.opened]);
+  const expanded = new Set(models.plain.opened);
+  // Its own rows that are open at the start, one time.
+  const openChange = once(() => models.change.opened.filter((key) => !models.plain.opened.includes(key)).forEach((key) => expanded.add(key)) || true);
   let state = { view: 'structure', open: null, sel: null };
   let focusKey = null;
   let lit = null;
@@ -94,6 +96,9 @@ function makeTree(aside, world) {
     return item;
   }
 
+  // The first row that is there: the focus, the selected part, the open one.
+  const shownRow = (focus) => [focus, keyOf(state.sel), keyOf(state.open), ''].map(rowOf).find(Boolean);
+
   function render() {
     const focused = tree.contains(document.activeElement);
     const items = [];
@@ -104,8 +109,9 @@ function makeTree(aside, world) {
     walk(nodeOf(''), 0);
     if (nodeOf(OUTSIDE)) walk(nodeOf(OUTSIDE), 0);
     tree.replaceChildren(...items);
-    focusKey = [focusKey, keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key));
-    rowOf(focusKey).tabIndex = 0;
+    const first = shownRow(focusKey);
+    focusKey = first.dataset.key;
+    first.tabIndex = 0;
     if (focused) rowOf(focusKey).focus();
     if (lit !== null) markFromMap(lit, true);
   }
@@ -137,13 +143,14 @@ function makeTree(aside, world) {
   function show(next) {
     const moved = next.open !== state.open || next.sel !== state.sel;
     state = next;
+    if (state.view === 'change') openChange();
     if (moved) {
       for (const part of [state.open, state.sel]) if (part !== null) above(part).forEach((key) => expanded.add(key));
       if (!tree.contains(document.activeElement)) focusKey = null;
     }
     render();
     // The first picture leaves the list at its top.
-    if (moved && (state.sel !== null || state.open !== world.home)) reveal(rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))));
+    if (moved && (state.sel !== null || state.open !== world.home)) reveal(shownRow(null));
   }
 
   function toggle(key) {

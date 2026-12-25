@@ -1,6 +1,6 @@
 //! The routes of axum (33d, "The routes").
 
-use super::routes;
+use super::{facts_of, routes};
 
 fn find(text: &str) -> Vec<String> {
     routes(&[("src/lib.rs", text)])
@@ -251,4 +251,96 @@ fn the_module_of_the_handler_owns_the_route() {
         .iter()
         .filter(|part| !part.entry_points.is_empty());
     assert_eq!(with_routes.count(), 2);
+}
+
+#[test]
+fn a_route_passes_each_file_that_joins_its_routers() {
+    let (_, request) = facts_of(&[
+        (
+            "src/lib.rs",
+            "mod shop;\nmod items;\nfn r() { Router::new().nest(\"/shop\", shop::router()).route(\"/up\", get(up)); }\nfn up() {}",
+        ),
+        (
+            "src/shop.rs",
+            "pub fn router() -> Router { Router::new().merge(crate::items::router()) }",
+        ),
+        (
+            "src/items.rs",
+            "pub fn router() -> Router { Router::new().route(\"/list\", get(list)) }\nfn list() {}",
+        ),
+    ]);
+    let files = request.starts.iter().map(|start| {
+        let through: Vec<&str> = start.through.iter().map(String::as_str).collect();
+        format!("{} {} {}", start.label, start.way_in, through.join(" "))
+    });
+    let mut files: Vec<String> = files.collect();
+    files.sort();
+    assert_eq!(
+        files,
+        [
+            "GET /shop/list src/lib.rs src/items.rs src/shop.rs",
+            "GET /up src/lib.rs "
+        ]
+    );
+}
+
+#[test]
+fn a_function_that_gets_the_handler_gives_the_route_its_code() {
+    let (_, request) = facts_of(&[(
+        "src/lib.rs",
+        "fn page<H: Handler<T>>(m: &Metrics, handler: H) -> MethodRouter { named(m, None, handler) }
+        fn named<H>(m: &Metrics, name: Option<&str>, handler: H) -> MethodRouter where H: Handler<T> { get(handler).layer(x(m, |r| r)) }
+        fn r(m: &Metrics) {
+            Router::new()
+                .route(\"/list\", page(m, list))
+                .route(\"/both\", page(m, list).post(add))
+                .route(\"/text\", page(m, || async { help() }));
+        }
+        fn list() {} fn add() {} fn help() {}",
+    )]);
+    let starts = request.starts.iter().map(|start| {
+        let to = start.to.as_ref().and_then(|to| to.member.as_deref());
+        format!("{} {}", start.label, to.unwrap_or("-"))
+    });
+    let mut starts: Vec<String> = starts.collect();
+    starts.sort();
+    assert_eq!(
+        starts,
+        [
+            "GET /both list",
+            "GET /list list",
+            "GET /text closure at line 7",
+            "POST /both add"
+        ]
+    );
+    assert!(
+        request
+            .steps
+            .iter()
+            .any(|own| own.to.member.as_deref() == Some("help"))
+    );
+}
+
+#[test]
+fn a_router_that_is_not_known_does_not_hide_the_others() {
+    let found = routes(&[(
+        "src/lib.rs",
+        "fn r() { Router::new().nest(\"/api\", Router::new().nest(\"/a\", a()).nest(\"/b\", other::b()).nest(\"/c\", c())) }
+        fn a() -> Router { Router::new().route(\"/one\", get(h)) }
+        fn c() -> Router { Router::new().route(\"/two\", get(h)) } fn h() {}",
+    )]);
+    assert_eq!(
+        found,
+        ["GET /api/a/one src/lib.rs:2", "GET /api/c/two src/lib.rs:3"]
+    );
+}
+
+#[test]
+fn a_router_that_a_cfg_condition_chooses_keeps_its_prefix() {
+    let found = routes(&[(
+        "src/lib.rs",
+        "fn r() { Router::new().nest(\"/api\", { #[cfg(feature = \"x\")] { x() } #[cfg(not(feature = \"x\"))] { Router::new() } }) }
+        fn x() -> Router { Router::new().route(\"/one\", get(h)) } fn h() {}",
+    )]);
+    assert_eq!(found, ["GET /api/one src/lib.rs:2"]);
 }

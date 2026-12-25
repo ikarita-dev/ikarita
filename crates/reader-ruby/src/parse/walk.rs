@@ -239,7 +239,10 @@ impl<'s> Walk<'s> {
             return;
         }
         let receiver = node.child_by_field_name("receiver");
+        let nesting = self.nesting_of(node);
         if !self.full() {
+            let found = super::settings::sign_in(name, arguments, self.source, nesting);
+            self.file.settings.extend(found);
             let receiver = receiver.map(|receiver| text(receiver, self.source));
             let shown = super::shown::names(node, name, receiver, &self.above, self.source);
             self.file.shown.extend(shown);
@@ -247,7 +250,6 @@ impl<'s> Walk<'s> {
         if receiver.is_some() {
             return;
         }
-        let nesting = self.nesting_of(node);
         if let Some(found) =
             super::model::association(name, arguments, self.source, line_of(node), nesting)
         {

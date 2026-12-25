@@ -1,6 +1,6 @@
 use ikarita_model::{
-    EntryPoint, Facts, FunctionLines, Interface, OpenQuery, Place, ReaderId, RouteStart, StepFact,
-    Stop, TableAccess, TableFact,
+    EntryPoint, FactKind, Facts, FunctionLines, Interface, OpenQuery, Place, ReaderId, Role,
+    RouteStart, StepFact, Stop, TableAccess, TableFact, WayLimits,
 };
 
 use crate::reach::{Reach, WayUse, reach};
@@ -34,8 +34,9 @@ fn table(from: &Stop, name: &str, access: TableAccess, place: Place) -> TableFac
 }
 
 /// Two routes. `one` runs `help` for sure and `base` perhaps; the class
-/// around `help` has the function `hook`, which no route runs.
-fn example() -> (ikarita_model::Map, Reach) {
+/// around `help` has the function `hook`, which no route runs. `change` can
+/// change the facts of the reader.
+fn example_with(change: impl FnOnce(&mut Facts)) -> (ikarita_model::Map, Reach) {
     let entry = |label: &str| EntryPoint {
         interface: Interface::Rest,
         label: label.to_owned(),
@@ -43,12 +44,16 @@ fn example() -> (ikarita_model::Map, Reach) {
         pattern: "cakephp-route".to_owned(),
         page: None,
     };
-    let map = MapMaker::new()
-        .tops(&["crate:a"])
+    let mut map = MapMaker::new()
+        .tops(&["crate:a", "r2:mail"])
+        .uses("crate:a", "r2:mail", FactKind::Binding)
         .with("crate:a", |part| {
             part.entry_points = vec![entry("GET /none"), entry("GET /one"), entry("GET /two")];
         })
         .build();
+    map.parts[1].role = Role::Outside;
+    // An import: outside all functions.
+    map.relations[0].found[0].place = at("c.php", 2);
     let one = Stop::member("a.php", "one");
     let two = Stop::member("a.php", "two");
     let help = Stop::member("b.php", "help");
@@ -60,6 +65,7 @@ fn example() -> (ikarita_model::Map, Reach) {
         label: label.to_owned(),
         place: at("routes.php", line),
         way_in: "routes.php".to_owned(),
+        through: Vec::new(),
         to: Some(to.clone()),
     };
     let step = |from: &Stop, to: &Stop, sure: bool| StepFact {
@@ -68,7 +74,7 @@ fn example() -> (ikarita_model::Map, Reach) {
         sure,
     };
     let (read, write) = (TableAccess::Read, TableAccess::Write);
-    let facts = Facts {
+    let mut facts = Facts {
         starts: vec![start("GET /one", 3, &one), start("GET /two", 4, &two)],
         steps: vec![
             step(&one, &help, true),
@@ -96,11 +102,17 @@ fn example() -> (ikarita_model::Map, Reach) {
             function(&hook, "B::hook", 8, 10),
             function(&base, "C::base", 4, 7),
         ],
+        way_limits: Some(WayLimits::default()),
         ..Facts::default()
     };
+    change(&mut facts);
     let reader = ReaderId::Php;
     let found = reach(&map, &[ReaderFacts { reader, facts }]);
     (map, found)
+}
+
+fn example() -> (ikarita_model::Map, Reach) {
+    example_with(|_| ())
 }
 
 #[test]
@@ -118,6 +130,7 @@ fn an_address_has_its_line_its_function_and_the_uses_of_the_code_that_it_runs() 
                     WayUse::Writes(name) => format!("writes {name}"),
                     WayUse::Open => "open".to_owned(),
                     WayUse::Calls(name) => format!("calls {name}"),
+                    WayUse::Shows(name) => format!("shows {name}"),
                 };
                 rows.push(format!(
                     "  {line} {what} {:?} {:?}",
@@ -147,4 +160,36 @@ fn the_map_follows_only_an_address_that_a_reader_followed() {
     assert!(reach.follows(&map, "GET /one"));
     assert!(!reach.follows(&map, "GET /none"));
     assert!(!reach.follows(&map, "GET /three"));
+}
+
+#[test]
+fn a_reader_with_no_limits_has_no_ways() {
+    let (map, reach) = example_with(|facts| facts.way_limits = None);
+    assert!(reach.ways.is_empty());
+    assert!(reach.way_limits.is_empty());
+    assert!(!reach.follows(&map, "GET /one"));
+    assert!(reach.files.contains_key("b.php"));
+}
+
+#[test]
+fn code_that_can_run_shows_its_page_and_perhaps_uses_the_service_of_its_file() {
+    let (_, reach) = example_with(|facts| {
+        facts.can_reach = true;
+        let one = facts.functions[0].at.clone();
+        let to = Stop::file("pages/one.html");
+        facts.steps.push(StepFact {
+            from: one,
+            to,
+            sure: true,
+        });
+    });
+    let one = &reach.ways["a.php"].functions[&(10, "A::one".to_owned())];
+    let page = (10, WayUse::Shows("pages/one.html".to_owned()));
+    assert_eq!(one.uses[&page].sure, [1]);
+    // Only `GET /one` runs code of the file with the import.
+    let import = &reach.ways["c.php"].functions[&(2, String::new())];
+    let own: Vec<_> = import.uses.values().collect();
+    assert_eq!(own.len(), 1);
+    assert!(own[0].sure.is_empty());
+    assert_eq!(own[0].approximate, [1]);
 }

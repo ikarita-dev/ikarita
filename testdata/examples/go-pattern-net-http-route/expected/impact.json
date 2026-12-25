@@ -13,19 +13,46 @@
     "open": "go-module:.",
     "selected": [
       {
+        "part": "dir:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "go-module:.",
         "boxes": [],
         "lines": []
       },
       {
         "part": "go-package:admin",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "go-package:api",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:admin",
+            "to": "go-package:api",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "go-package:api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "go-package:admin",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:admin",
+            "to": "go-package:api",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   }

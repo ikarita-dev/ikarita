@@ -1,0 +1,632 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "go-request-workshop · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 121.7,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M207.8 64C207.8 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:.",
+      "width": 1344,
+      "height": 480,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 1236,
+        "height": 396,
+        "heightNow": 396
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 394,
+        "height": 28,
+        "text": "Go module example.com/workshop · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 499.9,
+          "y": 12,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/workshop",
+          "x": 706.1,
+          "y": 12,
+          "width": 198,
+          "height": 34
+        }
+      ],
+      "contains": "M805.1 46V60",
+      "boxes": [
+        {
+          "part": "dir:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 792,
+          "height": 348,
+          "look": "frame",
+          "name": "Go packages",
+          "text": "17 files"
+        },
+        {
+          "part": "dir:web/templates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 96,
+          "width": 192,
+          "height": 120,
+          "look": "frame",
+          "name": "web/templates/"
+        },
+        {
+          "part": "go-package:cmd/desk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 88,
+          "look": "large",
+          "name": "cmd/desk/",
+          "text": "16 URLs in 6 files\n/admin, /loans, /tools …\nshows 3 pages",
+          "kind": "routes"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 256,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "3"
+        },
+        {
+          "part": "go-package:internal/notify",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 292,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "internal/notify/",
+          "text": "2"
+        },
+        {
+          "part": "go-package:internal/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 328,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "internal/models/",
+          "text": "1"
+        },
+        {
+          "part": "go-package:internal/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 364,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "internal/pages/",
+          "text": "1"
+        },
+        {
+          "part": "go-package:internal/paths",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 400,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "internal/paths/",
+          "text": "1"
+        },
+        {
+          "part": "go-package:cmd/board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 240,
+          "height": 59,
+          "look": "large",
+          "name": "cmd/board/",
+          "text": "/api, /board",
+          "kind": "3 URLs"
+        },
+        {
+          "part": "go-package:cmd/kiosk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 199,
+          "width": 240,
+          "height": 88,
+          "look": "large",
+          "name": "cmd/kiosk/",
+          "text": "/…\n4 tables: bookings +3\nshows 1 page",
+          "kind": "3 URLs"
+        },
+        {
+          "part": "go-package:cmd/status",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 295,
+          "width": 240,
+          "height": 59,
+          "look": "large",
+          "name": "cmd/status/",
+          "text": "/status",
+          "kind": "2 URLs"
+        },
+        {
+          "part": "go-package:internal/stock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "internal/stock/",
+          "text": "loans",
+          "kind": "1 table",
+          "aside": "for desk/"
+        },
+        {
+          "part": "go-package:internal/store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 199,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "internal/store/",
+          "text": "tools, loans, members",
+          "kind": "3 tables",
+          "aside": "for desk/"
+        },
+        {
+          "part": "go-package:internal/views",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 266,
+          "width": 228,
+          "height": 44,
+          "look": "large",
+          "name": "internal/views/",
+          "kind": "2 pages",
+          "aside": "for desk/"
+        },
+        {
+          "part": "static-folder:web/static",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 264,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "web/static/",
+          "text": "1 .css, 1 .js",
+          "kind": "static folder"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:.",
+          "to": "dir:web/templates",
+          "removed": false,
+          "path": "M888 114L941 114",
+          "arrow": {
+            "x": 948,
+            "y": 114,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 896,
+            "y": 105
+          }
+        },
+        {
+          "from": "dir:web/templates",
+          "to": "static-folder:web/static",
+          "removed": false,
+          "path": "M1044 216L1044 257",
+          "arrow": {
+            "x": 1044,
+            "y": 264,
+            "direction": "down"
+          },
+          "word": {
+            "text": "loads scripts",
+            "x": 1052,
+            "y": 246
+          }
+        },
+        {
+          "from": "go-package:cmd/board",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M336 179L330 179Q324 179 324 185L324 262Q324 270 316 270L307 270",
+          "arrow": {
+            "x": 300,
+            "y": 270,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:cmd/board",
+          "removed": false,
+          "path": "M300 208L316 208Q324 208 324 200L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:cmd/kiosk",
+          "removed": false,
+          "path": "M300 208L317 208Q324 208 324 215L324 217Q324 223 330 223L329 223",
+          "arrow": {
+            "x": 336,
+            "y": 223,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:cmd/status",
+          "removed": false,
+          "path": "M300 208L316 208Q324 208 324 216L324 313Q324 319 330 319L329 319",
+          "arrow": {
+            "x": 336,
+            "y": 319,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/pages",
+          "removed": false,
+          "path": "M300 208L316 208Q324 208 324 216L324 370Q324 378 316 378L307 378",
+          "arrow": {
+            "x": 300,
+            "y": 378,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/paths",
+          "removed": false,
+          "path": "M300 208L316 208Q324 208 324 216L324 406Q324 414 316 414L307 414",
+          "arrow": {
+            "x": 300,
+            "y": 414,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/stock",
+          "removed": false,
+          "path": "M300 208L316 208Q324 208 324 216L324 430Q324 438 332 438L610 438Q618 438 618 430L618 164Q618 156 626 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M300 208L316 208Q324 208 324 216L324 430Q324 438 332 438L610 438Q618 438 618 430L618 231Q618 223 626 223L629 223",
+          "arrow": {
+            "x": 636,
+            "y": 223,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "go-package:internal/views",
+          "removed": false,
+          "path": "M300 208L316 208Q324 208 324 216L324 430Q324 438 332 438L610 438Q618 438 618 430L618 298Q618 290 626 290L629 290",
+          "arrow": {
+            "x": 636,
+            "y": 290,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/desk",
+          "to": "static-folder:web/static",
+          "removed": false,
+          "path": "M300 208L316 208Q324 208 324 216L324 430Q324 438 332 438L910 438Q918 438 918 430L918 296Q918 288 926 288L941 288",
+          "arrow": {
+            "x": 948,
+            "y": 288,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/kiosk",
+          "to": "go-package:internal/models",
+          "removed": false,
+          "path": "M336 275L330 275Q324 275 324 281L324 334Q324 342 316 342L307 342",
+          "arrow": {
+            "x": 300,
+            "y": 342,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/status",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M336 342L330 342Q324 342 324 336L324 278Q324 270 316 270L307 270",
+          "arrow": {
+            "x": 300,
+            "y": 270,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:cmd/status",
+          "to": "go-package:internal/notify",
+          "removed": false,
+          "path": "M336 342L330 342Q324 342 324 336L324 314Q324 306 316 306L307 306",
+          "arrow": {
+            "x": 300,
+            "y": 306,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/stock",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M636 179L626 179Q618 179 618 187L618 430Q618 438 610 438L332 438Q324 438 324 430L324 278Q324 270 316 270L307 270",
+          "arrow": {
+            "x": 300,
+            "y": 270,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/stock",
+          "to": "go-package:internal/notify",
+          "removed": false,
+          "path": "M636 179L626 179Q618 179 618 187L618 430Q618 438 610 438L332 438Q324 438 324 430L324 314Q324 306 316 306L307 306",
+          "arrow": {
+            "x": 300,
+            "y": 306,
+            "direction": "left"
+          },
+          "quiet": true
+        }
+      ],
+      "rows": [
+        {
+          "part": "dir:web/templates",
+          "text": "head.html",
+          "x": 948,
+          "y": 132,
+          "width": 192
+        },
+        {
+          "part": "dir:web/templates",
+          "text": "missing.html",
+          "x": 948,
+          "y": 156,
+          "width": 192
+        },
+        {
+          "part": "dir:web/templates",
+          "text": "tools.html",
+          "x": 948,
+          "y": 180,
+          "width": 192
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "db/migrations",
+            1152,
+            96
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156L324 313Q324 319 330 319L329 319M324 156H329M324 223H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 223,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 319,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          },
+          {
+            "path": "M300 208L316 208Q324 208 324 216L324 430Q324 438 332 438L618 438M618 438H618M618 156V438M618 156H629M618 223H629M618 290H629",
+            "arrows": [
+              {
+                "x": 636,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 636,
+                "y": 223,
+                "direction": "right"
+              },
+              {
+                "x": 636,
+                "y": 290,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 584,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 244
+          }
+        ],
+        "summary": "16 URLs in 6 files · a request can reach 7 tables · 3 pages shown"
+      }
+    }
+  ],
+  "compared": null
+}

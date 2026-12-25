@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.28 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.32 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>ikarita: the map of your code</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.28">
-<script src="/site/site.js?v=0.1.0-alpha.28"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.32">
+<script src="/site/site.js?v=0.1.0-alpha.32"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -48,6 +48,7 @@
 <h2>Let your agent do it</h2>
 <div class="command ask agent-ask"><code>Read <span class="nw">https://ikarita.dev/setup.md</span> <span class="nw">and follow it.</span></code><button type="button" class="copy" data-copy="Read https://ikarita.dev/setup.md and follow it." hidden>Copy</button></div>
 <p>Paste this line into Claude Code, Codex or another coding agent. Nothing is installed or changed until you say yes.</p>
+<p class="no-llm"><strong>ikarita itself uses no LLM.</strong> It reads your code and draws the map.</p>
 </div>
 <div class="actions">
 <a class="btn btn-quiet" href="#install">What it will do</a>
@@ -135,7 +136,7 @@
 <ol class="agent-steps" aria-labelledby="agent-steps">
 <li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
 <li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/#agent-list">See an example</a></li>
-<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.28</span> and its skill for agents, with the official script.</li>
+<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.32</span> and its skill for agents, with the official script.</li>
 <li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
 </ol>
 <p class="agent-promise">Nothing is installed or changed until you say yes.</p>
@@ -166,11 +167,11 @@
 <div class="option">
 <h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.28</span> and the skill for your agents. No Rust needed.</p>
+<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.32</span> and the skill for your agents. No Rust needed.</p>
 </div>
 <div class="option">
 <h4>With Rust</h4>
-<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.28</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.28" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.32</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.32" hidden>Copy</button></div>
 <p class="option-note">It builds ikarita in one to two minutes. It needs Rust 1.89 or later and a <span class="nw">C compiler.</span> <a class="nw" href="/guide/#install">The way with no build</a></p>
 </div>
 </div>

@@ -18,7 +18,7 @@ The description file:
 
 > Gives the list "Parts" the paths and changes of git, and writes its rows into the snapshot of the page.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4871be2.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4871be2. The code changed after this text.
 
 The doc comment:
 

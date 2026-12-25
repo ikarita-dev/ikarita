@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:08:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:00+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -51,20 +51,59 @@ two steps of the grid from each other line, then one step, then none.
 
 **The words say the data** (D883). The box of the models says
 `7 tables: repairs, bikes, customers +4`; the table whose model the most parts
-use is first. The box of the only SQL database says `7 tables`.
+use is first. The box counts the tables of the models in its own folder. The
+box of the only SQL database counts all tables of the App: `7 tables`.
+CakePHP and Laravel have these words too, and the words of the services below
+(D894). When the code names no table, the database keeps `chosen in ...`. The
+card of the database always names the file that chooses the engine, with its
+line: `engine set in config/database.yml:3` (D896).
 
 **A line to a service starts at the code that calls it** (D886). An
 initializer that sets the key of Stripe is no call. Its line shows only when a
 person selects it, or when no other code has one. The word says what the app
-does: `takes payments`, `sends e-mails`, `keeps files`, `calls`.
+does: `takes payments`, `sends e-mails`, `keeps files`, `signs in`, `calls`.
+
+**Each service, database and store of the app has its box** (D898), in the
+picture of each framework:
+
+| What the code says | The picture |
+| --- | --- |
+| a call | a line from the caller |
+| a caller that `+N more` hides | a line from the frame of the caller |
+| only settings | a line from the settings |
+| only a package | a box with no line: `package in Gemfile`; it is after the others |
+
+For Rust and Go, a service with only a package has a line from the folder of the
+code, as in 33c. A folder of content is no store outside: it has its box in the
+frame.
+
+**Settings that use a gem** (D898). The reader reads only names, and never a key:
+
+- `config.omniauth :google_oauth2` and `provider :google_oauth2` use the gem
+  `omniauth-google-oauth2`, when the app declares it and the catalog has it;
+- `config.active_storage.service = :amazon` in `config/environments/production.rb`
+  (else in `config/application.rb`) chooses a service of `config/storage.yml`. Its
+  class `S3`, `GCS` or `AzureStorage` uses the gem of that service, when the app
+  declares it. A name that the code calculates, and the services of the other
+  environments, give no line.
 
 **The first picture.** When only one App of the repository answers requests
 and it is in the root folder, its picture is the first picture, also when the
-repository has other Apps (D887). This is the rule of I6 for each framework.
+repository has other Apps (D887). This is the rule of I6 for each framework. A
+library, and an engine or another App that this App has as a package, answer only
+inside an App: they do not count (D899).
+
+When several Apps answer, the App in the root folder is the first picture when it
+answers more than half of the addresses of the repository (D909). An example is a
+Rails app, and beside it a command line program in `cli/` with a small local
+server. The other App stays in the picture as the box of its folder. The addresses
+of a library, or of an App that another App has as a package, do not count. With
+half of the addresses or less, and with no App in the root folder, level 1 shows
+all the Apps first.
 
 # The facts of the Ruby reader
 
-The core reads the facts of 33b and 33d. No fact is new.
+The core reads the facts of 33b and 33d. Only the table of a model is new.
 
 | Fact | From |
 | --- | --- |
@@ -73,7 +112,7 @@ The core reads the facts of 33b and 33d. No fact is new.
 | `includes-template` | a partial, a collection, a layout: the one of the class, of its base class, or `layouts/application` |
 | `sends-mail` | a method of a mailer and its view |
 | `loads-script` | the tags of a view: `javascript_importmap_tags`, `javascript_include_tag`, `vite_javascript_tag`, `stylesheet_link_tag`, `src` and `href` of a file in `public/`; `data-controller` for a Stimulus controller |
-| `tables` | the table of a model, below |
+| `model_tables` | the file of a model and its table, below |
 
 One folder is one part. A folder with settings and with kept code (`config/`)
 has the kind of the settings.
@@ -91,8 +130,17 @@ A class below `ActiveRecord::Base` has a table when one of these proves it
 3. A class below another model with a table has the table of that model.
 
 Without a proof the reader gives no table: an abstract class, a view of the
-database, a model of a gem. The reader gives `Read` and `Write` for each
-table, because each model can do the two.
+database, a model of a gem.
+
+The table of a model is a fact of its own (D894). It does not say that a
+request uses the table: the facts of 35a say that, for each method.
+
+**CakePHP and Laravel** (D894). The table of a model comes from `$table` or
+`setTable()`, also of a class above it, or from the name that the framework
+gives to the class. A class that other models extend proves no table by its
+name: a base class `Model` of the app has no table `models`. Its table counts
+when the code writes the name, or when another file uses the table. An
+abstract class with no written name has none.
 
 ## The e-mails
 
@@ -137,9 +185,8 @@ The catalog has the names (21b).
 - Django, Symfony, FastAPI and Flask have no such picture yet. The general entry
   of D782 says it (D889). Next.js has its own file, [33g](/spec/33g-request-map-nextjs.md).
 
-The names of the tables on the box of the models show only for Rails now. The
-core does it for each reader that gives tables. CakePHP and Laravel get it in
-a step of their own, because their pictures change.
+The names of the tables on the box of the models show for Rails, CakePHP and
+Laravel. The core does it for each reader that gives the tables of models.
 
 # The example
 
@@ -155,6 +202,15 @@ Its questions with one right answer are in `tests/browser/specs/find.spec.js`,
 as "The tests" of 33b asks.
 
 # The comparison with public apps
+
+**CakePHP and Laravel**, on 2026-12-25, read only. passbolt (CakePHP): 14
+tables in `src/Model/` and 54 in the App with its plugins, the same as a count
+by hand; `calls` GitHub and `signs in` with Google are requests in the code.
+BookStack (Laravel): 7 tables in `app/Entities/Models/` and 31 in the App, the
+same as a count by hand. The comparison found the false table `models` of a
+base class; it is repaired.
+
+**Rails.**
 
 The map of five public apps, read only, on 2026-12-25. For each one, some
 addresses, pages, scripts and tables were compared with the code by hand.

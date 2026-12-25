@@ -33,7 +33,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-reader-php::request::data::follow`](follow.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/data/follow.rs:4`](../../../../../../crates/reader-php/src/request/data/follow.rs#L4)
 - [module `ikarita-reader-php::request::data::lookup`](lookup.md) · approximate · `use` line · [`crates/reader-php/src/request/data/lookup.rs:7`](../../../../../../crates/reader-php/src/request/data/lookup.rs#L7)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

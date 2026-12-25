@@ -24,7 +24,7 @@ use crate::parse::ParseServer;
 use crate::request_path::{NotFollowed, RouteStart, StepFact};
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
-use crate::table_use::{FunctionLines, OpenQuery, TableFact};
+use crate::table_use::{FunctionLines, ModelTable, OpenQuery, TableFact};
 use crate::values::{
     FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType, Station,
 };
@@ -101,6 +101,8 @@ pub struct Facts {
     pub variables: Vec<VariableFact>,
     /// The tables that the code of a request can read or write (33d).
     pub tables: Vec<TableFact>,
+    /// The tables of the models (33f).
+    pub model_tables: Vec<ModelTable>,
     /// The queries of a request whose table the code does not name (35a).
     pub open_queries: Vec<OpenQuery>,
     /// The lines and the names of the functions that a request can pass
@@ -146,6 +148,9 @@ pub struct Facts {
     pub steps: Vec<StepFact>,
     /// The ways of a request that the steps leave out (33b).
     pub not_followed: Vec<NotFollowed>,
+    /// What the way of an address leaves out (35a); none when the reader does
+    /// not follow one address.
+    pub way_limits: Option<WayLimits>,
     /// True when the steps say what the code can reach, and not what each
     /// request does (33c, D835).
     pub can_reach: bool,
@@ -164,6 +169,15 @@ pub struct FromFiles {
     pub missing: bool,
     /// The version of the language that the manifest asks for.
     pub version: Option<String>,
+}
+
+/// What the way of an address leaves out (35a).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct WayLimits {
+    /// One short text for each thing, the most important first.
+    pub left_out: Vec<String>,
+    /// The libraries of the App that write queries with no text of SQL.
+    pub builders: Vec<String>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for

@@ -11,7 +11,7 @@ use super::items::{Builder, Cut};
 use super::layout::{Layout, has_two_columns};
 use super::lines::Boxes;
 use super::outside;
-use super::{Item, LineLook, Request, all_items, data, folders};
+use super::{Item, LineLook, Request, all_items, alone, data, folders};
 use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
@@ -58,6 +58,9 @@ pub(crate) fn with_request(
     let mut all = builder.items(at);
     folders::show_callers(&mut all, index);
     let old = before.map(|before| &before.index);
+    let uses = alone::uses(index.map, &app);
+    let old = old.map(|old| (old, alone::uses(old.map, &app)));
+    let old = old.as_ref().map(|(old, uses)| (*old, uses));
     let cut = |(beside, most), changed| {
         let mut items = all.clone();
         let cut = Cut {
@@ -84,7 +87,7 @@ pub(crate) fn with_request(
     for most in tries {
         chosen = most;
         let (items, more) = cut(most, None);
-        best = make(index, old, level.clone(), items, more);
+        best = make((index, &uses), old, level.clone(), items, more);
         let Some(request) = &best.request else {
             break;
         };
@@ -101,7 +104,7 @@ pub(crate) fn with_request(
         let (items, more) = cut(chosen, changed);
         let shown = best.request.as_ref();
         if shown.is_some_and(|shown| shown.items != items || shown.more != more) {
-            best.in_change = Some(Box::new(make(index, old, level, items, more)));
+            best.in_change = Some(Box::new(make((index, &uses), old, level, items, more)));
         }
     }
     best
@@ -153,9 +156,10 @@ fn shown(map: &Map) -> HashSet<&StableName> {
     shown.map(|relation| &relation.to).collect()
 }
 
+/// The level of the maps, each with the services and the stores of the App.
 fn make(
-    index: &Index,
-    before: Option<&Index>,
+    (index, uses): (&Index, &alone::Uses),
+    before: Option<(&Index, &alone::Uses)>,
     level: Level,
     items: Vec<Item>,
     more: More,
@@ -165,7 +169,7 @@ fn make(
         .clone()
         .unwrap_or_else(|| StableName::from_text(""));
     let boxes = Boxes::new(&app, &items);
-    let pairs = boxes.pairs(index);
+    let pairs = boxes.pairs(index, uses);
     let looks = boxes.looks(index.map, &pairs);
     let mut lines: BTreeMap<(StableName, StableName), (LevelLine, LineLook)> = BTreeMap::new();
     let mut add = |map: &Map, pairs: super::lines::Pairs, looks: Vec<LineLook>, removed: bool| {
@@ -177,8 +181,8 @@ fn make(
     };
     add(index.map, pairs, looks, false);
     let mut old = BTreeSet::new();
-    if let Some(before) = before {
-        let pairs = boxes.pairs(before);
+    if let Some((before, uses)) = before {
+        let pairs = boxes.pairs(before, uses);
         old = pairs.keys().cloned().collect();
         let looks = boxes.looks(before.map, &pairs);
         add(before.map, pairs, looks, true);
@@ -186,34 +190,39 @@ fn make(
     // The boxes outside the App: the ends that are no item.
     let mut outside: BTreeMap<StableName, PictureBox> = BTreeMap::new();
     let mut outside_now = 0;
-    for (line, _) in lines.values() {
-        for (end, band) in [(&line.from, Band::UsesLevel), (&line.to, Band::UsedByLevel)] {
-            if boxes.items.contains_key(end) || outside.contains_key(end) {
-                continue;
-            }
-            let in_now = index.find(end);
-            let part = match in_now {
-                Some(at) => index.part(at),
-                None => match before.and_then(|before| Some(before.part(before.find(end)?))) {
-                    Some(part) => part,
-                    None => continue,
-                },
-            };
-            outside_now += usize::from(in_now.is_some());
-            outside.insert(
-                end.clone(),
-                PictureBox {
-                    part: end.clone(),
-                    band: if part.role == Role::Data {
-                        Band::Store
-                    } else {
-                        band
-                    },
-                    removed: in_now.is_none(),
-                    outside: part.role == Role::Outside,
-                },
-            );
+    let ends = lines
+        .values()
+        .flat_map(|(line, _)| [(&line.from, Band::UsesLevel), (&line.to, Band::UsedByLevel)]);
+    // A service that only the App itself names has its box, with no line.
+    let old_uses = before.iter().flat_map(|(_, uses)| *uses);
+    let named = uses.iter().chain(old_uses);
+    let named = named.map(|(_, relation)| (&relation.to, Band::UsedByLevel));
+    for (end, band) in ends.chain(named) {
+        if boxes.items.contains_key(end) || outside.contains_key(end) {
+            continue;
         }
+        let in_now = index.find(end);
+        let part = match in_now {
+            Some(at) => index.part(at),
+            None => match before.and_then(|(before, _)| Some(before.part(before.find(end)?))) {
+                Some(part) => part,
+                None => continue,
+            },
+        };
+        outside_now += usize::from(in_now.is_some());
+        outside.insert(
+            end.clone(),
+            PictureBox {
+                part: end.clone(),
+                band: if part.role == Role::Data {
+                    Band::Store
+                } else {
+                    band
+                },
+                removed: in_now.is_none(),
+                outside: part.role == Role::Outside,
+            },
+        );
     }
     let mut all: Vec<PictureBox> = all_items(&items)
         .into_iter()

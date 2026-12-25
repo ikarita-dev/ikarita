@@ -32,6 +32,10 @@ Indirect: 1 more part, through the parts above.
 - [module `shop-api::mcp`](mcp.md) · approximate · `use` line · [`crates/shop-api/src/mcp.rs:4`](../../../../crates/shop-api/src/mcp.rs#L4)
 - [module `shop-api::routes`](routes.md) · approximate · 1 relation of a part inside · [`crates/shop-api/src/routes/refunds.rs:6`](../../../../crates/shop-api/src/routes/refunds.rs#L6)
 
+## Addresses to check
+
+- `/orders/{id}/refund`
+
 ## Neighbours
 
 ```mermaid

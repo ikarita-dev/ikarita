@@ -25,7 +25,7 @@ function element(tag, className, content, attributes) {
 
 // A path or a route that breaks only after a `/` (D444).
 function breakable(text, after = /(?<=\/)/) {
-  return text.split(after).map((piece) => [piece, element('wbr')]);
+  return text.split(after).map((piece, at) => [at > 0 && element('wbr'), piece]);
 }
 
 function svgElement(tag, attributes, content) {
@@ -36,6 +36,13 @@ function actionButton(className, content, act, attributes) {
   const node = element('button', className, content, { type: 'button', ...attributes });
   node.addEventListener('click', act);
   return node;
+}
+
+// What `make` gives, made the first time that something asks for it: the
+// first picture does not wait for work that it does not show (12g).
+function once(make) {
+  let made;
+  return () => (made ??= make());
 }
 
 const byId = (id) => document.getElementById(id);

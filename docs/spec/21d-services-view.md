@@ -4,7 +4,7 @@ title: "ikarita spec — services, databases and jobs on the card, the pictures 
 description: "What 0.1.0-alpha.7 shows of a service, a database and a job: the exact words of the card and its section of what is not known, the place of the boxes in the folder map, the lines, the committed pages and what changes in the committed map of a repository, the map data format 3 and the snapshot 5, the size of the style and the script, the speed, what the owner asked for that this release does not give with the proposal of the lead, and what waits for 0.1.0-alpha.8. The last of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T22:16:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T20:14:42+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -34,8 +34,8 @@ words; 12e, "Facts"):
 | `name` | Word | Example of a line |
 | --- | --- | --- |
 | `package` | `package` | `package stripe ^14.2.0 in web/package.json` |
-| `schema` | `engine set in` | `engine set in prisma/schema.prisma`, `engine set in config/database.yml` (D608) |
-| `default-of` | `engine by default (the environment can change it)` | `engine by default (the environment can change it) config/database.php` (31c, D573) |
+| `schema` | `engine set in` | `engine set in prisma/schema.prisma`, `engine set in config/database.yml:3` (D608, D896) |
+| `default-of` | `engine by default (the environment can change it)` | `engine by default (the environment can change it) config/database.php:19` (31c, D573, D896) |
 | `variable` | `variable that these files read` | `variable that these files read STRIPE_SECRET_KEY` |
 | `variable-by-name` | `variable with its name` | `variable with its name STRIPE_WEBHOOK_SECRET` |
 | `schedule` | `schedule (UTC)` | `schedule (UTC) 17 3 * * *` |

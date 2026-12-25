@@ -45,7 +45,7 @@ fn folder(number: usize) -> String {
 fn drawn(changed: &[usize]) -> (Level, LevelPlaces, Option<LevelPlaces>) {
     let changed: Vec<String> = changed.iter().map(|at| folder(*at)).collect();
     let (now, before) = (core(laravel(200), &changed), core(laravel(200), &[]));
-    let mut all = view_levels(&now, Some(&before)).into_iter();
+    let mut all = view_levels(&now, Some(&before), &[]).into_iter();
     let level = all.find(|level| level.open == Some(name("php-app:.")));
     let level = level.expect("the level of the App");
     let picture = |level: &Level| places(&level.page_picture(&now.map, "shop"));

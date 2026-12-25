@@ -21,14 +21,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - entry points of frameworks with no pattern
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
 - static folders of Go code in a library other than net/http, Gin, Echo and Fiber
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 

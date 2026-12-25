@@ -5,17 +5,18 @@
 use std::cell::OnceCell;
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::repo_path::folders_below;
 use ikarita_model::{
-    Budget, EntryPoint, Interface, NotLookedFor, PartFact, Place, ReadFact, RouteStart, ServedFact,
-    StableName, StepFact, Stop, TableFact,
+    Budget, EntryPoint, FunctionLines, Interface, NotFollowed, NotLookedFor, OpenQuery, PartFact,
+    Place, ReadFact, RouteStart, ServedFact, StableName, StepFact, Stop, TableFact, WayLimits,
 };
 
 mod follow;
+mod functions;
+mod not_followed;
 mod outline;
 mod reach;
-mod sql;
 mod templates;
+mod way_limits;
 mod words;
 
 pub(crate) use outline::{Outline, outline};
@@ -26,11 +27,13 @@ use crate::module_ids::ROOT;
 use crate::parts::CrateCode;
 use crate::patterns::Owners;
 use crate::uses::lookup;
-use follow::{Answer, AxumRoute, Follower, Index, Routers};
+use follow::{Answer, AxumRoute, Follower, Index, Libraries, Routers};
+use ikarita_model::sql::{self, Schema};
+use not_followed::not_followed;
 use outline::Step;
 use reach::reach;
-use sql::Schema;
 use templates::Templates;
+use way_limits::way_limits;
 
 pub(crate) use follow::{NOT_LITERAL, UNREADABLE};
 
@@ -55,7 +58,11 @@ pub(crate) struct RequestFacts {
     pub starts: Vec<RouteStart>,
     pub steps: Vec<StepFact>,
     pub tables: Vec<TableFact>,
+    pub open_queries: Vec<OpenQuery>,
+    pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
+    pub not_followed: Vec<NotFollowed>,
+    pub way_limits: Option<WayLimits>,
 }
 
 /// The crates that the reader follows: each one that uses axum, and the
@@ -104,7 +111,8 @@ pub(crate) fn request_facts(
     let made = OnceCell::new();
     let schema = || made.get_or_init(|| schema(files, outlines));
     let folders = crates.iter().map(|item| item.folder.as_str()).collect();
-    let follower = Follower::new(&index, &schema, folders, files.read);
+    let libraries = crates.iter().map(|item| Libraries::of(&item.normal));
+    let follower = Follower::new(&index, &schema, (folders, libraries.collect()), files.read);
     let mut routers = Routers::new(&follower);
     let mut front: Vec<Answer> = Vec::new();
     for (krate, item) in crates.iter().enumerate() {
@@ -129,7 +137,8 @@ pub(crate) fn request_facts(
         let unit = Place::file(unit.map_or("", |part| part.code.path.as_str()));
         facts.entries.extend(budget.entry(PATTERN, unit));
         front.extend(found.routes.iter().filter_map(|(route, _)| route.answer));
-        let to = |(route, _): &(AxumRoute, usize)| module_part(&index, codes, krate, route.answer);
+        let to =
+            |(route, _): &(AxumRoute, Vec<usize>)| module_part(&index, codes, krate, route.answer);
         let to: Vec<Option<StableName>> = found.routes.iter().map(to).collect();
         give(
             &index,
@@ -139,6 +148,10 @@ pub(crate) fn request_facts(
             &mut parts,
             &mut facts.starts,
         );
+    }
+    if !facts.starts.is_empty() {
+        facts.not_followed = not_followed(crates, codes);
+        facts.way_limits = Some(way_limits(crates));
     }
     let reached = reach(&follower, front, &mut facts);
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();
@@ -189,7 +202,7 @@ fn module_part(
 /// Gives each route to its part, and its start to the facts.
 fn give(
     index: &Index<'_>,
-    routes: Vec<(AxumRoute, usize)>,
+    routes: Vec<(AxumRoute, Vec<usize>)>,
     to: Vec<Option<StableName>>,
     krate: usize,
     parts: &mut Parts<'_>,
@@ -212,7 +225,7 @@ fn give(
         .enumerate()
         .map(|(at, part)| (part.name.clone(), at))
         .collect();
-    for (((route, top), to), at) in routes.into_iter().zip(to).zip(at) {
+    for (((route, through), to), at) in routes.into_iter().zip(to).zip(at) {
         let at = to.and_then(|to| names.get(&to).copied()).unwrap_or(at);
         let Some(part) = own.get_mut(at) else {
             continue;
@@ -224,34 +237,28 @@ fn give(
             pattern: PATTERN.to_owned(),
             place: route.place.clone(),
         });
+        let mut through = through.iter().map(|own| index.functions[*own].file);
+        let way_in = through.next().unwrap_or(&route.place.path).to_owned();
+        let through: BTreeSet<&str> = through.filter(|own| *own != way_in).collect();
         starts.push(RouteStart {
             owner: part.name.clone(),
             label: route.label,
             place: route.place,
-            way_in: index.functions[top].file.to_owned(),
+            way_in,
+            through: through.into_iter().map(str::to_owned).collect(),
             to: route.answer.map(|answer| stop(index, answer.function)),
         });
     }
 }
 
-/// The folders whose SQL is not the one of the app.
-const NOT_SCHEMA: [&str; 6] = ["tests", "test", "fixtures", "examples", "target", "vendor"];
-
 /// The tables that the repository makes: first the `.sql` files in the
 /// order of their paths, then the texts of the code.
 fn schema(files: &Files<'_>, outlines: &HashMap<String, Outline>) -> Schema {
     let mut schema = Schema::default();
-    let sql = files.set.iter().filter(|path| {
-        path.ends_with(".sql")
-            && !path.ends_with(".down.sql")
-            && !path.ends_with("/down.sql")
-            && !folders_below(".", path)
-                .iter()
-                .any(|name| NOT_SCHEMA.contains(name))
-    });
+    let sql = files.set.iter().filter(|path| sql::is_schema_file(path));
     for path in sql {
         if let Some(text) = (files.read)(path).filter(|text| sql::makes_tables(text)) {
-            schema.read(&text);
+            schema.read(sql::without_down(&text));
         }
     }
     let mut paths: Vec<&String> = outlines.keys().collect();
@@ -279,14 +286,6 @@ fn entry(text: &str, place: Place) -> NotLookedFor {
         text: text.to_owned(),
         place: Some(place),
     }
-}
-
-/// The path from a folder of the tree, with `.` and `..` read; `None` for a
-/// path that leaves the tree or that starts at the root of the disk.
-pub(crate) fn joined(folder: &str, path: &str) -> Option<String> {
-    let folder = if folder.is_empty() { "." } else { folder };
-    let inside = !path.starts_with('/');
-    inside.then(|| ikarita_model::repo_path::join(folder, path))?
 }
 
 #[cfg(test)]

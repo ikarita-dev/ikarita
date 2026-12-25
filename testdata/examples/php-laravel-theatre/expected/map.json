@@ -46,7 +46,7 @@
         },
         {
           "name": "default-of",
-          "value": "config/database.php"
+          "value": "config/database.php:4"
         }
       ],
       "tags": [],
@@ -243,9 +243,9 @@
           "text": "Shows the programme of the theatre.",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 11
+            "line": 12
           },
-          "lastLine": 11
+          "lastLine": 12
         },
         "manifestDescription": null
       },
@@ -263,7 +263,7 @@
           "pattern": "laravel-route",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 15
+            "line": 16
           },
           "page": "shows/index.blade.php"
         },
@@ -273,7 +273,7 @@
           "pattern": "laravel-route",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 44
+            "line": 62
           },
           "page": "about.blade.php"
         },
@@ -283,7 +283,25 @@
           "pattern": "laravel-route",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 39
+            "line": 40
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /report/seats",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 45
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /report/with/{table}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 55
           }
         },
         {
@@ -292,7 +310,7 @@
           "pattern": "laravel-route",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 25
+            "line": 26
           },
           "page": "shows/show.blade.php"
         },
@@ -302,7 +320,7 @@
           "pattern": "laravel-route",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 32
+            "line": 33
           }
         }
       ],
@@ -812,7 +830,7 @@
       "facts": [
         {
           "name": "urls",
-          "value": "9, 3 of them under /shows"
+          "value": "11, 3 of them under /report"
         }
       ],
       "tags": [],
@@ -1002,9 +1020,24 @@
           "fact": "package",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 8
+            "line": 9
           },
           "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/ShowController.php",
+      "to": "php-file:app/Models/Seat.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/ShowController.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Seat"
         }
       ]
     },
@@ -1017,7 +1050,7 @@
           "fact": "class-name",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 5
+            "line": 6
           },
           "name": "App\\Models\\Show"
         }
@@ -1032,7 +1065,7 @@
           "fact": "constant",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 22
+            "line": 23
           },
           "name": "function setting"
         }
@@ -1047,7 +1080,7 @@
           "fact": "shows-page",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 46
+            "line": 64
           },
           "name": "about.blade.php"
         }
@@ -1062,7 +1095,7 @@
           "fact": "shows-page",
           "place": {
             "path": "app/Http/Controllers/ShowController.php",
-            "line": 22
+            "line": 23
           },
           "name": "shows/index.blade.php"
         }
@@ -1392,7 +1425,7 @@
           "fact": "runs-route",
           "place": {
             "path": "routes/web.php",
-            "line": 16
+            "line": 18
           },
           "name": "GET /account"
         }
@@ -1422,7 +1455,7 @@
           "fact": "runs-route",
           "place": {
             "path": "routes/web.php",
-            "line": 13
+            "line": 15
           },
           "name": "POST /shows/{show}/tickets"
         }
@@ -1478,6 +1511,13 @@
       }
     },
     {
+      "text": "queries of a CakePHP or a Laravel app whose table the code does not name",
+      "place": {
+        "path": "app/Http/Controllers/ShowController.php",
+        "line": 58
+      }
+    },
+    {
       "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
@@ -1501,7 +1541,7 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
       "place": null
     }
   ],

@@ -36,8 +36,8 @@ pub struct PackageFact {
     /// The path of the manifest that declares the package.
     pub manifest: String,
     /// The file that names the engine of `variants`: a Prisma schema, or a
-    /// configuration file.
-    pub schema: Option<String>,
+    /// configuration file. It has a line when one line names the engine.
+    pub schema: Option<Place>,
     /// True when `schema` holds only a default, and the environment can
     /// choose another engine (31c, D573).
     pub by_default: bool,

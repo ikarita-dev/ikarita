@@ -14,5 +14,8 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/repairs/{id}', ['controller' => 'Repairs', 'action' => 'view']);
         $builder->connect('/repairs/{id}/close', ['controller' => 'Repairs', 'action' => 'close']);
         $builder->connect('/repairs/{id}/delete', ['controller' => 'Repairs', 'action' => 'delete']);
+        $builder->connect('/reports/compare/{table}', ['controller' => 'Reports', 'action' => 'compare']);
+        $builder->connect('/reports/month', ['controller' => 'Reports', 'action' => 'month']);
+        $builder->connect('/reports/parts', ['controller' => 'Reports', 'action' => 'parts']);
     });
 };

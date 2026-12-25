@@ -3,6 +3,8 @@ use ikarita_model::{Facts, TableAccess};
 use crate::child::PhpFiles;
 use crate::{facts, run};
 
+mod models;
+
 const CAKE: &str = r#"{ "name": "shop/shop", "require": { "cakephp/cakephp": "^5.0" }, "autoload": { "psr-4": { "App\\": "src/" } } }"#;
 const LARAVEL: &str = r#"{ "name": "shop/shop", "require": { "laravel/framework": "^12.0" }, "autoload": { "psr-4": { "App\\": "app/" } } }"#;
 
@@ -103,4 +105,208 @@ fn two_methods_that_call_each_other_end() {
         ),
     ]);
     assert_eq!(tables(&facts, "one"), ["r orders"]);
+}
+
+/// The tables of the method `run` of a CakePHP class with this body, and
+/// the number of its queries with no name.
+fn cake(body: &str) -> (Vec<String>, usize) {
+    let code = format!(
+        "<?php namespace App\\Service; use Cake\\ORM\\TableRegistry; class Report {{ function run($name, $flag) {{ {body} }} }}"
+    );
+    let facts = facts_of(&[
+        ("composer.json", CAKE),
+        ("bin/cake.php", "<?php"),
+        (
+            "src/Model/Table/AnswersTable.php",
+            "<?php namespace App\\Model\\Table; class AnswersTable extends \\Cake\\ORM\\Table {
+                function initialize(array $config): void {
+                    $this->belongsto('Pupils');
+                    $this->belongsToMany('Labels');
+                    $this->belongsToMany('Marks', ['joinTable' => 'given_marks']); } }",
+        ),
+        ("src/Service/Report.php", &code),
+    ]);
+    (tables(&facts, "run"), facts.open_queries.len())
+}
+
+#[test]
+fn a_join_of_cakephp_reads_the_tables_that_its_text_names() {
+    let list = "['Lessons' => ['table' => 'lessons', 'type' => 'LEFT', 'conditions' => ['Lessons.id = Answers.lesson_id']]]";
+    let find = "TableRegistry::get('Answers')->find()->select(['id'])";
+    for body in [
+        format!("{find}->join({list});"),
+        format!("$join = {list}; {find}->join($join);"),
+        format!(
+            "$join = []; if ($flag) {{ $join['Lessons'] = ['table' => 'lessons']; }} {find}->join($join);"
+        ),
+        format!(
+            "$join = []; $join[] = ['table' => 'lessons', 'alias' => 'L']; {find}->join($join);"
+        ),
+        format!("$join = []; $join = array_merge($join, {list}); {find}->join($join);"),
+        format!("$join = []; $join += {list}; {find}->join($join);"),
+        format!("{find}->join(['table' => 'lessons', 'alias' => 'L', 'type' => 'LEFT']);"),
+        format!("{find}->leftJoin(['L' => 'lessons'], ['L.id = Answers.lesson_id']);"),
+        format!("{find}->innerJoin('lessons', 'a = b');"),
+        format!("{find}->rightJoin(['L' => ['table' => 'lessons']]);"),
+        format!("TableRegistry::get('Answers')->find('all', ['join' => {list}]);"),
+        format!("TableRegistry::get('Answers')->find('all', join: {list});"),
+    ] {
+        assert_eq!(
+            cake(&body),
+            (vec!["r answers".into(), "r lessons".into()], 0),
+            "{body}"
+        );
+    }
+}
+
+#[test]
+fn a_join_with_a_query_is_no_gap_and_one_with_a_made_name_is() {
+    let find = "TableRegistry::get('Answers')->find()";
+    let sub = "$sub = TableRegistry::get('Lessons')->find();";
+    for body in [
+        format!("{sub} {find}->join(['L' => ['table' => $sub, 'type' => 'LEFT']]);"),
+        format!("{sub} {find}->leftJoin(['L' => $sub], []);"),
+    ] {
+        assert_eq!(
+            cake(&body),
+            (vec!["r answers".into(), "r lessons".into()], 0),
+            "{body}"
+        );
+    }
+    for body in [
+        format!("{find}->join(['L' => ['table' => $name]]);"),
+        format!("{find}->join($name);"),
+        format!("{find}->join(['L' => ['table' => 'old_' . $name]]);"),
+        format!("{find}->join(['L' => ['table' => '(SELECT id FROM lessons)']]);"),
+        format!("{find}->contain($name);"),
+        format!("{find}->contain('Unknown');"),
+    ] {
+        assert_eq!(cake(&body), (vec!["r answers".into()], 1), "{body}");
+    }
+}
+
+#[test]
+fn a_closure_has_its_own_variables() {
+    let q = "$q = TableRegistry::get('Answers')->find();";
+    for body in [
+        format!(
+            "{q} $q->contain(['Pupils' => function ($q) {{ return $q->where([]); }}]); $q->contain('Pupils');"
+        ),
+        format!("{q} $q->matching('Pupils', fn ($q) => $q->where([])); $q->contain('Pupils');"),
+    ] {
+        let tables = vec!["r answers".to_owned(), "r pupils".to_owned()];
+        assert_eq!(cake(&body), (tables, 0), "{body}");
+    }
+}
+
+#[test]
+fn an_association_reads_its_table_and_the_one_between() {
+    let find = "TableRegistry::get('Answers')->find()";
+    let all = [
+        "r answers",
+        "r answers_labels",
+        "r given_marks",
+        "r labels",
+        "r marks",
+        "r pupils",
+    ];
+    for body in [
+        format!("{find}->contain(['Pupils' => ['fields' => ['id']], 'Labels', 'Marks']);"),
+        format!(
+            "$contain = ['Pupils', 'Marks']; $contain[] = 'Labels'; {find}->contain($contain);"
+        ),
+        "TableRegistry::get('Answers')->find('all', ['contain' => ['Pupils', 'Labels', 'Marks']]);"
+            .to_owned(),
+        format!("{find}->innerJoinWith('Pupils')->leftJoinWith('Labels')->matching('Marks');"),
+    ] {
+        let (tables, open) = cake(&body);
+        assert_eq!(
+            (tables, open),
+            (all.map(str::to_owned).to_vec(), 0),
+            "{body}"
+        );
+    }
+}
+
+fn laravel(body: &str) -> (Vec<String>, usize) {
+    let code = format!(
+        "<?php namespace App; use App\\Models\\Order; use Illuminate\\Support\\Facades\\DB; class Report {{ function run($name) {{ {body} }} }}"
+    );
+    let model = |name: &str, body: &str| {
+        format!(
+            "<?php namespace App\\Models; use Illuminate\\Database\\Eloquent\\Model; class {name} extends Model {{ {body} }}"
+        )
+    };
+    let order = "function tags() { return $this->belongsToMany(Tag::class); }
+        function labels() { return $this->morphToMany(Tag::class, 'marked'); }
+        function marks() { return $this->morphToMany(Tag::class, 'marked', 'given_marks'); } function owner() { return $this->morphTo(); }";
+    let facts = facts_of(&[
+        ("composer.json", LARAVEL),
+        ("artisan", "<?php"),
+        ("app/Models/Order.php", &model("Order", order)),
+        ("app/Models/Tag.php", &model("Tag", "")),
+        ("app/Report.php", &code),
+    ]);
+    (tables(&facts, "run"), facts.open_queries.len())
+}
+
+#[test]
+fn a_join_of_laravel_reads_its_table() {
+    for body in [
+        "Order::query()->join('users as u', 'u.id', '=', 'orders.user_id')->get();",
+        "Order::where('a', 1)->leftJoin('users', fn ($join) => $join->on('a', 'b'))->get();",
+        "Order::query()->crossJoin('users')->get();",
+        "DB::table('orders')->rightJoin('users', 'a', 'b')->get();",
+        "$users = DB::table('users'); Order::query()->joinSub($users, 'u', 'a', 'b')->get();",
+        "$users = DB::table('users'); DB::table('orders')->union($users)->get();",
+    ] {
+        assert_eq!(
+            laravel(body),
+            (vec!["r orders".into(), "r users".into()], 0),
+            "{body}"
+        );
+    }
+    for body in [
+        "Order::query()->join($name, 'a', 'b')->get();",
+        "Order::query()->join(DB::raw('(select 1) as x'), 'a', 'b')->get();",
+        "Order::query()->with('owner')->get();",
+    ] {
+        assert_eq!(laravel(body), (vec!["r orders".into()], 1), "{body}");
+    }
+    assert_eq!(laravel("DB::select('select * from users');"), (vec![], 1));
+    // The text between the items of a list is no table.
+    assert_eq!(
+        laravel("Order::all()->join(', ');"),
+        (vec!["r orders".into()], 0)
+    );
+}
+
+#[test]
+fn a_relation_with_a_table_between_reads_both() {
+    let all = ["r order_tag", "r orders", "r tags"].map(str::to_owned);
+    for body in [
+        "Order::with('tags')->get();",
+        "Order::whereHas('tags', fn ($tags) => $tags->where('a', 1))->get();",
+        "Order::first()->tags()->get();",
+        "$order = Order::first(); $order->load(['tags']);",
+        "Order::first()->tags;",
+    ] {
+        assert_eq!(laravel(body), (all.to_vec(), 0), "{body}");
+    }
+}
+
+#[test]
+fn the_table_between_of_a_morph_relation_has_its_own_name() {
+    let tables = |between: &str| vec![format!("r {between}"), "r orders".into(), "r tags".into()];
+    let marks = laravel("Order::with('marks')->get();");
+    assert_eq!(marks, (tables("given_marks"), 0));
+    let labels = laravel("Order::with('labels')->get();");
+    assert_eq!(labels, (tables("markeds"), 0));
+}
+
+#[test]
+fn a_transaction_gives_what_its_closure_gives() {
+    let body = "$order = DB::transaction(function (): Order { $order = new Order(); return $order; }); $order->tags;";
+    let tables = vec!["r order_tag".to_owned(), "r tags".to_owned()];
+    assert_eq!(laravel(body), (tables, 0));
 }

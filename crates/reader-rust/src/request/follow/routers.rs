@@ -14,7 +14,7 @@ mod answers;
 mod list;
 
 pub(crate) use answers::Answer;
-use list::Around;
+use list::{Around, Listed};
 
 /// The entry of a path or a prefix that is not a fixed text.
 pub(crate) const NOT_LITERAL: &str =
@@ -37,8 +37,9 @@ pub(crate) struct AxumRoute {
 /// The routes of one crate, and the entries of what is not read.
 #[derive(Debug, Default)]
 pub(crate) struct Routes {
-    /// Each route with the function of its first router.
-    pub routes: Vec<(AxumRoute, usize)>,
+    /// Each route with the functions whose routers it passes; the first one
+    /// has the root.
+    pub routes: Vec<(AxumRoute, Vec<usize>)>,
     pub entries: BTreeSet<(&'static str, Place)>,
 }
 
@@ -52,7 +53,7 @@ enum Router {
     Join(Vec<Rc<Router>>),
     Nest(String, Rc<Router>),
     /// The router that a function gives, with the routers that it gets.
-    Of(Rc<Router>, Vec<Option<Rc<Router>>>),
+    Of(usize, Rc<Router>, Vec<Option<Rc<Router>>>),
 }
 
 /// The routers of one function: the one that it gives, and each one that
@@ -98,7 +99,7 @@ impl<'f, 'a> Routers<'f, 'a> {
         for function in &with_routes {
             self.of(*function);
         }
-        let mut found = BTreeMap::new();
+        let mut found: BTreeMap<AxumRoute, Vec<usize>> = BTreeMap::new();
         let top = Around {
             given: &[],
             up: None,
@@ -107,10 +108,15 @@ impl<'f, 'a> Routers<'f, 'a> {
             let own = self.of(function);
             let gives = own.gives.filter(|_| !self.used.contains(&function));
             for router in own.others.iter().chain(&gives) {
-                let (mut seen, mut routes) = (HashSet::new(), BTreeSet::new());
-                let complete = self.list(router, "", &top, budget, &mut seen, &mut routes);
-                for route in routes {
-                    found.entry(route).or_insert(function);
+                let mut listed = Listed::from(function);
+                let complete = self.list(router, "", &top, budget, &mut listed);
+                for (route, through) in listed.found {
+                    let own = found.entry(route).or_default();
+                    for at in through {
+                        if !own.contains(&at) {
+                            own.push(at);
+                        }
+                    }
                 }
                 if !complete {
                     break;
@@ -120,10 +126,10 @@ impl<'f, 'a> Routers<'f, 'a> {
         // A route whose router reaches no root keeps its own path.
         let calls = std::mem::take(&mut self.calls);
         for (function, at) in calls.difference(&std::mem::take(&mut self.listed)) {
-            let mut routes = BTreeSet::new();
-            let complete = self.route(*function, *at, "", budget, &mut routes);
-            for route in routes {
-                found.entry(route).or_insert(*function);
+            let mut listed = Listed::from(*function);
+            let complete = self.route(*function, *at, "", budget, &mut listed);
+            for (route, through) in listed.found {
+                found.entry(route).or_insert(through);
             }
             if !complete {
                 break;
@@ -204,7 +210,7 @@ impl<'f, 'a> Routers<'f, 'a> {
             Step::Either(all) => joined(all.iter().filter_map(|at| router(Some(*at))).collect()),
             Step::Tuple(all) => joined(all.iter().filter_map(|at| router(*at)).collect()),
             Step::Field(on, _) => router(Some(*on)),
-            Step::Call(to, args) => {
+            Step::Call(to, args, _) => {
                 let given: Vec<_> = args.iter().map(|at| router(*at)).collect();
                 match values.get(*to as usize) {
                     Some(Value::Function(own)) => self.call(*own, given),
@@ -233,7 +239,11 @@ impl<'f, 'a> Routers<'f, 'a> {
                         let Some(Step::Text(text, _)) = item.steps.get(*path as usize) else {
                             return on;
                         };
-                        let inner = router(*inner)?;
+                        // The other routes stay when the reader does not
+                        // find this router.
+                        let Some(inner) = router(*inner) else {
+                            return on;
+                        };
                         let module = self.follower.index.functions[function].module;
                         let mut prefix = self.follower.fixed(text, module);
                         if prefix.contains(HOLE) {
@@ -265,9 +275,9 @@ impl<'f, 'a> Routers<'f, 'a> {
         self.used.insert(own);
         match gives {
             Some(gives) if given.iter().any(Option::is_some) => {
-                Some(Rc::new(Router::Of(gives, given)))
+                Some(Rc::new(Router::Of(own, gives, given)))
             }
-            Some(gives) => Some(Rc::new(Router::Of(gives, Vec::new()))),
+            Some(gives) => Some(Rc::new(Router::Of(own, gives, Vec::new()))),
             None => joined(given.into_iter().flatten().collect()),
         }
     }

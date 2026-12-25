@@ -17,8 +17,7 @@ function startGround() {
 }
 
 function startMap(data) {
-  // First: the list gives some parts the path of their code (12d).
-  const models = { plain: treeModel(data, false), change: treeModel(data, true) };
+  const models = treeModels(data);
   nameFrames(data, models.plain);
   // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
@@ -130,12 +129,13 @@ function startMap(data) {
   }
   const levelOne = () => go({ ...state, open: null, sel: null });
 
+  const reach = once(() => readReach(data, parts, models.change));
   const world = {
     get view() { return state.view; },
     nodes: models.plain.nodes,
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
-    reach: readReach(data, parts),
+    get reach() { return reach(); },
     ways: readWays(data),
     limits: limitsOf(data.now.notLookedFor, models.plain, parts),
     leftOut: (data.now.leftOut || []).reduce((all, item) => all.set(item.app, [...(all.get(item.app) || []), item]), new Map()),
@@ -175,7 +175,7 @@ function startMap(data) {
     const focused = document.activeElement?.closest?.('.box');
     const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
     drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go,
-      // The rows of the templates, and the ones of the helpers.
+      routes: world.ways.limits.has(state.open) && (() => select(state.open)),
       unfold: (name) => (pictures.opensAll(state.open, name) ? showAll(name) : tree.unfold(name)) }, entering);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
     // A part that does not show is not selected (12f), but a helper is (33c).
@@ -244,7 +244,7 @@ function startMap(data) {
     }
     showSelection(svg, state.sel, state.view !== 'impact');
     lightPart(svg, hovered, hovered !== null, impact);
-    showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label);
+    showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label, impact && drawn.get(state.sel)?.quiet && routeCount(models.plain.nodes.get(state.sel), world));
     tree.show({ ...state });
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     if (follow !== null) showWay(how.keyboard);

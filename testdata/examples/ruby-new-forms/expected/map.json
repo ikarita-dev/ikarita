@@ -1,0 +1,533 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb, 1 .yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb",
+        "config/database.yml"
+      ]
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "activerecord in Gemfile"
+        },
+        {
+          "name": "package",
+          "value": "sqlite3 in Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "config/database.yml:2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "route-file:config/routes.rb",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.rb",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.rb"
+      ]
+    },
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "Notes that a team shares.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Notes that a team shares.",
+          "place": {
+            "path": "config/application.rb",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "module",
+          "value": "Notes"
+        }
+      ],
+      "tags": [
+        "rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/notes_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "notes_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Gives the notes as JSON.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Gives the notes as JSON.",
+          "place": {
+            "path": "app/controllers/notes_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /notes/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/notes_controller.rb",
+            "line": 6
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /notes",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/notes_controller.rb",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/notes_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/notes_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/helpers/cards_helper.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "cards_helper.rb",
+      "parent": "ruby-folder:app/helpers",
+      "outputs": [],
+      "description": {
+        "summary": "Draws a card around a note.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Draws a card around a note.",
+          "place": {
+            "path": "app/helpers/cards_helper.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/helpers/cards_helper.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/helpers/cards_helper.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/note.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "note.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "One note of the team.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One note of the team.",
+          "place": {
+            "path": "app/models/note.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/note.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/note.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/notes_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "stations": [
+        "answer"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/notes_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/helpers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "view helpers",
+      "label": "helpers",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/helpers/cards_helper.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "stations": [
+        "data"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/note.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:sentry",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "error tracking",
+      "label": "Sentry",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sentry-ruby in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/notes_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 2
+          },
+          "name": "GET /notes"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 5
+          },
+          "name": "sqlite3"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:sentry",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 4
+          },
+          "name": "sentry-ruby"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/notes_controller.rb",
+      "to": "ruby-file:app/models/note.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/notes_controller.rb",
+            "line": 4
+          },
+          "name": "Note"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/helpers/cards_helper.rb",
+      "to": "service:sentry",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/helpers/cards_helper.rb",
+            "line": 7
+          },
+          "name": "sentry-ruby"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/note.rb",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/models/note.rb",
+            "line": 2
+          },
+          "name": "activerecord"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "scripts",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

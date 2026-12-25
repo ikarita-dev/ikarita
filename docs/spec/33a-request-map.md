@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:08:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -63,7 +63,8 @@ knows the stations from facts that it reads today.
 | the browser files | the static folder (28a) | `loads scripts` |
 | the store | a database, outside the folder | `reads and writes` |
 
-**Built for CakePHP and Laravel** (release B, 33b). The other rows of the
+**Built for CakePHP and Laravel** (release B, 33b), and for Axum of Rust in
+another form ([33c](/spec/33c-request-map-rust.md)). The other rows of the
 next table are the plan. An app of another framework keeps the picture of
 08a, with its top folders (below), and the map says that it did not look
 for its path of a request (D782).
@@ -123,8 +124,10 @@ for its path of a request (D782).
 | row | a file or a folder that needs no box of its own: a file of the settings, a folder of templates |
 
 - **The names end with `/` for a folder**, with the folder icon of the tree.
-- **The fact line of a station says numbers that help:** `153 URLs, 118 of
-  them under /admins`, `25 files for /admins, 16 files for /`, `27 tables,
+- **The box of the routes has the green mark `153 URLs ›`** (D892): a click
+  opens the list of all routes. A box that opens no such list has no mark.
+- **The fact line of a station says numbers that help:** `118 under /admins`,
+  `25 files for /admins, 16 files for /`, `27 tables,
   26 entities`. Each number comes from the map data.
 - **At most 12 items in one frame**, the stations first. The last row is
   then `+N more`, and a click opens the folder. The folders that call an
@@ -262,6 +265,9 @@ of the App. The card of a changed file says:
   to the methods that show them or use it, to the routes. The first 16 rows
   show, the exact ones first, then `+N more`.
 
+In the view Change, only the files that changed count (D924). The place of a
+part can be another file: a Go package has one of its files as its place.
+
 One line says what the routes use: `Each of these routes uses loans.php.`,
 for a folder with more changed files `one of the 3 changed files`. A route
 with the word `approximate` can use the file, but the code does not say it
@@ -306,7 +312,7 @@ the card (D781). The size of the picture does not change when a card opens (D331
 # What the map did not look for
 
 One general entry says that the map looks for the path of a request only in
-CakePHP, Laravel, Rails and Next.js (D782, D889, D920): `the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js`.
+Axum of Rust, CakePHP, Laravel, Rails, Next.js and the Go routers of [33e](/spec/33e-request-map-go.md) (D782, D889, D920): `the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux`.
 The entries of today stay.
 
 # Related

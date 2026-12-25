@@ -29,6 +29,7 @@ mod jobs;
 mod keep;
 mod kinds;
 mod mail;
+mod named;
 mod parse;
 mod parts;
 mod paths;

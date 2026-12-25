@@ -34,11 +34,19 @@ pub(crate) struct Changed<'a> {
 
 impl<'a> Changed<'a> {
     pub(crate) fn of(changes: &'a [PartChange]) -> Self {
+        Self::with(changes, &[])
+    }
+
+    /// The same with the changed files that can be in no part.
+    pub(crate) fn with(changes: &'a [PartChange], other: &[&'a str]) -> Self {
         let marked = changes.iter().filter(|part| part.mark().is_some());
         let files = changes.iter().flat_map(|part| &part.files);
         Changed {
             parts: marked.map(|part| &part.part).collect(),
-            files: files.map(String::as_str).collect(),
+            files: files
+                .map(String::as_str)
+                .chain(other.iter().copied())
+                .collect(),
         }
     }
 

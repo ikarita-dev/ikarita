@@ -134,12 +134,9 @@ fn lines(facts: &Facts, fact: FactKind) -> Vec<(&str, &str)> {
 }
 
 fn tables(facts: &Facts) -> Vec<(&str, &str)> {
-    let own = facts.tables.iter();
-    let mut found: Vec<(&str, &str)> = own
-        .map(|fact| (fact.from.path.as_str(), fact.table.as_str()))
-        .collect();
-    found.dedup();
-    found
+    let own = facts.model_tables.iter();
+    own.map(|fact| (fact.path.as_str(), fact.table.as_str()))
+        .collect()
 }
 
 /// The variants of the package of the e-mails.

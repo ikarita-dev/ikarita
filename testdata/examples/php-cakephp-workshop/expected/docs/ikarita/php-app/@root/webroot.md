@@ -32,6 +32,10 @@ None.
 
 Indirect: 2 more parts, through the parts above.
 
+## Addresses to check
+
+- `css/main.css`: `/`, `/bikes`, `/bikes/{id}`, `/help`, `/repairs`, `/repairs/{id}`, `/repairs/{id}/close`
+
 ## Neighbours
 
 ```mermaid

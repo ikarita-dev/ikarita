@@ -26,8 +26,9 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::request::data::cake`](cake.md) · approximate · path in the code · [`crates/reader-php/src/request/data/cake.rs:247`](../../../../../../crates/reader-php/src/request/data/cake.rs#L247)
+- [module `ikarita-reader-php::request::data::cake`](cake.md) · approximate · path in the code · [`crates/reader-php/src/request/data/cake.rs:250`](../../../../../../crates/reader-php/src/request/data/cake.rs#L250)
 - [module `ikarita-reader-php::request::data::follow`](follow.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/data/follow.rs:4`](../../../../../../crates/reader-php/src/request/data/follow.rs#L4)
+- [module `ikarita-reader-php::request::data::joins`](joins.md) · approximate · `use` line · [`crates/reader-php/src/request/data/joins.rs:4`](../../../../../../crates/reader-php/src/request/data/joins.rs#L4)
 - [module `ikarita-reader-php::request::data::laravel`](laravel.md) · approximate · `use` line · [`crates/reader-php/src/request/data/laravel.rs:5`](../../../../../../crates/reader-php/src/request/data/laravel.rs#L5)
 - [module `ikarita-reader-php::request::data::lookup`](lookup.md) · approximate · `use` line · [`crates/reader-php/src/request/data/lookup.rs:8`](../../../../../../crates/reader-php/src/request/data/lookup.rs#L8)
 
@@ -38,11 +39,13 @@ flowchart TB
   crate__ikarita_reader_php__cake["module cake"]:::outside
   crate__ikarita_reader_php__request__data__cake["module cake"]
   crate__ikarita_reader_php__request__data__follow["module follow"]
+  crate__ikarita_reader_php__request__data__joins["module joins"]
   crate__ikarita_reader_php__request__data__laravel["module laravel"]
   crate__ikarita_reader_php__request__data__lookup["module lookup"]
   crate__ikarita_reader_php__request__data__names["module names"]:::this
   crate__ikarita_reader_php__request__data__cake -.-> crate__ikarita_reader_php__request__data__names
   crate__ikarita_reader_php__request__data__follow -.-> crate__ikarita_reader_php__request__data__names
+  crate__ikarita_reader_php__request__data__joins -.-> crate__ikarita_reader_php__request__data__names
   crate__ikarita_reader_php__request__data__laravel -.-> crate__ikarita_reader_php__request__data__names
   crate__ikarita_reader_php__request__data__lookup -.-> crate__ikarita_reader_php__request__data__names
   crate__ikarita_reader_php__request__data__names -.-> crate__ikarita_reader_php__cake

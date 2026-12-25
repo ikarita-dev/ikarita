@@ -81,7 +81,7 @@
 .agent-will { color: var(--quiet); }
 .age, .removed-since, .left-out, .how, .way-names, .perhaps { font-size: 12px; color: var(--quiet); }
 .age.earth { color: var(--earth); }
-.facts-list, .neighbours, .entry-list, .limit-list, .inside-list, .not-known-list, .used-list, .used-rows, .way-steps { margin: 0; padding: 0; list-style: none; }
+.facts-list, .neighbours, .entry-list, .limit-list, .inside-list, .not-known-list, .used-list, .used-rows, .way-steps, .way-tables { margin: 0; padding: 0; list-style: none; }
 .not-known-list li { padding: 2px 0; font-size: 12.5px; color: var(--soft); }
 .not-known-list li::before { content: '– '; }
 .inside-list li { padding: 2px 0; }
@@ -137,6 +137,9 @@
 }
 .neighbour-part, .used-part { font-size: 12.5px; font-weight: 600; color: var(--text); }
 .part-link:hover { text-decoration: underline; }
+.entry-label.part-link { font-family: inherit; color: inherit; text-decoration: underline var(--line-bright); text-underline-offset: 2px; }
+.entry-label.part-link:hover { text-decoration-color: currentColor; }
+.route-field + div > .entry-list { margin-top: 6px; }
 .owner, .indirect-count { font-size: 12px; color: var(--soft); }
 .places { display: flex; flex-direction: column; }
 .indirect-count, .none-here { margin: 6px 0 0; }

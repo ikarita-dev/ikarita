@@ -1,0 +1,950 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "4 .rb, 2 .yml"
+        },
+        {
+          "name": "folders",
+          "value": "environments, initializers"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb",
+        "config/database.yml",
+        "config/environments/development.rb",
+        "config/environments/production.rb",
+        "config/initializers/devise.rb",
+        "config/storage.yml"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "activerecord in Gemfile"
+        },
+        {
+          "name": "package",
+          "value": "pg in Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "config/database.yml:2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "route-file:config/routes.rb",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.rb",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "3"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.rb"
+      ]
+    },
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [
+        {
+          "name": "module",
+          "value": "Choir"
+        }
+      ],
+      "tags": [
+        "devise",
+        "rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/application_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/application_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/concerts_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "concerts_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "The concerts: the list, one concert, and a new ticket.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The concerts: the list, one concert, and a new ticket.",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 3
+          },
+          "page": "concerts/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /concerts",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 3
+          },
+          "page": "concerts/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /concerts/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 7
+          },
+          "page": "concerts/show.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "POST /concerts",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "concerts/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/concerts/index.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "concerts/show.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/concerts/show.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/concerts_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/concerts_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/application_record.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_record.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/application_record.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/concert.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "concert.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A concert of the choir, with its poster.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A concert of the choir, with its poster.",
+          "place": {
+            "path": "app/models/concert.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/concert.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/concert.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/singer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "singer.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A person who sings in the choir.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A person who sings in the choir.",
+          "place": {
+            "path": "app/models/singer.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/singer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/singer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/services/sell_ticket.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "sell_ticket.rb",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": {
+        "summary": "Takes the money for a ticket.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Takes the money for a ticket.",
+          "place": {
+            "path": "app/services/sell_ticket.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/sell_ticket.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/sell_ticket.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "stations": [
+        "answer"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "stations": [
+        "data"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/services",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/sell_ticket.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:facebook-sign-in",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "sign-in service",
+      "label": "Facebook sign-in",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "omniauth-facebook in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:google-sign-in",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "sign-in service",
+      "label": "Google sign-in",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "omniauth-google-oauth2 in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:s3",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "object storage",
+      "label": "S3 storage",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "aws-sdk-s3 in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:twilio",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "SMS service",
+      "label": "Twilio",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "twilio-ruby in Gemfile"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:app/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "stations": [
+        "page"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .erb"
+        },
+        {
+          "name": "folders",
+          "value": "concerts"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/concerts/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:app/views/concerts",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "concerts",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/concerts/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/concerts/index.html.erb",
+        "app/views/concerts/show.html.erb"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "config-folder:config",
+      "to": "service:google-sign-in",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/initializers/devise.rb",
+            "line": 2
+          },
+          "name": "omniauth-google-oauth2"
+        }
+      ]
+    },
+    {
+      "from": "config-folder:config",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/storage.yml",
+            "line": 6
+          },
+          "name": "aws-sdk-s3"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/concerts_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 2
+          },
+          "name": "GET /concerts"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 4
+          },
+          "name": "pg"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:facebook-sign-in",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 8
+          },
+          "name": "omniauth-facebook"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:google-sign-in",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 7
+          },
+          "name": "omniauth-google-oauth2"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:s3",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 9
+          },
+          "name": "aws-sdk-s3"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 6
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:twilio",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 10
+          },
+          "name": "twilio-ruby"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/concerts_controller.rb",
+      "to": "ruby-file:app/models/concert.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 4
+          },
+          "name": "Concert"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/concerts_controller.rb",
+      "to": "ruby-file:app/services/sell_ticket.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 12
+          },
+          "name": "SellTicket"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/concerts_controller.rb",
+      "to": "template-folder:app/views/concerts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/concerts_controller.rb",
+            "line": 3
+          },
+          "name": "concerts/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/application_record.rb",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/models/application_record.rb",
+            "line": 1
+          },
+          "name": "activerecord"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/sell_ticket.rb",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/services/sell_ticket.rb",
+            "line": 6
+          },
+          "name": "stripe"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "scripts",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

@@ -159,12 +159,13 @@ fn what_it_does(part: &Part, path: &str, blocks: &mut Blocks) {
                     FactName::DefinedIn
                     | FactName::WranglerFile
                     | FactName::VercelFile
-                    | FactName::ScheduleFile
-                    | FactName::Schema
-                    | FactName::DefaultOf => {
+                    | FactName::ScheduleFile => {
                         code_link(path, &ikarita_model::Place::file(&fact.value))
                     }
-                    _ => code_span(&fact.value),
+                    _ => match fact.chooser() {
+                        Some(place) => code_link(path, &place),
+                        None => code_span(&fact.value),
+                    },
                 };
                 format!("- {}: {value}", super::words::store_fact_word(fact.name))
             })

@@ -8,6 +8,10 @@ use ikarita_model::{
     TableFact,
 };
 
+mod module;
+mod one_file;
+mod services;
+
 use super::layout::{HIGHEST, height, sizes};
 use super::texts::for_whom;
 use super::{Column, Flow, FlowBox, flows};
@@ -59,6 +63,7 @@ fn facts() -> Facts {
         label: label.to_owned(),
         place: Place::file("src/routes.rs"),
         way_in: "src/routes.rs".to_owned(),
+        through: Vec::new(),
         to: Some(Stop::member(&format!("src/{to}.rs"), "one")),
     };
     Facts {
@@ -229,7 +234,7 @@ fn a_removed_file_is_a_box_only_in_the_view_change() {
         .collect();
     assert_eq!(marks, [gone.as_str()]);
     assert!(
-        view_levels(&now, Some(&before))
+        view_levels(&now, Some(&before), &[])
             .iter()
             .any(|own| own.flow.is_some())
     );
@@ -325,4 +330,18 @@ fn the_page_starts_in_the_app_when_the_others_are_libraries() {
         other.outputs = vec![Output::Library];
     }
     assert_eq!(page_home(&core), Some(name("crate:shop")));
+}
+
+/// A line of facts is never cut: the column is as wide as it needs.
+#[test]
+fn a_column_has_room_for_its_lines() {
+    let mut core = core(&FOLDERS);
+    let line = "applications, clients, users +2";
+    let boxes = &mut core.flows[0].boxes;
+    let item = boxes.iter_mut().find(|own| own.column == Column::Asked);
+    item.expect("a box that is asked").lines = vec![line.to_owned()];
+    let placed = drawn(&core, None);
+    let is_it = |own: &&crate::places::BoxPlace| own.text.as_deref() == Some(line);
+    let width = placed.boxes.iter().find(is_it).expect("the box").width;
+    assert!(width.value() >= 22.0 + 6.8 * 31.0);
 }

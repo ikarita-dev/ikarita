@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:56:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -13,7 +13,8 @@ read and write, which page comes back, and what goes out to a service. It is
 initiative I4 of the [initiatives](/initiatives.md). It answers questions 2
 and 4 of the brief for one address.
 
-It works for CakePHP and Laravel. Rust is the next step ([33c](/spec/33c-request-map-rust.md)).
+It works for CakePHP and Laravel, and for Rust with Axum
+([35b](/spec/35b-follow-one-address-rust.md)). Go comes next.
 For each other framework an address stays as it was: a row selects the file of
 its code.
 
@@ -25,7 +26,8 @@ There is no new screen and no question (D851).
 | --- | --- |
 | a row in the card of the routes | a click follows the address |
 | a row in `Addresses to check` | the same |
-| the field `Paste or type a URL` | Enter follows the address when one row is left |
+| a row in `Entry points and pages`: the card of the App, of a controller, of a folder | a click on the address follows it (D890) |
+| the field `Paste or type a URL`, on the card of the routes and of the App (D891) | Enter follows the address when one row is left |
 | a link | names an address ([12f](/spec/12f-page-position-keys.md)) |
 
 - The name of the file above the rows still selects the file. Step 2 of the
@@ -68,7 +70,8 @@ The card is 380 px wide, and it must hide no part of the way (D854):
 
 1. The list "Parts" closes. The button `Parts` opens it again.
 2. When the way does not fit at the left of the card, the picture gets
-   smaller, but never below 75 % of the scale that it had with the list.
+   smaller, but never below 75 % of the scale that it had with the list, and
+   never below 50 % (D905).
 3. When the way still does not fit, the picture moves, so that the most boxes
    of the way show.
 
@@ -95,6 +98,8 @@ What the map does not follow
 - The order is fixed: the routes, the code, reads, writes, queries with no
   known table, services, the page. It is the order of the kinds, not a promise
   about each line of code.
+- More than 6 tables stand in a list by folder (D902, 35b).
+- A file that only joins the routes of the address is in step 1 too (D901).
 - The tables of the function that answers are first, then the ones that the
   address names, then the most used.
 - Each place opens the file at its line in the page of the local server
@@ -111,7 +116,7 @@ What the map does not follow
 ## What the map does not follow
 
 The card always has this list, also when the map found no gap: a table can be
-missing with no sign.
+missing with no sign. The words come from the reader (D900). For PHP:
 
 - the code before each address: sign-in, permissions, middleware
 - events and jobs that this code starts
@@ -119,6 +124,9 @@ missing with no sign.
   service container fills)
 - queries that the page itself starts
 - rows that the database or an association deletes with others
+- tables that only the text of an SQL query names, or a rule for each query of a
+  model (a global scope of Laravel)
+- relations of an object when the code does not say its type
 - a service that a package calls: the reader knows the file, not the method
 
 # The facts of the PHP reader
@@ -141,23 +149,40 @@ the code does not name, and the lines of each function.
   scopes and the finders, the type that a method returns, and the traits and
   the base classes, each in the class that uses them. A union type counts as
   its first class.
+- **A joined table is read too.** The reader takes the fixed text of `join`,
+  `leftJoin`, `innerJoin`, `rightJoin`, `crossJoin`, `from` and `find` with the
+  option `join`: `'users as u'` is `users`. The list of CakePHP
+  (`['Lessons' => ['table' => 'lessons']]`, `['Lessons' => 'lessons']`) can stand
+  in the call or in a variable of the same function, also when the function
+  builds it in steps.
+- **An association or a relation gives its table** when a table class or a model
+  declares it: `contain`, `matching`, `innerJoinWith`, `leftJoinWith`; `with`,
+  `load`, `whereHas`, `withCount`. When there is a table between the two
+  (`belongsToMany`, `through`, `morphToMany`), it is read too.
+- **A joined query** (`'table' => $sub`, `joinSub`) is no gap: its own table
+  counts.
+- **When the code makes the name at run time**, or no class declares the
+  association, the query counts as one whose table the map cannot name. It is the
+  same for `DB::select` and `DB::statement`.
 - **The secret rule:** the names of tables and functions are in the data, and
   no value of a query.
 
 # The data
 
-The snapshot is version 14 (D850). Its key `ways` has one row for each file:
+The snapshot is version 17 (D850, D900). Its key `ways` has one row for each file:
 
 ```text
-[path, [[line, routes]], [[name, line, routes, uses]]]
+[path, [[line, routes]], [[name, line, routes, uses]], [first, joined]]
 uses = [[line, kind, name, exact routes, approximate routes]]
 ```
 
 - `routes` of a line: the ones that this line sends to the code. `routes` of a
   function: the ones that it answers. Each list has the runs of the key
   `reach` ([14a](/spec/14a-sharing.md)).
-- `kind` is `reads`, `writes`, `open` (no known table, the name is empty) or
-  `calls` (the stable name of a service).
+- `first` and `joined`: the routes that come in at this file, and the ones
+  whose routers it joins on the way, when the route is in another file (D901).
+- `kind` is `reads`, `writes`, `open` (no known table, the name is empty),
+  `calls` (the stable name of a service) or `shows` (the path of a template).
 - It is a list, so a shared map can lose a row and name no file that is in no
   commit (D757, D780).
 
@@ -167,21 +192,38 @@ function does not run the others. So `beforeFilter` and a constructor are "the
 code before each address". `Other files that it passes` counts the files of
 the key `reach`, thus the two lists agree.
 
+The key `wayLimits` has a row for each App: its name, the list "What the map
+does not follow", and its libraries that write queries with no text of SQL.
+When a reader gives no limits, the App has no way of an address.
+
 An app with no address gets no byte.
 
 # How sure it is
 
 Each expected fact of the two examples (`php-cakephp-workshop`,
-`php-laravel-theatre`, 10 addresses each) was written by hand before the
+`php-laravel-theatre`, 13 and 12 addresses) was written by hand before the
 reader ran. In four public apps 20 more addresses were compared by hand. For
 uses that are many steps away, only the line of the use was read.
 
 | Public app | Addresses | With a table | Read / write | Tables, most |
 | --- | --- | --- | --- | --- |
 | tatoeba2 | 400 | 296 | 286 / 154 | 10 |
-| passbolt_api | 345 | 286 | 275 / 195 | 17 |
-| BookStack | 350 | 292 | 287 / 128 | 24 |
+| passbolt_api | 345 | 287 | 276 / 195 | 19 |
+| BookStack | 350 | 294 | 289 / 128 | 24 |
 | monica | 1 181 | 1 047 | 1 040 / 549 | 28 |
+
+An independent script compared the joined tables of the 2 247 addresses that it
+could follow in these apps. It reads the text of each method on the way, with no
+part of ikarita:
+
+| Joined tables | In the code | Missing before | Missing now |
+| --- | --- | --- | --- |
+| named by a text | 627 | 79 | 0 |
+| named by an association or a relation | 1 199 | 14 | 6 |
+
+The 6 are in 3 addresses of monica: a model of a package, and relations of an
+object with no type in the code. The card now says for 435 addresses that the map
+cannot name the table of a query; before, it said it for 221.
 
 **A table that the card names is almost always right. The list is not
 complete.** The known gaps are in "What the map does not follow". A package of
@@ -194,13 +236,16 @@ their file.
 | --- | --- | --- |
 | A | the facts of the PHP reader | built |
 | B | the data, the picture, the card, the position | built |
-| C | the same for Rust | after the picture of 33c |
+| C | the same for Rust ([35b](/spec/35b-follow-one-address-rust.md)) | built |
+| D | the same for Go | next |
 | later | the view Change with an address: which files of the way changed | its own release |
 
 # The tests
 
 - The facts of the two examples, by hand (`expected/request.txt`), and the
   same tables in the card of the page.
+- Each form of a join, in the call and in a variable; a query as a table; a name
+  that the code makes at run time; a closure has its own variables.
 - A class does not run its other functions; a use in a base class has the
   place of the base class.
 - No box moves; only lines of the first picture; no cut text in a box; the
@@ -221,6 +266,7 @@ their file.
 | D854 | The size |
 | D855 | The card |
 | D856 | The facts of the PHP reader |
+| D890, D891 | How a person chooses an address |
 
 # Related
 

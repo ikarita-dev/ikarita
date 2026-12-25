@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 
 use ikarita_model::{FactKind, Map, Role, StableName, Station};
 
+use super::alone::Uses;
 use super::{Item, LineLook, Look, all_items};
 use crate::levels::Index;
 
@@ -81,8 +82,9 @@ impl<'a> Boxes<'a> {
         ends
     }
 
-    /// The pairs of boxes of each relation of a map.
-    pub(super) fn pairs(&self, index: &Index) -> Pairs {
+    /// The pairs of boxes of each relation of a map. `uses` are the services
+    /// and the stores of the App.
+    pub(super) fn pairs(&self, index: &Index, uses: &Uses) -> Pairs {
         let mut pairs = Pairs::new();
         for (number, relation) in index.map.relations.iter().enumerate() {
             let (Some(from), Some(to)) = (index.find(&relation.from), index.find(&relation.to))
@@ -108,6 +110,17 @@ impl<'a> Boxes<'a> {
                             .push(number);
                     }
                 }
+            }
+        }
+        // A service whose caller is under `+N more` has its line from the
+        // frame of the caller: the picture never leaves it out (D898).
+        let known: HashSet<StableName> = pairs.keys().map(|(_, to)| to.clone()).collect();
+        for (number, relation) in uses.iter().filter(|(_, own)| !known.contains(&own.to)) {
+            let from = index.find(&relation.from).map(|from| &index.chains[from]);
+            let mut above = from.into_iter().flatten().rev().map(|&at| index.name(at));
+            if let Some(frame) = above.find(|name| self.items.contains_key(name)) {
+                let pair = (frame.clone(), relation.to.clone());
+                pairs.entry(pair).or_default().push(*number);
             }
         }
         pairs

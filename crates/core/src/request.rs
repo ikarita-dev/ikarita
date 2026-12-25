@@ -3,6 +3,7 @@
 //! lines, and the places of all of them. An App with no way in keeps the
 //! picture of 08a.
 
+mod alone;
 mod changed;
 mod data;
 mod deeper;
@@ -30,11 +31,11 @@ use ikarita_model::{StableName, Station};
 pub(crate) use changed::Changed;
 pub use changed::More;
 pub(crate) use changed::choose_rows;
-pub(crate) use data::{tables, with_data};
+pub(crate) use data::{Tables, tables, with_data};
 pub(crate) use deeper::{app_of, apps_that_answer};
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
-pub(crate) use numbers::{add_urls, files as kinds_of_files};
+pub(crate) use numbers::{add_urls, files as kinds_of_files, paths_by_app};
 pub(crate) use places::{decimal, path_of as drawn, places};
 pub(crate) use shapes::{Rect, on_grid, text_width};
 

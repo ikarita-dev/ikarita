@@ -33,7 +33,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Addresses to check
 
-- `/bikes`, approximate: `/`, `/bikes/{id}`, `/export/{table}`, `/help`, `/repairs`, `/repairs/add`, `/repairs/{id}`, `/repairs/{id}/close`, `/repairs/{id}/delete`
+- `/bikes`, approximate: `/`, `/bikes/{id}`, `/export/{table}`, `/help`, `/repairs`, `/repairs/add`, `/repairs/{id}`, `/repairs/{id}/close`, `/repairs/{id}/delete`, `/reports/compare/{table}`, `/reports/month`, `/reports/parts`
 
 ## Neighbours
 

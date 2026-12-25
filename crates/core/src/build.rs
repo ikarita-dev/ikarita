@@ -48,7 +48,7 @@ pub struct CoreMap {
     /// The Apps whose picture has the columns of 33c; never in the map data.
     pub flows: Vec<Flow>,
     /// The tables of the models of each App (33f); never in the map data.
-    pub tables: BTreeMap<StableName, Vec<String>>,
+    pub tables: crate::request::Tables,
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`

@@ -38,6 +38,10 @@ Indirect: 1 more part, through the parts above.
 
 None.
 
+## Addresses to check
+
+- `/orders`, `/orders/{id}`, `/orders/{id}/refund`, `/products`
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

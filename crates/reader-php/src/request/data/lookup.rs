@@ -62,7 +62,21 @@ impl<'c> Tables<'c> {
         if let Some(name) = self.names.borrow().get(&own.name) {
             return name.clone();
         }
-        let written = own.line.iter().find_map(|(_, file)| {
+        let name = self.written(own).unwrap_or_else(|| {
+            if self.cake {
+                underscore(short(&own.name).trim_end_matches("Table"))
+            } else {
+                of_model(&own.name)
+            }
+        });
+        let mut names = self.names.borrow_mut();
+        names.insert(own.name.clone(), name.clone());
+        name
+    }
+
+    /// The name of the table that the class or a class above it writes.
+    pub(super) fn written(&self, own: &Own<'_>) -> Option<String> {
+        own.line.iter().find_map(|(_, file)| {
             let of = |ask: &Ask| match ask {
                 Ask::Call(_, method, words, ..) if method == "settable" => {
                     words.first().filter(|word| !word.is_empty()).cloned()
@@ -74,17 +88,7 @@ impl<'c> Tables<'c> {
             let start = members.find(|member| member.name == "initialize");
             let mut asks = start.into_iter().flat_map(|member| &member.asks);
             file.inside.table.clone().or_else(|| asks.find_map(of))
-        });
-        let name = written.unwrap_or_else(|| {
-            if self.cake {
-                underscore(short(&own.name).trim_end_matches("Table"))
-            } else {
-                of_model(&own.name)
-            }
-        });
-        let mut names = self.names.borrow_mut();
-        names.insert(own.name.clone(), name.clone());
-        name
+        })
     }
 
     /// The one model that extends or has the type of a user.
@@ -143,9 +147,17 @@ impl<'c> Tables<'c> {
         if let (Of::Row(_), false) = (of, self.cake) {
             // A relation of a model is a property too, and it reads.
             let relation = self.relation(own, &name.to_ascii_lowercase(), here.depth);
-            if let Some(Of::Query(data) | Of::Between(data, _)) = relation {
-                here.read(&data, line);
-                return Some(Of::Row(data));
+            match relation {
+                Some(Of::Between(data, between)) => {
+                    here.read(&data, line);
+                    here.reads(&between, line);
+                    return Some(Of::Row(data));
+                }
+                Some(Of::Query(data)) => {
+                    here.read(&data, line);
+                    return Some(Of::Row(data));
+                }
+                _ => {}
             }
         }
         let held = self.held(own, name, here.depth);
@@ -216,6 +228,7 @@ impl<'c> Tables<'c> {
                     this: own,
                     out: None,
                     depth: depth + 1,
+                    sure: true,
                 };
                 let values = self.follow(member, &mut here);
                 let mut sets = member.sets.iter().filter(|(own, _)| own == name);

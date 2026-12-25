@@ -17,6 +17,11 @@ pub(crate) enum SettingKind {
     /// `config.action_mailer.smtp_settings = …`: the app has a server for
     /// its e-mails. Its values are not read.
     Smtp,
+    /// `config.active_storage.service = :amazon`, the same.
+    Storage(Option<String>),
+    /// `config.omniauth :google_oauth2` and `provider :google_oauth2`: how a
+    /// person signs in. Its keys are not read.
+    SignIn(String),
 }
 
 /// One setting.
@@ -47,6 +52,7 @@ pub(super) fn setting(node: Node<'_>, source: &str, nesting: u32) -> Option<Sett
                 _ => return None,
             }
         }
+        (of, "service") if of.ends_with("active_storage") => SettingKind::Storage(value()),
         _ => return None,
     };
     Some(Setting {
@@ -54,6 +60,44 @@ pub(super) fn setting(node: Node<'_>, source: &str, nesting: u32) -> Option<Sett
         line: line_of(node),
         nesting,
     })
+}
+
+/// The setting of a call with this method: the name of a way to sign in.
+pub(super) fn sign_in(
+    method: &str,
+    arguments: Option<Node<'_>>,
+    source: &str,
+    nesting: u32,
+) -> Option<Setting> {
+    if !matches!(method, "omniauth" | "provider") {
+        return None;
+    }
+    let name = arguments?.named_child(0)?;
+    (name.kind() == "simple_symbol").then(|| Setting {
+        kind: SettingKind::SignIn(text(name, source).trim_start_matches(':').to_owned()),
+        line: line_of(name),
+        nesting,
+    })
+}
+
+/// The services of a `config/storage.yml`: the name of each one, its class,
+/// and the line of the class. No other value is read.
+pub(crate) fn stores(source: &str) -> Vec<(String, String, u32)> {
+    let mut found = Vec::new();
+    let mut name = None;
+    for (line, at) in source.lines().zip(1..) {
+        let line = line.split(" #").next().unwrap_or(line).trim_end();
+        if !line.starts_with([' ', '\t', '#', '-']) && !line.is_empty() {
+            name = line.strip_suffix(':');
+        } else if let (Some(name), Some(class)) = (name, line.trim_start().strip_prefix("service:"))
+        {
+            let class = class.trim().trim_matches(['"', '\'']);
+            if class.chars().all(|c| c.is_ascii_alphanumeric()) {
+                found.push((name.to_owned(), class.to_owned(), at));
+            }
+        }
+    }
+    found
 }
 
 /// The names of the tables in `db/schema.rb` or in a file of SQL: each
@@ -83,7 +127,7 @@ fn table(line: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{SettingKind, tables};
+    use super::{SettingKind, stores, tables};
     use crate::parse::RbParser;
 
     #[test]
@@ -115,5 +159,27 @@ mod tests {
         );
         let nesting = &file.nestings[file.settings[0].nesting as usize];
         assert_eq!(nesting[0], "Person");
+    }
+
+    #[test]
+    fn a_way_to_sign_in_and_a_store_keep_their_name_only() {
+        let file = RbParser::new().expect("parser").code(
+            "Devise.setup do |config|\n  config.omniauth :google_oauth2, ENV[\"ID\"], \"secret\"\n  config.omniauth name\nend\nuse OmniAuth::Builder do\n  provider :twitter2, \"key\"\nend\nconfig.active_storage.service = :amazon\n",
+        );
+        let found: Vec<&SettingKind> = file.settings.iter().map(|own| &own.kind).collect();
+        assert_eq!(
+            found,
+            [
+                &SettingKind::SignIn("google_oauth2".to_owned()),
+                &SettingKind::SignIn("twitter2".to_owned()),
+                &SettingKind::Storage(Some("amazon".to_owned())),
+            ]
+        );
+        let store = "# service: Old\nlocal:\n  service: Disk\n  root: <%= Rails.root %>\namazon: # files\n  service: S3\n  secret_access_key: x\n";
+        let own = |name: &str, class: &str, line| (name.to_owned(), class.to_owned(), line);
+        assert_eq!(
+            stores(store),
+            [own("local", "Disk", 3), own("amazon", "S3", 6)]
+        );
     }
 }

@@ -48,7 +48,7 @@ In [Rails engine `engines/reports`](ruby-app/engines-reports.md):
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 

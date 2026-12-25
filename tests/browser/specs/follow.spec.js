@@ -10,7 +10,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
-const steps = (page) => page.locator('.card .way-step p').allTextContents();
+const steps = (page) => page.locator('.card .way-words').allTextContents();
 const at = (page, name, label) => open(page, pages()[name], `follow=${encode(label)}`);
 const hash = (page) => page.evaluate(() => window.location.hash);
 const percent = async (page) => parseInt(await page.locator('#percent').textContent(), 10);
@@ -138,9 +138,19 @@ test('the card always says what the map does not follow, and a query with no kno
   await expect(page.locator('.card .way')).toContainText('The map cannot name the table of 1 query.');
   await expect(page.locator('.card .not-known li').first()).toContainText('sign-in');
   await at(page, 'workshop', 'ANY /help');
-  await expect(page.locator('.card .not-known li')).toHaveCount(6);
+  await expect(page.locator('.card .not-known li')).toHaveCount(8);
   await at(page, 'theatre', 'GET /report');
   await expect(page.locator('.card .way')).toContainText('The map finds no page. It can answer with data, or go to another address.');
+});
+
+test('the card names the tables that a query joins', async ({ page }) => {
+  const way = page.locator('.card .way');
+  await at(page, 'workshop', 'ANY /reports/month');
+  await expect(way).toContainText('It can read bike_dealers, bills and repairs.');
+  await expect(way).not.toContainText('cannot name');
+  await at(page, 'workshop', 'ANY /reports/compare/{table}');
+  await expect(way).toContainText('It can read repairs.');
+  await expect(way).toContainText('The map cannot name the table of 1 query.');
 });
 
 const HOSTILE = ['<img src=x onerror=alert(1)>', '"><script>alert(1)</script>', 'GET /none', 'constructor', '__proto__', '', '\u202eGET /', 'x'.repeat(5000)];

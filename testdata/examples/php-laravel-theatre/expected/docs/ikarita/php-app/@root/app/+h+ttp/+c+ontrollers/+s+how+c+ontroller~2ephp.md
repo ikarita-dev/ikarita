@@ -19,21 +19,23 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-- REST `GET /` · [`app/Http/Controllers/ShowController.php:15`](../../../../../../../app/Http/Controllers/ShowController.php#L15)
-- REST `GET /about` · [`app/Http/Controllers/ShowController.php:44`](../../../../../../../app/Http/Controllers/ShowController.php#L44)
-- REST `GET /report` · [`app/Http/Controllers/ShowController.php:39`](../../../../../../../app/Http/Controllers/ShowController.php#L39)
-- REST `GET /shows/{show}` · [`app/Http/Controllers/ShowController.php:25`](../../../../../../../app/Http/Controllers/ShowController.php#L25)
-- REST `PUT /shows/{show}/tags` · [`app/Http/Controllers/ShowController.php:32`](../../../../../../../app/Http/Controllers/ShowController.php#L32)
+- REST `GET /` · [`app/Http/Controllers/ShowController.php:16`](../../../../../../../app/Http/Controllers/ShowController.php#L16)
+- REST `GET /about` · [`app/Http/Controllers/ShowController.php:62`](../../../../../../../app/Http/Controllers/ShowController.php#L62)
+- REST `GET /report` · [`app/Http/Controllers/ShowController.php:40`](../../../../../../../app/Http/Controllers/ShowController.php#L40)
+- REST `GET /report/seats` · [`app/Http/Controllers/ShowController.php:45`](../../../../../../../app/Http/Controllers/ShowController.php#L45)
+- REST `GET /report/with/{table}` · [`app/Http/Controllers/ShowController.php:55`](../../../../../../../app/Http/Controllers/ShowController.php#L55)
+- REST `GET /shows/{show}` · [`app/Http/Controllers/ShowController.php:26`](../../../../../../../app/Http/Controllers/ShowController.php#L26)
+- REST `PUT /shows/{show}/tags` · [`app/Http/Controllers/ShowController.php:33`](../../../../../../../app/Http/Controllers/ShowController.php#L33)
 - Page `about.blade.php` · [`resources/views/about.blade.php`](../../../../../../../resources/views/about.blade.php)
 - Page `shows/index.blade.php` · [`resources/views/shows/index.blade.php`](../../../../../../../resources/views/shows/index.blade.php)
 - Page `shows/show.blade.php` · [`resources/views/shows/show.blade.php`](../../../../../../../resources/views/shows/show.blade.php)
 
 ## Uses
 
-- [MySQL database `MySQL`](../../../../../data-store/database-mysql.md) · exact · package `laravel/framework` · [`app/Http/Controllers/ShowController.php:8`](../../../../../../../app/Http/Controllers/ShowController.php#L8)
-- [PHP file `app/helpers.php`](../../helpers~2ephp.md) · approximate · `function setting` · [`app/Http/Controllers/ShowController.php:22`](../../../../../../../app/Http/Controllers/ShowController.php#L22)
-- [Eloquent models `app/Models`](../../+m+odels.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:5`](../../../../../../../app/Http/Controllers/ShowController.php#L5)
-- [templates `resources/views`](../../../resources-views.md) · exact · shows `about.blade.php`, and 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:46`](../../../../../../../app/Http/Controllers/ShowController.php#L46)
+- [MySQL database `MySQL`](../../../../../data-store/database-mysql.md) · exact · package `laravel/framework` · [`app/Http/Controllers/ShowController.php:9`](../../../../../../../app/Http/Controllers/ShowController.php#L9)
+- [PHP file `app/helpers.php`](../../helpers~2ephp.md) · approximate · `function setting` · [`app/Http/Controllers/ShowController.php:23`](../../../../../../../app/Http/Controllers/ShowController.php#L23)
+- [Eloquent models `app/Models`](../../+m+odels.md) · exact · 2 relations of parts inside · [`app/Http/Controllers/ShowController.php:5`](../../../../../../../app/Http/Controllers/ShowController.php#L5)
+- [templates `resources/views`](../../../resources-views.md) · exact · shows `about.blade.php`, and 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:64`](../../../../../../../app/Http/Controllers/ShowController.php#L64)
 
 ## Used by
 

@@ -23,10 +23,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-rust/src/request/reach.rs:6`](../../../../../crates/reader-rust/src/request/reach.rs#L6)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/reach.rs:6`](../../../../../crates/reader-rust/src/request/reach.rs#L6)
 - [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/reach.rs:8`](../../../../../crates/reader-rust/src/request/reach.rs#L8)
+- [module `ikarita-reader-rust::request::functions`](functions.md) · approximate · `use` line · [`crates/reader-rust/src/request/reach.rs:9`](../../../../../crates/reader-rust/src/request/reach.rs#L9)
+- [module `ikarita-reader-rust::request::words`](words.md) · approximate · `use` line · [`crates/reader-rust/src/request/reach.rs:10`](../../../../../crates/reader-rust/src/request/reach.rs#L10)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
@@ -38,9 +40,13 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_rust__request__follow["module follow"]
+  crate__ikarita_reader_rust__request__functions["module functions"]
   crate__ikarita_reader_rust__request__reach["module reach"]:::this
+  crate__ikarita_reader_rust__request__words["module words"]
   crate__ikarita_reader_rust__request__reach -.-> crate__ikarita_model
   crate__ikarita_reader_rust__request__reach -.-> crate__ikarita_reader_rust__request__follow
+  crate__ikarita_reader_rust__request__reach -.-> crate__ikarita_reader_rust__request__functions
+  crate__ikarita_reader_rust__request__reach -.-> crate__ikarita_reader_rust__request__words
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

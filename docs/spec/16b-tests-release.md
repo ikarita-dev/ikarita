@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T04:19:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:47:17+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -226,7 +226,7 @@ counts the wait for other programs.
 
 **What no speed test sees:** all languages together less than about 2.5 times
 slower; one language less than about 1.5 times slower; a square that adds less than
-about half of the work at 1 000 files; a cost that starts
+about half to two thirds of the work at 1 000 files; a cost that starts
 only above 1 000 files; the size of a real repository. The goal of 1 second
 (D318) is measured with the release build, by hand. A change that makes one
 language slower or faster on purpose needs a new usual number in
@@ -235,12 +235,22 @@ language slower or faster on purpose needs a new usual number in
 The speed tests are in their own test binary (D495). Cargo runs the test
 binaries one after the other, so no other test runs next to them. Each line
 is on the standard error of the test process, so the log of CI shows it:
-`speed: round 1 of 6: Python, growth (0.38 s to 1.19 s): 3.14 (at most 4)`.
+`speed: round 1 of 6: Python, growth (0.38 s to 1.19 s): 3.14 (at most 5)`.
+
+**The usual share is the middle of all machines** and not the number of one
+computer, since a language takes more of the work on one kind of processor
+than on another one. In the CI of `0.1.0-alpha.28` Python had 0.98 to 1.39 of
+its usual share: 1.39 on the Intel Mac, near the limit of 1.5. Its number is
+now 0.195 and not 0.176. PHP had 1.01 to 1.22, and its reader finds the tables
+of each method since `0.1.0-alpha.29`, about 1.2 times the work. Its number is
+now 0.310 and not 0.230. Five runs on one computer gave 0.282 for PHP and 0.160 for
+Python.
 
 **The measures** (2026-12-25, a computer of 10 cores): 20 runs on the quiet
 computer and 20 runs with a loop on each core (a load of 17 to 53) all
 passed, and 39 of the 40 needed one round. The growth of a language was 1.95
-to 3.55. Its share was 0.90 to 1.08 of the usual one on the quiet computer and
+to 3.55. On the ARM runner of CI it was 3.63 to 4.19, because the start of the
+tool is a small part of the work there; so the limit is 5 and not 4. Its share was 0.90 to 1.08 of the usual one on the quiet computer and
 0.84 to 1.11 on the busy one. In three quiet runs other work probably started
 in the middle: the share was 0.72 to 1.46 in two of them, and the third one passed
 in its second round. Three runs on the slow cores only, up to 5 times slower,
@@ -360,7 +370,9 @@ How it is built (step 17):
   CPU 4 times slower (D339). This second test compares the page with a
   fixed reference page in the same run, so it finds a slower page and not
   a slower runner (D712, `support/reference.js`). `SPEED_TEST_CPU=8`
-  stands for a slower machine: the result must be the same.
+  stands for a slower machine: the result must be the same. A third test
+  (`specs/speed-served.spec.js`) measures the page of the local server, with
+  its first byte.
 - The tests of the lock (`specs/lock.spec.js`, step 18) open the test
   page of the lock of the view crate from its folder, with the test
   vector of `ikarita-share`; the global setup also locks the snapshot of
@@ -429,7 +441,7 @@ jobs:
 | `map` | Linux x86-64 | `cargo build --locked --package ikarita`, then `target/debug/ikarita check` with `IKARITA_BASE` as in the CI job file of `11c` (`HEAD^1` for a pull request, `github.event.before` for a push; the checkout has `fetch-depth: 2` for a pull request and `0` for a push): the committed map of the repository of ikarita is the map of its code, checked with the tool of the same commit (D151), and each part that the change touches has a description (D342, D343) |
 | `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |
 | `service` | Linux x86-64 | the Rust of `rust-toolchain.toml` and the Node.js of `.node-version`; `cargo install worker-build --version 0.9.0 --locked`; `npm ci` in `share-service/`; `cargo test --locked -p ikarita-share-service` (the unit tests, natively); builds the Worker with `worker-build --release`; `cargo test --locked --test share` |
-| `browser` | Linux x86-64 (`ubuntu-24.04`, the `ubuntu-latest` of now, pinned as the other jobs) | the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the Node.js of `.node-version`; `cargo build --release --locked`; `cargo install worker-build --version 0.9.0 --locked` and `npm ci` in `share-service/` (the shared page, `14e`); `npm ci` and `npx playwright install --with-deps chromium firefox webkit` in a step of its own; `npm test` in `tests/browser/` |
+| `browser` | Linux x86-64 (`ubuntu-24.04`, the `ubuntu-latest` of now, pinned as the other jobs) | the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the Node.js of `.node-version`; `cargo build --release --locked`; `cargo install worker-build --version 0.9.0 --locked` and `npm ci` in `share-service/` (the shared page, `14e`); `npm ci` and `npx playwright install --with-deps <browser>` in a step of its own; `npm test` in `tests/browser/` for this browser. There is one job for each of Chromium, Firefox and WebKit, because together they need more than 30 minutes; the project `page-file` runs next to Chromium |
 | `install` | Linux x86-64 | `.github/ci/check-install.sh`: the install script of the commit, with the version of the last GitHub Release, installs it in a temporary `HOME` and folder (the binary prints its version; both skills are there), and a run with a changed `SHA256SUMS` stops and installs nothing (30a, D540). The job `test` does the same on macOS arm64 (D550); no other job downloads the archives of a release |
 | `view` | Linux x86-64 | A released view never changes (D84). For each folder of `share-service/assets/v/` whose version has the tag `v<version>`: its files are the files of that tag (`git diff --quiet v<version> -- <folder>`, and no file that git does not track); a changed, missing or extra file fails. For each folder whose version has no tag yet: `cargo xtask view --check <version>` (the files of `v/<version>/` and of `assets/site/` are exactly the files and the bytes that the task writes; a missing, changed or extra file fails), so the view can be made again while the release is prepared, before its tag. A folder of the commit before the push (`github.event.before`) or of the base of a pull request that is not in the checkout fails: a view is never removed. The checkout has the whole history and the tags (`fetch-depth: 0`, `fetch-tags: true`) |
 

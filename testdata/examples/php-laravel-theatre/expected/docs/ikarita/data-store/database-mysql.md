@@ -32,7 +32,7 @@ x-ikarita-format: "1"
 ## What it does
 
 - Package: `laravel/framework in composer.json`
-- engine by default (the environment can change it): [`config/database.php`](../../../config/database.php)
+- engine by default (the environment can change it): [`config/database.php:4`](../../../config/database.php#L4)
 
 ## Not known from the code
 

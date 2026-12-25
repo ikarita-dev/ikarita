@@ -28,7 +28,7 @@ None.
 
 - [PHP file `app/helpers.php`](helpers~2ephp.md) · exact · 1 relation of a part inside · [`app/helpers.php:3`](../../../../../app/helpers.php#L3)
 - [folder `app/Actions`](+a+ctions.md) · exact · 3 relations of parts inside · [`app/Actions/SellTicket.php:5`](../../../../../app/Actions/SellTicket.php#L5)
-- [folder `app/Http`](+h+ttp.md) · exact · 3 relations of parts inside · [`app/Http/Controllers/ShowController.php:5`](../../../../../app/Http/Controllers/ShowController.php#L5)
+- [folder `app/Http`](+h+ttp.md) · exact · 4 relations of parts inside · [`app/Http/Controllers/ShowController.php:5`](../../../../../app/Http/Controllers/ShowController.php#L5)
 
 Indirect: 1 more part, through the parts above.
 
@@ -51,7 +51,7 @@ flowchart TB
 
 ## Inside
 
-This part has 9 parts inside, 4 related parts outside and 22 relations.
+This part has 9 parts inside, 4 related parts outside and 23 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -71,6 +71,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [PHP file `app/Models/LogEntry.php`](+m+odels/+l+og+e+ntry~2ephp.md) · No description yet. · uses 1, used by 1
 - [PHP file `app/Models/Record.php`](+m+odels/+r+ecord~2ephp.md) · What each thing of the theatre has: a history. · uses 2, used by 2
-- [PHP file `app/Models/Seat.php`](+m+odels/+s+eat~2ephp.md) · No description yet. · uses 2, used by 1
+- [PHP file `app/Models/Seat.php`](+m+odels/+s+eat~2ephp.md) · No description yet. · uses 2, used by 2
 - [PHP file `app/Models/Stage.php`](+m+odels/+s+tage~2ephp.md) · No description yet. · uses 1, used by 2
 - [PHP file `app/Models/Tag.php`](+m+odels/+t+ag~2ephp.md) · No description yet. · uses 1, used by 1

@@ -64,6 +64,24 @@ pub(super) fn app_of<'a>(
     None
 }
 
+/// The paths of the routes of each App.
+pub(crate) fn paths_by_app(map: &Map) -> HashMap<&StableName, BTreeSet<&str>> {
+    let parts: HashMap<&StableName, &Part> =
+        map.parts.iter().map(|part| (&part.name, part)).collect();
+    let mut paths: HashMap<&StableName, BTreeSet<&str>> = HashMap::new();
+    for part in &map.parts {
+        if let Some(app) = app_of(&parts, part) {
+            let own = paths.entry(app).or_default();
+            own.extend(routes(part));
+            // The page of another framework is the name of a template.
+            if part.name.as_str().starts_with("js-") {
+                own.extend(part.pages.iter().map(|page| page.label.as_str()));
+            }
+        }
+    }
+    paths
+}
+
 /// Gives each way in its fact `urls`: the paths of its App.
 pub(crate) fn add_urls(map: &mut Map) {
     let is_way_in = |part: &Part| part.stations.contains(&Station::WayIn);
@@ -73,16 +91,7 @@ pub(crate) fn add_urls(map: &mut Map) {
     let facts: Vec<(usize, String)> = {
         let parts: HashMap<&StableName, &Part> =
             map.parts.iter().map(|part| (&part.name, part)).collect();
-        let mut paths: HashMap<&StableName, BTreeSet<&str>> = HashMap::new();
-        for part in &map.parts {
-            if let Some(app) = app_of(&parts, part) {
-                let own = paths.entry(app).or_default();
-                own.extend(routes(part));
-                if part.name.as_str().starts_with("js-") {
-                    own.extend(part.pages.iter().map(|page| page.label.as_str()));
-                }
-            }
-        }
+        let paths = paths_by_app(map);
         map.parts
             .iter()
             .enumerate()

@@ -144,3 +144,18 @@ test('only the change view has the removed rows and parts', () => {
   ]);
   expect(changed.nodes.get('/gone.md').sign).toBe('-');
 });
+
+test('a folder above a removed App is open at the start in each view, although only the change view has the App', () => {
+  const app = (label) => crate(label);
+  const open = (rows, parts, removed) => [false, true].map((changed) => model(rows, { parts, removed, changed }).opened);
+  // Its row is gone; it is deep in a gone folder; its folder is still there.
+  const gone = open([['old/', 'keep.md', ['-/x/', 1, '-/lib.rs']], ['far/', 'keep.md', ['-/a/', '-/b.md', ['-/y/', 2]]], ['docs/', 'a.md']], [crate('api')], [app('x'), app('y')]);
+  expect(gone[0]).toEqual(expect.arrayContaining(['dir:old', 'dir:far']));
+  expect(gone[0]).not.toContain('dir:docs');
+  // Each row that the change view opens is open here too, when it is here.
+  const plain = model([['old/', 'keep.md', ['x/', 1, 'lib.md']], ['mix/', -1, 2, 'keep.md']], { parts: [crate('api')], removed: [app('x'), app('y')] });
+  expect(plain.opened).toEqual(expect.arrayContaining(['dir:old', 'dir:mix']));
+  expect(plain.opened).not.toContain('dir:old/x');
+  // A removed part that is no App opens nothing.
+  expect(open([['old/', 'keep.md', '-/m.rs', 1]], [crate('api')], [part('module:m', 'inside', 'module', 'm')])[0]).toEqual(['', '//']);
+});

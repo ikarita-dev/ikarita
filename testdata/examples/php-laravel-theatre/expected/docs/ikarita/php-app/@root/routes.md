@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- URLs: `9, 3 of them under /shows`
+- URLs: `11, 3 of them under /report`
 
 ## Entry points and pages
 
@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [folder `app`](app.md) · exact · 3 relations of parts inside · [`routes/web.php:16`](../../../../routes/web.php#L16)
+- [folder `app`](app.md) · exact · 3 relations of parts inside · [`routes/web.php:18`](../../../../routes/web.php#L18)
 
 Indirect: 2 more parts, through the parts above.
 

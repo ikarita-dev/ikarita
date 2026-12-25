@@ -1,7 +1,7 @@
 //! The e-mails of a Rails app (33f, D885): which class sends them, and which
 //! service the settings of production name.
 
-use ikarita_model::ReaderError;
+use ikarita_model::{Place, ReaderError};
 
 use crate::child::{Kind, RbFiles, Read};
 use crate::parse::{Decl, SettingKind};
@@ -17,7 +17,7 @@ pub(crate) fn is_mailer(decl: &Decl) -> bool {
     base.trim_start_matches("::") == "ActionMailer::Base"
 }
 
-/// How a Rails app sends its e-mails in production, with the file that says
+/// How a Rails app sends its e-mails in production, with the line that says
 /// it: the names of `delivery_method`, else `smtp` when the app has the
 /// settings of a server. The files of the other environments do not count:
 /// `:test`, `:file` and `letter_opener` send nothing.
@@ -25,7 +25,7 @@ pub(crate) fn deliveries(
     repo: &[String],
     folder: &str,
     files: &mut RbFiles,
-) -> Result<(Vec<String>, Option<String>), ReaderError> {
+) -> Result<(Vec<String>, Option<Place>), ReaderError> {
     let config = in_folder(folder, "config");
     let production = in_folder(&config, "environments/production.rb");
     let application = in_folder(&config, "application.rb");
@@ -42,17 +42,17 @@ pub(crate) fn deliveries(
         for setting in &file.settings {
             match &setting.kind {
                 SettingKind::Delivery(Some(name)) => {
-                    return Ok((vec![name.clone()], Some(path.clone())));
+                    return Ok((vec![name.clone()], Some(Place::line(path, setting.line))));
                 }
                 SettingKind::Smtp => {
-                    server.get_or_insert_with(|| path.clone());
+                    server.get_or_insert_with(|| Place::line(path, setting.line));
                 }
                 _ => {}
             }
         }
     }
     Ok(match server {
-        Some(path) => (vec!["smtp".to_owned()], Some(path)),
+        Some(place) => (vec!["smtp".to_owned()], Some(place)),
         None => (Vec::new(), None),
     })
 }

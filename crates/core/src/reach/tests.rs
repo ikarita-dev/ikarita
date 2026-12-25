@@ -34,6 +34,7 @@ fn a_route_reaches_a_file_by_the_best_way() {
             label: "GET /one".to_owned(),
             place: Place::file("routes.php"),
             way_in: "routes.php".to_owned(),
+            through: vec!["api.php".to_owned()],
             to: Some(one.clone()),
         }],
         steps: vec![
@@ -53,8 +54,9 @@ fn a_route_reaches_a_file_by_the_best_way() {
         .iter()
         .map(|(path, reached)| (path.as_str(), &*reached.sure, &*reached.approximate))
         .collect();
-    let expected: [(&str, &[u32], &[u32]); 5] = [
+    let expected: [(&str, &[u32], &[u32]); 6] = [
         ("a.php", &[1], &[]),
+        ("api.php", &[1], &[]),
         ("both.php", &[1], &[]),
         ("page.php", &[1], &[]),
         ("perhaps.php", &[], &[1]),
@@ -92,6 +94,7 @@ fn a_page_is_an_address_with_a_number_after_the_entry_points() {
             owner: map.parts[0].name.clone(),
             label: "/pets".to_owned(),
             place: Place::file("pets.tsx"),
+            through: Vec::new(),
             way_in: "pets.tsx".to_owned(),
             to: Some(page.clone()),
         }],

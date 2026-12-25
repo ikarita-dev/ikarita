@@ -47,11 +47,17 @@ const KINDS: &[(&str, &[&str])] = &[
     ),
     ("styles", &["css", "scss", "sass", "less", "styl"]),
     (TRANSLATIONS, &["po", "pot", "mo", "xlf", "xliff", "arb"]),
-    (HTML, &["erb", "haml", "slim", "ctp", "phtml", "ejs", "pug"]),
+    (
+        HTML,
+        &[
+            "erb", "haml", "slim", "ctp", "phtml", "ejs", "pug", "gohtml",
+        ],
+    ),
     (
         TEMPLATES,
         &[
-            "twig", "tpl", "j2", "jinja", "jinja2", "hbs", "mustache", "liquid", "njk",
+            "twig", "tpl", "j2", "jinja", "jinja2", "hbs", "mustache", "liquid", "njk", "tmpl",
+            "gotmpl",
         ],
     ),
     ("web pages", &["html", "htm"]),

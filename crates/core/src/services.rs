@@ -67,7 +67,7 @@ pub(crate) fn catalog_join<'a>(
                 } else {
                     FactName::Schema
                 };
-                item.facts.insert(fact_of(name, schema.clone()));
+                item.facts.insert(fact_of(name, written(schema)));
             }
             uses.push(Use {
                 from: fact.from.clone(),
@@ -191,6 +191,14 @@ fn package_value(fact: &PackageFact, feature: Option<&str>) -> String {
     value.push_str(" in ");
     value.push_str(&fact.manifest);
     value
+}
+
+/// `config/app.php:12`, or the file alone.
+fn written(place: &Place) -> String {
+    match place.line {
+        Some(line) => format!("{}:{line}", place.path),
+        None => place.path.clone(),
+    }
 }
 
 fn fact_of(name: FactName, value: String) -> Fact {

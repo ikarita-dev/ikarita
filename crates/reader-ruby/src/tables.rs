@@ -5,7 +5,7 @@
 use std::collections::BTreeSet;
 
 use ikarita_jsonc::inflect::Inflections;
-use ikarita_model::{Place, ReaderError, Stop, TableAccess, TableFact};
+use ikarita_model::{ModelTable, ReaderError};
 
 use crate::associations::is_model;
 use crate::child::{Kind, RbFiles, Read};
@@ -32,7 +32,7 @@ pub(crate) fn of_apps(
     index: &[Index],
     rules: &[Inflections],
     files: &mut RbFiles,
-) -> Result<Vec<TableFact>, ReaderError> {
+) -> Result<Vec<ModelTable>, ReaderError> {
     let mut all = Vec::new();
     for (at, app) in run.apps.list.iter().enumerate() {
         if is_rails(run.words[at].word) {
@@ -51,7 +51,7 @@ fn tables(
     index: &Index,
     rules: &Inflections,
     files: &mut RbFiles,
-) -> Result<Vec<TableFact>, ReaderError> {
+) -> Result<Vec<ModelTable>, ReaderError> {
     let known = known(repo, folder, files)?;
     let files = &*files;
     let finder = Finder {
@@ -64,16 +64,10 @@ fn tables(
     for path in kept.iter().filter(|path| is_model(folder, path)) {
         let decls = files.code(path).map_or(&[][..], |file| &file.decls);
         for decl in decls.iter().filter(|decl| decl.superclass.is_some()) {
-            let Some(Some((table, line))) = finder.record(path, decl, 0) else {
-                continue;
-            };
-            for access in [TableAccess::Read, TableAccess::Write] {
-                found.push(TableFact {
-                    from: Stop::file(path),
-                    table: table.clone(),
-                    access,
-                    sure: true,
-                    place: Place::line(path, line),
+            if let Some(Some(table)) = finder.record(path, decl, 0) {
+                found.push(ModelTable {
+                    path: (*path).to_owned(),
+                    table,
                 });
             }
         }
@@ -104,8 +98,8 @@ fn known(
     Ok(known)
 }
 
-/// The table of a class below Active Record, with the line that says it.
-type Record = Option<(String, u32)>;
+/// The table of a class below Active Record.
+type Record = Option<String>;
 
 struct Finder<'a> {
     files: &'a RbFiles,
@@ -131,18 +125,13 @@ impl Finder<'_> {
         let own = file.settings.iter().find_map(|setting| {
             let name = file.nestings[setting.nesting as usize].first();
             match &setting.kind {
-                SettingKind::Table(table) if name == Some(&decl.name) => {
-                    Some(table.clone().map(|table| (table, setting.line)))
-                }
+                SettingKind::Table(table) if name == Some(&decl.name) => Some(table.clone()),
                 _ => None,
             }
         });
         let table = match own {
             Some(own) => own,
-            None => above
-                .map(|(table, _)| table)
-                .or_else(|| self.by_name(&decl.name))
-                .map(|table| (table, decl.line)),
+            None => above.or_else(|| self.by_name(&decl.name)),
         };
         Some(table)
     }

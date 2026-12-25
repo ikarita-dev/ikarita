@@ -1,14 +1,12 @@
 //! The picture of a Rails app (33f): the pages are in the same folder as the
 //! controllers, and the words say the tables and the services.
 
-use std::collections::BTreeMap;
-
 use ikarita_model::{
-    CONFIG_FOLDER, FactKind, Map, PartKind, Place, ROUTE_FILE, Role, STATIC_FOLDER, StableName,
-    Station, Stop, TEMPLATE_FOLDER, TableAccess, TableFact,
+    CONFIG_FOLDER, FactKind, Map, ModelTable, PartKind, Place, ROUTE_FILE, Role, STATIC_FOLDER,
+    Station, TEMPLATE_FOLDER,
 };
 
-use super::super::data::{tables, with_data};
+use super::super::data::{Tables, tables, with_data};
 use super::changed::core;
 use super::maps::{at, files, made, part, uses};
 use crate::levels::{Level, page_home, page_levels};
@@ -180,28 +178,20 @@ fn rails(count: usize) -> Map {
     made(parts, relations)
 }
 
-fn facts(sure: bool) -> Vec<ReaderFacts> {
+fn facts() -> Vec<ReaderFacts> {
     let mut own = ReaderFacts {
         reader: ikarita_model::ReaderId::Ruby,
         facts: ikarita_model::Facts::default(),
     };
-    let fact = |model: &str, table: &str, access, sure| TableFact {
-        from: Stop::file(&format!("app/models/{model}.rb")),
+    let fact = |model: &str, table: &str| ModelTable {
+        path: format!("app/models/{model}.rb"),
         table: table.to_owned(),
-        access,
-        sure,
-        place: Place::line(&format!("app/models/{model}.rb"), 1),
     };
-    own.facts.tables = vec![
-        fact("guest", "guests", TableAccess::Read, true),
-        fact("room", "rooms", TableAccess::Read, true),
-        fact("room", "rooms", TableAccess::Write, true),
-        fact("room", "old_rooms", TableAccess::Read, sure),
-    ];
+    own.facts.model_tables = vec![fact("guest", "guests"), fact("room", "rooms")];
     vec![own]
 }
 
-fn level(map: &Map, tables: &BTreeMap<StableName, Vec<String>>) -> Level {
+fn level(map: &Map, tables: &Tables) -> Level {
     let levels = with_data(page_levels(map, None), map, tables);
     let mut levels = levels.into_iter();
     levels
@@ -210,7 +200,7 @@ fn level(map: &Map, tables: &BTreeMap<StableName, Vec<String>>) -> Level {
 }
 
 fn placed(map: &Map) -> LevelPlaces {
-    let level = level(map, &tables(map, &facts(false)));
+    let level = level(map, &tables(map, &facts()));
     places(&level.page_picture(map, "desk"))
 }
 
@@ -263,7 +253,7 @@ fn the_words_say_the_tables_and_the_mail_server() {
     assert_eq!(text(&drawn, MODELS), Some("2 tables: rooms, guests"));
     assert_eq!(text(&drawn, "database:postgresql"), Some("2 tables"));
     assert_eq!(text(&drawn, "service:smtp"), Some("host in the settings"));
-    let none = level(&rails(1), &BTreeMap::new());
+    let none = level(&rails(1), &Tables::new());
     let drawn = places(&none.page_picture(&rails(1), "desk"));
     assert_eq!(text(&drawn, MODELS), Some("2 files"));
 }
@@ -295,7 +285,7 @@ fn the_line_to_a_service_starts_at_the_code_that_calls_it() {
         (None, true)
     );
     // The status line counts the lines that show.
-    let level = level(&rails(1), &BTreeMap::new());
+    let level = level(&rails(1), &Tables::new());
     let shown = drawn.lines.iter().filter(|line| !line.quiet).count();
     assert_eq!(level.facts.relations, shown);
 }

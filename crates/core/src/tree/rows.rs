@@ -151,6 +151,7 @@ impl Maker<'_, '_> {
             Some(Reason::Kind(word)) => Why::Word((*word).to_owned()),
             Some(Reason::NotRead(language)) => Why::Word(format!("{language}, not read")),
             Some(Reason::PartOf(part)) => Why::PartOf(part.clone()),
+            Some(Reason::Near(part)) => Why::Near(part.clone()),
             None => Why::Word(HIDDEN.to_owned()),
         }
     }
@@ -209,10 +210,15 @@ impl Maker<'_, '_> {
         }
     }
 
-    /// `part of static folder public`.
+    /// `part of static folder public`. The label `.` of a root package says
+    /// nothing, so its App gives the name.
     fn part_of(&self, name: &StableName) -> String {
         let parts = &self.input.now.map.parts;
-        let part = parts.iter().find(|part| part.name == *name);
+        let find = |name: &StableName| parts.iter().find(|part| part.name == *name);
+        let part = find(name).map(|part| match &part.parent {
+            Some(app) if part.label == "." => find(app).unwrap_or(part),
+            _ => part,
+        });
         part.map_or_else(String::new, |part| {
             format!("part of {} {}", part.word, part.label)
         })
@@ -301,8 +307,8 @@ impl Maker<'_, '_> {
                         .map_or(name.as_str(), |(stem, _)| stem);
                     Some(new_word(&word, &[stem]).to_owned())
                 }
-                Why::PartOf(part) if self.is_above(&part, &entry.path) => None,
-                Why::PartOf(part) => Some(self.part_of(&part)),
+                Why::PartOf(part) | Why::Near(part) if self.is_above(&part, &entry.path) => None,
+                Why::PartOf(part) | Why::Near(part) => Some(self.part_of(&part)),
             };
             let text = self.text(word, entry.sign, name);
             rows.push(Row::File(text));

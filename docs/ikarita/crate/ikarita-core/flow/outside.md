@@ -27,11 +27,11 @@ None.
 - [module `ikarita-core::flow::ends`](ends.md) · approximate · `use` line · [`crates/core/src/flow/outside.rs:8`](../../../../../crates/core/src/flow/outside.rs#L8)
 - [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/outside.rs:9`](../../../../../crates/core/src/flow/outside.rs#L9)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:13`](../../../../../crates/core/src/flow/facts.rs#L13)
+- [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:16`](../../../../../crates/core/src/flow/facts.rs#L16)
 - [module `ikarita-core::flow::level`](level.md) · approximate · `use` line · [`crates/core/src/flow/level.rs:10`](../../../../../crates/core/src/flow/level.rs#L10)
 
 Indirect: 1 more part, through the parts above.

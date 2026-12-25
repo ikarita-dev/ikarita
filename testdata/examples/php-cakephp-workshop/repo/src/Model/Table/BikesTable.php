@@ -15,5 +15,6 @@ class BikesTable extends Table
     {
         $this->belongsTo('Owners', ['className' => 'Members']);
         $this->hasMany('Repairs');
+        $this->belongsToMany('Labels');
     }
 }

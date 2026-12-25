@@ -28,7 +28,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [folder `app/Http`](+h+ttp.md) · approximate · 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:22`](../../../../../app/Http/Controllers/ShowController.php#L22)
+- [folder `app/Http`](+h+ttp.md) · approximate · 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:23`](../../../../../app/Http/Controllers/ShowController.php#L23)
 
 Indirect: 1 more part, through the parts above.
 

@@ -1,19 +1,23 @@
 //! The steps of one function, one after the other: each one has a value,
 //! and it can reach a function, a table or a template.
 
-use ikarita_model::Place;
+use ikarita_model::{Place, is_query_file};
 
 use super::{Follower, Reached, Value};
 use crate::request::follow::names::{Def, Space};
 use crate::request::outline::{At, MethodCall, Names, Step, Text, TypeKind, TypeText};
-use crate::request::sql::tables;
-use crate::request::words::is_same_method;
+use crate::request::words::{is_query_method, is_same_method};
+use ikarita_model::sql::tables;
 
 /// One function as it is followed.
 pub(super) struct Run<'f, 'a> {
     pub follower: &'f Follower<'a>,
     pub module: usize,
     pub file: &'a str,
+    /// The first line of the function.
+    pub line: u32,
+    pub steps: &'a [Step],
+    pub parameters: &'a [Option<At>],
     pub values: Vec<Value>,
     pub reached: Reached,
 }
@@ -27,11 +31,14 @@ impl Run<'_, '_> {
         match step {
             Step::Typed(ty) => self.follower.typed(ty, self.module),
             Step::Path(names) => self.path(names, self.module),
-            Step::Call(to, _) => match self.at(*to) {
-                Value::Function(own) => self.result(own),
-                made @ Value::Type(_) => made,
-                _ => Value::Unknown,
-            },
+            Step::Call(to, args, line) => {
+                self.query_call(*to, args, *line);
+                match self.at(*to) {
+                    Value::Function(own) => self.result(own),
+                    made @ Value::Type(_) => made,
+                    _ => Value::Unknown,
+                }
+            }
             Step::Method(call) => self.method(call),
             Step::Field(on, name) => self.field(&self.at(*on), name),
             Step::Make(names) => self.made(names),
@@ -60,9 +67,14 @@ impl Run<'_, '_> {
                 } else {
                     ikarita_model::repo_path::folder_of(self.file)
                 };
-                let full = crate::request::joined(folder, path);
-                if let Some(text) = full.and_then(|full| (self.follower.read)(&full)) {
+                let full = ikarita_model::page_files::joined(folder, path);
+                if let Some(full) = full
+                    && let Some(text) = (self.follower.read)(&full)
+                {
                     self.tables(&text, &Place::line(self.file, *line));
+                    if is_query_file(&full) {
+                        self.reached.queries.insert(full);
+                    }
                 }
                 Value::Unknown
             }
@@ -88,6 +100,7 @@ impl Run<'_, '_> {
     }
 
     fn path(&mut self, names: &Names, module: usize) -> Value {
+        self.built_query(names);
         match self.follower.index.resolve(module, names, Space::Value) {
             Some(Def::Function(own)) => {
                 self.reach(&[own], true);
@@ -99,12 +112,17 @@ impl Run<'_, '_> {
             }
             // The name of a tuple struct makes a value of it.
             Some(Def::Type(own)) => self.of_type(own),
-            Some(Def::Member(ty, name)) => self.member(ty, &name),
-            Some(Def::Module(_)) | None => Value::Unknown,
+            Some(Def::Member(ty, name)) => self.member(ty, &name, names, module),
+            Some(Def::Module(_)) => Value::Unknown,
+            None => {
+                let all = self.follower.constants(names, module);
+                self.constants(&all);
+                Value::Unknown
+            }
         }
     }
 
-    fn member(&mut self, ty: usize, name: &str) -> Value {
+    fn member(&mut self, ty: usize, name: &str, names: &Names, module: usize) -> Value {
         let index = self.follower.index;
         // `Store::open` of `type Store = Pool<Db>;`.
         let ty = match &index.types[ty].item.kind {
@@ -119,8 +137,9 @@ impl Run<'_, '_> {
             self.reach(&own, sure);
             return Value::Function(*first);
         }
-        if let Some(constant) = index.own_constants.get(&(ty, name)) {
-            self.constant(*constant);
+        let constants = self.follower.constants(names, module);
+        if !constants.is_empty() {
+            self.constants(&constants);
             return Value::Unknown;
         }
         // A variant of an enum, or a function that a macro writes.
@@ -162,15 +181,20 @@ impl Run<'_, '_> {
     }
 
     fn method(&mut self, call: &MethodCall) -> Value {
-        let Some(on) = call.on.map(|on| self.at(on)) else {
-            return Value::Unknown;
-        };
+        let on = call.on.map(|on| self.at(on)).unwrap_or_default();
         if let Value::Type(ty) = &on {
             let (own, sure) = self.follower.methods(*ty, &call.name);
             if let Some(first) = own.first() {
+                if let Some(number) = self.follower.text_parameter(*first) {
+                    let line = if call.line > 0 { call.line } else { self.line };
+                    self.query(call.args.get(number).copied().flatten(), line);
+                }
                 self.reach(&own, sure);
                 return self.result(*first);
             }
+        }
+        if is_query_method(&call.name, call.args.len()) {
+            self.library_query(call.args.first().copied().flatten(), call.line);
         }
         if is_same_method(&call.name) {
             on
@@ -192,16 +216,22 @@ impl Run<'_, '_> {
                 let TypeKind::Fields(fields) = &source.item.kind else {
                     return Value::Unknown;
                 };
-                let field = fields.iter().find(|(own, _)| own == name);
-                field.map_or(Value::Unknown, |(_, ty)| {
-                    self.follower.typed(ty, source.module)
-                })
+                // The pattern of a struct can have a path too: `shop::App { store }`.
+                let plain = name.rsplit_once('.').map_or(name, |(_, own)| own);
+                let named = |name: &str| fields.iter().find(|(own, _)| own == name);
+                let field = named(name).or_else(|| named(plain));
+                match field {
+                    Some((_, ty)) => self.follower.typed(ty, source.module),
+                    // `state.0` of `state: State<App>`: the value inside.
+                    None if name == "0" => on.clone(),
+                    None => Value::Unknown,
+                }
             }
             _ => Value::Unknown,
         }
     }
 
-    fn constant(&mut self, constant: usize) {
+    pub(super) fn constant(&mut self, constant: usize) {
         let source = &self.follower.index.constants[constant];
         let place = Place::line(source.file, source.item.line);
         self.sql(&source.item.text, source.module, place);
@@ -235,7 +265,7 @@ impl Run<'_, '_> {
 
     fn sql(&mut self, text: &Text, module: usize, place: Place) {
         let text = self.follower.fixed(text, module);
-        if crate::request::outline::is_sql(&text) {
+        if ikarita_model::sql::is_sql(&text) {
             self.tables(&text, &place);
         }
     }

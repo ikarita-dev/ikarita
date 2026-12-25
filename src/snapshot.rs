@@ -22,9 +22,9 @@ use crate::reach_json::{ReachData, WayData, not_followed_data, reach_data, ways_
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 17 since its map data is of
+/// The version of the snapshot document (14a): 18 since its map data is of
 /// format 10, for the path of a request in a Next.js app (33g, D914).
-pub const SNAPSHOT: u32 = 17;
+pub const SNAPSHOT: u32 = 18;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -86,10 +86,10 @@ pub struct Views {
 
 impl Views {
     /// The views of the map of now, with the map of the compared point
-    /// when there is one and it could be made.
+    /// when there is one and it could be made, and the changed files.
     #[must_use]
-    pub fn of(now: &CoreMap, before: Option<&CoreMap>) -> Views {
-        let mut all = view_levels(now, before);
+    pub fn of(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> Views {
+        let mut all = view_levels(now, before, files);
         all.sort_by(|a, b| a.open.cmp(&b.open));
         Views {
             change: before.map(|before| page_change(now, before)),
@@ -174,8 +174,16 @@ struct Snapshot<'a> {
     /// What a person sees who follows an address (35a, D850).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     ways: Vec<WayData<'a>>,
+    /// `[app, limits, builders]`: what the ways of an App leave out, and its
+    /// libraries that write queries with no text of SQL (35a).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    way_limits: Vec<(&'a StableName, &'a [String], &'a [String])>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     not_followed: Vec<(&'a str, &'a str, &'a str)>,
+    /// The Apps whose routes can reach a file, and do not always do it
+    /// (33c, D835).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    can_reach: Vec<&'a StableName>,
     compared: &'a Compared,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
@@ -280,7 +288,13 @@ pub fn snapshot_json(
         now: MapData::of(now, people, &tree.in_files),
         reach: reach_data(reach),
         ways: ways_data(reach),
+        way_limits: reach
+            .way_limits
+            .iter()
+            .map(|(app, own)| (app, &*own.left_out, &*own.builders))
+            .collect(),
         not_followed: not_followed_data(reach),
+        can_reach: reach.can.iter().collect(),
         compared: &header.compared,
         change: views
             .change

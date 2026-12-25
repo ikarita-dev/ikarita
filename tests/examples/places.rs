@@ -104,7 +104,14 @@ fn in_its_folder(placed: &LevelPlaces, made: &CoreMap) -> Vec<String> {
         let path = part.map_or(name.key(), |part| part.code.path.as_str());
         for frame in &frames {
             let folder = format!("{}/", frame.part.key());
-            if path.starts_with(&folder) != is_in(item, frame) {
+            // The frame of a module holds its code, from each folder (33e).
+            let is_module = frame.name.as_ref().is_some_and(|name| !name.ends_with('/'));
+            let belongs = if is_module {
+                !part.is_some_and(ikarita_model::Part::is_folder_part)
+            } else {
+                path.starts_with(&folder)
+            };
+            if belongs != is_in(item, frame) {
                 problems.push(format!("{name} ({path}) and the frame {folder}"));
             }
         }

@@ -60,7 +60,7 @@ fn a_package_through_the_channel_gives_the_same_files_and_entry_points() {
     let b = here.read("api", &api()).expect("the package");
     assert_eq!(a, b);
     assert_eq!(a.content.len(), 1);
-    assert!(!a.entry_points.is_empty());
+    assert!(!a.content[0].1.outline.functions.is_empty());
     let requests = requests.lock().expect("the list");
     assert_eq!(requests.len(), 1);
     assert_eq!(requests[0].1, Duration::from_secs(60));

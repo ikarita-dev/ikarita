@@ -32,13 +32,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
   - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
   - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)
-  - [`crates/reader-go/src/lib.rs:108`](../../crates/reader-go/src/lib.rs#L108)
+  - [`crates/reader-go/src/lib.rs:110`](../../crates/reader-go/src/lib.rs#L110)
   - [`crates/reader-go/src/modules.rs:73`](../../crates/reader-go/src/modules.rs#L73)
   - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
   - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
   - [`crates/reader-js/src/lib.rs:145`](../../crates/reader-js/src/lib.rs#L145)
-  - [`crates/reader-ruby/src/child.rs:118`](../../crates/reader-ruby/src/child.rs#L118)
+  - [`crates/reader-ruby/src/child.rs:122`](../../crates/reader-ruby/src/child.rs#L122)
   - [`crates/reader-ruby/src/child/files.rs:108`](../../crates/reader-ruby/src/child/files.rs#L108)
   - [`crates/reader-rust/src/child.rs:170`](../../crates/reader-rust/src/child.rs#L170)
   - [`crates/reader-rust/src/lib.rs:92`](../../crates/reader-rust/src/lib.rs#L92)
@@ -59,7 +59,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/hook/events.rs:144`](../../src/hook/events.rs#L144)
   - [`src/hook/replace.rs:36`](../../src/hook/replace.rs#L36)
   - [`src/merge_driver.rs:33`](../../src/merge_driver.rs#L33)
-  - [`src/serve/describe.rs:46`](../../src/serve/describe.rs#L46)
+  - [`src/serve/describe.rs:47`](../../src/serve/describe.rs#L47)
   - [`src/settings.rs:39`](../../src/settings.rs#L39)
   - [`src/setup.rs:54`](../../src/setup.rs#L54)
   - [`src/setup/ci_job.rs:110`](../../src/setup/ci_job.rs#L110)
@@ -82,7 +82,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails and Next.js
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - variables and secrets of a Worker
   - [`share-service/wrangler.toml:60`](../../share-service/wrangler.toml#L60)
   - [`share-service/wrangler.toml:69`](../../share-service/wrangler.toml#L69)
@@ -95,7 +95,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 774 parts have no description.
+0 of 818 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

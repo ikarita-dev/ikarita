@@ -33,13 +33,13 @@ Indirect: 2 more parts, through the parts above.
 
 - [PHP file `app/Models/Ticket.php`](+t+icket~2ephp.md) · exact · class `App\Models\Show` · [`app/Models/Ticket.php:14`](../../../../../../app/Models/Ticket.php#L14)
 - [folder `app/Actions`](../+a+ctions.md) · exact · 1 relation of a part inside · [`app/Actions/SellTicket.php:5`](../../../../../../app/Actions/SellTicket.php#L5)
-- [folder `app/Http`](../+h+ttp.md) · exact · 2 relations of parts inside · [`app/Http/Controllers/ShowController.php:5`](../../../../../../app/Http/Controllers/ShowController.php#L5)
+- [folder `app/Http`](../+h+ttp.md) · exact · 2 relations of parts inside · [`app/Http/Controllers/ShowController.php:6`](../../../../../../app/Http/Controllers/ShowController.php#L6)
 
 Indirect: 1 more part, through the parts above.
 
 ## Addresses to check
 
-- `/`, `/shows/{show}`, `/shows/{show}/tags`, `/shows/{show}/tickets`
+- `/`, `/report/with/{table}`, `/shows/{show}`, `/shows/{show}/tags`, `/shows/{show}/tickets`
 
 ## Neighbours
 

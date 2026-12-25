@@ -10,4 +10,4 @@ mod values;
 
 pub(crate) use index::Index;
 pub(crate) use routers::{Answer, AxumRoute, NOT_LITERAL, Routers, UNREADABLE};
-pub(crate) use values::{Follower, Value};
+pub(crate) use values::{Follower, Libraries, Value};

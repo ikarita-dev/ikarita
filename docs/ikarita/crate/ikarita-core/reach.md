@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::reach"
-description: "Finds the routes that reach each file of an app, thus the pages that a person must check after a change."
+description: "Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow."
 x-ikarita-format: "1"
 ---
 
@@ -16,9 +16,9 @@ x-ikarita-format: "1"
 
 The description file:
 
-> Finds the routes that reach each file of an app, thus the pages that a person must check after a change. It follows the steps of the readers from each route, first the sure steps and then all.
+> Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 67dca00. The code changed after this text.
 
 The doc comment:
 
@@ -31,9 +31,10 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
-- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/reach.rs:8`](../../../../crates/core/src/reach.rs#L8)
 
-Indirect: 28 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Used by
 
@@ -50,10 +51,12 @@ flowchart TB
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__reach["module reach"]:::this
+  crate__ikarita_core__request["module request"]
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__build -.-> crate__ikarita_core__reach
   crate__ikarita_core__pages -.-> crate__ikarita_core__reach
   crate__ikarita_core__reach -.-> crate__ikarita_model
+  crate__ikarita_core__reach -.-> crate__ikarita_core__request
   crate__ikarita_core__reach -.-> crate__ikarita_core__run
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

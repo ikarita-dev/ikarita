@@ -1,0 +1,54 @@
+---
+type: Part
+title: "Ruby file app/controllers/concerts_controller.rb"
+description: "The concerts: the list, one concert, and a new ticket."
+x-ikarita-format: "1"
+---
+
+[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [Rails controllers `app/controllers`](../controllers.md) › Ruby file `app/controllers/concerts_controller.rb`
+
+# Ruby file `app/controllers/concerts_controller.rb`
+
+- Kind: Ruby file
+- Code: [`app/controllers/concerts_controller.rb`](../../../../../../app/controllers/concerts_controller.rb)
+- Base class: `ApplicationController`
+
+## What it does
+
+> The concerts: the list, one concert, and a new ticket.
+
+## Entry points and pages
+
+- REST `GET /` · [`app/controllers/concerts_controller.rb:3`](../../../../../../app/controllers/concerts_controller.rb#L3)
+- REST `GET /concerts` · [`app/controllers/concerts_controller.rb:3`](../../../../../../app/controllers/concerts_controller.rb#L3)
+- REST `GET /concerts/:id` · [`app/controllers/concerts_controller.rb:7`](../../../../../../app/controllers/concerts_controller.rb#L7)
+- REST `POST /concerts` · [`app/controllers/concerts_controller.rb:11`](../../../../../../app/controllers/concerts_controller.rb#L11)
+- Page `concerts/index.html.erb` · [`app/views/concerts/index.html.erb`](../../../../../../app/views/concerts/index.html.erb)
+- Page `concerts/show.html.erb` · [`app/views/concerts/show.html.erb`](../../../../../../app/views/concerts/show.html.erb)
+
+## Uses
+
+- [Rails models `app/models`](../models.md) · approximate · 1 relation of a part inside · [`app/controllers/concerts_controller.rb:4`](../../../../../../app/controllers/concerts_controller.rb#L4)
+- [folder `app/services`](../services.md) · approximate · 1 relation of a part inside · [`app/controllers/concerts_controller.rb:12`](../../../../../../app/controllers/concerts_controller.rb#L12)
+- [templates `app/views`](../views.md) · exact · 1 relation of a part inside · [`app/controllers/concerts_controller.rb:3`](../../../../../../app/controllers/concerts_controller.rb#L3)
+
+## Used by
+
+- [settings `config`](../../config.md) · exact · 1 relation of a part inside · [`config/routes.rb:2`](../../../../../../config/routes.rb#L2)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  ruby_app___Aroot__config["settings config"]:::outside
+  ruby_app___Aroot__app__controllers__concerts_Ucontroller_T2erb["Ruby file concerts_controller.rb"]:::this
+  ruby_app___Aroot__app__models["Rails models models"]:::outside
+  ruby_app___Aroot__app__services["folder services"]:::outside
+  ruby_app___Aroot__app__views["templates views"]:::outside
+  ruby_app___Aroot__config --> ruby_app___Aroot__app__controllers__concerts_Ucontroller_T2erb
+  ruby_app___Aroot__app__controllers__concerts_Ucontroller_T2erb -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__controllers__concerts_Ucontroller_T2erb -.-> ruby_app___Aroot__app__services
+  ruby_app___Aroot__app__controllers__concerts_Ucontroller_T2erb --> ruby_app___Aroot__app__views
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

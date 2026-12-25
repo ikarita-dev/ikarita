@@ -25,13 +25,16 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/lines.rs:7`](../../../../../crates/core/src/request/lines.rs#L7)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/lines.rs:10`](../../../../../crates/core/src/request/lines.rs#L10)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/lines.rs:11`](../../../../../crates/core/src/request/lines.rs#L11)
+- [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line · [`crates/core/src/request/lines.rs:9`](../../../../../crates/core/src/request/lines.rs#L9)
+
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:12`](../../../../../crates/core/src/request/level.rs#L12)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
@@ -39,11 +42,13 @@ Indirect: 4 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__levels["module levels"]:::outside
+  crate__ikarita_core__request__alone["module alone"]
   crate__ikarita_core__request__level["module level"]
   crate__ikarita_core__request__lines["module lines"]:::this
   crate__ikarita_core__request__level -.-> crate__ikarita_core__request__lines
   crate__ikarita_core__request__lines -.-> crate__ikarita_model
   crate__ikarita_core__request__lines -.-> crate__ikarita_core__levels
+  crate__ikarita_core__request__lines -.-> crate__ikarita_core__request__alone
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

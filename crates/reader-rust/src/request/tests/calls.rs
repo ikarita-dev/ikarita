@@ -26,6 +26,12 @@ const BOOKS: [&str; 2] = ["> Store::books", "r books"];
 fn a_method_is_found_by_the_type_of_its_value() {
     for code in [
         "async fn h(State(s): State<Arc<Store>>) { s.books(); }",
+        "async fn h(p: Parts) { let Ok(Extension(s)) = Extension::<Arc<Store>>::from_request_parts(&mut p, &()).await else { return }; s.books(); }",
+        "async fn h(mut p: Parts) { let s = p.extract::<Store>().await?; s.books(); }",
+        "trait Shelf { fn all(&self); } async fn h(s: Store) { <Store as Other<S>>::books(&s); }",
+        "enum Kind { No, One(u32, Store) } async fn h(k: Kind) { match k { Kind::One(_, s) => s.books(), _ => {} } }",
+        "enum Kind { One { store: Store } } async fn h(k: Kind) { let Kind::One { store } = k; store.books(); }",
+        "struct App { store: Store } async fn h(s: State<App>) { let b = &s.0.store; b.books(); }",
         "async fn h(s: &Store) { let t = s.clone(); t.books(); }",
         "async fn h() { Store::new().books(); }",
         "async fn h() { let s: Store = todo!(); s.books(); }",

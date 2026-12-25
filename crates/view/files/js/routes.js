@@ -16,8 +16,9 @@ function folderRows(node, world, note) {
 function quietSections(part, world) {
   const { why } = part.quiet;
   return [
-    why && section('about', 'Why it has no part on the map', null, element('p', null, `${why[0].toUpperCase()}${why.slice(1)}.`)),
-    folderRows(part.quiet, world, (node) => node.why),
+    reachSection(part, world),
+    why && section('about', 'Why it has no part on the map', null, element('p', null, `${why[0].toUpperCase()}${why.slice(1).replace(/\.$/, '')}.`)),
+    folderRows(part.quiet, world, (node) => routeCount(node, world) || node.why),
   ];
 }
 
@@ -39,9 +40,9 @@ function filesSection(part, world) {
   });
 }
 
-// The file that sets the engine of a data store, or undefined.
+// The file that sets the engine of a data store with no line, or undefined.
 function chooser(part) {
-  return (part.facts.find((fact) => fact.name === 'schema' || fact.name === 'default-of') || {}).value;
+  return part.facts.find((fact) => fact.name === 'schema' || fact.name === 'default-of')?.value.replace(/:\d+$/, '');
 }
 
 const nearestApp = (part, parts) => [part, ...partsAbove(part, parts)].find((up) => up.role === 'app');
@@ -85,17 +86,48 @@ function routeTitle(number, { reach, ways }) {
   return row ? `${row.methods} ${row.path}`.trim() : item.label;
 }
 
-// The code, then each of its routes; `quiet` names no approximate row. A
-// click on a route follows it (35a), when the map can.
-function routeList(rows, world, quiet = true) {
+// The code, then each of its routes; `quiet` names no approximate row, and
+// `paged` says that the map knows the page of a route, or that it has none.
+// Owners with one name (`http.rs` of two folders) have the path of their
+// code too. A click on a route follows it (35a), when the map can.
+function routeList(rows, world, quiet = true, paged = true) {
   const words = (cls, text) => element('span', cls, breakable(text, /(?<=[/_])/));
-  return [...new Set(rows.map((row) => row.owner))].map((owner) => element('div', 'route-group', [
-    element('div', null, partLink(owner, 'owner', world.go)),
+  const owners = [...new Set(rows.map((row) => row.owner))];
+  return owners.map((owner) => element('div', 'route-group', [
+    element('div', null, [partLink(owner, 'owner', world.go), owners.some((other) => other !== owner && other.label === owner.label) && words('owner-path', owner.code.path)]),
     rows.filter((row) => row.owner === owner).map(({ path, page, methods, sure, number }) => actionButton('route', [
       append(words('', path), element('span', 'route-method', [methods, !quiet && !sure && ' approximate'])),
-      words('route-page', page),
+      paged && words('route-page', page),
     ], (event) => (number === null ? world.go(owner.name) : world.follow(number, event.detail === 0)), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
   ]));
+}
+
+// A section with the field that finds an address and its list (33a):
+// `rowsOf(finds)` gives how many the field finds and their rows, and `cls`
+// is the class of an address in a row.
+function findSection(name, title, hint, rowsOf, cls) {
+  const list = element('div');
+  const field = element('input', 'route-field', null, { placeholder: 'Paste or type a URL', 'aria-label': 'Paste or type a URL', spellcheck: 'false' });
+  const card = section(name, title, '', [field, hint, list]);
+  const draw = () => {
+    const [size, rows] = rowsOf(routeFinder(field.value));
+    list.replaceChildren();
+    append(list, size > 0 ? rows : element('p', 'none-here', 'No route of this app has this URL.'));
+    card.querySelector('.count-chip').textContent = size;
+  };
+  field.addEventListener('input', draw);
+  // Enter follows the only address that is left (35a). An address for each
+  // other URL (`/*`) does not count beside one.
+  field.addEventListener('keydown', (event) => {
+    const all = [...list.querySelectorAll(cls)];
+    const only = all.length > 1 ? all.filter((row) => !row.textContent.includes('*')) : all;
+    if (event.key !== 'Enter' || only.length !== 1) return;
+    // The same key must not press the button that gets the focus.
+    event.preventDefault();
+    only[0].click();
+  });
+  draw();
+  return card;
 }
 
 // All routes of the App, by the code that answers them, each with the page
@@ -104,26 +136,9 @@ function routesSection(part, world) {
   if (!hasFact(part, 'urls')) return null;
   const app = nearestApp(part, world.parts);
   const rows = routeGroups(world.reach.routes.filter(({ owner, left }) => !left && nearestApp(owner, world.parts) === app), world.ways);
-  const list = element('div');
-  const field = element('input', 'route-field', null, { placeholder: 'Paste or type a URL', 'aria-label': 'Paste or type a URL', spellcheck: 'false' });
-  const card = section('routes', 'All routes', '', [field, element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).'), list]);
-  const draw = () => {
-    const finds = routeFinder(field.value);
+  const hint = element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
+  return findSection('routes', 'All routes', hint, (finds) => {
     const found = rows.filter((row) => finds(row.path));
-    list.replaceChildren(...routeList(found, world));
-    const { size } = new Set(found.map((row) => row.path));
-    card.querySelector('.count-chip').textContent = size;
-    if (size === 0) list.append(element('p', 'none-here', 'No route of this app has this URL.'));
-  };
-  field.addEventListener('input', draw);
-  // Enter follows the only address that is left (35a).
-  field.addEventListener('keydown', (event) => {
-    const only = list.querySelectorAll('.route');
-    if (event.key !== 'Enter' || only.length !== 1) return;
-    // The same key must not press the button that gets the focus.
-    event.preventDefault();
-    only[0].click();
-  });
-  draw();
-  return card;
+    return [new Set(found.map((row) => row.path)).size, routeList(found, world)];
+  }, '.route');
 }

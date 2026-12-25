@@ -181,3 +181,13 @@ test('Next.js: a change counts only the files that changed, not the first file o
   await next(page, 'view=change&sel=js-folder:app/api', 'paid');
   expect(await rows(page)).toEqual(['/api/payments POST']);
 });
+
+// The place of a package is one of its files, also when that file did not
+// change (D924).
+test('a changed folder names only the addresses of the file that changed', async ({ page }) => {
+  await open(page, pages().stored, 'view=change&sel=go-package:internal/store');
+  await expect(section(page).locator('.route-hint')).toContainText('Each of these routes can use store/db.go.');
+  await expect(section(page).locator('.count-chip')).toHaveText('2 of 16 routes');
+  expect(await addresses(page)).toEqual(['/admin/export/{table} GET', '/tools/{id} POST']);
+  await expect(box(page, 'go-package:internal/store').locator('.route-count')).toHaveText('2 of 16 routes');
+});

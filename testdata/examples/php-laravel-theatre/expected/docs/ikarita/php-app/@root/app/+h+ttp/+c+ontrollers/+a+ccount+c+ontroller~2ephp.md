@@ -30,7 +30,7 @@ x-ikarita-format: "1"
 
 ## Used by
 
-- [routes `routes`](../../../routes.md) · exact · runs `GET /account` · [`routes/web.php:16`](../../../../../../../routes/web.php#L16)
+- [routes `routes`](../../../routes.md) · exact · runs `GET /account` · [`routes/web.php:18`](../../../../../../../routes/web.php#L18)
 
 ## Neighbours
 

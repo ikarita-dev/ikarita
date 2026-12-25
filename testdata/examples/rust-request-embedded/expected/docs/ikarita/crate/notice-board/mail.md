@@ -28,6 +28,10 @@ None.
 
 - [module `notice-board::pages`](pages.md) · approximate · path in the code · [`src/pages/mod.rs:41`](../../../../src/pages/mod.rs#L41)
 
+## Addresses to check
+
+- `/notices/{id}/answers`
+
 ## Neighbours
 
 ```mermaid

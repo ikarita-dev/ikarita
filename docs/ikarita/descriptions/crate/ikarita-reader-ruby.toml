@@ -7,9 +7,23 @@ at = 2026-12-25T15:47:18+09:00
 commit = "820e8f6bfb5b91a818ac236d6a5cdd108c8b58f7"
 code = "sha256:2d150beb98c8d8e0"
 
+["module:ikarita-reader-ruby::named"]
+text = "Finds the services that only the settings of a Rails app name: the ways to sign in with OmniAuth, and where production keeps its files. It reads names and never a key."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T00:03:10+09:00
+commit = "a5d986ea7d4e95481a1abfb45fb5d9234792c796"
+code = "sha256:2149d99836a7b158"
+
 ["module:ikarita-reader-ruby::parse::constant"]
 text = "Reads the path of a constant in Ruby code, for example Billing::Refund, for the walk of a file and for the calls of Rails."
 by = "claude-code/claude-opus-5-6"
 at = 2026-12-25T15:47:22+09:00
 commit = "820e8f6bfb5b91a818ac236d6a5cdd108c8b58f7"
 code = "sha256:b15ecef27d3b063b"
+
+["module:ikarita-reader-ruby::parse::repair"]
+text = "Lets the reader see all of a Ruby file that uses one of two valid forms that the grammar refuses: a block argument with no name, and a method of one line that calls with no parentheses. It changes the text for a second parse and moves no line."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T16:47:43+09:00
+commit = "6aaed9f03a1b098dcd80e271c55464e10d65004f"
+code = "sha256:d077b6f21e00fec9"

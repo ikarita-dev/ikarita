@@ -27,7 +27,9 @@ function labelLines(label, room) {
 // the badges.
 function levelText(part, ending, width, readers) {
   const wraps = part.label.length * LABEL_CHAR > width - 22;
-  const words = part.line || part.description?.summary;
+  // The way in says in the green mark that a click shows its routes (33a).
+  const [urls, most] = part.facts.find((fact) => fact.name === 'urls')?.value.split(/, (.*)/s) || [];
+  const words = urls ? most?.replace('of them ', '') : part.line || part.description?.summary;
   const facts = !isCode(part) || hasFacts(part);
   return [
     element('div', 'l1', [
@@ -37,9 +39,10 @@ function levelText(part, ending, width, readers) {
     ]),
     element('div', wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
     element('div', words || facts ? 'summary' : 'summary none',
-      words ? withCode(words) : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
+      words ? withCode(words) : urls ? null : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
     isCode(part) && [markWord('stale-word'), element('div', 'l4', [
       element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
+      urls && element('span', 'inside', [plural(Number(urls), 'URL'), element('span', 'sign', '›')]),
       ending,
     ])],
   ];
@@ -79,12 +82,14 @@ function outsideText(part) {
   ];
 }
 
-function insideButton(count, open) {
+const insideButton = (count, open) => markButton(`${count} inside`, open, 'Open: show the parts inside');
+
+function markButton(text, act, title) {
   // Not a stop of Tab: the box is the stop (12f).
-  const button = actionButton('inside', [`${count} inside`, element('span', 'sign', '›')], (event) => {
+  const button = actionButton('inside', [text, element('span', 'sign', '›')], (event) => {
     event.stopPropagation();
-    open();
-  }, { tabindex: -1, title: 'Open: show the parts inside' });
+    act();
+  }, { tabindex: -1, title });
   button.addEventListener('dblclick', (event) => event.stopPropagation());
   return button;
 }

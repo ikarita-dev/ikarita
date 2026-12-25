@@ -26,7 +26,7 @@ x-ikarita-format: "1"
 
 - Package: `django in django-choice/requirements.txt`
 - Package: `sqlite3 in plain/log.py`
-- engine by default (the environment can change it): [`django-choice/site/settings.py`](../../../django-choice/site/settings.py)
+- engine by default (the environment can change it): [`django-choice/site/settings.py:3`](../../../django-choice/site/settings.py#L3)
 
 ## Not known from the code
 

@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeSet, HashSet};
 
-use ikarita_model::{FactName, Part, Role, StableName, Station, TEMPLATE_FOLDER};
+use ikarita_model::{Part, Role, StableName, Station, TEMPLATE_FOLDER};
 
 use super::changed::{Changed, Choice, More, choose};
 use super::layout::has_two_columns;
@@ -211,10 +211,10 @@ impl<'m> Builder<'_, 'm> {
     fn chooses(&self, path: &str) -> Option<String> {
         let part = self.now.map.parts.iter().find(|part| {
             part.role == Role::Data
-                && part.facts.iter().any(|fact| {
-                    matches!(fact.name, FactName::Schema | FactName::DefaultOf)
-                        && fact.value == path
-                })
+                && part
+                    .facts
+                    .iter()
+                    .any(|fact| fact.chooser().is_some_and(|own| own.path == path))
         })?;
         Some(format!("chooses {}", part.label))
     }

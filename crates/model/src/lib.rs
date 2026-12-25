@@ -17,6 +17,7 @@ mod kind;
 mod map;
 mod name;
 mod package;
+pub mod page_files;
 mod parse;
 mod parse_bound;
 mod path;
@@ -25,6 +26,7 @@ pub mod repo_path;
 mod request_path;
 mod route;
 mod runner;
+pub mod sql;
 mod stable_name;
 mod stack;
 mod table_use;
@@ -37,7 +39,7 @@ pub use address::{
 };
 pub use boundary::{
     Facts, FolderWord, FromFiles, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact,
-    UsesTarget,
+    UsesTarget, WayLimits,
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
@@ -48,7 +50,7 @@ pub use comments::{COMMENTS_LIMIT, Comments, CommentsRequest, unix_bytes, unix_t
 pub use description::{Description, EntryText, Text, writer_words};
 pub use folder_call::{
     FolderCall, FolderFacts, FolderUse, SERVED_NOT_FIXED, SERVED_NOT_HERE, SERVED_WITH_CODE,
-    TWO_FOLDERS, folder_facts, is_browser_file, not_fixed, whole_folder,
+    TWO_FOLDERS, folder_facts, is_browser_file, is_query_file, not_fixed, whole_folder,
 };
 pub use folder_part::{
     CONFIG_FOLDER, CONTENT_FOLDER, FOLDER_NOT_FIXED, NO_WAY_IN, ROUTE_FILE, ReadFact,
@@ -73,7 +75,7 @@ pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
-pub use table_use::{FunctionLines, OpenQuery, TableAccess, TableFact};
+pub use table_use::{FunctionLines, ModelTable, OpenQuery, TableAccess, TableFact};
 pub use values::{
     Ecosystem, FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
     SharedNameType, Station, StoreKind,
