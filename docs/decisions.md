@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:30:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -774,6 +774,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D897 | 2026-12-25 | **The snapshot is version 16** (14a): the boxes and the lines of the picture of a request have the words of 33f, for Rails, CakePHP and Laravel. An older view would draw them without these words. Proposed by the lead; the owner has not confirmed it. |
 | D898 | 2026-12-26 | **The picture of a request has a box for each outside service, database and store of the App** (33f; it adds to D886). A service with only a package had no box in a Rails, a CakePHP or a Laravel app, and the picture did not say it. Now it has a box with no line and the words `package in Gemfile`. In Rails, a way to sign in with OmniAuth and the store of the files of production are a use of their gem, with a line from the settings. Asked by the lead; the owner has not confirmed it. |
 | D899 | 2026-12-26 | **A library, and an App that another App has as a package, do not stop the first picture** (33f, 07b; it corrects D887). A Rails app that mounts its own engine opened at the level of the repository, because the engine has routes too. Asked by the lead; the owner has not confirmed it. |
+| D924 | 2026-12-25 | **Only a file that changed counts for the addresses to check of a change** (33a, 33e; it corrects D786). The place of a part can be a file that did not change: the place of a Go package is one of its files, so a change of `db.go` also named the addresses of `tools.sql.go`. The list `Parts` has the sign of each changed file, and the view takes only these files. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

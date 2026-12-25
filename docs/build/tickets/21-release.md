@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:26:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:30:00+09:00" }
 ---
 
 ## Question
@@ -876,7 +876,10 @@ The release `0.1.0-alpha.31` is prepared on `release/0.1.0-alpha.31`, on
 2026-12-25; nothing is published. It has the path of a request for Rails (`33f`,
 D881 to D889), the names of the tables and the words of the services for CakePHP
 and Laravel (D894), the line of the file that chooses a database (D896), and two
-valid forms that stopped the Ruby reader (`27a`, D895). It adds no crate. The map
+valid forms that stopped the Ruby reader (`27a`, D895). It also has a box for each
+service and store of the App (D898), the first picture of an App with its own
+engine (D899), and only changed files give addresses to check (D924). It adds no
+crate. The map
 data keeps format 9 and the snapshot has version 16 (D897):
 
 - **Texts.** The table of the README has a column for Rails: the path of a request

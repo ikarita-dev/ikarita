@@ -37,12 +37,15 @@ the map names the tables of your models.
   - The box of the routes says how many URLs the app has. A click opens all
     routes, each with the page that it shows.
   - A line says what the app does with an outside service: `takes payments`,
-    `sends e-mails`, `keeps files`. It starts at the code that calls the service,
-    not at the settings that hold its key.
+    `sends e-mails`, `keeps files`, `signs in`. It starts at the code that calls
+    the service. When only the settings name it, the line starts there.
 - **The names of the tables, for Rails, CakePHP and Laravel.** The box of the models
   says `7 tables: repairs, bikes, customers +4`, the most used first. The box of
   the database says how many tables the app has.
 - **What the app does with a service, for CakePHP and Laravel too.**
+- **Each outside service, database and store of the app has its box** in the
+  picture of a request. A service that no code calls has no line, and says why it is
+  there: `package in Gemfile`.
 - **The card of a database names the line that chooses it,** for example
   `config/database.yml:2`.
 - **The page of `ikarita open` opens sooner.** For the repository of ikarita, the
@@ -55,6 +58,10 @@ Fixed:
   after them, also a call to a service.
 - After a zoom to the complete picture, a change of the view could stop the page.
   All older versions have this fault.
+- An app in the root folder with its own engine or library in the repository opened
+  at the level of the repository. Now the path of its requests is the first picture.
+- In the view Change, a changed Go package also named addresses of a file that did
+  not change. The list of the addresses to check is shorter now.
 
 What each app has now:
 
@@ -80,7 +87,9 @@ The committed map changes one time:
   and the CI job file together.
 - **In each map,** one line of "What the map did not look for" names Rails too.
 - **With Rails,** the routes, the settings and the folders of the views get their
-  own pages, and the pages of the controllers and of the models have more lines.
+  own pages, and the pages of the controllers and of the models have more lines. A
+  service that only `config/` names (OmniAuth, `config/storage.yml`) has a line
+  from there.
 - **With a database that a settings file chooses,** its page names the line.
 - Your descriptions stay as they are. The text of an app can say "The code
   changed after this text" when this version finds a new box inside the app: read

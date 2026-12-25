@@ -2590,7 +2590,7 @@ function readReach(data, parts, { paths, nodes }) {
     totals: new Map(),
     notFollowed: data.notFollowed || [],
     changed: new Set([
-      ...changed.flatMap((item) => item.files || (parts.has(item.part) ? [parts.get(item.part).code.path] : [])),
+      ...changed.flatMap((item) => item.files || []),
       ...files.map(([path]) => path).filter((path) => signs.has(path)),
     ]),
   };
