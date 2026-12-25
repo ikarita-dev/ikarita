@@ -66,13 +66,13 @@ function loadMap(frame, address) {
 const APPS = { next: ['/example', 'Next.js'], rails: ['/example/rails', 'Rails'] };
 
 // The home page: the tabs say what the map shows, and the switch says in
-// which app. One live map is loaded at a time, and none on a phone, which
-// shows a picture of the same view. The arrow keys move between the tabs.
+// which app. One live map is loaded at a time, and none in a narrow window,
+// which shows a picture of the same view. The arrow keys move between the tabs.
 function wireMap() {
   const tabs = [...document.querySelectorAll('[role="tab"][data-next]')];
   const frame = document.querySelector('.frame iframe');
   if (!tabs.length || !frame) return;
-  const wide = matchMedia('(min-width: 861px)');
+  const wide = matchMedia('(min-width: 1080px)');
   const caption = document.querySelector('.caption');
   const title = frame.title.replace(APPS.next[1], '');
   let [app, tab, loaded] = ['next', tabs[0], null];

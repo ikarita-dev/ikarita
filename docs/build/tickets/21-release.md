@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:01:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
 ---
 
 ## Question
@@ -878,10 +878,11 @@ check for Next.js (`33g`, D910 to D924) and the new home page (`14e`, `30b`, D92
 D929). It adds no crate. The map data has format 10 and the snapshot has version 18
 (D940).
 
-- **The size.** The style and the script have 215 063 bytes in the mode `local`. The
+- **The size.** The style and the script have 215 079 bytes in the mode `local`. The
   limit is 216 000 bytes (D941).
 - **The site.** The home page has the live maps of two bike workshops, in Next.js and in
-  Rails. The owner said yes to it, with its first sentence as it is, on 2026-12-26. The
+  Rails. The owner said yes to it, with its first sentence as it is, on 2026-12-26, and
+  asked for three changes before it goes live (D943). The
   guide "See a change" has a picture of the list of the changes, from
   `js-next-workshop`.
 - **A repository on `0.1.0-alpha.33`.** The local builds of the two versions, which act as release

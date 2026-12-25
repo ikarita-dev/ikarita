@@ -4,7 +4,7 @@ title: "ikarita spec 30a — the smooth start: the install script, cargo binstal
 description: "How a person or a coding agent goes from nothing to a map with no Rust toolchain and no guess: the order of the ways to install, the install script at https://ikarita.dev/install.sh (its choices, its checks, its messages and its variables), the metadata of cargo binstall, the page https://ikarita.dev/llms.txt for agents, the section of the skill that says how to show the map to a person, the way with an agent (30b), the platforms covered and not covered, and the tests."
 tags: [ikarita, spec, install, site, skill]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:02:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
 ---
 
 This file specifies the smooth start: a person, or a coding agent for a
@@ -19,10 +19,10 @@ map. So the first minutes count as much as the map.
 
 # The ways to install, in their order (D530)
 
-Before each way by hand comes the way with an agent (D690,
+Before each way in the terminal comes the way with an agent (D690,
 [30b](/spec/30b-agent-install.md)). The guide (`/guide/`, section
-`By hand`), the home page (section `Install`, `Or do it yourself`) and the
-README (section `Install`) then show the ways by hand in this order:
+`In your terminal`), the home page (section `Install`, `In your terminal`) and the
+README (section `Install`) then show the other ways in this order:
 
 1. **The install script**, for macOS and Linux:
    `curl -fsSL https://ikarita.dev/install.sh | sh`. It needs no Rust.

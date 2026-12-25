@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:04:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -815,6 +815,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D940 | 2026-12-26 | **The snapshot is version 18, with map data of format 10** (14a). The map data has a new fact, `runs-in`, and two new facts of a relation, `calls-route` and `calls-action` (33g, D914, D918). A view of format 9 does not know them: its texts for a fact and for a relation would be empty, so it must say that it cannot read the map. Version 17 is the one of `0.1.0-alpha.32` and `0.1.0-alpha.33` (D900). Proposed by the lead; the owner has not confirmed it. |
 | D941 | 2026-12-26 | **The limit of the style and the script is 216 000 bytes, not 211 500** (12g; it amends D937, inside D857). The cards of a Next.js app (one row for each address, and a complete folder as one row, D923) and the bare map of the home page (D926) come together with follow one address for Rust and with where and why (I10). The sort of the rows, which was there two times, went out first. The page has 215 079 bytes in the mode `local`, 205 051 in the mode `file` and 211 694 in the mode `shared`. The first picture of `example-fleet` shows in 259 ms on the normal machine (12g). Proposed by the lead; the owner has not confirmed it. |
 | D942 | 2026-12-26 | **The way to a change also goes through an open folder** (36a). The lines of a Next.js app start at the folder `app/`, which the picture shows open. Without this rule, each change of `lib/` says `no line here`, which is false: a line goes there. A box in the open folder is on the way too. Found in the merge of I10 into the home page; proposed by the agent that built it. The owner has not confirmed it. |
+| D943 | 2026-12-26 | **The hero of the home page has one action, `Install`; the choice of the example app is in the frame of the map; the two ways to install are `With your agent` and `In your terminal`** (14e, 30b; it changes D690, D925 and D927). The owner looked at the page and asked for these three changes. The line to copy is on the page one time, first at Install, where the button goes. The old titles, `Let your agent do it` and `Or do it yourself`, did not say what "it" is. The lead and the agent that built it chose the details: a column at the left of the map and not the corner, because the corner has the line of the snapshot in the tab `What changed?`; one green button in the first screen; and a picture in place of the live map under 1080 px, because a narrower frame cut the card and the buttons of the map. The owner has not confirmed the details. |
 
 # Notes
 
@@ -823,6 +824,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 - D880 and D893 are the limits of the style and the script, where the features come together. D890 to D892 come from a question of the owner on 2026-12-25: "How do I see this flow from here?".
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
+- D943 comes from the look of the owner at the home page on 2026-12-26.
 - D940 to D942 come from the merges of `0.1.0-alpha.32` and `0.1.0-alpha.33` into the home page on 2026-12-26.
 - D925 to D929 come from the new home page (I9, 14e, 30b) on 2026-12-25.
 - D921 to D923 come from the addresses to check for Next.js (I1 and I9, 33g) on 2026-12-25. The lead asked for the feature; the owner has not confirmed the details.

@@ -96,9 +96,6 @@ test('the switch shows the same tab in the other app, and Back leaves the page',
 
 test('the switch works with the keyboard and has its names', async ({ page, browserName }) => {
   await page.goto(HOME(), { waitUntil: 'networkidle' });
-  // One line in each browser: the label is beside the choices.
-  const [label, choice] = await Promise.all(['.same-app p', '.same-app label'].map((one) => page.locator(one).first().boundingBox()));
-  expect(Math.abs(label.y + label.height / 2 - choice.y - choice.height / 2)).toBeLessThanOrEqual(1);
   await page.locator('#tab-1').focus();
   // Tab goes from the tabs to the switch. Safari goes to a choice only with
   // Option and Tab, as its setting says.
@@ -117,6 +114,27 @@ test('the switch works with the keyboard and has its names', async ({ page, brow
   await expect(box(page, 'js-folder:app')).toBeVisible();
   // The arrow keys of the switch leave the tab as it is.
   await expect(page.locator('#tab-1')).toHaveAttribute('aria-selected', 'true');
+});
+
+// The page of the map is never narrower than 1024 px (12b): a frame with less
+// cuts its card and its buttons.
+test('the choice of the app covers nothing of the map, and the map is never cut', async ({ page }) => {
+  for (const width of [1080, 1179, 1180, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(HOME(), { waitUntil: 'networkidle' });
+    const [frame, choice, map] = await Promise.all(['.frame', '.same-app', '.frame iframe'].map((one) => page.locator(one).boundingBox()));
+    expect(map.width, `${width}`).toBeGreaterThanOrEqual(1024);
+    expect(map.x + map.width, `${width}`).toBeLessThanOrEqual(frame.x + frame.width);
+    expect(choice.x + choice.width <= map.x || choice.y + choice.height <= map.y, `${width}`).toBe(true);
+    // One above the other in the column, side by side in the row.
+    const [next, rails] = await Promise.all([0, 1].map((at) => page.locator('.same-app label').nth(at).boundingBox()));
+    expect(rails.y > next.y, `${width}`).toBe(width >= 1180);
+    expect(await live(page).locator('#fit').evaluate((fit) => fit.getBoundingClientRect().right <= window.innerWidth), `${width}`).toBe(true);
+  }
+  // Narrower: a picture in place of the live map.
+  await page.setViewportSize({ width: 1079, height: 900 });
+  await expect(page.locator('.frame iframe')).toBeHidden();
+  await expect(page.locator('.map .small:visible img')).toHaveCount(1);
 });
 
 test('no other site can frame a shared map, and the home page frames only the live map', async ({ page }) => {
@@ -171,7 +189,7 @@ test.describe('without JavaScript', () => {
       await page.goto(HOME());
       await expect(page.locator('.map .small:visible img')).toHaveAttribute('src', '/site/img/next-structure.webp');
       await expect(page.locator('.same-app')).toBeHidden();
-      await expect(page.locator('.frame')).toBeHidden();
+      await expect(page.locator('.frame iframe')).toBeHidden();
     }
   });
 });

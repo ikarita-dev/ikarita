@@ -96,17 +96,17 @@ test('Copy copies the command, and a Copy button shows only with the script', as
   }
 });
 
-test('the hero says the languages under its main sentence, and the platforms', async ({ page }) => {
+test('the hero says the languages under its main sentence, and Install the platforms', async ({ page }) => {
   await page.goto(at('/'));
   // The words of the owner: the tool needs no LLM (30b).
   await expect(page.locator('.hero .lede + .no-llm')).toHaveText('ikarita itself uses no LLM. It reads your code and draws the map.');
   const languages = page.locator('.hero .languages');
   for (const name of ['Rust', 'Go', 'TypeScript', 'JavaScript', 'Ruby', 'PHP', 'Python']) await expect(languages).toContainText(name);
-  await expect(page.locator('.hero-agent .lede-note')).toHaveText('For macOS and Linux. Windows is not supported yet.');
+  await expect(page.locator('.install-head .platform-name')).toHaveText(['macOS', 'Linux', 'Windows']);
 });
 
 // The words of the hero were chosen by the owner (D240): the title, then
-// the subtitle. The buttons and the start of the map stay in the first
+// the subtitle. The button and the start of the map stay in the first
 // screen of a desktop.
 test('the hero has its title, its subtitle and its lede, and fits the first screen', async ({ page }) => {
   await page.goto(at('/'));

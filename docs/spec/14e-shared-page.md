@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:01:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -231,13 +231,17 @@ the `Copy` buttons, which show only with the script.
   ([12b](/spec/12b-page-map.md), "A bare map"; D926), so that a person reads
   the words of the boxes with no zoom. The data
   block is not a script that runs, so the content policy needs no hash for
-  it. In a frame the map follows D169 and D170. In a window of 860 px or
-  less, the home page shows a picture of each view in place of the frame,
-  because a page of a map has a minimum width (D107), and loads no live map.
+  it. In a frame the map follows D169 and D170. In a window under
+  1080 px, the home page shows a picture of each view in place of the frame,
+  because a page of a map has a minimum width of 1024 px (D107), and loads no live map.
 - **The same app in Next.js and in Rails** (D925). Next.js shows first, with
-  no choice. A small switch at the right of the sentence of the tab, `The same
-  app in`, shows the other one in the same tab: two radio buttons in a group,
-  so the arrow keys and a screen reader work. The page loads one live map at a
+  no choice. The choice is in the dark frame, in a column
+  of its own at the left of the map: two buttons, one above the other, and the
+  selected one has the green of the views in the map (D943). So it covers no box,
+  no line, no card and no bar of the map, at each place and size of the picture.
+  Under 1180 px it is a row over the map, so that the map keeps its 1024 px. They
+  are two radio buttons in a group with the name `The same app in` for a screen
+  reader, and the arrow keys work. The page loads one live map at a
   time, and the change of the app makes no step in the history. The commit
   that `What changed?` shows adds the payments with Stripe in the two apps.
 - With no script, the picture of the first tab in Next.js shows, with no
@@ -274,18 +278,15 @@ the `Copy` buttons, which show only with the script.
   of your code` is a paragraph, not a heading: smaller, in the accent
   colour. The lede says what the visitor gets, and one quiet line below it
   names the languages that ikarita reads (D246, D927). The owner said yes to
-  the page on 2026-12-26, with its first sentence as it is. At the right are the line for an agent, the buttons
-  `What it will do` and `Do it yourself` (30b, D690), and the line of the
-  platforms. There is no window with commands: Install, Share and the guide
+  the page on 2026-12-26, with its first sentence as it is. The hero has one column, with the title on one line at 1000 px and more,
+  and one action: the button `Install` (30b, D943). There is no window with commands: Install, Share and the guide
   have them. So the tabs and the start of the map are in the first screen at
-  1440 x 900; on a phone, the tabs start there. The right column stands in
-  the middle of the height of the left one. The `og:image:alt` of each page names the title.
-- **What ikarita needs** (D247) is under the platforms at Install (`Or do it yourself`), and in
+  1440 x 900; on a phone, the tabs start there. The `og:image:alt` of each page names the title.
+- **What ikarita needs** (D247) is at Install (`In your terminal`), and in
   the page `Start`: git 2.31 or later; `cargo` to read Rust code; `go` to
   read Go code; nothing more for TypeScript and JavaScript.
-- **Where ikarita runs** (D108, D202) is in two places of the home page.
-  Under the buttons of the hero: `For macOS and Linux. Windows is
-  not supported yet.` At Install, one row with no card: `macOS`,
+- **Where ikarita runs** (D108, D202) is at Install, on the line of the
+  title, one row with no card: `macOS`,
   `Supported`; `Linux`, `Supported`; `Windows`, `Not yet`, in the quiet
   colour. Each platform has its own icon, drawn for the site, and its
   status is a text, not only a colour. Its detail is a tooltip, on hover
@@ -347,7 +348,7 @@ the `Copy` buttons, which show only with the script.
    with the live map at their position and no jump of the page, each view complete after each other tab; the
    close pictures at their own size; `Copy`;
    the title, the subtitle and the lede of the hero in the first screen
-   (D240); the line of the hero, and each platform with its name, its status and
+   (D240); the one action of the hero, and each platform with its name, its status and
    its tooltip on focus and on hover, at each width below (D202);
    the menu of the guide with the keyboard, and without JavaScript; no
    sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;
