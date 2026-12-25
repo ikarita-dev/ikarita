@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:58:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:00:47+09:00" }
 ---
 
 ## Question
@@ -780,8 +780,11 @@ and the snapshot version 12 (D770):
   committed" and the notes for the update.
 
 The release `0.1.0-alpha.28` (the text of a file in the map, `34a`, D810 to
-D815, and release C of the new map, `33a` and `33b`, D785 to D794) is prepared
-on `release/0.1.0-alpha.28` and not published. The branch starts from dbf317b6 of
+D815, and release C of the new map, `33a` and `33b`, D785 to D794) was
+followed on 2026-12-25 (run 51693389937), with the tag on b71abb11. The fifteen
+crates are on crates.io, and the public install was tested. The lead added the
+section "New since" of the README to the page of the GitHub Release. The branch
+`release/0.1.0-alpha.28` starts from dbf317b6 of
 `development`. It adds no crate: the list of
 `.github/release/publish-new-crates.sh` is empty (its dry run says "nothing to
 publish"). `cargo xtask view --check 0.1.0-alpha.28` passes; the views of
