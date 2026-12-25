@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:45:00+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -213,7 +213,7 @@ then label, then place), then the pages (by label, then place)
   34 px wide, centred;
 - the label: 500 12px. An address that the map can follow is a button with a
   line under it, and a click follows it (35a, D890);
-- when the owner of the item is a part inside: ` · `, then the owner as a
+- when the owner of the item is a part inside: on its own line, the owner as a
   link (its kind word, a space, its label; 12px, `--soft`), with the
   click of a related part ("Uses, Used by");
 - in the change view, a chip `new` or `removed` when an `ItemChange` of

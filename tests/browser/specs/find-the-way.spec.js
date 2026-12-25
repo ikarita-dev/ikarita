@@ -20,7 +20,10 @@ test('the card of the App: one click on an address follows it, and its place sta
   const watched = await watch(page, pages().workshop);
   await open(page, pages().workshop, APP);
   const row = card(page).locator('.entry', { hasText: 'ANY /repairs/{id}/close' });
-  await expect(row.locator('.entry-place')).toHaveText(/RepairsController\.php:\d+$/);
+  await expect(row.locator('.entry-place .place')).toHaveText(/RepairsController\.php:\d+$/);
+  // The file is on its own line, with no dot before it.
+  await expect(row.locator('.entry-place .owner')).toHaveText('PHP file RepairsController.php');
+  await expect(row).not.toContainText('·');
   await expect(row.locator('.entry-place button.entry-label')).toHaveCount(0);
   await address(page, 'ANY /repairs/{id}/close').click();
   await follows(page, 'ANY /repairs/{id}/close');
@@ -71,9 +74,28 @@ test('a controller and its folder: one click on an address follows it', async ({
   }
 });
 
+test('the box of the routes has the green mark; a box that opens no list of all routes has none', async ({ page }) => {
+  const marks = page.locator('#map .box span.inside');
+  await open(page, pages().workshop);
+  await expect(marks).toHaveText(['13 URLs›']);
+  await expect(box(page, 'route-file:config/routes.php').locator('.summary')).toHaveText('5 under /repairs');
+  await expect(box(page, 'route-file:config/routes.php').locator('span.inside')).toHaveCount(1);
+  await open(page, pages().theatre);
+  await expect(marks).toHaveText([/^\d+ URLs›$/]);
+  // One URL has the word for one.
+  await open(page, pages().library);
+  await expect(marks).toHaveText(['1 URL›']);
+  await marks.click();
+  await expect(card(page).locator('.routes h3')).toContainText('All routes');
+  // Rails has no list of all routes yet: no mark, on no box.
+  await open(page, pages().railsRoutes, 'open=ruby-folder:app/controllers');
+  await expect(page.locator('#map .box').first()).toBeVisible();
+  await expect(marks).toHaveCount(0);
+});
+
 test('from the first picture to the way of an address in two clicks', async ({ page }) => {
   await open(page, pages().workshop);
-  await box(page, 'route-file:config/routes.php').click();
+  await box(page, 'route-file:config/routes.php').locator('.inside').click();
   await card(page).locator('.route', { hasText: '/bikes/{id}' }).click();
   await follows(page, 'ANY /bikes/{id}');
   // The same with the keyboard.

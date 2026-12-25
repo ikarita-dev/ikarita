@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:45:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -735,10 +735,11 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D880 | 2026-12-25 | **The limit of the style and the script is 200 000 bytes, not 192 000** (12g; it amends D748 and D857, which lets it go up to 256 000 bytes when a feature needs it). Two features came together: follow one address (35a) and the picture of a request for Rust and Go (33c). The page has 196 359 bytes in the mode `local`, 186 331 in the mode `file` and 192 974 in the mode `shared`. No code was there two times. The path of a request for Rails adds nothing to it. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
 | D890 | 2026-12-25 | **Each address on a card follows its way** (35a; it adds to D851): also in `Entry points and pages` of the App, of a controller and of its folder, when the map can follow it. The place in the code stays a link of its own. The owner opened the card of an App and found no way to follow one of its 244 addresses. Proposed by the lead; the owner has not confirmed it. |
 | D891 | 2026-12-25 | **The card of the App has the field `Paste or type a URL` above its addresses** (12e, 33a), the same field as on the card of the routes. Each other list with more than 30 items has it too, because `and N more` hides an address. Proposed by the lead; the owner has not confirmed it. |
+| D892 | 2026-12-25 | **A box that opens the list of all routes has the green mark `155 URLs ›`** (33a), in the form of `4 inside ›`. The number leaves the fact line, which keeps the rest: `118 under /admins`. A box whose click opens no such list has no mark, in each language: the fact `urls` decides both. The lead accepted it from a picture on 2026-12-25; the owner has not confirmed it. |
 
 # Notes
 
-- D880 is the limit of the branch of the path of a request for Rails (I9), where the features come together. D890 and D891 come from a question of the owner on 2026-12-25: "How do I see this flow from here?".
+- D880 is the limit of the branch of the path of a request for Rails (I9), where the features come together. D890 to D892 come from a question of the owner on 2026-12-25: "How do I see this flow from here?".
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D858 and D859 come from two faults that the study of the path of a request for Go found (I6), on 2026-12-25.
