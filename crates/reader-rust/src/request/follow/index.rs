@@ -10,7 +10,8 @@ use crate::lookup::{At as Place, Lookup};
 use crate::module_ids::ROOT;
 use crate::parts::CrateCode;
 use crate::request::outline::{
-    Constant, Function, MacroItem, Names, Outline, TraitOf, TypeItem, TypeKind, TypeText,
+    Constant, Function, MacroItem, Names, Outline, TraitOf, TypeInside, TypeItem, TypeKind,
+    TypeText,
 };
 
 /// One module of a target, with the names of its code.
@@ -57,6 +58,12 @@ pub(crate) struct Index<'a> {
     /// The `impl` blocks of a trait, and the traits of each type.
     blocks: Vec<(usize, &'a TraitOf)>,
     pub traits: HashMap<usize, Vec<usize>>,
+    /// The types that implement each trait.
+    pub implementers: HashMap<usize, Vec<usize>>,
+    /// The types that a trait or a type names inside, with the module of
+    /// the code.
+    pub associated: HashMap<Member<'a>, (usize, &'a TypeText)>,
+    named: Vec<(usize, &'a TypeInside)>,
     /// The constants of the `impl` blocks of each type.
     pub own_constants: HashMap<Member<'a>, usize>,
     /// The names that are found, and `None` for one that is on its way.
@@ -83,6 +90,9 @@ impl<'a> Index<'a> {
             written: HashMap::new(),
             blocks: Vec::new(),
             traits: HashMap::new(),
+            implementers: HashMap::new(),
+            associated: HashMap::new(),
+            named: Vec::new(),
             own_constants: HashMap::new(),
             found: RefCell::new(HashMap::new()),
         };
@@ -169,6 +179,10 @@ impl<'a> Index<'a> {
             let module = self.inside(at, &item.module);
             self.blocks.push((module, item));
         }
+        for item in &outline.inside {
+            let module = self.inside(at, &item.module);
+            self.named.push((module, item));
+        }
         for item in &outline.constants {
             let module = self.inside(at, &item.module);
             if item.owner.is_none() {
@@ -236,6 +250,21 @@ impl<'a> Index<'a> {
                 traits.entry(owner).or_default().push(of_trait);
             }
         }
+        let mut implementers: HashMap<usize, Vec<usize>> = HashMap::new();
+        for (owner, all) in &traits {
+            for of_trait in all {
+                implementers.entry(*of_trait).or_default().push(*owner);
+            }
+        }
+        for all in implementers.values_mut() {
+            all.sort_unstable();
+            all.dedup();
+        }
+        let named = self.named.iter().filter_map(|(module, item)| {
+            let owner = self.owner(&item.owner, *module)?;
+            Some(((owner, item.name.as_str()), (*module, &item.ty)))
+        });
+        let associated = named.collect();
         let mut own_constants = HashMap::new();
         for (number, source) in self.constants.iter().enumerate() {
             let owner = source.item.owner.as_ref();
@@ -247,6 +276,8 @@ impl<'a> Index<'a> {
         self.implemented = implemented;
         self.written = written;
         self.traits = traits;
+        self.implementers = implementers;
+        self.associated = associated;
         self.own_constants = own_constants;
     }
 

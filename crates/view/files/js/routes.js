@@ -115,9 +115,11 @@ function findSection(name, title, hint, rowsOf, cls) {
     card.querySelector('.count-chip').textContent = size;
   };
   field.addEventListener('input', draw);
-  // Enter follows the only address that is left (35a).
+  // Enter follows the only address that is left (35a). An address for each
+  // other URL (`/*`) does not count beside one.
   field.addEventListener('keydown', (event) => {
-    const only = list.querySelectorAll(cls);
+    const all = [...list.querySelectorAll(cls)];
+    const only = all.length > 1 ? all.filter((row) => !row.textContent.includes('*')) : all;
     if (event.key !== 'Enter' || only.length !== 1) return;
     // The same key must not press the button that gets the focus.
     event.preventDefault();

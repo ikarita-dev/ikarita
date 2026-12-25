@@ -82,12 +82,14 @@ function outsideText(part) {
   ];
 }
 
-function insideButton(count, open) {
+const insideButton = (count, open) => markButton(`${count} inside`, open, 'Open: show the parts inside');
+
+function markButton(text, act, title) {
   // Not a stop of Tab: the box is the stop (12f).
-  const button = actionButton('inside', [`${count} inside`, element('span', 'sign', '›')], (event) => {
+  const button = actionButton('inside', [text, element('span', 'sign', '›')], (event) => {
     event.stopPropagation();
-    open();
-  }, { tabindex: -1, title: 'Open: show the parts inside' });
+    act();
+  }, { tabindex: -1, title });
   button.addEventListener('dblclick', (event) => event.stopPropagation());
   return button;
 }

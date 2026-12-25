@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T03:52:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -17,9 +17,11 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.31` (2026-12-26, run 51810857086), tag
   `v0.1.0-alpha.31` on `806d79dc`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **In work:** `0.1.0-alpha.32` on `release/0.1.0-alpha.32`: the way of one
-  address for Rust with Axum, and a faster first picture. After it: Next.js with
-  the new home page (I9), and where and why a change was made (I10).
+- **Prepared, not published:** `0.1.0-alpha.32` on `release/0.1.0-alpha.32`: the
+  way of one address for Rust with Axum (I4), the first picture when several Apps
+  answer, a faster first picture, and the words about an LLM (I11).
+- **In work:** Next.js with the new home page (I9), and where and why a change was
+  made (I10).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -49,6 +51,12 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.32`** (prepared, not published): the way of one address for Rust
+  with Axum ([35b](/spec/35b-follow-one-address-rust.md), D900 to D905); the App in
+  the root folder is the first picture when it answers most of the addresses (D909);
+  the first picture of the page shows sooner (12g). The style and the script have at
+  most 209 000 bytes (D906). Map data format 9, snapshot 17. No new crate. The owner
+  has not confirmed the decisions of the lead.
 - **`0.1.0-alpha.31`** (run 51810857086): the path of a request for Rails
   ([33f](/spec/33f-request-map-rails.md)); the names of the tables and the words of
   the services for CakePHP and Laravel (D894); the line of the file that chooses a
@@ -136,7 +144,7 @@ and the newest entries of the [log](/log.md).
   ([29a](/spec/29a-description-file.md) to
   [29c](/spec/29c-description-file-page.md)).
 
-The map data is format 9 (D770) and the snapshot is version 16 (D897). A share of
+The map data is format 9 (D770) and the snapshot is version 17 (D900). A share of
 an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
@@ -153,10 +161,10 @@ app and what a person does not need to understand it.
 
 The plan of the owner of 2026-12-23 (PHP, then Python) is built. Next:
 
-1. **The way of one address for Rust, then Go** (I4 of the
-   [initiatives](/initiatives.md)), in `0.1.0-alpha.32`.
+1. **The way of one address for Go** (I4 of the
+   [initiatives](/initiatives.md)); Rust has it in `0.1.0-alpha.32`.
 2. **The other frameworks** ([33b](/spec/33b-request-map-work.md), "The
-   releases"): Rails, Django, Symfony, FastAPI and Flask, then Next.js, Astro,
+   releases"): Django, Symfony, FastAPI and Flask, then Next.js, Astro,
    SvelteKit and Nuxt.
 3. **A command `ikarita uninstall`** (section 4). It needs a spec first.
 

@@ -82,7 +82,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::flow`](ikarita-core/flow.md) · The picture of a request in an App whose folders have no fixed names (33c, 33d): the folders of `src/` by what a request reaches in them, with one shared line for each relation that several of them have. · uses 8, used by 6
 - [module `ikarita-core::not_looked_for`](ikarita-core/not_looked_for.md) · What the map did not look for (07a; 02b, D46): the general entries, the entries of each reader that ran and the entries of the core. · uses 6, used by 1
 - [module `ikarita-core::places`](ikarita-core/places.md) · The places of one level (08a, 08b, D91, D92): the rows of the boxes and the order in each row, the place of each box, the frame of the open part, and the route of each line, with the text form of each number. · uses 5, used by 3
-- [module `ikarita-core::reach`](ikarita-core/reach.md) · Finds the routes that reach each file of an app, thus the pages that a person must check after a change. · uses 3, used by 2
+- [module `ikarita-core::reach`](ikarita-core/reach.md) · Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow. · uses 3, used by 2
 
 ### Row 6
 

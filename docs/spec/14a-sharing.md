@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:27:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:34:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -89,9 +89,11 @@ snapshot; a new run makes a new one.
 
 **From one address** the snapshot is version 14: the key `ways` after `reach` has the way of each address, one row for each file ([35a](/spec/35a-follow-one-address.md), "The data"; D850). It is not there when the map follows no request. A box of the places has the key `changeOnly` only when it is true: this gives the page of `example-fleet` the room for the frames of D839.
 
+**From the path of a request for Rails** the snapshot is version 16 (D897): a box and a line of the picture of a request say the tables of the models and what the App does with a service ([33f](/spec/33f-request-map-rails.md)), for Rails, CakePHP and Laravel. The fact of the file that chooses a database can have a line (D896).
+
 **From the path of a request for Rust** the snapshot is version 15 (D849): the places can have the optional keys of [33c](/spec/33c-request-map-rust.md) (`flow`, `kind`, `aside`, [08a](/spec/08a-places-rows.md)). A level whose `+N more` hides helpers has the key `full`, `{ places, data }`: the picture with each one. `removed` and `changeOnly` of a box and `removed` of a line are there only when they are true, so the page of `example-fleet` is smaller. The key `canReach` after `notFollowed` is the list of the Apps whose routes can reach a file and do not always do it (D871); it is not there when it is empty.
 
-**From the path of a request for Rails** the snapshot is version 16 (D897): a box and a line of the picture of a request say the tables of the models and what the App does with a service ([33f](/spec/33f-request-map-rails.md)), for Rails, CakePHP and Laravel. The fact of the file that chooses a database can have a line (D896).
+**From the way of an address for Rust** the snapshot is version 17 (D900): a row of `ways` has a fourth item, a use can have the kind `shows`, and the key `wayLimits` after `ways` has what the ways of each App leave out ([35a](/spec/35a-follow-one-address.md), "The data"). It is not there when it is empty.
 
 **From the PHP reader** the snapshot is version 10: its `now` is map data of format 8 ([31d](/spec/31d-php-examples.md), D575).
 
@@ -120,7 +122,8 @@ Snapshot {
   tree:        { words: [string], rows: [Row] }  // the list "Parts"
   now:         SnapshotMap      // the map data of the working folder
   reach:       [[string, [[integer], [integer]]]]  // optional
-  ways:        [[string, [Line], [Function]]]  // optional (35a)
+  ways:        [[string, [Line], [Function], [[integer], [integer]]]]  // optional (35a)
+  wayLimits:   [[string, [string], [string]]]  // optional (35a)
   notFollowed: [[string, string, string]]  // optional
   canReach: [string]                       // optional
   compared:    Compared         // the compared point, or why there is none

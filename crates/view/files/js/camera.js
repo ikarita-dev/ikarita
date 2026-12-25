@@ -4,6 +4,8 @@
 const SMALLEST = 0.25;
 const LARGEST = 3;
 const LARGEST_FIT = 1.5;
+// The numbers of a way must be readable; a small window shows its way.
+const READABLE = 0.5;
 
 // The dot grid of the stage moves with the picture: one dot each 20
 // points, a step of 12 to 48 px on the screen, so that the dots never
@@ -23,8 +25,9 @@ const factsHeight = (stage) => stage.querySelector('.facts')?.offsetHeight ?? 0;
 function makeCamera(stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
   // The top of the stage at the last view, and whether a fit was ever
-  // applied (the first layout).
-  let top = stage.getBoundingClientRect().top;
+  // applied. Before the first fit nothing asks for a size: the browser then
+  // lays out the page one time for the first picture (12g).
+  let top = 0;
   let fitted = false;
   // True from a fit to a move or a size of the reader (D171, D191).
   let automatic = false;
@@ -81,7 +84,7 @@ function makeCamera(stage, svg, percent, room) {
 
   // The way of an address left of the card: at the scale of the wide stage
   // when it fits, else smaller, but never below 75 % of the scale with the
-  // list; then the most of its boxes show (35a).
+  // list and never too small to read; then the most of its boxes show (35a).
   function fitWay(width, height, scale) {
     // The stage has a new width: first the picture at its scale.
     apply();
@@ -94,7 +97,7 @@ function makeCamera(stage, svg, percent, room) {
       const own = boxes.map((box) => box[at]).sort((a, b) => a[0] - b[0]);
       return { room: room - 24, whole, part, own, length: Math.max(...own.map(([from, size]) => from + size)) - own[0][0] };
     });
-    const k = Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length))));
+    const k = Math.max(window.innerWidth > 760 ? READABLE : 0, Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length)))));
     camera.k = k;
     [camera.x, camera.y] = sides.map(({ room, whole, part, own, length }) => {
       if (whole * k <= room) return (whole - (room + 24) / k) * part;
@@ -194,7 +197,7 @@ function makeCamera(stage, svg, percent, room) {
     setPicture(width, height) {
       camera.width = width;
       camera.height = height;
-      apply();
+      if (fitted) apply();
     },
   };
 }

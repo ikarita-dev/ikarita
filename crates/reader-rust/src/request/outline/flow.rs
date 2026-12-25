@@ -1,0 +1,90 @@
+//! The expressions of a function that choose, repeat or end (33d).
+
+use syn::Expr;
+
+use super::At;
+use super::body::Body;
+use crate::source::unraw;
+
+impl Body<'_, '_> {
+    /// The expressions that choose, repeat or end.
+    pub(super) fn flow(&mut self, expr: &Expr) -> Option<At> {
+        match expr {
+            Expr::If(own) => {
+                let mark = self.mark();
+                self.value(&own.cond);
+                let then = self.block(&own.then_branch);
+                self.back_to(mark);
+                let other = own.else_branch.as_ref().and_then(|own| self.value(&own.1));
+                self.either(then.into_iter().chain(other).collect())
+            }
+            Expr::Let(own) => {
+                let value = self.value(&own.expr);
+                self.bind(&own.pat, value);
+                None
+            }
+            Expr::Match(own) => {
+                let on = self.value(&own.expr);
+                let mut values = Vec::new();
+                for arm in &own.arms {
+                    let mark = self.mark();
+                    self.bind(&arm.pat, on);
+                    values.extend(self.value(&arm.body));
+                    self.back_to(mark);
+                }
+                self.either(values)
+            }
+            Expr::ForLoop(own) => {
+                let on = self.value(&own.expr);
+                let mark = self.mark();
+                self.bind(&own.pat, on);
+                self.block(&own.body);
+                self.back_to(mark);
+                None
+            }
+            Expr::While(own) => {
+                let mark = self.mark();
+                self.value(&own.cond);
+                self.block(&own.body);
+                self.back_to(mark);
+                None
+            }
+            Expr::Loop(own) => {
+                self.block(&own.body);
+                None
+            }
+            Expr::Assign(own) => {
+                let value = self.value(&own.right);
+                match own.left.as_ref() {
+                    Expr::Path(path) => {
+                        if let Some(name) = path.path.get_ident() {
+                            self.assign(&unraw(name), value);
+                        }
+                    }
+                    other => {
+                        self.value(other);
+                    }
+                }
+                None
+            }
+            Expr::Return(own) => {
+                let value = own.expr.as_ref().and_then(|own| self.value(own));
+                if self.closures == 0 {
+                    self.gives.extend(value);
+                }
+                None
+            }
+            Expr::Break(own) => {
+                own.expr.as_ref().and_then(|own| self.value(own));
+                None
+            }
+            Expr::Range(own) => {
+                for end in [&own.start, &own.end].into_iter().flatten() {
+                    self.value(end);
+                }
+                None
+            }
+            _ => None,
+        }
+    }
+}

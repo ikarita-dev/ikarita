@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/request/outline/expr.rs:38`](../../../../crates/reader-go/src/request/outline/expr.rs#L38)
-- [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 5 relations of parts inside · [`crates/reader-rust/src/request.rs:29`](../../../../crates/reader-rust/src/request.rs#L29)
+- [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 6 relations of parts inside · [`crates/reader-rust/src/request.rs:31`](../../../../crates/reader-rust/src/request.rs#L31)
 
 ## Neighbours
 

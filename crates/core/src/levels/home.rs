@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 use ikarita_model::{FactKind, Map, Output, Relation, StableName};
 
 use crate::build::CoreMap;
+use crate::request::paths_by_app;
 
 /// The part that home has open (07b, D42, D109): the one code part of
 /// level 1 when it has a level, else `None`. The other roles do not count.
@@ -29,7 +30,8 @@ pub fn home_open(map: &Map) -> Option<StableName> {
 /// only App whose picture follows a request (33a, 33c) when it is in the root
 /// folder, or when it has the columns of 33c and each other part is a library
 /// or a folder. A library, and an engine that another App mounts, do not count
-/// (D899). Else level 1 shows them all first.
+/// (D899). When several Apps answer, it is the App in the root folder with
+/// more than half of the addresses (D909). Else level 1 shows them all first.
 #[must_use]
 pub fn page_home(now: &CoreMap) -> Option<StableName> {
     if let Some(only) = home_open(&now.map) {
@@ -51,10 +53,19 @@ pub fn page_home(now: &CoreMap) -> Option<StableName> {
         !is_library && !now.map.relations.iter().any(mounts)
     };
     let whole: BTreeSet<&StableName> = all.iter().copied().filter(is_whole).collect();
+    let inside: BTreeSet<&StableName> = all.difference(&whole).copied().collect();
     let all = if whole.is_empty() { all } else { whole };
-    let app = all.first().filter(|_| all.len() == 1)?;
-    let folder = now.tree.folders.get(*app);
-    let is_root = folder.is_some_and(|folder| folder == ".");
+    let in_root = |app: &StableName| now.tree.folders.get(app).is_some_and(|path| path == ".");
+    if all.len() > 1 {
+        let paths = paths_by_app(&now.map);
+        let own = paths.iter().filter(|(app, _)| !inside.contains(*app));
+        let total: usize = own.map(|(_, paths)| paths.len()).sum();
+        let mut roots = all.into_iter().filter(|app| in_root(app));
+        let main = roots.find(|app| paths.get(app).is_some_and(|own| 2 * own.len() > total));
+        return main.cloned();
+    }
+    let app = all.first()?;
+    let is_root = in_root(app);
     let is_flow = now.flows.iter().any(|flow| &flow.app == *app);
     let others = now.map.parts.iter().all(|part| {
         part.parent.is_some()

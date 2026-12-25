@@ -71,6 +71,8 @@ fn the_snapshot_follows_14a() {
             "tree",
             "now",
             "reach",
+            "ways",
+            "wayLimits",
             "notFollowed",
             "canReach",
             "compared",
@@ -82,7 +84,7 @@ fn the_snapshot_follows_14a() {
             "served"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 16);
+    assert_eq!(snapshot["snapshot"], 17);
     // 29c: only the page of the local server names the description files.
     assert_eq!(snapshot["descriptionFiles"], Value::Null);
     assert_eq!(snapshot["served"], false);

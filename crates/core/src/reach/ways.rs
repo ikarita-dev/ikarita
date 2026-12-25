@@ -1,8 +1,10 @@
 //! The way of each address (35a): the line of the routes, the function that answers, and the tables and the services that the code of this address can use, each with its place.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{Facts, FunctionLines, Map, Place, Role, StableName, Stop, TableAccess};
+use ikarita_model::{
+    Facts, FunctionLines, Map, Place, Role, StableName, Stop, TableAccess, is_query_file,
+};
 
 use super::{Graph, Reached, Seen};
 
@@ -14,6 +16,8 @@ pub enum WayUse {
     /// A query whose table the code does not name.
     Open,
     Calls(StableName),
+    /// The path of a page that the function makes.
+    Shows(String),
 }
 
 /// One function on the way of an address.
@@ -30,7 +34,12 @@ pub struct WayFunction {
 pub struct WayFile {
     /// The routes that each line of the file sends to the code.
     pub routes: BTreeMap<u32, Vec<u32>>,
-    /// By the first line and the name.
+    /// The routes that come in at this file and are in another one.
+    pub way_in: Vec<u32>,
+    /// The routes whose routers this file joins on the way.
+    pub through: Vec<u32>,
+    /// By the first line and the name; no name for a line outside all
+    /// functions.
     pub functions: BTreeMap<(u32, String), WayFunction>,
 }
 
@@ -51,12 +60,16 @@ struct Use<'f> {
 pub(super) struct Uses<'f> {
     functions: HashMap<&'f Stop, &'f FunctionLines>,
     at: HashMap<&'f Stop, Vec<Use<'f>>>,
+    /// By path, the services that a line outside all functions names: an
+    /// import, or a constant with an address.
+    named: HashMap<&'f str, Vec<(u32, &'f StableName)>>,
 }
 
 impl<'f> Uses<'f> {
     /// The uses of one reader.
-    pub(super) fn of(map: &Map, facts: &'f Facts) -> Self {
-        let functions = facts.functions.iter().map(|own| (&own.at, own)).collect();
+    pub(super) fn of(map: &'f Map, facts: &'f Facts) -> Self {
+        let functions: HashMap<&Stop, &FunctionLines> =
+            facts.functions.iter().map(|own| (&own.at, own)).collect();
         let mut by_path: HashMap<&str, Vec<&FunctionLines>> = HashMap::new();
         for own in &facts.functions {
             by_path.entry(&own.at.path).or_default().push(own);
@@ -96,11 +109,36 @@ impl<'f> Uses<'f> {
             let place = (&*open.place.path, open.place.line);
             add(Some(&open.from), place, WayUse::Open, true);
         }
+        let mut named: HashMap<&str, Vec<(u32, &StableName)>> = HashMap::new();
         for (place, name) in services(map) {
+            if let (true, Some(line)) = (facts.can_reach, place.line)
+                && around(&place.path, line).is_none()
+            {
+                named.entry(&place.path).or_default().push((line, name));
+            }
             let place = (&*place.path, place.line);
             add(None, place, WayUse::Calls(name.clone()), true);
         }
-        Uses { functions, at }
+        // A PHP route has its page itself (33a).
+        for step in facts.steps.iter().filter(|_| facts.can_reach) {
+            let page = &step.to;
+            if page.member.is_some() || is_query_file(&page.path) {
+                continue;
+            }
+            if let Some(function) = functions.get(&step.from) {
+                at.entry(&step.from).or_default().push(Use {
+                    function,
+                    line: function.first,
+                    what: WayUse::Shows(page.path.clone()),
+                    sure: step.sure,
+                });
+            }
+        }
+        Uses {
+            functions,
+            at,
+            named,
+        }
     }
 
     /// Adds the way of one route. A class around a function does not run
@@ -124,7 +162,9 @@ impl<'f> Uses<'f> {
         }
         // The best answer of each use.
         let mut all: BTreeMap<(&FunctionLines, u32, &WayUse), bool> = BTreeMap::new();
+        let mut files: BTreeSet<&str> = BTreeSet::new();
         for (at, is_sure) in best {
+            files.insert(&graph.stops[at].path);
             let uses = self.at.get(graph.stops[at]).into_iter().flatten();
             for own in uses {
                 let sure = own.sure && is_sure;
@@ -136,6 +176,18 @@ impl<'f> Uses<'f> {
             let uses = &mut function(ways, own).uses;
             let use_at = uses.entry((line, what.clone())).or_default();
             use_at.add(number, sure);
+        }
+        // The code passes the file: perhaps it uses the service.
+        for path in files {
+            for (line, service) in self.named.get(path).into_iter().flatten() {
+                let file = ways.entry(path.to_owned()).or_default();
+                let own = file.functions.entry((*line, String::new())).or_default();
+                let what = WayUse::Calls((*service).clone());
+                own.uses
+                    .entry((*line, what))
+                    .or_default()
+                    .add(number, false);
+            }
         }
     }
 }

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:47:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T01:10:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -179,7 +179,7 @@ page of `open --out` has neither: it sends nothing.
   without its style and its script (D338). The accepted prototype was
   293 KB with its code.
 - The style and the script together, without the data, must be at most
-  204 KB (204000 bytes; D893; before it D262, D286, D336, D748, D880), with no minification. The bytes are
+  209 KB (209000 bytes; D906; before it D262, D286, D336, D748, D880, D893), with no minification. The bytes are
   the ones of the delivery, which has no comment lines (D785). The script has no outside
   library (D91). The limit applies to each of the three deliveries of the
   view, and the largest counts (D336): the local page of `open` (mode
@@ -240,6 +240,11 @@ page of `open --out` has neither: it sends nothing.
   speed of the CPU; the reference page takes 65 ms on the normal machine.
   The first byte must take less than 0.65 of the four calls of git that
   open a repository, measured in the same run, or less than 20 ms.
+- The first picture does not wait for work that it does not show: the rows
+  of the change view and the lists of the addresses to check are made when
+  the first view or card asks for them. The script asks for no size before
+  the boxes of the first picture are there: each such question makes the
+  browser lay out the complete page one more time. A test checks this.
 - The page has no timer and does no work in the background, except the
   tip of the copy, the short entry of a new level, and the time limit of
   60 seconds of a request of `Share`.

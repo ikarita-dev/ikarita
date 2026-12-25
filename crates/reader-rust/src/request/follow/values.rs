@@ -10,12 +10,16 @@ use ikarita_model::{HOLE, Place, TableAccess};
 
 use super::index::Index;
 use super::names::{Def, Space};
-use crate::request::outline::{Names, Text, TextPart, TypeKind, TypeText};
+use crate::request::outline::{Step, Text, TextPart, TypeKind, TypeText};
 use crate::request::words::is_holder;
 use ikarita_model::sql::Schema;
 
+mod constants;
+mod queries;
 mod run;
 
+pub(crate) use queries::Libraries;
+use queries::is_text;
 use run::Run;
 
 /// How many aliases and constants one name can pass.
@@ -46,6 +50,10 @@ pub(crate) struct Reached {
     pub templates: BTreeSet<usize>,
     /// The files with the SQL that it runs.
     pub queries: BTreeSet<String>,
+    /// The queries whose text the code does not say.
+    pub open: BTreeSet<Place>,
+    /// The parameter with the text of a query of the function.
+    pub text_parameter: Option<usize>,
 }
 
 /// The values and what the function reaches.
@@ -63,6 +71,10 @@ pub(crate) struct Follower<'a> {
     read: ReadSql<'a>,
     /// The folder of each crate.
     folders: Vec<&'a str>,
+    /// What asks a database, for each crate.
+    libraries: Vec<Libraries>,
+    /// The functions that wait for the answer of another one.
+    waits: RefCell<BTreeSet<usize>>,
     done: RefCell<Vec<Option<Followed>>>,
 }
 
@@ -70,7 +82,7 @@ impl<'a> Follower<'a> {
     pub(crate) fn new(
         index: &'a Index<'a>,
         schema: &'a dyn Fn() -> &'a Schema,
-        folders: Vec<&'a str>,
+        (folders, libraries): (Vec<&'a str>, Vec<Libraries>),
         read: ReadSql<'a>,
     ) -> Self {
         Follower {
@@ -78,6 +90,8 @@ impl<'a> Follower<'a> {
             schema,
             read,
             folders,
+            libraries,
+            waits: RefCell::default(),
             done: RefCell::new(vec![None; index.functions.len()]),
         }
     }
@@ -92,6 +106,9 @@ impl<'a> Follower<'a> {
             follower: self,
             module: source.module,
             file: source.file,
+            line: source.item.lines.map_or(1, |(first, _)| first),
+            steps: &source.item.steps,
+            parameters: &source.item.parameters,
             values: Vec::with_capacity(source.item.steps.len()),
             reached: Reached::default(),
         };
@@ -102,6 +119,25 @@ impl<'a> Follower<'a> {
         let done = Rc::new((run.values, run.reached));
         self.done.borrow_mut()[function] = Some(Rc::clone(&done));
         done
+    }
+
+    /// The parameter of a function that gets the text of a query. Only a
+    /// function with a text as a parameter is followed for it.
+    pub(crate) fn text_parameter(&self, function: usize) -> Option<usize> {
+        let item = self.index.functions[function].item;
+        let typed = item.parameters.iter().flatten();
+        let mut typed = typed.filter_map(|at| item.steps.get(*at as usize));
+        if !typed.any(|own| matches!(own, Step::Typed(ty) if is_text(ty))) {
+            return None;
+        }
+        // A function that calls itself has no other answer.
+        let first = self.waits.borrow().len() < DEEP && self.waits.borrow_mut().insert(function);
+        if !first {
+            return None;
+        }
+        let found = self.follow(function).1.text_parameter;
+        self.waits.borrow_mut().remove(&function);
+        found
     }
 
     /// The value of a written type in the code of a module.
@@ -181,7 +217,7 @@ impl<'a> Follower<'a> {
                 TextPart::Fixed(part) => fixed.push_str(part),
                 TextPart::Hole => fixed.push(HOLE),
                 TextPart::Named(names) => {
-                    let constant = self.constant(names, module);
+                    let constant = self.constants(names, module).first().copied();
                     match constant.zip(deep.checked_sub(1)) {
                         // A text cannot grow without end.
                         Some((constant, deep)) if fixed.len() < 1 << 16 => {
@@ -194,14 +230,5 @@ impl<'a> Follower<'a> {
             }
         }
         fixed
-    }
-
-    /// The constant that a path names.
-    fn constant(&self, names: &Names, module: usize) -> Option<usize> {
-        match self.index.resolve(module, names, Space::Value)? {
-            Def::Constant(own) => Some(own),
-            Def::Member(ty, name) => self.index.own_constants.get(&(ty, name.as_str())).copied(),
-            _ => None,
-        }
     }
 }

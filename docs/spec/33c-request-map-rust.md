@@ -193,6 +193,7 @@ card always says `can`:
 | a page | `can show orders/list.html` |
 | a file that a change impacts | `Addresses to check`, as in 33a, with the line `Each of these routes can use this file.` |
 
+- The way of one address is in [35b](/spec/35b-follow-one-address-rust.md).
 - The card explains it one time: `"Can" means: the code of the route can
   reach it. A request does not always do it.`
 - **A step that the code does not decide is approximate**, and its row has

@@ -6,15 +6,17 @@ use std::cell::OnceCell;
 use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::{
-    Budget, EntryPoint, Interface, NotFollowed, NotLookedFor, PartFact, Place, ReadFact,
-    RouteStart, ServedFact, StableName, StepFact, Stop, TableFact,
+    Budget, EntryPoint, FunctionLines, Interface, NotFollowed, NotLookedFor, OpenQuery, PartFact,
+    Place, ReadFact, RouteStart, ServedFact, StableName, StepFact, Stop, TableFact, WayLimits,
 };
 
 mod follow;
+mod functions;
 mod not_followed;
 mod outline;
 mod reach;
 mod templates;
+mod way_limits;
 mod words;
 
 pub(crate) use outline::{Outline, outline};
@@ -25,12 +27,13 @@ use crate::module_ids::ROOT;
 use crate::parts::CrateCode;
 use crate::patterns::Owners;
 use crate::uses::lookup;
-use follow::{Answer, AxumRoute, Follower, Index, Routers};
+use follow::{Answer, AxumRoute, Follower, Index, Libraries, Routers};
 use ikarita_model::sql::{self, Schema};
 use not_followed::not_followed;
 use outline::Step;
 use reach::reach;
 use templates::Templates;
+use way_limits::way_limits;
 
 pub(crate) use follow::{NOT_LITERAL, UNREADABLE};
 
@@ -55,8 +58,11 @@ pub(crate) struct RequestFacts {
     pub starts: Vec<RouteStart>,
     pub steps: Vec<StepFact>,
     pub tables: Vec<TableFact>,
+    pub open_queries: Vec<OpenQuery>,
+    pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
     pub not_followed: Vec<NotFollowed>,
+    pub way_limits: Option<WayLimits>,
 }
 
 /// The crates that the reader follows: each one that uses axum, and the
@@ -105,7 +111,8 @@ pub(crate) fn request_facts(
     let made = OnceCell::new();
     let schema = || made.get_or_init(|| schema(files, outlines));
     let folders = crates.iter().map(|item| item.folder.as_str()).collect();
-    let follower = Follower::new(&index, &schema, folders, files.read);
+    let libraries = crates.iter().map(|item| Libraries::of(&item.normal));
+    let follower = Follower::new(&index, &schema, (folders, libraries.collect()), files.read);
     let mut routers = Routers::new(&follower);
     let mut front: Vec<Answer> = Vec::new();
     for (krate, item) in crates.iter().enumerate() {
@@ -144,6 +151,7 @@ pub(crate) fn request_facts(
     }
     if !facts.starts.is_empty() {
         facts.not_followed = not_followed(crates, codes);
+        facts.way_limits = Some(way_limits(crates));
     }
     let reached = reach(&follower, front, &mut facts);
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();
