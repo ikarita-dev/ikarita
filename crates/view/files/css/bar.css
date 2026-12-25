@@ -54,5 +54,5 @@
 .note .snapshot { border: 1px solid var(--line-bright); padding: 1px 8px; color: var(--soft); }
 
 /* A bare map: the page around its frame has a bar of its own (12b). */
-.bare .bar, .bare .note:not(:has(.tallies, .impact-line)) { display: none; }
+.bare-map .bar, .bare-map .note:not(:has(.tallies, .impact-line)) { display: none; }
 .no-path .path-box, .no-path .contains { visibility: hidden; }

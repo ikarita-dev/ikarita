@@ -225,7 +225,7 @@ function revealBox(stage, box, camera, room) {
 
 // The size and the start of the picture: a bare map has no box of home (12b).
 function bareHome(svg, { path, frame }, { width, height }) {
-  const alone = document.querySelector('.bare') && path.length === 1 && frame;
+  const alone = document.querySelector('.bare-map') && path.length === 1 && frame;
   svg.classList.toggle('no-path', !!alone);
   return alone ? [width, height - 10, frame.y - 14] : [width, height, 0];
 }

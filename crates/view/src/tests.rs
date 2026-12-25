@@ -175,7 +175,7 @@ fn the_order_of_the_file_follows_12a() {
     assert_eq!(lines.next(), Some("<html lang=\"en\" data-ground=\"ink\">"));
     let at = |text: &str| page.find(text).unwrap_or_else(|| panic!("no {text}"));
     let ground = format!(
-        "<script>try {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}\n\n// A frame of this name has its own bar around it (12b).\nif (window.self !== window.top && window.name === 'bare-map') document.documentElement.classList.add('bare');</script>"
+        "<script>try {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}\n\n// A frame of this name has its own bar around it (12b).\nif (window.self !== window.top && window.name === 'bare-map') document.documentElement.classList.add('bare-map');</script>"
     );
     assert!(at("<meta charset=\"utf-8\">") < at(&format!("<title>{NAME}</title>")));
     assert!(at(&format!("<title>{NAME}</title>")) < at(&ground));
