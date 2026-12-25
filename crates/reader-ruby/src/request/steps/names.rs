@@ -136,10 +136,11 @@ pub(super) const UPDATE: &str = "on update";
 pub(super) const DESTROY: &str = "on destroy";
 /// `touch` runs no validation and no `before_save`.
 const TOUCH: &str = "on touch";
-/// Each one, with the one that it always runs too.
+/// Each one, with the one that it always runs too. A call says if it checks
+/// the record: `save(validate: false)` does not.
 pub(super) const EVENTS: [(&str, Option<&str>); 6] = [
     (VALID, None),
-    (SAVE, Some(VALID)),
+    (SAVE, None),
     (CREATE, Some(SAVE)),
     (UPDATE, Some(SAVE)),
     (DESTROY, None),
@@ -150,11 +151,19 @@ pub(super) const EVENTS: [(&str, Option<&str>); 6] = [
 /// say it. `is_new` is what the code says of the record.
 pub(super) fn events(name: &str, is_new: Option<bool>) -> &'static [(&'static str, bool)] {
     match (name.trim_end_matches('!'), is_new) {
-        ("save", Some(true)) | ("create", _) => &[(CREATE, true)],
-        ("save", Some(false)) => &[(UPDATE, true)],
-        ("save" | "upsert", None) => &[(SAVE, true), (CREATE, false), (UPDATE, false)],
-        ("first_or_create" | "find_or_create_by" | "create_or_find_by", _) => &[(CREATE, true)],
-        ("update" | "update_attribute", _) => &[(UPDATE, true)],
+        ("save", Some(true)) => &[(CREATE, true), (VALID, true)],
+        ("save", Some(false)) | ("update", _) => &[(UPDATE, true), (VALID, true)],
+        ("save", None) => &[
+            (SAVE, true),
+            (CREATE, false),
+            (UPDATE, false),
+            (VALID, true),
+        ],
+        ("create" | "first_or_create" | "find_or_create_by" | "create_or_find_by", _) => {
+            &[(CREATE, true), (VALID, true)]
+        }
+        // It checks nothing.
+        ("update_attribute", _) => &[(UPDATE, true)],
         ("touch", _) => &[(TOUCH, true)],
         ("destroy" | "destroy_all" | "destroy_by", _) => &[(DESTROY, true)],
         ("valid?" | "invalid?" | "validate", _) => &[(VALID, true)],

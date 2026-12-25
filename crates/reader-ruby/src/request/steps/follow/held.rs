@@ -61,7 +61,14 @@ impl<'f> Follow<'f> {
         if !here.view && !at_or_below(&folder, here.path) {
             return None;
         }
-        let owners = self.helpers.get(name)?;
+        let mut owners = self.helpers.get(name)?.clone();
+        // Two controllers can share a method with this name: the one that
+        // shows the view gives its own.
+        let shown_by = self.shown_by.get(here.path).into_iter().flatten();
+        let shown_by: Vec<&str> = shown_by.copied().collect();
+        if !shown_by.is_empty() && shown_by.iter().all(|own| owners.contains(own)) {
+            owners.retain(|own| shown_by.contains(own));
+        }
         let mut found = Vec::new();
         for path in owners {
             if let Some(own) = self.classes.method(path, name) {

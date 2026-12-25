@@ -36,6 +36,21 @@ pub(super) fn is_new(save: Node<'_>, source: &str) -> Option<bool> {
     None
 }
 
+/// True for a `save` with the option `validate: false`.
+pub(super) fn is_unchecked(save: Node<'_>, source: &str) -> bool {
+    let Some(arguments) = save.child_by_field_name("arguments") else {
+        return false;
+    };
+    let mut cursor = arguments.walk();
+    arguments.named_children(&mut cursor).any(|own| {
+        let is = |field: &str, word: &str| {
+            let found = own.child_by_field_name(field);
+            found.is_some_and(|found| text(found, source).trim_matches(':') == word)
+        };
+        own.kind() == "pair" && is("key", "validate") && is("value", "false")
+    })
+}
+
 /// `new_record?`, `!repair.persisted?`: what a condition says of a record
 /// when it is true.
 fn says_new(condition: Node<'_>, record: &str, source: &str) -> Option<bool> {

@@ -150,7 +150,7 @@ fn the_event_of_a_record_chooses_its_callbacks() {
         ),
         (
             "app/models/room.rb",
-            "class Room < ApplicationRecord\n  validates_with SizeValidator\n  validates :name, clean: true\n  after_create :greet\n  after_update_commit { Log.new }\n  after_destroy :clear\n\n  def see!\n    unless new_record?\n      save\n    end\n  end\n\n  def greet\n    GreetJob.perform_later(self)\n  end\n\n  def clear\n    Broom.new\n  end\nend\n",
+            "class Room < ApplicationRecord\n  validates_with SizeValidator\n  validates :name, clean: true\n  after_create :greet\n  after_update_commit { Log.new }\n  after_destroy :clear\n\n  def see!\n    unless new_record?\n      save(validate: false)\n    end\n  end\n\n  def greet\n    GreetJob.perform_later(self)\n  end\n\n  def clear\n    Broom.new\n  end\nend\n",
         ),
         (
             "app/validators/size_validator.rb",
@@ -184,6 +184,8 @@ fn the_event_of_a_record_chooses_its_callbacks() {
             ("DELETE /rooms/:id", "app/services/ruler.rb", "none"),
             ("POST /seen", "app/services/log.rb", "exact"),
             ("POST /seen", "app/services/card.rb", "none"),
+            ("POST /seen", "app/services/ruler.rb", "none"),
+            ("PATCH /rooms/:id", "app/services/ruler.rb", "exact"),
         ],
     );
 }
@@ -221,6 +223,40 @@ fn a_name_alone_is_approximate() {
         ],
     );
     assert!(facts.not_followed[0].text.contains("does not name"));
+}
+
+/// Two controllers share a method with one name: a view has the method of
+/// the one that shows it.
+#[test]
+fn a_view_has_the_methods_of_its_controller() {
+    let controller = |name: &str, class: &str| {
+        format!(
+            "class {name}Controller < ApplicationController\n  helper_method :state\n\n  def index\n  end\n\n  private\n\n  def state\n    {class}.new\n  end\nend\n"
+        )
+    };
+    let (rooms, desks) = (controller("Rooms", "Open"), controller("Desks", "Shut"));
+    let facts = app(&[
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  get \"a\", to: \"rooms#index\"\n  get \"b\", to: \"desks#index\"\nend\n",
+        ),
+        ("app/controllers/rooms_controller.rb", &rooms),
+        ("app/controllers/desks_controller.rb", &desks),
+        ("app/views/rooms/index.html.erb", "<%= state %>\n"),
+        ("app/views/desks/index.html.erb", "<%= render \"state\" %>\n"),
+        ("app/views/desks/_state.html.erb", "<%= state %>\n"),
+        ("app/services/open.rb", "class Open\nend\n"),
+        ("app/services/shut.rb", "class Shut\nend\n"),
+    ]);
+    check(
+        &facts,
+        &[
+            ("GET /a", "app/services/open.rb", "exact"),
+            ("GET /a", "app/services/shut.rb", "none"),
+            // Each controller can show a partial.
+            ("GET /b", "app/services/shut.rb", "approximate"),
+        ],
+    );
 }
 
 /// The body of an engine runs one time, when the app starts.

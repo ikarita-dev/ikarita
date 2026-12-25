@@ -54,6 +54,8 @@ pub(crate) struct Link {
     pub argument: Option<Box<Chain>>,
     /// What the code around a `save` says of the record.
     pub new: Option<bool>,
+    /// True for `save(validate: false)`.
+    pub unchecked: bool,
 }
 
 impl Link {
@@ -63,6 +65,7 @@ impl Link {
             words: Vec::new(),
             argument: None,
             new: None,
+            unchecked: false,
         }
     }
 }
@@ -127,6 +130,7 @@ fn named(call: Node<'_>, name: &str, source: &str) -> Link {
     let mut own = Link::named(name);
     if matches!(name, "save" | "save!") {
         own.new = record::is_new(call, source);
+        own.unchecked = record::is_unchecked(call, source);
     }
     own
 }

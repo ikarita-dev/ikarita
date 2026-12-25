@@ -33,7 +33,8 @@ impl<'f> Follow<'f> {
             _ => names::events(name, link.new.or(on.is_new)),
         };
         if class.role == Role::Model {
-            for (event, sure) in events {
+            let runs = |event: &str| !(link.unchecked && event == names::VALID);
+            for (event, sure) in events.iter().filter(|(event, _)| runs(event)) {
                 out(Stop::member(on.path, event), on.sure && *sure);
             }
         }
@@ -207,7 +208,9 @@ impl<'f> Follow<'f> {
             && let Some(value) = self.association(on, one, out)
         {
             if start == "create_" {
-                out(Stop::member(value.path, names::CREATE), value.sure);
+                for event in [names::CREATE, names::VALID] {
+                    out(Stop::member(value.path, event), value.sure);
+                }
             }
             return Some(value);
         }
