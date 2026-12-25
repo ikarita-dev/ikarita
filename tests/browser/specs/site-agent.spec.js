@@ -49,6 +49,17 @@ test('the home page shows the way with the agent first, in the hero and at Insta
   await expect(page.locator('footer').getByRole('link', { name: 'GitHub' })).toBeVisible();
 });
 
+// The install by an agent is not a need of the tool: the same two sentences
+// are in each place (30b, "The words about an LLM").
+test('the site says in each place that the tool itself uses no LLM', async ({ page, request }) => {
+  const words = /^[a-z]+ itself uses no LLM\. It reads your code and draws the map\.$/m;
+  for (const path of ['/', '/guide/']) {
+    await page.goto(at(path));
+    await expect(page.locator('.no-llm'), path).toHaveText(words);
+  }
+  for (const path of ['/llms.txt', '/setup.md']) expect(await (await request.get(at(path))).text(), path).toMatch(words);
+});
+
 test('Start has the way with the agent, then the way by hand', async ({ page }) => {
   await page.goto(at('/guide/'));
   expect(await page.locator('main h2').evaluateAll((all) => all.map((h) => h.id))).toEqual(['agent', 'by-hand']);

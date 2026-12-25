@@ -101,7 +101,7 @@
 </section>
 <section aria-labelledby="describe">
 <h2 id="describe"><a href="#describe">Ask for the missing descriptions</a></h2>
-<p>A description says what a part does. It goes into a description file in <code>docs/ikarita/descriptions/</code>, one file for each app, for each language. No code file changes. There is nothing to set up. An agent describes each part that it changes, and you review it as a normal change. The agent runs:</p>
+<p>A description says what a part does. A person or an agent writes it. It goes into a description file in <code>docs/ikarita/descriptions/</code>, one file for each app, for each language. No code file changes. There is nothing to set up. An agent describes each part that it changes, and you review it as a normal change. The agent runs:</p>
 <div class="command"><code>ikarita describe src/pay.ts 'Pays an order.' <span class="nw">--by claude-code/claude-opus-5-5</span></code><button type="button" class="copy" data-copy="ikarita describe src/pay.ts 'Pays an order.' --by claude-code/claude-opus-5-5" hidden>Copy</button></div>
 <p>Each text keeps who wrote it, when, and for which commit. The card shows it, and one quiet line says when the code changed after the text. A change of only comments or empty lines does not count. In a link that you share, the name of a person is shown as "a person".</p>
 <p>You can also write one yourself: run <code>ikarita open</code> in a terminal, select a part, and click <code>Edit</code> or <code>Add a description</code> on its card. <code>Save</code> writes the description file, and <code>Commit</code> commits only that file and the pages of the map.</p>

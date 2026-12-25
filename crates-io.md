@@ -12,6 +12,8 @@ repository and writes a map of its architecture into the repository, in
 relations to the other parts. The map is made from the code, so it is
 always current. CI checks that the committed map is the map of the code.
 
+**ikarita itself uses no LLM.** It reads your code and draws the map.
+
 ## Status
 
 **Alpha.** The published version is `0.1.0-alpha.31`. It writes and checks

@@ -4,7 +4,7 @@ title: "ikarita spec 30b — the install by an agent: setup.md and its place on 
 description: "The first way to install and to use ikarita: the person pastes one line into a coding agent, and the agent reads https://ikarita.dev/setup.md. The rules and the steps of that runbook, the line, its places on the home page, in the guide and in the README, how a robot finds the pages for agents, the routes and the tests."
 tags: [ikarita, spec, install, agent, site]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:12:00+09:00" }
 ---
 
 This file specifies the install by an agent. Most software engineers work
@@ -101,6 +101,15 @@ phone `Copy` is under the line, so the address never breaks.
   what the agent does for each request, then the skill and the descriptions.
   Its old anchor `#prompt` stays, because published pages link to it; it
   links to Start.
+
+## The words about an LLM
+
+The install by an agent must not look like a need of the tool. So two
+sentences are the same in each place: `ikarita itself uses no LLM. It reads
+your code and draws the map.` They are near the top of `README.md` and
+`crates-io.md`, in the hero of the home page under the promise, on the guide
+page Start, in `llms.txt` and in `setup.md`. The owner chose the words, and
+nothing about agents or descriptions stands beside them.
 
 ## README.md, crates-io.md and llms.txt (D695)
 
