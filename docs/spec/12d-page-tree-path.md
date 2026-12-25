@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:15:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -326,6 +326,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D759, D778 | A click, a double click and the keys |
 | D772 | The reasons (`CI`) |
 | D870 | The reasons (a root package) |
+| D871 | The words of a quiet box in the picture |
 | D755 | The reasons; A click, a double click and the keys |
 | D756 | Expanded rows |
 | D429 | The row of a part (the root folder); The path |

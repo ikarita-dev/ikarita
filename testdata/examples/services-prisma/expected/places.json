@@ -103,13 +103,13 @@
     },
     {
       "open": "js-app:a",
-      "width": 538,
+      "width": 554,
       "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 478,
+        "width": 494,
         "height": 192,
         "heightNow": 192
       },
@@ -177,25 +177,26 @@
         }
       ],
       "quiet": {
-        "width": 156,
+        "width": 172,
         "boxes": [
           [
             "a/prisma",
             328,
-            182
+            182,
+            "part of the library"
           ]
         ]
       }
     },
     {
       "open": "js-app:b",
-      "width": 538,
+      "width": 554,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 478,
+        "width": 494,
         "height": 192,
         "heightNow": 192
       },
@@ -240,12 +241,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 172,
         "boxes": [
           [
             "b/prisma/schema",
             328,
-            182
+            182,
+            "part of the library"
           ]
         ]
       }

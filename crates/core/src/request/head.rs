@@ -5,6 +5,7 @@ use ikarita_model::{Map, Part, Role, StableName};
 
 use crate::flow::FlowPicture;
 use crate::levels::{Band, FOLDER_PREFIX, Holder, LevelPicture, home_open};
+use crate::places::PART_OF;
 use crate::tree::{PartTree, TopFolder, TreeFacts};
 
 impl LevelPicture {
@@ -86,6 +87,14 @@ impl LevelPicture {
             self.holder = self.holder_of(&drawn, &top.folders);
             let holder = self.holder.as_ref().map(|holder| &holder.folder);
             self.quiet.retain(|folder| Some(folder) != holder);
+        }
+        // The name of the open App is above the picture (D871).
+        if let Some(app) = self.open.as_ref().and_then(find) {
+            let long = format!("part of {} {}", app.word, app.label);
+            for folder in self.quiet.iter_mut().filter(|own| own.text == long) {
+                folder.text = format!("{PART_OF}{}", app.word);
+                folder.is_counted = true;
+            }
         }
         if (self.request.is_some() || self.flow.is_some())
             && !top.files.is_empty()

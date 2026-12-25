@@ -4,7 +4,7 @@ title: "ikarita spec 33e — the path of a request in a Go app"
 description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
 tags: [ikarita, spec, reader, go, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:28:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:15:00+09:00" }
 ---
 
 A Go app has a folder for each feature, as a Rust app. So its picture is the
@@ -136,7 +136,9 @@ code is in `internal/`, in `cmd/`, in folders at the top or in the folder of
 6. A folder at the top keeps its quiet box when most of its files are in no
    box of the frame: `static/` with one package and many pictures (D868).
    Its reason says what is in it: `styles`, `settings`, `HTML of the app`. Only
-   when nothing says it, the reason is the module by its name (D870).
+   when nothing says it, the reason is the module (D870): the box says `part of the Go module`, and
+   the card and the title have its name. A box with two reasons and no room for
+   both says the first one (D871).
 7. The code of another App below the folder (a second `go.mod`, a web app in
    `ui/`) is not in the frame.
 8. When only the way in asks for data, the line `asks` starts at the way in.
@@ -242,6 +244,7 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 | D868 | The files that no request passes are one box, and a folder that is mostly not drawn keeps its quiet box |
 | D869 | The path of a served folder from the outlines, also after a setting |
 | D870 | A folder below a root package says what is in it |
+| D871 | The reason of a quiet box is never cut |
 
 # Related
 

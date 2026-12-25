@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:28:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:15:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -739,10 +739,11 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D868 | 2026-12-25 | **The files beside the manifest that no request passes are one small box, `other files`, and a folder at the top that is mostly not in the frame keeps its quiet box** (33e). An app with all its code in the root folder would else have a box for each file, and `static/` with one small package would go away from the picture. Proposed by the lead; the owner has not confirmed it. |
 | D869 | 2026-12-25 | **The path of a served folder can come from a constant of another file, and can start with a setting** (33e; it extends D713 and D718). `filepath.Join(cfg.StaticParent, staticDir)` gives `static`, when the repository has this folder. The usual value of such a setting is the folder where the program starts. Before, a public Go app had no static folder in its picture. Proposed by the lead; the owner has not confirmed it. |
 | D870 | 2026-12-25 | **A root package has only the files beside the manifest; a folder below it says what is in it** (12d; it details D754). `part of Go package .` told a person nothing. A file that no rule knows counts for a folder only when no other file says more; then the reason is the App by its name. Asked for by the lead; the owner has not confirmed it. |
+| D871 | 2026-12-25 | **The reason of a quiet box is never cut** (12d, 33a; it details D759). A folder that is only a folder of the open App says `part of the Go module`, because the name of the App is above the picture. When two reasons have no room, the box says the first one. The title of the box, its card and the list have the complete words. Asked for by the lead; the owner has not confirmed it. |
 
 # Notes
 
-- D860–D870 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
+- D860–D871 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.

@@ -36,7 +36,7 @@ Indirect: 6 more parts, through the parts above.
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:8`](../../../../../crates/core/src/request/drawing.rs#L8)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:11`](../../../../../crates/core/src/request/level.rs#L11)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

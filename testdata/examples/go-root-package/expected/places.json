@@ -47,13 +47,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 804,
+      "width": 840,
       "height": 396,
       "rowCount": 1,
       "frame": {
         "x": 84,
         "y": 60,
-        "width": 696,
+        "width": 732,
         "height": 312,
         "heightNow": 312
       },
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-root-package",
-          "x": 245.5,
+          "x": 263.5,
           "y": 12,
           "width": 141,
           "height": 34
@@ -76,13 +76,13 @@
         {
           "name": "go-module:.",
           "text": "example.com/rootshop",
-          "x": 420.5,
+          "x": 438.5,
           "y": 12,
           "width": 198,
           "height": 34
         }
       ],
-      "contains": "M519.5 46V60",
+      "contains": "M537.5 46V60",
       "boxes": [
         {
           "part": "dir:.",
@@ -246,7 +246,7 @@
         }
       },
       "quiet": {
-        "width": 156,
+        "width": 192,
         "boxes": [
           [
             "assets",
@@ -262,7 +262,8 @@
           [
             "etc",
             612,
-            196
+            196,
+            "part of the Go module"
           ],
           [
             "scripts",

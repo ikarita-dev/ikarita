@@ -165,7 +165,10 @@ impl Drawing<'_> {
         Some(QuietPlaces {
             width: decimal(first.width),
             boxes: boxes
-                .map(|(folder, rect)| QuietPlace::new(folder, decimal(rect.x), decimal(rect.y)))
+                .map(|(folder, rect)| {
+                    let (x, y) = (decimal(rect.x), decimal(rect.y));
+                    QuietPlace::new(folder, x, y, decimal(rect.width))
+                })
                 .collect(),
         })
     }

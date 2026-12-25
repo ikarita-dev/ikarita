@@ -31,14 +31,14 @@ function itemGroup(place, part, look) {
     placedText({ width: place.width, height: frame ? 40 : place.height }, '',
       // What does not fit goes to a line that is not seen: the name is never cut for it (D789).
       frame || quiet ? [head, end] : element('div', 'item-line', [element('span', 'item-head', head), end])),
-    svgElement('title', {}, label),
+    svgElement('title', {}, place.more ? `${label}: ${place.more}` : label),
   ]);
 }
 
 // A quiet box (D759): the name and the reason of its row in the list, or
-// how much is inside (D773).
+// how much is inside (D773). The title has the complete reason (D871).
 function quietGroup(place, part, node) {
-  return itemGroup({ ...place, look: 'small', height: QUIET_HEIGHT, name: node.label, text: place.inside || node.why }, part, {});
+  return itemGroup({ ...place, look: 'small', height: QUIET_HEIGHT, name: node.label, text: place.inside || node.why, more: node.why }, part, {});
 }
 
 // The quiet boxes of a level; one that is a part of another picture keeps
