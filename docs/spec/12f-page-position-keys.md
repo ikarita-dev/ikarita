@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,

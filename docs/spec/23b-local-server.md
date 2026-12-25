@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open, its safety, the size and the 
 description: "How ikarita open serves the page from 127.0.0.1 in a terminal, so that a person can edit and commit a description: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.

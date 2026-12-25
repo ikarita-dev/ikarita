@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 

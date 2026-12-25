@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -198,9 +198,9 @@ Before you change code:
    in the same change. The first sentence says what the part does for the
    app. Never add description comments to code files.
 3. Never edit `docs/ikarita/` by hand.
-4. When you commit, write the reason in the body of the message: what was
-   wrong or missing for the user, in words that a person who reads no code
-   understands. Do not say what the code does.
+4. In the body of each commit, say what was wrong or missing for the user,
+   in plain words, not what the code does. Never invent this reason. Keep
+   the style of the repository for the subject.
 
 Each commit prints the changed parts with no description. ikarita writes
 this block and keeps it current: do not edit it.

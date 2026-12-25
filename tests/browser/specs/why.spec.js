@@ -166,6 +166,18 @@ test('the address keeps the commit: a new load, Back, Forward, a short hash and 
   });
 });
 
+test('the first picture does not wait for the messages', async ({ page }) => {
+  await shelf(page, async ({ server }) => {
+    let answer;
+    await page.route('**/reasons', (route) => { answer = () => route.continue(); });
+    await page.goto(`${server.url}#view=change`);
+    await expect(page.locator('#map .box.marked').first()).toBeVisible();
+    await expect(rows(page)).toHaveCount(0);
+    await answer();
+    await expect(rows(page)).toHaveCount(5);
+  });
+});
+
 test('the keys: Enter on a row, the focus in the card, Escape back to the row', async ({ page }) => {
   await shelf(page, async ({ server }) => {
     await page.goto(`${server.url}#view=change`);

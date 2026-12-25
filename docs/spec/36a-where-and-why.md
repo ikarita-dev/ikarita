@@ -4,7 +4,7 @@ title: "ikarita spec 36a — where and why the code changed"
 description: "The view Change of the local page lists the commits since the compared point with the reason that their messages give. A person selects one and sees only its places, the way of a request to them and the addresses to check. What the page says when there is no reason, the work that is not committed, the address, the data that never leaves the computer, the rule for agents, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
 ---
 
 An agent changed the code, and a person wants to understand it. The view
@@ -124,7 +124,9 @@ said what the code does. So the block of `AGENTS.md`
 ([10b](/spec/10b-commands-map-check.md)) and the skill
 ([15](/spec/15-skill.md)) ask the agent: write the reason in the body of each
 commit; say what was wrong or missing for the user, in words that a person who
-reads no code understands; do not say what the code does.
+reads no code understands; do not say what the code does; never invent a
+reason. A repository can have its own rules for a message, so the agent keeps
+its style for the subject.
 
 # The size
 
@@ -135,8 +137,20 @@ reads no code understands; do not say what the code does.
 | `/why.js` and `/why.css`, as the server sends them | 17 960 | 18 500 |
 | the style and the script of the local page | 210 915 | 211 500 |
 
-The page asks for the reasons after its first picture, so it does not open
-later.
+**The time.** The page asks for the reasons while it draws, and never waits for
+them: with no answer, the first picture and its marks show, and the list
+comes later. The middle of 7 loads on a laptop with other work, on
+2026-12-26:
+
+| Repository | Commits in the list | First picture | `GET /reasons` |
+| --- | --- | --- | --- |
+| ikarita, nearly its complete history | 970 | 313 ms | 271 ms, at most 364 |
+| ikarita | 215 | 354 ms | 240 ms, at most 316 |
+| BookStack | 24 | 170 ms | 80 ms |
+| miniflux | 15 | 116 ms | 53 ms |
+
+The answer has two calls of git: the commits, and the files that are not
+committed.
 
 # The limits
 
@@ -155,7 +169,8 @@ later.
   key of the page; no message in the served page and in `open --out`).
 - **The browser** (`why.spec.js`; Chromium, Firefox and WebKit): the list, one
   change, the source, no reason, `no line here`, work that is not committed,
-  the address, the keys, a message with HTML, and what leaves the computer.
+  the address, the keys, a message with HTML, a server that does not answer
+  yet, and what leaves the computer.
 
 # Out of scope
 

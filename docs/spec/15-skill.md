@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -172,7 +172,8 @@ that setting by yourself.
 changed. Write the reason in the body of each commit: what was wrong or
 missing for the user, in words that a person who reads no code understands.
 Do not say what the code does. Good: "A call that nobody ended could use all
-the money of a customer." Never invent a reason: ask the person.
+the money of a customer." Never invent a reason: ask the person. Keep the
+style of the repository for the subject.
 
 ## The map folder
 
@@ -211,7 +212,7 @@ the money of a customer." Never invent a reason: ask the person.
   person asks: it sets up the map, the hooks, a CI job and this skill.
 ````
 
-The text has 113 lines, the header included (at most 115: the skill stays
+The text has 114 lines, the header included (at most 115: the skill stays
 short; the limit was 100 before the section "Show the map to the person",
 D537). From `0.1.0-alpha.19`, "Write a missing description" has one way,
 `ikarita describe`, so it needs no rule for each language (D590, D591).

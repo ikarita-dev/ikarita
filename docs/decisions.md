@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -772,7 +772,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D933 | 2026-12-26 | **The card says who says the reason: `From the commit message`, with the name of the author when git has it, never with an e-mail address; and `The commit gives no reason.` when there is none** (36a). ikarita never makes a reason. Reason: the owner asked if a language model writes the text. The words are a proposal; the owner has not confirmed them. |
 | D934 | 2026-12-26 | **The position has the key `commit`** (36a, 12f): 10 characters of the hash, or `now`, only with `view=change`. `share`, `open --out` and the button `Share` leave it out. Proposed by the agent that built it. The owner has not confirmed it. |
 | D935 | 2026-12-26 | **The message of a commit never leaves the computer** (36a, 14a): it is in no snapshot, and only the local server gives it, to a request with the key of the page. A message can name a customer. The lead decided it on 2026-12-25. The owner has not confirmed it. |
-| D936 | 2026-12-26 | **The block of `AGENTS.md` and the skill ask the agent for the reason in the body of each commit** (36a, 10b, 15): what was wrong or missing for the user, in words for a person who reads no code. The page can only show a reason that somebody wrote. The lead decided it on 2026-12-25. The owner has not confirmed it. |
+| D936 | 2026-12-26 | **The block of `AGENTS.md` and the skill ask the agent for the reason in the body of each commit** (36a, 10b, 15): what was wrong or missing for the user, in words for a person who reads no code, and never invented. A repository can have its own rules for a message, so the agent keeps its style for the subject. The page can only show a reason that somebody wrote. The lead decided it on 2026-12-25. The owner has not confirmed it. |
 | D937 | 2026-12-26 | **The limit of the style and the script is 211 500 bytes, not 209 000** (12g; it amends D906, inside D857), and the files of the list of the changes, `/why.js` and `/why.css`, have at most 18 500 bytes. The page has 210 915 bytes in the mode `local`, 200 887 in the mode `file` and 207 530 in the mode `shared`; the two files have 17 960. Reason: the key of the address, the place of the list and the hooks for it are in the page of each mode; the list itself, one change on the picture and the words for a missing reason or a missing line are in the two files, which only the local server sends. The first picture stays under 300 ms (D339, D712). Decided by the lead on 2026-12-26 inside D857; the owner has not confirmed the numbers. |
 
 # Notes

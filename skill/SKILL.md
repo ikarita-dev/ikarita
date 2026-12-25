@@ -74,7 +74,8 @@ that setting by yourself.
 changed. Write the reason in the body of each commit: what was wrong or
 missing for the user, in words that a person who reads no code understands.
 Do not say what the code does. Good: "A call that nobody ended could use all
-the money of a customer." Never invent a reason: ask the person.
+the money of a customer." Never invent a reason: ask the person. Keep the
+style of the repository for the subject.
 
 ## The map folder
 
