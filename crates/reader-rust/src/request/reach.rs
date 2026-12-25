@@ -7,10 +7,8 @@ use ikarita_model::{OpenQuery, Place, StepFact, Stop, TableFact};
 
 use super::follow::{Answer, Follower, Value};
 use super::functions::functions;
+use super::words::EXTRACTORS;
 use super::{OPEN_TABLE, RequestFacts, entry, stop};
-
-/// The methods that axum calls for a parameter of a handler.
-const EXTRACTORS: [&str; 2] = ["from_request_parts", "from_request"];
 
 /// Follows the handlers to each function that a request can reach, and
 /// gives each one that makes a value of a type with a template.

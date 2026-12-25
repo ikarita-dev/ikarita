@@ -271,3 +271,6 @@ pub(super) fn is_query_method(name: &str, args: usize) -> bool {
         _ => false,
     }
 }
+
+/// The methods that axum calls for a parameter of a handler.
+pub(super) const EXTRACTORS: [&str; 2] = ["from_request_parts", "from_request"];

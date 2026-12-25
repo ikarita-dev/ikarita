@@ -7,9 +7,11 @@ use super::around::names_of;
 use super::body::Body;
 use super::macros::{calls_of, has_group, is_message};
 use super::text::{arguments, has_sql, macro_text, text_of};
-use super::{At, MethodCall, Step, Text, TextPart};
+use super::{At, MethodCall, Names, Step, Text, TextPart, TypeText};
 use crate::patterns::line_of;
-use crate::request::words::{MAPS, MESSAGE_METHODS, ROUTER, is_query_method, is_same_call, verb};
+use crate::request::words::{
+    EXTRACTORS, MAPS, MESSAGE_METHODS, ROUTER, is_holder, is_query_method, is_same_call, verb,
+};
 use crate::source::unraw;
 
 /// The line where an expression that can be a text starts; 0 for another
@@ -36,6 +38,25 @@ fn macro_line(mac: &Macro) -> u32 {
     line_of(mac.bang_token.span)
 }
 
+fn first_type(args: &syn::AngleBracketedGenericArguments) -> Option<&syn::Type> {
+    args.args.iter().find_map(|arg| match arg {
+        syn::GenericArgument::Type(ty) => Some(ty),
+        _ => None,
+    })
+}
+
+/// The type inside a holder that a call makes: `Session` of
+/// `Extension::<Session>::from_request_parts(…)`.
+fn held_type(path: &syn::Path) -> Option<&syn::Type> {
+    let holder = path.segments.iter().rev().nth(1)?;
+    match &holder.arguments {
+        syn::PathArguments::AngleBracketed(args) if is_holder(&holder.ident.to_string()) => {
+            first_type(args)
+        }
+        _ => None,
+    }
+}
+
 /// The values of the arguments; no value when none is known.
 fn known(values: Vec<Option<At>>) -> Vec<Option<At>> {
     if values.iter().any(Option::is_some) {
@@ -56,11 +77,27 @@ fn is_wrapped(expr: &Expr) -> bool {
 }
 
 impl Body<'_, '_> {
+    /// The names of a path in an expression: `Session::load` for
+    /// `<Session as Load<T>>::load`.
+    fn written(&self, path: &syn::ExprPath) -> Names {
+        let names = names_of(&path.path);
+        let own = path
+            .qself
+            .as_ref()
+            .map(|own| self.around.type_text(&own.ty));
+        match (own, names.last()) {
+            (Some(TypeText::Path(own, _)), Some(last)) => {
+                own.into_iter().chain([last.clone()]).collect()
+            }
+            _ => names,
+        }
+    }
+
     /// Reads an expression, and gives the step of its value.
     pub(super) fn value(&mut self, expr: &Expr) -> Option<At> {
         match expr {
             Expr::Path(path) => {
-                let names = names_of(&path.path);
+                let names = self.written(path);
                 if let [name] = names.as_slice()
                     && let Some(value) = self.local(name)
                 {
@@ -143,7 +180,7 @@ impl Body<'_, '_> {
     fn call(&mut self, call: &ExprCall) -> Option<At> {
         let wraps = std::mem::take(&mut self.wraps);
         if let Expr::Path(path) = call.func.as_ref() {
-            let names = self.names(&path.path);
+            let names = self.known(self.written(path));
             let last = names.last().map(String::as_str).unwrap_or_default();
             if let (Some(_), Some(Expr::Closure(closure)), 1) =
                 (verb(last), call.args.first(), call.args.len())
@@ -164,11 +201,30 @@ impl Body<'_, '_> {
         });
         let args = args.collect();
         let args = known(args);
+        if let Expr::Path(path) = call.func.as_ref()
+            && let Some(held) = held_type(&path.path)
+        {
+            let held = self.around.type_text(held);
+            self.step(Step::Call(to?, args, first_line(&call.func)));
+            return self.step(Step::Typed(held));
+        }
         self.step(Step::Call(to?, args, first_line(&call.func)))
     }
 
     fn method(&mut self, call: &ExprMethodCall) -> Option<At> {
         let name = unraw(&call.method);
+        // `parts.extract::<Session>()`.
+        if let ("extract", Some(ty)) = (name.as_str(), call.turbofish.as_ref().and_then(first_type))
+        {
+            let ty = self.around.type_text(ty);
+            if let TypeText::Path(names, _) = &ty {
+                for own in EXTRACTORS {
+                    let names = names.iter().cloned().chain([own.to_owned()]);
+                    self.path(names.collect());
+                }
+            }
+            return self.step(Step::Typed(ty));
+        }
         let line = line_of(call.method.span());
         let on = self.value(&call.receiver);
         let router = ROUTER.contains(&name.as_str());
