@@ -4,7 +4,7 @@ title: "ikarita spec 36b — what an address does now that it did not do before"
 description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it and the words of its author. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
 tags: [ikarita, spec, page, local-server, request]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:35:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:56:02+09:00" }
 ---
 
 The view Change says where an agent changed the code and why
@@ -39,8 +39,12 @@ POST /loans
   and the sentence `A rule can be different.`
 - With no address in a list: `No address uses another table, service or page. A
   rule can be different.` The card never says that nothing changed.
-- A change of only documents or tests, and a change in an App whose requests the
-  map does not follow, have no such part.
+- A change of only documents or tests, and a change in an App whose addresses have
+  no way on the map yet (Rails, Next.js, Go), have no such part, also not while
+  the card waits.
+- **(D968) Work that is not committed**: the page shows the code of its start. An
+  agent can work while the page is open, so the card says from which moment the
+  code is: `This is the code of 14:32, when the map was made.`
 
 ## In the picture of an address
 
@@ -99,9 +103,15 @@ has none, and `save()` gives none: it can also change a table that exists.
   new indentation is a change.
 - **(D963)** The server makes the map of the commit and the one before it when a
   person selects the change. It keeps the answers, and the ways of 12 points.
+- **(D968)** The server reads the code of the working folder one time, directly
+  after it made the map of now, and never again. So a file that changes later
+  cannot mix with the lines of the older map. A new start of `ikarita open` shows
+  the new code. This read takes 0.1 to 0.8 s, and the first picture does not wait
+  for it.
 
 **The time** of `GET /differs`, on a laptop with other work, on 2026-12-26. The
-rest of the card shows before it, and the second time it is there at once.
+card says `The map compares the addresses …` in this time and shows its other
+parts. The second time, the answer is there at once.
 
 | Repository | Addresses | The middle | The bytes |
 | --- | --- | --- | --- |
@@ -122,15 +132,17 @@ The words of an author go in as text, never as HTML.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/differs.js` and `/differs.css` | 16 157 | 18 000 |
-| `/why.js` and `/why.css` | 19 972 | 20 000 |
-| the style and the script of the local page | 211 440 | 211 500 |
+| `/differs.js` and `/differs.css` | 16 599 | 18 000 |
+| `/why.js` and `/why.css` | 20 173 | 21 000 |
+| the style and the script of the local page | 215 252 | 216 000 (D941) |
 
 # The limits
 
 - The map does not see a rule: an address that now asks for another condition is
   in "Changed, same way", or in no list when the changed function is not one
   that the way names.
+- A file that changes in the moment between the map and the read of the code, less
+  than a second at the start, can still mix the two.
 - A layer around the code of an address (a sign-in, a limit) is not on its way.
 - The comparison has the limits of the way of an address: 35a and
   [35b](/spec/35b-follow-one-address-rust.md) name them.
@@ -141,10 +153,14 @@ The words of an author go in as text, never as HTML.
   moved, a changed rule, a parameter with another name), `crates/model/src/sql/`
   (the place after a drop, a rename and two places; the words),
   `crates/reader-rust` and `crates/reader-php` (the migrations of each
-  framework), `src/serve/tests.rs` (the key, a commit that is not there).
+  framework), `src/serve/tests.rs` (the key, a commit that is not there),
+  `tests/commands/served.rs` (nothing in the served page, in `open --out`, in
+  `open` with no terminal and in `--json`; a change after the start),
+  `tests/share/share_tables.rs` (nothing in a share).
 - **The browser** (`differs.spec.js`; Chromium, Firefox and WebKit): each list,
   the card before the answer, a change that the reader passes, the signs on the
-  picture, the position, the card of a table and a hostile comment.
+  picture, the position, the card of a table, a hostile comment and work that is
+  not committed. `why-check.spec.js`: Rails and Next.js have no such part.
 
 # Out of scope
 

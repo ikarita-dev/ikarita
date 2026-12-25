@@ -35,7 +35,7 @@ None.
 - [module `ikarita::compare`](compare.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:16`](../../../../src/commands/check.rs#L16)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 2 relations of parts inside · [`src/commands/check_descriptions.rs:13`](../../../../src/commands/check_descriptions.rs#L13)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 15 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
 - [module `ikarita::history`](history.md) · approximate · 11 relations of parts inside · [`src/commands/describe.rs:14`](../../../../src/commands/describe.rs#L14)
 - [module `ikarita::json_edits`](json_edits.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:16`](../../../../src/commands/now.rs#L16)

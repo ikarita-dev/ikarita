@@ -30,6 +30,7 @@ mod share {
     pub mod share_errors;
     pub mod share_link;
     pub mod share_names;
+    pub mod share_tables;
     pub mod tool;
     pub mod unshare;
 }

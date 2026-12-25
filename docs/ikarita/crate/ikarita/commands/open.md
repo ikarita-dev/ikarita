@@ -30,7 +30,7 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:10`](../../../../../src/commands/open/differs.rs#L10)
 - [crate `ikarita-view`](../../ikarita-view.md) · approximate · path in the code, and 2 relations of parts inside · [`src/commands/open.rs:106`](../../../../../src/commands/open.rs#L106)
 - [module `ikarita::commands::now`](now.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/commands/open.rs:14`](../../../../../src/commands/open.rs#L14)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line, and 3 relations of parts inside · [`src/commands/open.rs:16`](../../../../../src/commands/open.rs#L16)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands/open.rs:16`](../../../../../src/commands/open.rs#L16)
 - [module `ikarita::history`](../history.md) · approximate · 5 relations of parts inside · [`src/commands/open.rs:17`](../../../../../src/commands/open.rs#L17)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands/open.rs:18`](../../../../../src/commands/open.rs#L18)
 - [module `ikarita::output`](../output.md) · approximate · 1 relation of a part inside · [`src/commands/open/result.rs:10`](../../../../../src/commands/open/result.rs#L10)
@@ -58,7 +58,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 18 related parts outside and 34 relations.
+This part has 6 parts inside, 18 related parts outside and 33 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,5 +73,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita::commands::open::browser`](open/browser.md) · The browser (10c, "The browser"): `open` on macOS, `xdg-open` on Linux, with the absolute path of the page and no `#`. · uses 2, used by 1
-- [module `ikarita::commands::open::differs`](open/differs.md) · What each address does now that it did not do before, for one change of the page of the local server (36b): made when the person selects the change, and kept while the server runs. · uses 5, used by 1
+- [module `ikarita::commands::open::differs`](open/differs.md) · What each address does now that it did not do before, for one change of the page of the local server (36b): made when the person selects the change, and kept while the server runs. · uses 4, used by 1
 - [module `ikarita::commands::open::reasons`](open/reasons.md) · Gives the page of the local server the reasons of the changes: the commits since the compared point with the words of their messages, and the files that are not committed. · uses 4, used by 1

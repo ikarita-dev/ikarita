@@ -16,7 +16,8 @@ const LEND = '    change(&state.db, Change::Lend { member, book }).await?;\n';
 const WORDS = '-- What a member must read. <img src=x onerror="window.__hacked = 1">\n';
 
 // The page of a small library with one commit for each kind of difference.
-async function shelf(page, run) {
+// `after` changes files that no commit has.
+async function shelf(page, run, after) {
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'differs-')));
   const repo = ScratchRepo.ofExample(scratch, 'desk', 'rust-request-library', 'desk');
   const change = (file, from, to) => {
@@ -42,6 +43,7 @@ async function shelf(page, run) {
   ids.words = commit('Words for the code');
   change('src/admin.rs', '"/visits"', '"/visitors"');
   ids.route = commit('Visitors, not visits');
+  if (after) after(change);
   const server = await serve(repo, ['open', '--since', 'HEAD~5']);
   const problems = await watch(page);
   await page.goto('about:blank');
@@ -89,6 +91,17 @@ test('the card of a change has one line for each difference, and never says that
     expect(await addresses(page, 'differs-new')).toEqual(['GET /admin/visitors']);
     await expect(card(page)).not.toContainText(/\bgone\b/);
   });
+});
+
+test('work that is not committed says from which moment its code is', async ({ page }) => {
+  await shelf(page, async ({ server }) => {
+    await page.goto(at(server, 'now'));
+    await expect(card(page).locator('.differs-line')).toHaveText('+It can now write notices.');
+    await expect(card(page).locator('.differs .route-hint')).toHaveText(/^This is the code of \d\d?[:.]\d\d( [AP]M)?, when the map was made\.$/);
+    await card(page).locator('.differs .route').click();
+    await expect(card(page).locator('.differs-line')).toHaveText('+It can now write notices.');
+    await expect(page.locator('#map .differs-row').first()).toBeVisible();
+  }, (change) => change('src/loans/mod.rs', LEND, LEND + LENT));
 });
 
 test('the rest of the card shows before the answer, and a change that the reader passes is not asked', async ({ page }) => {

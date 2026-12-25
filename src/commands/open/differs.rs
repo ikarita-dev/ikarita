@@ -4,14 +4,13 @@
 
 use std::collections::HashMap;
 use std::path::Path;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use ikarita_core::{AddressChange, Addresses, Differs, Used, WayUse, differs};
 use ikarita_model::{StableName, TableMade};
 use serde_json::{Value, json};
 
 use crate::commands::now::Now;
-use crate::errors::ErrorMessage;
 use crate::history::addresses_of_map;
 
 /// The name of the work that is not committed, as in the position (D934).
@@ -27,16 +26,30 @@ pub struct Made {
     answers: Mutex<HashMap<String, Value>>,
     /// The newest last. Held while a point is made: one change at a time.
     points: Mutex<Vec<(String, Arc<Addresses>)>>,
+    /// The point of the page: the files of the working folder.
+    here: OnceLock<Option<Arc<Addresses>>>,
+}
+
+impl Made {
+    /// Reads the code of the working folder when the page starts. The map is
+    /// from this moment too: an agent can change a file while the page is
+    /// open, and the lines of the map would then be the ones of other code.
+    pub fn read_now(&self, now: &Now, root: &Path) -> Option<Arc<Addresses>> {
+        let read = || addresses_of_map(&now.map, root).ok().map(Arc::new);
+        self.here.get_or_init(read).clone()
+    }
 }
 
 /// The answer to `GET /differs/<commit>`: `None` for a text that is no commit
 /// of this repository, and for a point that has no map.
 #[must_use]
-pub fn answer(now: &Now, root: &Path, made: &Made, commit: &str) -> Option<Value> {
+pub fn answer(now: &Now, root: &Path, made: &Made, time: i64, commit: &str) -> Option<Value> {
     let is_commit = commit.len() >= 40 && commit.bytes().all(|byte| byte.is_ascii_hexdigit());
     if !is_commit && commit != NOW {
         return None;
     }
+    // Not later than the first question: the files can change after it.
+    made.read_now(now, root);
     let mut points = made.points.lock().unwrap_or_else(PoisonError::into_inner);
     let kept = |answers: &Mutex<HashMap<String, Value>>| {
         let answers = answers.lock().unwrap_or_else(PoisonError::into_inner);
@@ -54,18 +67,18 @@ pub fn answer(now: &Now, root: &Path, made: &Made, commit: &str) -> Option<Value
         let own = points.iter().find(|(own, _)| own == name);
         own.map(|(_, own)| Arc::clone(own))
     };
-    let point = |name: Option<&str>| -> Result<Arc<Addresses>, ErrorMessage> {
+    let point = |name: Option<&str>| -> Option<Arc<Addresses>> {
         let Some(name) = name else {
-            return Ok(Arc::default());
+            return Some(Arc::default());
         };
         if let Some(own) = old(&points, name) {
-            return Ok(own);
+            return Some(own);
         }
         let is_here = now.commit.as_ref().is_some_and(|own| own.id == name) && !now.uncommitted;
         if name == NOW || is_here {
-            addresses_of_map(&now.map, root).map(Arc::new)
+            made.read_now(now, root)
         } else {
-            now.history.addresses(name).map(Arc::new)
+            now.history.addresses(name).ok().map(Arc::new)
         }
     };
     let (first, second) = std::thread::scope(|scope| {
@@ -73,8 +86,12 @@ pub fn answer(now: &Now, root: &Path, made: &Made, commit: &str) -> Option<Value
         let second = point(Some(commit));
         (first.join(), second)
     });
-    let (first, second) = (first.ok()?.ok()?, second.ok()?);
-    let answer = differs_json(&differs(&first, &second));
+    let (first, second) = (first.ok()??, second?);
+    let mut answer = differs_json(&differs(&first, &second));
+    if commit == NOW {
+        // The card says from which moment the code is.
+        answer["made"] = json!(time);
+    }
     for (name, own) in [(before, first), (Some(commit.to_owned()), second)] {
         if let Some(name) = name {
             points.retain(|(own, _)| *own != name);

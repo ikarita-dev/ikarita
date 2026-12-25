@@ -79,12 +79,16 @@ pub fn serve_page(
         remake: Box::new(again),
         reasons: Box::new(|| reasons(now)),
         tables: tables_json(&now.map.tables_made),
-        differs: Box::new(|commit| answer(now, &repository.root, &made_differs, commit)),
+        differs: Box::new(|commit| answer(now, &repository.root, &made_differs, made, commit)),
     };
     let repository_name = crate::shown::shown(&now.repository);
-    serve(&listener, &site, || {
-        run.output
-            .result(&served_lines(&repository_name, &address, opened));
+    std::thread::scope(|scope| {
+        // The page does not wait for the code of the functions (36b).
+        scope.spawn(|| made_differs.read_now(now, &repository.root));
+        serve(&listener, &site, || {
+            run.output
+                .result(&served_lines(&repository_name, &address, opened));
+        })
     })
 }
 
