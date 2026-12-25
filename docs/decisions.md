@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:55:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -759,6 +759,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D891 | 2026-12-25 | **The card of the App has the field `Paste or type a URL` above its addresses** (12e, 33a), the same field as on the card of the routes. Each other list with more than 30 items has it too, because `and N more` hides an address. Proposed by the lead; the owner has not confirmed it. |
 | D892 | 2026-12-25 | **A box that opens the list of all routes has the green mark `155 URLs ›`** (33a), in the form of `4 inside ›`. The number leaves the fact line, which keeps the rest: `118 under /admins`. A box whose click opens no such list has no mark, in each language: the fact `urls` decides both. The lead accepted it from a picture on 2026-12-25; the owner has not confirmed it. |
 | D893 | 2026-12-25 | **The limit of the style and the script is 204 000 bytes, not 200 000** (12g; it amends D880, inside D857). Three features came together in `0.1.0-alpha.30`: the picture of a request for Rust and for Go (33c, 33e), the addresses to check for them, and the way of an address from each card (D890 to D892), which needs about 1 450 bytes. The code that was there two times went out first. The page has 200 969 bytes in the mode `local`, 190 941 in the mode `file` and 197 584 in the mode `shared`. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
+| D924 | 2026-12-25 | **Only a file that changed counts for the addresses to check of a change** (33a, 33e; it corrects D786). The place of a part can be a file that did not change: the place of a Go package is one of its files, so a change of `db.go` also named the addresses of `tools.sql.go`. The list `Parts` has the sign of each changed file, and the view takes only these files. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

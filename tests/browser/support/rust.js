@@ -10,6 +10,8 @@
 //   second file `pages.rs`, and a second app with the same root folder.
 // - `board`: the app that holds its scripts in the program and sends e-mails.
 // - `stock`: the Go module with an app for each of the five libraries.
+// - `stored`: the same module after a change of one file of a package; the
+//   map has another file of it as the place of the package.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -49,6 +51,10 @@ function rustPages(scratch, out) {
   check.run(['open', '--out', pages.check, '--since', 'HEAD~1']);
   board.run(['open', '--out', pages.board]);
   stock.run(['open', '--out', pages.stock]);
+  fs.appendFileSync(path.join(stock.root, 'internal/store/db.go'), '\nconst more = 1\n');
+  stock.commitAll();
+  pages.stored = out(scratch, 'stored.html');
+  stock.run(['open', '--out', pages.stored, '--since', 'HEAD~1']);
   return pages;
 }
 
