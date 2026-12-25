@@ -59,6 +59,15 @@ fn what_a_statement_reads_and_writes() {
 fn a_name_that_is_not_fixed_makes_the_text_open() {
     let found = tables("SELECT * FROM … WHERE id = 1");
     assert!(found.open && found.complete && found.named.is_empty());
+    for (text, open) in [
+        ("SELECT 1 FROM books … WHERE id = 1", true),
+        ("SELECT 1 FROM books AS b … LIMIT 1", true),
+        ("SELECT 1 FROM books b JOIN loans … ", true),
+        ("SELECT 1 FROM books WHERE … ORDER BY …", false),
+        ("SELECT … FROM books b", false),
+    ] {
+        assert_eq!(tables(text).open, open, "{text}");
+    }
 }
 
 #[test]

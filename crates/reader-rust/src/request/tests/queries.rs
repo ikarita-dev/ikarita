@@ -138,3 +138,13 @@ fn a_constant_of_a_trait_has_the_text_of_each_type() {
         );
     }
 }
+
+#[test]
+fn a_part_of_a_text_that_the_code_chooses_names_its_tables() {
+    let code = "const S: &str = \"CREATE TABLE loans (id);\"; async fn h(new: bool) {\n let sql = format!(\"SELECT 1 FROM books {} WHERE 1\", if new { \"JOIN loans ON 1\" } else { \"\" }); sqlx::query(&sql); }";
+    let text = format!("{START}{code}");
+    let (_, request) = facts_with(&["axum", "sqlx"], &[("src/lib.rs", &text)]);
+    let tables = request.tables.iter().map(|own| own.table.as_str());
+    assert_eq!(tables.collect::<Vec<_>>(), ["books", "loans"]);
+    assert_eq!(open("sqlx", code), [5]);
+}

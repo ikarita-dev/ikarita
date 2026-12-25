@@ -252,13 +252,18 @@ impl Body<'_, '_> {
         let text = args.as_deref().and_then(|args| macro_text(mac, args));
         let text = text.filter(sql);
         let text = text.and_then(|text| self.step(Step::Text(text, macro_line(mac))));
-        // The parts of a text that is SQL are not a text of their own.
-        self.quiet = self.quiet || text.is_some();
+        // The parts of a text that is SQL are not a text of their own, but
+        // one that the code chooses (`if new { "JOIN loans" } else { "" }`)
+        // is not in the text.
+        let inside = |arg: &Expr| text.is_some() && text_of(arg, true).is_some();
         let mut values = Vec::new();
         match args {
             Some(args) => {
                 for arg in &args {
+                    let quiet = self.quiet;
+                    self.quiet = quiet || inside(arg);
                     values.push(self.value(arg));
+                    self.quiet = quiet;
                 }
             }
             None => {
