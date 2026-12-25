@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:07:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:04:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -202,6 +202,14 @@ The 72 pairs that are gone in once-campfire were all read. 60 are HTML partials 
 their helpers and scripts, on a JSON page. 8 are the page `show.html` of an `update`
 that never shows it. 4 are JSON partials of a `create` with `formats: :html`. Two of
 the 72 can be right: the class of an emoji, when a message has one.
+
+## The time
+
+The release build on mastodon (`ikarita open`, three runs each in turn on one
+computer, on 2026-12-26): 0.1.0-alpha.32 takes 1.09 to 1.30 s, this code 1.54 to 1.64 s.
+The middle values are 1.20 s and 1.61 s: a third more. The most memory goes from 127
+to 165 MB. In the speed test, Ruby has 1.35 of its usual share (at most 1.5) and grows
+3.35 times for 4 times the files.
 
 # Proposed: the approximate addresses in one closed row
 
