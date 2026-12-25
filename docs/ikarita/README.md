@@ -59,7 +59,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/hook/events.rs:144`](../../src/hook/events.rs#L144)
   - [`src/hook/replace.rs:36`](../../src/hook/replace.rs#L36)
   - [`src/merge_driver.rs:33`](../../src/merge_driver.rs#L33)
-  - [`src/serve/describe.rs:46`](../../src/serve/describe.rs#L46)
+  - [`src/serve/describe.rs:47`](../../src/serve/describe.rs#L47)
   - [`src/settings.rs:39`](../../src/settings.rs#L39)
   - [`src/setup.rs:54`](../../src/setup.rs#L54)
   - [`src/setup/ci_job.rs:110`](../../src/setup/ci_job.rs#L110)
