@@ -18,7 +18,7 @@ mod env;
 mod gemfile;
 mod model;
 mod reads;
-mod repair;
+pub(crate) mod repair;
 mod settings;
 mod shown;
 mod walk;
@@ -145,7 +145,10 @@ impl RbParser {
     /// The tree, with the text that it is of.
     fn tree<'s>(&mut self, source: &'s str) -> Option<(Tree, Cow<'s, str>)> {
         let (tree, text) = repair::parse(&mut self.parser, source)?;
-        Some((tree, text.map_or(Cow::Borrowed(source), Cow::Owned)))
+        Some((
+            tree,
+            text.map_or(Cow::Borrowed(source), |own| Cow::Owned(own.text)),
+        ))
     }
 
     /// The facts of a code file.

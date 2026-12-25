@@ -4,7 +4,7 @@ title: "ikarita spec 27d — the Ruby reader: examples, tests, data, order of wo
 description: "The made-up example repositories of release A of the Ruby reader (a Rails app, a plain gem, a Rails engine in the same repository, a Sinatra app, loose scripts and a Homebrew formula, a Go command line beside a Rails app, descriptions, constants, errors, services), the tests of the same kinds as the other readers, the change of the map data and of the committed map, the order of work, the size and the speed goal. The fourth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:29:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:03+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -166,6 +166,11 @@ module opened in three files (no line to it); `HTTPClient` against
 constant of a gem of outside; a constant that only an ancestor gives (no
 line; the general entry); two Rails apps with a `User` each (no line
 between them).
+
+**ruby-new-forms.** A small Rails app with the two forms of D893: a
+controller whose methods have one line and call with no parentheses, and a
+helper that gives on a block with no name and then calls Sentry. No file is
+read in part.
 
 **ruby-read-in-part.** A file with a syntax error after a reference; a
 file that is not UTF-8; a Gemfile with an error after two `gem` lines; an

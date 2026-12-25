@@ -1,5 +1,5 @@
 //! Two forms of valid Ruby that the grammar refuses (27a, "A file with an
-//! error"; D890). Without them the reader would lose the code after them.
+//! error"; D893). Without them the reader would lose the code after them.
 //! Only a file with an error comes here, and each token keeps its line and
 //! its column.
 //!
@@ -20,23 +20,48 @@ const AFTER: [&str; 11] = [
     "end", "rescue", "ensure", "else", "elsif", "when", "in", "then", "do", "and", "or",
 ];
 
+/// The text in the forms that the grammar knows.
+pub(crate) struct Repaired {
+    pub text: String,
+    /// The places of the added `)` in the text.
+    added: Vec<usize>,
+}
+
+impl Repaired {
+    /// The place in the source of a place in the text.
+    pub(crate) fn in_source(&self, at: usize) -> usize {
+        at - self.added.iter().filter(|added| **added < at).count()
+    }
+
+    fn close(&mut self, at: usize) {
+        self.text.insert(at, ')');
+        for added in self.added.iter_mut().filter(|added| **added >= at) {
+            *added += 1;
+        }
+        self.added.push(at);
+    }
+}
+
 /// A tree of the source, or of the source in the forms that the grammar
 /// knows when that one parses more of the file.
-pub(super) fn parse(parser: &mut Parser, source: &str) -> Option<(Tree, Option<String>)> {
+pub(crate) fn parse(parser: &mut Parser, source: &str) -> Option<(Tree, Option<Repaired>)> {
     let tree = parser.parse(source, None)?;
     let Some(before) = first_error(&tree) else {
         return Some((tree, None));
     };
-    let mut text = source.to_owned();
-    blocks(&tree, &mut text);
-    let blank = parser.parse(&text, None)?;
-    methods(parser, &blank, &mut text);
-    if text == source {
+    let mut own = Repaired {
+        text: source.to_owned(),
+        added: Vec::new(),
+    };
+    blocks(&tree, &mut own.text);
+    let blank = parser.parse(&own.text, None)?;
+    methods(parser, &blank, &mut own);
+    if own.text == source {
         return Some((tree, None));
     }
-    let again = parser.parse(&text, None)?;
+    let again = parser.parse(&own.text, None)?;
     if first_error(&again).is_none_or(|after| after > before) {
-        Some((again, Some(text)))
+        Some((again, Some(own)))
     } else {
         Some((tree, None))
     }
@@ -89,19 +114,20 @@ fn is_name(c: char) -> bool {
 
 /// Gives the parentheses to the call in the body of a method of one line.
 /// The last one first, so that the places before it stay.
-fn methods(parser: &mut Parser, tree: &Tree, text: &mut String) {
+fn methods(parser: &mut Parser, tree: &Tree, own: &mut Repaired) {
+    let text = &own.text;
     let starts: Vec<usize> = text
         .match_indices("def ")
         .map(|(at, _)| at)
         .filter(|&at| !text[..at].ends_with(is_name) && is_code(tree, at))
         .collect();
     for at in starts.into_iter().rev() {
-        let Some(body) = body_of(&text[at + 4..]).map(|skip| at + 4 + skip) else {
+        let Some(body) = body_of(&own.text[at + 4..]).map(|skip| at + 4 + skip) else {
             continue;
         };
-        if let Some((open, close)) = bare_call(parser, &text[body..]) {
-            text.insert(body + close, ')');
-            text.replace_range(body + open..=body + open, "(");
+        if let Some((open, close)) = bare_call(parser, &own.text[body..]) {
+            own.close(body + close);
+            own.text.replace_range(body + open..=body + open, "(");
         }
     }
 }
