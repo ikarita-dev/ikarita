@@ -52,11 +52,15 @@ pub(crate) enum Root {
 pub(crate) struct Link {
     pub name: String,
     /// The associations that it loads.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub words: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub argument: Option<Box<Chain>>,
     /// What the code around a `save` says of the record.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new: Option<bool>,
     /// True for `save(validate: false)`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub unchecked: bool,
 }
 
@@ -75,6 +79,7 @@ impl Link {
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub(crate) struct Chain {
     pub root: Root,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub links: Vec<Link>,
 }
 

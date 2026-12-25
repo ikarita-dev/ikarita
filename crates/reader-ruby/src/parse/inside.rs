@@ -21,13 +21,18 @@ pub(crate) struct Member {
     pub nesting: u32,
     pub first: u32,
     pub last: u32,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub params: Vec<String>,
     /// What a name holds: `@repair`, `repair`, and a parameter of a block.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub sets: Vec<(String, Chain)>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub chains: Vec<Chain>,
     /// The value that the method gives.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub result: Option<Chain>,
     /// True for a scope of a model: it gives many records.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub scope: bool,
 }
 
