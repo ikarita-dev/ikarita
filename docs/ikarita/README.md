@@ -68,7 +68,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`xtask/src/exceptions.rs:30`](../../xtask/src/exceptions.rs#L30)
   - [`xtask/src/files.rs:54`](../../xtask/src/files.rs#L54)
   - [`xtask/src/readme.rs:81`](../../xtask/src/readme.rs#L81)
-  - [`xtask/src/site.rs:89`](../../xtask/src/site.rs#L89)
+  - [`xtask/src/site.rs:94`](../../xtask/src/site.rs#L94)
   - [`xtask/src/view.rs:100`](../../xtask/src/view.rs#L100)
 - entry points of frameworks with no pattern
 - environment variables with a name that is not a fixed text

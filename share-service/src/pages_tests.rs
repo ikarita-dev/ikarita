@@ -17,6 +17,7 @@ pub fn site() -> Fake {
         ("guide/start.html", "start page"),
         ("guide/commands.html", "commands page"),
         ("example.html", "example page"),
+        ("example-rails.html", "rails page"),
         ("fonts/dm-sans.woff2", "font"),
         ("robots.txt", "robots"),
         ("install.sh", "install script"),

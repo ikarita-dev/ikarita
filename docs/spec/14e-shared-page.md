@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T13:02:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:05:00+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -149,11 +149,11 @@ The other answers have this policy with these differences only (D180):
 | --- | --- | --- |
 | a page of the site, an error page, `/site/<path>`, `/robots.txt` | `font-src 'self'` is added; `connect-src` is left out | the two fonts of the site; the site has no `fetch` |
 | `/` | as a page of the site, and `frame-src 'self'` | the live map in a frame |
-| `/example` | `frame-ancestors 'self'` in place of `'none'`; `connect-src` is left out | only a page of the same origin can show the live map in a frame |
+| `/example`, `/example/rails` | `frame-ancestors 'self'` in place of `'none'`; `connect-src` is left out | only a page of the same origin can show the live map in a frame |
 
 A shared map keeps `frame-ancestors 'none'`: no page, also of the same
-origin, can show it in a frame. `/example` holds only the made-up
-repository `example-shop`. The frame needs no other header: both pages
+origin, can show it in a frame. `/example` and `/example/rails` hold only the made-up
+bike workshop of the examples. The frame needs no other header: both pages
 have `Cross-Origin-Embedder-Policy: require-corp` and
 `Cross-Origin-Resource-Policy: same-origin`.
 
@@ -212,11 +212,12 @@ the `Copy` buttons, which show only with the script.
 
 | Address | Page |
 | --- | --- |
-| `/` | the home page: what ikarita is, the live map with four questions as tabs, the sharing of a map, the install, what is on the map, and what is not on the map yet |
+| `/` | the home page: what ikarita is, the live map of an example app with four questions as tabs, the sharing of a map, the install, what is on the map, and what is not on the map yet |
 | `/privacy` | that the service cannot read a shared map, what Cloudflare records, how long a link lives, how to report a shared map, the licence |
 | `/guide/` | the guide, page 1 `Start`; `/guide` goes there with `301` |
 | `/guide/<page>` | `read-the-map`, `see-a-change`, `keep-it-current`, `share-with-your-team`, `use-it-with-your-agent`, `commands` |
-| `/example` | the live map: the view of this version with the snapshot of `example-shop` in its data block, in the mode `file` |
+| `/example` | the live map: the view of this version with the snapshot of the bike workshop in Next.js (`js-next-workshop`) in its data block, in the mode `file` |
+| `/example/rails` | the same app in Rails (`ruby-rails-workshop`) (D925) |
 | `/robots.txt` | no search engine reads `/s/`, `/api/` and `/example`; it names the sitemap |
 | `/sitemap.xml` | the home page, the privacy page and the pages of the guide (30b, D696) |
 | `/setup.md` | the runbook that a coding agent follows, as markdown (30b, D692) |
@@ -226,18 +227,28 @@ the `Copy` buttons, which show only with the script.
 | each other address | the page `no-page`, with `404` |
 
 - **The live map** is a page of a map: it has the look and the script of
-  the view, from `/v/<v>/`. The home page shows it in a frame. The data
+  the view, from `/v/<v>/`. The home page shows it in a frame, as a bare map
+  ([12b](/spec/12b-page-map.md), "A bare map"; D926), so that a person reads
+  the words of the boxes with no zoom. The data
   block is not a script that runs, so the content policy needs no hash for
   it. In a frame the map follows D169 and D170. In a window of 860 px or
   less, the home page shows a picture of each view in place of the frame,
-  because a page of a map has a minimum width (D107).
+  because a page of a map has a minimum width (D107), and loads no live map.
+- **The same app in Next.js and in Rails** (D925). Next.js shows first, with
+  no choice. A small switch at the right of the sentence of the tab, `The same
+  app in`, shows the other one in the same tab: two radio buttons in a group,
+  so the arrow keys and a screen reader work. The page loads one live map at a
+  time, and the change of the app makes no step in the history. The commit
+  that `What changed?` shows adds the payments with Stripe in the two apps.
+- With no script, the picture of the first tab in Next.js shows, with no
+  switch and no frame.
 - A tab first fits the live map (its button `Fit`), then sets the
   position. A selected part can move the picture and end the automatic fit
   (D171); so each tab shows what a new load of its position shows, and the
   change view always shows the removed part.
 - The live map starts on the ink ground with its tree hidden. The view
   reads both from `localStorage`, which the shared maps of the same origin
-  also read. So `site.js` sets the two keys before the frame is read, and
+  also read. So `site.js` sets the two keys before it gives the frame its address, and
   gives back the values of the visitor when the frame has loaded.
 - **The error pages** `not-found`, `stopped` and `service-error` have the
   heading `The map cannot be opened`, the message of "The messages", and
@@ -261,18 +272,18 @@ the `Copy` buttons, which show only with the script.
 - **The hero of the home page** (D240) has the title `Understand any
   codebase at a glance.` (the one `<h1>`). Under it, the subtitle `The map
   of your code` is a paragraph, not a heading: smaller, in the accent
-  colour. The lede names the languages that ikarita reads (D246):
-  `ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws
-  a map of its parts. Git hooks and CI keep it current.` (Ruby since
-  `0.1.0-alpha.13`.) The description of the
-  page has the same text. The line of the platforms follows, then the line for
-  an agent and the buttons `What it will do` and `Do it yourself` (30b, D690). At 1440 x 900, the buttons and the commands are
-  in the first screen. The `og:image:alt` of each page names the title.
+  colour. The lede says what the visitor gets, and one quiet line below it
+  names the languages that ikarita reads (D246, D927). The owner has not chosen
+  these two texts yet. At the right are the line for an agent, the buttons
+  `What it will do` and `Do it yourself` (30b, D690), and the line of the
+  platforms. There is no window with commands: Install, Share and the guide
+  have them. So the tabs and the start of the map are in the first screen, at
+  1440 x 900 and on a phone. The `og:image:alt` of each page names the title.
 - **What ikarita needs** (D247) is under the platforms at Install (`Or do it yourself`), and in
   the page `Start`: git 2.31 or later; `cargo` to read Rust code; `go` to
   read Go code; nothing more for TypeScript and JavaScript.
 - **Where ikarita runs** (D108, D202) is in two places of the home page.
-  Under the main sentence of the hero: `For macOS and Linux. Windows is
+  Under the buttons of the hero: `For macOS and Linux. Windows is
   not supported yet.` At Install, one row with no card: `macOS`,
   `Supported`; `Linux`, `Supported`; `Windows`, `Not yet`, in the quiet
   colour. Each platform has its own icon, drawn for the site, and its
@@ -287,7 +298,7 @@ the `Copy` buttons, which show only with the script.
   when the help changes and the page does not.
 - **The pictures** and the snapshot of the live map come from one script
   (D182): `node tests/browser/pictures/make.js`. It writes
-  `site/example/shop.json` and the files of `site/img/`. The preview of a
+  `site/example/next.json`, `site/example/rails.json` and the files of `site/img/`. The preview of a
   link (`preview.png`, 1200 × 630) is the top of the home page.
   In the guide, a picture of the map is close (768 px wide, the width of
   the text column): it shows at its own size, so the text of a box is at
@@ -299,7 +310,7 @@ the `Copy` buttons, which show only with the script.
   link to its next page; `site.css`, the files of `css/` joined in a fixed
   order; `site.js`; the fonts with their licence texts, the pictures and the
   icon as they are; `install.sh`, `llms.txt`, `setup.md` and `robots.txt`
-  with their tokens replaced; `sitemap.xml`; and `example.html`. Only the tokens
+  with their tokens replaced; `sitemap.xml`; and `example.html` and `example-rails.html`. Only the tokens
   `{{DATE}}` and `{{REPORT}}` stay for the Worker
   ([The share service](/spec/14b-share-service.md)).
 

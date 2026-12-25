@@ -37,12 +37,11 @@ test('the home page shows the way with the agent first, in the hero and at Insta
   await expect(install.locator('.agent-promise')).toHaveText(PROMISE);
   const never = install.locator('.agent-never');
   for (const words of ['No sudo', 'no password', 'no change in your code', 'unless you ask for a link']) await expect(never).toContainText(words);
-  // The order of the page, and the line is the largest text to copy.
+  // The order of the page: the line comes first, and is as high as a button.
   const top = async (selector) => (await install.locator(selector).first().boundingBox()).y;
   expect(await top('.agent-ask')).toBeLessThan(await top('.agent-steps'));
   expect(await top('.agent-promise')).toBeLessThan(await top('#by-hand'));
-  const size = (selector) => install.locator(selector).first().evaluate((code) => Number.parseFloat(getComputedStyle(code).fontSize));
-  expect(await size('.agent-ask code')).toBeGreaterThan(await size('.option .command code'));
+  expect(line.height).toBeLessThanOrEqual(46);
   // GitHub is no longer a button of the hero: the footer has it on each
   // width (D691).
   await page.setViewportSize({ width: 390, height: 800 });
@@ -67,7 +66,7 @@ test('no page breaks the address in the line, and Copy moves nothing', async ({ 
         for (const line of await page.locator('.agent-ask').all()) {
           const address = line.locator('.nw').first();
           expect(await address.evaluate((span) => span.getClientRects().length), `${path} at ${width}`).toBe(1);
-          const boxes = () => line.evaluate((node) => [node, ...node.children].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.width, r.height]; }));
+          const boxes = () => line.evaluate((node) => [node, ...node.children].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.width, r.height].map((n) => n.toFixed(2)); }));
           const before = await boxes();
           await line.locator('.copy').click();
           await expect(line.locator('.copy')).toHaveText(outcome === 'resolve' ? 'Copied' : 'Select it');

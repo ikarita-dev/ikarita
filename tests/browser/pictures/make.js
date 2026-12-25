@@ -8,13 +8,12 @@
 //   node tests/browser/pictures/make.js service   (only step 5)
 //   node tests/browser/pictures/make.js guide     (only step 6)
 //
-// 1. A scratch copy of example-shop, with example-shop-before as the
-//    compared point, gives the snapshot of the live map of the home page:
-//    `open --out --since HEAD~1`, its data block written to
-//    share-service/site/example/shop.json (the name of the tool as
-//    {{NAME}}, as in each file of the code).
+// 1. A scratch copy of each bike workshop (workshops.js) gives the snapshot
+//    of the live map of the home page: `open --out --since HEAD~1`, its data
+//    block written to share-service/site/example/next.json and rails.json
+//    (the name of the tool as {{NAME}}, as in each file of the code).
 // 2. The local share service (`wrangler dev`, as in the browser tests)
-//    serves the site with that map; `share` of the tool sends a real
+//    serves the site with these maps; `share` of the tool sends a real
 //    share to it, so the picture of a shared page is a real one. No share
 //    goes to another service.
 // 3. Chromium takes the pictures from the live map, the shared page and
@@ -36,6 +35,8 @@ const { chromium } = require('@playwright/test');
 const { NAME, BINARY, ROOT, ScratchRepo } = require('../support/repo');
 const { startService, stop } = require('../support/service');
 const { guidePictures } = require('./guide');
+const { homePictures } = require('./home');
+const { APPS, workshop } = require('./workshops');
 
 const SITE = path.join(ROOT, 'share-service', 'site');
 const IMG = path.join(SITE, 'img');
@@ -43,6 +44,9 @@ const IMG = path.join(SITE, 'img');
 // text column, so that the page shows it at its own size and the text of
 // a box (11 px at 100 %) can be read.
 const CLOSE = 768;
+// The folder of the services of the workshop in Next.js: the part that the
+// guide and the shared page select.
+const SERVICES = APPS.next.services;
 const DATA_START = `<script type="application/json" id="${NAME}-data">`;
 
 // The snapshot in the data block of a page of `open --out`.
@@ -71,11 +75,13 @@ async function webp(browser, png, quality) {
   return Buffer.from(data.slice(data.indexOf(',') + 1), 'base64');
 }
 
-async function save(browser, name, png, quality = 0.82) {
+async function save(browser, name, png) {
   const file = path.join(IMG, name);
-  const bytes = name.endsWith('.png') ? png : await webp(browser, png, quality);
+  const bytes = name.endsWith('.png') ? png : await webp(browser, png, 0.82);
   fs.writeFileSync(file, bytes);
-  console.log(`${path.relative(ROOT, file)}: ${bytes.length} bytes`);
+  // The width and the height for the attributes of the page.
+  const size = [16, 20].map((at) => png.readUInt32BE(at)).join(' x ');
+  console.log(`${path.relative(ROOT, file)}: ${bytes.length} bytes, ${size} device pixels`);
 }
 
 // A page of the service with the map on the dark ground, and its tree
@@ -142,91 +148,76 @@ async function scaleTo(page, percent) {
   }
 }
 
-// A picture of the site never cuts a box under the card (D331: the zoom
-// stays when the card opens, so a narrow window puts boxes under it): the
-// frame and each box end at least 16 px to the left of the open card.
+// Shows the complete picture beside the open card. The card keeps the zoom
+// (D331), so the fit can leave boxes under it: the picture gets smaller, as
+// a person makes it with the wheel, and starts at the left.
 async function besideCard(page, name) {
+  await fitPicture(page);
   const card = await page.locator('section.card').boundingBox();
-  if (!card) return;
-  const ends = await page.locator('#map .box, #map .frame').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().right));
-  const gap = card.x - Math.max(...ends);
+  const sides = () => page.locator('#map .box, #map .frame, #map .line-word').evaluateAll((all) => {
+    const boxes = all.map((e) => e.getBoundingClientRect());
+    return { left: Math.min(...boxes.map((at) => at.left)), right: Math.max(...boxes.map((at) => at.right)) };
+  });
+  const room = card.x - 40;
+  const at = await sides();
+  if (at.right - at.left > room) {
+    const now = Number.parseInt(await page.locator('#percent').innerText(), 10);
+    await scaleTo(page, Math.floor((now * room) / (at.right - at.left)));
+  }
+  await page.mouse.move(600, 400);
+  for (let tries = 0; tries < 12; tries += 1) {
+    const { left, right } = await sides();
+    const off = left - (card.x - (right - left)) / 2;
+    if (Math.abs(off) < 2) break;
+    await page.mouse.wheel(off, 0);
+    await page.waitForTimeout(150);
+  }
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(300);
+  const gap = card.x - (await sides()).right;
   if (gap < 16) throw new Error(`${name}: the map ends ${Math.round(gap)} px from the card, not 16 px or more`);
 }
 
 async function pictures(browser, origin, link) {
-  // Two tabs of the home page on a phone: the live map in a window of the
-  // width of the map (D107), under the bar. The first tab shows the folder
-  // crates/ open, as the live map of the tab (20a).
-  const tab = { width: 1040, height: 640 };
-  for (const [name, position] of [['structure.webp', 'view=structure&open=dir:crates'], ['impact.webp', 'view=impact&sel=crate:shop-store']]) {
-    const page = await mapPage(browser, origin, tab, false);
-    await openMap(page, `${origin}/example#${position}`);
-    // The card keeps the zoom (D331): the whole picture is beside it only at
-    // a smaller one, as a person makes it with the wheel.
-    if (position.includes('sel=')) {
-      await scaleTo(page, 78);
-      await moveTo(page, 'crate:shop-admin', 62, 263);
-    }
-    await besideCard(page, name);
-    await save(browser, name, await underBar(page));
-    await page.context().close();
-  }
+  await homePictures(browser, origin, { mapPage, openMap, scaleTo, save });
 
-  // The change view, close: the lower rows of the picture of crates/, from
-  // shop-store to shop-core, the removed crate and the data stores under
-  // the frame, with each mark. No bar and no cut box.
-  const change = await mapPage(browser, origin, { width: 1440, height: 900 }, false);
-  await openMap(change, `${origin}/example#view=change&open=dir:crates`);
-  await scaleTo(change, 108);
-  await moveTo(change, 'crate:shop-store', 60, 250);
-  const first = await change.locator('#map .box[data-part="crate:shop-store"]').boundingBox();
-  const right = await change.locator('#map .box[data-part="crate:shop-core"]').boundingBox();
-  // The lowest box: the removed crate, or the data stores outside the frame
-  // under it, with their marks.
-  const lows = await Promise.all(['crate:shop-legacy-export', 'd1:shop-production', 'r2:shop-files']
-    .map((name) => change.locator(`#map .box[data-part="${name}"]`).boundingBox()));
-  const last = lows.reduce((low, box) => (box.y + box.height > low.y + low.height ? box : low));
-  if (last.y + last.height + 18 > 900) throw new Error('the data stores do not fit in the picture of the change view');
-  const side = (CLOSE - (right.x + right.width - first.x)) / 2;
-  if (side < 8) throw new Error('shop-core does not fit in the picture of the change view');
+  // The guide, the change view, close: the code that answers, the folders
+  // that it uses, and their marks. No bar and no cut box.
+  const change = await mapPage(browser, origin, { width: 1440, height: 1000 }, false);
+  await openMap(change, `${origin}/example#view=change`);
+  await scaleTo(change, 100);
+  await moveTo(change, 'js-folder:app', 100, 250);
+  const box = (part) => change.locator(`#map .box[data-part="${part}"]`).boundingBox();
+  const [app, lib] = [await box('js-folder:app'), await box(SERVICES)];
+  // The words of the lines before app/ and after lib/ stay out.
+  const x = Math.round(lib.x + lib.width + 17 - CLOSE);
+  if (x > app.x - 8) throw new Error('lib/ does not fit in the picture of the change view');
   await save(browser, 'change.webp', await change.screenshot({ clip: {
-    x: Math.round(first.x - side), y: Math.round(first.y - 34), width: CLOSE, height: Math.round(last.y + last.height + 18 - (first.y - 34)),
+    x, y: Math.round(app.y - 18), width: CLOSE, height: Math.round(app.height + 36),
   } }));
   await change.context().close();
 
-  const cardPage = await mapPage(browser, origin, { width: 1040, height: 700 }, false);
-  await openMap(cardPage, `${origin}/example#sel=crate:shop-core`);
-  await save(browser, 'card.webp', await cardPage.locator('section.card').screenshot());
-  await cardPage.context().close();
-
   // The guide, after `open`: the left part of the page, with the bar, the
-  // tree and the first picture with the folder crates/ closed, at the size
-  // of the window.
+  // tree and the way in of the request.
   const start = await mapPage(browser, origin, { width: 1440, height: 720 }, true);
   await openMap(start, `${origin}/example`);
-  await scaleTo(start, 110);
-  await moveTo(start, 'dir:crates', 280, 175);
+  await scaleTo(start, 82);
+  await moveTo(start, 'js-file:proxy.ts', 280, 190);
   await save(browser, 'start.webp', await start.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 505 } }));
   await start.context().close();
 
   // The guide, for a shared link: the whole shared page, with the line of
-  // a shared page, shop-store selected and its card open, at the fit of
-  // the page. The card keeps the zoom (D331), so the window is 1170 px
-  // wide: the smallest width where the whole picture of crates/ shows
-  // beside the card, with about 25 px on each side of the frame.
-  const part = await mapPage(browser, origin, { width: 1170, height: 720 }, false);
+  // a shared page, lib/ selected and its card open, at the fit of the page.
+  const part = await mapPage(browser, origin, { width: 1240, height: 760 }, false);
   await openMap(part, link);
-  await fitPicture(part);
   await besideCard(part, 'link.webp');
   await save(browser, 'link.webp', await part.screenshot());
   await part.context().close();
 
   // The shared page of the teammate, as the browser opens it: the whole
-  // picture of crates/ at the fit, with the path row, the frame and the
-  // card of shop-store.
+  // picture at the fit, with the card of lib/.
   const shared = await mapPage(browser, origin, { width: 1440, height: 720 }, false);
   await openMap(shared, link);
-  await fitPicture(shared);
   await besideCard(shared, 'shared.webp');
   await save(browser, 'shared.webp', await shared.screenshot());
   await shared.context().close();
@@ -291,16 +282,18 @@ async function main() {
     return;
   }
   try {
-    const shop = ScratchRepo.withComparedPoint(scratch, 'shop', 'example-shop', 'shop');
-    const page = path.join(scratch, 'shop.html');
-    shop.run(['open', '--out', page, '--since', 'HEAD~1']);
-    const snapshot = snapshotOf(page).split(NAME).join('{{NAME}}');
+    const repos = Object.fromEntries(Object.keys(APPS).map((app) => [app, workshop(scratch, app)]));
     fs.mkdirSync(path.join(SITE, 'example'), { recursive: true });
-    fs.writeFileSync(path.join(SITE, 'example', 'shop.json'), `${snapshot}\n`);
-    console.log(`share-service/site/example/shop.json: ${snapshot.length + 1} bytes`);
+    for (const [app, repo] of Object.entries(repos)) {
+      const page = path.join(scratch, `${app}.html`);
+      repo.run(['open', '--out', page, '--since', 'HEAD~1']);
+      const snapshot = snapshotOf(page).split(NAME).join('{{NAME}}');
+      fs.writeFileSync(path.join(SITE, 'example', `${app}.json`), `${snapshot}\n`);
+      console.log(`share-service/site/example/${app}.json: ${snapshot.length + 1} bytes`);
+    }
 
     fs.mkdirSync(path.join(scratch, 'service'));
-    service = await startService(path.join(scratch, 'service'), {}, {}, (origin) => shop.run(['share', 'sel=crate:shop-store', '--service', origin]).stdout);
+    service = await startService(path.join(scratch, 'service'), {}, {}, (origin) => repos.next.run(['share', `sel=${SERVICES}`, '--service', origin]).stdout);
     const printed = service.tool;
     console.log(`\nThe output of share:\n${printed}`);
     const link = printed.split('\n').find((line) => line.startsWith('http'));

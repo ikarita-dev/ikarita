@@ -77,7 +77,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-share-service::api`](ikarita-share-service/api.md) · The API version 1 (14b): `POST /api/v1/shares`, and `GET` and `DELETE` of `/api/v1/shares/<id>`. · uses 6, used by 1
 - [module `ikarita-share-service::pages`](ikarita-share-service/pages.md) · The pages and the files of the service (14b, 14e): `GET /s/<id>`, the files of a view at `/v/<version>/<file>`, and the pages `not-found`, `no-page`, `stopped` and `service-error`. · uses 5, used by 2
-- [module `ikarita-share-service::site`](ikarita-share-service/site.md) · The pages and the files of the site (D180, 14e "The pages of the service"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the live map at `/example`, `/robots.txt`, `/sitemap.xml`, the install script at `/install.sh`, the pages for agents at `/llms.txt` and `/setup.md`, and the files at `/site/<path>`. · uses 3, used by 1
+- [module `ikarita-share-service::site`](ikarita-share-service/site.md) · The pages and the files of the site (D180, 14e "The pages of the service"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the live maps at `/example` and `/example/rails`, `/robots.txt`, `/sitemap.xml`, the install script at `/install.sh`, the pages for agents at `/llms.txt` and `/setup.md`, and the files at `/site/<path>`. · uses 3, used by 1
 
 ### Row 3
 

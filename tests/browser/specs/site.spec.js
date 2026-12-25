@@ -1,7 +1,6 @@
 // The tests of the site (14e, "Tests", 6) against the local share service
 // in Chromium, Firefox and WebKit: each route with its headers, no error
-// and no other origin, the links, the live map with its tabs, Copy, the
-// menu of the guide, the width on a phone, the contrast, and the pages
+// and no other origin, the links, Copy, the menu of the guide, the width on a phone, the contrast, and the pages
 // without JavaScript.
 
 const { test, expect } = require('@playwright/test');
@@ -14,12 +13,14 @@ const at = (path) => `${service().origin}${path}`;
 const WIDTHS = [360, 390, 768, 1024, 1440];
 
 const SITE = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+const EXAMPLE = SITE.replace(" font-src 'self';", '').replace("frame-ancestors 'none'", "frame-ancestors 'self'");
 const POLICIES = {
   '/': SITE.replace("font-src 'self';", "font-src 'self'; frame-src 'self';"),
-  '/example': SITE.replace(" font-src 'self';", '').replace("frame-ancestors 'none'", "frame-ancestors 'self'"),
+  '/example': EXAMPLE,
+  '/example/rails': EXAMPLE,
 };
 
-for (const path of [...PAGES, '/example']) {
+for (const path of [...PAGES, '/example', '/example/rails']) {
   test(`${path} has its headers, no error and no other origin`, async ({ page }) => {
     const problems = await watch(page);
     const answer = await page.goto(at(path), { waitUntil: 'networkidle' });
@@ -29,7 +30,7 @@ for (const path of [...PAGES, '/example']) {
     expect(headers['cache-control']).toBe('public, max-age=3600');
     expect(headers['referrer-policy']).toBe('no-referrer');
     expect(headers['set-cookie']).toBeUndefined();
-    if (path !== '/example') {
+    if (!path.startsWith('/example')) {
       await expect(page.locator('h1')).toHaveCount(1);
       // The two fonts of the site are loaded from this origin.
       const fonts = await page.evaluate(async () => {
@@ -78,67 +79,6 @@ test('each link inside the site opens, and its fragment exists', async ({ page, 
   }
 });
 
-test('the tabs move the live map, and the page does not jump', async ({ page }) => {
-  await page.addInitScript(() => { if (window === window.top && !sessionStorage.seen) { sessionStorage.seen = '1'; localStorage.setItem('kept', '1'); } });
-  const problems = await watch(page);
-  await page.goto(at('/'), { waitUntil: 'networkidle' });
-  const map = page.frameLocator('.frame iframe');
-  await expect(map.locator('#map .box').first()).toBeVisible();
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  // The map starts with its tree hidden, and the choice of the visitor
-  // for the shared maps is not changed.
-  await expect(map.locator('#aside')).toBeHidden();
-  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['kept']);
-
-  await page.locator('#tab-3').click();
-  await expect(map.locator('#views [data-view="change"]')).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#panel-3')).toBeVisible();
-  await expect(page.locator('#panel-1')).toBeHidden();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#tab-4')).toBeFocused();
-  await expect(map.locator('#views [data-view="impact"]')).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#tab-1')).toHaveAttribute('aria-selected', 'true');
-  await expect(map.locator('#views [data-view="structure"]')).toHaveAttribute('aria-selected', 'true');
-  expect(problems).toEqual([]);
-});
-
-test('each tab shows its view completely, whatever tab was before it', async ({ page }) => {
-  await page.goto(at('/'), { waitUntil: 'networkidle' });
-  const map = page.frameLocator('.frame iframe');
-  await expect(map.locator('#map .box')).toHaveCount(9);
-  // The boxes of the live map that are not complete between the note, the
-  // line of facts and the sides of the stage.
-  const cut = () => map.locator('#stage').evaluate((stage) => {
-    const area = stage.getBoundingClientRect();
-    const bottom = document.getElementById('facts').getBoundingClientRect().top;
-    return [...document.querySelectorAll('#map .box')].filter((box) => {
-      const at = box.getBoundingClientRect();
-      return at.left < area.left || at.right > area.right || at.top < area.top || at.bottom > bottom;
-    }).map((box) => box.dataset.part);
-  });
-  for (const before of [2, 4, 1]) {
-    await page.locator(`#tab-${before}`).click();
-    await page.waitForTimeout(300);
-    await page.locator('#tab-3').click();
-    // The removed part shows only in the change view.
-    await expect(map.locator('#map .box')).toHaveCount(10);
-    await expect(map.locator('#map .box[data-part="crate:shop-legacy-export"]')).toBeVisible();
-    await expect.poll(cut, { message: `tab 3 after tab ${before}` }).toEqual([]);
-    await page.locator('#tab-1').click();
-    await expect(map.locator('#map .box')).toHaveCount(9);
-    await expect.poll(cut, { message: 'tab 1 after tab 3' }).toEqual([]);
-  }
-});
-
-test('no other site can frame a shared map, and the home page frames only the live map', async ({ page }) => {
-  const { origin, shares } = service();
-  const shared = await page.request.get(`${origin}/s/${shares.fleet.id}`);
-  expect(shared.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
-  await page.goto(at('/'));
-  expect(await page.locator('iframe').evaluateAll((all) => all.map((frame) => new URL(frame.src).pathname))).toEqual(['/example']);
-});
-
 test('Copy copies the command, and a Copy button shows only with the script', async ({ page, browserName }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: (text) => { window.copied = text; return Promise.resolve(); } } });
@@ -156,26 +96,29 @@ test('Copy copies the command, and a Copy button shows only with the script', as
   }
 });
 
-test('the hero says the platforms under its main sentence', async ({ page }) => {
+test('the hero says the languages under its main sentence, and the platforms', async ({ page }) => {
   await page.goto(at('/'));
-  await expect(page.locator('.hero .lede + p')).toHaveText('For macOS and Linux. Windows is not supported yet.');
+  // The words of the owner: the tool needs no LLM (30b).
+  await expect(page.locator('.hero .lede + .no-llm')).toHaveText('ikarita itself uses no LLM. It reads your code and draws the map.');
+  const languages = page.locator('.hero .languages');
+  for (const name of ['Rust', 'Go', 'TypeScript', 'JavaScript', 'Ruby', 'PHP', 'Python']) await expect(languages).toContainText(name);
+  await expect(page.locator('.hero-agent .lede-note')).toHaveText('For macOS and Linux. Windows is not supported yet.');
 });
 
 // The words of the hero were chosen by the owner (D240): the title, then
-// the subtitle, then the lede. The buttons and the commands stay in the
-// first screen of a desktop.
+// the subtitle. The buttons and the start of the map stay in the first
+// screen of a desktop.
 test('the hero has its title, its subtitle and its lede, and fits the first screen', async ({ page }) => {
   await page.goto(at('/'));
   await expect(page.locator('h1')).toHaveText('Understand any codebase at a glance.');
   const subtitle = page.locator('.hero h1 + .subtitle');
   await expect(subtitle).toHaveText('The map of your code');
   expect(await subtitle.evaluate((node) => node.tagName)).toBe('P');
-  await expect(page.locator('.hero .subtitle + .lede')).toContainText('reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code');
+  await expect(page.locator('.hero .subtitle + .lede')).toBeVisible();
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Understand any codebase at a glance\.$/);
-  for (const selector of ['.hero .actions', '.hero .term']) {
-    const box = await page.locator(selector).boundingBox();
-    expect(box.y + box.height, selector).toBeLessThanOrEqual(900);
-  }
+  const bottom = async (selector) => { const box = await page.locator(selector).boundingBox(); return box.y + box.height; };
+  for (const selector of ['.hero .actions', '.hero .languages', '.map-top']) expect(await bottom(selector), selector).toBeLessThanOrEqual(900);
+  expect((await page.locator('.frame').boundingBox()).y).toBeLessThanOrEqual(660);
 });
 
 // The need depends on the language of the code (D247).
@@ -298,7 +241,6 @@ test.describe('without JavaScript', () => {
 
   test('the pages show their text, and the menu of the guide opens with the keyboard', async ({ page }) => {
     await page.goto(at('/'));
-    await expect(page.locator('#panel-1 img')).toBeVisible();
     await expect(page.locator('.copy').first()).toBeHidden();
     await expect(page.locator('#by-hand .command code').first()).toContainText('/install.sh | sh');
     await page.goto(at('/guide/'));

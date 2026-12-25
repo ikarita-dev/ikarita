@@ -29,7 +29,6 @@
 <h3 id="agent-list">The list looks like this</h3>
 <pre class="g-out"><code>ALREADY HERE
   git 2.50.1
-  cargo and go, for the code of shop
 
 I INSTALL WHEN YOU SAY YES
   {{NAME}} {{VERSION}}, in ~/.local/bin
@@ -40,11 +39,12 @@ I CHANGE
   ~/.zshrc: one line, to add it to your PATH
 
 THEN I OPEN THE MAP
-  of shop (Rust and Go), in your browser
+  of bike-workshop (TypeScript),
+  in your browser
 
 I DO NOT
   use sudo or ask for a password
-  change a file or make a commit in shop
+  change a file or make a commit
   send the map, unless you ask for a link
 
 Say yes to start, or say what to leave out.</code></pre>
@@ -84,17 +84,18 @@ Say yes to start, or say what to leave out.</code></pre>
 <h3 id="map"><a href="#map">Make the first map</a></h3>
 <p>Go to the folder of a git repository, and run:</p>
 <div class="command"><code>{{NAME}} map</code><button type="button" class="copy" data-copy="{{NAME}} map" hidden>Copy</button></div>
-<p class="g-see">You see, for the example repository (the list of new pages is shortened):</p>
+<p class="g-see">You see, for the example app, a bike workshop (the list of new pages is shortened):</p>
 <pre class="g-out"><code>{{NAME}}: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.
 {{NAME}}: set the merge driver "{{NAME}}" in the git setting of this clone.
 {{NAME}}: wrote .github/workflows/{{NAME}}.yml; CI checks the map at each push and pull request.
 {{NAME}}: wrote the block of {{NAME}} in AGENTS.md: the rules for agents.
+new       docs/{{NAME}}/.gitattributes
 new       docs/{{NAME}}/README.md
-new       docs/{{NAME}}/crate/shop-admin.md
+new       docs/{{NAME}}/data-store/database-postgresql.md
 …
-Wrote the map in docs/{{NAME}}/: 33 new, 0 changed, 0 deleted, 0 unchanged.
-5 of 29 parts have no description. Write one with: {{NAME}} describe &lt;part&gt; "&lt;what it does&gt;"
+Wrote the map in docs/{{NAME}}/: 55 new, 0 changed, 0 deleted, 0 unchanged.
 Commit docs/{{NAME}}/, .github/workflows/{{NAME}}.yml and AGENTS.md with the code.</code></pre>
+<p>When parts have no description, one more line says how many, and how to write one.</p>
 <p>The first map does five things:</p>
 <ul class="g-list">
 <li><code>docs/{{NAME}}/</code>: one page for each part of the code.</li>
@@ -114,8 +115,8 @@ Commit docs/{{NAME}}/, .github/workflows/{{NAME}}.yml and AGENTS.md with the cod
 <h3 id="open"><a href="#open">Open it</a></h3>
 <p>Open the interactive map in the browser. It is one page on your computer. It uses no network until you click <code>Share</code>.</p>
 <div class="command"><code>{{NAME}} open</code><button type="button" class="copy" data-copy="{{NAME}} open" hidden>Copy</button></div>
-<p class="g-see">You see <code>Opened the map of shop in the browser.</code> and the map. This is the left part of the page:</p>
-<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of example-shop: the bar, the list with the folders and files of the repository, and the first picture: the frame shop · 4 parts with the folder crates/ closed as one box with 6 inside, a Go module and two data stores."></figure>
+<p class="g-see">You see “Opened the map of bike-workshop in the browser.” and the map. This is the left part of the page:</p>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of a bike workshop in Next.js: the bar, the list with the folders and files of the repository, and the start of the picture: proxy.ts, which runs before the routes, and the folder app/ with a row for each page."></figure>
 </section>
 </section>
 {{GUIDE_NEXT}}

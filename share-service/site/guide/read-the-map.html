@@ -20,7 +20,7 @@
 <ul class="g-list">
 <li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript, Ruby, PHP or Python, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
 <li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. {{NAME}} never writes a description itself: with none, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
-<li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Only the first picture of a <a href="#php">Laravel or a CakePHP app</a> goes from the left to the right.</li>
+<li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Only the first picture of a Laravel, CakePHP, Rails or Next.js app goes from the left to the right: it follows a request, from the place where it comes in to the code that answers, the data and the services. The map on the <a href="/#map">home page</a> is an example.</li>
 </ul>
 <p><code>Legend</code>, at the bottom, explains each sign of the view.</p>
 </section>
@@ -29,7 +29,7 @@
 <ul class="g-list">
 <li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it. These words are green on the dark ground.</li>
 <li>When a part has only one folder inside, the click goes through it, to the first folder with more to see.</li>
-<li>The boxes at the top of each picture show where you are, for example <code>shop</code>, <code>crates/</code> and <code>shop-api</code>, and the path in the bar shows the same. Click one of them to go back to that picture. Click the name of the repository to go back to the top. The head of the frame names the picture and counts its parts, for example <code>crates/ · 6 inside</code>.</li>
+<li>The boxes at the top of each picture show where you are, for example <code>bike-workshop</code>, <code>app/</code> and <code>repairs/</code>, and the path in the bar shows the same. Click one of them to go back to that picture. Click the name of the repository to go back to the top. The head of the frame names the picture and counts its parts, for example <code>db/ · 6 inside</code>.</li>
 <li>Press Escape to go back to the box that you opened.</li>
 <li>Each folder at the top of an app has a box in its first picture. A small quiet box is a folder with no part on the map, for example <code>tests/</code>, or a folder that has its parts deeper. It says why, or how much is inside. Click it to see its files.</li>
 <li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> hides the list.</li>
@@ -40,7 +40,7 @@
 <section aria-labelledby="card">
 <h2 id="card"><a href="#card">Read what a part does</a></h2>
 <p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, and where its code is.</p>
-<figure class="shot g-shot g-card"><img src="/site/img/card.webp" width="380" height="564" loading="lazy" alt="The card of shop-core: its doc comment, when the description last changed, and the parts that use it."></figure>
+<figure class="shot g-shot g-card"><img src="/site/img/next-card.webp" width="380" height="624" loading="lazy" alt="The card of the folder lib/ of a bike workshop: what it does, who wrote it, and the parts that it uses and that use it."></figure>
 <ul class="g-list">
 <li><strong>What it does</strong>: the description from the description file, with who wrote it, when and for which commit, and the doc comment in the code when there is one. When you run <code>{{NAME}} open</code> in a terminal, the card also has <code>Edit</code> or <code>Add a description</code>: see <a href="/guide/use-it-with-your-agent#describe">how to write a description</a>.</li>
 <li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
@@ -64,7 +64,7 @@
 <h2 id="impact"><a href="#impact">See what uses what</a></h2>
 <p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. A strong mark is a direct relation, a light mark an indirect one. Point at a part with a light mark to see its way to the part that you selected.</p>
 <h3 id="addresses">Addresses to check</h3>
-<p>For a CakePHP or a Laravel app, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
+<p>For a CakePHP, a Laravel or a Next.js app, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/addresses.webp" width="380" height="373" loading="lazy" alt="The card of the folder templates/element: Addresses to check, 5 of 9 routes. Each address has the controller that answers it and the page that it shows."></figure>
 <ul class="g-list">
 <li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page.</li>

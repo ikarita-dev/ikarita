@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:05:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -763,11 +763,17 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D922 | 2026-12-25 | **A layout counts for each page below it, and the code before the routes for each address of its `matcher`** (33g). `error` and `not-found` are approximate: they show only sometimes. Proposed by the lead; the owner has not confirmed it. |
 | D923 | 2026-12-25 | **Where the folder is the address, the card has one row for each address, and a long list says a complete folder one time** (33g; it details D792). `/websites/… · 26 routes` tells a person more than 16 rows and `+46 more`. In the picture, a row keeps its own address under a mark, and it has no number of routes: the address says more. Proposed by the lead; the owner has not confirmed it. |
 | D924 | 2026-12-25 | **A changed folder is no changed file.** The place of a folder of JavaScript is its first file, so the view Change named the addresses of a file that did not change. Now only the files that changed count. Proposed by the lead; the owner has not confirmed it. |
+| D925 | 2026-12-25 | **The live map of the home page is the bike workshop, in Next.js first, with a small switch to the same app in Rails** (14e). It takes the place of `example-shop`: it shows how a request moves, and the owner asked for a new example on the home page. Two apps, because a visitor finds the own framework faster; one shows with no choice. The owner saw pictures and said "pretty good"; the details are proposals. |
+| D926 | 2026-12-25 | **A frame with the name `bare-map` shows the map with no bar and no box of the repository** (12b). In the frame of the home page the picture had 48 % of its size, and nobody could read the boxes; with the bare map it has about 80 %. Only a frame with this name: a person who puts a map in their own page keeps the views. Proposed by the lead; the owner has not confirmed it. |
+| D927 | 2026-12-25 | **The first screen of the home page has the title, the line for the agent and the start of the map** (14e; it changes D240). The window with the commands goes away: Install, Share and the guide have them. The lede says what a visitor gets, and the languages have their own line below it. Proposed by the lead; the owner has not confirmed it. The owner has not chosen the text of the lede. |
+| D928 | 2026-12-25 | **The line to paste is as high as a button, with a small `Copy` in it** (30b; it changes D690). The owner said that the field was too big. The size and the form are proposals of the lead. |
+| D929 | 2026-12-26 | **The first screen says `ikarita itself uses no LLM. It reads your code and draws the map.`** (30b). The first block says `Let your agent do it`, and a visitor could think that the tool needs an LLM. The owner chose the words, with nothing about descriptions beside them. |
 
 # Notes
 
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
+- D925 to D929 come from the new home page (I9, 14e, 30b) on 2026-12-25.
 - D921 to D924 come from the addresses to check for Next.js (I1 and I9, 33g) on 2026-12-25. The lead asked for the feature; the owner has not confirmed the details.
 - D910 to D920 come from the path of a request for Next.js (I9, 33g) on 2026-12-25. The owner accepted the form of the picture; the lead proposed the others.
 - D880 and the numbers after it come from the path of a request for Rails (I9, 33f) on 2026-12-25; D880 is the size of the page after the join of I4 and I6. The owner confirmed D888; the lead proposed the others.

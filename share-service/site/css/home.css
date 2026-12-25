@@ -1,12 +1,14 @@
 /* The home page: the hero with its terminal window, the four tabs and the
    live map, and the line of limits. */
 
-.hero { padding-block: clamp(48px, 6vw, 80px) clamp(72px, 8vw, 112px); }
+.hero { padding-block: clamp(24px, 3vw, 40px) clamp(40px, 4vw, 56px); }
 .hero .in {
   display: grid;
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   gap: var(--s-4) var(--gap);
-  align-items: center;
+  /* The last lines of the two columns stand on one line. */
+  align-items: end;
+  align-items: last baseline;
 }
 .hero h1 {
   font-size: clamp(2.5rem, 3.9vw, 3.5rem);
@@ -26,6 +28,7 @@
 }
 .lede { max-width: 30em; margin-top: var(--s-2); color: var(--soft); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; }
 /* Where the program runs: a quiet line that belongs to the lede. */
+.no-llm { margin-top: 12px; color: var(--soft); font-size: 16px; line-height: 1.5; }
 .lede-note { margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
 
@@ -71,7 +74,7 @@
 .tabs { display: flex; gap: 10px; }
 .tabs [role="tab"] {
   flex: 1 1 auto;
-  min-height: 54px;
+  min-height: 46px;
   padding: 10px 16px;
   border: 1px solid var(--line-bright);
   border-radius: 10px;
@@ -93,18 +96,34 @@
 }
 .tabs [role="tab"]:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; }
 
-.panel { padding-top: var(--s-2); }
+/* The sentence of the tab, and at its right the switch of the example apps:
+   small, because the first app shows with no choice. */
+.map-top { display: flex; align-items: center; justify-content: space-between; gap: 12px var(--s-3); margin-top: 12px; }
+.map-top .panel { padding-top: 0; }
+.same-app { display: flex; flex: none; align-items: center; margin: 0; padding: 0; border: 0; }
+.same-app legend { float: left; margin-right: 10px; padding: 0; color: var(--muted); font-size: 15px; }
+.same-app label { position: relative; cursor: pointer; }
+.same-app input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.same-app span { display: block; min-width: 72px; padding: 6px 14px; border: 1px solid var(--line-bright); background: var(--panel); color: var(--soft); font-size: 15px; line-height: 1.4; text-align: center; }
+.same-app label:first-of-type span { border-radius: 8px 0 0 8px; }
+.same-app label:last-of-type span { margin-left: -1px; border-radius: 0 8px 8px 0; }
+.same-app label:hover span { color: var(--strong); }
+.same-app input:checked + span { position: relative; border-color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, var(--bg)); color: var(--strong); font-weight: 600; }
+.same-app input:focus-visible + span, .same-app[data-keys] input:focus + span { outline: 2px solid var(--strong); outline-offset: 2px; }
 .panel p { color: var(--soft); font-size: 17px; }
 .small { display: none; }
+/* Without the script, a picture of the first map. */
+html:not(.js) :is(.frame, .same-app) { display: none; }
+html:not(.js) .small:not([hidden]) { display: block; margin-top: 14px; }
 
 .frame {
-  margin-top: 36px;
+  margin: 12px calc((100% - min(1280px, 100vw - 48px)) / 2) 0;
   overflow: hidden;
   border: 1px solid var(--line-bright);
   border-radius: 14px;
   background: var(--map-ground);
 }
-.frame iframe { display: block; width: 100%; height: 600px; border: 0; }
+.frame iframe { display: block; width: 100%; height: clamp(620px, 100vh - 116px, 860px); border: 0; }
 .caption { margin-top: var(--s-2); color: var(--muted); font-size: 15px; }
 
 /* What is on the map, and what is not yet. */
@@ -126,18 +145,22 @@
   .hero .in { grid-template-columns: minmax(0, 1fr); }
   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .frame, .caption { display: none; }
-  .small { display: block; margin-top: 28px; }
+  .small:not([hidden]) { display: block; margin-top: 16px; }
+  .map-top { flex-wrap: wrap; }
+  .same-app { width: 100%; }
+  .same-app legend { margin-right: auto; }
+  .same-app span { min-width: 84px; padding-block: 11px; }
   .small.pan { overflow-x: auto; overscroll-behavior-x: contain; }
-  .small.pan img { width: 1040px; max-width: none; }
-  .small.pan.small-close img { width: 768px; }
+  .small.pan img { width: 960px; max-width: none; }
   .small.card img { width: 100%; max-width: 390px; }
 }
 
 @media (max-width: 560px) {
-  .hero { padding-block: 40px 64px; }
+  .hero { padding-block: 20px 36px; }
   .hero h1 { font-size: 2.4rem; line-height: 1.05; }
   .lede { font-size: 17.5px; }
-  .actions .btn { flex: 1; }
+  /* On a phone the bar has Install, and the map comes sooner. */
+  .hero .actions { display: none; }
   .term ol { padding: 18px 16px 20px; font-size: 14px; }
   .tabs { gap: 8px; }
   .tabs [role="tab"] { min-height: 56px; padding: 8px 10px; font-size: 15px; }

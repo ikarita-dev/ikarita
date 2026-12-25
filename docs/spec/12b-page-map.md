@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:05:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -551,6 +551,16 @@ the page around the frame scrolls (or zooms) as on any other place.
   frame cannot move the picture with a finger; `+`, `−`, `Fit`, the tap
   and the keys stay. In the top window a move of one finger still moves
   the picture.
+
+### A bare map
+
+The home page of the site has the name, the tabs of the views and a link to the
+complete page around its frame. When the frame has the name `bare-map`, the map
+leaves out what this page says already (D926): the bar, the line of the
+snapshot when it says nothing about a change or a selection, and the box of
+the repository at home, whose place the picture takes. So the picture is larger.
+Each other frame keeps the complete page, because a person can put a page of
+`ikarita open --out` in their own page and needs the views there.
 
 ## A new level
 

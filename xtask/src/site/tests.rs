@@ -25,7 +25,7 @@ fn pages() -> Vec<(String, String)> {
 #[test]
 fn each_page_has_its_title_its_description_and_the_preview_of_a_link() {
     for (path, page) in pages() {
-        if path == "site/example.html" {
+        if path.starts_with("site/example") {
             continue;
         }
         for part in [
@@ -70,18 +70,25 @@ fn the_menu_of_the_guide_marks_its_page_and_links_to_the_next() {
 #[test]
 fn the_live_map_is_the_view_of_this_version_with_its_data() {
     let pages = pages();
-    let (_, page) = pages
-        .iter()
-        .find(|(path, _)| path == "site/example.html")
-        .expect("the live map");
-    let data = page
-        .find("<script type=\"application/json\" id=\"")
-        .expect("the data block");
-    let script = page
-        .find(&format!("<script src=\"/v/{VERSION}/view.js\"></script>"))
-        .expect("the script of the view");
-    assert!(data < script);
-    assert!(page.contains("crate:shop-store"));
+    for (name, part) in [
+        ("example", "js-file:lib/payments.ts"),
+        ("example-rails", "ruby-file:app/services/take_payment.rb"),
+    ] {
+        let (_, page) = pages
+            .iter()
+            .find(|(path, _)| path == &format!("site/{name}.html"))
+            .expect("the live map");
+        let data = page
+            .find("<script type=\"application/json\" id=\"")
+            .expect("the data block");
+        let script = page
+            .find(&format!("<script src=\"/v/{VERSION}/view.js\"></script>"))
+            .expect("the script of the view");
+        assert!(data < script);
+        // The commit before has no payment, so that `What changed?` has it.
+        assert!(page.contains(part), "{name}");
+        assert!(!page.contains("{{NAME}}"), "{name}");
+    }
 }
 
 #[test]
@@ -89,7 +96,7 @@ fn each_page_names_the_version_in_the_address_of_the_style_and_the_script() {
     // A new release has a new address, so no browser keeps the style or
     // the script of an older release for its hour of cache (D201).
     for (path, page) in pages() {
-        if path == "site/example.html" {
+        if path.starts_with("site/example") {
             continue;
         }
         for file in ["site.css", "site.js"] {
