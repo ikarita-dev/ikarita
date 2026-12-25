@@ -1,4 +1,4 @@
-/* ikarita 0.1.0-alpha.27 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). */
+/* ikarita 0.1.0-alpha.28 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). */
 // The script of the site (D180). Each page works without it; it adds the
 // Copy buttons, the tabs of the live map, and the start place of a picture
 // that moves sideways on a phone. It writes no HTML (14e, "Safety").

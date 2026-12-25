@@ -172,7 +172,7 @@ function startMap(data) {
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), inChange()) > 0,
     light: (name, on) => {
-      lightPart(svg, name, on);
+      lightPart(svg, name, on, impact);
       hovered = on ? name : null;
     },
   });
@@ -198,7 +198,6 @@ function startMap(data) {
     const picture = pictureOf(placesOf(level, inChange()), inChange());
     camera.setPicture(picture.width, picture.height);
     if (focused) focusBox(focused.dataset.part);
-    if (hovered !== null) lightPart(svg, hovered, true);
   }
 
   function drawFacts() {
@@ -240,6 +239,7 @@ function startMap(data) {
       paintReach(svg, world, drawn.get(state.sel));
     }
     showSelection(svg, state.sel, state.view !== 'impact');
+    lightPart(svg, hovered, hovered !== null, impact);
     showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label);
     tree.show({ ...state });
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
@@ -295,7 +295,7 @@ function startMap(data) {
   const light = (on) => (event) => {
     const box = event.target.closest && event.target.closest('.box');
     if (box && !(event.relatedTarget && box.contains(event.relatedTarget))) {
-      lightPart(svg, box.dataset.part, on);
+      lightPart(svg, box.dataset.part, on, impact);
       tree.markFromMap(box.dataset.part, on);
       hovered = on ? box.dataset.part : null;
       if (on && event.type === 'focusin' && box.matches(':focus-visible')) revealBox(stage, box, camera, card.room());

@@ -37,6 +37,11 @@ to wait for a yes. This page is the reference of the commands.
 - For Laravel and CakePHP: the first picture follows a request (the routes,
   the controllers, the models, the templates, the files for the browser, the
   database). Not yet for another framework.
+- For Laravel and CakePHP: `Addresses to check`, the addresses that use a file.
+  Read this section on the page of a part before you change it, and check the
+  addresses after. Not yet for another framework.
+- The text of a file, at a click, only in `{{NAME}} open` in a terminal. A
+  shared map never holds it.
 - For TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
   of a website or a program. One box for each folder.

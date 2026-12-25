@@ -35,10 +35,14 @@ function changeSummary(data, levelChange) {
 function impactLine(label, { usedBy, uses }) {
   const sign = (cls, text) => element('span', `impact-sign ${cls}`, text, { 'aria-hidden': 'true' });
   const name = element('strong', null, label);
+  const [users, needs] = [usedBy, uses].map((walk) => {
+    const direct = [...walk.values()].filter((depth) => depth === 1).length;
+    return { direct, more: walk.size - direct };
+  });
   return element('span', 'impact-line', [
-    usedBy ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(usedBy, 'part that uses it', 'parts that use it')} may break.`]
+    users.direct ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]
       : ['Nothing on the map uses ', name, '.'],
-    uses ? [' ', sign('i-uses', '▼'), ` It needs ${plural(uses, 'part', 'parts')}.`] : ' It needs no other part on the map.',
+    needs.direct ? [' ', sign('i-uses', '▼'), ` It uses ${plural(needs.direct, 'part', 'parts')}.`] : ' It uses no other part on the map.',
   ]);
 }
 
@@ -53,6 +57,7 @@ function showNote(node, data, change, state, notices, impact, label) {
     append(node, element('span', 'help', 'Select a part to see what can break if you change it.'));
   }
   if (state.view === 'impact' && impact) append(node, impactLine(label, impact));
+  if (state.view !== 'impact' && byId('map').matches('.many-lines')) append(node, element('span', 'help', 'Select a part to see its lines.'));
   for (const text of notices) append(node, element('span', 'notice', text));
   node.hidden = node.childNodes.length === 0;
 }

@@ -33,6 +33,7 @@
 <li>Press Escape to go back to the box that you opened.</li>
 <li>Each folder at the top of an app has a box in its first picture. A small quiet box is a folder with no part on the map, for example <code>tests/</code>, or a folder that has its parts deeper. It says why, or how much is inside. Click it to see its files.</li>
 <li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> hides the list.</li>
+<li>Click a file of the list to <a href="#file">read it</a>.</li>
 <li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete picture again.</li>
 </ul>
 </section>
@@ -46,9 +47,32 @@
 <li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript, JavaScript or Python, a <code>require</code> in Ruby, a class name in PHP, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby, or a model that Django names in a string.</li>
 </ul>
 </section>
+<section aria-labelledby="file">
+<h2 id="file"><a href="#file">Read a file in the map</a></h2>
+<p>Run <code>{{NAME}} open</code> in a terminal, then click a file in the list. Its text opens over the picture. The list stays, so you can click the next file.</p>
+<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/read.webp" width="1100" height="640" loading="lazy" alt="The file README.md of a CakePHP app, open as a formatted document beside the list Parts."></figure>
+<ul class="g-list">
+<li>A Markdown file shows as a document. Each other text file shows with line numbers. A link to another file of the repository opens that file.</li>
+<li>A file that is a part of the map shows its card first. Click <code>Read the file</code> on the card.</li>
+<li>Press Escape or click <code>Close</code> to go back to the map. The Back button of the browser goes to the file before.</li>
+<li>A shared map and the page of <code>{{NAME}} open --out</code> never hold the text of a file. There a click on a file opens nothing.</li>
+<li>A file that usually holds a password or a key does not show, for example <code>.env</code> or <code>*.pem</code>. {{NAME}} knows it only by its name.</li>
+<li>Not yet: images, a file of more than 1 MB, and the colours of the code.</li>
+</ul>
+</section>
 <section aria-labelledby="impact">
 <h2 id="impact"><a href="#impact">See what uses what</a></h2>
-<p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. A strong mark is a direct relation, a light mark an indirect one.</p>
+<p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. A strong mark is a direct relation, a light mark an indirect one. Point at a part with a light mark to see its way to the part that you selected.</p>
+<h3 id="addresses">Addresses to check</h3>
+<p>For a CakePHP or a Laravel app, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
+<figure class="shot g-shot g-card"><img src="/site/img/addresses.webp" width="380" height="373" loading="lazy" alt="The card of the folder templates/element: Addresses to check, 5 of 9 routes. Each address has the controller that answers it and the page that it shows."></figure>
+<ul class="g-list">
+<li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page.</li>
+<li><code>approximate</code>: the address can use the file, but the code does not say it for sure.</li>
+<li>A sentence at the end says what the list can miss, for example an association of another table, an event or a queue.</li>
+<li>The pages in <code>docs/{{NAME}}/</code> have the same section, so an agent can read it before a change.</li>
+<li>Not yet for another framework. Rust is next.</li>
+</ul>
 </section>
 <section aria-labelledby="pages">
 <h2 id="pages"><a href="#pages">Read it without the browser</a></h2>
