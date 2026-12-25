@@ -1,0 +1,231 @@
+---
+type: Spec
+title: "ikarita v0 spec — follow one address"
+description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
+tags: [ikarita, spec, page, request, php]
+status: draft
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:23:19+09:00" }
+---
+
+The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
+This one shows **one** request: which code answers it, which tables it can
+read and write, which page comes back, and what goes out to a service. It is
+initiative I4 of the [initiatives](/initiatives.md). It answers questions 2
+and 4 of the brief for one address.
+
+It works for CakePHP and Laravel. Rust is the next step ([33c](/spec/33c-request-map-rust.md)).
+For each other framework an address stays as it was: a row selects the file of
+its code.
+
+# How a person chooses an address
+
+There is no new screen and no question (D851).
+
+| Where | What a person does |
+| --- | --- |
+| a row in the card of the routes | a click follows the address |
+| a row in `Addresses to check` | the same |
+| the field `Paste or type a URL` | Enter follows the address when one row is left |
+| a link | names an address ([12f](/spec/12f-page-position-keys.md)) |
+
+- The name of the file above the rows still selects the file. Step 2 of the
+  card has it too, so no way to the file is lost.
+- A row joins the HTTP methods of an address that run the same code
+  (`PUT PATCH`). Methods that run different code have their own rows.
+- The text of the position has the key `follow` with the label of the address
+  (D852): `#follow=GET%20/books/%7Bid%7D/lend`. `follow` stands never with
+  `sel` or `view`; `open` names the App when it is not the one of home. When
+  the map cannot follow the address, the page says so in the note and shows
+  home. `ikarita open` and `ikarita share` accept the key and check it
+  ([10a](/spec/10a-commands.md)).
+- `Close`, Escape and each other change of the position leave the address.
+  Back returns to it.
+
+# The picture
+
+The same first picture, with each box in the same place (D853).
+
+- **The way is strong:** the routes, the box of the code that answers, each
+  box whose code uses a table, the box where the line to the store starts, the
+  page, the store and the services. The other boxes are quiet.
+- **Only the lines of the first picture show**, and only between two boxes of
+  the way. The routes have only the line to the code that answers; with no
+  code, the line to the page. A line that the first picture hides stays
+  hidden: a small box on the way has its number and no line.
+- **The word of a line to a store is true for this address:** `reads`,
+  `writes`, or `reads and writes`.
+- **The boxes say the real names:** the address, `BooksController::lend`,
+  `reads books`, `view.php`. With more than 3 tables, or with no room for the
+  names, a box says `reads 5 tables`.
+- **The number on a box is the number of its step in the card.**
+- **A file whose folder has no box** is in the row of the file, or in the row
+  `+n more` of the nearest frame: `books/show.blade.php`, or its last name
+  when there is no room.
+
+# The size
+
+The card is 380 px wide, and it must hide no part of the way (D854):
+
+1. The list "Parts" closes. The button `Parts` opens it again.
+2. When the way does not fit at the left of the card, the picture gets
+   smaller, but never below 75 % of the scale that it had with the list.
+3. When the way still does not fit, the picture moves, so that the most boxes
+   of the way show.
+
+Leaving the address brings the list and the scale back. **This is an
+exception to D331**, which never changes the scale for the card, because the
+text became too small to read. The owner confirmed the exception on
+2026-12-25.
+
+In a window narrower than 760 px the card is under the picture.
+
+# The card
+
+```text
+GET /books/{slug}
+1  web.php sends it to the code.                   routes/web.php:73
+2  BookController::show answers it.                BookController.php:120
+3  It can read entities, roles and slug_history.   BookQueries.php:29 entities ...
+4  The map cannot name the table of 2 queries. Perhaps it uses more tables.
+5  It can show the page books/show.blade.php.
+Other files that it passes 77
+What the map does not follow
+```
+
+- The order is fixed: the routes, the code, reads, writes, queries with no
+  known table, services, the page. It is the order of the kinds, not a promise
+  about each line of code.
+- The tables of the function that answers are first, then the ones that the
+  address names, then the most used.
+- Each place opens the file at its line in the page of the local server
+  ([34a](/spec/34a-read-files.md)). In a file or a shared map it is a link to
+  the commit, when there is one.
+- `can` means: the code of this address can reach it. A request does not
+  always do it (D835, D855). `Perhaps` marks what the code does not say for
+  sure.
+- With no page the card says `The map finds no page. It can answer with data,
+  or go to another address.`
+
+## What the map does not follow
+
+The card always has this list, also when the map found no gap: a table can be
+missing with no sign.
+
+- the code before each address: sign-in, permissions, middleware
+- events and jobs that this code starts
+- code that the app chooses only when it runs (a facade, an interface that a
+  service container fills)
+- queries that the page itself starts
+- rows that the database or an association deletes with others
+- a service that a package calls: the reader knows the file, not the method
+
+# The facts of the PHP reader
+
+The form is the one of [33d](/spec/33d-request-map-rust-work.md): stop, table,
+read or write, sure, place (D856). Two facts are new: the queries whose table
+the code does not name, and the lines of each function.
+
+| | Read | Write |
+| --- | --- | --- |
+| CakePHP | `find`, `get`, `findBy...`, `exists`, `paginate`, `contain` | `save`, `saveMany`, `delete`, `updateAll`, `deleteAll`, `associated` |
+| Laravel | `get`, `first`, `find`, `count`, `paginate`, `with`, `load`, a relation, a model in the parameters of the method | `create`, `save`, `update`, `delete`, `attach`, `sync`, `increment` |
+
+- **The table of CakePHP:** `setTable` in `initialize`, else the name of the
+  table class. `fetchTable('X')`, the property of a controller and the
+  associations give the class.
+- **The table of Laravel:** `$table`, else the plural name of the model;
+  `DB::table('x')` gives it directly.
+- Also followed: the callbacks of a table (`beforeSave`, `afterSave`), the
+  scopes and the finders, the type that a method returns, and the traits and
+  the base classes, each in the class that uses them. A union type counts as
+  its first class.
+- **The secret rule:** the names of tables and functions are in the data, and
+  no value of a query.
+
+# The data
+
+The snapshot is version 14 (D850). Its key `ways` has one row for each file:
+
+```text
+[path, [[line, routes]], [[name, line, routes, uses]]]
+uses = [[line, kind, name, exact routes, approximate routes]]
+```
+
+- `routes` of a line: the ones that this line sends to the code. `routes` of a
+  function: the ones that it answers. Each list has the runs of the key
+  `reach` ([14a](/spec/14a-sharing.md)).
+- `kind` is `reads`, `writes`, `open` (no known table, the name is empty) or
+  `calls` (the stable name of a service).
+- It is a list, so a shared map can lose a row and name no file that is in no
+  commit (D757, D780).
+
+**The way is narrower than the addresses to check.** A step from the body of a
+class to one of its functions does not count for the way: the class around a
+function does not run the others. So `beforeFilter` and a constructor are "the
+code before each address". `Other files that it passes` counts the files of
+the key `reach`, thus the two lists agree.
+
+An app with no address gets no byte.
+
+# How sure it is
+
+Each expected fact of the two examples (`php-cakephp-workshop`,
+`php-laravel-theatre`, 10 addresses each) was written by hand before the
+reader ran. In four public apps 20 more addresses were compared by hand. For
+uses that are many steps away, only the line of the use was read.
+
+| Public app | Addresses | With a table | Read / write | Tables, most |
+| --- | --- | --- | --- | --- |
+| tatoeba2 | 400 | 296 | 286 / 154 | 10 |
+| passbolt_api | 345 | 286 | 275 / 195 | 17 |
+| BookStack | 350 | 292 | 287 / 128 | 24 |
+| monica | 1 181 | 1 047 | 1 040 / 549 | 28 |
+
+**A table that the card names is almost always right. The list is not
+complete.** The known gaps are in "What the map does not follow". A package of
+CakePHP plugins with no app (croogo) has no steps, so its addresses select
+their file.
+
+# The work
+
+| Step | What | State |
+| --- | --- | --- |
+| A | the facts of the PHP reader | built |
+| B | the data, the picture, the card, the position | built |
+| C | the same for Rust | after the picture of 33c |
+| later | the view Change with an address: which files of the way changed | its own release |
+
+# The tests
+
+- The facts of the two examples, by hand (`expected/request.txt`), and the
+  same tables in the card of the page.
+- A class does not run its other functions; a use in a base class has the
+  place of the base class.
+- No box moves; only lines of the first picture; no cut text in a box; the
+  way at the left of the card; the scale never below 75 %.
+- Hostile addresses in the link are only text; an unknown one says so.
+- The keyboard, the names for a screen reader, 1024 px and 390 px, in the
+  three engines.
+- A shared map names no file that is in no commit.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D850 | The data |
+| D851 | How a person chooses an address |
+| D852 | How a person chooses an address (the link) |
+| D853 | The picture |
+| D854 | The size |
+| D855 | The card |
+| D856 | The facts of the PHP reader |
+
+# Related
+
+- [33a: what the reader sees](/spec/33a-request-map.md) and
+  [33b: the work](/spec/33b-request-map-work.md)
+- [33c](/spec/33c-request-map-rust.md) and
+  [33d](/spec/33d-request-map-rust-work.md): the Rust form and its facts
+- [The picture](/spec/12b-page-map.md) and
+  [the position](/spec/12f-page-position-keys.md)
+- [Sharing: the snapshot](/spec/14a-sharing.md)

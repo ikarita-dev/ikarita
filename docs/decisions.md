@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:31:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T09:23:19+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -720,9 +720,18 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D841 | 2026-12-25 | **In the impact view, "used by" is strong and "uses" is quieter** (12c; it details D47 and D49): the question is what can break. An indirect box shows only the sign of its mark. Under the pointer or with the focus, a box shows its shortest ways to the selected part, and its label says one of them in words. The sentence gives the direct number first, then the number through them, and says `It uses`, because the number is of the direct parts only. Proposed by the lead; the owner has not confirmed it. |
 | D842 | 2026-12-25 | **The structure of a picture with many lines is faint at rest (0.13), not empty** (12b): with no lines, a full folder looks as if its parts have no relations. One part at a time shows its lines, by the pointer, the focus or a selection, and the note says it. The change view shows the new and the removed lines only, and none when more than 40 lines are new or removed. Proposed by the lead; the owner has not confirmed it. |
 | D843 | 2026-12-25 | **"May be affected" has the light look in each picture of the change view** (12c): no wash, and a word with no fill. In a full folder most boxes have this mark, and the changed parts did not stand out. One mark has one look, in a small and in a full picture. Proposed by the lead; the owner has not confirmed it. |
+| D850 | 2026-12-25 | **The snapshot is version 14: the key `ways` has the way of each address** ([35a](/spec/35a-follow-one-address.md), [14a](/spec/14a-sharing.md)): the line of the routes, the function that answers, and the tables and the services that the code can use, each with its place. A class around a function does not run its other functions, so the code before each address is not in it. A box has the key `changeOnly` only when it is true. The map data stays format 9, and the committed map does not change. Proposed by the lead; the owner has not confirmed it. |
+| D851 | 2026-12-25 | **A click on an address follows it; the name of the file above the rows selects the file** (35a, I4; it changes the rows of 33a). HTTP methods of an address that run different code have their own rows. An address that the map cannot follow still selects its file. Proposed by the lead; the owner has not confirmed it. |
+| D852 | 2026-12-25 | **The position has the key `follow` with the label of an address** (12f, 10a), never together with `sel` or `view`. The page treats an unknown address as text and says it; `open` and `share` refuse it. Proposed by the lead; the owner has not confirmed it. |
+| D853 | 2026-12-25 | **One address shows in the first picture, with each box at its place** (35a). Only the way is strong, only lines of the first picture show, the boxes have the real names, and their numbers are the steps of the card. A second drawing, for example a chain, must be learned again and does not show how the code fits. Proposed by the lead; the owner has not confirmed it. |
+| D854 | 2026-12-25 | **While a person follows an address, the list closes, and the picture can get smaller, but never below 75 % of the scale before** (35a, 12b). When the way still does not fit, the picture moves. This is an exception to D331, which the owner confirmed because the text became too small to read. Confirmed by the owner on 2026-12-25. |
+| D855 | 2026-12-25 | **The card of an address says `can` and `Perhaps`, and it always has the list `What the map does not follow`** (35a, D835). A table can be missing with no sign, so a card with no list promises too much. Proposed by the lead; the owner has not confirmed it. |
+| D856 | 2026-12-25 | **The PHP reader gives the tables of CakePHP and Laravel in the form of 33d** (35a): stop, table, read or write, sure, place. A query whose table the code does not name is its own fact, and the map names its place. No value of a query is in the data. Proposed by the lead; the owner has not confirmed it. |
+| D857 | 2026-12-25 | **The limit of the style and the script (D748, 192 000 bytes) may go up to 256 000 bytes, only when a feature really needs it.** The first picture in less than 300 ms (D339, D712) stays the hard rule. The tests keep 192 000 until a feature needs more and the lead agrees. The limit of the page of `example-fleet` (D338, 285 000 bytes) does not change. Decided by the owner on 2026-12-25. |
 
 # Notes
 
+- D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D786–D794 come from the build of release C of 33a (the addresses to check, initiative I1) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D810–D815 come from the build of I7 (34a, read a file in the map) on 2026-12-25. The owner asked for the feature; the details are proposals of the lead.

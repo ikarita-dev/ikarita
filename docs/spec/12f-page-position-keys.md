@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -28,7 +28,7 @@ shown and the ground are not part of the position.
 ```text
 position = [ item *( "&" item ) ]
 item     = key "=" value
-key      = "view" / "open" / "sel"
+key      = "view" / "open" / "sel" / "follow"
 ```
 
 | Key | Value | When the key is not there |
@@ -36,6 +36,7 @@ key      = "view" / "open" / "sel"
 | `view` | `structure`, `change` or `impact` | `structure` |
 | `open` | the stable name of the open part; the empty value means level 1 with no automatic open | the open part of home: `homeOpen` ([The core: levels](/spec/07b-core-levels.md)) |
 | `sel` | the stable name of the selected part | no part is selected |
+| `follow` | the label of an address that the page follows ([35a](/spec/35a-follow-one-address.md), D852) | no address |
 
 - The encoding of a value: its UTF-8 bytes; each byte that is not
   `A`–`Z`, `a`–`z`, `0`–`9`, `-`, `.`, `_`, `~`, `:`, `/` or `@` is written
@@ -45,7 +46,7 @@ key      = "view" / "open" / "sel"
 - To read a value, the page decodes each `%XX`. It never changes `+` to a
   space. A value that is not valid UTF-8 after the decode counts as a part
   that does not exist.
-- The page writes the keys in the order `view`, `open`, `sel`, and leaves
+- The page writes the keys in the order `view`, `open`, `sel`, `follow`, and leaves
   out each key that has its default. This is the **canonical text** of a
   position. The page reads the keys in any order. It ignores an item with
   an unknown key, an item with no `=`, and each repeat of a key after the
@@ -87,6 +88,11 @@ the bar, until the next change of the position.
 | 5 | `sel` names no part of the map | no part selected | `The position names a part that is not on this map: <name>.` |
 | 6 | `sel` names a part that has no box in that level and that view, and is not the open part | no part selected | `The position names a part that is not in this picture: <name>.` |
 
+- **`follow`** comes before these steps. When the map can follow an address
+  with this label, first one of the App `open`, the page shows the structure
+  of its App with the address; `view` and `sel` are not used. Else the page
+  shows home with the notice
+  `This map cannot follow the address <label>. The page shows home.`
 - "Home" in step 2 is home itself: the structure view, the open part of
   home and no part selected. In a notice, a value that is not valid UTF-8
   shows as it was written (with its `%XX`). Each notice is one item of the
@@ -154,7 +160,7 @@ does not scroll (12g).
 
 | Action | History of the browser |
 | --- | --- |
-| an action that changes `view` or `open` (a view tab, Open, a level of the path, the tree, Escape up one level, home, a link of the card to a part on a different level) | a new entry (`history.pushState`) |
+| an action that changes `view` or `open` (a view tab, Open, an address that the page follows or leaves, a level of the path, the tree, Escape up one level, home, a link of the card to a part on a different level) | a new entry (`history.pushState`) |
 | an action that changes only `sel` (a click on a box, Close, Escape that closes the card, a link of the card to a box of the same level) | the same entry (`history.replaceState`) |
 | the start, and the canonical text after the steps of a position | the same entry (`history.replaceState`) |
 | the reader goes back or forward, or changes the text after `#` | the page reads the address and draws it (`popstate` and `hashchange`); no new entry |
@@ -318,6 +324,7 @@ their button stays `Share position` and sends nothing.
 | D169 | The address and the history (home in a frame) |
 | D170 | The keys (Escape) |
 | D192, D194 | Share position and Share (Share, in the mode local) |
+| D852 | The text; From a position to what the page shows |
 
 # Related
 

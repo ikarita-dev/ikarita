@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- Follow one address (I4, [35a](/spec/35a-follow-one-address.md), D850 to D856) is built for CakePHP and Laravel on the branch `feat/follow-address`; the version is not raised and nothing is published. A click on an address of the card shows only its way in the first picture: the routes, the function that answers, the tables that it can read and write, and the page. The card says it in words, with the places in the code and what the map does not follow. The PHP reader finds the tables. The snapshot is version 14.
 - A readable picture of the impact (I8, 12b and 12c, D840 to D843) is built on the branch `feat/clear-impact`, for the release after `0.1.0-alpha.28`; the version is not raised and nothing is published. A picture with more than 40 lines shows only the lines of an answer, a marked box shows its way to the selected part, and "may be affected" is quieter.
 - The addresses to check (I1), the page with no comments (I2) and the file reader (I7) are merged. A new initiative, I8 of the [initiatives](/initiatives.md): the picture of the impact in a full folder is a net of lines and must become readable.
 - The folder `src/` of a crate is a frame around its modules, and not a quiet box beside them (D839), on the branch `feat/rust-request`. It is the same for each folder at the top that holds the parts of a picture, in each language. A test of all examples finds a part that is beside its own folder.
