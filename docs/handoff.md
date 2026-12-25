@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:46:21+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -20,8 +20,9 @@ and the newest entries of the [log](/log.md).
 - **Prepared, not published:** `0.1.0-alpha.32` on `release/0.1.0-alpha.32`: the
   way of one address for Rust with Axum (I4), the first picture when several Apps
   answer, a faster first picture, and the words about an LLM (I11).
-- **In work:** Next.js with the new home page (I9), and where and why a change was
-  made (I10).
+- **Prepared after it, not published:** `0.1.0-alpha.33` on
+  `release/0.1.0-alpha.33`: where and why the code changed (I10).
+- **In work:** Next.js with the new home page (I9), for the release after it.
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -32,7 +33,8 @@ and the newest entries of the [log](/log.md).
 - **Branches with work on them:** `release/0.1.0-alpha.32` (with
   `feat/follow-rust`, `fix/first-picture-page` and `docs/no-llm`), and for the
   releases after it `feat/home-page` (with `feat/next-request` and
-  `feat/next-addresses`), `feat/change-reasons` and `feat/rails-addresses`, and
+  `feat/next-addresses`) and `feat/rails-addresses`, `release/0.1.0-alpha.33`
+  (with `feat/change-reasons`), and
   the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.31`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
@@ -51,6 +53,13 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.33`** (prepared, not published): where and why the code changed
+  ([36a](/spec/36a-where-and-why.md), D930 to D937): the view Change of the local
+  page lists the commits with the reason from their messages, and one change shows
+  only its places. The messages are in no shared map. The block of `AGENTS.md` has a
+  new rule 4. The style and the script have at most 211 500 bytes (D937). Map data
+  format 9, snapshot 17. No new crate. The owner accepted the form (D930); the owner
+  has not confirmed the decisions of the lead.
 - **`0.1.0-alpha.32`** (prepared, not published): the way of one address for Rust
   with Axum ([35b](/spec/35b-follow-one-address-rust.md), D900 to D905); the App in
   the root folder is the first picture when it answers most of the addresses (D909);

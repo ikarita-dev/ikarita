@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:46:21+09:00" }
 ---
 
 ## Destination
@@ -167,6 +167,9 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   D906), the first picture when several Apps answer (`33f`, D909) and a faster first
   picture (`12g`), with map data format 9 and snapshot 17: it is prepared, with no
   new crate.
+  `0.1.0-alpha.33` is where and why the code changed: the commits with their reason
+  in the view Change of the local page, and rule 4 for agents (`36a`, D930 to D937),
+  with map data format 9 and snapshot 17: it is prepared, with no new crate.
 
 ## Decisions so far
 
