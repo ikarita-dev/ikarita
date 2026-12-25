@@ -19,6 +19,8 @@ pub(super) struct Builder<'a, 'm> {
     pub before: Option<&'a Index<'m>>,
     /// The parts that call an outside service.
     pub callers: HashSet<&'a StableName>,
+    /// The pages that an answer to a request shows.
+    pub shown: HashSet<&'a StableName>,
 }
 
 /// True for a part of a folder: the key of its name is not its file.
@@ -108,6 +110,7 @@ impl<'m> Builder<'_, 'm> {
                 more: More::default(),
                 removed: true,
                 calls: false,
+                answers: false,
             })
             .collect()
     }
@@ -144,6 +147,8 @@ impl<'m> Builder<'_, 'm> {
             removed: false,
             calls: self.callers.contains(&part.name)
                 || inside.iter().any(|part| self.callers.contains(&part.name)),
+            answers: self.shown.contains(&part.name)
+                || inside.iter().any(|part| self.shown.contains(&part.name)),
         }
     }
 
@@ -246,7 +251,8 @@ impl Cut<'_> {
             })
             .collect();
         let mut order = small.clone();
-        order.sort_by_key(|at| !choices[*at].first);
+        // The pages of a request come before the ones of an e-mail (33f).
+        order.sort_by_key(|at| (!choices[*at].first, !items[*at].answers));
         let (shown, hidden) = choose(&choices, &order, room);
         let mut more = More {
             count: small.len().saturating_sub(shown.len()),

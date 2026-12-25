@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-use ikarita_model::{Map, Role, StableName};
+use ikarita_model::{FactKind, Map, Relation, Role, StableName};
 
 use super::changed::{Changed, More};
 use super::items::{Builder, Cut};
@@ -47,6 +47,7 @@ pub(crate) fn with_request(
         now: index,
         before: before.map(|before| &before.index),
         callers: callers(index.map),
+        shown: shown(index.map),
     };
     if !builder.has_request(at) {
         return level;
@@ -112,6 +113,16 @@ fn callers(map: &Map) -> HashSet<&StableName> {
     };
     let calls = map.relations.iter().filter(|r| is_service(&r.to));
     calls.map(|relation| &relation.from).collect()
+}
+
+/// The pages that the code shows; an e-mail has a relation of its own.
+fn shown(map: &Map) -> HashSet<&StableName> {
+    let shows = |relation: &&Relation| {
+        let mut found = relation.found.iter();
+        found.any(|found| found.fact == FactKind::ShowsPage)
+    };
+    let shown = map.relations.iter().filter(shows);
+    shown.map(|relation| &relation.to).collect()
 }
 
 fn make(

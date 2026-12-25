@@ -6,9 +6,11 @@ pub const SMALL: usize = 250;
 pub const LARGE: usize = 1_000;
 
 /// The most that the work of a language may grow from the small to the
-/// large tree. Work in step with the files grows less than 4 times, since
-/// the start of the tool is in both: 3.5 times at most in sound code.
-pub const GROWTH: f64 = 4.0;
+/// large tree. Work in step with the files grows about 4 times on a machine
+/// that starts the tool fast, and less on another one, since the start is in
+/// both: up to 4.19 on the ARM runner of CI. The real fault that this test
+/// found, a square in the PHP map, grew 6.26 times (D800).
+pub const GROWTH: f64 = 5.0;
 
 /// The most that a language may take of its usual share: its work divided
 /// by the work of the other languages, on the same machine. On each kind of

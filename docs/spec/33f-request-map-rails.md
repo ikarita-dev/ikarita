@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:47:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:58:52+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -38,6 +38,13 @@ mailers, the services and the helpers are where the data goes. When the
 picture is too large, the folders of the views and the rows of the settings
 leave first, and the folders of `app/` last. A row that says which file
 chooses the database leaves after the other rows.
+
+**The pages of a request come first** (D882). In the folder of the views, the
+folders that an action shows stay before the layouts, the shared pieces and
+the text of the e-mails. This holds for each framework.
+
+**A word is near no other line** (33b). When it can, the word of a line keeps
+two steps of the grid from each other line, then one step, then none.
 
 **The words say the data** (D883). The box of the models says
 `7 tables: repairs, bikes, customers +4`; the table whose model the most parts
@@ -137,7 +144,9 @@ a step of their own, because their pictures change.
 (D888): 6 controllers with 27 URLs, 7 tables, 32 views with partials and two
 layouts, a service object that takes a payment with Stripe Checkout, two
 mailers, a job at 9 in the morning, two Stimulus controllers with an import
-map, and PostgreSQL. Its picture has 85 % at 1440 × 900.
+map, and PostgreSQL. Its picture has 85 % at 1440 × 900. Each part has a
+description: the files in their comments, the folders, the database, the
+services and the job in `docs/ikarita/descriptions/`.
 
 Its questions with one right answer are in `tests/browser/specs/find.spec.js`,
 as "The tests" of 33b asks.

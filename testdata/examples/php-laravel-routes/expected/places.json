@@ -874,7 +874,7 @@
           "text": "5 files"
         },
         {
-          "part": "template-folder:resources/views/layouts",
+          "part": "template-folder:resources/views/orders",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -884,11 +884,11 @@
           "width": 276,
           "height": 30,
           "look": "small",
-          "name": "layouts/",
-          "text": "1 file"
+          "name": "orders/",
+          "text": "2 files"
         },
         {
-          "part": "template-folder:resources/views/mail",
+          "part": "template-folder:resources/views/pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -898,8 +898,8 @@
           "width": 276,
           "height": 30,
           "look": "small",
-          "name": "mail/",
-          "text": "2 files"
+          "name": "pages/",
+          "text": "1 file"
         },
         {
           "part": "database:postgresql",
@@ -942,9 +942,9 @@
           "from": "php-folder:app/Console",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M492 408L476 408Q468 408 468 416L468 449",
+          "path": "M492 408L486 408Q480 408 480 414L480 449",
           "arrow": {
-            "x": 468,
+            "x": 480,
             "y": 456,
             "direction": "down"
           },
@@ -1003,7 +1003,7 @@
           "word": {
             "text": "asks",
             "x": 442,
-            "y": 394
+            "y": 412
           }
         },
         {
@@ -1018,18 +1018,30 @@
           },
           "word": {
             "text": "shows",
-            "x": 774,
-            "y": 303
+            "x": 786,
+            "y": 509
           }
         },
         {
           "from": "php-folder:app/Http/Controllers",
           "to": "template-folder:resources/views/cakes",
           "removed": false,
-          "path": "M708 324L708 352Q708 360 716 360L772 360Q780 360 780 368L780 496Q780 504 788 504L869 504",
+          "path": "M708 324L708 352Q708 360 716 360L772 360Q780 360 780 368L780 508Q780 516 788 516L869 516",
           "arrow": {
             "x": 876,
-            "y": 504,
+            "y": 516,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/orders",
+          "removed": false,
+          "path": "M696 324L696 330Q696 336 702 336L748 336Q756 336 756 344L756 532Q756 540 764 540L869 540",
+          "arrow": {
+            "x": 876,
+            "y": 540,
             "direction": "right"
           },
           "quiet": true
@@ -1038,7 +1050,7 @@
           "from": "php-folder:app/Mail",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M720 396L726 396Q732 396 732 402L732 449",
+          "path": "M720 408L726 408Q732 408 732 414L732 449",
           "arrow": {
             "x": 732,
             "y": 456,
@@ -1057,22 +1069,6 @@
             "direction": "right"
           },
           "quiet": true
-        },
-        {
-          "from": "php-folder:app/Mail",
-          "to": "template-folder:resources/views/mail",
-          "removed": false,
-          "path": "M720 408L796 408Q804 408 804 416L804 568Q804 576 812 576L869 576",
-          "arrow": {
-            "x": 876,
-            "y": 576,
-            "direction": "right"
-          },
-          "word": {
-            "text": "sends e-mails",
-            "x": 812,
-            "y": 448
-          }
         },
         {
           "from": "php-folder:app/Models",
@@ -1134,9 +1130,21 @@
           },
           "word": {
             "text": "shows",
-            "x": 588,
+            "x": 600,
             "y": 591
           }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "template-folder:resources/views/pages",
+          "removed": false,
+          "path": "M324 324L324 352Q324 360 332 360L340 360Q348 360 348 368L348 604Q348 612 356 612L858 612Q864 612 864 606L864 606Q864 600 870 600L869 600",
+          "arrow": {
+            "x": 876,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "rows": [

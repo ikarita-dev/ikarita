@@ -94,6 +94,8 @@ pub struct Item {
     /// True when it holds code that calls an outside service: its box stays
     /// before the box of another folder (D776).
     pub calls: bool,
+    /// True when an answer to a request shows a page in it (33f).
+    pub answers: bool,
 }
 
 /// One file or folder of a frame that needs no box of its own.
