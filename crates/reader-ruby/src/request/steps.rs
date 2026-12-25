@@ -7,6 +7,7 @@ use ikarita_jsonc::inflect::Inflections;
 use ikarita_model::{Facts, ReaderError, RouteStart, StepFact, Stop};
 
 use super::templates::{Finder, Named};
+use super::views::prefix;
 use super::{Answer, Pages, is_view};
 use crate::child::{Kind, RbFiles};
 use crate::index::Index;
@@ -167,8 +168,10 @@ fn of_names(
         let Some(class) = follow.classes.get(path) else {
             continue;
         };
+        // The folder of the views of a controller or a mailer.
+        let folder = prefix(follow.pages.app, path).unwrap_or_default();
         let text = context.files.bytes(path)?;
-        for (line, named) in finder.of_code(&String::from_utf8_lossy(&text)) {
+        for (line, named) in finder.of_code(&folder, &String::from_utf8_lossy(&text)) {
             let (Named::View(to) | Named::Browser(to)) = named;
             let mut members = class.file.inside.members.iter();
             let own = members.rfind(|own| own.first <= line && line <= own.last);

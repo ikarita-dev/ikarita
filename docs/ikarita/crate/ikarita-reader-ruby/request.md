@@ -50,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 7 parts inside, 13 related parts outside and 49 relations.
+This part has 7 parts inside, 13 related parts outside and 50 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -62,9 +62,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::request::lines`](request/lines.md) · The lines of a request in a Rails app (33f), each with its place in the code: from the routes to the controllers, from the code to the views, from a view to its partials and layouts, and to the files for the browser. · uses 7, used by 1
 - [module `ikarita-reader-ruby::request::pages`](request/pages.md) · The view that each action shows (33f): the one that the action names, or the one with the name of the action, as Rails does. · uses 7, used by 0
 - [module `ikarita-reader-ruby::request::stations`](request/stations.md) · The stations of a Rails app (33f), each one from a fact: a route that a controller answers, a class of Active Record, a view that a controller shows, a file that a view loads. · uses 6, used by 0
-- [module `ikarita-reader-ruby::request::steps`](request/steps.md) · Follows each request of a Rails app from its route to the code and the views that it can use. · uses 11, used by 1
+- [module `ikarita-reader-ruby::request::steps`](request/steps.md) · Follows each request of a Rails app from its route to the code and the views that it can use. · uses 12, used by 1
 
 ### Row 2
 
 - [module `ikarita-reader-ruby::request::templates`](request/templates.md) · What a view names by a fixed text (33f): the partials that it renders, and the files for the browser that it loads. · uses 3, used by 2
-- [module `ikarita-reader-ruby::request::views`](request/views.md) · The views of a Rails app by their names (33f): a name of Rails has no format and no handler, and a relative one is looked for in the folder of the controller, then in the folders of the classes above it. · uses 5, used by 1
+- [module `ikarita-reader-ruby::request::views`](request/views.md) · The views of a Rails app by their names (33f): a name of Rails has no format and no handler, and a relative one is looked for in the folder of the controller, then in the folders of the classes above it. · uses 5, used by 2

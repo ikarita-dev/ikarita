@@ -58,6 +58,11 @@ impl<'f> Follow<'f> {
             out(Stop::member(owner, &member.name), on.sure);
             return (true, self.result(on, owner, member));
         }
+        // A class in `app/models` can be no record, with its own `initialize`.
+        let is_made = name == "new" && on.form == Form::Class;
+        if is_made && let Some((owner, _)) = self.classes.method(on.path, "initialize") {
+            out(Stop::member(owner, "initialize"), on.sure);
+        }
         if class.role == Role::Model && !link.words.is_empty() {
             self.loads(on, &link.words, out);
         }
@@ -80,10 +85,7 @@ impl<'f> Follow<'f> {
         if name == "[]" && on.form == Form::Many {
             return (true, with(Form::One));
         }
-        if name == "new" && on.form == Form::Class {
-            if let Some((owner, _)) = self.classes.method(on.path, "initialize") {
-                out(Stop::member(owner, "initialize"), on.sure);
-            }
+        if is_made {
             return (true, with(Form::One));
         }
         if self.has_attribute(on.path, name) {

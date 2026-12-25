@@ -81,6 +81,7 @@ impl<'a> Finder<'a, '_> {
 
     /// The names of one view, each with its line, in the order of the text.
     pub(super) fn of(&self, path: &str, text: &str) -> Vec<(u32, Named<'a>)> {
+        let folder = folder_of(self.views.label(path));
         let mut found = Vec::new();
         for (line, number) in text.lines().zip(1..) {
             let start = line.trim_start();
@@ -90,7 +91,11 @@ impl<'a> Finder<'a, '_> {
             {
                 continue;
             }
-            self.partials(path, line, |view| found.push((number, Named::View(view))));
+            self.partials(folder, line, |view| {
+                if view != path {
+                    found.push((number, Named::View(view)));
+                }
+            });
             self.browser(line, |file| found.push((number, Named::Browser(file))));
         }
         found
@@ -98,13 +103,13 @@ impl<'a> Finder<'a, '_> {
 
     /// The names in the code of a helper, a model or a job: a partial with
     /// its folder, and a controller of Stimulus.
-    pub(super) fn of_code(&self, text: &str) -> Vec<(u32, Named<'a>)> {
+    pub(super) fn of_code(&self, folder: &str, text: &str) -> Vec<(u32, Named<'a>)> {
         let mut found = Vec::new();
         for (line, number) in text.lines().zip(1..) {
             if line.trim_start().starts_with('#') {
                 continue;
             }
-            self.partials("", line, |view| found.push((number, Named::View(view))));
+            self.partials(folder, line, |view| found.push((number, Named::View(view))));
             self.stimulus(line, true, |file| {
                 found.push((number, Named::Browser(file)));
             });
@@ -112,19 +117,13 @@ impl<'a> Finder<'a, '_> {
         found
     }
 
-    fn partials(&self, path: &str, line: &str, mut add: impl FnMut(&'a str)) {
+    fn partials(&self, folder: &str, line: &str, mut add: impl FnMut(&'a str)) {
         // Rails looks in the folder of the controller, which is the folder
         // of its views, then in the one of `ApplicationController`.
-        let own = match path {
-            "" => "",
-            path => folder_of(self.views.label(path)),
-        };
-        let folders = [own, "application"];
+        let folders = [folder, "application"];
         let mut one = |kind, name: &str| {
             let views = self.views.of(kind, name, &folders);
-            if let Some(view) = views.first().filter(|view| **view != path) {
-                add(view);
-            }
+            views.first().into_iter().for_each(|view| add(view));
         };
         for word in ["render", "partial!"] {
             for rest in after(line, word) {
