@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/reader-go/src/patterns.rs:20`](../../../../crates/reader-go/src/patterns.rs#L20)
 - [module `ikarita-reader-go::tokens`](tokens.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/source.rs:15`](../../../../crates/reader-go/src/patterns/source.rs#L15)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 

@@ -32,6 +32,6 @@ function insideSection(part, world) {
   const count = part.folder.relations;
   return section('inside-items', 'Inside', items.length, [
     element('ul', 'inside-list', items.map((item) => element('li', null, partLink(item, 'inside-part', world.show)))),
-    count > 0 && element('p', 'inside-relations', `${plural(count, 'relation', 'relations')} between the parts inside.`),
+    count > 0 && element('p', 'inside-relations', `${plural(count, 'relation')} between the parts inside.`),
   ]);
 }

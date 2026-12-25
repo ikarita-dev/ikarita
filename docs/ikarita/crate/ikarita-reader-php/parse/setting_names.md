@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-php::parse::members`](members.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:104`](../../../../../crates/reader-php/src/parse/members.rs#L104)
 - [module `ikarita-reader-php::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-php/src/parse/walk.rs:180`](../../../../../crates/reader-php/src/parse/walk.rs#L180)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

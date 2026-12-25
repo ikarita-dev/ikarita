@@ -18,7 +18,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - addresses whose host is not a fixed text
   - [`web/postcards/printer.py:25`](../../web/postcards/printer.py#L25)
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - cron jobs of the server: no file of the repository declares them
 - entry points of frameworks with no pattern
 - functions and classes that a signal, a plugin or a name in a string gives

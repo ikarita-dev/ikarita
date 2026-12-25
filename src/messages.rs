@@ -6,7 +6,7 @@
 use std::io;
 
 use ikarita_git::{GitError, GitVersion};
-use ikarita_model::NAME;
+use ikarita_model::{FromFiles, NAME};
 
 use crate::errors::ErrorMessage;
 use crate::version::stamp::{from_source, without_build};
@@ -277,6 +277,31 @@ pub fn map_folder_ignored(path: &str) -> Notice {
             "git ignores {path}, so the map cannot be committed and \"{NAME} check\" does not see it. Remove the rule that \"git check-ignore -v {path}\" shows."
         ),
     }
+}
+
+/// The warning `read-from-files` (10d): the command of the language gave no
+/// answer, so the reader read the files alone. `all` is not empty.
+#[must_use]
+pub fn read_from_files(all: &[FromFiles]) -> Option<Notice> {
+    let first = all.first()?;
+    let (command, manifest) = (first.command, &first.manifest);
+    let reason = match &first.version {
+        Some(version) if !first.missing => {
+            format!("{manifest} needs {command} {version}, and the {command} here is older")
+        }
+        _ if !first.missing => format!("the {command} here is too old for {manifest}"),
+        _ => format!("the command \"{command}\" is needed for {manifest} and was not found"),
+    };
+    let others = match all.len() - 1 {
+        0 => String::new(),
+        others => format!(" (and for {others} more)"),
+    };
+    Some(Notice {
+        code: "read-from-files",
+        message: format!(
+            "{reason}{others}. {NAME} read the packages from the files and downloaded nothing. The map has each package, but {command} did not check the list."
+        ),
+    })
 }
 
 /// The warning `map-file-case`: a file of the tree is a map file with

@@ -29,7 +29,7 @@ None.
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 8 relations of parts inside · [`crates/reader-go/src/request/index.rs:9`](../../../../crates/reader-go/src/request/index.rs#L9)
 - [module `ikarita-reader-go::tags`](tags.md) · approximate · path in the code · [`crates/reader-go/src/request.rs:216`](../../../../crates/reader-go/src/request.rs#L216)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 

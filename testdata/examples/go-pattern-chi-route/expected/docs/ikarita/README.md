@@ -23,7 +23,6 @@ A page with the section "Addresses to check" names the addresses that can use it
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - chi route patterns that the map cannot read
   - [`admin/admin.go:35`](../../admin/admin.go#L35)
 - entry points of frameworks with no pattern

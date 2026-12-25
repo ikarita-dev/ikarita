@@ -18,6 +18,8 @@ pub(crate) const NO_ENGINE: &str = "database packages that do not name their eng
 pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is not a fixed text";
 pub(crate) const DEFAULT_ENGINE: &str = "the database engine that the environment chooses: the map shows the default of the configuration";
 pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
+pub(crate) const OPEN_QUERY: &str =
+    "queries of a CakePHP or a Laravel app whose table the code does not name";
 pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
 pub(crate) const NOT_ON_MAP: &str = "routes whose controller is not on the map";
 pub(crate) const NO_ROUTE: &str = "controllers that no route of the map reaches";
@@ -52,6 +54,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         ENV_DYNAMIC,
         DEFAULT_ENGINE,
         REFUSED,
+        OPEN_QUERY,
         OVER_FILES,
         NOT_ON_MAP,
         NO_ROUTE,

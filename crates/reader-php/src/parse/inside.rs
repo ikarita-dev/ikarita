@@ -5,10 +5,14 @@ use std::collections::HashSet;
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
 
+use super::asks::{self, Ask, Room};
 use super::calls::{self, Vars};
 use super::members::Seen;
-use super::value::HOLE;
-use super::{REFERENCES, fixed_text, line_of, text};
+use super::{REFERENCES, line_of, text};
+
+mod layout;
+
+use layout::{layout, layout_call};
 
 /// What a site names.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -33,11 +37,23 @@ pub(crate) enum Kind {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct Member {
     /// The name in lowercase: PHP finds a method in each case. No text for
-    /// the code in no method.
+    /// the code in no method; `name()` for a function of the file.
     pub name: String,
     pub first: u32,
     pub last: u32,
     pub names: Vec<(Kind, String)>,
+    /// What it does with its objects (35a).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub asks: Vec<Ask>,
+    /// The places in `asks` of what it returns.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub gives: Vec<u32>,
+    /// Its parameters with a class: the name, the class and the line.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub takes: Vec<(String, String, u32)>,
+    /// The properties of the object that it sets, with their value.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub sets: Vec<(String, u32)>,
 }
 
 /// The members of a file, the code in no method first.
@@ -58,8 +74,13 @@ pub(crate) struct Inside {
     /// The parameters of the constructor with their class.
     #[serde(skip)]
     given: Vec<(String, String)>,
+    /// The fixed text of the property that names the table of a model, or
+    /// the default table of a controller.
+    pub table: Option<String>,
     #[serde(skip)]
     pub(super) vars: Vars,
+    #[serde(skip)]
+    pub(super) room: Room,
 }
 
 impl Inside {
@@ -69,6 +90,19 @@ impl Inside {
         methods
             .find(|member| (member.first..=member.last).contains(&line))
             .or(self.members.first())
+    }
+
+    /// A new method, or a new function of the file.
+    fn enter(&mut self, name: String, node: Node<'_>) {
+        let last = u32::try_from(node.end_position().row).map_or(u32::MAX, |row| row + 1);
+        self.members.push(Member {
+            name,
+            first: line_of(node),
+            last,
+            ..Member::default()
+        });
+        self.vars.clear();
+        self.room = Room::default();
     }
 
     pub(super) fn add(&mut self, member: usize, kind: Kind, name: String) {
@@ -89,6 +123,10 @@ const CONDITIONS: [&str; 7] = [
     "arrow_function",
 ];
 
+fn is_function(kind: &str) -> bool {
+    matches!(kind, "method_declaration" | "function_definition")
+}
+
 pub(super) fn property(name: &str) -> String {
     name.trim_start_matches('$').to_ascii_lowercase()
 }
@@ -102,27 +140,30 @@ pub(super) fn take(kind: &str, node: Node<'_>, seen: &Seen<'_, '_>, inside: &mut
     let field = |name: &str| node.child_by_field_name(name);
     if kind == "method_declaration" && seen.in_class() {
         let name = field("name").map_or("", |name| text(name, source));
-        let last = u32::try_from(node.end_position().row).map_or(u32::MAX, |row| row + 1);
-        inside.members.push(Member {
-            name: name.to_ascii_lowercase(),
-            first: line_of(node),
-            last,
-            names: Vec::new(),
-        });
-        inside.vars.clear();
+        inside.enter(name.to_ascii_lowercase(), node);
         if let Some(class) = field("return_type").and_then(|node| type_of(node, seen)) {
             inside.returns.push((name.to_ascii_lowercase(), class));
         }
         return;
     }
-    let mut above = seen.above.iter();
-    let in_method = above.any(|node| node.kind() == "method_declaration");
+    let is_body = |node: &Node<'_>| is_function(node.kind());
+    if kind == "function_definition" && !seen.above.iter().any(is_body) {
+        let name = field("name").map_or("", |name| text(name, source));
+        let name = seen.names.declared(name).to_ascii_lowercase();
+        inside.enter(format!("{name}()"), node);
+        if let Some(class) = field("return_type").and_then(|node| type_of(node, seen)) {
+            inside.returns.push((format!("{name}()"), class));
+        }
+        return;
+    }
+    let in_method = seen.above.iter().any(is_body);
     let member = if in_method {
         inside.members.len() - 1
     } else {
         0
     };
     calls::take(kind, node, seen, member, inside);
+    asks::take(kind, node, seen, member, inside);
     match kind {
         "name" | "qualified_name" | "relative_name" => {
             if let Some((kind, class)) = class(node, seen) {
@@ -183,6 +224,11 @@ pub(super) fn take(kind: &str, node: Node<'_>, seen: &Seen<'_, '_>, inside: &mut
                 return;
             };
             let name = property(field("name").map_or("", |name| text(name, source)));
+            let mut around = seen.above.iter().rev().skip(1);
+            if around.next().is_some_and(is_body) {
+                let take = (name.clone(), class.clone(), line_of(node));
+                inside.members[member].takes.push(take);
+            }
             if kind == "property_promotion_parameter" {
                 inside.holds.push((name, class));
             } else if inside.members[member].name == "__construct" {
@@ -229,6 +275,12 @@ pub(super) fn type_of(node: Node<'_>, seen: &Seen<'_, '_>) -> Option<String> {
     let named = match node.kind() {
         "named_type" => node,
         "optional_type" => node.named_child(0)?,
+        // One of two classes: the first one, as a person reads it.
+        "union_type" => {
+            let mut cursor = node.walk();
+            let mut classes = node.named_children(&mut cursor);
+            classes.find(|class| class.kind() == "named_type")?
+        }
         _ => return None,
     };
     Some(seen.names.class(text(named, seen.source)))
@@ -269,59 +321,6 @@ fn assigned(node: Node<'_>, seen: &Seen<'_, '_>, member: usize, inside: &mut Ins
         _ => None,
     };
     inside.holds.extend(class.map(|class| (name, class)));
-}
-
-/// The calls of CakePHP that choose the layout.
-fn layout_call(
-    node: Node<'_>,
-    name: &str,
-    seen: &Seen<'_, '_>,
-    member: usize,
-    inside: &mut Inside,
-) {
-    let argument = |at: u32| {
-        node.child_by_field_name("arguments")
-            .and_then(|list| list.named_child(at)?.named_child(0))
-    };
-    match name {
-        "setLayout" | "layout" => {
-            if let Some(value) = argument(0) {
-                layout(Some(value), seen, member, inside);
-            }
-        }
-        "disableAutoLayout" => layout(None, seen, member, inside),
-        "enableAutoLayout" | "autoLayout"
-            if argument(0)
-                .is_some_and(|value| text(value, seen.source).eq_ignore_ascii_case("false")) =>
-        {
-            layout(None, seen, member, inside);
-        }
-        "render" => {
-            if let Some(value) = argument(1) {
-                layout(Some(value), seen, member, inside);
-            }
-        }
-        _ => {}
-    }
-}
-
-fn layout(value: Option<Node<'_>>, seen: &Seen<'_, '_>, member: usize, inside: &mut Inside) {
-    let name = match value {
-        None => String::new(),
-        Some(value) if matches!(value.kind(), "null" | "boolean") => String::new(),
-        Some(value) => fixed_text(value, seen.source).unwrap_or_else(|| HOLE.to_string()),
-    };
-    let mut around = seen.above.iter().rev();
-    let sometimes = around
-        .by_ref()
-        .take_while(|node| node.kind() != "method_declaration")
-        .any(|node| CONDITIONS.contains(&node.kind()));
-    let kind = if sometimes {
-        Kind::MaybeLayout
-    } else {
-        Kind::Layout
-    };
-    inside.add(member, kind, name);
 }
 
 #[cfg(test)]

@@ -27,7 +27,6 @@ In [Laravel app `fixed`](php-app/fixed.md):
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - classes and functions that a service container, a facade, a hook or a name in a string gives
 - cron jobs of the server: no file of the repository declares them
 - database packages that do not name their engine

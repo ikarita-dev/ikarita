@@ -508,10 +508,6 @@
       "place": null
     },
     {
-      "text": "calls through a trait",
-      "place": null
-    },
-    {
       "text": "constants that Ruby finds through an ancestor or by a name in a string",
       "place": null
     },

@@ -20,9 +20,7 @@ function sendService() {
 
 // `name` is a key of `sendReason`.
 function sendFailure(name, detail) {
-  const error = new Error(name);
-  error.detail = detail;
-  return error;
+  return Object.assign(new Error(name), { detail });
 }
 
 // Bytes as base64url with no padding (RFC 4648, section 5).
@@ -44,9 +42,9 @@ function sharedSnapshot(position) {
     else delete holder[last];
   }
   for (const { description } of [...data.now.parts, ...(data.change ? data.change.removedParts : [])]) {
-    const own = description && description.descriptionFile;
+    const own = description?.descriptionFile;
     // `<tool>/<model>` and `unknown` stay.
-    if (own && own.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
+    if (own?.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
   }
   return `${JSON.stringify({ ...data, mode: 'shared', start: position, descriptionFiles: null, served: false })}\n`;
 }
@@ -92,7 +90,7 @@ async function askService(service, path, init) {
       ...init, headers, credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', signal,
     });
   } catch (error) {
-    throw sendFailure(error && error.name === 'TimeoutError' ? 'timeout' : key ? 'stopped' : 'network');
+    throw sendFailure(error?.name === 'TimeoutError' ? 'timeout' : key ? 'stopped' : 'network');
   }
   // The server names a failure of its own request with 502 or 504.
   if (key && [502, 504].includes(response.status)) throw sendFailure(response.status === 504 ? 'timeout' : 'network');
@@ -102,7 +100,7 @@ async function askService(service, path, init) {
 
 function refusal(status, body) {
   if (status === 429) return sendFailure('too-many');
-  const error = body && body.error;
+  const error = body?.error;
   const message = error && typeof error.message === 'string' ? error.message.slice(0, 300) : '';
   return message ? sendFailure('refused', message) : sendFailure('answer');
 }
@@ -150,14 +148,8 @@ function keptTokens() {
 
 // False when the browser keeps nothing (a private window).
 function keepToken(added, removedId) {
-  try {
-    const list = keptTokens().filter((item) => item.id !== removedId);
-    if (added) list.push(added);
-    localStorage.setItem(SEND_RECORD, JSON.stringify(list));
-    return true;
-  } catch (error) {
-    return false;
-  }
+  const list = keptTokens().filter((item) => item.id !== removedId);
+  return keep(SEND_RECORD, JSON.stringify(added ? [...list, added] : list));
 }
 
 // Copies the link in the click itself (a `ClipboardItem` with a
@@ -187,7 +179,7 @@ function sendReason(error, service) {
     browser: 'This browser cannot lock the map: it needs the Web Crypto API and CompressionStream.',
     stopped: 'The map server stopped. Run {{NAME}} open again to share.',
   };
-  return reasons[error && error.message] || 'The page could not read its map.';
+  return reasons[error?.message] || 'The page could not read its map.';
 }
 
 // The command of the share at the position (14c).

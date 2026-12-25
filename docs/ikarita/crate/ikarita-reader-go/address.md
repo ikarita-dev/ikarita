@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-go::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/address.rs:14`](../../../../crates/reader-go/src/address.rs#L14)
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/address.rs:15`](../../../../crates/reader-go/src/address.rs#L15)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 

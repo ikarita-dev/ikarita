@@ -26,8 +26,12 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:8`](../../../../crates/reader-go/src/modules.rs#L8)
+- [module `ikarita-reader-go::from_files`](from_files.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:12`](../../../../crates/reader-go/src/modules.rs#L12)
 - [module `ikarita-reader-go::golist`](golist.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:10`](../../../../crates/reader-go/src/modules.rs#L10)
+- [module `ikarita-reader-go::gomod`](gomod.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:12`](../../../../crates/reader-go/src/modules.rs#L12)
 - [module `ikarita-reader-go::paths`](paths.md) · approximate · `use` line · [`crates/reader-go/src/modules.rs:11`](../../../../crates/reader-go/src/modules.rs#L11)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -45,7 +49,9 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_go__entries["module entries"]
   crate__ikarita_reader_go__folders["module folders"]
+  crate__ikarita_reader_go__from_Ufiles["module from_files"]
   crate__ikarita_reader_go__golist["module golist"]
+  crate__ikarita_reader_go__gomod["module gomod"]
   crate__ikarita_reader_go__modules["module modules"]:::this
   crate__ikarita_reader_go__package["module package"]
   crate__ikarita_reader_go__packages["module packages"]
@@ -53,7 +59,9 @@ flowchart TB
   crate__ikarita_reader_go__entries -.-> crate__ikarita_reader_go__modules
   crate__ikarita_reader_go__folders -.-> crate__ikarita_reader_go__modules
   crate__ikarita_reader_go__modules -.-> crate__ikarita_model
+  crate__ikarita_reader_go__modules -.-> crate__ikarita_reader_go__from_Ufiles
   crate__ikarita_reader_go__modules -.-> crate__ikarita_reader_go__golist
+  crate__ikarita_reader_go__modules -.-> crate__ikarita_reader_go__gomod
   crate__ikarita_reader_go__modules -.-> crate__ikarita_reader_go__paths
   crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__modules
   crate__ikarita_reader_go__packages -.-> crate__ikarita_reader_go__modules

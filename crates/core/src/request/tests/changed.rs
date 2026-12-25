@@ -32,6 +32,7 @@ fn core(map: Map, changed: &[String]) -> CoreMap {
         tree: Default::default(),
         reach: Default::default(),
         flows: Vec::new(),
+        from_files: Vec::new(),
     }
 }
 

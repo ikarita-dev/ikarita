@@ -110,6 +110,8 @@ impl Facts {
         sort_unique(&mut self.packages);
         sort_unique(&mut self.variables);
         sort_unique(&mut self.tables);
+        sort_unique(&mut self.open_queries);
+        sort_unique(&mut self.functions);
         sort_unique(&mut self.runs);
         sort_unique(&mut self.mains);
         sort_unique(&mut self.addresses);

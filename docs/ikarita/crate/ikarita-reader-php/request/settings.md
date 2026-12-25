@@ -31,9 +31,9 @@ None.
 ## Used by
 
 - [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/lines.rs:10`](../../../../../crates/reader-php/src/request/lines.rs#L10)
-- [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/steps.rs:8`](../../../../../crates/reader-php/src/request/steps.rs#L8)
+- [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/steps.rs:10`](../../../../../crates/reader-php/src/request/steps.rs#L10)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

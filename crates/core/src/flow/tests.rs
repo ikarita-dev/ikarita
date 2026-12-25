@@ -115,6 +115,7 @@ fn core(modules: &[&str]) -> CoreMap {
         tree,
         reach: Default::default(),
         flows,
+        from_files: Vec::new(),
     }
 }
 

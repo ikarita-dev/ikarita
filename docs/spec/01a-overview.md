@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:56:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:24:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -98,8 +98,9 @@ Each spec file obeys these rules. A rule in a later file never weakens
 one of them.
 
 - **One binary, no runtime.** The tool is one binary. It needs the `cargo`
-  command for a Rust repository and the `go` command for a Go repository,
-  and `git` (D56, D59).
+  command for a Rust repository and `git` (D56, D59). For a Go repository
+  it uses the `go` command, and reads the files alone when `go` is missing
+  or too old (D858).
 - **No configuration file.** The tool finds the structure itself (D18,
   D57). A command never asks a question.
 - **No language model in the tool.** The tool does all exact work. No
@@ -271,6 +272,7 @@ one of them.
 | [33d](/spec/33d-request-map-rust-work.md) | The path of a request in Rust | the routes, the steps, the tables, the templates, the example, the speed, the order of work |
 | [33e](/spec/33e-request-map-go.md) | The path of a request in Go | the routes of five libraries, the steps, the tables of SQL and GORM, the pages, the example, the measures, the limits |
 | [34a](/spec/34a-read-files.md) | Read a file | the text of a file over the map of a served page: Markdown as a document, other text with line numbers; the safety, the limits, the history, the tests |
+| [35a](/spec/35a-follow-one-address.md) | Follow one address | how a person chooses an address, its way in the first picture, the card in words, the tables of CakePHP and Laravel, the data |
 
 # Decisions covered
 

@@ -5,25 +5,18 @@
 // description (D52).
 function showFacts(node, level, buttons, notRead, parts) {
   const facts = level.data.facts;
-  const items = [
-    plural(facts.parts, 'part', 'parts'),
-    plural(facts.relations, 'relation', 'relations'),
-  ];
-  if (facts.outside > 0) {
-    items.push(plural(facts.outside, 'related part outside', 'related parts outside'));
-  }
   // The same count as the head and as `N parts`: each box of the frame,
   // a folder and a data store too (D269), not a folder of files (D503).
-  if (facts.noDescription > 0) {
-    const folders = level.data.parts.filter((name) => hasFiles(parts.get(name))).length;
-    items.push(`${facts.noDescription} of ${plural(facts.parts - folders, 'part', 'parts')} ${facts.noDescription === 1 ? 'has' : 'have'} no description`);
-  }
-  // The languages that no reader reads, on the first picture (D209).
-  if (level.data.open === null && notRead.length > 0) {
-    items.push(`not read: ${notRead.map((item) => `${item.language} ${plural(item.files, 'file', 'files')}`).join(', ')}`);
-  }
-  if (level.places.flow) items.splice(0, items.length, level.places.flow.summary);
-  const text = element('span', 'facts-text', items.join(' · '), { title: items.join(' · ') });
-  node.replaceChildren(text, ...buttons.filter(Boolean));
+  const folders = level.data.parts.filter((name) => hasFiles(parts.get(name))).length;
+  const items = level.places.flow?.summary ?? [
+    plural(facts.parts, 'part'),
+    plural(facts.relations, 'relation'),
+    facts.outside > 0 && plural(facts.outside, 'related part outside', 'related parts outside'),
+    facts.noDescription > 0 && `${facts.noDescription} of ${plural(facts.parts - folders, 'part')} ${facts.noDescription === 1 ? 'has' : 'have'} no description`,
+    // The languages that no reader reads, on the first picture (D209).
+    level.data.open === null && notRead.length > 0 && `not read: ${notRead.map((item) => `${item.language} ${plural(item.files, 'file')}`).join(', ')}`,
+  ].filter(Boolean).join(' · ');
+  const text = element('span', 'facts-text', items, { title: items });
+  node.replaceChildren(text, ...buttons);
   node.hidden = false;
 }

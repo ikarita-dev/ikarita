@@ -22,7 +22,7 @@ Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 4a21546. The co
 
 The doc comment:
 
-> The routes that reach each file, in a snapshot (14a, "The top level"; 33b): the JSON form of the core data.
+> The routes that reach each file (33b) and the way of each address (35a), in a snapshot (14a, "The top level"): the JSON form of the core data.
 
 ## Entry points and pages
 
@@ -30,7 +30,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/reach_json.rs:3`](../../../../src/reach_json.rs#L3)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/reach_json.rs:3`](../../../../src/reach_json.rs#L3)
 
 ## Used by
 

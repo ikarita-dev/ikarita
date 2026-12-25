@@ -28,7 +28,7 @@ None.
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/env.rs:8`](../../../../crates/reader-go/src/env.rs#L8)
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · path in the code · [`crates/reader-go/src/env.rs:19`](../../../../crates/reader-go/src/env.rs#L19)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 

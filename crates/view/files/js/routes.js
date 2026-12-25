@@ -46,6 +46,8 @@ function chooser(part) {
 }
 
 const nearestApp = (part, parts) => [part, ...partsAbove(part, parts)].find((up) => up.role === 'app');
+// The picture that shows an address: the one of its App, when it has one.
+const pictureOfAddress = ({ owner }, parts, levels) => [nearestApp(owner, parts)?.name].find((name) => levels.has(name));
 
 // The route with the path of an address, where `{x}` and `*` stand for any
 // text, or a path with this text.
@@ -59,14 +61,16 @@ function routeFinder(text) {
   };
 }
 
-// One row for each address and page of the code that answers: the methods
-// of the address together, the rows by the file of the code.
-function routeGroups(routes) {
+// One row for each address, page and function that answers: the methods of
+// the address that run the same code together, the rows by the file of the
+// code. `number` is the first route of the row that the map can follow.
+function routeGroups(routes, ways) {
   const rows = new Map();
-  for (const { owner, item: { label, page = '—' }, sure } of routes) {
+  for (const { owner, item: { label, page = '—' }, sure, number } of routes) {
     const [method, path] = label.split(/ (.*)/s);
-    const key = `${owner.name}\n${path}\n${page}`;
-    const row = rows.get(key) || { owner, path, page, methods: '' };
+    const code = ways.code.get(number);
+    const key = [owner.name, path, page, code?.path, code?.name].join('\n');
+    const row = rows.get(key) || { owner, path, page, methods: '', number: ways.routes.has(number) ? number : null };
     row.sure ||= sure;
     if (method !== 'ANY') row.methods += ` ${method}`;
     rows.set(key, row);
@@ -74,45 +78,55 @@ function routeGroups(routes) {
   return [...rows.values()].sort((a, b) => codeOrder(a.owner.code.path || '', b.owner.code.path || '') || codeOrder(a.path, b.path));
 }
 
-// The code, then each of its routes; `quiet` names no approximate row, and
-// `paged` says that the map knows the page of a route, or that it has none.
-function routeGroup(owner, rows, world, quiet, paged, path) {
-  const words = (cls, text) => element('span', cls, breakable(text, /(?<=[/_])/));
-  return element('div', 'route-group', [
-    element('div', null, [partLink(owner, 'owner', world.go), path && words('owner-path', path)]),
-    rows.map(({ path, page, methods, sure }) => actionButton('route', [
-      append(words('', path), element('span', 'route-method', [methods, !quiet && !sure && ' approximate'])),
-      paged && words('route-page', page),
-    ], () => world.go(owner.name), { title: `Select ${owner.label}` })),
-  ]);
+// The address of a route as its row says it.
+function routeTitle(number, { reach, ways }) {
+  const { owner, item } = reach.routes[number];
+  const row = routeGroups(reach.routes.filter((route) => route.owner === owner), ways).find((own) => own.number === number);
+  return row ? `${row.methods} ${row.path}`.trim() : item.label;
 }
 
-// A group for each owner; owners with one name (`http.rs` of two folders)
-// have the path of their code too.
-function ownerGroups(rows, world, quiet = true, paged = true) {
+// The code, then each of its routes; `quiet` names no approximate row, and
+// `paged` says that the map knows the page of a route, or that it has none.
+// Owners with one name (`http.rs` of two folders) have the path of their
+// code too. A click on a route follows it (35a), when the map can.
+function routeList(rows, world, quiet = true, paged = true) {
+  const words = (cls, text) => element('span', cls, breakable(text, /(?<=[/_])/));
   const owners = [...new Set(rows.map((row) => row.owner))];
-  const isRepeated = ({ label }) => owners.filter((owner) => owner.label === label).length > 1;
-  return owners.map((owner) => routeGroup(owner, rows.filter((row) => row.owner === owner), world, quiet, paged, isRepeated(owner) && owner.code.path));
+  return owners.map((owner) => element('div', 'route-group', [
+    element('div', null, [partLink(owner, 'owner', world.go), owners.some((other) => other !== owner && other.label === owner.label) && words('owner-path', owner.code.path)]),
+    rows.filter((row) => row.owner === owner).map(({ path, page, methods, sure, number }) => actionButton('route', [
+      append(words('', path), element('span', 'route-method', [methods, !quiet && !sure && ' approximate'])),
+      paged && words('route-page', page),
+    ], (event) => (number === null ? world.go(owner.name) : world.follow(number, event.detail === 0)), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
+  ]));
 }
 
 // All routes of the App, by the code that answers them, each with the page
 // that it shows (33a, "The routes").
 function routesSection(part, world) {
-  if (!part.facts.some((fact) => fact.name === 'urls')) return null;
+  if (!hasFact(part, 'urls')) return null;
   const app = nearestApp(part, world.parts);
-  const rows = routeGroups(world.reach.routes.filter(({ owner }) => nearestApp(owner, world.parts) === app));
+  const rows = routeGroups(world.reach.routes.filter(({ owner }) => nearestApp(owner, world.parts) === app), world.ways);
   const list = element('div');
   const field = element('input', 'route-field', null, { placeholder: 'Paste or type a URL', 'aria-label': 'Paste or type a URL', spellcheck: 'false' });
   const card = section('routes', 'All routes', '', [field, element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).'), list]);
   const draw = () => {
     const finds = routeFinder(field.value);
     const found = rows.filter((row) => finds(row.path));
-    list.replaceChildren(...ownerGroups(found, world));
+    list.replaceChildren(...routeList(found, world));
     const { size } = new Set(found.map((row) => row.path));
     card.querySelector('.count-chip').textContent = size;
     if (size === 0) list.append(element('p', 'none-here', 'No route of this app has this URL.'));
   };
   field.addEventListener('input', draw);
+  // Enter follows the only address that is left (35a).
+  field.addEventListener('keydown', (event) => {
+    const only = list.querySelectorAll('.route');
+    if (event.key !== 'Enter' || only.length !== 1) return;
+    // The same key must not press the button that gets the focus.
+    event.preventDefault();
+    only[0].click();
+  });
   draw();
   return card;
 }

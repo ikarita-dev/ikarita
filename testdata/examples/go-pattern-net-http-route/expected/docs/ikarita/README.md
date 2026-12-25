@@ -22,7 +22,6 @@ A page with the section "Addresses to check" names the addresses that can use it
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - entry points of frameworks with no pattern
 - folders that the code serves or holds and that are not in the repository
   - [`api/api.go:13`](../../api/api.go#L13)

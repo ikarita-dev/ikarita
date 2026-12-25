@@ -21,6 +21,8 @@ function readLinks(data) {
   return { now: base(links.now), before: base(links.before), notCommitted: new Set(links.notCommitted || []) };
 }
 
+const codeLink = (text, attributes) => element('a', 'place link', text, { ...attributes, target: '_blank', rel: 'noopener noreferrer' });
+
 // `<path>:<line>` or `<path>`, a link only to that exact place; `before`
 // has no test of `notCommitted` (D146). A folder ends with `/` (28a).
 function placeNode(links, place, before) {
@@ -30,7 +32,7 @@ function placeNode(links, place, before) {
   if (base === null || (!before && (links.notCommitted.has(place.path) || (folder && [...links.notCommitted].some((file) => file.startsWith(place.path)))))) return element('span', 'place', text);
   const path = place.path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/');
   const href = `${folder ? base.replace('/blob/', '/tree/') : base}${path}${place.line === null ? '' : `#L${place.line}`}`;
-  return element('a', 'place link', text, { href, target: '_blank', rel: 'noopener noreferrer' });
+  return codeLink(text, { href });
 }
 
 // A doc comment as plain text: paragraphs, blocks of ``` or ~~~, and
@@ -64,7 +66,7 @@ function writtenLine({ by, at, commit, codeChanged }, links) {
   if (commit) {
     const short = commit.slice(0, 7);
     words.push(`${words.length > 0 ? ',' : ''} for commit `, links.now && commit.length === 40
-      ? element('a', 'place link', short, { href: links.now.replace(/blob\/.*/, `commit/${commit}`), title: commit, target: '_blank', rel: 'noopener noreferrer' })
+      ? codeLink(short, { href: links.now.replace(/blob\/.*/, `commit/${commit}`), title: commit })
       : element('span', null, short, { title: commit }));
   }
   return element('p', 'age', [words.length > 0 && ['Written', words, '.'], codeChanged && ' The code changed after this text.']);

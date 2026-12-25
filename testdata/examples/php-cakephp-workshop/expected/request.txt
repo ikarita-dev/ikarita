@@ -1,0 +1,83 @@
+# The path of each request, written by hand from the code in repo/.
+# "~" is approximate: the code has more than one way.
+# The code before each address (beforeFilter) is not in a path.
+
+ANY /
+  answer src/Controller/DeskController.php index
+  code src/Model/Table/RepairsTable.php findopen
+  read bikes
+  read repairs
+
+ANY /bikes
+  answer src/Controller/BikesController.php search
+  code src/Model/Table/SearchTrait.php searchfor
+  read bikes
+
+ANY /bikes/{id}
+  answer src/Controller/BikesController.php view
+  read bikes
+  read repairs
+
+ANY /export/{table}
+  answer src/Controller/DeskController.php export
+  open src/Controller/DeskController.php:19
+
+ANY /help
+  answer src/Controller/DeskController.php help
+
+ANY /repairs
+  answer src/Controller/RepairsController.php index
+  read repairs
+
+ANY /repairs/add
+  answer src/Controller/RepairsController.php add
+  code src/Model/Table/RepairsTable.php aftersave
+  write bikes
+  write repairs
+  write spare_parts
+
+ANY /repairs/{id}
+  answer src/Controller/RepairsController.php view
+  read bikes
+  read members
+  read repairs
+  read spare_parts
+
+ANY /repairs/{id}/close
+  answer src/Controller/RepairsController.php close
+  code src/Controller/AppController.php one
+  code src/Model/Table/RepairsTable.php aftersave
+  code src/Service/RepairClose.php bill
+  code src/Service/RepairClose.php run
+  read repairs
+  write bikes
+  write bills
+  write repairs
+
+ANY /repairs/{id}/delete
+  answer src/Controller/RepairsController.php delete
+  code src/Model/Table/RepairsTable.php afterdelete
+  read repairs
+  write repairs
+  write spare_parts
+
+ANY /reports/compare/{table}
+  answer src/Controller/ReportsController.php compare
+  read repairs
+  open src/Controller/ReportsController.php:37
+
+ANY /reports/month
+  answer src/Controller/ReportsController.php month
+  read bike_dealers
+  read bills
+  read repairs
+
+ANY /reports/parts
+  answer src/Controller/ReportsController.php parts
+  read bikes
+  read bikes_labels
+  read labels
+  read members
+  read part_shelves
+  read prices
+  read repairs

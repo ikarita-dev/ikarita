@@ -16,7 +16,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - constants that Ruby finds through an ancestor or by a name in a string
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names

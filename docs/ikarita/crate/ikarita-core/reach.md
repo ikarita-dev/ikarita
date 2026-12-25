@@ -30,7 +30,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
 - [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/reach.rs:8`](../../../../crates/core/src/reach.rs#L8)
 
@@ -61,3 +61,23 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  subgraph crate__ikarita_core__reach ["module reach"]
+    crate__ikarita_core__reach__ways["module ways"]
+  end
+  crate__ikarita_core__reach__ways -.-> crate__ikarita_model
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::reach::ways`](reach/ways.md) · The way of each address (35a): the line of the routes, the function that answers, and the tables and the services that the code of this address can use, each with its place. · uses 1, used by 0

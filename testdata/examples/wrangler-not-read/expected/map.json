@@ -217,10 +217,6 @@
       "place": null
     },
     {
-      "text": "calls through a trait",
-      "place": null
-    },
-    {
       "text": "dead-letter queues",
       "place": {
         "path": "wrangler.toml",

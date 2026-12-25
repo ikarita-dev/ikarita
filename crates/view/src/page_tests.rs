@@ -67,11 +67,11 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "'the description file'",
         "'Go to this part'",
         "'Close'",
-        "`Open · ${plural(inside, 'part', 'parts')} inside`",
+        "`Open · ${plural(inside, 'part')} inside`",
         "'Make the card larger'",
         "'Make the card smaller'",
         "'None in this picture.'",
-        "`Indirect: ${plural(indirect, 'more part', 'more parts')}, through the parts above.`",
+        "`Indirect: ${plural(indirect, 'more part')}, through the parts above.`",
         "'Stable name: '",
         "`Removed since ",
         "'Entry points and pages'",
@@ -129,7 +129,7 @@ fn the_page_starts_at_the_position_of_the_address_else_at_start() {
     assert!(code.contains(
         "window.history[push && !window.history.state?.read ? 'pushState' : 'replaceState']"
     ));
-    assert!(code.contains("!how.replace && (level || view)"));
+    assert!(code.contains("!how.replace && (level || view || other)"));
     assert!(code.contains("window.addEventListener('popstate',"));
     assert!(code.contains("window.addEventListener('hashchange',"));
 }

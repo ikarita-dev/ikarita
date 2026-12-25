@@ -33,7 +33,7 @@ None.
 - [module `ikarita-reader-go::tags`](tags.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:14`](../../../../crates/reader-go/src/package.rs#L14)
 - [module `ikarita-reader-go::tokens`](tokens.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:45`](../../../../crates/reader-go/src/package.rs#L45)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 

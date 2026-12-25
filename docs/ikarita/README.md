@@ -31,7 +31,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/exec/src/call.rs:162`](../../crates/exec/src/call.rs#L162)
   - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
   - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
-  - [`crates/reader-go/src/lib.rs:107`](../../crates/reader-go/src/lib.rs#L107)
+  - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)
+  - [`crates/reader-go/src/lib.rs:110`](../../crates/reader-go/src/lib.rs#L110)
+  - [`crates/reader-go/src/modules.rs:73`](../../crates/reader-go/src/modules.rs#L73)
   - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
   - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
@@ -92,7 +94,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 763 parts have no description.
+0 of 782 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

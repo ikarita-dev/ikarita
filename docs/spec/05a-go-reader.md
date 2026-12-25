@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T08:00:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:24:00+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -161,8 +161,8 @@ environment, in a temporary module:
 - A `go` directive newer than the installed `go` (for example `go 1.99`):
   both calls end with 1 and the message
   `go: go.mod requires go >= 1.99 (running go 1.27.2; GOTOOLCHAIN=local)`.
-  So the reader fails with `BrokenManifest`. A `toolchain` line alone
-  gives no error.
+  So the reader reads the packages from the files (see "When go cannot
+  answer"). A `toolchain` line alone gives no error.
 - A folder with only `_test.go` files: in the output, with only
   `TestGoFiles` or `XTestGoFiles`.
 - `x_darwin.go` and a file with `//go:build ignore` are in
@@ -174,9 +174,52 @@ environment, in a temporary module:
   output with `ImportPath` and `Error`, and with no file list.
 - The output is sorted by `ImportPath`. The reader does not rely on this.
 
-## When go is missing
+## When go cannot answer
 
-When the runner gives `MissingCommand { command: "go" }`, the reader fails
+`go` cannot answer when there is no `go` on the `PATH`, and when the
+installed `go` is older than the Go of the `go.mod` (D858). The reader
+then makes the parts from the files alone. It downloads nothing, and it
+never tries a newer `go` by itself: the runner keeps `GOTOOLCHAIN=local`.
+Such a computer is common: the usual `go` of a person downloads the newer
+version by itself, so the person does not see that the installed one is
+older.
+
+`go` is too old when a call fails and its message has one of these texts:
+`requires go >= `; `invalid go version '` (a `go` before 1.21 and a version
+with three numbers); `unknown directive: ` with a word that a newer Go
+added (`toolchain`, `godebug`, `tool`, `ignore`). Each other failure stops
+the tool as before (next section).
+
+The reader reads the `go.mod`: the path of `module`, the version of `go`,
+the folders of `ignore`. When the file has a line with an unknown first
+word, a block with no end, or no module path, it can be broken: the reader
+gives the error of `go`. Else it makes the list that `go list` gives:
+
+- Each folder of the module with a `.go` file of the list is a package. A
+  skipped path, a folder of an inner Go module and a folder of `ignore`
+  give none.
+- The name of a file (`x_darwin.go`, `x_linux_arm64.go`), its line
+  `//go:build` and its lines `// +build` say if `go` builds it for
+  `linux/amd64`, with the rules of the package `go/build`. The tags
+  `linux`, `amd64`, `unix`, `cgo`, `gc`, `amd64.v1` and each `go1.<n>` are
+  on; each other tag is off.
+- The first file with a package clause gives the name of the package.
+- A folder whose name no import path can have is a refused folder.
+
+**The map is the same with and without `go`**, so the map of an old
+computer and the check of the CI agree. Tests compare the facts of the two
+ways for each example with a `go.mod`, and for a module with each case of
+"What these calls do"; five public Go web apps gave the same map data on
+2026-12-25. Two differences stay possible: a file with a `go1.<n>` tag
+newer than the installed `go` is built here and not there, and a file that
+git ignores can give its package name to `go`.
+
+The map itself has no line about this, because a line that depends on the
+computer would make `ikarita check` fail on the next one. The commands
+`map`, `check`, `open` and `share` print the warning `read-from-files`
+([The commands: output and messages](/spec/10d-commands-output.md)).
+
+When there is no `go` and the `go.mod` can be broken, the reader fails
 with `MissingCommand { command: "go", neededFor: <the go.mod> }`, and the
 tool writes no partial map (D59). The tool prints the line of
 [The commands: output and messages](/spec/10d-commands-output.md) (code

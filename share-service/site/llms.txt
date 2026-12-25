@@ -40,6 +40,9 @@ to wait for a yes. This page is the reference of the commands.
 - For Laravel and CakePHP: `Addresses to check`, the addresses that use a file.
   Read this section on the page of a part before you change it, and check the
   addresses after. Not yet for another framework.
+- For Laravel and CakePHP: the way of one address in the page of `{{NAME}} open`:
+  the route, the code, the tables that it can read and write, and the page. The
+  card says what the map does not follow. Not yet for another framework.
 - The text of a file, at a click, only in `{{NAME}} open` in a terminal. A
   shared map never holds it.
 - For TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust: each content folder that the code

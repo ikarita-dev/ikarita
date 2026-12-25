@@ -550,10 +550,6 @@
       "place": null
     },
     {
-      "text": "calls through a trait",
-      "place": null
-    },
-    {
       "text": "cobra command trees across Go packages",
       "place": null
     },

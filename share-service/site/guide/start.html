@@ -64,7 +64,7 @@ Say yes to start, or say what to leave out.</code></pre>
 <p>Install {{NAME}}, make the first map, commit it, and open it.</p>
 <section class="g-part" aria-labelledby="install">
 <h3 id="install"><a href="#install">Install</a></h3>
-<p>{{NAME}} needs git 2.31 or later. To read Rust code it also needs <code>cargo</code>, and to read Go code it needs <code>go</code>. TypeScript, JavaScript, Ruby, PHP and Python need nothing more, not even Node.js, Ruby, PHP or Python.</p>
+<p>{{NAME}} needs git 2.31 or later. To read Rust code it also needs <code>cargo</code>, and to read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. TypeScript, JavaScript, Ruby, PHP and Python need nothing more, not even Node.js, Ruby, PHP or Python.</p>
 <h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://{{NAME}}.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://{{NAME}}.dev/install.sh | sh" hidden>Copy</button></div>
 <p>The <a href="/install.sh">install script</a> downloads <span class="nw">{{NAME}} {{VERSION}}</span> from GitHub, checks its SHA-256, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>

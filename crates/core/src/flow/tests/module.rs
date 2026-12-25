@@ -96,6 +96,7 @@ fn made() -> CoreMap {
         tree,
         reach: Default::default(),
         flows,
+        from_files: Vec::new(),
     }
 }
 

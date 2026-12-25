@@ -31,7 +31,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`wrangler.toml:44`](../../wrangler.toml#L44)
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - dead-letter queues
   - [`wrangler.toml:35`](../../wrangler.toml#L35)
 - entry points of frameworks with no pattern

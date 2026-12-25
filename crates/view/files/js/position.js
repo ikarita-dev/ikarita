@@ -22,33 +22,42 @@ function readText(text) {
   for (const item of text === '' ? [] : text.split('&')) {
     const at = item.indexOf('=');
     const key = item.slice(0, at);
-    if (at < 0 || !['view', 'open', 'sel'].includes(key) || key in found) continue;
+    if (at < 0 || !['view', 'open', 'sel', 'follow'].includes(key) || key in found) continue;
     const value = decodeValue(item.slice(at + 1));
     found[key] = { value, shown: value === null ? item.slice(at + 1) : value };
   }
   return found;
 }
 
-// The keys in the order `view`, `open`, `sel`, each left out at its
-// default; `open=` is level 1 when home has an open part.
+// The keys in the order `view`, `open`, `sel`, `follow`, each left out at
+// its default; `open=` is level 1 when home has an open part.
 function canonical(position, homeOpen) {
   const value = (name) => percent(name, /[A-Za-z0-9\-._~:/@]/);
   return [
     position.view !== 'structure' && `view=${position.view}`,
     position.open !== homeOpen && `open=${position.open === null ? '' : value(position.open)}`,
     position.sel !== null && `sel=${value(position.sel)}`,
+    position.follow && `follow=${value(position.follow)}`,
   ].filter(Boolean).join('&');
 }
 
 // "From a position to what the page shows" (12f).
 function resolvePosition(found, map) {
   const notices = [];
+  const home = { view: 'structure', open: map.homeOpen, sel: null };
   const absent = (item) => `The position names a part that is not on this map: ${item.shown}.`;
   let view = 'structure';
   if (found.view && VIEWS.includes(found.view.value)) view = found.view.value;
   else if (found.view) notices.push(`The position names a view that does not exist: ${found.view.shown}.`);
   let open = map.homeOpen;
   let sel = null;
+  // An address (35a) has its own picture: no other key but the App counts.
+  if (found.follow) {
+    const follow = found.follow.value === null ? null : map.routeOf(found.follow.value, found.open?.value);
+    if (follow) return { position: { ...home, ...follow }, notices };
+    notices.push(`This map cannot follow the address ${found.follow.shown}. The page shows home.`);
+    return { position: home, notices };
+  }
   const name = found.open ? found.open.value : undefined;
   if (name === '') open = null;
   else if (name !== undefined && map.isRemoved(name)) {
@@ -57,7 +66,7 @@ function resolvePosition(found, map) {
     else notices.push(`The position names a part that was removed: ${name}. The page shows the place that contained it.`);
   } else if (name !== undefined && !map.isPart(name)) {
     notices.push(`${absent(found.open)} The page shows home.`);
-    return { position: { view: 'structure', open: map.homeOpen, sel: null }, notices };
+    return { position: home, notices };
   } else if (name !== undefined && !map.hasLevel(name)) {
     open = map.levelOf(name);
     sel = name;
