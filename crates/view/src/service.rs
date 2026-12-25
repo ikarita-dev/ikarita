@@ -88,7 +88,7 @@ mod tests {
         assert_eq!(
             ground,
             format!(
-                "{}\ntry {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}\n",
+                "{}\ntry {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}\n\n// A frame of this name has its own bar around it (12b).\nif (window.self !== window.top && window.name === 'bare-map') document.documentElement.classList.add('bare');\n",
                 licence_comment("0.1.0")
             )
         );

@@ -191,7 +191,7 @@ function startMap(data) {
     drawFacts();
     showLegendFor();
     const picture = pictureOf(placesOf(level, inChange()), inChange());
-    camera.setPicture(picture.width, picture.height);
+    camera.setPicture(...bareHome(svg, level.places, picture));
     if (focused) focusBox(focused.dataset.part);
   }
 

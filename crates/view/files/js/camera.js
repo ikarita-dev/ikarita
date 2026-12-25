@@ -21,7 +21,7 @@ const factsHeight = (stage) => stage.querySelector('.facts')?.offsetHeight ?? 0;
 
 // `room()`: the room of the small card at the right of the stage, or 0.
 function makeCamera(stage, svg, percent, room) {
-  const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
+  const camera = { k: 1, x: 0, y: 0, width: 0, height: 0, start: 0 };
   // The top of the stage at the last view, and whether a fit was ever
   // applied (the first layout).
   let top = stage.getBoundingClientRect().top;
@@ -58,7 +58,7 @@ function makeCamera(stage, svg, percent, room) {
   function fit(after) {
     const { cw, ch } = size();
     const W = camera.width;
-    const H = camera.height;
+    const H = camera.height - camera.start;
     if (cw === 0 || ch === 0 || W === 0 || H === 0) return;
     // The line of facts lies over the bottom of the stage.
     const ah = ch - factsHeight(stage) - 8;
@@ -71,7 +71,7 @@ function makeCamera(stage, svg, percent, room) {
       const k = scale(cw, ah);
       camera.k = k;
       camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;
-      camera.y = -Math.max(0, ah / k - H) * 0.35;
+      camera.y = camera.start - Math.max(0, ah / k - H) * 0.35;
     }
     fitted = true;
     apply();
@@ -191,7 +191,8 @@ function makeCamera(stage, svg, percent, room) {
     },
     moveBy,
     shift,
-    setPicture(width, height) {
+    setPicture(width, height, start) {
+      camera.start = start;
       camera.width = width;
       camera.height = height;
       apply();
@@ -212,6 +213,13 @@ function revealBox(stage, box, camera, room) {
   const dx = by(r.left, r.right, s.left, s.right - room);
   const dy = by(r.top, r.bottom, s.top, bottom);
   if (dx !== 0 || dy !== 0) camera.shift(dx, dy);
+}
+
+// The size and the start of the picture: a bare map has no box of home (12b).
+function bareHome(svg, { path, frame }, { width, height }) {
+  const alone = document.querySelector('.bare') && path.length === 1 && frame;
+  svg.classList.toggle('no-path', !!alone);
+  return alone ? [width, height - 10, frame.y - 14] : [width, height, 0];
 }
 
 // The move with the main button on the empty stage (12b); less than 3 px
