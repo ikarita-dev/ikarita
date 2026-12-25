@@ -319,6 +319,7 @@ impl<'s> Walk<'s> {
             decl.doc = doc::above(&self.comments, *row);
         }
         let lines: Vec<&str> = self.source.lines().collect();
+        self.file.autoload = super::autoload::folders(self.source);
         self.file.doc = doc::file_comment(&self.comments, &lines);
         super::env::link(&mut self.file.locals, &self.file.env);
         self.file

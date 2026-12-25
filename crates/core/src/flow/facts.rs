@@ -17,7 +17,7 @@ use super::outside::sends_mail;
 use super::pages::pages;
 use super::source::{OTHERS, Source, inside, joined};
 use super::texts::{path_of, store_word, summary, tops};
-use crate::request::app_of;
+use crate::request::{app_of, apps_that_answer};
 use crate::run::ReaderFacts;
 use crate::tree::{Reason, TreeFacts};
 
@@ -56,8 +56,8 @@ fn flow(
     let ending = ending_of(&starts.first()?.way_in);
     // The App is its manifest, and its code is in several folders (33e).
     let is_module = ending_of(path) != ending;
-    if home == folder && !is_module {
-        // The code is not in a folder of its own.
+    if home == folder && !is_module || apps_that_answer(map).contains(&&app.name) {
+        // No folder for the code, or the picture has its request (33a).
         return None;
     }
     let is_code = |path: &str| ending_of(path) == ending;

@@ -9,7 +9,7 @@ use ikarita_model::{
     ParseBound, ParseChannel, ParseServer as _, ParseStop, ReaderError, time_limit,
 };
 
-use super::{Failure, Kind, LIMIT, RbFile, RbServer, Read, Request};
+use super::{Failure, Inside, Kind, LIMIT, RbFile, RbServer, Read, Request};
 
 /// The parse of the files of one run of the reader; each file one time.
 pub(crate) struct RbFiles {
@@ -95,6 +95,14 @@ impl RbFiles {
         }
     }
 
+    /// What the code of a view does, when the view is already parsed.
+    pub(crate) fn view(&self, path: &str) -> Option<&Inside> {
+        match self.done.get(&(path.to_owned(), Kind::View)) {
+            Some(Read::View(inside)) => Some(inside),
+            _ => None,
+        }
+    }
+
     /// The bytes of a file that the parse child does not read: a view (33f).
     ///
     /// # Errors
@@ -157,7 +165,7 @@ impl RbFiles {
             let mut reads = Vec::with_capacity(files.len());
             for (path, kind) in files {
                 let bytes = memory.get(path).cloned().unwrap_or_default();
-                reads.push(self.here.content(*kind, &bytes).0?);
+                reads.push(self.here.content(path, *kind, &bytes).0?);
             }
             return Ok(Some(reads));
         }

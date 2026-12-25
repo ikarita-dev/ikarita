@@ -1,0 +1,190 @@
+//! What a name holds (33h): a local name, `@repair`, a helper, or the model
+//! that the name suggests.
+
+use ikarita_model::Stop;
+
+use super::super::classes::Role;
+use super::{Follow, Form, Here, Out, Value};
+use crate::parse::Link;
+use crate::paths::{at_or_below, in_folder};
+
+impl<'f> Follow<'f> {
+    /// A name with no receiver: a local name, a method of the class, or a
+    /// helper.
+    pub(super) fn name(&self, here: &Here<'_>, link: &Link, out: Out<'_>) -> Option<Value<'f>> {
+        let name = link.name.as_str();
+        if here.member.sets.iter().any(|(own, _)| own == name) {
+            return self.held(here, name);
+        }
+        if here.member.params.iter().any(|own| own == name) {
+            return self.by_name(name);
+        }
+        self.special(here, link, out);
+        if !here.view
+            && let Some(this) = self.this(here)
+        {
+            let (found, value) = self.apply(this, link, out);
+            if found {
+                return value;
+            }
+            // A module calls a method of the class that has it.
+            let users = self.classes.method_of_users(here.path, name);
+            let sure = users.len() == 1;
+            for (owner, _) in &users {
+                out(Stop::member(owner, name), sure);
+            }
+            if let Some((owner, member)) = users.first() {
+                let value = self.result(this, owner, member);
+                return value.map(|value| Value {
+                    sure: value.sure && sure,
+                    ..value
+                });
+            }
+        }
+        if let Some(value) = self.helper(here, name, out) {
+            return value;
+        }
+        if here.view || name.starts_with("current_") {
+            return self.by_name(name);
+        }
+        None
+    }
+
+    /// The method of a helper: a view has the ones of all files.
+    pub(super) fn helper(
+        &self,
+        here: &Here<'_>,
+        name: &str,
+        out: Out<'_>,
+    ) -> Option<Option<Value<'f>>> {
+        let folder = in_folder(&self.pages.app.folder, "app/helpers");
+        if !here.view && !at_or_below(&folder, here.path) {
+            return None;
+        }
+        let owners = self.helpers.get(name)?;
+        let mut found = Vec::new();
+        for path in owners {
+            if let Some(own) = self.classes.method(path, name) {
+                found.push(own);
+            }
+        }
+        found.dedup_by_key(|(path, _)| *path);
+        let sure = found.len() == 1;
+        for (path, _) in &found {
+            out(Stop::member(path, name), sure);
+        }
+        let (path, member) = *found.first()?;
+        let this = Value {
+            path,
+            form: Form::One,
+            sure,
+            is_new: None,
+        };
+        Some(self.result(this, path, member))
+    }
+
+    /// What a name holds in a method, in its class, or for a view in the
+    /// controller that shows it.
+    pub(super) fn held(&self, here: &Here<'_>, name: &str) -> Option<Value<'f>> {
+        let key = (std::ptr::from_ref(here.member) as usize, name.to_owned());
+        if !self.open.borrow_mut().insert(key.clone()) {
+            return None;
+        }
+        let value = self.held_in(here, name);
+        self.open.borrow_mut().remove(&key);
+        value.or_else(|| self.by_name(name))
+    }
+
+    pub(super) fn held_in(&self, here: &Here<'_>, name: &str) -> Option<Value<'f>> {
+        let own = self.of_sets(here, name);
+        if own.is_some() || !name.starts_with('@') {
+            return own;
+        }
+        if here.view {
+            let owners = self.shown_by.get(here.path);
+            let mut owners = owners.into_iter().flatten().collect::<Vec<_>>();
+            owners.dedup();
+            let values: Vec<Value<'f>> = owners
+                .iter()
+                .filter_map(|path| self.of_class(path, name))
+                .collect();
+            return one_of(&values);
+        }
+        self.of_class(here.path, name)
+    }
+
+    pub(super) fn of_sets(&self, here: &Here<'_>, name: &str) -> Option<Value<'f>> {
+        let sets = here.member.sets.iter().filter(|(own, _)| own == name);
+        let values: Vec<Value<'f>> = sets
+            .filter_map(|(_, chain)| self.value(here, chain, &mut |_, _| {}))
+            .collect();
+        one_of(&values)
+    }
+
+    /// What `@name` holds in the methods of a class.
+    pub(super) fn of_class(&self, path: &str, name: &str) -> Option<Value<'f>> {
+        let key = (path.to_owned(), name.to_owned());
+        if let Some(known) = self.held.borrow().get(&key) {
+            return *known;
+        }
+        let mut values = Vec::new();
+        for path in self.classes.line(path).iter() {
+            let Some(class) = self.classes.get(path) else {
+                continue;
+            };
+            let inside = &class.file.inside;
+            for member in &inside.members {
+                if member.sets.iter().any(|(own, _)| own == name) {
+                    let here = Here {
+                        path,
+                        member,
+                        nestings: &inside.nestings,
+                        view: false,
+                    };
+                    let open = (std::ptr::from_ref(member) as usize, name.to_owned());
+                    if self.open.borrow_mut().insert(open.clone()) {
+                        values.extend(self.of_sets(&here, name));
+                        self.open.borrow_mut().remove(&open);
+                    }
+                }
+            }
+        }
+        let value = one_of(&values);
+        if self.open.borrow().is_empty() || value.is_some() {
+            self.held.borrow_mut().insert(key, value);
+        }
+        value
+    }
+
+    /// The model that a name suggests: `repair` and `@repairs`. The code does
+    /// not prove it.
+    pub(super) fn by_name(&self, name: &str) -> Option<Value<'f>> {
+        let name = name.trim_start_matches('@');
+        let name = name.strip_prefix("current_").unwrap_or(name);
+        let rules = &self.context.rules[self.at];
+        let one = rules.singular(name);
+        let path = self.classes.exact(&rules.camel(&one))?;
+        let is_model = self.classes.get(path)?.role == Role::Model;
+        is_model.then_some(Value {
+            path,
+            form: if one == name { Form::One } else { Form::Many },
+            sure: false,
+            is_new: None,
+        })
+    }
+}
+
+/// The value of a name with several: two classes are not sure.
+fn one_of<'f>(values: &[Value<'f>]) -> Option<Value<'f>> {
+    let first = values
+        .iter()
+        .find(|value| value.sure)
+        .or_else(|| values.first())?;
+    let same = values.iter().all(|value| value.path == first.path);
+    let as_new = values.iter().all(|value| value.is_new == first.is_new);
+    Some(Value {
+        sure: first.sure && same,
+        is_new: first.is_new.filter(|_| as_new),
+        ..*first
+    })
+}

@@ -15,6 +15,7 @@ mod folders;
 mod lines;
 mod pages;
 mod stations;
+mod steps;
 mod templates;
 mod views;
 
@@ -22,6 +23,7 @@ pub(crate) use folders::add as add_folders;
 pub(crate) use lines::{Lines, lines};
 pub(crate) use pages::Pages;
 pub(crate) use stations::add as add_stations;
+pub(crate) use steps::facts as steps;
 pub(crate) use views::Views;
 
 /// The parts of one App that a request needs; an App with no Rails has none.
@@ -41,8 +43,10 @@ pub(crate) struct Answer {
     pub label: String,
     /// The place of the route in a file of the routes.
     pub place: Place,
-    /// The file of the controller.
+    /// The file of the controller, and the App that has it.
     pub file: String,
+    pub at: usize,
+    pub action: Option<String>,
 }
 
 /// One view that a controller or a mailer shows.

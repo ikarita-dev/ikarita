@@ -31,6 +31,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-ruby::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/lines.rs:13`](../../../../../crates/reader-ruby/src/request/lines.rs#L13)
+- [module `ikarita-reader-ruby::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps.rs:9`](../../../../../crates/reader-ruby/src/request/steps.rs#L9)
 
 Indirect: 1 more part, through the parts above.
 
@@ -42,8 +43,10 @@ flowchart TB
   crate__ikarita_reader_ruby__parse["module parse"]:::outside
   crate__ikarita_reader_ruby__paths["module paths"]:::outside
   crate__ikarita_reader_ruby__request__lines["module lines"]
+  crate__ikarita_reader_ruby__request__steps["module steps"]
   crate__ikarita_reader_ruby__request__templates["module templates"]:::this
   crate__ikarita_reader_ruby__request__lines -.-> crate__ikarita_reader_ruby__request__templates
+  crate__ikarita_reader_ruby__request__steps -.-> crate__ikarita_reader_ruby__request__templates
   crate__ikarita_reader_ruby__request__templates -.-> crate__ikarita_reader_ruby__apps
   crate__ikarita_reader_ruby__request__templates -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__request__templates -.-> crate__ikarita_reader_ruby__paths

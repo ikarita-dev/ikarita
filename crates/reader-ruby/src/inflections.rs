@@ -5,11 +5,15 @@
 //! the entry `inflection rules that the map cannot read`, at its line.
 
 use ikarita_jsonc::inflect::Inflections;
-use ikarita_model::{NotLookedFor, Place};
+use ikarita_model::{NotLookedFor, Place, ReaderError};
 
+use crate::child::{Kind, RbFiles, Read};
 use crate::entries::{INFLECTIONS, entry};
 use crate::parse::{Arg, DslFile};
+use crate::paths::in_folder;
 use crate::routes::word;
+use crate::run::Run;
+use crate::word::is_rails;
 
 /// The methods of the inflections of Rails that change a rule.
 const RULES: [&str; 7] = [
@@ -60,6 +64,34 @@ pub(crate) fn read(path: &str, file: &DslFile) -> (Inflections, Vec<NotLookedFor
         }
     }
     (rules, entries)
+}
+
+/// The inflection rules of each App: the defaults, and the calls of
+/// `config/initializers/inflections.rb` of a Rails app (27e).
+pub(crate) fn of_apps(
+    repo: &[String],
+    run: &Run,
+    files: &mut RbFiles,
+    list: &mut Vec<NotLookedFor>,
+) -> Result<Vec<Inflections>, ReaderError> {
+    let mut all = Vec::with_capacity(run.apps.list.len());
+    for (at, app) in run.apps.list.iter().enumerate() {
+        let path = in_folder(&app.folder, "config/initializers/inflections.rb");
+        let rails = is_rails(run.words[at].word);
+        if !rails || repo.binary_search(&path).is_err() {
+            all.push(Inflections::default());
+            continue;
+        }
+        match files.read(&path, Kind::Dsl)? {
+            Read::Dsl(file) => {
+                let (rules, entries) = read(&path, file);
+                list.extend(entries);
+                all.push(rules);
+            }
+            _ => all.push(Inflections::default()),
+        }
+    }
+    Ok(all)
 }
 
 #[cfg(test)]

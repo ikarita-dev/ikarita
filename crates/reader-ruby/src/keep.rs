@@ -8,7 +8,7 @@ use ikarita_model::LeftOutReason;
 
 use crate::apps::Apps;
 use crate::folders::STATIC;
-use crate::paths::{file_name, folders_below, in_folder, is_rb};
+use crate::paths::{at_or_below, file_name, folders_below, in_folder, is_rb};
 use crate::word::{RAILS_APP, Words, is_gem, is_rack, is_rails};
 
 /// The folders of tests, at any depth (27b).
@@ -81,7 +81,15 @@ pub(crate) fn plan(
         let plan_of = if executable {
             Plan::Kept
         } else {
-            reason(&app.folder, path, words[at].word, ignore)
+            let own = reason(&app.folder, path, words[at].word, ignore);
+            let loads = |folder: &String| at_or_below(&in_folder(&app.folder, folder), path);
+            let mut loaded = app.application.iter().flat_map(|own| &own.autoload);
+            // A folder that the app loads is its code (33h).
+            if own == Plan::Outside && is_rb(path) && loaded.any(loads) {
+                Plan::Kept
+            } else {
+                own
+            }
         };
         plan.insert(
             path.clone(),

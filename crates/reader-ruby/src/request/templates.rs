@@ -96,10 +96,30 @@ impl<'a> Finder<'a, '_> {
         found
     }
 
+    /// The names in the code of a helper, a model or a job: a partial with
+    /// its folder, and a controller of Stimulus.
+    pub(super) fn of_code(&self, text: &str) -> Vec<(u32, Named<'a>)> {
+        let mut found = Vec::new();
+        for (line, number) in text.lines().zip(1..) {
+            if line.trim_start().starts_with('#') {
+                continue;
+            }
+            self.partials("", line, |view| found.push((number, Named::View(view))));
+            self.stimulus(line, true, |file| {
+                found.push((number, Named::Browser(file)));
+            });
+        }
+        found
+    }
+
     fn partials(&self, path: &str, line: &str, mut add: impl FnMut(&'a str)) {
         // Rails looks in the folder of the controller, which is the folder
         // of its views, then in the one of `ApplicationController`.
-        let folders = [folder_of(self.views.label(path)), "application"];
+        let own = match path {
+            "" => "",
+            path => folder_of(self.views.label(path)),
+        };
+        let folders = [own, "application"];
         let mut one = |kind, name: &str| {
             let views = self.views.of(kind, name, &folders);
             if let Some(view) = views.first().filter(|view| **view != path) {
@@ -116,7 +136,13 @@ impl<'a> Finder<'a, '_> {
                 }
             }
         }
-        for word in ["partial:", "layout:"] {
+        // `render form` of a form shows `_form` of the same folder.
+        let mut forms = after(line, "render form");
+        let ends = |rest: &str| rest.trim_matches([' ', ')', '%', '>', '-', '=']).is_empty();
+        if forms.any(ends) {
+            one(ShownKind::Partial, "form");
+        }
+        for word in ["partial:", ":partial =>", "layout:"] {
             // `layout:` of `render` is a partial, but not the one of a page.
             if word == "layout:" && !line.contains("render") {
                 continue;
@@ -162,16 +188,8 @@ impl<'a> Finder<'a, '_> {
                 file.into_iter().for_each(&mut add);
             }
         }
-        // `data-controller="menu"` and `data: { controller: "menu" }`.
-        let plain = after(line, "data-controller=").filter_map(quoted);
         let data = line.contains("data:") || line.contains("data =>");
-        let helper = after(line, " controller:")
-            .filter(|_| data)
-            .filter_map(quoted);
-        for name in plain.chain(helper).flat_map(str::split_whitespace) {
-            let name = name.replace("--", "/").replace('-', "_");
-            self.first(&STIMULUS, &name).into_iter().for_each(&mut add);
-        }
+        self.stimulus(line, data, &mut add);
         for word in ["src=", "href="] {
             for name in after(line, word).filter_map(quoted) {
                 let name = name.split(['?', '#']).next().unwrap_or(name);
@@ -183,6 +201,18 @@ impl<'a> Finder<'a, '_> {
                     add(&self.repo[at]);
                 }
             }
+        }
+    }
+
+    /// `data-controller="menu"` and `data: { controller: "menu" }`.
+    fn stimulus(&self, line: &str, data: bool, mut add: impl FnMut(&'a str)) {
+        let plain = after(line, "data-controller=").filter_map(quoted);
+        let helper = after(line, "controller:")
+            .filter(|_| data)
+            .filter_map(quoted);
+        for name in plain.chain(helper).flat_map(str::split_whitespace) {
+            let name = name.replace("--", "/").replace('-', "_");
+            self.first(&STIMULUS, &name).into_iter().for_each(&mut add);
         }
     }
 

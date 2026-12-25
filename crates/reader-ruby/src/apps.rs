@@ -38,6 +38,8 @@ pub(crate) struct Application {
     pub module: Option<String>,
     /// The names of `config.autoload_lib(ignore: …)`.
     pub ignore: Vec<String>,
+    /// The folders of `config.autoload_paths` (33h).
+    pub autoload: Vec<String>,
 }
 
 /// One App.
@@ -216,6 +218,7 @@ fn application(path: &str, files: &mut RbFiles) -> Result<Option<Application>, R
             .rsplit_once("::")
             .map(|(module, _)| module.to_owned()),
         ignore: file.autoload_ignore.clone(),
+        autoload: file.autoload.clone(),
     }))
 }
 
