@@ -9,7 +9,7 @@ use crate::request::RouteTo;
 
 mod calls;
 
-use calls::{LINKS, NAMES, OF_LIST, OF_ROW, READS, RELATIONS, ROWS, SAME, WRITES};
+use calls::{LINKS, NAMES, OF_LIST, OF_ROW, READS, RELATIONS, ROWS, SAME, SQL, WRITES};
 
 pub(super) const REQUEST: &str = "Illuminate\\Http\\Request";
 /// What the model of a person who signs in extends or is.
@@ -30,17 +30,13 @@ impl Tables<'_> {
                     here.table(&table, TableAccess::Write, call.line);
                 }
                 if reads {
-                    here.table(&table, TableAccess::Read, call.line);
-                }
-                if let ("join" | "leftjoin" | "rightjoin", Some(other)) =
-                    (method, call.words.first())
-                {
-                    here.table(name(other), TableAccess::Read, call.line);
+                    here.reads(&table, call.line);
                 }
                 (!reads && !writes).then_some(Of::Named(table))
             }
             Of::Open => {
-                if reads || writes || LINKS.contains(&method) {
+                let names = NAMES.contains(&method) && method != "has";
+                if reads || writes || names || LINKS.contains(&method) {
                     here.open(call.line);
                 }
                 Some(Of::Open)
@@ -49,6 +45,9 @@ impl Tables<'_> {
                 if LINKS.contains(&method) {
                     here.table(&table, TableAccess::Write, call.line);
                     return None;
+                }
+                if reads {
+                    here.reads(&table, call.line);
                 }
                 match self.of_rows(&data, call, (true, false), here) {
                     Some(Of::Query(data)) => Some(Of::Between(data, table)),
@@ -86,6 +85,11 @@ impl Tables<'_> {
                     here.open(call.line);
                 }
                 word.map(|word| Of::Named(name(word).to_owned()))
+            }
+            // The text of SQL names its tables; the reader does not read it.
+            (method, None) if (facade == Some("DB") || class == "DB") && SQL.contains(&method) => {
+                here.open(call.line);
+                None
             }
             // `app()->make(X::class)`.
             ("make", Some(word)) if word.contains('\\') => self.object(word),
@@ -137,7 +141,8 @@ impl Tables<'_> {
             if !scopes.is_empty() {
                 return Some(Of::Query(data.clone()));
             }
-            if NAMES.contains(&method) {
+            // A list has `has` too.
+            if NAMES.contains(&method) && (query || model || method != "has") {
                 self.related(own, call, here);
             }
         }
@@ -165,28 +170,14 @@ impl Tables<'_> {
         if query || model {
             return Some(Of::Query(data.clone()));
         }
+        if method == "gettable" {
+            return Some(Of::Row(data.clone()));
+        }
         // `$order->newQuery()` and `$orders->where(…)`.
         if matches!(method, "newquery" | "query") {
             return Some(Of::Query(data.clone()));
         }
         SAME.contains(&method).then(|| same(data))
-    }
-
-    /// The tables of the relations that a call names: `lines.product`.
-    fn related(&self, own: &Own<'_>, call: Call<'_>, here: &mut Here<'_>) {
-        for path in call.words {
-            let mut of: Option<Data> = None;
-            for name in path.split([':', ' ']).next().unwrap_or_default().split('.') {
-                let next = of.and_then(|of| self.class(of.class.as_deref()?));
-                let at = next.as_deref().unwrap_or(own);
-                let relation = self.relation(at, &name.to_ascii_lowercase(), here.depth);
-                let Some(Of::Query(data) | Of::Between(data, _)) = relation else {
-                    break;
-                };
-                here.read(&data, call.line);
-                of = Some(data);
-            }
-        }
     }
 
     /// The rows that Laravel finds itself for the parameters of a route:
@@ -244,16 +235,33 @@ impl Tables<'_> {
     fn declared(&self, own: &Own<'_>, call: Call<'_>) -> Option<Of> {
         let other = self.class(call.words.first()?)?;
         let data = self.data(&other)?;
-        let second = call.words.get(1).filter(|word| !word.contains('\\'));
+        // The table between two: its name or its class, and never a key.
+        let table = |at: usize| {
+            let word = call.words.get(at)?;
+            let word = word.strip_prefix("table.").unwrap_or(word);
+            if word.contains('\\') {
+                let class = self.class(word)?;
+                return Some(self.data(&class)?.table);
+            }
+            (!word.ends_with("_id")).then(|| word.to_owned())
+        };
         Some(match call.method {
             "belongstomany" => {
-                let table = second.cloned();
+                let table = table(1);
                 Of::Between(
                     data,
                     table.unwrap_or_else(|| between(&own.name, &other.name)),
                 )
             }
-            "morphtomany" => Of::Between(data, plural(second?)),
+            "hasmanythrough" | "hasonethrough" => {
+                let through = self.class(call.words.get(1)?)?;
+                Of::Between(data, self.data(&through)?.table)
+            }
+            // `morphToMany(Tag::class, 'taggable')` has the table `taggables`.
+            "morphtomany" | "morphedbymany" => {
+                let table = table(2).or_else(|| Some(plural(call.words.get(1)?)));
+                Of::Between(data, table?)
+            }
             _ => Of::Query(data),
         })
     }

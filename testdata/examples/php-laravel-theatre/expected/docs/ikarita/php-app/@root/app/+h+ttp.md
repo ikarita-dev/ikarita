@@ -19,15 +19,17 @@ No description yet.
 ## Entry points and pages
 
 - REST `DELETE /tickets/{ticket}` · [PHP file `app/Http/Controllers/TicketController.php`](+h+ttp/+c+ontrollers/+t+icket+c+ontroller~2ephp.md) · [`app/Http/Controllers/TicketController.php:33`](../../../../../app/Http/Controllers/TicketController.php#L33)
-- REST `GET /` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:15`](../../../../../app/Http/Controllers/ShowController.php#L15)
-- REST `GET /about` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:44`](../../../../../app/Http/Controllers/ShowController.php#L44)
+- REST `GET /` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:16`](../../../../../app/Http/Controllers/ShowController.php#L16)
+- REST `GET /about` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:62`](../../../../../app/Http/Controllers/ShowController.php#L62)
 - REST `GET /account` · [PHP file `app/Http/Controllers/AccountController.php`](+h+ttp/+c+ontrollers/+a+ccount+c+ontroller~2ephp.md) · [`app/Http/Controllers/AccountController.php:13`](../../../../../app/Http/Controllers/AccountController.php#L13)
 - REST `GET /account/export/{table}` · [PHP file `app/Http/Controllers/AccountController.php`](+h+ttp/+c+ontrollers/+a+ccount+c+ontroller~2ephp.md) · [`app/Http/Controllers/AccountController.php:20`](../../../../../app/Http/Controllers/AccountController.php#L20)
-- REST `GET /report` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:39`](../../../../../app/Http/Controllers/ShowController.php#L39)
-- REST `GET /shows/{show}` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:25`](../../../../../app/Http/Controllers/ShowController.php#L25)
+- REST `GET /report` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:40`](../../../../../app/Http/Controllers/ShowController.php#L40)
+- REST `GET /report/seats` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:45`](../../../../../app/Http/Controllers/ShowController.php#L45)
+- REST `GET /report/with/{table}` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:55`](../../../../../app/Http/Controllers/ShowController.php#L55)
+- REST `GET /shows/{show}` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:26`](../../../../../app/Http/Controllers/ShowController.php#L26)
 - REST `GET /tickets/{ticket}` · [PHP file `app/Http/Controllers/TicketController.php`](+h+ttp/+c+ontrollers/+t+icket+c+ontroller~2ephp.md) · [`app/Http/Controllers/TicketController.php:24`](../../../../../app/Http/Controllers/TicketController.php#L24)
 - REST `POST /shows/{show}/tickets` · [PHP file `app/Http/Controllers/TicketController.php`](+h+ttp/+c+ontrollers/+t+icket+c+ontroller~2ephp.md) · [`app/Http/Controllers/TicketController.php:19`](../../../../../app/Http/Controllers/TicketController.php#L19)
-- REST `PUT /shows/{show}/tags` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:32`](../../../../../app/Http/Controllers/ShowController.php#L32)
+- REST `PUT /shows/{show}/tags` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`app/Http/Controllers/ShowController.php:33`](../../../../../app/Http/Controllers/ShowController.php#L33)
 - Page `about.blade.php` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`resources/views/about.blade.php`](../../../../../resources/views/about.blade.php)
 - Page `account.blade.php` · [PHP file `app/Http/Controllers/AccountController.php`](+h+ttp/+c+ontrollers/+a+ccount+c+ontroller~2ephp.md) · [`resources/views/account.blade.php`](../../../../../resources/views/account.blade.php)
 - Page `shows/index.blade.php` · [PHP file `app/Http/Controllers/ShowController.php`](+h+ttp/+c+ontrollers/+s+how+c+ontroller~2ephp.md) · [`resources/views/shows/index.blade.php`](../../../../../resources/views/shows/index.blade.php)
@@ -37,14 +39,14 @@ No description yet.
 ## Uses
 
 - [MySQL database `MySQL`](../../../data-store/database-mysql.md) · exact · 2 relations of parts inside · [`app/Http/Controllers/AccountController.php:6`](../../../../../app/Http/Controllers/AccountController.php#L6)
-- [PHP file `app/helpers.php`](helpers~2ephp.md) · approximate · 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:22`](../../../../../app/Http/Controllers/ShowController.php#L22)
+- [PHP file `app/helpers.php`](helpers~2ephp.md) · approximate · 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:23`](../../../../../app/Http/Controllers/ShowController.php#L23)
 - [folder `app/Actions`](+a+ctions.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/TicketController.php:5`](../../../../../app/Http/Controllers/TicketController.php#L5)
-- [Eloquent models `app/Models`](+m+odels.md) · exact · 3 relations of parts inside · [`app/Http/Controllers/ShowController.php:5`](../../../../../app/Http/Controllers/ShowController.php#L5)
+- [Eloquent models `app/Models`](+m+odels.md) · exact · 4 relations of parts inside · [`app/Http/Controllers/ShowController.php:5`](../../../../../app/Http/Controllers/ShowController.php#L5)
 - [templates `resources/views`](../resources-views.md) · exact · 4 relations of parts inside · [`app/Http/Controllers/AccountController.php:17`](../../../../../app/Http/Controllers/AccountController.php#L17)
 
 ## Used by
 
-- [routes `routes`](../routes.md) · exact · 3 relations of parts inside · [`routes/web.php:16`](../../../../../routes/web.php#L16)
+- [routes `routes`](../routes.md) · exact · 3 relations of parts inside · [`routes/web.php:18`](../../../../../routes/web.php#L18)
 
 ## Neighbours
 

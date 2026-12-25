@@ -2627,6 +2627,8 @@ const NOT_ON_THE_WAY = [
   'code that the app chooses only when it runs',
   'queries that the page itself starts',
   'rows that the database or an association deletes with others',
+  'tables that only SQL text names, or a rule for each query of a model',
+  'relations of an object when the code does not say its type',
   'a service that a package calls: its card names the files',
 ];
 

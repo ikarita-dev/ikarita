@@ -14,7 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 In [Laravel app `theatre`](php-app/@root.md):
 
-- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 9, 3 of them under /shows
+- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 11, 3 of them under /report
 - The code that answers: [Laravel controllers `app/Http/Controllers`](php-app/@root/app/+h+ttp/+c+ontrollers.md)
 - The data: [Eloquent models `app/Models`](php-app/@root/app/+m+odels.md)
 - The pages: [templates `resources/views`](php-app/@root/resources-views.md)
@@ -37,6 +37,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - queries of a CakePHP or a Laravel app whose table the code does not name
   - [`app/Http/Controllers/AccountController.php:22`](../../app/Http/Controllers/AccountController.php#L22)
+  - [`app/Http/Controllers/ShowController.php:58`](../../app/Http/Controllers/ShowController.php#L58)
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates

@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- URLs: `10, 5 of them under /repairs`
+- URLs: `13, 5 of them under /repairs`
 
 ## Entry points and pages
 
@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [folder `src`](../src.md) · exact · 3 relations of parts inside · [`config/routes.php:8`](../../../../../config/routes.php#L8)
+- [folder `src`](../src.md) · exact · 4 relations of parts inside · [`config/routes.php:8`](../../../../../config/routes.php#L8)
 
 ## Used by
 

@@ -28,6 +28,9 @@ No description yet.
 - REST `ANY /repairs/{id}` · [PHP file `src/Controller/RepairsController.php`](src/+c+ontroller/+r+epairs+c+ontroller~2ephp.md) · [`src/Controller/RepairsController.php:17`](../../../../src/Controller/RepairsController.php#L17)
 - REST `ANY /repairs/{id}/close` · [PHP file `src/Controller/RepairsController.php`](src/+c+ontroller/+r+epairs+c+ontroller~2ephp.md) · [`src/Controller/RepairsController.php:31`](../../../../src/Controller/RepairsController.php#L31)
 - REST `ANY /repairs/{id}/delete` · [PHP file `src/Controller/RepairsController.php`](src/+c+ontroller/+r+epairs+c+ontroller~2ephp.md) · [`src/Controller/RepairsController.php:38`](../../../../src/Controller/RepairsController.php#L38)
+- REST `ANY /reports/compare/{table}` · [PHP file `src/Controller/ReportsController.php`](src/+c+ontroller/+r+eports+c+ontroller~2ephp.md) · [`src/Controller/ReportsController.php:34`](../../../../src/Controller/ReportsController.php#L34)
+- REST `ANY /reports/month` · [PHP file `src/Controller/ReportsController.php`](src/+c+ontroller/+r+eports+c+ontroller~2ephp.md) · [`src/Controller/ReportsController.php:12`](../../../../src/Controller/ReportsController.php#L12)
+- REST `ANY /reports/parts` · [PHP file `src/Controller/ReportsController.php`](src/+c+ontroller/+r+eports+c+ontroller~2ephp.md) · [`src/Controller/ReportsController.php:23`](../../../../src/Controller/ReportsController.php#L23)
 - Page `Bikes/search.php` · [PHP file `src/Controller/BikesController.php`](src/+c+ontroller/+b+ikes+c+ontroller~2ephp.md) · [`templates/Bikes/search.php`](../../../../templates/Bikes/search.php)
 - Page `Bikes/view.php` · [PHP file `src/Controller/BikesController.php`](src/+c+ontroller/+b+ikes+c+ontroller~2ephp.md) · [`templates/Bikes/view.php`](../../../../templates/Bikes/view.php)
 - Page `Desk/help.php` · [PHP file `src/Controller/DeskController.php`](src/+c+ontroller/+d+esk+c+ontroller~2ephp.md) · [`templates/Desk/help.php`](../../../../templates/Desk/help.php)
@@ -44,7 +47,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [settings `config`](config.md) · exact · 3 relations of parts inside · [`config/routes.php:8`](../../../../config/routes.php#L8)
+- [settings `config`](config.md) · exact · 4 relations of parts inside · [`config/routes.php:8`](../../../../config/routes.php#L8)
 
 ## Neighbours
 

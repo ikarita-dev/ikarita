@@ -1324,6 +1324,10 @@
             "mark": "uses-direct"
           },
           {
+            "part": "php-file:src/Controller/ReportsController.php",
+            "mark": "uses-direct"
+          },
+          {
             "part": "php-folder:src/Model",
             "mark": "uses-indirect"
           },
@@ -1350,6 +1354,11 @@
           {
             "from": "config-folder:config",
             "to": "php-file:src/Controller/RepairsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "config-folder:config",
+            "to": "php-file:src/Controller/ReportsController.php",
             "mark": "uses-direct"
           },
           {
@@ -1503,6 +1512,22 @@
         ]
       },
       {
+        "part": "php-file:src/Controller/ReportsController.php",
+        "boxes": [
+          {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "php-file:src/Controller/ReportsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "php-folder:src/Controller",
         "boxes": [
           {
@@ -1536,6 +1561,11 @@
           {
             "from": "config-folder:config",
             "to": "php-file:src/Controller/RepairsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "config-folder:config",
+            "to": "php-file:src/Controller/ReportsController.php",
             "mark": "used-by-direct"
           },
           {

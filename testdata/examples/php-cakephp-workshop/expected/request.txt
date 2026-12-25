@@ -60,3 +60,24 @@ ANY /repairs/{id}/delete
   read repairs
   write repairs
   write spare_parts
+
+ANY /reports/compare/{table}
+  answer src/Controller/ReportsController.php compare
+  read repairs
+  open src/Controller/ReportsController.php:37
+
+ANY /reports/month
+  answer src/Controller/ReportsController.php month
+  read bike_dealers
+  read bills
+  read repairs
+
+ANY /reports/parts
+  answer src/Controller/ReportsController.php parts
+  read bikes
+  read bikes_labels
+  read labels
+  read members
+  read part_shelves
+  read prices
+  read repairs

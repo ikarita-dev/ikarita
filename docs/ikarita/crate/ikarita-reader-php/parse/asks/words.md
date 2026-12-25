@@ -22,7 +22,10 @@ None.
 
 ## Uses
 
-None.
+- [module `ikarita-reader-php::parse::asks::joins`](joins.md) · approximate · `use` line · [`crates/reader-php/src/parse/asks/words.rs:6`](../../../../../../crates/reader-php/src/parse/asks/words.rs#L6)
+- [module `ikarita-reader-php::parse::eval`](../eval.md) · approximate · `use` line · [`crates/reader-php/src/parse/asks/words.rs:7`](../../../../../../crates/reader-php/src/parse/asks/words.rs#L7)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -30,4 +33,13 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  crate__ikarita_reader_php__parse__asks__joins["module joins"]
+  crate__ikarita_reader_php__parse__asks__words["module words"]:::this
+  crate__ikarita_reader_php__parse__eval["module eval"]:::outside
+  crate__ikarita_reader_php__parse__asks__words -.-> crate__ikarita_reader_php__parse__asks__joins
+  crate__ikarita_reader_php__parse__asks__words -.-> crate__ikarita_reader_php__parse__eval
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

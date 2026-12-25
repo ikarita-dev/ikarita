@@ -42,6 +42,19 @@ impl Tables<'_> {
                     Of::Row(data) | Of::Between(data, _) | Of::Model(data) => Of::Query(data),
                     of => of,
                 }),
+                Ask::Join(join) => {
+                    let query = join.of.as_ref().and_then(of);
+                    let value = join.value.as_ref().and_then(of);
+                    self.join(query.as_ref(), join, value, here);
+                    None
+                }
+                Ask::Related(at, name) => {
+                    let own = of(at);
+                    Some(
+                        own.and_then(|own| self.by_name(&own, name, here))
+                            .unwrap_or(Of::Open),
+                    )
+                }
             };
             values.push(value);
         }
@@ -140,6 +153,7 @@ impl Tables<'_> {
                     this: own,
                     out: None,
                     depth: depth + 1,
+                    sure: true,
                 };
                 let values = self.follow(member, &mut here);
                 let mut gives = member.gives.iter();

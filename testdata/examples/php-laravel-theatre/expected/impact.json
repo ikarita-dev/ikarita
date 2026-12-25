@@ -2146,6 +2146,11 @@
           },
           {
             "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
             "to": "php-file:app/Models/Show.php",
             "mark": "used-by-indirect"
           },
@@ -2370,7 +2375,7 @@
           },
           {
             "part": "php-folder:app/Http",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -2418,6 +2423,11 @@
             "from": "php-folder:app/Actions",
             "to": "php-file:app/Models/User.php",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:app/Http",
@@ -2669,6 +2679,11 @@
           {
             "from": "php-folder:app/Actions",
             "to": "php-file:app/Models/User.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
             "mark": "used-by-indirect"
           },
           {
@@ -3189,7 +3204,7 @@
           },
           {
             "part": "php-file:app/Models/Seat.php",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
             "part": "php-file:app/Models/Show.php",
@@ -3273,6 +3288,11 @@
             "from": "php-file:app/Models/Ticket.php",
             "to": "php-file:app/Models/Show.php",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Http",
@@ -3360,6 +3380,11 @@
           {
             "from": "php-folder:app/Actions",
             "to": "php-file:app/Models/User.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-file:app/Models/Seat.php",
             "mark": "used-by-direct"
           },
           {

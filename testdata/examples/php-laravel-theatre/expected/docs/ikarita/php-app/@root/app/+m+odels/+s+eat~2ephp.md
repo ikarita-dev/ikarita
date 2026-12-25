@@ -28,8 +28,13 @@ None.
 ## Used by
 
 - [PHP file `app/Models/Show.php`](+s+how~2ephp.md) · exact · class `App\Models\Seat` · [`app/Models/Show.php:17`](../../../../../../app/Models/Show.php#L17)
+- [folder `app/Http`](../+h+ttp.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:5`](../../../../../../app/Http/Controllers/ShowController.php#L5)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
+
+## Addresses to check
+
+- `/report/seats`
 
 ## Neighbours
 
@@ -39,9 +44,11 @@ flowchart TB
   php_app___Aroot__app___Pm_Podels___Ps_Peat_T2ephp["PHP file Seat.php"]:::this
   php_app___Aroot__app___Pm_Podels___Ps_Phow_T2ephp["PHP file Show.php"]
   php_app___Aroot__app___Pm_Podels___Ps_Ptage_T2ephp["PHP file Stage.php"]
+  php_app___Aroot__app___Ph_Pttp["folder Http"]:::outside
   php_app___Aroot__app___Pm_Podels___Ps_Peat_T2ephp --> data_store__database_mysql
   php_app___Aroot__app___Pm_Podels___Ps_Peat_T2ephp --> php_app___Aroot__app___Pm_Podels___Ps_Ptage_T2ephp
   php_app___Aroot__app___Pm_Podels___Ps_Phow_T2ephp --> php_app___Aroot__app___Pm_Podels___Ps_Peat_T2ephp
+  php_app___Aroot__app___Ph_Pttp --> php_app___Aroot__app___Pm_Podels___Ps_Peat_T2ephp
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -34,7 +34,7 @@ Indirect: 3 more parts, through the parts above.
 
 ## Addresses to check
 
-- `/`, `/shows/{show}`, `/shows/{show}/tags`, `/shows/{show}/tickets`, `/tickets/{ticket}`
+- `/`, `/report/with/{table}`, `/shows/{show}`, `/shows/{show}/tags`, `/shows/{show}/tickets`, `/tickets/{ticket}`
 
 ## Neighbours
 
