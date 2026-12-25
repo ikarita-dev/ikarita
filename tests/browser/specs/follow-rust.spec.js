@@ -66,8 +66,12 @@ test('a service that the file names is "perhaps"', async ({ page }) => {
 });
 
 test('an app that writes no text of SQL: the card says why no table shows', async ({ page }) => {
+  const library = 'This app asks its database with diesel: the map reads only the text of SQL.';
   await at(page, 'plants', 'GET /plants');
-  expect(await words(page)).toContain('The map finds no table. Perhaps it uses some. This app asks its database with diesel: the map reads only the text of SQL.');
+  expect(await words(page)).toContain(`The map cannot name the table of 1 query. Perhaps it uses some. ${library}`);
+  // An address with no query that the map sees.
+  await at(page, 'plants', 'GET /up');
+  expect(await words(page)).toContain(`The map finds no table. Perhaps it uses some. ${library}`);
 });
 
 test('each strong line is between two boxes of the way, and no text is cut', async ({ page }) => {

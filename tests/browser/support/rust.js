@@ -69,9 +69,13 @@ diesel::table! { plants (id) { id -> Integer, } }
 
 #[tokio::main]
 async fn main() {
-    let app = Router::new().route("/plants", get(list));
+    let app = Router::new().route("/plants", get(list)).route("/up", get(up));
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
     axum::serve(listener, app).await.unwrap();
+}
+
+async fn up() -> &'static str {
+    "up"
 }
 
 async fn list() -> String {
