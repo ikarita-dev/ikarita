@@ -1,0 +1,240 @@
+//! The last lines of `map` (10b, line 4; D970): how to commit the files of
+//! the tool that wait for a commit. It is a suggestion to copy, and it
+//! never takes a file of the person. The map shows the working folder, so
+//! a commit of only the map is right only when the other changes are not
+//! in it (or when the hook makes the map of that commit); if not, the
+//! lines say to commit the map with the code.
+
+use std::fs;
+use std::path::Path;
+
+use ikarita_core::{MapFile, map_folder};
+use ikarita_git::Source;
+use ikarita_model::{Map, NAME, Tree};
+
+use super::{Run, map_of_tree, prefix, readme_path};
+use crate::agents::{AGENTS, CLAUDE, Merged, merged};
+use crate::repository::Repository;
+use crate::setup::ci_job::{go_mod_of, job_path, job_text, raised_text};
+
+/// What this run of `map` made.
+pub(super) struct Made<'a> {
+    pub map: &'a Map,
+    pub files: &'a [MapFile],
+    /// The version in the map files.
+    pub stamp: &'a str,
+    pub foreign: &'a [String],
+    /// The hooks are installed: they write the map in each commit.
+    pub hook: bool,
+}
+
+/// What waits for a commit. Each path is from the root.
+#[derive(Debug, Default)]
+struct Waiting {
+    /// The files of the tool that wait, as the paths of a command: the
+    /// folder of the map (or of the descriptions) by its name.
+    files: Vec<String>,
+    /// Those that git must still add.
+    add: Vec<String>,
+    /// Those that the hook does not add.
+    not_by_hook: Vec<String>,
+    /// Each waiting file of the tool, not the pages.
+    beside: Vec<String>,
+    map: bool,
+    /// The changed files of the person.
+    others: Vec<String>,
+    /// A file in the folder that the tool did not make waits too.
+    foreign: bool,
+}
+
+/// The lines, from the folder of the person; none when each file of the
+/// tool is committed, or when git fails (the map is written already).
+pub(super) fn lines(run: &Run, repository: &Repository, made: &Made) -> String {
+    text(run, repository, made).unwrap_or_default()
+}
+
+fn text(run: &Run, repository: &Repository, made: &Made) -> Option<String> {
+    let git = repository.git();
+    let root = &repository.root;
+    let found = waiting(run, repository, made)?;
+    if found.files.is_empty() {
+        return Some(String::new());
+    }
+    let folder = map_folder();
+    if found.foreign {
+        return Some(format!(
+            "Before you commit the map, move the files that {NAME} did not make out of {folder}/.\n"
+        ));
+    }
+    // Each name in a command is one of the tool, after `../` for each step
+    // to the root: none needs a quote.
+    let up = git.up_to_root(run.folder).ok()?;
+    let list = |paths: &[String]| {
+        let paths: Vec<String> = paths.iter().map(|path| format!("{up}{path}")).collect();
+        paths.join(" ")
+    };
+    let add = |paths: &[String]| {
+        if paths.is_empty() {
+            String::new()
+        } else {
+            format!("  git add {}\n", list(paths))
+        }
+    };
+    let first = git
+        .revision(root, &format!("HEAD:{}", readme_path()))
+        .ok()?
+        .is_none();
+    let operation = git.waiting(root).ok()?;
+    let alone = operation.is_none()
+        && (found.others.is_empty()
+            || !found.map
+            || (made.hook && first && git.revision(root, "HEAD").ok()?.is_some())
+            || is_right_alone(run, repository, made, &found));
+    if !alone {
+        let why = operation.map_or_else(
+            || "Your code changed too: commit it with the map.".to_owned(),
+            |name| format!("A {name} is not finished: commit the map with it."),
+        );
+        let (needed, by_hook) = if made.hook {
+            (&found.not_by_hook, " The git hook adds the map.")
+        } else {
+            (&found.add, "")
+        };
+        return Some(format!("{why}{by_hook}\n{}", add(needed)));
+    }
+    let (what, message) = match (found.map, first) {
+        (true, true) => ("the map".to_owned(), format!("Add the {NAME} map")),
+        (true, false) => ("the map".to_owned(), format!("Update the {NAME} map")),
+        (false, _) => (
+            format!("the files of {NAME}"),
+            format!("Update the files of {NAME}"),
+        ),
+    };
+    // With the paths, git leaves each other staged file as it is.
+    let (only, paths) = if found.others.is_empty() {
+        ("", String::new())
+    } else {
+        ("only ", format!(" -- {}", list(&found.files)))
+    };
+    Some(format!(
+        "To commit {only}{what}, you can run:\n{}  git commit -m \"{message}\"{paths}\n",
+        add(&found.add)
+    ))
+}
+
+fn waiting(run: &Run, repository: &Repository, made: &Made) -> Option<Waiting> {
+    let descriptions = crate::description_file::folder();
+    let mut found = Waiting::default();
+    // Waits, and must be added: for the pages, then for the descriptions.
+    let (mut pages, mut texts) = ((false, false), (false, false));
+    let mut unstaged = Vec::new();
+    for entry in repository.git().changed_entries(&repository.root).ok()? {
+        let path = String::from_utf8_lossy(&entry.path).into_owned();
+        let add = entry.worktree != b' ';
+        if made.foreign.contains(&path) {
+            found.foreign = true;
+        } else if path.starts_with(&prefix()) {
+            let kind = if path.starts_with(&descriptions) {
+                found.beside.push(path);
+                &mut texts
+            } else {
+                &mut pages
+            };
+            *kind = (true, kind.1 || add);
+        } else if is_of_tool(run, repository, made, &path) {
+            if add {
+                unstaged.push(path.clone());
+            }
+            found.beside.push(path);
+        } else {
+            found.others.push(path);
+        }
+    }
+    found.map = pages.0 || texts.0;
+    let texts_folder = descriptions.trim_end_matches('/').to_owned();
+    let of_map = |pages: bool, texts: bool| match (pages, texts) {
+        (true, _) => Some(map_folder()),
+        (false, true) => Some(texts_folder.clone()),
+        (false, false) => None,
+    };
+    found.files.extend(of_map(pages.0, texts.0));
+    found.add.extend(of_map(pages.1, texts.1));
+    found.not_by_hook.extend(of_map(false, texts.1));
+    for name in [job_path(), AGENTS.to_owned(), CLAUDE.to_owned()] {
+        if unstaged.contains(&name) {
+            found.add.push(name.clone());
+            found.not_by_hook.push(name.clone());
+        }
+        if found.beside.contains(&name) {
+            found.files.push(name);
+        }
+    }
+    Some(found)
+}
+
+/// True when the only change of the file since `HEAD` is the one that the
+/// tool writes. With an edit of the person in it, the file is theirs.
+fn is_of_tool(run: &Run, repository: &Repository, made: &Made, path: &str) -> bool {
+    let root = &repository.root;
+    let job = job_path();
+    if path != job && path != AGENTS && path != CLAUDE {
+        return false;
+    }
+    let git = repository.git();
+    let head = git
+        .blob_hash(root, "HEAD", path)
+        .ok()
+        .flatten()
+        .and_then(|hash| git.blob(root, &hash).ok())
+        .and_then(|bytes| String::from_utf8(bytes).ok());
+    let written = if path == job {
+        match &head {
+            Some(text) => raised_text(text, run.version),
+            None => Some(job_text(run.version, go_mod_of(root, made.map).as_deref())),
+        }
+    } else {
+        match merged(head.as_deref(), run.version) {
+            Merged::Changed(text) => Some(text),
+            Merged::Same | Merged::Broken => None,
+        }
+    };
+    written.is_some() && fs::read_to_string(root.join(path)).ok() == written
+}
+
+/// True when the map of `HEAD`, with the waiting files of the tool, is the
+/// map on the disk: no other change is in it. A changed file of a part is
+/// an answer with no second map.
+fn is_right_alone(run: &Run, repository: &Repository, made: &Made, found: &Waiting) -> bool {
+    let of_part = |path: &String| made.map.parts.iter().any(|part| part.code.path == *path);
+    if found.others.iter().any(of_part) {
+        return false;
+    }
+    let Ok(export) = repository
+        .git()
+        .export(&repository.root, Source::Commit("HEAD"))
+    else {
+        return false;
+    };
+    let mut files = export.files.clone();
+    for path in &found.beside {
+        files.retain(|file| file != path);
+        if put(&repository.root, &export.tree, path) {
+            files.push(path.clone());
+        }
+    }
+    files.sort();
+    let tree = Tree {
+        root: export.tree.clone(),
+        files,
+    };
+    map_of_tree(&tree, run, made.stamp).is_ok_and(|(_, files)| files == made.files)
+}
+
+/// The file of the working folder in the exported tree; false when it does
+/// not exist or cannot be written.
+fn put(root: &Path, tree: &Path, path: &str) -> bool {
+    let to = tree.join(path);
+    to.parent()
+        .is_some_and(|folder| fs::create_dir_all(folder).is_ok())
+        && fs::copy(root.join(path), to).is_ok()
+}

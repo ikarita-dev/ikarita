@@ -145,7 +145,7 @@ fn a_deleted_or_a_different_ci_job_file_is_not_written() {
     );
     assert!(
         ran.stdout
-            .ends_with("Commit docs/ikarita/ with the code.\n")
+            .ends_with("\"Add the ikarita map\" -- docs/ikarita\n")
     );
     assert_eq!(fresh.repo.read(JOB), "name: other\n");
 }

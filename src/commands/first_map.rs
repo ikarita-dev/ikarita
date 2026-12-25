@@ -27,9 +27,6 @@ use super::Run;
 pub struct FirstSetup {
     pub actions: Vec<SetupAction>,
     pub hooks: HookState,
-    /// True when the CI job file was written (or would be, with
-    /// `--dry-run`).
-    pub job_written: bool,
 }
 
 /// The setup of the first map (11b, "The first map in a repository"):
@@ -66,8 +63,8 @@ pub fn first_setup(
         };
         (actions, hooks)
     };
-    let job_written = if release {
-        job_setup(repository, version, map, output, dry_run, &mut actions)
+    if release {
+        job_setup(repository, version, map, output, dry_run, &mut actions);
     } else {
         let path = job_path();
         if done {
@@ -78,19 +75,14 @@ pub fn first_setup(
             path: Some(path),
             done,
         });
-        false
-    };
-    FirstSetup {
-        actions,
-        hooks,
-        job_written,
     }
+    FirstSetup { actions, hooks }
 }
 
 /// The CI job file of a setup: the first map, or the first map of a
 /// release build after a build from source (11c, "The builds"). It is
 /// written only when no file has its path. Its action goes into
-/// `actions`; true when it was written (or would be, with `dry_run`).
+/// `actions`.
 pub fn job_setup(
     repository: &Repository,
     version: &str,
@@ -98,16 +90,12 @@ pub fn job_setup(
     output: &mut Output,
     dry_run: bool,
     actions: &mut Vec<SetupAction>,
-) -> bool {
+) {
     let root = &repository.root;
     let path = job_path();
     let text = job_text(version, go_mod_of(root, map).as_deref());
-    let mut job_written = false;
     let job = match write_job(root, &text, dry_run) {
-        Ok(JobFile::Written) => {
-            job_written = true;
-            Some(("ci-job-written", ci_job_written(&path)))
-        }
+        Ok(JobFile::Written) => Some(("ci-job-written", ci_job_written(&path))),
         Ok(JobFile::NotWritten) => Some(("ci-job-not-written", ci_job_not_written(&path))),
         Ok(JobFile::Same) => None,
         Err(error) => {
@@ -130,12 +118,10 @@ pub fn job_setup(
             done: !dry_run,
         });
     }
-    job_written
 }
 
 /// The map has a newer version (11c): the line of the version of the CI
-/// job file changes, and the note `version-raised`. True when the CI job
-/// file changed.
+/// job file changes, and the note `version-raised`.
 ///
 /// # Errors
 ///
@@ -145,11 +131,10 @@ pub fn raise(
     tool: &str,
     old: &str,
     output: &mut Output,
-) -> Result<bool, ErrorMessage> {
-    let changed =
-        raise_version(&repository.root, tool).map_err(|error| write_failed(&job_path(), &error))?;
+) -> Result<(), ErrorMessage> {
+    raise_version(&repository.root, tool).map_err(|error| write_failed(&job_path(), &error))?;
     output.note(version_raised(tool, old));
-    Ok(changed)
+    Ok(())
 }
 
 /// The repair of a conflict (10b, step 9; 11d): when a path in the map

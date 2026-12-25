@@ -24,28 +24,28 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 7 relations of parts inside · [`src/commands.rs:21`](../../../../src/commands.rs#L21)
-- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:22`](../../../../src/commands.rs#L22)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · 4 relations of parts inside · [`src/commands/check_descriptions.rs:9`](../../../../src/commands/check_descriptions.rs#L9)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 10 relations of parts inside · [`src/commands.rs:23`](../../../../src/commands.rs#L23)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 8 relations of parts inside · [`src/commands.rs:22`](../../../../src/commands.rs#L22)
+- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:23`](../../../../src/commands.rs#L23)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · 5 relations of parts inside · [`src/commands/check_descriptions.rs:9`](../../../../src/commands/check_descriptions.rs#L9)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 11 relations of parts inside · [`src/commands.rs:24`](../../../../src/commands.rs#L24)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 3 relations of parts inside · [`src/commands/share.rs:10`](../../../../src/commands/share.rs#L10)
 - [crate `ikarita-view`](../ikarita-view.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:105`](../../../../src/commands/open.rs#L105)
-- [module `ikarita::agents`](agents.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:154`](../../../../src/commands/map.rs#L154)
+- [module `ikarita::agents`](agents.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:150`](../../../../src/commands/map.rs#L150)
 - [module `ikarita::cli`](cli.md) · approximate · 2 relations of parts inside · [`src/commands/describe.rs:10`](../../../../src/commands/describe.rs#L10)
 - [module `ikarita::compare`](compare.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:16`](../../../../src/commands/check.rs#L16)
-- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
+- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 2 relations of parts inside · [`src/commands/check_descriptions.rs:13`](../../../../src/commands/check_descriptions.rs#L13)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
-- [module `ikarita::folder`](folder.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
+- [module `ikarita::folder`](folder.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
 - [module `ikarita::history`](history.md) · approximate · 10 relations of parts inside · [`src/commands/describe.rs:14`](../../../../src/commands/describe.rs#L14)
 - [module `ikarita::json_edits`](json_edits.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:16`](../../../../src/commands/now.rs#L16)
 - [module `ikarita::leaving`](leaving.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:17`](../../../../src/commands/now.rs#L17)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, and 15 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
-- [module `ikarita::output`](output.md) · approximate · `use` line, and 11 relations of parts inside · [`src/commands.rs:30`](../../../../src/commands.rs#L30)
-- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/commands.rs:124`](../../../../src/commands.rs#L124)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, and 15 relations of parts inside · [`src/commands.rs:30`](../../../../src/commands.rs#L30)
+- [module `ikarita::output`](output.md) · approximate · `use` line, and 11 relations of parts inside · [`src/commands.rs:31`](../../../../src/commands.rs#L31)
+- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/commands.rs:125`](../../../../src/commands.rs#L125)
 - [module `ikarita::position`](position.md) · approximate · 3 relations of parts inside · [`src/commands/now.rs:19`](../../../../src/commands/now.rs#L19)
-- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/commands.rs:137`](../../../../src/commands.rs#L137)
-- [module `ikarita::repository`](repository.md) · approximate · `use` line, and 10 relations of parts inside · [`src/commands.rs:31`](../../../../src/commands.rs#L31)
+- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/commands.rs:138`](../../../../src/commands.rs#L138)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line, and 11 relations of parts inside · [`src/commands.rs:32`](../../../../src/commands.rs#L32)
 - [module `ikarita::serve`](serve.md) · approximate · 4 relations of parts inside · [`src/commands/open/served.rs:19`](../../../../src/commands/open/served.rs#L19)
 - [module `ikarita::settings`](settings.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:23`](../../../../src/commands/check.rs#L23)
 - [module `ikarita::setup`](setup.md) · approximate · 13 relations of parts inside · [`src/commands/check.rs:24`](../../../../src/commands/check.rs#L24)
@@ -54,7 +54,7 @@ None.
 - [module `ikarita::skill`](skill.md) · approximate · 8 relations of parts inside · [`src/commands/first_map.rs:20`](../../../../src/commands/first_map.rs#L20)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 6 relations of parts inside · [`src/commands/now.rs:21`](../../../../src/commands/now.rs#L21)
 - [module `ikarita::tree_json`](tree_json.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:22`](../../../../src/commands/now.rs#L22)
-- [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:33`](../../../../src/commands.rs#L33)
+- [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:34`](../../../../src/commands.rs#L34)
 - [module `ikarita::write`](write.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:31`](../../../../src/commands/map.rs#L31)
 
 Indirect: 11 more parts, through the parts above.
@@ -75,7 +75,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 11 parts inside, 31 related parts outside and 132 relations.
+This part has 12 parts inside, 31 related parts outside and 140 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -86,7 +86,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::commands::check`](commands/check.md) · `<name> check` (10b): compares the committed map with the map that the code gives, byte for byte, and writes nothing in the working folder. · uses 13, used by 1
 - [module `ikarita::commands::describe`](commands/describe.md) · `<name> describe` (29b, D521): writes, removes, lists, imports and prunes the entries of the description files. · uses 10, used by 1
 - [module `ikarita::commands::hooks`](commands/hooks.md) · `<name> hooks` (11b, "The command hooks", D188 to D190): makes the git hooks that git uses in this repository run the tool. · uses 8, used by 1
-- [module `ikarita::commands::map`](commands/map.md) · `<name> map` (10b): writes the committed map of the working folder in `docs/<name>/`, or with `--dry-run` only says what it would write. · uses 19, used by 1
+- [module `ikarita::commands::map`](commands/map.md) · `<name> map` (10b): writes the committed map of the working folder in `docs/<name>/`, or with `--dry-run` only says what it would write. · uses 20, used by 1
 - [module `ikarita::commands::open`](commands/open.md) · `<name> open` (10c): writes the interactive page of the working folder, with the changes that are not committed, as one file, and opens it in the browser (D61, D89). · uses 19, used by 1
 - [module `ikarita::commands::share`](commands/share.md) · `<name> share` (14c, 10c): makes the snapshot of now with the code of `open`, locks it on this computer, sends the locked bytes to the share service, records the delete token, and prints the link with the key after `#`. · uses 13, used by 1
 
@@ -100,3 +100,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::commands::check_descriptions`](commands/check_descriptions.md) · The rule of the descriptions in `check` (10b, D342, D343, D594): with a base commit, each part that the change since that commit touches and that has no description is a warning. · uses 8, used by 1
 - [module `ikarita::commands::first_map`](commands/first_map.md) · The parts of `map` that come with freshness (10b, steps 2, 8 and 9; 11b, 11c, 11d): the setup of the first map, the note `version-raised` with the change of the CI job file, and the repair of a conflict in the map folder. · uses 9, used by 2
 - [module `ikarita::commands::now`](commands/now.md) · The snapshot of now, made by one code for `open` and `share` (14a, "The snapshot"; D84, D89): the map of now, the compared point and its map, the change, the ages, the check of the position after the map, and the values of the top level. · uses 13, used by 2
+- [module `ikarita::commands::to_commit`](commands/to_commit.md) · Suggests the git commands that commit the files of ikarita after a map, and never takes a file of the person. · uses 7, used by 1

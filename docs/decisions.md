@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:34:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:17:41+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -793,10 +793,12 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D937 | 2026-12-26 | **The limit of the style and the script is 211 500 bytes, not 209 000** (12g; it amends D906, inside D857), and the files of the list of the changes, `/why.js` and `/why.css`, have at most 20 000 bytes. The page has 211 267 bytes in the mode `local`, 201 239 in the mode `file` and 207 882 in the mode `shared`; the two files have 19 583. Reason: the key of the address, the place of the list and the hooks for it are in the page of each mode; the list itself, one change on the picture and the words for a missing reason or a missing line are in the two files, which only the local server sends. The first picture stays under 300 ms (D339, D712). Decided by the lead on 2026-12-26 inside D857; the owner has not confirmed the numbers. |
 | D938 | 2026-12-26 | **A change in an App whose requests the map does not follow says `The map does not know the addresses for this framework yet.`, and no box of it says `no line here`** (36a). The App of the changed files decides; with two Apps, each sentence has the name of its App. A change of only documents, tests, CI or files of the top folder has no part "Addresses to check". Before, the card of a Rails app said that the map found no address, which is false: it did not look. Found and asked by the lead; the owner has not confirmed it. |
 | D939 | 2026-12-26 | **Each number of "Addresses to check" counts addresses, not rows** (33a, 36a): the title, the box and the row `+n more`. A path whose GET and POST run different code has two rows and is one address, and its rows stay together. Before, a title could say 45 and the rows 55. Asked by the lead; the owner has not confirmed it. |
+| D970 | 2026-12-26 | **The last lines of `map` are a suggestion of the commit** (10b, "The lines for the commit"): the commands to copy, for only the files of ikarita that wait, also at a run that writes nothing. Other files of the person, staged or not, stay as they are. When the map shows code that is not in a commit, the lines say to commit the code with the map: measured, a commit of only the map fails `ikarita check` without the hooks and is empty with them. The owner asked for the example and that it is a suggestion; the owner has not confirmed the words. |
 
 # Notes
 
 - D930–D939 come from the build of I10 (where and why, 36a) on 2026-12-25 and 2026-12-26. The owner accepted the form of the picture; the details are proposals.
+- D970 comes from I15 (the commit example) on 2026-12-26. D940 to D969 are kept for other branches.
 - D860–D870, D874 and D875 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
 - D880 and D893 are the limits of the style and the script, where the features come together. D890 to D892 come from a question of the owner on 2026-12-25: "How do I see this flow from here?".
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
