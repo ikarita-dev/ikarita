@@ -57,7 +57,7 @@ runs in the browser when a file of the browser imports it.
 
 **The map is no part of the app** (D915). The folder of the committed map,
 `docs/ikarita/`, has no box, for each framework. Its row in the list "Parts" says
-`the map of ikarita`. A folder `docs/` with other documents keeps its box.
+`the map`. A folder `docs/` with other documents keeps its box.
 
 # The facts of the JavaScript reader
 

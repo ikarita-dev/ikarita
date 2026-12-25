@@ -150,7 +150,7 @@ fn the_folder_of_the_map_says_it_and_is_no_box() {
         &[("docs/guide.md", Reason::Kind("documents"))],
     );
     let alone = rows(&now, &entries(&[map]));
-    let word = concat!("{the map of ", ikarita_model::product_name!(), "}");
+    let word = "{the map}";
     assert!(text(&alone)[0].ends_with(word), "{:?}", text(&alone));
     assert_eq!(alone.top(".").folders, []);
     // Beside other documents the folder `docs/` stays.

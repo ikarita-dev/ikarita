@@ -172,7 +172,7 @@ fn a_format_that_is_not_known_is_refused_with_a_clear_message() {
 
 #[test]
 fn a_format_of_a_later_shape_is_refused_before_its_shape_is_read() {
-    let json = "{\"format\": 10, \"levels\": []}";
+    let json = "{\"format\": 11, \"levels\": []}";
     assert_eq!(Map::from_json(json), Err(ReadError::UnknownFormat(11)));
 }
 
