@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:39:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:26:07+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page

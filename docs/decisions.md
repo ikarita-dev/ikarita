@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:35:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:26:07+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -741,7 +741,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D871 | 2026-12-25 | **The addresses to check are there for a Rust app too, with the word `can`** (33c, it extends D792 and D835). The card in Impact and Change says `Each of these routes can use this file.`, and one time what `can` means. A library crate has the routes of the apps that reach it. The files with no part (the templates, the files with SQL) are on the card of their folder and on the page of the App in the committed map. The snapshot has the key `canReach`. Proposed by the lead; the owner has not confirmed it. |
 | D872 | 2026-12-25 | **A route passes each file that joins its routers** (33c). A change of a prefix in one of them changes the address, so the address is one to check. Proposed by the lead; the owner has not confirmed it. |
 | D873 | 2026-12-25 | **A template that a `{% match %}` chooses is approximate, and the card names a router library that the map does not read.** The code does not prove which template a route shows. In an app with utoipa-axum most addresses can be missing, and a short list with no word about it would be false. Proposed by the lead; the owner has not confirmed it. |
-| D880 | 2026-12-25 | **The limit of the style and the script is 200 000 bytes, not 192 000** (12g; it amends D748 and D857, which lets it go up to 256 000 bytes when a feature needs it). Two features came together: follow one address (35a) and the picture of a request for Rust and Go (33c). The page has 199 259 bytes in the mode `local`, 189 231 in the mode `file` and 195 874 in the mode `shared`, with the addresses to check for Rust. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
+| D880 | 2026-12-25 | **The limit of the style and the script is 200 000 bytes, not 192 000** (12g; it amends D748 and D857, which lets it go up to 256 000 bytes when a feature needs it). Two features came together: follow one address (35a) and the picture of a request for Rust and Go (33c). The page has 199 489 bytes in the mode `local`, 189 461 in the mode `file` and 196 104 in the mode `shared`, with the addresses to check for Rust. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
 
 # Notes
 
