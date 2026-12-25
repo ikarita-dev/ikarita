@@ -56,7 +56,7 @@ async function shelf(page, run) {
 }
 
 const card = (page) => page.locator('.card');
-const lines = (page, part) => card(page).locator(`.${part} .differs-line`).allTextContents();
+const lines = async (page, part) => (await card(page).locator(`.${part} .differs-line`).allTextContents()).map((text) => text.trim());
 const addresses = (page, part) => card(page).locator(`.${part} .route`).allTextContents();
 const at = (server, id) => `${server.url}#view=change&commit=${id.slice(0, 10)}`;
 const position = (page) => page.evaluate(() => decodeURIComponent(window.location.hash));

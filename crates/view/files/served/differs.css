@@ -2,6 +2,7 @@
 .differs-line { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 6px; padding: 2px 0; line-height: 1.5; }
 .differs-sign, .differs-line :is(b, .table-link) { font-weight: 700; color: var(--mk); overflow-wrap: anywhere; }
 .differs-group + .differs-group { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.differs-name { white-space: nowrap; }
 .differs-more { display: inline; }
 .differs-more[open] { display: block; }
 .differs-more summary { display: inline; margin-left: 6px; cursor: pointer; color: var(--soft); }

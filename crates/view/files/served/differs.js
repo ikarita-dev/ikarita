@@ -78,7 +78,10 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
       for (const other of document.querySelectorAll('.table-link[aria-expanded=true]')) other.setAttribute('aria-expanded', 'false');
       document.querySelector('.table-card')?.remove();
       own.setAttribute('aria-expanded', String(!isOpen));
-      if (!isOpen) own.closest('.differs-line, li, .perhaps, .way-words').after(tableCard(name));
+      if (isOpen) return;
+      const row = own.closest('.differs-line, li, .perhaps, .way-words');
+      if (row.matches('li')) row.append(tableCard(name));
+      else row.after(tableCard(name));
     }, { 'aria-expanded': 'false', title: 'Show this table' });
   }
 
@@ -94,9 +97,12 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
       const own = uses.filter((use) => use.kind === kind && use.sure === sure);
       if (own.length === 0 || !USE_WORDS[kind][at]) return null;
       const start = USE_WORDS[kind][at];
-      const names = own.map((use, index) => [index > 0 && ', ', nameNode(use)]);
-      const more = names.length > FIRST + 1 && element('details', 'differs-more', [element('summary', null, `+${names.length - FIRST} more`), names.slice(FIRST).map(([, node], index) => [index > 0 && ', ', node])]);
-      return line(cls, sign, [sure || at > 0 ? start : `Perhaps it${start.slice(2)}`, kind !== 'open' && (more ? names.slice(0, FIRST) : names), !more && '.', more]);
+      const isLong = own.length > FIRST + 1;
+      const shown = isLong ? own.slice(0, FIRST) : own;
+      // The sign after a name never starts a line.
+      const names = (list, end) => list.map((use, index) => [element('span', wordOf(use).length < 32 && 'differs-name', [nameNode(use), index < list.length - 1 ? ',' : end]), ' ']);
+      const more = isLong && element('details', 'differs-more', [element('summary', null, `+${own.length - FIRST} more`), names(own.slice(FIRST), '.')]);
+      return line(cls, sign, [sure || at > 0 ? start : `Perhaps it${start.slice(2)}`, kind === 'open' ? '.' : names(shown, more ? '' : '.'), more]);
     }));
   }
   const usesOf = (item) => [useLines(item.new, 0), useLines(item.noLonger, 1)];
@@ -209,11 +215,11 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   return {
     // For the card of a change, before the addresses to check.
     section: (commit) => fill(waiting(), commit, (all) => (all ? sections(all) : [failed()])),
-    // For the picture and the card of an address; `commit` is null out of a
+    // For the picture and the card of an address; no `commit` out of a
     // change.
     follow(number, { steps }, commit) {
       linkTables(steps);
-      if (commit === null) return;
+      if (!commit) return;
       const kinds = new Map(steps.map((step) => [step.kind === 'page' ? 'shows' : step.kind, step]));
       const uses = ({ kind, name }) => kind === 'open' ? kinds.has(kind) : Boolean(kinds.get(kind)?.uses.some((use) => (kind === 'shows' ? use.path : use.name) === name));
       const node = waiting();

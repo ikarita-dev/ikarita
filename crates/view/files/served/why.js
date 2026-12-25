@@ -17,11 +17,12 @@ const QUIET_WORDS = /^(documents|test code|CI)$/;
 // A document or a test in a folder of code.
 const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\/)(tests?|__tests__)\//;
 
-function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move }) {
+function makeWhy(page) {
+  const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move } = page;
   let commits = [];
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
   const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
-  const differs = globalThis.{{NAME}}Differs({ element, append, actionButton, section, plural, moreRows, holdsPath, nearestApp, svg, world, key });
+  const differs = globalThis.{{NAME}}Differs({ ...page, key });
   const keyOf = (item) => item.commit.slice(0, 10);
   const chosen = () => commits.find((item) => keyOf(item) === world.commit) || null;
   fetch('/reasons', { headers: { 'X-{{NAME}}-Key': key } }).then((answer) => answer.json()).then((all) => {
@@ -300,21 +301,19 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
       section('why', 'Why', null, reason(commit)),
       codeOf(all).some((path) => follows(appOf(path))) && differs.section(commit.commit),
       toCheck(commit, all),
-      section('where', 'Where', plural(commit.files.length, 'file'), [
-        all.map(({ name, quiet, paths }) => place(name, quiet, paths)),
-      ]),
+      section('where', 'Where', plural(commit.files.length, 'file'), all.map(({ name, quiet, paths }) => place(name, quiet, paths))),
     ];
   }
 
-  const sayOnly = ({ subject: words }) => about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${words}`));
+  const sayOnly = (own) => about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${own.subject}`));
   return {
     ready: () => commits.length > 0,
     choose,
     // The address on the picture, inside the change or not (36b).
     follow(number, way) {
-      const commit = world.view === 'change' ? chosen() : null;
-      if (commit) sayOnly(commit);
-      differs.follow(number, way, commit && commit.commit);
+      const own = world.view === 'change' && chosen();
+      if (own) sayOnly(own);
+      differs.follow(number, way, own?.commit);
     },
     // Marks the places of the selected commit; false with none.
     paint() {
