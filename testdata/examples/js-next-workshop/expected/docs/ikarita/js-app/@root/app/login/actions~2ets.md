@@ -11,7 +11,7 @@ x-ikarita-format: "1"
 
 - Kind: TypeScript file
 - Code: [`app/login/actions.ts`](../../../../../../app/login/actions.ts)
-- Tags: `server actions`
+- Runs in: `server`
 
 ## What it does
 
@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [TypeScript file `app/login/page.tsx`](page~2etsx.md) · exact · import · [`app/login/page.tsx:5`](../../../../../../app/login/page.tsx#L5)
+- [TypeScript file `app/login/page.tsx`](page~2etsx.md) · exact · import, calls `login` · [`app/login/page.tsx:5`](../../../../../../app/login/page.tsx#L5)
 
 ## Neighbours
 

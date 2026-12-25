@@ -26,19 +26,21 @@ No description yet.
 - [folder `components`](../components.md) · exact · 2 relations of parts inside · [`app/bikes/[id]/page.tsx:2`](../../../../../app/bikes/%5Bid%5D/page.tsx#L2)
 - [folder `db`](../db.md) · exact · 2 relations of parts inside · [`app/bikes/[id]/page.tsx:3`](../../../../../app/bikes/%5Bid%5D/page.tsx#L3)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [Proxy `proxy.ts`](../proxy~2ets.md) · exact · runs `/bikes/:path*` · [`proxy.ts:9`](../../../../../proxy.ts#L9)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  js_app___Aroot__proxy_T2ets["Proxy proxy.ts"]:::outside
   js_app___Aroot__app__bikes["folder bikes"]:::this
   js_app___Aroot__components["folder components"]:::outside
   js_app___Aroot__db["folder db"]:::outside
+  js_app___Aroot__proxy_T2ets --> js_app___Aroot__app__bikes
   js_app___Aroot__app__bikes --> js_app___Aroot__components
   js_app___Aroot__app__bikes --> js_app___Aroot__db
   classDef this stroke-width:3px

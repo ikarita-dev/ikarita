@@ -289,6 +289,13 @@ impl Part {
         self.facts.iter().any(|fact| fact.name == FactName::Urls)
     }
 
+    /// True for a file whose first line says that the browser runs it.
+    #[must_use]
+    pub fn runs_in_browser(&self) -> bool {
+        let mut facts = self.facts.iter();
+        facts.any(|fact| fact.name == FactName::RunsIn && fact.value == "browser")
+    }
+
     /// The one rule of the description (28a, D503): a code part needs
     /// one, unless its facts take its place.
     #[must_use]

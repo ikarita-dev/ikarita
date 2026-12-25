@@ -69,7 +69,7 @@ flowchart TB
   outside_service__service_smtp[/"e-mail server SMTP"/]:::outside
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph js_app___Aroot ["Next.js app bike-workshop · website"]
-    js_app___Aroot__proxy_T2ets["TypeScript file proxy.ts"]
+    js_app___Aroot__proxy_T2ets["Proxy proxy.ts"]
     js_app___Aroot__app["folder app"]
     js_app___Aroot__components["folder components"]
     js_app___Aroot__db["folder db"]
@@ -80,7 +80,7 @@ flowchart TB
   js_app___Aroot__app --> js_app___Aroot__components
   js_app___Aroot__app --> js_app___Aroot__db
   js_app___Aroot__app --> js_app___Aroot__lib
-  js_app___Aroot__components -.-> js_app___Aroot__app
+  js_app___Aroot__components --> js_app___Aroot__app
   js_app___Aroot__db --> data_store__database_postgresql
   js_app___Aroot__lib --> data_store__database_postgresql
   js_app___Aroot__lib --> js_app___Aroot__db
@@ -93,7 +93,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [TypeScript file `proxy.ts`](@root/proxy~2ets.md) · Sends a person with no session to the login page. · uses 1, used by 0
+- [Proxy `proxy.ts`](@root/proxy~2ets.md) · Sends a person with no session to the login page. · uses 1, used by 0
 - [static folder `public`](@root/public.md) · Static folder: files `1 .svg`. · uses 0, used by 0
 
 ### Row 2

@@ -26,7 +26,7 @@ None.
 - [module `ikarita-reader-js::component`](component.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-js/src/comments.rs:6`](../../../../crates/reader-js/src/comments.rs#L6)
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/comments.rs:7`](../../../../crates/reader-js/src/comments.rs#L7)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Used by
 

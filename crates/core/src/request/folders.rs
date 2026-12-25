@@ -87,9 +87,7 @@ impl Builder<'_, '_> {
         };
         let (answers, others): (Vec<&Part>, Vec<&Part>) =
             files.into_iter().partition(|own| !urls(own).is_empty());
-        let in_browser = answers
-            .iter()
-            .any(|own| own.tags.iter().any(|tag| tag == "runs in the browser"));
+        let in_browser = answers.iter().any(|own| own.runs_in_browser());
         let own: Vec<String> = answers.iter().flat_map(|own| urls(own)).collect();
         // The folder of files that are pages has no URL of its own.
         let one = answers.len() == 1;

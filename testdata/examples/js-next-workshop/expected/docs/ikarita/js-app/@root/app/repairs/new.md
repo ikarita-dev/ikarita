@@ -27,7 +27,9 @@ No description yet.
 
 ## Used by
 
-None.
+- [folder `components`](../../components.md) · approximate · 1 relation of a part inside · [`app/repairs/new/page.tsx:7`](../../../../../../app/repairs/new/page.tsx#L7)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -38,13 +40,14 @@ flowchart TB
   js_app___Aroot__db["folder db"]:::outside
   js_app___Aroot__app__repairs__new --> js_app___Aroot__components
   js_app___Aroot__app__repairs__new --> js_app___Aroot__db
+  js_app___Aroot__components -.-> js_app___Aroot__app__repairs__new
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 2 parts inside, 2 related parts outside and 4 relations.
+This part has 2 parts inside, 2 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
@@ -58,6 +61,7 @@ flowchart TB
   js_app___Aroot__app__repairs__new__page_T2etsx --> js_app___Aroot__app__repairs__new__actions_T2ets
   js_app___Aroot__app__repairs__new__page_T2etsx --> js_app___Aroot__components
   js_app___Aroot__app__repairs__new__page_T2etsx --> js_app___Aroot__db
+  js_app___Aroot__components -.-> js_app___Aroot__app__repairs__new__actions_T2ets
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -69,4 +73,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [TypeScript file `app/repairs/new/actions.ts`](new/actions~2ets.md) · Starts a repair. · uses 1, used by 1
+- [TypeScript file `app/repairs/new/actions.ts`](new/actions~2ets.md) · Starts a repair. · uses 1, used by 2

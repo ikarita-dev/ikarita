@@ -11,7 +11,7 @@ x-ikarita-format: "1"
 
 - Kind: TypeScript file
 - Code: [`components/repair-form.tsx`](../../../../../components/repair-form.tsx)
-- Tags: `runs in the browser`
+- Runs in: `browser`
 
 ## What it does
 
@@ -23,7 +23,9 @@ None.
 
 ## Uses
 
-None.
+- [folder `app`](../app.md) · approximate · 1 relation of a part inside · [`app/repairs/new/page.tsx:7`](../../../../../app/repairs/new/page.tsx#L7)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
@@ -37,6 +39,7 @@ Indirect: 1 more part, through the parts above.
 flowchart TB
   js_app___Aroot__components__repair_T2dform_T2etsx["TypeScript file repair-form.tsx"]:::this
   js_app___Aroot__app["folder app"]:::outside
+  js_app___Aroot__components__repair_T2dform_T2etsx -.-> js_app___Aroot__app
   js_app___Aroot__app --> js_app___Aroot__components__repair_T2dform_T2etsx
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

@@ -214,6 +214,7 @@ impl<'a> Boxes<'a> {
             .collect();
         let all = |fact: FactKind| found.iter().all(|(kind, _)| *kind == fact);
         let any = |fact: FactKind| found.iter().any(|(kind, _)| *kind == fact);
+        let calls = found.iter().any(|(kind, _)| kind.is_call());
         let shown = |word: String| LineLook {
             word: Some(word),
             quiet: false,
@@ -255,7 +256,7 @@ impl<'a> Boxes<'a> {
         let is_way = self.is_whole(from)
             || outside(from)
             || outside(to)
-            || (self.is_whole(to) && (any(FactKind::RunsRoute) || any(FactKind::Calls)));
+            || (self.is_whole(to) && (any(FactKind::RunsRoute) || calls));
         if has_whole && !is_way {
             return quiet;
         }
@@ -273,7 +274,7 @@ impl<'a> Boxes<'a> {
             (Some(Station::WayIn), None) if self.is_whole(from) && !outside(to) => {
                 Some("runs".to_owned())
             }
-            (_, Some(Station::WayIn)) if any(FactKind::Calls) => Some("requests".to_owned()),
+            (_, Some(Station::WayIn)) if calls => Some("requests".to_owned()),
             (Some(_), Some(Station::Page)) if any(FactKind::ShowsPage) => Some("shows".to_owned()),
             (Some(Station::WayIn | Station::Answer | Station::Page), Some(Station::Data)) => {
                 Some("asks".to_owned())

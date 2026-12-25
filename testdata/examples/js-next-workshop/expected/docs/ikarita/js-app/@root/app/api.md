@@ -28,9 +28,9 @@ No description yet.
 
 ## Used by
 
-- [folder `components`](../components.md) · approximate · 1 relation of a part inside · [`components/bike-search.tsx:11`](../../../../../components/bike-search.tsx#L11)
+- [folder `components`](../components.md) · exact · 1 relation of a part inside · [`components/bike-search.tsx:11`](../../../../../components/bike-search.tsx#L11)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
@@ -42,7 +42,7 @@ flowchart TB
   js_app___Aroot__lib["folder lib"]:::outside
   js_app___Aroot__app__api --> js_app___Aroot__db
   js_app___Aroot__app__api --> js_app___Aroot__lib
-  js_app___Aroot__components -.-> js_app___Aroot__app__api
+  js_app___Aroot__components --> js_app___Aroot__app__api
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
@@ -63,7 +63,7 @@ flowchart TB
   js_app___Aroot__app__api__bikes --> js_app___Aroot__db
   js_app___Aroot__app__api__payments --> js_app___Aroot__db
   js_app___Aroot__app__api__payments --> js_app___Aroot__lib
-  js_app___Aroot__components -.-> js_app___Aroot__app__api__bikes
+  js_app___Aroot__components --> js_app___Aroot__app__api__bikes
   classDef outside stroke-dasharray:4 3
 ```
 

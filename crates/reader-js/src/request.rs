@@ -3,8 +3,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{
-    FactKind, Facts, PackageFact, Place, ReaderError, StableName, Station, Stop, TableAccess,
-    TableFact, UsesFact, UsesTarget,
+    Fact, FactKind, FactName, Facts, PackageFact, Place, ReaderError, StableName, Station, Stop,
+    TableAccess, TableFact, UsesFact, UsesTarget,
 };
 
 use crate::apps::Owner;
@@ -18,9 +18,13 @@ use crate::resolve::Target;
 use crate::run::Run;
 use crate::scan::Repo;
 
+mod actions;
+mod calls;
+mod matcher;
+
 /// The words of a file whose side its first line proves.
-const BROWSER: &str = "runs in the browser";
-const ACTIONS: &str = "server actions";
+const BROWSER: &str = "browser";
+const ACTIONS: &str = "server";
 
 /// The packages that open a connection to a database.
 const DRIVERS: [&str; 9] = [
@@ -89,7 +93,10 @@ pub(crate) fn add(
             };
             let name = part(&JS_FILE, path)?;
             if let Some(part) = facts.parts.iter_mut().find(|part| part.name == name) {
-                part.tags.push(word.to_owned());
+                part.facts.push(Fact {
+                    name: FactName::RunsIn,
+                    value: word.to_owned(),
+                });
             }
         }
         before(&app.folder, &files, &roots, facts)?;
@@ -106,6 +113,8 @@ pub(crate) fn add(
             station(facts, &part(&JS_FOLDER, folder)?, &[Station::Data]);
         }
         pieces(run, &app.folder, &files, &in_routes, facts)?;
+        calls::add(&files, facts)?;
+        actions::add(run, &files, facts)?;
     }
     Ok(())
 }
@@ -129,20 +138,20 @@ fn before(
     for name in names {
         for end in ["ts", "js"] {
             let path = in_folder(folder, &format!("{name}.{end}"));
-            if !files.contains_key(path.as_str()) {
+            let Some(file) = files.get(path.as_str()) else {
                 continue;
-            }
+            };
             let from = part(&JS_FILE, &path)?;
             station(facts, &from, &[Station::WayIn]);
-            for root in roots {
-                facts.uses.push(UsesFact {
-                    from: from.clone(),
-                    target: UsesTarget::Part(part(&JS_FOLDER, root)?),
-                    fact: FactKind::RunsRoute,
-                    name: Some("/".to_owned()),
-                    place: Place::file(&path),
-                });
+            // The word of Next.js for it.
+            let word = match name.ends_with("proxy") {
+                true => "Proxy",
+                false => "Middleware",
+            };
+            if let Some(part) = facts.parts.iter_mut().find(|part| part.name == from) {
+                word.clone_into(&mut part.word);
             }
+            matcher::add(&path, file, roots, facts)?;
         }
     }
     Ok(())

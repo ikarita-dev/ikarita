@@ -11,7 +11,7 @@ x-ikarita-format: "1"
 
 - Kind: TypeScript file
 - Code: [`app/login/page.tsx`](../../../../../../app/login/page.tsx)
-- Tags: `runs in the browser`
+- Runs in: `browser`
 
 ## What it does
 
@@ -23,7 +23,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-- [TypeScript file `app/login/actions.ts`](actions~2ets.md) · exact · import · [`app/login/page.tsx:5`](../../../../../../app/login/page.tsx#L5)
+- [TypeScript file `app/login/actions.ts`](actions~2ets.md) · exact · import, calls `login` · [`app/login/page.tsx:5`](../../../../../../app/login/page.tsx#L5)
 
 Indirect: 1 more part, through the parts above.
 

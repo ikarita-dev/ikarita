@@ -75,6 +75,61 @@ pub(crate) fn side(top: &[Node<'_>], source: &str) -> Option<Side> {
     None
 }
 
+/// `export const config = { matcher: ["/bikes/:path*"] }`. An empty list says
+/// that a pattern is no fixed text.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct Matcher {
+    pub patterns: Vec<String>,
+    pub line: u32,
+}
+
+pub(crate) fn matcher(top: &[Node<'_>], source: &str) -> Option<Matcher> {
+    let config = top
+        .iter()
+        .filter(|node| node.kind() == "export_statement")
+        .filter_map(|node| node.child_by_field_name("declaration")?.named_child(0))
+        .filter(|own| own.kind() == "variable_declarator")
+        .find(|own| {
+            let name = own.child_by_field_name("name");
+            name.is_some_and(|own| text(own, source) == "config")
+        })?;
+    let mut value = config.child_by_field_name("value")?;
+    if value.kind() != "object" {
+        value = value.named_child(0)?;
+    }
+    let found = value_of(value, "matcher", source)?;
+    let mut cursor = found.walk();
+    let all: Vec<Node<'_>> = match found.kind() {
+        "array" => found.named_children(&mut cursor).collect(),
+        _ => vec![found],
+    };
+    let patterns: Option<Vec<String>> = all
+        .into_iter()
+        .filter(|own| own.kind() != "comment")
+        .map(|own| match own.kind() {
+            "object" => fixed_text(value_of(own, "source", source)?, source),
+            _ => fixed_text(own, source),
+        })
+        .collect();
+    Some(Matcher {
+        patterns: patterns.unwrap_or_default(),
+        line: line_of(found),
+    })
+}
+
+/// The value of a key of an object.
+fn value_of<'t>(object: Node<'t>, name: &str, source: &str) -> Option<Node<'t>> {
+    let mut cursor = object.walk();
+    object
+        .named_children(&mut cursor)
+        .filter(|own| own.kind() == "pair")
+        .find(|own| {
+            let key = own.child_by_field_name("key");
+            key.is_some_and(|own| text(own, source).trim_matches(['"', '\'']) == name)
+        })
+        .and_then(|own| own.child_by_field_name("value"))
+}
+
 /// The table or the query of one call.
 pub(crate) fn node(node: Node<'_>, source: &str, file: &mut JsFile) {
     let Some(function) = node.child_by_field_name("function") else {

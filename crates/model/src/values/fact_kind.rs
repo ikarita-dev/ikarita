@@ -18,6 +18,8 @@ impl FactKind {
                 | FactKind::Package
                 | FactKind::Consumes
                 | FactKind::Runs
+                | FactKind::CallsRoute
+                | FactKind::CallsAction
                 | FactKind::RunsRoute
                 | FactKind::ShowsPage
                 | FactKind::IncludesTemplate
@@ -40,6 +42,8 @@ impl FactKind {
                 | FactKind::Runs
                 | FactKind::Address
                 | FactKind::Calls
+                | FactKind::CallsRoute
+                | FactKind::CallsAction
                 | FactKind::Constant
                 | FactKind::ClassName
                 | FactKind::ReadsFolder
@@ -58,6 +62,15 @@ impl FactKind {
                 | FactKind::LoadsScript
                 | FactKind::UsesSetting
                 | FactKind::SendsMail
+        )
+    }
+
+    /// True when the code of `from` sends a request to the code of `to`.
+    #[must_use]
+    pub const fn is_call(self) -> bool {
+        matches!(
+            self,
+            FactKind::Calls | FactKind::CallsRoute | FactKind::CallsAction
         )
     }
 

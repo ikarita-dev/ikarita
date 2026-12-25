@@ -28,7 +28,7 @@ None.
 
 - [folder `app`](../app.md) · exact · 1 relation of a part inside · [`app/invoices/[id]/page.tsx:2`](../../../../../app/invoices/%5Bid%5D/page.tsx#L2)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

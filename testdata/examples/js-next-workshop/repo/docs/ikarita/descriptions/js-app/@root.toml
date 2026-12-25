@@ -1,0 +1,141 @@
+# The descriptions of the parts of bike-workshop. Write them with: ikarita describe
+
+["js-file:components/price.tsx"]
+text = "Shows an amount of money."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:33+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:2a2e2fa62bf96d77"
+
+["js-file:components/repair-status.tsx"]
+text = "Shows how far a repair is."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:33+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:34d6299cf5389301"
+
+["js-folder:app"]
+text = "Answers each address of the workshop: one folder for each part of the address, with its page and the actions of its forms."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:29+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:00b3673ae5382bbf"
+
+["js-folder:app/api"]
+text = "The addresses that answer with data and not with a page."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:29+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:bb6771b7678f1db4"
+
+["js-folder:app/api/bikes"]
+text = "Finds the bikes for the search field."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:30+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:b0fb32ca0995b9e3"
+
+["js-folder:app/api/payments"]
+text = "Hears from Stripe that an invoice is paid."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:30+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:9304afd0e5572fac"
+
+["js-folder:app/bikes"]
+text = "The pages of the bikes: the list with its search, and one bike."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:30+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:9788158a2d88b091"
+
+["js-folder:app/bikes/[id]"]
+text = "Shows one bike with its repairs."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:30+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:ec34b6b094875d60"
+
+["js-folder:app/customers"]
+text = "The pages of the customers: the list, and one customer."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:31+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:34d71fe7e5747257"
+
+["js-folder:app/customers/[id]"]
+text = "Shows one customer with their bikes."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:31+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:3f272289b815b977"
+
+["js-folder:app/invoices"]
+text = "The pages of the invoices."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:31+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:e2a916755a6ba692"
+
+["js-folder:app/invoices/[id]"]
+text = "Shows one invoice and starts its payment."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:31+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:113b9888729cf663"
+
+["js-folder:app/login"]
+text = "Lets a mechanic log in with an e-mail address and a code."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:51+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:6174461bd0d216a4"
+
+["js-folder:app/repairs"]
+text = "The pages of the repairs: the list, one repair, and the form of a new one."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:32+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:bab2f425f67e1fcc"
+
+["js-folder:app/repairs/[id]"]
+text = "Shows one repair, and ends it: this makes the invoice and tells the customer."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:51+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:9a5f488295c7813b"
+
+["js-folder:app/repairs/new"]
+text = "Starts a repair for a bike."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:32+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:62343e7cca76c2df"
+
+["js-folder:components"]
+text = "The pieces of the pages: the search of a bike, the form of a repair, a price and the state of a repair."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:32+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:baca234db5eddf54"
+
+["js-folder:db"]
+text = "Asks the database: one file for each subject, and the tables in schema.ts."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:32+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:11f93999b7b869ec"
+
+["js-folder:lib"]
+text = "The services of the workshop: the e-mails, the payments and the session of a mechanic."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:33+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:97b2e94a37f7e09f"
+
+["static-folder:public"]
+text = "The logo of the workshop."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:48:33+09:00
+commit = "7e36739e39a15ca66f0edc47adec48e29d9d2f2b"
+code = "sha256:0339b8f911be0a1f"

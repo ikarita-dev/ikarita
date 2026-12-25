@@ -41,14 +41,14 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [TypeScript file `proxy.ts`](proxy~2ets.md) · exact · runs `/` · [`proxy.ts`](../../../../proxy.ts)
-- [folder `components`](components.md) · approximate · 1 relation of a part inside · [`components/bike-search.tsx:11`](../../../../components/bike-search.tsx#L11)
+- [Proxy `proxy.ts`](proxy~2ets.md) · exact · 4 relations of parts inside · [`proxy.ts:9`](../../../../proxy.ts#L9)
+- [folder `components`](components.md) · exact · 2 relations of parts inside · [`components/bike-search.tsx:11`](../../../../components/bike-search.tsx#L11)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
-  js_app___Aroot__proxy_T2ets["TypeScript file proxy.ts"]
+  js_app___Aroot__proxy_T2ets["Proxy proxy.ts"]
   js_app___Aroot__app["folder app"]:::this
   js_app___Aroot__components["folder components"]
   js_app___Aroot__db["folder db"]
@@ -57,13 +57,13 @@ flowchart TB
   js_app___Aroot__app --> js_app___Aroot__components
   js_app___Aroot__app --> js_app___Aroot__db
   js_app___Aroot__app --> js_app___Aroot__lib
-  js_app___Aroot__components -.-> js_app___Aroot__app
+  js_app___Aroot__components --> js_app___Aroot__app
   classDef this stroke-width:3px
 ```
 
 ## Inside
 
-This part has 8 parts inside, 3 related parts outside and 15 relations.
+This part has 8 parts inside, 4 related parts outside and 20 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -74,11 +74,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [TypeScript file `app/layout.tsx`](app/layout~2etsx.md) · The frame of each page: the name of the workshop and the menu. · uses 0, used by 0
 - [TypeScript file `app/page.tsx`](app/page~2etsx.md) · The repairs of today. · uses 2, used by 0
 - [folder `app/api`](app/api.md) · No description yet. · uses 2, used by 1
-- [folder `app/bikes`](app/bikes.md) · No description yet. · uses 2, used by 0
-- [folder `app/customers`](app/customers.md) · No description yet. · uses 1, used by 0
-- [folder `app/invoices`](app/invoices.md) · No description yet. · uses 3, used by 0
+- [folder `app/bikes`](app/bikes.md) · No description yet. · uses 2, used by 1
+- [folder `app/customers`](app/customers.md) · No description yet. · uses 1, used by 1
+- [folder `app/invoices`](app/invoices.md) · No description yet. · uses 3, used by 1
 
 ### Row 2
 
 - [folder `app/login`](app/login.md) · No description yet. · uses 1, used by 0
-- [folder `app/repairs`](app/repairs.md) · No description yet. · uses 3, used by 0
+- [folder `app/repairs`](app/repairs.md) · No description yet. · uses 3, used by 2

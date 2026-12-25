@@ -39,7 +39,7 @@ Indirect: 15 more parts, through the parts above.
 - [module `ikarita-reader-js::entry`](entry.md) · approximate · `use` line · [`crates/reader-js/src/entry.rs:7`](../../../../crates/reader-js/src/entry.rs#L7)
 - [module `ikarita-reader-js::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/facts.rs:21`](../../../../crates/reader-js/src/facts.rs#L21)
 - [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/packages.rs:18`](../../../../crates/reader-js/src/packages.rs#L18)
-- [module `ikarita-reader-js::request`](request.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request.rs:17`](../../../../crates/reader-js/src/request.rs#L17)
+- [module `ikarita-reader-js::request`](request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-js/src/request.rs:17`](../../../../crates/reader-js/src/request.rs#L17)
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/run.rs:15`](../../../../crates/reader-js/src/run.rs#L15)
 
 Indirect: 16 more parts, through the parts above.

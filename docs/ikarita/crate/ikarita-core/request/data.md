@@ -37,7 +37,7 @@ Indirect: 15 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:14`](../../../../../crates/core/src/request/level.rs#L14)
-- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:210`](../../../../../crates/core/src/request/numbers.rs#L210)
+- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:209`](../../../../../crates/core/src/request/numbers.rs#L209)
 
 Indirect: 2 more parts, through the parts above.
 

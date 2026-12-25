@@ -27,14 +27,16 @@ No description yet.
 
 ## Used by
 
-None.
+- [Proxy `proxy.ts`](../proxy~2ets.md) · exact · runs `/customers/:path*` · [`proxy.ts:9`](../../../../../proxy.ts#L9)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  js_app___Aroot__proxy_T2ets["Proxy proxy.ts"]:::outside
   js_app___Aroot__app__customers["folder customers"]:::this
   js_app___Aroot__db["folder db"]:::outside
+  js_app___Aroot__proxy_T2ets --> js_app___Aroot__app__customers
   js_app___Aroot__app__customers --> js_app___Aroot__db
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

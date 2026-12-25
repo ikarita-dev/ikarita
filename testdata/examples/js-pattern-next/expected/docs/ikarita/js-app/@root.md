@@ -64,7 +64,7 @@ flowchart TB
     js_app___Aroot__public["static folder public"]
   end
   js_app___Aroot__app --> js_app___Aroot__components
-  js_app___Aroot__components -.-> js_app___Aroot__app
+  js_app___Aroot__components --> js_app___Aroot__app
   job__vercel_cron__T2fapi_T2forders --> js_app___Aroot__app
   classDef outside stroke-dasharray:4 3
 ```

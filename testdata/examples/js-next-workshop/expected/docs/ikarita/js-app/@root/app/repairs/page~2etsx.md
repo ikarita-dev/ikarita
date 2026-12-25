@@ -25,6 +25,8 @@ x-ikarita-format: "1"
 - [folder `components`](../../components.md) · exact · 1 relation of a part inside · [`app/repairs/page.tsx:2`](../../../../../../app/repairs/page.tsx#L2)
 - [folder `db`](../../db.md) · exact · 1 relation of a part inside · [`app/repairs/page.tsx:3`](../../../../../../app/repairs/page.tsx#L3)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

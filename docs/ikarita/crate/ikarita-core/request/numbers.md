@@ -24,7 +24,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/numbers.rs:6`](../../../../../crates/core/src/request/numbers.rs#L6)
-- [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:210`](../../../../../crates/core/src/request/numbers.rs#L210)
+- [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:209`](../../../../../crates/core/src/request/numbers.rs#L209)
 
 Indirect: 20 more parts, through the parts above.
 

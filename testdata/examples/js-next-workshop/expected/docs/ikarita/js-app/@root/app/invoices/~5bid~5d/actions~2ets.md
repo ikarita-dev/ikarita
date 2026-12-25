@@ -11,7 +11,7 @@ x-ikarita-format: "1"
 
 - Kind: TypeScript file
 - Code: [`app/invoices/[id]/actions.ts`](../../../../../../../app/invoices/%5Bid%5D/actions.ts)
-- Tags: `server actions`
+- Runs in: `server`
 
 ## What it does
 
@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [TypeScript file `app/invoices/[id]/page.tsx`](page~2etsx.md) · exact · import · [`app/invoices/[id]/page.tsx:4`](../../../../../../../app/invoices/%5Bid%5D/page.tsx#L4)
+- [TypeScript file `app/invoices/[id]/page.tsx`](page~2etsx.md) · exact · import, calls `payInvoice` · [`app/invoices/[id]/page.tsx:4`](../../../../../../../app/invoices/%5Bid%5D/page.tsx#L4)
 
 ## Neighbours
 

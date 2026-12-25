@@ -409,10 +409,13 @@
       "parent": "js-folder:components",
       "outputs": [],
       "description": null,
-      "facts": [],
-      "tags": [
-        "runs in the browser"
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "browser"
+        }
       ],
+      "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -1137,10 +1140,10 @@
     {
       "from": "js-file:components/Form.tsx",
       "to": "js-file:app/api/orders/route.ts",
-      "exact": false,
+      "exact": true,
       "found": [
         {
-          "fact": "calls",
+          "fact": "calls-route",
           "place": {
             "path": "components/Form.tsx",
             "line": 5

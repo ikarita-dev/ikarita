@@ -22,7 +22,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-- [TypeScript file `app/repairs/[id]/actions.ts`](actions~2ets.md) · exact · import · [`app/repairs/[id]/page.tsx:4`](../../../../../../../app/repairs/%5Bid%5D/page.tsx#L4)
+- [TypeScript file `app/repairs/[id]/actions.ts`](actions~2ets.md) · exact · import, calls `finishRepair` · [`app/repairs/[id]/page.tsx:4`](../../../../../../../app/repairs/%5Bid%5D/page.tsx#L4)
 - [folder `components`](../../../components.md) · exact · 1 relation of a part inside · [`app/repairs/[id]/page.tsx:2`](../../../../../../../app/repairs/%5Bid%5D/page.tsx#L2)
 - [folder `db`](../../../db.md) · exact · 1 relation of a part inside · [`app/repairs/[id]/page.tsx:3`](../../../../../../../app/repairs/%5Bid%5D/page.tsx#L3)
 

@@ -53,6 +53,7 @@ mod run;
 mod scan;
 mod stack;
 mod stays_out;
+mod taken;
 #[cfg(test)]
 mod token_tests;
 mod tsconfig;

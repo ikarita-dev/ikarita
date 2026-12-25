@@ -367,10 +367,13 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
-      "tags": [
-        "server actions"
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
       ],
+      "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -483,10 +486,13 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
-      "tags": [
-        "server actions"
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
       ],
+      "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -520,10 +526,13 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
-      "tags": [
-        "runs in the browser"
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "browser"
+        }
       ],
+      "tags": [],
       "entryPoints": [],
       "pages": [
         {
@@ -610,10 +619,13 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
-      "tags": [
-        "server actions"
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
       ],
+      "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -691,10 +703,13 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
-      "tags": [
-        "server actions"
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
       ],
+      "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -816,10 +831,13 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
-      "tags": [
-        "runs in the browser"
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "browser"
+        }
       ],
+      "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -876,10 +894,13 @@
         },
         "manifestDescription": null
       },
-      "facts": [],
-      "tags": [
-        "runs in the browser"
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "browser"
+        }
       ],
+      "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -1234,7 +1255,7 @@
       "kind": "js-file",
       "role": "inside",
       "form": "plain",
-      "word": "TypeScript file",
+      "word": "Proxy",
       "label": "proxy.ts",
       "stations": [
         "way-in"
@@ -1976,6 +1997,14 @@
             "line": 4
           },
           "name": null
+        },
+        {
+          "fact": "calls-action",
+          "place": {
+            "path": "app/invoices/[id]/page.tsx",
+            "line": 8
+          },
+          "name": "payInvoice"
         }
       ]
     },
@@ -2044,6 +2073,14 @@
             "line": 5
           },
           "name": null
+        },
+        {
+          "fact": "calls-action",
+          "place": {
+            "path": "app/login/page.tsx",
+            "line": 5
+          },
+          "name": "login"
         }
       ]
     },
@@ -2142,6 +2179,14 @@
             "line": 4
           },
           "name": null
+        },
+        {
+          "fact": "calls-action",
+          "place": {
+            "path": "app/repairs/[id]/page.tsx",
+            "line": 8
+          },
+          "name": "finishRepair"
         }
       ]
     },
@@ -2292,15 +2337,30 @@
     {
       "from": "js-file:components/bike-search.tsx",
       "to": "js-file:app/api/bikes/route.ts",
-      "exact": false,
+      "exact": true,
       "found": [
         {
-          "fact": "calls",
+          "fact": "calls-route",
           "place": {
             "path": "components/bike-search.tsx",
             "line": 11
           },
           "name": "/api/bikes"
+        }
+      ]
+    },
+    {
+      "from": "js-file:components/repair-form.tsx",
+      "to": "js-file:app/repairs/new/actions.ts",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 7
+          },
+          "name": "startRepair"
         }
       ]
     },
@@ -2659,16 +2719,61 @@
     },
     {
       "from": "js-file:proxy.ts",
-      "to": "js-folder:app",
+      "to": "js-folder:app/bikes",
       "exact": true,
       "found": [
         {
           "fact": "runs-route",
           "place": {
             "path": "proxy.ts",
-            "line": null
+            "line": 9
           },
-          "name": "/"
+          "name": "/bikes/:path*"
+        }
+      ]
+    },
+    {
+      "from": "js-file:proxy.ts",
+      "to": "js-folder:app/customers",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "proxy.ts",
+            "line": 9
+          },
+          "name": "/customers/:path*"
+        }
+      ]
+    },
+    {
+      "from": "js-file:proxy.ts",
+      "to": "js-folder:app/invoices",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "proxy.ts",
+            "line": 9
+          },
+          "name": "/invoices/:path*"
+        }
+      ]
+    },
+    {
+      "from": "js-file:proxy.ts",
+      "to": "js-folder:app/repairs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "proxy.ts",
+            "line": 9
+          },
+          "name": "/repairs/:path*"
         }
       ]
     }

@@ -28,7 +28,7 @@ None.
 
 - [folder `app`](../app.md) · exact · 4 relations of parts inside · [`app/bikes/[id]/page.tsx:2`](../../../../../app/bikes/%5Bid%5D/page.tsx#L2)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

@@ -14,7 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 In [Next.js app `bike-workshop`](js-app/@root.md):
 
-- The way in: [TypeScript file `proxy.ts`](js-app/@root/proxy~2ets.md)
+- The way in: [Proxy `proxy.ts`](js-app/@root/proxy~2ets.md)
 - The way in: [folder `app`](js-app/@root/app.md) · URLs: 12, 3 of them under /repairs
 - The code that answers: [folder `app`](js-app/@root/app.md)
 - The data: [folder `db`](js-app/@root/db.md)

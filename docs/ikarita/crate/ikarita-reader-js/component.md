@@ -30,7 +30,7 @@ None.
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/component/mask.rs:8`](../../../../crates/reader-js/src/component/mask.rs#L8)
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · path in the code · [`crates/reader-js/src/component.rs:28`](../../../../crates/reader-js/src/component.rs#L28)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 

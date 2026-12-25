@@ -64,6 +64,14 @@ pub(crate) struct JsFile {
     pub host_dynamic: Option<u32>,
     /// The request calls with a path of the own site (22c).
     pub path_calls: Vec<PathCall>,
+    /// The same calls with their whole path, and the calls of a function that
+    /// can pass a path on to a request.
+    pub route_calls: Vec<crate::address::RouteCall>,
+    pub passes: Vec<crate::address::Passes>,
+    /// The names that its imports take, and the ones that it gives to an
+    /// element of JSX.
+    pub taken: Vec<crate::taken::Taken>,
+    pub given: Vec<crate::taken::Given>,
     /// The names that the file exports at its top (22c).
     pub named: Vec<crate::named::Named>,
     /// The line of its first `export default`.
@@ -80,6 +88,8 @@ pub(crate) struct JsFile {
     /// The tables that the file declares, and the calls that can be queries.
     pub tables: Vec<crate::data_calls::TableOfCode>,
     pub queries: Vec<crate::data_calls::Query>,
+    /// The paths that the code before the routes says it runs for.
+    pub matcher: Option<crate::data_calls::Matcher>,
 }
 
 /// The line (from 1) of a node.
@@ -113,6 +123,11 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
         crate::read_calls::reads(&top, source, &collector, &mut file);
         collector.finish(source, &mut file);
         file.handlers = handlers(&top, source);
+        file.matcher = crate::data_calls::matcher(&top, source);
+        // Only a name of another file can be a server action of it.
+        let taken: std::collections::HashSet<&str> =
+            file.taken.iter().map(|own| own.local.as_str()).collect();
+        file.given.retain(|own| taken.contains(own.local.as_str()));
         (file.named, file.default_export) = crate::named::named(&top, source);
     }
     file.side = crate::data_calls::side(&top, source);
@@ -169,8 +184,10 @@ fn walk<'t>(tree: &'t Tree, source: &'t str, file: &mut JsFile, collector: &mut 
             "import_statement" | "export_statement" => {
                 if let Some(source_node) = source_of(node) {
                     add(file, fixed_text(source_node, source), line_of(node));
+                    crate::taken::import(node, source_node, source, file);
                 }
             }
+            "jsx_attribute" => crate::taken::attribute(node, source, file),
             "call_expression" => {
                 call(node, source, file);
                 crate::data_calls::node(node, source, file);

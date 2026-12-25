@@ -147,8 +147,7 @@ pub(super) fn line_of(part: &Part, inside: &[&Part]) -> Option<String> {
     if part.stations.contains(&Station::Page) {
         let files = inside.iter().filter(|own| own.name.key() == own.code.path);
         let (browser, all) = files.fold((0, 0), |(browser, all), own| {
-            let is_there = own.tags.iter().any(|tag| tag == "runs in the browser");
-            (browser + usize::from(is_there), all + 1)
+            (browser + usize::from(own.runs_in_browser()), all + 1)
         });
         let all = count(all, "file", "files");
         return Some(match browser {

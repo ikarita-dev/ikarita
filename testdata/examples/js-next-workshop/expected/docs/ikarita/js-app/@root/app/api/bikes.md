@@ -26,7 +26,7 @@ No description yet.
 
 ## Used by
 
-- [folder `components`](../../components.md) · approximate · 1 relation of a part inside · [`components/bike-search.tsx:11`](../../../../../../components/bike-search.tsx#L11)
+- [folder `components`](../../components.md) · exact · 1 relation of a part inside · [`components/bike-search.tsx:11`](../../../../../../components/bike-search.tsx#L11)
 
 ## Neighbours
 
@@ -36,7 +36,7 @@ flowchart TB
   js_app___Aroot__components["folder components"]:::outside
   js_app___Aroot__db["folder db"]:::outside
   js_app___Aroot__app__api__bikes --> js_app___Aroot__db
-  js_app___Aroot__components -.-> js_app___Aroot__app__api__bikes
+  js_app___Aroot__components --> js_app___Aroot__app__api__bikes
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
@@ -53,7 +53,7 @@ flowchart TB
     js_app___Aroot__app__api__bikes__route_T2ets["TypeScript file route.ts"]
   end
   js_app___Aroot__app__api__bikes__route_T2ets --> js_app___Aroot__db
-  js_app___Aroot__components -.-> js_app___Aroot__app__api__bikes__route_T2ets
+  js_app___Aroot__components --> js_app___Aroot__app__api__bikes__route_T2ets
   classDef outside stroke-dasharray:4 3
 ```
 

@@ -26,6 +26,8 @@ No description yet.
 - [folder `db`](../../db.md) · exact · 3 relations of parts inside · [`app/repairs/[id]/actions.ts:5`](../../../../../../app/repairs/%5Bid%5D/actions.ts#L5)
 - [folder `lib`](../../lib.md) · exact · 1 relation of a part inside · [`app/repairs/[id]/actions.ts:7`](../../../../../../app/repairs/%5Bid%5D/actions.ts#L7)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.
