@@ -38,6 +38,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:13`](../../../../crates/reader-ruby/src/facts.rs#L13)
+- [module `ikarita-reader-ruby::tables`](tables.md) · approximate · `use` line · [`crates/reader-ruby/src/tables.rs:10`](../../../../crates/reader-ruby/src/tables.rs#L10)
 
 ## Neighbours
 
@@ -49,11 +50,13 @@ flowchart TB
   crate__ikarita_reader_ruby___T69ndex["module index"]
   crate__ikarita_reader_ruby__parse["module parse"]
   crate__ikarita_reader_ruby__paths["module paths"]
+  crate__ikarita_reader_ruby__tables["module tables"]
   crate__ikarita_reader_ruby__associations -.-> crate__ikarita_jsonc
   crate__ikarita_reader_ruby__associations -.-> crate__ikarita_reader_ruby___T69ndex
   crate__ikarita_reader_ruby__associations -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__associations -.-> crate__ikarita_reader_ruby__paths
   crate__ikarita_reader_ruby__facts -.-> crate__ikarita_reader_ruby__associations
+  crate__ikarita_reader_ruby__tables -.-> crate__ikarita_reader_ruby__associations
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

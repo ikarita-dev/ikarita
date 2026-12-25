@@ -1,0 +1,12 @@
+<% content_for :title, "Bikes" %>
+<h1>Bikes</h1>
+<table>
+  <tr><th>Bike</th><th>Frame number</th><th>Customer</th></tr>
+  <% @bikes.each do |bike| %>
+    <tr>
+      <td><%= link_to bike.label, bike %></td>
+      <td><%= bike.frame_number %></td>
+      <td><%= link_to bike.customer.name, bike.customer %></td>
+    </tr>
+  <% end %>
+</table>

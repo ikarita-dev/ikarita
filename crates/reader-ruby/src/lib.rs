@@ -8,8 +8,8 @@
 //! (exact) and constant names by the naming rule of Rails (dashed). The
 //! routes of a Rails app are entry points of its controller files, its
 //! views are their pages, and the associations of its models are
-//! constant lines (27e, release B). It
-//! runs no code of the repository, installs nothing and uses no network.
+//! constant lines (27e, release B). The path of a request is in `request`
+//! (33f). It runs no code of the repository, installs nothing and uses no network.
 
 #![forbid(unsafe_code)]
 
@@ -28,15 +28,19 @@ mod inflections;
 mod jobs;
 mod keep;
 mod kinds;
+mod mail;
+mod named;
 mod parse;
 mod parts;
 mod paths;
 mod rails;
+mod request;
 mod require;
 mod routes;
 mod run;
 mod services;
 mod stack;
+mod tables;
 #[cfg(test)]
 mod token_tests;
 mod views;

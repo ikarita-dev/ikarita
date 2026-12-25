@@ -26,7 +26,7 @@ x-ikarita-format: "1"
 
 - Package: `psycopg in backend/pyproject.toml`
 - Package: `sqlmodel in backend/pyproject.toml`
-- engine set in: [`backend/app/core/config.py`](../../../backend/app/core/config.py)
+- engine set in: [`backend/app/core/config.py:11`](../../../backend/app/core/config.py#L11)
 - Variable with its name: `DATABASE_URL`
 
 ## Not known from the code

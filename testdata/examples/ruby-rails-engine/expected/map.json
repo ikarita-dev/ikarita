@@ -2,6 +2,34 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:app-host/config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:app-host",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app-host/config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app-host/config/application.rb"
+      ]
+    },
+    {
       "name": "ruby-app:app-host",
       "kind": "ruby-app",
       "role": "app",
@@ -42,8 +70,7 @@
       },
       "span": null,
       "files": [
-        "app-host/Gemfile",
-        "app-host/config/application.rb"
+        "app-host/Gemfile"
       ]
     },
     {
@@ -592,16 +619,25 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux",
       "place": null
+    },
+    {
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "app-host/config/application.rb",
+        "line": null
+      }
+    },
+    {
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "gems/accounts/accounts.gemspec",
+        "line": null
+      }
     }
   ],
   "leftOut": [
-    {
-      "app": "ruby-app:app-host",
-      "reason": "configuration",
-      "files": 1
-    },
     {
       "app": "ruby-app:gems/accounts",
       "reason": "generated",

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the one database engine of a Python App: from the settings of Django, a fixed address, a driver, .env.example or a default. It keeps only the word of the engine.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4d469bb. The code changed after this text.
 
 ## Entry points and pages
 

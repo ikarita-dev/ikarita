@@ -4,7 +4,7 @@ title: "ikarita spec 29c — the description file: Edit and Commit in the page, 
 description: "How a person edits a description in the card of ikarita open and commits it: the button Edit, the text field, Save through the local server with a check that the file did not change, the button Commit that commits only the description file, the cases where git refuses; the size of the page, the tests, the order of work, and what is out of scope. The third of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:12:04+09:00" }
 ---
 
 This file is the third of three files on the description file.
@@ -154,6 +154,8 @@ request.
 - `GET /` makes the page again when a description file changed on the disk,
   with the same map of the code and the same compared point. So a reload
   shows the text of an agent or of a Save.
+  The person waits for this check at each load, so it makes one call of
+  git (`check-ignore`) and does not list the files of the repository.
 - One Save or Commit runs at a time.
 
 # The size

@@ -40,6 +40,11 @@
     "open": "ruby-app:app-host",
     "selected": [
       {
+        "part": "config-folder:app-host/config",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "ruby-app:app-host",
         "boxes": [
           {

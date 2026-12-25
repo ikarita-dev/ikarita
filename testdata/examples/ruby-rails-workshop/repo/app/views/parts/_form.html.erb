@@ -1,0 +1,7 @@
+<%= form_with model: part do |form| %>
+  <%= render "shared/errors", record: part %>
+  <p><%= form.label :name %> <%= form.text_field :name %></p>
+  <p><%= form.label :price_cents, "Price in cents" %> <%= form.number_field :price_cents, min: 0 %></p>
+  <p><%= form.label :in_stock %> <%= form.number_field :in_stock, min: 0 %></p>
+  <%= form.submit "Save" %>
+<% end %>

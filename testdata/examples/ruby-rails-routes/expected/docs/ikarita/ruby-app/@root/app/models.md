@@ -28,6 +28,8 @@ None.
 
 - [Rails controllers `app/controllers`](controllers.md) · approximate · 2 relations of parts inside · [`app/controllers/appointments_controller.rb:8`](../../../../../app/controllers/appointments_controller.rb#L8)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

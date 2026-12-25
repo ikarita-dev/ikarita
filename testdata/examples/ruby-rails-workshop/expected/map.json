@@ -1,0 +1,3580 @@
+{
+  "format": 9,
+  "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "8 .rb, 2 .yml"
+        },
+        {
+          "name": "folders",
+          "value": "environments, initializers"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb",
+        "config/boot.rb",
+        "config/database.yml",
+        "config/environment.rb",
+        "config/environments/development.rb",
+        "config/environments/production.rb",
+        "config/environments/test.rb",
+        "config/importmap.rb",
+        "config/initializers/stripe.rb",
+        "config/recurring.yml"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "activerecord in Gemfile"
+        },
+        {
+          "name": "package",
+          "value": "pg ~> 1.5 in Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "config/database.yml:2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-file:app/javascript/application.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "application.js",
+      "parent": "js-folder:app/javascript",
+      "outputs": [],
+      "description": {
+        "summary": "Starts Turbo and the controllers of the pages.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts Turbo and the controllers of the pages.",
+          "place": {
+            "path": "app/javascript/application.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/application.js"
+      ]
+    },
+    {
+      "name": "js-file:app/javascript/controllers/application.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "application.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Starts Stimulus for the other controllers.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts Stimulus for the other controllers.",
+          "place": {
+            "path": "app/javascript/controllers/application.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/application.js"
+      ]
+    },
+    {
+      "name": "js-file:app/javascript/controllers/fitted_parts_controller.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "fitted_parts_controller.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Adds an empty row for one more part to the form of a repair.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Adds an empty row for one more part to the form of a repair.",
+          "place": {
+            "path": "app/javascript/controllers/fitted_parts_controller.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/fitted_parts_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/fitted_parts_controller.js"
+      ]
+    },
+    {
+      "name": "js-file:app/javascript/controllers/index.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "index.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Loads each controller of this folder.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Loads each controller of this folder.",
+          "place": {
+            "path": "app/javascript/controllers/index.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/index.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/index.js"
+      ]
+    },
+    {
+      "name": "js-file:app/javascript/controllers/search_controller.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "search_controller.js",
+      "parent": "js-folder:app/javascript/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Sends the search form a moment after the last key.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends the search form a moment after the last key.",
+          "place": {
+            "path": "app/javascript/controllers/search_controller.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/search_controller.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/javascript/controllers/search_controller.js"
+      ]
+    },
+    {
+      "name": "js-folder:app/javascript",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "browser code",
+      "label": "javascript",
+      "stations": [
+        "browser"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/application.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/javascript/controllers",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "controllers",
+      "parent": "js-folder:app/javascript",
+      "outputs": [],
+      "description": {
+        "summary": "Loads each controller of this folder.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Loads each controller of this folder.",
+          "place": {
+            "path": "app/javascript/controllers/index.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/javascript/controllers/index.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "recurring-task:collection_reminder",
+      "kind": "recurring-task",
+      "role": "job",
+      "form": "plain",
+      "word": "recurring task",
+      "label": "collection_reminder",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "every day at 9am"
+        },
+        {
+          "name": "class",
+          "value": "CollectionReminderJob"
+        },
+        {
+          "name": "environment",
+          "value": "production"
+        },
+        {
+          "name": "schedule-file",
+          "value": "config/recurring.yml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/recurring.yml",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "route-file:config/routes.rb",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.rb",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "27, 7 of them under /repairs"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.rb"
+      ]
+    },
+    {
+      "name": "ruby-app:.",
+      "kind": "ruby-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Rails app",
+      "label": ".",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A bike workshop: the staff follow each repair from the counter to the payment.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A bike workshop: the staff follow each repair from the counter to the payment.",
+          "place": {
+            "path": "config/application.rb",
+            "line": 7
+          },
+          "lastLine": 7
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "module",
+          "value": "Workshop"
+        }
+      ],
+      "tags": [
+        "rails",
+        "stimulus-rails",
+        "turbo-rails"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Gemfile",
+        "Rakefile",
+        "config.ru"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/application_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Sends each person who is not signed in to the sign-in page.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends each person who is not signed in to the sign-in page.",
+          "place": {
+            "path": "app/controllers/application_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/application_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/bikes_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "bikes_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows each bike with its repairs, and adds a bike to a customer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows each bike with its repairs, and adds a bike to a customer.",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /bikes",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 5
+          },
+          "page": "bikes/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /bikes/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 9
+          },
+          "page": "bikes/show.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /bikes/:id/edit",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 17
+          },
+          "page": "bikes/edit.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /customers/:customer_id/bikes/new",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 13
+          },
+          "page": "bikes/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /bikes/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 30
+          },
+          "page": "bikes/edit.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "POST /customers/:customer_id/bikes",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 20
+          },
+          "page": "bikes/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /bikes/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 30
+          },
+          "page": "bikes/edit.html.erb"
+        }
+      ],
+      "pages": [
+        {
+          "label": "bikes/edit.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/bikes/edit.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "bikes/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/bikes/index.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "bikes/new.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/bikes/new.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "bikes/show.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/bikes/show.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/bikes_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/bikes_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/customers_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "customers_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the names and the addresses of the customers.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Keeps the names and the addresses of the customers.",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /customers",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 5
+          },
+          "page": "customers/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /customers/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 9
+          },
+          "page": "customers/show.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /customers/:id/edit",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 17
+          },
+          "page": "customers/edit.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /customers/new",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 13
+          },
+          "page": "customers/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /customers/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 30
+          },
+          "page": "customers/edit.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "POST /customers",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 20
+          },
+          "page": "customers/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /customers/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 30
+          },
+          "page": "customers/edit.html.erb"
+        }
+      ],
+      "pages": [
+        {
+          "label": "customers/edit.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/customers/edit.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "customers/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/customers/index.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "customers/new.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/customers/new.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "customers/show.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/customers/show.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/customers_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/customers_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/invoices_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "invoices_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Makes the invoice of a repair and takes its payment.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Makes the invoice of a repair and takes its payment.",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /invoices",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 5
+          },
+          "page": "invoices/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /invoices/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 9
+          },
+          "page": "invoices/show.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /invoices/:id/paid",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 27
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /invoices/:id/pay",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 19
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /repairs/:repair_id/invoice",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 12
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "invoices/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/invoices/index.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "invoices/show.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/invoices/show.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/invoices_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/invoices_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/parts_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "parts_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the stock: the parts, their prices and how many are left.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Keeps the stock: the parts, their prices and how many are left.",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /parts",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 5
+          },
+          "page": "parts/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /parts/:id/edit",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 13
+          },
+          "page": "parts/edit.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /parts/new",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 9
+          },
+          "page": "parts/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /parts/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 26
+          },
+          "page": "parts/edit.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "POST /parts",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 16
+          },
+          "page": "parts/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /parts/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 26
+          },
+          "page": "parts/edit.html.erb"
+        }
+      ],
+      "pages": [
+        {
+          "label": "parts/edit.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/parts/edit.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "parts/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/parts/index.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "parts/new.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/parts/new.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/parts_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/parts_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/repairs_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "repairs_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Follows a repair from the counter to the day when the bike is ready.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Follows a repair from the counter to the day when the bike is ready.",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 5
+          },
+          "page": "repairs/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /repairs",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 5
+          },
+          "page": "repairs/index.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /repairs/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 9
+          },
+          "page": "repairs/show.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /repairs/:id/edit",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 16
+          },
+          "page": "repairs/edit.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /repairs/new",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 12
+          },
+          "page": "repairs/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /repairs/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 29
+          },
+          "page": "repairs/edit.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /repairs/:id/collect",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 43
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /repairs/:id/finish",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 37
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /repairs",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 19
+          },
+          "page": "repairs/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /repairs/:id",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 29
+          },
+          "page": "repairs/edit.html.erb"
+        }
+      ],
+      "pages": [
+        {
+          "label": "repairs/edit.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/repairs/edit.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "repairs/index.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/repairs/index.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "repairs/new.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/repairs/new.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "repairs/show.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/repairs/show.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/repairs_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/repairs_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/controllers/sessions_controller.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "sessions_controller.rb",
+      "parent": "ruby-folder:app/controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Signs a mechanic in and out.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Signs a mechanic in and out.",
+          "place": {
+            "path": "app/controllers/sessions_controller.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /session",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/sessions_controller.rb",
+            "line": 22
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /session/new",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/sessions_controller.rb",
+            "line": 6
+          },
+          "page": "sessions/new.html.erb"
+        },
+        {
+          "interface": "rest",
+          "label": "POST /session",
+          "pattern": "rails-route",
+          "place": {
+            "path": "app/controllers/sessions_controller.rb",
+            "line": 9
+          },
+          "page": "sessions/new.html.erb"
+        }
+      ],
+      "pages": [
+        {
+          "label": "sessions/new.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/sessions/new.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/controllers/sessions_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/controllers/sessions_controller.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/helpers/application_helper.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_helper.rb",
+      "parent": "ruby-folder:app/helpers",
+      "outputs": [],
+      "description": {
+        "summary": "Writes amounts of money and dates for the pages.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Writes amounts of money and dates for the pages.",
+          "place": {
+            "path": "app/helpers/application_helper.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/helpers/application_helper.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/helpers/application_helper.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/jobs/application_job.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_job.rb",
+      "parent": "ruby-folder:app/jobs",
+      "outputs": [],
+      "description": {
+        "summary": "The base of each job that runs outside a request.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The base of each job that runs outside a request.",
+          "place": {
+            "path": "app/jobs/application_job.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/application_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/jobs/application_job.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/jobs/collection_reminder_job.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "collection_reminder_job.rb",
+      "parent": "ruby-folder:app/jobs",
+      "outputs": [],
+      "description": {
+        "summary": "Each morning, writes to the customers whose bike has been ready for a week.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Each morning, writes to the customers whose bike has been ready for a week.",
+          "place": {
+            "path": "app/jobs/collection_reminder_job.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationJob"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/collection_reminder_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/jobs/collection_reminder_job.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/mailers/application_mailer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_mailer.rb",
+      "parent": "ruby-folder:app/mailers",
+      "outputs": [],
+      "description": {
+        "summary": "The sender and the layout of each e-mail.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The sender and the layout of each e-mail.",
+          "place": {
+            "path": "app/mailers/application_mailer.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/mailers/application_mailer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/mailers/application_mailer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/mailers/invoice_mailer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "invoice_mailer.rb",
+      "parent": "ruby-folder:app/mailers",
+      "outputs": [],
+      "description": {
+        "summary": "Sends an invoice to the customer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends an invoice to the customer.",
+          "place": {
+            "path": "app/mailers/invoice_mailer.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationMailer"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "invoice_mailer/issued.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/invoice_mailer/issued.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/mailers/invoice_mailer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/mailers/invoice_mailer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/mailers/repair_mailer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "repair_mailer.rb",
+      "parent": "ruby-folder:app/mailers",
+      "outputs": [],
+      "description": {
+        "summary": "Tells a customer that the bike is ready, and reminds them to collect it.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Tells a customer that the bike is ready, and reminds them to collect it.",
+          "place": {
+            "path": "app/mailers/repair_mailer.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationMailer"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "repair_mailer/ready.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/repair_mailer/ready.html.erb",
+            "line": null
+          }
+        },
+        {
+          "label": "repair_mailer/reminder.html.erb",
+          "pattern": "rails-view",
+          "place": {
+            "path": "app/views/repair_mailer/reminder.html.erb",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/mailers/repair_mailer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/mailers/repair_mailer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/application_record.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "application_record.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "The base of each model of the workshop.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The base of each model of the workshop.",
+          "place": {
+            "path": "app/models/application_record.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/application_record.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/bike.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "bike.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "One bike of a customer, known by its frame number.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One bike of a customer, known by its frame number.",
+          "place": {
+            "path": "app/models/bike.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/bike.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/bike.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/customer.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "customer.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A person who brings bikes to the workshop.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A person who brings bikes to the workshop.",
+          "place": {
+            "path": "app/models/customer.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/customer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/customer.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/fitted_part.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "fitted_part.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "The number of one part that a repair uses.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The number of one part that a repair uses.",
+          "place": {
+            "path": "app/models/fitted_part.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/fitted_part.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/fitted_part.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/invoice.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "invoice.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "What a customer pays for one repair.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "What a customer pays for one repair.",
+          "place": {
+            "path": "app/models/invoice.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/invoice.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/invoice.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/mechanic.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "mechanic.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A person of the staff who signs in and repairs bikes.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A person of the staff who signs in and repairs bikes.",
+          "place": {
+            "path": "app/models/mechanic.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/mechanic.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/mechanic.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/part.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "part.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "A part in the stock, with its price.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "A part in the stock, with its price.",
+          "place": {
+            "path": "app/models/part.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/part.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/part.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/models/repair.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "repair.rb",
+      "parent": "ruby-folder:app/models",
+      "outputs": [],
+      "description": {
+        "summary": "The work on one bike: the hours, the fitted parts and the day when it is ready.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The work on one bike: the hours, the fitted parts and the day when it is ready.",
+          "place": {
+            "path": "app/models/repair.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "ApplicationRecord"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/repair.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/models/repair.rb"
+      ]
+    },
+    {
+      "name": "ruby-file:app/services/take_payment.rb",
+      "kind": "ruby-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Ruby file",
+      "label": "take_payment.rb",
+      "parent": "ruby-folder:app/services",
+      "outputs": [],
+      "description": {
+        "summary": "Takes the payment of an invoice on a page of Stripe, and marks the invoice as paid.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Takes the payment of an invoice on a page of Stripe, and marks the invoice as paid.",
+          "place": {
+            "path": "app/services/take_payment.rb",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/take_payment.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/services/take_payment.rb"
+      ]
+    },
+    {
+      "name": "ruby-folder:app",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/controllers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails controllers",
+      "label": "controllers",
+      "stations": [
+        "answer"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/controllers/application_controller.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/helpers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "view helpers",
+      "label": "helpers",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/helpers/application_helper.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/jobs",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails jobs",
+      "label": "jobs",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/jobs/application_job.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/mailers",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails mailers",
+      "label": "mailers",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/mailers/application_mailer.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/models",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Rails models",
+      "label": "models",
+      "stations": [
+        "data"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/models/application_record.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "ruby-folder:app/services",
+      "kind": "ruby-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "services",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/services/take_payment.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:smtp",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "e-mail server",
+      "label": "SMTP",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "actionmailer in Gemfile"
+        },
+        {
+          "name": "schema",
+          "value": "config/environments/production.rb:5"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "SMTP_ADDRESS"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "SMTP_PASSWORD"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "SMTP_USERNAME"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/mailers/application_mailer.rb",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe ~> 13.0 in Gemfile"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_SECRET_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Gemfile",
+        "line": 14
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:app/assets",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "assets",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "folders",
+          "value": "stylesheets"
+        },
+        {
+          "name": "served-at",
+          "value": "/assets"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/assets/stylesheets/application.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/assets/stylesheets/application.css"
+      ]
+    },
+    {
+      "name": "static-folder:public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .html, 1 .svg"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "public/404.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "public/404.html",
+        "public/500.html",
+        "public/icon.svg"
+      ]
+    },
+    {
+      "name": "template-folder:app/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "stations": [
+        "page"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "32 .erb"
+        },
+        {
+          "name": "folders",
+          "value": "bikes, customers, invoice_mailer, invoices, layouts, …"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/bikes/_form.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:app/views/bikes",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "bikes",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "5 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/bikes/_form.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/bikes/_form.html.erb",
+        "app/views/bikes/edit.html.erb",
+        "app/views/bikes/index.html.erb",
+        "app/views/bikes/new.html.erb",
+        "app/views/bikes/show.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/customers",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "customers",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "5 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/customers/_form.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/customers/_form.html.erb",
+        "app/views/customers/edit.html.erb",
+        "app/views/customers/index.html.erb",
+        "app/views/customers/new.html.erb",
+        "app/views/customers/show.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/invoice_mailer",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "invoice_mailer",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/invoice_mailer/issued.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/invoice_mailer/issued.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/invoices",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "invoices",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/invoices/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/invoices/index.html.erb",
+        "app/views/invoices/show.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/layouts",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "layouts",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/layouts/application.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/layouts/application.html.erb",
+        "app/views/layouts/mailer.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/parts",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "parts",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "4 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/parts/_form.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/parts/_form.html.erb",
+        "app/views/parts/edit.html.erb",
+        "app/views/parts/index.html.erb",
+        "app/views/parts/new.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/repair_mailer",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "repair_mailer",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/repair_mailer/ready.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/repair_mailer/ready.html.erb",
+        "app/views/repair_mailer/reminder.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/repairs",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "repairs",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "7 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/repairs/_fitted_part.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/repairs/_fitted_part.html.erb",
+        "app/views/repairs/_form.html.erb",
+        "app/views/repairs/_repair.html.erb",
+        "app/views/repairs/edit.html.erb",
+        "app/views/repairs/index.html.erb",
+        "app/views/repairs/new.html.erb",
+        "app/views/repairs/show.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/sessions",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "sessions",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/sessions/new.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/sessions/new.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/shared",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "shared",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "3 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/shared/_errors.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/shared/_errors.html.erb",
+        "app/views/shared/_messages.html.erb",
+        "app/views/shared/_navigation.html.erb"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "config-folder:config",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/initializers/stripe.rb",
+            "line": 1
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/javascript/application.js",
+      "to": "js-file:app/javascript/controllers/index.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/javascript/application.js",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/javascript/controllers/index.js",
+      "to": "js-file:app/javascript/controllers/application.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/javascript/controllers/index.js",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "recurring-task:collection_reminder",
+      "to": "ruby-file:app/jobs/collection_reminder_job.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "config/recurring.yml",
+            "line": 2
+          },
+          "name": "CollectionReminderJob"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/bikes_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 7
+          },
+          "name": "POST /customers/:customer_id/bikes"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/customers_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 6
+          },
+          "name": "GET /customers"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/invoices_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 12
+          },
+          "name": "POST /repairs/:repair_id/invoice"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/parts_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 16
+          },
+          "name": "GET /parts"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/repairs_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 2
+          },
+          "name": "GET /"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/sessions_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 4
+          },
+          "name": "POST /session"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 7
+          },
+          "name": "pg"
+        }
+      ]
+    },
+    {
+      "from": "ruby-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Gemfile",
+            "line": 14
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/application_controller.rb",
+      "to": "ruby-file:app/models/mechanic.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/application_controller.rb",
+            "line": 10
+          },
+          "name": "Mechanic"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/bikes_controller.rb",
+      "to": "ruby-file:app/models/bike.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 6
+          },
+          "name": "Bike"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/bikes_controller.rb",
+      "to": "ruby-file:app/models/customer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 41
+          },
+          "name": "Customer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/bikes_controller.rb",
+      "to": "template-folder:app/views/bikes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/bikes_controller.rb",
+            "line": 5
+          },
+          "name": "bikes/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/customers_controller.rb",
+      "to": "ruby-file:app/models/customer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 6
+          },
+          "name": "Customer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/customers_controller.rb",
+      "to": "template-folder:app/views/customers",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/customers_controller.rb",
+            "line": 5
+          },
+          "name": "customers/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/invoices_controller.rb",
+      "to": "ruby-file:app/mailers/invoice_mailer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 15
+          },
+          "name": "InvoiceMailer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/invoices_controller.rb",
+      "to": "ruby-file:app/models/invoice.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 6
+          },
+          "name": "Invoice"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/invoices_controller.rb",
+      "to": "ruby-file:app/models/repair.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 13
+          },
+          "name": "Repair"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/invoices_controller.rb",
+      "to": "ruby-file:app/services/take_payment.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 20
+          },
+          "name": "TakePayment"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/invoices_controller.rb",
+      "to": "template-folder:app/views/invoices",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/invoices_controller.rb",
+            "line": 5
+          },
+          "name": "invoices/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/parts_controller.rb",
+      "to": "ruby-file:app/models/part.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 6
+          },
+          "name": "Part"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/parts_controller.rb",
+      "to": "template-folder:app/views/parts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/parts_controller.rb",
+            "line": 5
+          },
+          "name": "parts/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/repairs_controller.rb",
+      "to": "ruby-file:app/mailers/repair_mailer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 39
+          },
+          "name": "RepairMailer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/repairs_controller.rb",
+      "to": "ruby-file:app/models/repair.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 6
+          },
+          "name": "Repair"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/repairs_controller.rb",
+      "to": "template-folder:app/views/repairs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/repairs_controller.rb",
+            "line": 5
+          },
+          "name": "repairs/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/sessions_controller.rb",
+      "to": "ruby-file:app/models/mechanic.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/controllers/sessions_controller.rb",
+            "line": 10
+          },
+          "name": "Mechanic"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/sessions_controller.rb",
+      "to": "template-folder:app/views/sessions",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/sessions_controller.rb",
+            "line": 6
+          },
+          "name": "sessions/new.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/jobs/collection_reminder_job.rb",
+      "to": "ruby-file:app/mailers/repair_mailer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/jobs/collection_reminder_job.rb",
+            "line": 7
+          },
+          "name": "RepairMailer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/jobs/collection_reminder_job.rb",
+      "to": "ruby-file:app/models/repair.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/jobs/collection_reminder_job.rb",
+            "line": 6
+          },
+          "name": "Repair"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/mailers/application_mailer.rb",
+      "to": "ruby-file:app/helpers/application_helper.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/mailers/application_mailer.rb",
+            "line": 3
+          },
+          "name": "ApplicationHelper"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/mailers/application_mailer.rb",
+      "to": "service:smtp",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/mailers/application_mailer.rb",
+            "line": 2
+          },
+          "name": "actionmailer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/mailers/invoice_mailer.rb",
+      "to": "template-folder:app/views/invoice_mailer",
+      "exact": true,
+      "found": [
+        {
+          "fact": "sends-mail",
+          "place": {
+            "path": "app/mailers/invoice_mailer.rb",
+            "line": 3
+          },
+          "name": "invoice_mailer/issued.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/mailers/repair_mailer.rb",
+      "to": "template-folder:app/views/repair_mailer",
+      "exact": true,
+      "found": [
+        {
+          "fact": "sends-mail",
+          "place": {
+            "path": "app/mailers/repair_mailer.rb",
+            "line": 3
+          },
+          "name": "repair_mailer/ready.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/application_record.rb",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/models/application_record.rb",
+            "line": 2
+          },
+          "name": "activerecord"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/bike.rb",
+      "to": "ruby-file:app/models/customer.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/bike.rb",
+            "line": 3
+          },
+          "name": "belongs_to :customer"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/bike.rb",
+      "to": "ruby-file:app/models/repair.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/bike.rb",
+            "line": 4
+          },
+          "name": "has_many :repairs"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/customer.rb",
+      "to": "ruby-file:app/models/bike.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/customer.rb",
+            "line": 3
+          },
+          "name": "has_many :bikes"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/fitted_part.rb",
+      "to": "ruby-file:app/models/part.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/fitted_part.rb",
+            "line": 4
+          },
+          "name": "belongs_to :part"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/fitted_part.rb",
+      "to": "ruby-file:app/models/repair.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/fitted_part.rb",
+            "line": 3
+          },
+          "name": "belongs_to :repair"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/invoice.rb",
+      "to": "ruby-file:app/models/repair.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/invoice.rb",
+            "line": 3
+          },
+          "name": "belongs_to :repair"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/mechanic.rb",
+      "to": "ruby-file:app/models/repair.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/mechanic.rb",
+            "line": 4
+          },
+          "name": "has_many :repairs"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/part.rb",
+      "to": "ruby-file:app/models/fitted_part.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/part.rb",
+            "line": 3
+          },
+          "name": "has_many :fitted_parts"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/repair.rb",
+      "to": "ruby-file:app/models/bike.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/repair.rb",
+            "line": 5
+          },
+          "name": "belongs_to :bike"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/repair.rb",
+      "to": "ruby-file:app/models/fitted_part.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/repair.rb",
+            "line": 7
+          },
+          "name": "has_many :fitted_parts"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/repair.rb",
+      "to": "ruby-file:app/models/invoice.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/repair.rb",
+            "line": 9
+          },
+          "name": "has_one :invoice"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/repair.rb",
+      "to": "ruby-file:app/models/mechanic.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/repair.rb",
+            "line": 6
+          },
+          "name": "belongs_to :mechanic"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/models/repair.rb",
+      "to": "ruby-file:app/models/part.rb",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "app/models/repair.rb",
+            "line": 8
+          },
+          "name": "has_many :parts"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/services/take_payment.rb",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/services/take_payment.rb",
+            "line": 8
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/bikes",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/bikes/edit.html.erb",
+            "line": null
+          },
+          "name": "layouts/application.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/bikes",
+      "to": "template-folder:app/views/repairs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/bikes/show.html.erb",
+            "line": 8
+          },
+          "name": "repairs/_repair.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/bikes",
+      "to": "template-folder:app/views/shared",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/bikes/_form.html.erb",
+            "line": 2
+          },
+          "name": "shared/_errors.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/customers",
+      "to": "js-folder:app/javascript/controllers",
+      "exact": true,
+      "found": [
+        {
+          "fact": "loads-script",
+          "place": {
+            "path": "app/views/customers/index.html.erb",
+            "line": 5
+          },
+          "name": "controllers/search_controller.js"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/customers",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/customers/edit.html.erb",
+            "line": null
+          },
+          "name": "layouts/application.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/customers",
+      "to": "template-folder:app/views/shared",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/customers/_form.html.erb",
+            "line": 2
+          },
+          "name": "shared/_errors.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/invoice_mailer",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/invoice_mailer/issued.html.erb",
+            "line": null
+          },
+          "name": "layouts/mailer.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/invoices",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/invoices/index.html.erb",
+            "line": null
+          },
+          "name": "layouts/application.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/layouts",
+      "to": "js-folder:app/javascript",
+      "exact": true,
+      "found": [
+        {
+          "fact": "loads-script",
+          "place": {
+            "path": "app/views/layouts/application.html.erb",
+            "line": 10
+          },
+          "name": "application.js"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/layouts",
+      "to": "static-folder:app/assets",
+      "exact": true,
+      "found": [
+        {
+          "fact": "loads-script",
+          "place": {
+            "path": "app/views/layouts/application.html.erb",
+            "line": 9
+          },
+          "name": "stylesheets/application.css"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/layouts",
+      "to": "static-folder:public",
+      "exact": true,
+      "found": [
+        {
+          "fact": "loads-script",
+          "place": {
+            "path": "app/views/layouts/application.html.erb",
+            "line": 8
+          },
+          "name": "icon.svg"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/layouts",
+      "to": "template-folder:app/views/shared",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/layouts/application.html.erb",
+            "line": 13
+          },
+          "name": "shared/_navigation.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/parts",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/parts/edit.html.erb",
+            "line": null
+          },
+          "name": "layouts/application.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/parts",
+      "to": "template-folder:app/views/shared",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/parts/_form.html.erb",
+            "line": 2
+          },
+          "name": "shared/_errors.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/repair_mailer",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/repair_mailer/ready.html.erb",
+            "line": null
+          },
+          "name": "layouts/mailer.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/repairs",
+      "to": "js-folder:app/javascript/controllers",
+      "exact": true,
+      "found": [
+        {
+          "fact": "loads-script",
+          "place": {
+            "path": "app/views/repairs/_form.html.erb",
+            "line": 9
+          },
+          "name": "controllers/fitted_parts_controller.js"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/repairs",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/repairs/edit.html.erb",
+            "line": null
+          },
+          "name": "layouts/application.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/repairs",
+      "to": "template-folder:app/views/shared",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/repairs/_form.html.erb",
+            "line": 2
+          },
+          "name": "shared/_errors.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/sessions",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/sessions/new.html.erb",
+            "line": null
+          },
+          "name": "layouts/application.html.erb"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "constants that Ruby finds through an ancestor or by a name in a string",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "ruby-app:.",
+      "reason": "tests",
+      "files": 2
+    },
+    {
+      "app": "ruby-app:.",
+      "reason": "scripts",
+      "files": 8
+    }
+  ],
+  "notRead": []
+}

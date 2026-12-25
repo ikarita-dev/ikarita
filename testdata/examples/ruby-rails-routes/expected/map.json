@@ -2,6 +2,65 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .rb"
+        },
+        {
+          "name": "folders",
+          "value": "initializers"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb",
+        "config/initializers/inflections.rb"
+      ]
+    },
+    {
+      "name": "config-folder:engines/reports/config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:engines/reports",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "database:redis",
       "kind": "database",
       "role": "data",
@@ -26,6 +85,69 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "route-file:config/routes.rb",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.rb",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "22, 9 of them under /patients"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.rb",
+        "config/routes/api.rb"
+      ]
+    },
+    {
+      "name": "route-file:engines/reports/config/routes.rb",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.rb",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:engines/reports/config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "2"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/config/routes.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "engines/reports/config/routes.rb"
+      ]
     },
     {
       "name": "ruby-app:.",
@@ -79,11 +201,7 @@
       },
       "span": null,
       "files": [
-        "Gemfile",
-        "config/application.rb",
-        "config/initializers/inflections.rb",
-        "config/routes.rb",
-        "config/routes/api.rb"
+        "Gemfile"
       ]
     },
     {
@@ -132,7 +250,6 @@
       },
       "span": null,
       "files": [
-        "engines/reports/config/routes.rb",
         "engines/reports/reports.gemspec"
       ]
     },
@@ -355,7 +472,8 @@
           "place": {
             "path": "app/controllers/appointments_controller.rb",
             "line": 3
-          }
+          },
+          "page": "appointments/index.json.jbuilder"
         },
         {
           "interface": "rest",
@@ -577,7 +695,8 @@
           "place": {
             "path": "app/controllers/pages_controller.rb",
             "line": 3
-          }
+          },
+          "page": "pages/home.html.erb"
         },
         {
           "interface": "rest",
@@ -586,7 +705,8 @@
           "place": {
             "path": "app/controllers/pages_controller.rb",
             "line": 5
-          }
+          },
+          "page": "pages/about.html.erb"
         },
         {
           "interface": "rest",
@@ -671,7 +791,8 @@
           "place": {
             "path": "app/controllers/patients_controller.rb",
             "line": 3
-          }
+          },
+          "page": "patients/index.html.erb"
         },
         {
           "interface": "rest",
@@ -680,7 +801,8 @@
           "place": {
             "path": "app/controllers/patients_controller.rb",
             "line": 7
-          }
+          },
+          "page": "patients/show.html.erb"
         },
         {
           "interface": "rest",
@@ -689,7 +811,8 @@
           "place": {
             "path": "app/controllers/patients_controller.rb",
             "line": 15
-          }
+          },
+          "page": "patients/edit.html.erb"
         },
         {
           "interface": "rest",
@@ -1266,7 +1389,8 @@
           "place": {
             "path": "engines/reports/app/controllers/reports/summaries_controller.rb",
             "line": 4
-          }
+          },
+          "page": "reports/summaries/index.html.erb"
         }
       ],
       "pages": [
@@ -1353,18 +1477,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "app/views/appointment_mailer/reminder.text.erb",
-        "app/views/appointments/index.json.jbuilder",
-        "app/views/layouts/application.html.erb",
-        "app/views/pages/about.html.erb",
-        "app/views/pages/home.html.erb",
-        "app/views/patients/_form.html.erb",
-        "app/views/patients/edit.html.erb",
-        "app/views/patients/index.html.erb",
-        "app/views/patients/show.html.erb",
-        "app/views/shared/_footer.html.erb"
-      ]
+      "files": []
     },
     {
       "name": "ruby-folder:app/controllers",
@@ -1373,6 +1486,9 @@
       "form": "plain",
       "word": "Rails controllers",
       "label": "controllers",
+      "stations": [
+        "answer"
+      ],
       "parent": "ruby-folder:app",
       "outputs": [],
       "description": null,
@@ -1478,6 +1594,9 @@
       "form": "plain",
       "word": "Rails models",
       "label": "models",
+      "stations": [
+        "data"
+      ],
       "parent": "ruby-folder:app",
       "outputs": [],
       "description": null,
@@ -1532,9 +1651,7 @@
         "line": null
       },
       "span": null,
-      "files": [
-        "engines/reports/app/views/reports/summaries/index.html.erb"
-      ]
+      "files": []
     },
     {
       "name": "ruby-folder:engines/reports/app/controllers",
@@ -1543,6 +1660,9 @@
       "form": "plain",
       "word": "Rails controllers",
       "label": "controllers",
+      "stations": [
+        "answer"
+      ],
       "parent": "ruby-folder:engines/reports/app",
       "outputs": [],
       "description": null,
@@ -1619,9 +1739,485 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "template-folder:app/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "stations": [
+        "page"
+      ],
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "9 .erb, 1 .jbuilder"
+        },
+        {
+          "name": "folders",
+          "value": "appointment_mailer, appointments, layouts, pages, patients, …"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/appointment_mailer/reminder.text.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:app/views/appointment_mailer",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "appointment_mailer",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/appointment_mailer/reminder.text.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/appointment_mailer/reminder.text.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/appointments",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "appointments",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .jbuilder"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/appointments/index.json.jbuilder",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/appointments/index.json.jbuilder"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/layouts",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "layouts",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/layouts/application.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/layouts/application.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/pages",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "pages",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/pages/about.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/pages/about.html.erb",
+        "app/views/pages/home.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/patients",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "patients",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "4 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/patients/_form.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/patients/_form.html.erb",
+        "app/views/patients/edit.html.erb",
+        "app/views/patients/index.html.erb",
+        "app/views/patients/show.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:app/views/shared",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "shared",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/shared/_footer.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/views/shared/_footer.html.erb"
+      ]
+    },
+    {
+      "name": "template-folder:engines/reports/app/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "stations": [
+        "page"
+      ],
+      "parent": "ruby-folder:engines/reports/app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        },
+        {
+          "name": "folders",
+          "value": "reports"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/app/views/reports/summaries/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:engines/reports/app/views/reports",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "reports",
+      "parent": "template-folder:engines/reports/app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        },
+        {
+          "name": "folders",
+          "value": "summaries"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/app/views/reports/summaries/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:engines/reports/app/views/reports/summaries",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "summaries",
+      "parent": "template-folder:engines/reports/app/views/reports",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .erb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "engines/reports/app/views/reports/summaries/index.html.erb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "engines/reports/app/views/reports/summaries/index.html.erb"
+      ]
     }
   ],
   "relations": [
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 37
+          },
+          "name": "sidekiq"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/admin/dashboard_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 25
+          },
+          "name": "GET /admin"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/admin/patients_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 26
+          },
+          "name": "GET /admin/people"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/api/v1/visits_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes/api.rb",
+            "line": 3
+          },
+          "name": "GET /api/v1/visits"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/appointments_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 13
+          },
+          "name": "GET /patients/:patient_id/appointments"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/comments_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 9
+          },
+          "name": "GET /staff/:staff_id/comments"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/notes_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 19
+          },
+          "name": "GET /patients/:patient_id/notes"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/pages_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 3
+          },
+          "name": "GET /"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/patients_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 12
+          },
+          "name": "GET /patients"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/payments_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 29
+          },
+          "name": "POST /webhooks/payments"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.rb",
+      "to": "ruby-file:app/controllers/staff_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.rb",
+            "line": 21
+          },
+          "name": "GET /profile"
+        }
+      ]
+    },
+    {
+      "from": "route-file:engines/reports/config/routes.rb",
+      "to": "ruby-file:engines/reports/app/controllers/reports/summaries_controller.rb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "engines/reports/config/routes.rb",
+            "line": 2
+          },
+          "name": "GET /summaries"
+        }
+      ]
+    },
     {
       "from": "ruby-app:.",
       "to": "database:redis",
@@ -1632,14 +2228,6 @@
           "place": {
             "path": "Gemfile",
             "line": 5
-          },
-          "name": "sidekiq"
-        },
-        {
-          "fact": "package",
-          "place": {
-            "path": "config/routes.rb",
-            "line": 37
           },
           "name": "sidekiq"
         }
@@ -1691,6 +2279,36 @@
       ]
     },
     {
+      "from": "ruby-file:app/controllers/appointments_controller.rb",
+      "to": "template-folder:app/views/appointments",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/appointments_controller.rb",
+            "line": 3
+          },
+          "name": "appointments/index.json.jbuilder"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/pages_controller.rb",
+      "to": "template-folder:app/views/pages",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/pages_controller.rb",
+            "line": 3
+          },
+          "name": "pages/home.html.erb"
+        }
+      ]
+    },
+    {
       "from": "ruby-file:app/controllers/patients_controller.rb",
       "to": "ruby-file:app/models/patient.rb",
       "exact": false,
@@ -1702,6 +2320,36 @@
             "line": 4
           },
           "name": "Patient"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/controllers/patients_controller.rb",
+      "to": "template-folder:app/views/patients",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/controllers/patients_controller.rb",
+            "line": 3
+          },
+          "name": "patients/index.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "ruby-file:app/mailers/appointment_mailer.rb",
+      "to": "template-folder:app/views/appointment_mailer",
+      "exact": true,
+      "found": [
+        {
+          "fact": "sends-mail",
+          "place": {
+            "path": "app/mailers/appointment_mailer.rb",
+            "line": 3
+          },
+          "name": "appointment_mailer/reminder.text.erb"
         }
       ]
     },
@@ -1841,6 +2489,21 @@
       ]
     },
     {
+      "from": "ruby-file:engines/reports/app/controllers/reports/summaries_controller.rb",
+      "to": "template-folder:engines/reports/app/views/reports/summaries",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "engines/reports/app/controllers/reports/summaries_controller.rb",
+            "line": 4
+          },
+          "name": "reports/summaries/index.html.erb"
+        }
+      ]
+    },
+    {
       "from": "ruby-file:engines/reports/lib/reports.rb",
       "to": "ruby-file:engines/reports/lib/reports/engine.rb",
       "exact": true,
@@ -1867,6 +2530,36 @@
             "line": 3
           },
           "name": "Reports"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/pages",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/pages/about.html.erb",
+            "line": null
+          },
+          "name": "layouts/application.html.erb"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:app/views/patients",
+      "to": "template-folder:app/views/layouts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "app/views/patients/edit.html.erb",
+            "line": null
+          },
+          "name": "layouts/application.html.erb"
         }
       ]
     }
@@ -1952,21 +2645,10 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux",
       "place": null
     }
   ],
-  "leftOut": [
-    {
-      "app": "ruby-app:.",
-      "reason": "configuration",
-      "files": 4
-    },
-    {
-      "app": "ruby-app:engines/reports",
-      "reason": "configuration",
-      "files": 1
-    }
-  ],
+  "leftOut": [],
   "notRead": []
 }

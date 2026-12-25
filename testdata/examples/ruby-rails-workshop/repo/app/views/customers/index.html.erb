@@ -1,0 +1,15 @@
+<% content_for :title, "Customers" %>
+<h1>Customers</h1>
+<%= link_to "New customer", new_customer_path %>
+
+<%= form_with url: customers_path, method: :get, data: { controller: "search", action: "input->search#submit", turbo_frame: "customers" } do |form| %>
+  <%= form.search_field :query, value: params[:query], aria: { label: "Name" } %>
+<% end %>
+
+<%= turbo_frame_tag "customers", target: "_top" do %>
+  <ul>
+    <% @customers.each do |customer| %>
+      <li><%= link_to customer.name, customer %></li>
+    <% end %>
+  </ul>
+<% end %>

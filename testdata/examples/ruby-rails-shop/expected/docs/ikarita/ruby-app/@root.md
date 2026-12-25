@@ -19,7 +19,7 @@ x-ikarita-format: "1"
 
 > The shop: orders, payments and receipts for small sellers.
 
-Not on the map: 1 test, 2 scripts, 2 configuration files, 1 packaging file.
+Not on the map: 1 test, 2 scripts, 1 packaging file.
 
 ## Entry points and pages
 
@@ -30,7 +30,7 @@ Not on the map: 1 test, 2 scripts, 2 configuration files, 1 packaging file.
 - [PostgreSQL database `PostgreSQL`](../data-store/database-postgresql.md) · exact · package `pg`, and 1 relation of a part inside · [`Gemfile:4`](../../../Gemfile#L4)
 - [Redis database `Redis`](../data-store/database-redis.md) · exact · package `sidekiq` · [`Gemfile:11`](../../../Gemfile#L11)
 - [object storage `S3 storage`](../outside-service/service-s3.md) · exact · package `aws-sdk-s3`, and 1 relation of a part inside · [`Gemfile:10`](../../../Gemfile#L10)
-- [payment service `Stripe`](../outside-service/service-stripe.md) · exact · package `stripe`, and 1 relation of a part inside · [`Gemfile:9`](../../../Gemfile#L9)
+- [payment service `Stripe`](../outside-service/service-stripe.md) · exact · package `stripe`, and 2 relations of parts inside · [`Gemfile:9`](../../../Gemfile#L9)
 
 ## Used by
 
@@ -54,7 +54,7 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 3 related parts outside and 4 relations.
+This part has 3 parts inside, 3 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
@@ -62,9 +62,11 @@ flowchart TB
   outside_service__service_s3[/"object storage S3 storage"/]:::outside
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph ruby_app___Aroot ["Rails app . · website"]
+    ruby_app___Aroot__config["settings config"]
     ruby_app___Aroot__app["folder app"]
     ruby_app___Aroot__lib["folder lib"]
   end
+  ruby_app___Aroot__config --> outside_service__service_stripe
   ruby_app___Aroot__app --> data_store__database_postgresql
   ruby_app___Aroot__app -.-> ruby_app___Aroot__lib
   ruby_app___Aroot__app --> outside_service__service_s3
@@ -76,6 +78,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `config`](@root/config.md) · Settings: files `2 .rb, 1 .yml`. · uses 1, used by 0
 - [folder `app`](@root/app.md) · No description yet. · uses 4, used by 0
 
 ### Row 2

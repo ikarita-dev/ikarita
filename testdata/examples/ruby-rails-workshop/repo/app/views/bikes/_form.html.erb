@@ -1,0 +1,7 @@
+<%= form_with model: bike, url: url do |form| %>
+  <%= render "shared/errors", record: bike %>
+  <p><%= form.label :brand %> <%= form.text_field :brand %></p>
+  <p><%= form.label :model %> <%= form.text_field :model %></p>
+  <p><%= form.label :frame_number %> <%= form.text_field :frame_number %></p>
+  <%= form.submit "Save" %>
+<% end %>

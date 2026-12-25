@@ -2,7 +2,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{FunctionLines, OpenQuery, ReaderError, RouteStart, StepFact, Stop, TableFact};
+use ikarita_model::{
+    FunctionLines, ModelTable, OpenQuery, ReaderError, RouteStart, StepFact, Stop, TableFact,
+};
 
 use super::data::{Found, Tables};
 use super::functions::lines;
@@ -58,6 +60,8 @@ pub(crate) struct Request {
     pub tables: Vec<TableFact>,
     /// The queries whose table the code does not name.
     pub open: Vec<OpenQuery>,
+    /// The tables of the models (33f).
+    pub models: Vec<ModelTable>,
     pub functions: Vec<FunctionLines>,
 }
 
@@ -124,6 +128,7 @@ pub(crate) fn steps(
         (own, steps) = tables.all(steps);
         found.uses.extend(own.uses);
         found.open.extend(own.open);
+        found.models.extend(own.models);
         let routes = passes.routes.iter().filter(|route| route.app == at);
         found.uses.extend(tables.bound(routes));
         of_templates(context, at, &mut steps)?;
@@ -144,6 +149,7 @@ pub(crate) fn steps(
         starts: routes,
         tables: found.uses.into_iter().collect(),
         open: found.open.into_iter().collect(),
+        models: found.models,
         functions,
     })
 }

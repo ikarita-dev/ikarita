@@ -15,6 +15,10 @@ x-ikarita-format: "1"
 
 ## Used for
 
+`. ›`
+
+- [settings `config`](../ruby-app/@root/config.md): Settings: files `2 .rb, 1 .yml`. Package `stripe`.
+
 `. › app › services › billing ›`
 
 - [Ruby file `app/services/billing/refund.rb`](../ruby-app/@root/app/services/billing/refund~2erb.md): Gives the money back through Stripe. Package `stripe`.
@@ -37,7 +41,7 @@ None.
 
 ## Used by
 
-- [Rails app `.`](../ruby-app/@root.md) · exact · package `stripe`, and 1 relation of a part inside · [`Gemfile:9`](../../../Gemfile#L9)
+- [Rails app `.`](../ruby-app/@root.md) · exact · package `stripe`, and 2 relations of parts inside · [`Gemfile:9`](../../../Gemfile#L9)
 
 ## Neighbours
 

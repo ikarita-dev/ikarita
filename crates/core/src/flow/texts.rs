@@ -111,6 +111,15 @@ pub(super) fn main_tables(
     })
 }
 
+/// The first names of a list of tables: `bikes, repairs, customers +4`.
+pub(crate) fn main_tables_of(tables: &[String]) -> Option<String> {
+    let names: Vec<&str> = tables.iter().map(String::as_str).collect();
+    fit("", &names, names.len(), |left| match left {
+        0 => String::new(),
+        left => format!(" +{left}"),
+    })
+}
+
 /// `for orders/`, `for orders/, billing/`, or the number of three or more:
 /// `for 5 folders` (D834). `room` is for the kind word beside it.
 pub(super) fn for_whom(names: &BTreeSet<String>, room: usize) -> String {

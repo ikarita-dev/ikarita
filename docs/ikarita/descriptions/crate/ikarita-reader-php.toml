@@ -336,6 +336,13 @@ at = 2026-12-24T08:59:16+09:00
 commit = "86ad92986afe7bb9d5bd848a5dd694ac68284c87"
 code = "sha256:8ca8af021ff448cd"
 
+["module:ikarita-reader-php::request::data::models"]
+text = "Finds the table of each model of a CakePHP or Laravel app, for the table names on the box of the models. A base class counts only when the code writes or uses its table."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T20:11:11+09:00
+commit = "6aaed9f03a1b098dcd80e271c55464e10d65004f"
+code = "sha256:3eefc3e8d3671963"
+
 ["module:ikarita-reader-php::request::folders"]
 text = "Makes the parts of the way in, of the settings and of the folders of templates of a CakePHP app and of a Laravel app."
 by = "claude-code/claude-opus-5-6"

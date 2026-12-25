@@ -35,7 +35,7 @@ In [Laravel app `weather`](php-app/@root.md):
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 

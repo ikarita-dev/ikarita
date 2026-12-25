@@ -1,0 +1,4 @@
+production:
+  collection_reminder:
+    class: CollectionReminderJob
+    schedule: every day at 9am

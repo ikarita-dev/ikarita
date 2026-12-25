@@ -25,16 +25,16 @@ const LIMIT: usize = 10_000_000;
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Engine {
     pub variants: Vec<String>,
-    /// The file that names it.
-    pub file: Option<String>,
+    /// The file that names it, with the line when only one line does.
+    pub file: Option<Place>,
     /// For a default that the environment can change: its place.
     pub default: Option<Place>,
 }
 
-fn fixed(engine: &str, path: &str) -> Engine {
+fn fixed(engine: &str, file: Place) -> Engine {
     Engine {
         variants: vec![engine.to_owned()],
-        file: Some(path.to_owned()),
+        file: Some(file),
         default: None,
     }
 }
@@ -42,7 +42,7 @@ fn fixed(engine: &str, path: &str) -> Engine {
 fn by_default(engine: &str, path: &str, line: u32) -> Engine {
     Engine {
         default: Some(Place::line(path, line)),
-        ..fixed(engine, path)
+        ..fixed(engine, Place::line(path, line))
     }
 }
 
@@ -104,12 +104,12 @@ pub(crate) fn engine(
         return Ok(if chosen {
             by_default(first.engine, first.path, first.line)
         } else {
-            fixed(first.engine, first.path)
+            fixed(first.engine, Place::line(first.path, first.line))
         });
     }
     let addresses = of(How::Address);
     if let (Some(engine), Some(first)) = (one(&addresses), addresses.first()) {
-        return Ok(fixed(engine, first.path));
+        return Ok(fixed(engine, Place::line(first.path, first.line)));
     }
     if let Some(found) = run.apps.manifest(at).and_then(driver) {
         return Ok(found);
@@ -148,7 +148,7 @@ fn driver(manifest: &Manifest) -> Option<Engine> {
         }
     }
     let engine = found.first()?;
-    (found.len() == 1).then(|| fixed(engine, path))
+    (found.len() == 1).then(|| fixed(engine, Place::file(path)))
 }
 
 /// The engine of `.env.example`: the word before `://` or `+` of an

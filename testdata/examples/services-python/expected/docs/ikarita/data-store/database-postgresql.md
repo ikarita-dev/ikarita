@@ -31,7 +31,7 @@ x-ikarita-format: "1"
 - Package: `psycopg in no-engine/requirements.txt`
 - Package: `sqlalchemy in by-driver/requirements.txt`
 - engine set in: [`by-driver/requirements.txt`](../../../by-driver/requirements.txt)
-- engine by default (the environment can change it): [`by-example/.env.example`](../../../by-example/.env.example)
+- engine by default (the environment can change it): [`by-example/.env.example:2`](../../../by-example/.env.example#L2)
 - Variable that these files read: `DATABASE_URL`
 
 ## Not known from the code

@@ -664,7 +664,7 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "template-folder:resources/views/mail",
+            "part": "template-folder:resources/views/orders",
             "mark": "uses-indirect"
           }
         ],
@@ -710,6 +710,11 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/orders",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "php-folder:app/Mail",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
@@ -717,11 +722,6 @@
           {
             "from": "php-folder:app/Mail",
             "to": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Mail",
-            "to": "template-folder:resources/views/mail",
             "mark": "uses-indirect"
           },
           {
@@ -771,7 +771,7 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "template-folder:resources/views/mail",
+            "part": "template-folder:resources/views/orders",
             "mark": "uses-indirect"
           }
         ],
@@ -817,6 +817,11 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/orders",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "php-folder:app/Mail",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
@@ -824,11 +829,6 @@
           {
             "from": "php-folder:app/Mail",
             "to": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Mail",
-            "to": "template-folder:resources/views/mail",
             "mark": "uses-indirect"
           },
           {
@@ -975,8 +975,12 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "template-folder:resources/views/mail",
+            "part": "template-folder:resources/views/orders",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/pages",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -1011,6 +1015,11 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/orders",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "php-folder:app/Mail",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
@@ -1018,11 +1027,6 @@
           {
             "from": "php-folder:app/Mail",
             "to": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Mail",
-            "to": "template-folder:resources/views/mail",
             "mark": "uses-indirect"
           },
           {
@@ -1043,6 +1047,11 @@
           {
             "from": "route-file:routes",
             "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views/pages",
             "mark": "uses-direct"
           }
         ]
@@ -1126,8 +1135,8 @@
             "mark": "uses-direct"
           },
           {
-            "part": "template-folder:resources/views/mail",
-            "mark": "uses-indirect"
+            "part": "template-folder:resources/views/orders",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -1172,6 +1181,11 @@
             "mark": "uses-direct"
           },
           {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/orders",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-folder:app/Mail",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
@@ -1179,11 +1193,6 @@
           {
             "from": "php-folder:app/Mail",
             "to": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Mail",
-            "to": "template-folder:resources/views/mail",
             "mark": "uses-indirect"
           },
           {
@@ -1228,10 +1237,6 @@
           {
             "part": "template-folder:resources/views",
             "mark": "uses-direct"
-          },
-          {
-            "part": "template-folder:resources/views/mail",
-            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -1258,11 +1263,6 @@
           {
             "from": "php-folder:app/Mail",
             "to": "template-folder:resources/views",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Mail",
-            "to": "template-folder:resources/views/mail",
             "mark": "uses-direct"
           },
           {
@@ -1388,8 +1388,12 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "template-folder:resources/views/mail",
+            "part": "template-folder:resources/views/orders",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/pages",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -1424,6 +1428,11 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/orders",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "php-folder:app/Mail",
             "to": "php-folder:app/Models",
             "mark": "uses-indirect"
@@ -1431,11 +1440,6 @@
           {
             "from": "php-folder:app/Mail",
             "to": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Mail",
-            "to": "template-folder:resources/views/mail",
             "mark": "uses-indirect"
           },
           {
@@ -1456,6 +1460,11 @@
           {
             "from": "route-file:routes",
             "to": "template-folder:resources/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views/pages",
             "mark": "uses-direct"
           }
         ]
@@ -1566,12 +1575,7 @@
         ]
       },
       {
-        "part": "template-folder:resources/views/layouts",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "template-folder:resources/views/mail",
+        "part": "template-folder:resources/views/orders",
         "boxes": [
           {
             "part": "js-file:resources/js/app.js",
@@ -1583,10 +1587,6 @@
           },
           {
             "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:app/Mail",
             "mark": "used-by-direct"
           },
           {
@@ -1607,18 +1607,29 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Mail",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:app/Mail",
-            "to": "template-folder:resources/views/mail",
+            "to": "template-folder:resources/views/orders",
             "mark": "used-by-direct"
           },
           {
             "from": "route-file:routes",
             "to": "php-folder:app/Http/Controllers",
             "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/pages",
+        "boxes": [
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:routes",
+            "to": "template-folder:resources/views/pages",
+            "mark": "used-by-direct"
           }
         ]
       }

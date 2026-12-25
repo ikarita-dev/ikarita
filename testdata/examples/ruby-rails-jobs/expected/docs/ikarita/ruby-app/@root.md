@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 > The app that waters the plants of a greenhouse.
 
-Not on the map: 4 configuration files.
-
 ## Entry points and pages
 
 - REST `GET /plants` · [Ruby file `app/controllers/plants_controller.rb`](@root/app/controllers/plants_controller~2erb.md) · [`app/controllers/plants_controller.rb:3`](../../../app/controllers/plants_controller.rb#L3)
@@ -64,7 +62,7 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 5 related parts outside and 5 relations.
+This part has 2 parts inside, 5 related parts outside and 6 relations.
 
 ```mermaid
 flowchart TB
@@ -74,8 +72,10 @@ flowchart TB
   outside_service__web_address_sensorly_Ddev[/"web address hub.sensorly.dev"/]:::outside
   outside_service__web_address_skyfacts_Ddev[/"web address api.skyfacts.dev"/]:::outside
   subgraph ruby_app___Aroot ["Rails app . · website"]
+    ruby_app___Aroot__config["settings config"]
     ruby_app___Aroot__app["folder app"]
   end
+  ruby_app___Aroot__config --> ruby_app___Aroot__app
   job__recurring_task_water_Uplants --> ruby_app___Aroot__app
   ruby_app___Aroot__app -.-> outside_service__service_openai
   ruby_app___Aroot__app --> outside_service__service_posthog
@@ -88,4 +88,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app`](@root/app.md) · No description yet. · uses 4, used by 1
+- [settings `config`](@root/config.md) · Settings: files `3 .rb, 1 .yml`. · uses 1, used by 0
+
+### Row 2
+
+- [folder `app`](@root/app.md) · No description yet. · uses 4, used by 2

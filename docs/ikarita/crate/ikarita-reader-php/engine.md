@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the engine of the database of a PHP app: from its configuration, its extensions, the example of the environment, or a default.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit f30c41b. The code changed after this text.
 
 ## Entry points and pages
 

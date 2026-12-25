@@ -753,7 +753,7 @@
           "height": 96,
           "look": "large",
           "name": "Models/",
-          "text": "2 models"
+          "text": "2 tables: orders, cakes"
         },
         {
           "part": "js-folder:resources",
@@ -874,7 +874,7 @@
           "text": "5 files"
         },
         {
-          "part": "template-folder:resources/views/layouts",
+          "part": "template-folder:resources/views/orders",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -884,11 +884,11 @@
           "width": 276,
           "height": 30,
           "look": "small",
-          "name": "layouts/",
-          "text": "1 file"
+          "name": "orders/",
+          "text": "2 files"
         },
         {
-          "part": "template-folder:resources/views/mail",
+          "part": "template-folder:resources/views/pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -898,8 +898,8 @@
           "width": 276,
           "height": 30,
           "look": "small",
-          "name": "mail/",
-          "text": "2 files"
+          "name": "pages/",
+          "text": "1 file"
         },
         {
           "part": "database:postgresql",
@@ -910,7 +910,8 @@
           "x": 480,
           "y": 780,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "2 tables"
         }
       ],
       "lines": [
@@ -930,10 +931,10 @@
           "from": "js-file:resources/js/cakes.js",
           "to": "php-folder:app/Http/Controllers",
           "removed": false,
-          "path": "M1152 360L1158 360Q1164 360 1164 354L1164 354Q1164 348 1158 348L848 348Q840 348 840 340L840 260Q840 252 832 252L727 252",
+          "path": "M1152 360L1158 360Q1164 360 1164 354L1164 354Q1164 348 1158 348L872 348Q864 348 864 340L864 248Q864 240 856 240L727 240",
           "arrow": {
             "x": 720,
-            "y": 252,
+            "y": 240,
             "direction": "left"
           },
           "quiet": true
@@ -942,9 +943,9 @@
           "from": "php-folder:app/Console",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M492 408L476 408Q468 408 468 416L468 449",
+          "path": "M492 408L486 408Q480 408 480 414L480 449",
           "arrow": {
-            "x": 468,
+            "x": 480,
             "y": 456,
             "direction": "down"
           },
@@ -1003,7 +1004,7 @@
           "word": {
             "text": "asks",
             "x": 442,
-            "y": 394
+            "y": 412
           }
         },
         {
@@ -1026,7 +1027,7 @@
           "from": "php-folder:app/Http/Controllers",
           "to": "template-folder:resources/views/cakes",
           "removed": false,
-          "path": "M708 324L708 352Q708 360 716 360L772 360Q780 360 780 368L780 496Q780 504 788 504L869 504",
+          "path": "M720 252L832 252Q840 252 840 260L840 424Q840 432 848 432L856 432Q864 432 864 440L864 498Q864 504 870 504L869 504",
           "arrow": {
             "x": 876,
             "y": 504,
@@ -1035,12 +1036,24 @@
           "quiet": true
         },
         {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/orders",
+          "removed": false,
+          "path": "M708 324L708 352Q708 360 716 360L808 360Q816 360 816 368L816 532Q816 540 824 540L869 540",
+          "arrow": {
+            "x": 876,
+            "y": 540,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "php-folder:app/Mail",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M720 396L726 396Q732 396 732 402L732 449",
+          "path": "M720 396L726 396Q732 396 732 402L732 424Q732 432 724 432L680 432Q672 432 672 440L672 449",
           "arrow": {
-            "x": 732,
+            "x": 672,
             "y": 456,
             "direction": "down"
           },
@@ -1050,27 +1063,15 @@
           "from": "php-folder:app/Mail",
           "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M720 396L784 396Q792 396 792 404L792 484Q792 492 800 492L845 492",
+          "path": "M720 408L772 408Q780 408 780 416L780 496Q780 504 788 504L845 504",
           "arrow": {
             "x": 852,
-            "y": 492,
-            "direction": "right"
-          },
-          "quiet": true
-        },
-        {
-          "from": "php-folder:app/Mail",
-          "to": "template-folder:resources/views/mail",
-          "removed": false,
-          "path": "M720 408L796 408Q804 408 804 416L804 568Q804 576 812 576L869 576",
-          "arrow": {
-            "x": 876,
-            "y": 576,
+            "y": 504,
             "direction": "right"
           },
           "word": {
             "text": "sends e-mails",
-            "x": 812,
+            "x": 675,
             "y": 448
           }
         },
@@ -1134,9 +1135,21 @@
           },
           "word": {
             "text": "shows",
-            "x": 588,
+            "x": 600,
             "y": 591
           }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "template-folder:resources/views/pages",
+          "removed": false,
+          "path": "M324 324L324 352Q324 360 332 360L340 360Q348 360 348 368L348 604Q348 612 356 612L858 612Q864 612 864 606L864 606Q864 600 870 600L869 600",
+          "arrow": {
+            "x": 876,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "rows": [

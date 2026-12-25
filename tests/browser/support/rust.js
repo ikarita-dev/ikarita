@@ -13,6 +13,8 @@
 //   8 tables of two folders and perhaps a service.
 // - `plants`: an app that writes its queries with Diesel, with no text of SQL.
 // - `stock`: the Go module with an app for each of the five libraries.
+// - `stored`: the same module after a change of one file of a package; the
+//   map has another file of it as the place of the package.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -125,6 +127,10 @@ function rustPages(scratch, out) {
     pages[name] = out(scratch, `${name}.html`);
     repo.run(['open', '--out', pages[name]]);
   }
+  fs.appendFileSync(path.join(stock.root, 'internal/store/db.go'), '\nconst more = 1\n');
+  stock.commitAll();
+  pages.stored = out(scratch, 'stored.html');
+  stock.run(['open', '--out', pages.stored, '--since', 'HEAD~1']);
   return pages;
 }
 

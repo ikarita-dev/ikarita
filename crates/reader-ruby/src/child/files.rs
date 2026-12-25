@@ -2,6 +2,7 @@
 //! many files in each request to the parse child (03e, 27a; D163, D490).
 
 use std::collections::{HashMap, HashSet};
+use std::io::Read as _;
 use std::path::PathBuf;
 
 use ikarita_model::{
@@ -92,6 +93,25 @@ impl RbFiles {
             Some(Read::Code { file, .. }) => Some(file),
             _ => None,
         }
+    }
+
+    /// The bytes of a file that the parse child does not read: a view (33f).
+    ///
+    /// # Errors
+    ///
+    /// `ReadFailed` when the file cannot be read.
+    pub(crate) fn bytes(&self, path: &str) -> Result<Vec<u8>, ReaderError> {
+        if let Some(memory) = &self.memory {
+            return Ok(memory.get(path).cloned().unwrap_or_default());
+        }
+        let mut bytes = Vec::new();
+        std::fs::File::open(self.here.root.join(path))
+            .and_then(|file| file.take(LIMIT).read_to_end(&mut bytes))
+            .map_err(|error| ReaderError::ReadFailed {
+                path: path.to_owned(),
+                message: error.to_string(),
+            })?;
+        Ok(bytes)
     }
 
     /// The reply of a code file that is already parsed.

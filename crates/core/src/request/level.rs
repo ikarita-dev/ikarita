@@ -4,14 +4,14 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-use ikarita_model::{Map, Role, StableName};
+use ikarita_model::{FactKind, Map, Relation, Role, StableName};
 
 use super::changed::{Changed, More};
 use super::items::{Builder, Cut};
-use super::layout::Layout;
+use super::layout::{Layout, has_two_columns};
 use super::lines::Boxes;
 use super::outside;
-use super::{Item, LineLook, Request, all_items};
+use super::{Item, LineLook, Request, all_items, alone, data};
 use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
@@ -47,28 +47,48 @@ pub(crate) fn with_request(
         now: index,
         before: before.map(|before| &before.index),
         callers: callers(index.map),
+        shown: shown(index.map),
     };
     if !builder.has_request(at) {
         return level;
     }
     let all = builder.items(at);
     let old = before.map(|before| &before.index);
-    let cut = |most, changed| {
+    let uses = alone::uses(index.map, &app);
+    let old = old.map(|old| (old, alone::uses(old.map, &app)));
+    let old = old.as_ref().map(|(old, uses)| (*old, uses));
+    let cut = |(beside, most), changed| {
         let mut items = all.clone();
-        let more = Cut { most, changed }.top(&mut items);
+        let cut = Cut {
+            most,
+            beside,
+            changed,
+        };
+        let more = cut.top(&mut items);
         (items, more)
     };
+    // The folders beside the pages leave last: the data goes there (33f).
+    let has_two = all_items(&all)
+        .iter()
+        .any(|item| has_two_columns(&item.items));
+    let tries: Vec<(usize, usize)> = if has_two {
+        let of = |beside: usize| MOST.map(|most| (beside, most));
+        MOST.into_iter().flat_map(of).collect()
+    } else {
+        MOST.map(|most| (most, most)).to_vec()
+    };
     let mut best = level.clone();
-    let mut chosen = MOST[0];
-    for most in MOST {
+    let mut chosen = tries[0];
+    for most in tries {
         chosen = most;
         let (items, more) = cut(most, None);
-        best = make(index, old, level.clone(), items, more);
+        best = make((index, &uses), old, level.clone(), items, more);
         let Some(request) = &best.request else {
             break;
         };
         let frame = Layout::new(&app, &request.items, more, 0, 0).frame;
-        let below = outside::height(&best.boxes, frame.width);
+        let notes = data::notes_of(index.map, index.part(at), &best.boxes, 0);
+        let below = outside::height(&best.boxes, frame.width, &notes);
         if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= HEIGHT
         {
             break;
@@ -78,14 +98,14 @@ pub(crate) fn with_request(
         let (items, more) = cut(chosen, changed);
         let shown = best.request.as_ref();
         if shown.is_some_and(|shown| shown.items != items || shown.more != more) {
-            best.in_change = Some(Box::new(make(index, old, level, items, more)));
+            best.in_change = Some(Box::new(make((index, &uses), old, level, items, more)));
         }
     }
     best
 }
 
-/// The parts that call an outside service with a name: a web address says
-/// less than a folder of the App.
+/// The parts that call an outside service with a name, or that send e-mails:
+/// a web address says less than a folder of the App.
 fn callers(map: &Map) -> HashSet<&StableName> {
     let is_service = |name: &StableName| {
         let found = map.parts.binary_search_by(|part| part.name.cmp(name));
@@ -94,13 +114,38 @@ fn callers(map: &Map) -> HashSet<&StableName> {
             part.role == Role::Outside && part.kind.as_str() != addresses::KIND
         })
     };
-    let calls = map.relations.iter().filter(|r| is_service(&r.to));
+    let sends = |relation: &Relation| {
+        let mut found = relation.found.iter();
+        found.any(|found| found.fact == FactKind::SendsMail)
+    };
+    let calls = map
+        .relations
+        .iter()
+        .filter(|r| is_service(&r.to) || sends(r));
     calls.map(|relation| &relation.from).collect()
 }
 
+/// The number of the lines of now that the picture shows with no click.
+pub(super) fn shown_lines(lines: &[LevelLine], looks: &[LineLook]) -> usize {
+    let all = lines.iter().zip(looks);
+    all.filter(|(line, look)| !line.removed && !look.quiet)
+        .count()
+}
+
+/// The pages that the code shows; an e-mail has a relation of its own.
+fn shown(map: &Map) -> HashSet<&StableName> {
+    let shows = |relation: &&Relation| {
+        let mut found = relation.found.iter();
+        found.any(|found| found.fact == FactKind::ShowsPage)
+    };
+    let shown = map.relations.iter().filter(shows);
+    shown.map(|relation| &relation.to).collect()
+}
+
+/// The level of the maps, each with the services and the stores of the App.
 fn make(
-    index: &Index,
-    before: Option<&Index>,
+    (index, uses): (&Index, &alone::Uses),
+    before: Option<(&Index, &alone::Uses)>,
     level: Level,
     items: Vec<Item>,
     more: More,
@@ -110,7 +155,7 @@ fn make(
         .clone()
         .unwrap_or_else(|| StableName::from_text(""));
     let boxes = Boxes::new(&app, &items);
-    let pairs = boxes.pairs(index);
+    let pairs = boxes.pairs(index, uses);
     let looks = boxes.looks(index.map, &pairs);
     let mut lines: BTreeMap<(StableName, StableName), (LevelLine, LineLook)> = BTreeMap::new();
     let mut add = |map: &Map, pairs: super::lines::Pairs, looks: Vec<LineLook>, removed: bool| {
@@ -122,8 +167,8 @@ fn make(
     };
     add(index.map, pairs, looks, false);
     let mut old = BTreeSet::new();
-    if let Some(before) = before {
-        let pairs = boxes.pairs(before);
+    if let Some((before, uses)) = before {
+        let pairs = boxes.pairs(before, uses);
         old = pairs.keys().cloned().collect();
         let looks = boxes.looks(before.map, &pairs);
         add(before.map, pairs, looks, true);
@@ -131,34 +176,39 @@ fn make(
     // The boxes outside the App: the ends that are no item.
     let mut outside: BTreeMap<StableName, PictureBox> = BTreeMap::new();
     let mut outside_now = 0;
-    for (line, _) in lines.values() {
-        for (end, band) in [(&line.from, Band::UsesLevel), (&line.to, Band::UsedByLevel)] {
-            if boxes.items.contains_key(end) || outside.contains_key(end) {
-                continue;
-            }
-            let in_now = index.find(end);
-            let part = match in_now {
-                Some(at) => index.part(at),
-                None => match before.and_then(|before| Some(before.part(before.find(end)?))) {
-                    Some(part) => part,
-                    None => continue,
-                },
-            };
-            outside_now += usize::from(in_now.is_some());
-            outside.insert(
-                end.clone(),
-                PictureBox {
-                    part: end.clone(),
-                    band: if part.role == Role::Data {
-                        Band::Store
-                    } else {
-                        band
-                    },
-                    removed: in_now.is_none(),
-                    outside: part.role == Role::Outside,
-                },
-            );
+    let ends = lines
+        .values()
+        .flat_map(|(line, _)| [(&line.from, Band::UsesLevel), (&line.to, Band::UsedByLevel)]);
+    // A service that only the App itself names has its box, with no line.
+    let old_uses = before.iter().flat_map(|(_, uses)| *uses);
+    let named = uses.iter().chain(old_uses);
+    let named = named.map(|(_, relation)| (&relation.to, Band::UsedByLevel));
+    for (end, band) in ends.chain(named) {
+        if boxes.items.contains_key(end) || outside.contains_key(end) {
+            continue;
         }
+        let in_now = index.find(end);
+        let part = match in_now {
+            Some(at) => index.part(at),
+            None => match before.and_then(|(before, _)| Some(before.part(before.find(end)?))) {
+                Some(part) => part,
+                None => continue,
+            },
+        };
+        outside_now += usize::from(in_now.is_some());
+        outside.insert(
+            end.clone(),
+            PictureBox {
+                part: end.clone(),
+                band: if part.role == Role::Data {
+                    Band::Store
+                } else {
+                    band
+                },
+                removed: in_now.is_none(),
+                outside: part.role == Role::Outside,
+            },
+        );
     }
     let mut all: Vec<PictureBox> = all_items(&items)
         .into_iter()
@@ -174,11 +224,7 @@ fn make(
     let (lines, looks): (Vec<LevelLine>, Vec<LineLook>) = lines.into_values().unzip();
     let mut facts = level.facts;
     facts.outside = outside_now;
-    facts.relations = lines
-        .iter()
-        .zip(&looks)
-        .filter(|(line, look)| !line.removed && !look.quiet)
-        .count();
+    facts.relations = shown_lines(&lines, &looks);
     Level {
         boxes: all,
         lines,
@@ -188,6 +234,7 @@ fn make(
             more,
             lines: looks,
             before: old,
+            notes: BTreeMap::new(),
         }),
         ..level
     }

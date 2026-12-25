@@ -3,9 +3,12 @@
 
 use std::collections::BTreeMap;
 
-use ikarita_model::{NotLookedFor, Place};
+use ikarita_model::{NotLookedFor, PartFact, Place, Station};
 
 use crate::child::Read;
+use crate::paths::{at_or_below, in_folder};
+use crate::run::Run;
+use crate::word::is_rails;
 
 pub(crate) const LOOSE: &str = "Ruby files outside a Gemfile, a gemspec and a Rack app";
 pub(crate) const PARTIAL: &str = "Ruby files that the map reads only in part";
@@ -54,6 +57,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         IN_CODE_JOBS,
         ikarita_model::HOST_NOT_FIXED,
         ikarita_model::FOLDER_NOT_FIXED,
+        ikarita_model::NO_WAY_IN,
     ]
     .map(str::to_owned)
     .into_iter()
@@ -94,6 +98,27 @@ pub(crate) fn of_file(path: &str, read: Option<&Read>) -> Vec<NotLookedFor> {
         }
         _ => Vec::new(),
     }
+}
+
+/// The entry of each Rails app and engine with controllers whose way in the
+/// reader does not know (33a).
+pub(crate) fn no_way_in(run: &Run, parts: &[PartFact]) -> Vec<NotLookedFor> {
+    let apps = run.apps.list.iter().zip(&run.words).enumerate();
+    apps.filter(|(_, (_, words))| is_rails(words.word))
+        .filter(|(at, (app, _))| {
+            let mut mine = parts
+                .iter()
+                .filter(|part| run.apps.owner(&part.code.path) == Some(*at));
+            let controllers = in_folder(&app.folder, "app/controllers");
+            let has_code = run.kept.iter().any(|path| at_or_below(&controllers, path));
+            has_code && !mine.any(|part| part.stations.contains(&Station::WayIn))
+        })
+        .map(|(_, (app, _))| {
+            let unit = app.application.as_ref().map(|own| own.path.as_str());
+            let unit = unit.or(app.gemspec.as_deref());
+            entry(ikarita_model::NO_WAY_IN, unit.map(Place::file))
+        })
+        .collect()
 }
 
 /// One entry of the loose files for each folder of the root, at its

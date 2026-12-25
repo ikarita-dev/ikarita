@@ -19,8 +19,6 @@ x-ikarita-format: "1"
 
 > The host app of the accounts.
 
-Not on the map: 1 configuration file.
-
 ## Entry points and pages
 
 None.
@@ -45,12 +43,13 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
   ruby_app__gems_accounts("Rails engine gems/accounts · library"):::outside
   subgraph ruby_app__app_T2dhost ["Rails app app-host · website"]
+    ruby_app__app_T2dhost__config["settings config"]
     ruby_app__app_T2dhost__app["folder app"]
   end
   ruby_app__app_T2dhost__app -.-> ruby_app__gems_accounts
@@ -61,4 +60,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `app-host/config`](app~2dhost/config.md) · Settings: files `1 .rb`. · uses 0, used by 0
 - [folder `app-host/app`](app~2dhost/app.md) · No description yet. · uses 1, used by 0

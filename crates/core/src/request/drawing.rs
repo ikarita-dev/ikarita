@@ -48,7 +48,7 @@ impl<'a> Drawing<'a> {
             Some(app) => Layout::new(app, items, request.more, LEFT, TOP),
             None => Layout::default(),
         };
-        let below = outside::height(&picture.boxes, layout.frame.width);
+        let below = outside::height(&picture.boxes, layout.frame.width, &request.notes);
         layout.quiet(items, &picture.quiet, |width, height| {
             (
                 f64::from(width + outside::SIDES),
@@ -84,7 +84,13 @@ impl<'a> Drawing<'a> {
             .filter(|item| (all || !item.removed) && known(&item.part).is_none())
             .filter(|item| item.band != Band::Code)
             .collect();
-        drawing.outside = outside::place(picture, &boxes, &middles, &drawing.layout.frame);
+        drawing.outside = outside::place(
+            picture,
+            &boxes,
+            &middles,
+            &drawing.layout.frame,
+            &request.notes,
+        );
         drawing
     }
 

@@ -27,12 +27,21 @@ x-ikarita-format: "1"
 
 ## Uses
 
-None.
+- [templates `app/views`](../views.md) · exact · 1 relation of a part inside · [`app/controllers/pages_controller.rb:3`](../../../../../../app/controllers/pages_controller.rb#L3)
 
 ## Used by
 
-None.
+- [settings `config`](../../config.md) · exact · 1 relation of a part inside · [`config/routes.rb:3`](../../../../../../config/routes.rb#L3)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app___Aroot__config["settings config"]:::outside
+  ruby_app___Aroot__app__controllers__pages_Ucontroller_T2erb["Ruby file pages_controller.rb"]:::this
+  ruby_app___Aroot__app__views["templates views"]:::outside
+  ruby_app___Aroot__config --> ruby_app___Aroot__app__controllers__pages_Ucontroller_T2erb
+  ruby_app___Aroot__app__controllers__pages_Ucontroller_T2erb --> ruby_app___Aroot__app__views
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

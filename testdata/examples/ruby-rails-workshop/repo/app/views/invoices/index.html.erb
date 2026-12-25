@@ -1,0 +1,13 @@
+<% content_for :title, "Invoices" %>
+<h1>Invoices</h1>
+<table>
+  <tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Paid</th></tr>
+  <% @invoices.each do |invoice| %>
+    <tr>
+      <td><%= link_to invoice.id, invoice %></td>
+      <td><%= invoice.customer.name %></td>
+      <td><%= money(invoice.total_cents) %></td>
+      <td><%= day(invoice.paid_at) %></td>
+    </tr>
+  <% end %>
+</table>

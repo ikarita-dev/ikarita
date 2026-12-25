@@ -191,6 +191,7 @@ pub(crate) fn shown(run: &Run, passes: &Passes) -> Vec<ShownFact> {
             .next()?;
         at_or_below(&scripts, &shows.page).then(|| ShownFact {
             from: shows.from.clone(),
+            fact: FactKind::ShowsPage,
             path: shows.page.clone(),
             root: in_folder(&scripts, folder),
             name: shows.label.clone(),

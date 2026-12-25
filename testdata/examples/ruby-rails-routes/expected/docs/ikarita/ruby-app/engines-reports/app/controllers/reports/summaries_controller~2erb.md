@@ -23,12 +23,21 @@ x-ikarita-format: "1"
 
 ## Uses
 
-None.
+- [templates `engines/reports/app/views`](../../views.md) · exact · 1 relation of a part inside · [`engines/reports/app/controllers/reports/summaries_controller.rb:4`](../../../../../../../engines/reports/app/controllers/reports/summaries_controller.rb#L4)
 
 ## Used by
 
-None.
+- [settings `engines/reports/config`](../../../config.md) · exact · 1 relation of a part inside · [`engines/reports/config/routes.rb:2`](../../../../../../../engines/reports/config/routes.rb#L2)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  ruby_app__engines_reports__config["settings config"]:::outside
+  ruby_app__engines_reports__app__controllers__reports__summaries_Ucontroller_T2erb["Ruby file summaries_controller.rb"]:::this
+  ruby_app__engines_reports__app__views["templates views"]:::outside
+  ruby_app__engines_reports__config --> ruby_app__engines_reports__app__controllers__reports__summaries_Ucontroller_T2erb
+  ruby_app__engines_reports__app__controllers__reports__summaries_Ucontroller_T2erb --> ruby_app__engines_reports__app__views
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

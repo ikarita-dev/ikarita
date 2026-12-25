@@ -2,6 +2,35 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb",
+        "config/importmap.rb"
+      ]
+    },
+    {
       "name": "js-app:.",
       "kind": "js-app",
       "role": "inside",
@@ -236,9 +265,7 @@
       },
       "span": null,
       "files": [
-        "Gemfile",
-        "config/application.rb",
-        "config/importmap.rb"
+        "Gemfile"
       ]
     },
     {
@@ -631,16 +658,17 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux",
       "place": null
-    }
-  ],
-  "leftOut": [
+    },
     {
-      "app": "ruby-app:.",
-      "reason": "configuration",
-      "files": 2
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "config/application.rb",
+        "line": null
+      }
     }
   ],
+  "leftOut": [],
   "notRead": []
 }

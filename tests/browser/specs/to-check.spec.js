@@ -138,3 +138,13 @@ test('the view Change shows a changed folder and file that a full frame hides, a
   await expect(area).toHaveCount(0);
   expect(await places()).toEqual([...before]);
 });
+
+// The place of a package is one of its files, also when that file did not
+// change (D924).
+test('a changed folder names only the addresses of the file that changed', async ({ page }) => {
+  await open(page, pages().stored, 'view=change&sel=go-package:internal/store');
+  await expect(section(page).locator('.route-hint')).toContainText('Each of these routes can use store/db.go.');
+  await expect(section(page).locator('.count-chip')).toHaveText('2 of 16 routes');
+  expect(await addresses(page)).toEqual(['/admin/export/{table} GET', '/tools/{id} POST']);
+  await expect(box(page, 'go-package:internal/store').locator('.route-count')).toHaveText('2 of 16 routes');
+});

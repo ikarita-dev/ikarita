@@ -1,0 +1,10 @@
+<% content_for :title, "Invoice #{@invoice.id}" %>
+<h1>Invoice <%= @invoice.id %></h1>
+<p><%= @invoice.customer.name %>, <%= link_to @invoice.repair.work, @invoice.repair %></p>
+<p>Total <%= money(@invoice.total_cents) %></p>
+
+<% if @invoice.paid? %>
+  <p class="notice">Paid on <%= day(@invoice.paid_at) %></p>
+<% else %>
+  <%= button_to "Pay", pay_invoice_path(@invoice), data: { turbo: false } %>
+<% end %>

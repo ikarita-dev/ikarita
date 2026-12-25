@@ -25,11 +25,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the way in of this app: no pattern of this tool knows its routes
+  - [`config/application.rb`](../../config/application.rb)
 
 ## Descriptions
 
-12 of 18 parts have no description.
+10 of 16 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -38,8 +40,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [JavaScript file `cli-site/app.js`](js-app/cli~2dsite/app~2ejs.md) · [`cli-site/app.js`](../../cli-site/app.js)
 - [browser code `app/javascript`](ruby-app/@root/app/javascript.md) · [`app/javascript/application.js`](../../app/javascript/application.js)
 - [folder `app/javascript/controllers`](ruby-app/@root/app/javascript/controllers.md) · [`app/javascript/controllers/phone_controller.js`](../../app/javascript/controllers/phone_controller.js)
-- [Rails views `app/views`](ruby-app/@root/app/views.md) · [`app/views/pwa/service-worker.js`](../../app/views/pwa/service-worker.js)
-- [folder `app/views/pwa`](ruby-app/@root/app/views/pwa.md) · [`app/views/pwa/service-worker.js`](../../app/views/pwa/service-worker.js)
 - [Ruby file `app/controllers/application_controller.rb`](ruby-app/@root/app/controllers/application_controller~2erb.md) · [`app/controllers/application_controller.rb`](../../app/controllers/application_controller.rb)
 - [Ruby file `app/models/application_record.rb`](ruby-app/@root/app/models/application_record~2erb.md) · [`app/models/application_record.rb`](../../app/models/application_record.rb)
 - [folder `app`](ruby-app/@root/app.md) · [`app/controllers/application_controller.rb`](../../app/controllers/application_controller.rb)

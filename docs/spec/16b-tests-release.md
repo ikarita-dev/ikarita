@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:02:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:47:17+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -370,7 +370,9 @@ How it is built (step 17):
   CPU 4 times slower (D339). This second test compares the page with a
   fixed reference page in the same run, so it finds a slower page and not
   a slower runner (D712, `support/reference.js`). `SPEED_TEST_CPU=8`
-  stands for a slower machine: the result must be the same.
+  stands for a slower machine: the result must be the same. A third test
+  (`specs/speed-served.spec.js`) measures the page of the local server, with
+  its first byte.
 - The tests of the lock (`specs/lock.spec.js`, step 18) open the test
   page of the lock of the view crate from its folder, with the test
   vector of `ikarita-share`; the global setup also locks the snapshot of

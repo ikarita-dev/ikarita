@@ -6,9 +6,12 @@ use std::collections::BTreeMap;
 
 use ikarita_model::StableName;
 
-use super::shapes::{GRID, Rect, on_grid};
+use super::shapes::{GRID, Rect, on_grid, text_width};
 use crate::levels::{Band, LevelPicture, PictureBox};
 use crate::places::outside_size;
+
+/// The words on the boxes outside the App.
+type Notes = BTreeMap<StableName, String>;
 
 /// The space between the frame of the App and the boxes below it.
 const BELOW: i32 = 60;
@@ -51,8 +54,19 @@ fn in_rows<T>(items: Vec<T>, width: i32, size: impl Fn(&T) -> (bool, i32)) -> Ve
         .collect()
 }
 
+/// The room for the words of a service: its box has no line of facts.
+const NOTE: i32 = 14;
+/// The width of ten letters of these words, and the room beside them.
+const NOTE_LETTERS: i32 = 72;
+const NOTE_SIDES: i32 = 44;
+
+fn note(item: &PictureBox, notes: &Notes) -> i32 {
+    let has_words = item.outside && notes.contains_key(&item.part);
+    if has_words { NOTE } else { 0 }
+}
+
 /// About the height of the boxes below a frame of this width.
-pub(super) fn height(boxes: &[PictureBox], width: i32) -> i32 {
+pub(super) fn height(boxes: &[PictureBox], width: i32, notes: &Notes) -> i32 {
     let mut below: Vec<bool> = boxes
         .iter()
         .filter(|item| item.band != Band::Code)
@@ -66,7 +80,12 @@ pub(super) fn height(boxes: &[PictureBox], width: i32) -> i32 {
         .iter()
         .map(|row| if row[0] { 60 } else { 96 } + ROW_GAP)
         .sum();
-    if all == 0 { 0 } else { BELOW + all - ROW_GAP }
+    let more = boxes.iter().map(|item| note(item, notes)).max();
+    if all == 0 {
+        0
+    } else {
+        BELOW + all - ROW_GAP + more.unwrap_or(0)
+    }
 }
 
 fn mean(xs: &[i32]) -> Option<i32> {
@@ -81,12 +100,17 @@ pub(super) fn place<'a>(
     boxes: &[&'a PictureBox],
     middles: &BTreeMap<&StableName, Vec<i32>>,
     frame: &Rect,
+    notes: &Notes,
 ) -> Vec<(&'a PictureBox, Rect)> {
     // A whole number: the sizes are far below the limit.
     #[allow(clippy::cast_possible_truncation)]
     let sized = |item: &PictureBox| {
         let (width, height) = outside_size(picture, item);
-        (on_grid(width.ceil() as i32), height.ceil() as i32)
+        let height = height.ceil() as i32 + note(item, notes);
+        // The name of the file is not cut: `package in composer.json`.
+        let words = notes.get(&item.part).filter(|_| item.outside);
+        let words = words.map_or(0, |words| text_width(words, NOTE_LETTERS) + NOTE_SIDES);
+        (on_grid((width.ceil() as i32).max(words)), height)
     };
     let mut list: Vec<(bool, i32, &PictureBox)> = boxes
         .iter()
@@ -104,7 +128,9 @@ pub(super) fn place<'a>(
     let rows = in_rows(list.collect(), frame.width, |item| (item.0, item.2));
     let mut placed = Vec::new();
     let mut y = frame.bottom() + BELOW;
-    for row in rows {
+    for mut row in rows {
+        // A store beside the services is near the box that asks it too.
+        row.sort_by_key(|item| item.1);
         let width: i32 = row.iter().map(|item| item.2 + GAP).sum::<i32>() - GAP;
         let used: Vec<i32> = row
             .iter()

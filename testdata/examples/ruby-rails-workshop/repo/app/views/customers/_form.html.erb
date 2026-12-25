@@ -1,0 +1,7 @@
+<%= form_with model: customer do |form| %>
+  <%= render "shared/errors", record: customer %>
+  <p><%= form.label :name %> <%= form.text_field :name %></p>
+  <p><%= form.label :email, "E-mail" %> <%= form.email_field :email %></p>
+  <p><%= form.label :phone %> <%= form.telephone_field :phone %></p>
+  <%= form.submit "Save" %>
+<% end %>
