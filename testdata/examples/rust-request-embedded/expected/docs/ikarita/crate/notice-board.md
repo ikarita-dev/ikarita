@@ -33,6 +33,11 @@ x-ikarita-format: "1"
 
 None.
 
+## Addresses to check
+
+- `assets/generated/app.js`: approximate: `/`
+- `templates/board.html`: `/`
+
 ## Neighbours
 
 ```mermaid

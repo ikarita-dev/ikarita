@@ -40,6 +40,10 @@ Indirect: 3 more parts, through the parts above.
 
 - [module `library-desk::routes`](routes.md) · approximate · `use` line, path in the code · [`src/routes.rs:10`](../../../../src/routes.rs#L10)
 
+## Addresses to check
+
+- `/books`, `/books/search`, `/books/{id}`
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

@@ -59,6 +59,7 @@ fn facts() -> Facts {
         label: label.to_owned(),
         place: Place::file("src/routes.rs"),
         way_in: "src/routes.rs".to_owned(),
+        through: Vec::new(),
         to: Some(Stop::member(&format!("src/{to}.rs"), "one")),
     };
     Facts {

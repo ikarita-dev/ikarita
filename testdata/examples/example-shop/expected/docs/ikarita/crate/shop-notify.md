@@ -29,6 +29,10 @@ None.
 
 - [crate `shop-api`](shop-api.md) · exact · Cargo dependency, and 2 relations of parts inside · [`crates/shop-api/Cargo.toml:13`](../../../crates/shop-api/Cargo.toml#L13)
 
+## Addresses to check
+
+- `/orders`, `/orders/{id}/refund`
+
 ## Neighbours
 
 ```mermaid

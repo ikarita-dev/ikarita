@@ -51,6 +51,15 @@ The doc comment:
 
 None.
 
+## Addresses to check
+
+- `templates/books/list.html`: `/books`
+- `templates/books/show.html`: `/books/{id}`
+- `templates/layout.html`: `/books`, `/books/{id}`, `/members`
+- `templates/members/list.html`: `/members`
+- `templates/not_found.html`: `/*`
+- `templates/parts/book_row.html`: `/books`, `/books/{id}`
+
 ## Neighbours
 
 ```mermaid

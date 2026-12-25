@@ -26,8 +26,8 @@ None.
 
 ## Uses
 
+- [content folder `crates/view/files`](../../data-store/content-folder-crates~2fview~2ffiles.md) · approximate · reads `crates/view/files` · [`crates/view/src/served.rs:15`](../../../../crates/view/src/served.rs#L15)
 - [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:39`](../../../../crates/view/src/served.rs#L39)
-- [static folder `crates/view/files`](static-folder-files.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:15`](../../../../crates/view/src/served.rs#L15)
 
 ## Used by
 
@@ -37,13 +37,13 @@ None.
 
 ```mermaid
 flowchart TB
+  data_store__content_folder_crates_T2fview_T2ffiles[("content folder crates/view/files")]:::outside
   crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_view__comments["module comments"]
   crate__ikarita_view__served["module served"]:::this
-  crate__ikarita_view__static_folder_files["static folder files"]
   crate__ikarita -.-> crate__ikarita_view__served
+  crate__ikarita_view__served -.-> data_store__content_folder_crates_T2fview_T2ffiles
   crate__ikarita_view__served -.-> crate__ikarita_view__comments
-  crate__ikarita_view__served --> crate__ikarita_view__static_folder_files
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

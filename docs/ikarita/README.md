@@ -3,7 +3,7 @@ type: Map
 title: "Map of this repository"
 description: "The map of the architecture of this repository, made from its code by ikarita."
 x-ikarita-format: "1"
-x-ikarita-version: "0.1.0-alpha.27"
+x-ikarita-version: "0.1.0-alpha.28"
 ---
 
 # Map of this repository
@@ -98,7 +98,7 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 
 ## The top of the repository
 
-The top of the repository has 21 parts and 36 relations.
+The top of the repository has 22 parts and 37 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -133,7 +133,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `ikarita-reader-rust`](crate/ikarita-reader-rust.md) · library · The Rust reader: crates, modules, relations and patterns of a Rust repository. · uses 1, used by 1
 - [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 2, used by 1
 - [crate `ikarita-share`](crate/ikarita-share.md) · library · The share format: the API version 1 and the layout of the locked bytes, with the lock as an option. · uses 1, used by 2
-- [crate `ikarita-view`](crate/ikarita-view.md) · library · The view: the HTML, the style and the script of the interactive page, without data. · uses 1, used by 2
+- [crate `ikarita-view`](crate/ikarita-view.md) · library · The view: the HTML, the style and the script of the interactive page, without data. · uses 2, used by 2
 
 ### Row 6
 
@@ -143,5 +143,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 7
 
 - [content folder `crates/model/catalog`](data-store/content-folder-crates~2fmodel~2fcatalog.md) · Content folder: files `3 .txt`. · uses 0, used by 1
+- [content folder `crates/view/files`](data-store/content-folder-crates~2fview~2ffiles.md) · Content folder: files `38 .js, 12 .css, 1 .html`. · uses 0, used by 1
 - [content folder `skill`](data-store/content-folder-skill.md) · Content folder: files `1 .md`. · uses 0, used by 1
 - [R2 bucket `ikarita-shares`](data-store/r2-ikarita-shares.md) · R2 bucket: binding `SHARES`, bucket name `ikarita-shares`. · uses 0, used by 1

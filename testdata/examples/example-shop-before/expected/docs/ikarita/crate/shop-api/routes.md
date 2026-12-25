@@ -31,6 +31,10 @@ x-ikarita-format: "1"
 
 None.
 
+## Addresses to check
+
+- `/orders`, `/orders/{id}`, `/products`
+
 ## Neighbours
 
 ```mermaid

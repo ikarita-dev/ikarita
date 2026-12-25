@@ -38,6 +38,10 @@ Indirect: 7 more parts, through the parts above.
 
 None.
 
+## Addresses to check
+
+- `/`, `/*`, `/admin/export/{table}`, `/admin/late`, `/admin/visits`, `/books`, `/books/search`, `/books/{id}`, `/loans`, `/loans/{id}`, `/members`, `/members/{id}/remind`
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

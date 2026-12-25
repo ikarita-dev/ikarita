@@ -63,6 +63,9 @@ pub struct RouteStart {
     /// The file that joins the routers down to this route: where a request
     /// comes in (33d).
     pub way_in: String,
+    /// The other files whose routers the route passes: a change of one can
+    /// change its address.
+    pub through: Vec<String>,
     /// The code that answers, or the page of a route with no code.
     pub to: Option<Stop>,
 }

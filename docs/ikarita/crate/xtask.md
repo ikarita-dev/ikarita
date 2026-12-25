@@ -30,7 +30,7 @@ None.
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 4 relations of parts inside · [`xtask/Cargo.toml:12`](../../../xtask/Cargo.toml#L12)
 - [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, and 3 relations of parts inside · [`xtask/Cargo.toml:13`](../../../xtask/Cargo.toml#L13)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

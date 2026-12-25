@@ -32,6 +32,7 @@ fn a_route_reaches_a_file_by_the_best_way() {
             label: "GET /one".to_owned(),
             place: Place::file("routes.php"),
             way_in: "routes.php".to_owned(),
+            through: Vec::new(),
             to: Some(one.clone()),
         }],
         steps: vec![

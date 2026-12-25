@@ -29,6 +29,10 @@ None.
 
 - [crate `api`](api.md) · exact · Cargo dependency, path in the code · [`crates/api/Cargo.toml:10`](../../../crates/api/Cargo.toml#L10)
 
+## Addresses to check
+
+- `/tips`
+
 ## Neighbours
 
 ```mermaid
