@@ -7,7 +7,7 @@ use std::path::Path;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use ikarita_core::{AddressChange, Addresses, Differs, Used, WayUse, differs};
-use ikarita_model::StableName;
+use ikarita_model::{StableName, TableMade};
 use serde_json::{Value, json};
 
 use crate::commands::now::Now;
@@ -86,6 +86,24 @@ pub fn answer(now: &Now, root: &Path, made: &Made, commit: &str) -> Option<Value
     let mut answers = made.answers.lock().unwrap_or_else(PoisonError::into_inner);
     answers.insert(commit.to_owned(), answer.clone());
     Some(answer)
+}
+
+/// The answer to `GET /tables`: where the code makes each table, and what
+/// its author wrote about it.
+#[must_use]
+pub fn tables_json(made: &[TableMade]) -> Value {
+    let rows = made.iter().map(|own| {
+        json!({
+            "table": own.table,
+            "places": own.places,
+            "words": own.words.as_ref().map(|words| json!({
+                "text": words.text,
+                "place": words.place,
+                "inDatabase": words.in_database,
+            })),
+        })
+    });
+    rows.collect()
 }
 
 fn differs_json(found: &Differs) -> Value {

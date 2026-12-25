@@ -50,3 +50,24 @@ pub struct TableFact {
     /// The SQL text.
     pub place: Place,
 }
+
+/// Where the code makes a table (36b), for a person who does not know its
+/// name.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TableMade {
+    pub table: String,
+    /// The statements that make the table that exists now. More than one
+    /// when the code does not say which one runs: a person sees each.
+    pub places: Vec<Place>,
+    pub words: Option<TableWords>,
+}
+
+/// What the author wrote about a table.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TableWords {
+    pub text: String,
+    pub place: Place,
+    /// True for `COMMENT ON TABLE`, false for a comment directly above the
+    /// statement.
+    pub in_database: bool,
+}

@@ -62,6 +62,7 @@ fn site(root: PathBuf) -> Site<'static> {
         },
         remake: Box::new(|_| None),
         reasons: Box::new(|| serde_json::json!({ "commits": [] })),
+        tables: serde_json::json!([]),
         differs: Box::new(|commit| {
             (commit == "now").then(|| serde_json::json!({ "follows": true }))
         }),
@@ -137,6 +138,7 @@ fn each_call_but_the_page_needs_the_key() {
             ("POST", "/share"),
             ("POST", "/read"),
             ("GET", "/differs/now"),
+            ("GET", "/tables"),
         ] {
             let answer = site.answer(&request(method, path, &headers, b"{}"));
             assert_eq!(answer.status, 403, "{method} {path} {key:?}");

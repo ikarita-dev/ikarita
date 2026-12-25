@@ -24,7 +24,7 @@ use crate::parse::ParseServer;
 use crate::request_path::{NotFollowed, RouteStart, StepFact};
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
-use crate::table_use::{FunctionLines, ModelTable, OpenQuery, TableFact};
+use crate::table_use::{FunctionLines, ModelTable, OpenQuery, TableFact, TableMade};
 use crate::values::{
     FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType, Station,
 };
@@ -105,6 +105,8 @@ pub struct Facts {
     pub model_tables: Vec<ModelTable>,
     /// The queries of a request whose table the code does not name (35a).
     pub open_queries: Vec<OpenQuery>,
+    /// Where the code makes the tables of `tables` (36b).
+    pub tables_made: Vec<TableMade>,
     /// The lines and the names of the functions that a request can pass
     /// (35a).
     pub functions: Vec<FunctionLines>,

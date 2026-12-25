@@ -98,6 +98,7 @@ fn made() -> CoreMap {
         flows,
         from_files: Vec::new(),
         tables: Default::default(),
+        tables_made: Vec::new(),
     }
 }
 

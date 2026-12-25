@@ -6,7 +6,7 @@
 use std::ffi::OsString;
 
 use super::browser::open_address;
-use super::differs::{Made, answer};
+use super::differs::{Made, answer, tables_json};
 use super::reasons::reasons;
 use crate::commands::Run;
 use crate::commands::now::Now;
@@ -78,6 +78,7 @@ pub fn serve_page(
         map: now.map().clone(),
         remake: Box::new(again),
         reasons: Box::new(|| reasons(now)),
+        tables: tables_json(&now.map.tables_made),
         differs: Box::new(|commit| answer(now, &repository.root, &made_differs, commit)),
     };
     let repository_name = crate::shown::shown(&now.repository);

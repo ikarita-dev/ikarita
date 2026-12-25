@@ -36,6 +36,9 @@ pub type Forward = Box<dyn Fn(Call) -> Result<client::Answer, Failure> + Send + 
 /// cannot be made: then the old page stays.
 pub type Remake<'a> = Box<dyn Fn(&DescriptionFiles) -> Option<String> + Send + Sync + 'a>;
 
+/// The function that compares the addresses at a change and before it.
+pub type Differs<'a> = Box<dyn Fn(&str) -> Option<serde_json::Value> + Send + Sync + 'a>;
+
 /// What the server serves.
 pub struct Site<'a> {
     pub port: u16,
@@ -61,7 +64,9 @@ pub struct Site<'a> {
     /// The reasons of the changes (36a). They are data: the key guards them.
     pub reasons: Box<dyn Fn() -> serde_json::Value + Send + Sync + 'a>,
     /// What is different for the addresses in one change (36b): data too.
-    pub differs: Box<dyn Fn(&str) -> Option<serde_json::Value> + Send + Sync + 'a>,
+    pub differs: Differs<'a>,
+    /// Where the code makes each table (36b).
+    pub tables: serde_json::Value,
 }
 
 /// The most bytes of the body of a request to the path.
@@ -154,6 +159,7 @@ impl Site<'_> {
                     None => Answer::empty(404),
                 }
             }
+            ("GET", "/tables") => Answer::json(200, &self.tables),
             ("POST", "/read") => self.reader.answer(&request.body),
             ("POST", "/share") => self.share_post(request),
             ("DELETE", _) if path.starts_with("/share/") => {

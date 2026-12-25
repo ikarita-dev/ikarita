@@ -118,6 +118,7 @@ fn app(code: &str, labels: &[&str], tables: &[&str], service: bool) -> Addresses
         from_files: Vec::new(),
         flows: Vec::new(),
         tables: Default::default(),
+        tables_made: Vec::new(),
     };
     let file = OneFile(code.to_owned());
     addresses(&made, &file, &file).expect("the addresses")

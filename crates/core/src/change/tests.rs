@@ -33,6 +33,7 @@ pub(super) fn core(map: Map) -> CoreMap {
         from_files: Vec::new(),
         flows: Vec::new(),
         tables: Default::default(),
+        tables_made: Vec::new(),
     }
 }
 

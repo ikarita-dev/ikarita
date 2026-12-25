@@ -1,0 +1,109 @@
+//! Where a statement makes a table and what its author wrote about it (36b).
+
+use crate::{Place, TableMade, TableWords};
+
+/// One statement that makes a table.
+#[derive(Clone, Debug)]
+pub(super) struct Making {
+    pub place: Place,
+    /// The comment directly above it.
+    pub above: Option<String>,
+}
+
+/// A table of the schema: its name as the code writes it, the statements
+/// that can make it, and its comment in the database.
+#[derive(Clone, Debug, Default)]
+pub(super) struct Own {
+    pub name: String,
+    pub makings: Vec<Making>,
+    pub comment: Option<(String, Place)>,
+}
+
+impl Own {
+    pub(super) fn made(&self) -> TableMade {
+        let in_database = self
+            .comment
+            .as_ref()
+            .map(|(text, place)| (text, place, true));
+        let above = self.makings.iter().find_map(|own| {
+            let text = own.above.as_ref()?;
+            Some((text, &own.place, false))
+        });
+        TableMade {
+            table: self.name.clone(),
+            places: self.makings.iter().map(|own| own.place.clone()).collect(),
+            words: in_database
+                .or(above)
+                .map(|(text, place, in_database)| TableWords {
+                    text: text.clone(),
+                    place: place.clone(),
+                    in_database,
+                }),
+        }
+    }
+}
+
+/// The lines that a tool writes or reads: they say nothing about the table.
+const OF_TOOLS: [&str; 8] = [
+    "+goose",
+    "+migrate",
+    "migrate:",
+    "add migration script here",
+    "add up migration script here",
+    "your sql goes here",
+    "name:",
+    "sqlfluff",
+];
+
+/// The comment directly above the statement at `start`: with no empty line
+/// between them. None for code in a comment.
+pub(super) fn comment_above(text: &str, start: usize) -> Option<String> {
+    let before = text.get(..start)?;
+    let line = before.rfind('\n').map_or(0, |at| at + 1);
+    if !before[line..].trim().is_empty() {
+        return None;
+    }
+    let mut found: Vec<&str> = Vec::new();
+    let mut in_block = false;
+    for line in before[..line].lines().rev() {
+        let line = line.trim();
+        let own = if in_block || line.ends_with("*/") {
+            in_block = !line.starts_with("/*");
+            let line = line.trim_end_matches("*/").trim_start_matches("/*");
+            line.trim_matches(['*', ' ', '\t'])
+        } else if let Some(own) = line.strip_prefix("--") {
+            own.trim_matches(['-', ' ', '\t'])
+        } else {
+            break;
+        };
+        found.push(own);
+    }
+    found.reverse();
+    let is_of_tool = |line: &str| {
+        let line = line.to_ascii_lowercase();
+        // A tool that joins files writes the name of each one.
+        let is_file = line.ends_with(".sql") && !line.contains(' ');
+        is_file || OF_TOOLS.iter().any(|own| line.starts_with(own))
+    };
+    let words = found
+        .iter()
+        .filter(|line| line.contains(char::is_alphanumeric) && !is_of_tool(line));
+    let words: Vec<&str> = words.copied().collect();
+    let is_code = words.iter().any(|line| line.ends_with([';', ',', '(']));
+    (!words.is_empty() && !is_code && !in_block).then(|| words.join("\n"))
+}
+
+/// The text between the quotes at `start`; two quotes in it are one.
+pub(super) fn quoted(text: &str, start: usize) -> Option<String> {
+    let mut rest = text.get(start..)?.strip_prefix('\'')?;
+    let mut found = String::new();
+    loop {
+        let (own, after) = rest.split_once('\'')?;
+        found.push_str(own);
+        rest = match after.strip_prefix('\'') {
+            Some(after) => after,
+            None => return Some(found.trim().to_owned()).filter(|own| !own.is_empty()),
+        };
+        found.push('\'');
+    }
+}
