@@ -5,11 +5,11 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use ikarita_model::{LeftOutReason, NAME, PartFact, Role, StableName, Tree};
+use ikarita_model::{LeftOutReason, PartFact, Role, StableName, Tree};
 
 use ikarita_model::repo_path::{file_name, folder_of};
 
-use super::words::{CODE, DOCUMENTS, HIDDEN, HTML, MAP, TEMPLATES, UNKNOWN, kind};
+use super::words::{CODE, DOCUMENTS, HIDDEN, HTML, TEMPLATES, UNKNOWN, kind};
 use super::{Reason, TreeFacts};
 use crate::not_read::language;
 use crate::run::ReaderFacts;
@@ -73,11 +73,7 @@ pub(crate) fn facts(
         .iter()
         .flat_map(|(part, files)| files.iter().map(move |file| (file.as_str(), part)))
         .collect();
-    let map_folder = format!("docs/{NAME}/");
     let reason = |path: &str| {
-        if path.starts_with(&map_folder) {
-            return Reason::Kind(MAP);
-        }
         if let Some(reason) = left.get(path).and_then(|reason| checked(path, *reason)) {
             return Reason::Left(reason);
         }

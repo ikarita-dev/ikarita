@@ -2,6 +2,7 @@
 //! list "Parts" have them (33a, D759): the picture shows a box for each one,
 //! with the name and the reason of its row.
 
+use super::words::MAP;
 use super::{PartTree, Row};
 
 /// One folder at the top, with its row of the list.
@@ -128,6 +129,8 @@ impl PartTree {
                 .iter()
                 .filter_map(folder)
                 .map(|(text, items)| self.folder(&above, &text, items))
+                // The committed map is no part of the app.
+                .filter(|folder| folder.text != MAP)
                 .collect(),
             files: rows.iter().filter_map(file_name).collect(),
         }

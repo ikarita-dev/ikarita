@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:26:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:03:38+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -17,10 +17,11 @@ and the newest entries of the [log](/log.md).
 - **Published:** `0.1.0-alpha.33` (2026-12-26, run 51852969635), tag
   `v0.1.0-alpha.33` on `549f7b04`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **In work:** Next.js with the new home page (I9), in `0.1.0-alpha.34`: the owner
-  looks at the last pictures of the home page first. What an address does now that
-  it did not do before (I12): the owner accepted the form. The addresses to check
-  for Rails (I9).
+- **Prepared, not published:** `0.1.0-alpha.34` on `release/0.1.0-alpha.34`:
+  Next.js with the new home page (I9). The owner confirmed the home page on
+  2026-12-26 (D943).
+- **In work:** what an address does now that it did not do before (I12): the owner
+  accepted the form. The addresses to check for Rails (I9).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -49,6 +50,14 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.34`** (prepared, not published): the path of a request and the
+  addresses to check for Next.js ([33g](/spec/33g-request-map-nextjs.md), D910 to D924);
+  the new home page with two bike workshops ([14e](/spec/14e-shared-page.md), D925 to
+  D929); the way to a change through an open folder (D942). The style and the script
+  have at most 216 000 bytes (D941). The home page has the three changes that the owner
+  asked for (D943). Map data format 10, snapshot 18 (D940). No new
+  crate. The owner accepted the form of the picture and the home page; the owner has not
+  confirmed the other decisions of the lead.
 - **`0.1.0-alpha.33`** (run 51852969635): where and why the code changed
   ([36a](/spec/36a-where-and-why.md), D930 to D939): the view Change of the local
   page lists the commits with the reason from their messages, and one change shows

@@ -226,6 +226,7 @@ pub(crate) fn facts(
         reads,
         ..Facts::default()
     };
+    crate::request::add(repo, run, &kept, &app_facts, &mut facts)?;
     crate::vercel::add(repo, &run.apps, &mut facts)?;
     facts.sort();
     facts.check_unique_names()?;

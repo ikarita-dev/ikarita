@@ -53,9 +53,13 @@ pub(crate) fn named(top: &[Node<'_>], source: &str) -> (Vec<Named>, Option<u32>)
 }
 
 /// The names of a declaration after `export`.
-fn declared(declaration: Node<'_>, source: &str, push: &mut dyn FnMut(&str)) {
+pub(crate) fn declared(declaration: Node<'_>, source: &str, push: &mut dyn FnMut(&str)) {
     match declaration.kind() {
-        "function_declaration" | "generator_function_declaration" | "class_declaration" => {
+        "function_declaration"
+        | "generator_function_declaration"
+        | "class_declaration"
+        | "abstract_class_declaration"
+        | "enum_declaration" => {
             if let Some(name) = declaration.child_by_field_name("name") {
                 push(text(name, source));
             }

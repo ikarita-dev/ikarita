@@ -29,7 +29,7 @@ No description yet.
 
 ## Used by
 
-- [folder `components`](../components.md) · approximate · 1 relation of a part inside · [`components/Form.tsx:5`](../../../../../components/Form.tsx#L5)
+- [folder `components`](../components.md) · exact · 1 relation of a part inside · [`components/Form.tsx:5`](../../../../../components/Form.tsx#L5)
 - [Vercel cron job `/api/orders`](../../../job/vercel-cron-~2fapi~2forders.md) · exact · 1 relation of a part inside · [`vercel.json:3`](../../../../../vercel.json#L3)
 
 Indirect: 1 more part, through the parts above.
@@ -42,7 +42,7 @@ flowchart TB
   js_app___Aroot__components["folder components"]:::outside
   job__vercel_cron__T2fapi_T2forders>"Vercel cron job /api/orders"]:::outside
   js_app___Aroot__app__api --> js_app___Aroot__components
-  js_app___Aroot__components -.-> js_app___Aroot__app__api
+  js_app___Aroot__components --> js_app___Aroot__app__api
   job__vercel_cron__T2fapi_T2forders --> js_app___Aroot__app__api
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
@@ -62,7 +62,7 @@ flowchart TB
     js_app___Aroot__app__api__orders["folder orders"]
   end
   js_app___Aroot__app__api__auth --> js_app___Aroot__components
-  js_app___Aroot__components -.-> js_app___Aroot__app__api__orders
+  js_app___Aroot__components --> js_app___Aroot__app__api__orders
   job__vercel_cron__T2fapi_T2forders --> js_app___Aroot__app__api__orders
   classDef outside stroke-dasharray:4 3
 ```

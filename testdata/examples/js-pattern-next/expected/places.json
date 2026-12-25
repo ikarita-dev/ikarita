@@ -125,130 +125,375 @@
     },
     {
       "open": "js-app:.",
-      "width": 745,
-      "height": 586,
-      "rowCount": 5,
+      "width": 768,
+      "height": 846,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 685,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 660,
+        "height": 624,
+        "heightNow": 624
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 214.4,
+        "x": 108,
+        "y": 94,
+        "width": 298,
         "height": 28,
-        "text": "Next.js app shop · 3 inside"
+        "text": "Next.js app shop · 2 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "js-pattern-next",
-          "x": 166.9,
-          "y": 30,
+          "x": 289.9,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 341.9,
-          "y": 30,
+          "x": 464.9,
+          "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M378.5 64C378.5 87 176.1 87 176.1 110L176.1 180C176.1 207 151.2 207 151.2 234L151.2 250L151.2 256",
+      "contains": "M501.5 58V84",
       "boxes": [
-        {
-          "part": "vercel-cron:/api/orders",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 193.1,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
-        },
         {
           "part": "js-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 396,
+          "height": 528,
+          "look": "frame",
+          "name": "app/"
         },
         {
-          "part": "static-folder:public",
+          "part": "js-folder:app/(shop)",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 132,
+          "y": 177,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "(shop)/"
+        },
+        {
+          "part": "js-folder:app/(shop)/cart",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 213,
+          "width": 330,
+          "height": 30,
+          "look": "small",
+          "name": "cart/",
+          "text": "/cart"
+        },
+        {
+          "part": "js-folder:app/@modal",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 249,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "@modal/"
+        },
+        {
+          "part": "js-folder:app/_lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 285,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "_lib/"
+        },
+        {
+          "part": "js-folder:app/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 321,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "api/"
+        },
+        {
+          "part": "js-folder:app/api/auth",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 357,
+          "width": 330,
+          "height": 30,
+          "look": "small",
+          "name": "auth/"
+        },
+        {
+          "part": "js-folder:app/api/auth/[...all]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 168,
+          "y": 393,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "[...all]/",
+          "text": "GET POST /api/auth/[...all]"
+        },
+        {
+          "part": "js-folder:app/api/orders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 429,
+          "width": 330,
+          "height": 30,
+          "look": "small",
+          "name": "orders/",
+          "text": "GET POST /api/orders"
+        },
+        {
+          "part": "js-folder:app/blog",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 465,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "blog/"
+        },
+        {
+          "part": "js-folder:app/blog/[slug]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 501,
+          "width": 330,
+          "height": 30,
+          "look": "small",
+          "name": "[slug]/",
+          "text": "/blog/[slug]"
+        },
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 537,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/"
+        },
+        {
+          "part": "js-file:app/layout.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 573,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "layout.tsx"
+        },
+        {
+          "part": "js-file:app/sitemap.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 609,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "sitemap.ts"
         },
         {
           "part": "js-folder:components",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 189,
-          "y": 460,
+          "row": 0,
+          "x": 540,
+          "y": 132,
+          "width": 180,
+          "height": 42,
+          "look": "small",
+          "name": "components/",
+          "text": "2 parts inside"
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 232,
+          "width": 180,
+          "height": 42,
+          "look": "small",
+          "name": "public/help/forms/",
+          "text": "part of static folder public"
+        },
+        {
+          "part": "vercel-cron:/api/orders",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 204,
+          "y": 768,
           "width": 204,
-          "height": 96
+          "height": 54
         }
       ],
       "lines": [
         {
+          "from": "js-file:app/page.tsx",
+          "to": "js-folder:components",
+          "removed": false,
+          "path": "M480 540L520 540Q528 540 528 532L528 174Q528 168 534 168L533 168",
+          "arrow": {
+            "x": 540,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-folder:app",
           "to": "js-folder:components",
           "removed": false,
-          "path": "M133.2 406C133.2 429.5 252.2 429.5 252.2 453",
+          "path": "M504 168L533 168",
           "arrow": {
-            "x": 252.2,
-            "y": 460,
-            "direction": "down"
-          }
+            "x": 540,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/auth/[...all]",
+          "to": "js-folder:components",
+          "removed": false,
+          "path": "M480 396L520 396Q528 396 528 388L528 174Q528 168 534 168L533 168",
+          "arrow": {
+            "x": 540,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "js-folder:components",
           "to": "js-folder:app",
           "removed": false,
-          "path": "M210.8 413C210.8 436.5 329.8 436.5 329.8 460",
+          "path": "M552 132L552 126Q552 120 546 120L498 120Q492 120 492 126L492 125",
           "arrow": {
-            "x": 210.8,
-            "y": 406,
-            "direction": "up"
-          }
+            "x": 492,
+            "y": 132,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:components",
+          "to": "js-folder:app/api/orders",
+          "removed": false,
+          "path": "M540 156L500 156Q492 156 492 164L492 426Q492 432 486 432L487 432",
+          "arrow": {
+            "x": 480,
+            "y": 432,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "vercel-cron:/api/orders",
           "to": "js-folder:app",
           "removed": false,
-          "path": "M291 172C291 203 275.4 203 275.4 234L275.4 250L275.4 248L275.4 292C275.4 297.5 172 297.5 172 303",
+          "path": "M300 768L300 667",
           "arrow": {
-            "x": 172,
-            "y": 310,
-            "direction": "down"
+            "x": 300,
+            "y": 660,
+            "direction": "up"
           }
+        },
+        {
+          "from": "vercel-cron:/api/orders",
+          "to": "js-folder:app/api/orders",
+          "removed": false,
+          "path": "M408 780L532 780Q540 780 540 772L540 464Q540 456 532 456L487 456",
+          "arrow": {
+            "x": 480,
+            "y": 456,
+            "direction": "left"
+          },
+          "quiet": true
         }
       ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
       "quiet": {
-        "width": 139,
+        "width": 180,
         "boxes": [
           [
             "legacy",
-            552,
-            290,
+            540,
+            182,
             "7 parts inside"
           ]
         ]
@@ -256,56 +501,126 @@
     },
     {
       "open": "js-app:legacy",
-      "width": 423,
-      "height": 328,
-      "rowCount": 3,
+      "width": 396,
+      "height": 408,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 362.8,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 288,
+        "height": 300,
+        "heightNow": 300
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 228.8,
+        "x": 108,
+        "y": 94,
+        "width": 240,
         "height": 28,
-        "text": "Next.js app legacy · 1 inside"
+        "text": "Next.js app legacy · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "js-pattern-next",
-          "x": 79.5,
-          "y": 30,
+          "x": 96.1,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "js-app:legacy",
           "text": "legacy",
-          "x": 254.5,
-          "y": 30,
+          "x": 271.1,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M298.9 64C298.9 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M315.5 58V84",
       "boxes": [
         {
           "part": "js-folder:legacy/pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 109.4,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 228,
+          "height": 204,
+          "look": "frame",
+          "name": "pages/"
+        },
+        {
+          "part": "js-folder:legacy/pages/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 177,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "api/",
+          "text": "/api/hello"
+        },
+        {
+          "part": "js-folder:legacy/pages/blog",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 213,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "blog/",
+          "text": "/blog/[id]"
+        },
+        {
+          "part": "js-file:legacy/pages/index.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 249,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "index.tsx",
+          "text": "/"
+        },
+        {
+          "part": "js-file:legacy/pages/_app.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 285,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "_app.tsx"
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
     },
     {
       "open": "js-folder:app",

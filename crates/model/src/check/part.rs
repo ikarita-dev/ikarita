@@ -80,12 +80,12 @@ pub(super) fn check_part(
     ensure!(
         !code
             || part.facts.iter().all(|fact| match fact.name {
-                FactName::BaseClass | FactName::Module => !folder,
+                FactName::BaseClass | FactName::Module | FactName::RunsIn => !folder,
                 FactName::Files | FactName::Folders | FactName::ServedAt => folder,
                 FactName::Urls => part.stations.contains(&Station::WayIn),
                 _ => false,
             }),
-        "{name}: a code part has a fact other than base-class and module, or than files, folders and served-at, or than urls"
+        "{name}: a code part has a fact other than base-class, module and runs-in, or than files, folders and served-at, or than urls"
     );
     ensure!(
         part.role.is_code() || part.stations.is_empty(),

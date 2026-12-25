@@ -21,7 +21,7 @@
 <p class="g-does">The agent runs <code>{{NAME}} open</code>, and the map opens in your browser. It is the map of the code as it is now, also with no map in the repository. No file of your working folder changes.</p>
 <div class="command ask"><code>Give me a link to the map that I can send to a colleague.</code><button type="button" class="copy" data-copy="Give me a link to the map that I can send to a colleague." hidden>Copy</button></div>
 <p class="g-does">The agent runs <code>{{NAME}} share <span class="nw">--days 7</span> <span class="nw">--json</span></code> and gives you the link. It stops after 7 days, and each person with the complete link can open the map. This also works when your agent runs in the cloud.</p>
-<div class="command ask"><code>I want to change shop-store. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change shop-store. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+<div class="command ask"><code>I want to change lib/payments.ts. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change lib/payments.ts. Which parts use it, and what can my change break?" hidden>Copy</button></div>
 <p class="g-does">The agent reads the page of the part, with “Used by” and “Uses”, then checks the code. Use the names of your own parts.</p>
 <div class="command ask"><code>Keep the map in this repository.</code><button type="button" class="copy" data-copy="Keep the map in this repository." hidden>Copy</button></div>
 <p class="g-does">The agent runs <code>{{NAME}} map</code>. This one writes files into the repository, and git hooks then keep the map current at each commit. <a href="/guide/#map">What it writes</a></p>
@@ -41,7 +41,7 @@
 <p>These use the map in the repository, <code>docs/{{NAME}}/</code>.</p>
 <div class="command ask"><code>Read the map in docs/{{NAME}}/ and explain the architecture of this repository in ten lines.</code><button type="button" class="copy" data-copy="Read the map in docs/{{NAME}}/ and explain the architecture of this repository in ten lines." hidden>Copy</button></div>
 <div class="command ask"><code>I want to add a discount code to an order. Which parts must change? Use the map, then check the code.</code><button type="button" class="copy" data-copy="I want to add a discount code to an order. Which parts must change? Use the map, then check the code." hidden>Copy</button></div>
-<div class="command ask"><code>Which parts use the database shop-production, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the database shop-production, and where in the code?" hidden>Copy</button></div>
+<div class="command ask"><code>Which parts use the table invoices, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the table invoices, and where in the code?" hidden>Copy</button></div>
 </section>
 <section aria-labelledby="after">
 <h2 id="after"><a href="#after">Ask after a change</a></h2>

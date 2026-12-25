@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -100,7 +100,7 @@ A row with no part shows its reason in a few words, 11px, `--quiet`, after
 the name: a folder always, a file under the pointer or with the focus
 (D754, D755). The reason of a file is the first of these:
 
-1. a file of the committed map: `the map of ikarita`;
+1. a file of the committed map: `the map` (D915);
 2. what the reader says (`Facts.left`, [03a](/spec/03a-reader-boundary.md)):
    `test code`, `benchmarks`, `examples`, `stories`, `scripts` (in `bin/`:
    `command line`; in `migrations/` or `migrate/`: `migrations`),

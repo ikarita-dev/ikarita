@@ -1,0 +1,2839 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "drizzle-orm ^0.45.0 in package.json"
+        },
+        {
+          "name": "package",
+          "value": "postgres ^3.4.0 in package.json"
+        },
+        {
+          "name": "variable",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "bike-workshop",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The repairs, the bikes and the invoices of a small bike workshop.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The repairs, the bikes and the invoices of a small bike workshop.",
+          "place": {
+            "path": "package.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "drizzle-orm",
+        "next",
+        "postgres",
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "next.config.ts",
+        "package.json",
+        "tsconfig.json"
+      ]
+    },
+    {
+      "name": "js-file:app/api/bikes/route.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "route.ts",
+      "parent": "js-folder:app/api/bikes",
+      "outputs": [],
+      "description": {
+        "summary": "The bikes that match a text, for the search.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The bikes that match a text, for the search.",
+          "place": {
+            "path": "app/api/bikes/route.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/bikes",
+          "pattern": "next-app-route",
+          "place": {
+            "path": "app/api/bikes/route.ts",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/api/bikes/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/api/bikes/route.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/api/payments/route.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "route.ts",
+      "parent": "js-folder:app/api/payments",
+      "outputs": [],
+      "description": {
+        "summary": "The message of the payment service: an invoice is paid.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The message of the payment service: an invoice is paid.",
+          "place": {
+            "path": "app/api/payments/route.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /api/payments",
+          "pattern": "next-app-route",
+          "place": {
+            "path": "app/api/payments/route.ts",
+            "line": 5
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/api/payments/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/api/payments/route.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/bikes/[id]/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/bikes/[id]",
+      "outputs": [],
+      "description": {
+        "summary": "One bike with its repairs.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One bike with its repairs.",
+          "place": {
+            "path": "app/bikes/[id]/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/bikes/[id]",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/bikes/[id]/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/bikes/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/bikes/[id]/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/bikes/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/bikes",
+      "outputs": [],
+      "description": {
+        "summary": "All bikes, with a search.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "All bikes, with a search.",
+          "place": {
+            "path": "app/bikes/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/bikes",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/bikes/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/bikes/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/bikes/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/customers/[id]/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/customers/[id]",
+      "outputs": [],
+      "description": {
+        "summary": "One customer with the bikes.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One customer with the bikes.",
+          "place": {
+            "path": "app/customers/[id]/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/customers/[id]",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/customers/[id]/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/customers/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/customers/[id]/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/customers/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/customers",
+      "outputs": [],
+      "description": {
+        "summary": "The customers, by name.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The customers, by name.",
+          "place": {
+            "path": "app/customers/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/customers",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/customers/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/customers/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/customers/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/invoices/[id]/actions.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "actions.ts",
+      "parent": "js-folder:app/invoices/[id]",
+      "outputs": [],
+      "description": {
+        "summary": "Opens the payment page for an invoice.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Opens the payment page for an invoice.",
+          "place": {
+            "path": "app/invoices/[id]/actions.ts",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/invoices/[id]/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/invoices/[id]/actions.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/invoices/[id]/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/invoices/[id]",
+      "outputs": [],
+      "description": {
+        "summary": "One invoice, with the button to pay it.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One invoice, with the button to pay it.",
+          "place": {
+            "path": "app/invoices/[id]/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/invoices/[id]",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/invoices/[id]/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/invoices/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/invoices/[id]/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/layout.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "layout.tsx",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": {
+        "summary": "The frame of each page: the name of the workshop and the menu.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The frame of each page: the name of the workshop and the menu.",
+          "place": {
+            "path": "app/layout.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/layout.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/layout.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/login/actions.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "actions.ts",
+      "parent": "js-folder:app/login",
+      "outputs": [],
+      "description": {
+        "summary": "Checks the code of a mechanic and opens a session.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Checks the code of a mechanic and opens a session.",
+          "place": {
+            "path": "app/login/actions.ts",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/login/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/login/actions.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/login/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/login",
+      "outputs": [],
+      "description": {
+        "summary": "The login of a mechanic.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The login of a mechanic.",
+          "place": {
+            "path": "app/login/page.tsx",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "browser"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/login",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/login/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/login/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/login/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": {
+        "summary": "The repairs of today.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The repairs of today.",
+          "place": {
+            "path": "app/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/repairs/[id]/actions.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "actions.ts",
+      "parent": "js-folder:app/repairs/[id]",
+      "outputs": [],
+      "description": {
+        "summary": "Ends a repair, makes its invoice and tells the customer.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Ends a repair, makes its invoice and tells the customer.",
+          "place": {
+            "path": "app/repairs/[id]/actions.ts",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/repairs/[id]/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/repairs/[id]/actions.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/repairs/[id]/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/repairs/[id]",
+      "outputs": [],
+      "description": {
+        "summary": "One repair with its state.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One repair with its state.",
+          "place": {
+            "path": "app/repairs/[id]/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/repairs/[id]",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/repairs/[id]/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/repairs/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/repairs/[id]/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/repairs/new/actions.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "actions.ts",
+      "parent": "js-folder:app/repairs/new",
+      "outputs": [],
+      "description": {
+        "summary": "Starts a repair.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts a repair.",
+          "place": {
+            "path": "app/repairs/new/actions.ts",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/repairs/new/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/repairs/new/actions.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/repairs/new/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/repairs/new",
+      "outputs": [],
+      "description": {
+        "summary": "The form for a new repair.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The form for a new repair.",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/repairs/new",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/repairs/new/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/repairs/new/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/repairs/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/repairs",
+      "outputs": [],
+      "description": {
+        "summary": "All repairs that are not collected yet.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "All repairs that are not collected yet.",
+          "place": {
+            "path": "app/repairs/page.tsx",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/repairs",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/repairs/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/repairs/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/repairs/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:components/bike-search.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "bike-search.tsx",
+      "parent": "js-folder:components",
+      "outputs": [],
+      "description": {
+        "summary": "The list of the bikes with a search field.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The list of the bikes with a search field.",
+          "place": {
+            "path": "components/bike-search.tsx",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "browser"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/bike-search.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "components/bike-search.tsx"
+      ]
+    },
+    {
+      "name": "js-file:components/price.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "price.tsx",
+      "parent": "js-folder:components",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/price.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "components/price.tsx"
+      ]
+    },
+    {
+      "name": "js-file:components/repair-form.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "repair-form.tsx",
+      "parent": "js-folder:components",
+      "outputs": [],
+      "description": {
+        "summary": "The form of a repair: the bike and the work.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The form of a repair: the bike and the work.",
+          "place": {
+            "path": "components/repair-form.tsx",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "browser"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/repair-form.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "components/repair-form.tsx"
+      ]
+    },
+    {
+      "name": "js-file:components/repair-status.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "repair-status.tsx",
+      "parent": "js-folder:components",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/repair-status.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "components/repair-status.tsx"
+      ]
+    },
+    {
+      "name": "js-file:db/bikes.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "bikes.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": {
+        "summary": "The bikes with their repairs.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The bikes with their repairs.",
+          "place": {
+            "path": "db/bikes.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/bikes.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/bikes.ts"
+      ]
+    },
+    {
+      "name": "js-file:db/client.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "client.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": {
+        "summary": "The connection to the database.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The connection to the database.",
+          "place": {
+            "path": "db/client.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/client.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/client.ts"
+      ]
+    },
+    {
+      "name": "js-file:db/customers.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "customers.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": {
+        "summary": "The customers with their bikes.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The customers with their bikes.",
+          "place": {
+            "path": "db/customers.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/customers.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/customers.ts"
+      ]
+    },
+    {
+      "name": "js-file:db/invoices.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "invoices.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": {
+        "summary": "The invoices of the repairs.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The invoices of the repairs.",
+          "place": {
+            "path": "db/invoices.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/invoices.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/invoices.ts"
+      ]
+    },
+    {
+      "name": "js-file:db/repairs.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "repairs.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": {
+        "summary": "The repairs, from the start to the end.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The repairs, from the start to the end.",
+          "place": {
+            "path": "db/repairs.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/repairs.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/repairs.ts"
+      ]
+    },
+    {
+      "name": "js-file:db/schema.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "schema.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": {
+        "summary": "The tables of the workshop.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The tables of the workshop.",
+          "place": {
+            "path": "db/schema.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/schema.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/schema.ts"
+      ]
+    },
+    {
+      "name": "js-file:lib/mail.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "mail.ts",
+      "parent": "js-folder:lib",
+      "outputs": [],
+      "description": {
+        "summary": "The e-mail that says that a bike is ready.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The e-mail that says that a bike is ready.",
+          "place": {
+            "path": "lib/mail.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/mail.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/mail.ts"
+      ]
+    },
+    {
+      "name": "js-file:lib/payments.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "payments.ts",
+      "parent": "js-folder:lib",
+      "outputs": [],
+      "description": {
+        "summary": "The payment of an invoice with Stripe.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The payment of an invoice with Stripe.",
+          "place": {
+            "path": "lib/payments.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/payments.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/payments.ts"
+      ]
+    },
+    {
+      "name": "js-file:lib/session.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "session.ts",
+      "parent": "js-folder:lib",
+      "outputs": [],
+      "description": {
+        "summary": "The session of a mechanic.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The session of a mechanic.",
+          "place": {
+            "path": "lib/session.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/session.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lib/session.ts"
+      ]
+    },
+    {
+      "name": "js-file:proxy.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Proxy",
+      "label": "proxy.ts",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": {
+        "summary": "Sends a person with no session to the login page.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Sends a person with no session to the login page.",
+          "place": {
+            "path": "proxy.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "proxy.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "proxy.ts"
+      ]
+    },
+    {
+      "name": "js-folder:app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "12, 3 of them under /repairs"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/bikes/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/api",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/bikes/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/api/bikes",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "bikes",
+      "parent": "js-folder:app/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/bikes/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/api/payments",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "payments",
+      "parent": "js-folder:app/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/payments/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/bikes",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "bikes",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/bikes/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/bikes/[id]",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "[id]",
+      "parent": "js-folder:app/bikes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/bikes/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/customers",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "customers",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/customers/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/customers/[id]",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "[id]",
+      "parent": "js-folder:app/customers",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/customers/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/invoices",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "invoices",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/invoices/[id]/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/invoices/[id]",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "[id]",
+      "parent": "js-folder:app/invoices",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/invoices/[id]/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/login",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "login",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/login/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/repairs",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "repairs",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/repairs/[id]/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/repairs/[id]",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "[id]",
+      "parent": "js-folder:app/repairs",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/repairs/[id]/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/repairs/new",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "new",
+      "parent": "js-folder:app/repairs",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/repairs/new/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:components",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "components",
+      "stations": [
+        "page"
+      ],
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/bike-search.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:db",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "db",
+      "stations": [
+        "data"
+      ],
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/bikes.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:lib",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lib/mail.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:smtp",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "e-mail server",
+      "label": "SMTP",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "nodemailer ^7.0.0 in package.json"
+        },
+        {
+          "name": "variable",
+          "value": "SMTP_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe ^20.0.0 in package.json"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_SECRET_KEY"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_WEBHOOK_SECRET"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": 13
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "static-folder:public",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "public",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .svg"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "public/logo.svg",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "public/logo.svg"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "package.json",
+            "line": 10
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-app:.",
+      "to": "service:smtp",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "package.json",
+            "line": 9
+          },
+          "name": "nodemailer"
+        }
+      ]
+    },
+    {
+      "from": "js-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "package.json",
+            "line": 13
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/api/bikes/route.ts",
+      "to": "js-file:db/bikes.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/api/bikes/route.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/api/payments/route.ts",
+      "to": "js-file:db/invoices.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/api/payments/route.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/api/payments/route.ts",
+      "to": "js-file:lib/payments.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/api/payments/route.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/bikes/[id]/page.tsx",
+      "to": "js-file:components/repair-status.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/bikes/[id]/page.tsx",
+            "line": 2
+          },
+          "name": null
+        },
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/bikes/[id]/page.tsx",
+            "line": 2
+          },
+          "name": "components/repair-status.tsx"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/bikes/[id]/page.tsx",
+      "to": "js-file:db/bikes.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/bikes/[id]/page.tsx",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/bikes/page.tsx",
+      "to": "js-file:components/bike-search.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/bikes/page.tsx",
+            "line": 2
+          },
+          "name": null
+        },
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/bikes/page.tsx",
+            "line": 2
+          },
+          "name": "components/bike-search.tsx"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/bikes/page.tsx",
+      "to": "js-file:db/bikes.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/bikes/page.tsx",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/customers/[id]/page.tsx",
+      "to": "js-file:db/customers.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/customers/[id]/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/customers/page.tsx",
+      "to": "js-file:db/customers.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/customers/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/invoices/[id]/actions.ts",
+      "to": "js-file:db/invoices.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/invoices/[id]/actions.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/invoices/[id]/actions.ts",
+      "to": "js-file:lib/payments.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/invoices/[id]/actions.ts",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/invoices/[id]/page.tsx",
+      "to": "js-file:app/invoices/[id]/actions.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/invoices/[id]/page.tsx",
+            "line": 4
+          },
+          "name": null
+        },
+        {
+          "fact": "calls-action",
+          "place": {
+            "path": "app/invoices/[id]/page.tsx",
+            "line": 8
+          },
+          "name": "payInvoice"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/invoices/[id]/page.tsx",
+      "to": "js-file:components/price.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/invoices/[id]/page.tsx",
+            "line": 2
+          },
+          "name": null
+        },
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/invoices/[id]/page.tsx",
+            "line": 2
+          },
+          "name": "components/price.tsx"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/invoices/[id]/page.tsx",
+      "to": "js-file:db/invoices.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/invoices/[id]/page.tsx",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/login/actions.ts",
+      "to": "js-file:lib/session.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/login/actions.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/login/page.tsx",
+      "to": "js-file:app/login/actions.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/login/page.tsx",
+            "line": 5
+          },
+          "name": null
+        },
+        {
+          "fact": "calls-action",
+          "place": {
+            "path": "app/login/page.tsx",
+            "line": 5
+          },
+          "name": "login"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/page.tsx",
+      "to": "js-file:components/repair-status.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/page.tsx",
+            "line": 2
+          },
+          "name": null
+        },
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/page.tsx",
+            "line": 2
+          },
+          "name": "components/repair-status.tsx"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/page.tsx",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/page.tsx",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/[id]/actions.ts",
+      "to": "js-file:db/invoices.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/[id]/actions.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/[id]/actions.ts",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/[id]/actions.ts",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/[id]/actions.ts",
+      "to": "js-file:lib/mail.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/[id]/actions.ts",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/[id]/page.tsx",
+      "to": "js-file:app/repairs/[id]/actions.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/[id]/page.tsx",
+            "line": 4
+          },
+          "name": null
+        },
+        {
+          "fact": "calls-action",
+          "place": {
+            "path": "app/repairs/[id]/page.tsx",
+            "line": 8
+          },
+          "name": "finishRepair"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/[id]/page.tsx",
+      "to": "js-file:components/repair-status.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/[id]/page.tsx",
+            "line": 2
+          },
+          "name": null
+        },
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/repairs/[id]/page.tsx",
+            "line": 2
+          },
+          "name": "components/repair-status.tsx"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/[id]/page.tsx",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/[id]/page.tsx",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/new/actions.ts",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/new/actions.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/new/page.tsx",
+      "to": "js-file:app/repairs/new/actions.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/new/page.tsx",
+      "to": "js-file:components/repair-form.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 2
+          },
+          "name": null
+        },
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 2
+          },
+          "name": "components/repair-form.tsx"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/new/page.tsx",
+      "to": "js-file:db/bikes.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/page.tsx",
+      "to": "js-file:components/repair-status.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/page.tsx",
+            "line": 2
+          },
+          "name": null
+        },
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/repairs/page.tsx",
+            "line": 2
+          },
+          "name": "components/repair-status.tsx"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/page.tsx",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/page.tsx",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:components/bike-search.tsx",
+      "to": "js-file:app/api/bikes/route.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "calls-route",
+          "place": {
+            "path": "components/bike-search.tsx",
+            "line": 11
+          },
+          "name": "/api/bikes"
+        }
+      ]
+    },
+    {
+      "from": "js-file:components/repair-form.tsx",
+      "to": "js-file:app/repairs/new/actions.ts",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 7
+          },
+          "name": "startRepair"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/bikes.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/bikes.ts",
+            "line": 6
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/bikes.ts",
+      "to": "js-file:db/client.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/bikes.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/bikes.ts",
+      "to": "js-file:db/schema.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/bikes.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/client.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/client.ts",
+            "line": 2
+          },
+          "name": "drizzle-orm/postgres-js"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/client.ts",
+            "line": 3
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/client.ts",
+      "to": "js-file:db/schema.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/client.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/customers.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/customers.ts",
+            "line": 6
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/customers.ts",
+      "to": "js-file:db/client.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/customers.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/customers.ts",
+      "to": "js-file:db/schema.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/customers.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/invoices.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/invoices.ts",
+            "line": 7
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/invoices.ts",
+      "to": "js-file:db/client.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/invoices.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/invoices.ts",
+      "to": "js-file:db/schema.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/invoices.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/repairs.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/repairs.ts",
+            "line": 6
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/repairs.ts",
+      "to": "js-file:db/client.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/repairs.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/repairs.ts",
+      "to": "js-file:db/schema.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/repairs.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/schema.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/schema.ts",
+            "line": 2
+          },
+          "name": "drizzle-orm/pg-core"
+        }
+      ]
+    },
+    {
+      "from": "js-file:lib/mail.ts",
+      "to": "js-file:db/customers.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "lib/mail.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:lib/mail.ts",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "lib/mail.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:lib/mail.ts",
+      "to": "service:smtp",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "lib/mail.ts",
+            "line": 2
+          },
+          "name": "nodemailer"
+        }
+      ]
+    },
+    {
+      "from": "js-file:lib/payments.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "lib/payments.ts",
+            "line": 7
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:lib/payments.ts",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "lib/payments.ts",
+            "line": 2
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "js-file:lib/session.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "lib/session.ts",
+            "line": 8
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:lib/session.ts",
+      "to": "js-file:db/client.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "lib/session.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:lib/session.ts",
+      "to": "js-file:db/schema.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "lib/session.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:proxy.ts",
+      "to": "js-folder:app/bikes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "proxy.ts",
+            "line": 9
+          },
+          "name": "/bikes/:path*"
+        }
+      ]
+    },
+    {
+      "from": "js-file:proxy.ts",
+      "to": "js-folder:app/customers",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "proxy.ts",
+            "line": 9
+          },
+          "name": "/customers/:path*"
+        }
+      ]
+    },
+    {
+      "from": "js-file:proxy.ts",
+      "to": "js-folder:app/invoices",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "proxy.ts",
+            "line": 9
+          },
+          "name": "/invoices/:path*"
+        }
+      ]
+    },
+    {
+      "from": "js-file:proxy.ts",
+      "to": "js-folder:app/repairs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "proxy.ts",
+            "line": 9
+          },
+          "name": "/repairs/:path*"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

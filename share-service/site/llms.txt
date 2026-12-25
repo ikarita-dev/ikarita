@@ -36,8 +36,8 @@ to wait for a yes. This page is the reference of the commands.
 - The list "Parts": the folders and files of the repository in the order of
   GitHub, also the hidden ones, and why a folder is no part.
 - A box for each folder at the top of an app.
-- For Laravel, CakePHP, Rails, Rust with Axum, and Go with net/http, chi, Gin, Echo or
-  gorilla/mux: the first picture follows a request (the routes, the code that
+- For Laravel, CakePHP, Rails, Next.js, Rust with Axum, and Go with net/http, chi, Gin, Echo or
+  gorilla/mux: the first picture follows a request (the routes or the pages, the code that
   answers, the code that asks the database, the templates, the files for the
   browser, the database). Not yet for another framework.
 - For the same apps, but not yet for Rails: `Addresses to check`, the addresses that use a file.
@@ -110,6 +110,8 @@ Run each command in a folder of the git repository.
 ## More
 
 - [Set up {{NAME}} for a person](https://{{NAME}}.dev/setup.md): the steps for an agent
+- [An example map](https://{{NAME}}.dev/example): a bike workshop in Next.js; the
+  same app in Rails is at https://{{NAME}}.dev/example/rails
 - [The guide](https://{{NAME}}.dev/guide/): for a person, each step with its output
 - [Use it with your agent](https://{{NAME}}.dev/guide/use-it-with-your-agent): what to ask
 - [The source](https://github.com/{{NAME}}-dev/{{NAME}})

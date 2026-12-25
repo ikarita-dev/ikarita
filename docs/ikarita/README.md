@@ -37,7 +37,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
   - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
-  - [`crates/reader-js/src/lib.rs:141`](../../crates/reader-js/src/lib.rs#L141)
+  - [`crates/reader-js/src/lib.rs:145`](../../crates/reader-js/src/lib.rs#L145)
   - [`crates/reader-ruby/src/child.rs:122`](../../crates/reader-ruby/src/child.rs#L122)
   - [`crates/reader-ruby/src/child/files.rs:108`](../../crates/reader-ruby/src/child/files.rs#L108)
   - [`crates/reader-rust/src/child.rs:170`](../../crates/reader-rust/src/child.rs#L170)
@@ -68,7 +68,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`xtask/src/exceptions.rs:30`](../../xtask/src/exceptions.rs#L30)
   - [`xtask/src/files.rs:54`](../../xtask/src/files.rs#L54)
   - [`xtask/src/readme.rs:81`](../../xtask/src/readme.rs#L81)
-  - [`xtask/src/site.rs:89`](../../xtask/src/site.rs#L89)
+  - [`xtask/src/site.rs:94`](../../xtask/src/site.rs#L94)
   - [`xtask/src/view.rs:100`](../../xtask/src/view.rs#L100)
 - entry points of frameworks with no pattern
 - environment variables with a name that is not a fixed text
@@ -82,7 +82,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - variables and secrets of a Worker
   - [`share-service/wrangler.toml:60`](../../share-service/wrangler.toml#L60)
   - [`share-service/wrangler.toml:69`](../../share-service/wrangler.toml#L69)
@@ -95,7 +95,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 809 parts have no description.
+0 of 820 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

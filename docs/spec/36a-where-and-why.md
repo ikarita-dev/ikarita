@@ -4,7 +4,7 @@ title: "ikarita spec 36a — where and why the code changed"
 description: "The view Change of the local page lists the commits since the compared point with the reason that their messages give. A person selects one and sees only its places, the way of a request to them and the addresses to check. What the page says when there is no reason, the work that is not committed, the address, the data that never leaves the computer, the rule for agents, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:34:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
 ---
 
 An agent changed the code, and a person wants to understand it. The view
@@ -54,7 +54,9 @@ A click on a row, or Enter:
   addresses to check ([33c](/spec/33c-request-map-rust.md)). With at most 10
   addresses, the code that answers them is bright too. When this code is
   behind the row `+19 more`, the line goes to this row, and the row says
-  `changed inside` when a file of the change is there.
+  `changed inside` when a file of the change is there. A line can start at an
+  open folder that holds the code that answers, such as `app/` of a Next.js
+  app (D942).
 - **(D932)** A marked box that no bright line reaches says **`no line here`**.
   A reader looks for the way to each marked box, and must know that the map
   has none. A small box shows it when it has the room; its tooltip and the
@@ -75,7 +77,7 @@ A click on a row, or Enter:
 | Case | The words under "Addresses to check" |
 | --- | --- |
 | the map follows the App, and no address uses the change | `The map found no address that uses this change.` |
-| the map does not follow the App yet (Rails, Next.js, Django, Sinatra and each other website) | `The map does not know the addresses for this framework yet.` |
+| the map does not follow the App yet (Rails, Django, Sinatra and each other website) | `The map does not know the addresses for this framework yet.` |
 | only documents, tests, CI or files of the top folder | no such part |
 | a program or a library that answers no request | no such part |
 
@@ -156,8 +158,8 @@ its style for the subject.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/why.js` and `/why.css`, as the server sends them | 19 583 | 20 000 |
-| the style and the script of the local page | 211 267 | 211 500 |
+| `/why.js` and `/why.css`, as the server sends them | 19 781 | 20 000 |
+| the style and the script of the local page | 215 079 | 216 000 (D941) |
 
 **The time.** The page asks for the reasons while it draws, and never waits for
 them: with no answer, the first picture and its marks show, and the list
@@ -193,7 +195,8 @@ committed.
   change, the source, no reason, `no line here`, work that is not committed,
   the address, the keys, a message with HTML, a server that does not answer
   yet, and what leaves the computer. `why-check.spec.js`: each case of D938,
-  also with two Apps in one repository, and the numbers of D939.
+  also with two Apps in one repository, the numbers of D939, and a change in a
+  Next.js app (D942).
 
 # Out of scope
 

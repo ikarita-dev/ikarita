@@ -257,7 +257,8 @@ fn check_uses(
     let named = matches!(
         fact.fact,
         FactKind::Consumes | FactKind::Runs | FactKind::Constant | FactKind::ClassName
-    ) || fact.fact.is_of_request();
+    ) || fact.fact.is_call()
+        || fact.fact.is_of_request();
     let name = fact.name.as_ref().is_some_and(|name| !name.is_empty());
     if core || name != named || (!named && fact.name.is_some()) {
         return Err(defect(

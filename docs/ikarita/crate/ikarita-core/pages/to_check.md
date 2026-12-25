@@ -18,7 +18,7 @@ The description file:
 
 > Writes in the committed map which addresses to check after a change of a file: a template, a controller, a model, or each file of a Go package. A list with more than 16 addresses is one sentence, so a new route does not change many pages.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit bd2454f.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit bd2454f. The code changed after this text.
 
 The doc comment:
 

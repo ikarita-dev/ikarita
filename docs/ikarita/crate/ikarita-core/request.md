@@ -25,17 +25,18 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 14 relations of parts inside · [`crates/core/src/request.rs:28`](../../../../crates/core/src/request.rs#L28)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 15 relations of parts inside · [`crates/core/src/request.rs:29`](../../../../crates/core/src/request.rs#L29)
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/level.rs:15`](../../../../crates/core/src/request/level.rs#L15)
 - [module `ikarita-core::change`](change.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/changed.rs:8`](../../../../crates/core/src/request/changed.rs#L8)
 - [module `ikarita-core::flow`](flow.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
-- [module `ikarita-core::levels`](levels.md) · approximate · 10 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)
+- [module `ikarita-core::levels`](levels.md) · approximate · 11 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)
 - [module `ikarita-core::merge`](merge.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/join.rs:11`](../../../../crates/core/src/request/join.rs#L11)
 - [module `ikarita-core::places`](places.md) · approximate · 5 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
 - [module `ikarita-core::run`](run.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/data.rs:14`](../../../../crates/core/src/request/data.rs#L14)
+- [module `ikarita-core::served`](served.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/data.rs:15`](../../../../crates/core/src/request/data.rs#L15)
 - [module `ikarita-core::tree`](tree.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:11`](../../../../crates/core/src/request/deeper.rs#L11)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
@@ -55,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 17 parts inside, 9 related parts outside and 66 relations.
+This part has 18 parts inside, 10 related parts outside and 74 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -71,21 +72,25 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-core::request::data`](request/data.md) · The tables of the models and the words outside an App in the picture of a request (33f): the names on the box of the models, their number on the database, and what the App does with each service. · uses 7, used by 3
-- [module `ikarita-core::request::level`](request/level.md) · The level of an App with a request (33b, "The core"): the boxes of the open folders in place of the parts directly in the App, and the lines between them. · uses 10, used by 1
+- [module `ikarita-core::request::data`](request/data.md) · The tables of the models and the words outside an App in the picture of a request (33f): the names on the box of the models, their number on the database, and what the App does with each service. · uses 8, used by 3
 
 ### Row 3
 
+- [module `ikarita-core::request::folders`](request/folders.md) · The frame of a folder that is its own routes: each folder and file in it as in the tree, with the URL that it answers beside its name. · uses 5, used by 2
+- [module `ikarita-core::request::level`](request/level.md) · The level of an App with a request (33b, "The core"): the boxes of the open folders in place of the parts directly in the App, and the lines between them. · uses 11, used by 1
+
+### Row 4
+
 - [module `ikarita-core::request::drawing`](request/drawing.md) · One picture of a request in the work: the boxes with their places, the routes of the lines around them, and the places of the words. · uses 7, used by 1
-- [module `ikarita-core::request::items`](request/items.md) · The frames and the boxes of the picture of an App (33a, "Which folders are open"): the folder of each station is open, and each part stays in its folder. · uses 5, used by 1
+- [module `ikarita-core::request::items`](request/items.md) · The frames and the boxes of the picture of an App (33a, "Which folders are open"): the folder of each station is open, and each part stays in its folder. · uses 6, used by 2
 - [module `ikarita-core::request::layout`](request/layout.md) · The places of the frames and the boxes of an App (33b, "The core"): the columns from the way in to the pages, the rows of each column, and what is inside each frame. · uses 4, used by 3
 - [module `ikarita-core::request::outside`](request/outside.md) · The boxes outside the App in the picture of a request: the databases, the services, the jobs and the other Apps, below the frame of the App (33a, "The order"). · uses 4, used by 2
 - [module `ikarita-core::request::router`](request/router.md) · The route of each line of the picture of a request (33b, "The lines"): on the grid, from the side of one box to the side of another, never through a box, a head or a row. · uses 1, used by 1
 - [module `ikarita-core::request::words`](request/words.md) · The place of the word of each line (33b, "The lines"): beside its line, on no box, no other line and no other word. · uses 1, used by 1
 
-### Row 4
+### Row 5
 
-- [module `ikarita-core::request::changed`](request/changed.md) · Shows a changed folder or file in the view Change when its frame is too full: it takes the place of one with no change, so a person sees each change and no other box moves. · uses 2, used by 2
+- [module `ikarita-core::request::changed`](request/changed.md) · Shows a changed folder or file in the view Change when its frame is too full: it takes the place of one with no change, so a person sees each change and no other box moves. · uses 2, used by 3
 - [module `ikarita-core::request::lines`](request/lines.md) · The lines of the picture of a request: each relation shows between the two boxes that hold its ends, and the look of each line (33a, "The words on the lines"). · uses 3, used by 1
-- [module `ikarita-core::request::numbers`](request/numbers.md) · The numbers on the boxes of a request (33a, "The three sizes of an item"): each one comes from the map data. · uses 2, used by 2
+- [module `ikarita-core::request::numbers`](request/numbers.md) · The numbers on the boxes of a request (33a, "The three sizes of an item"): each one comes from the map data. · uses 2, used by 3
 - [module `ikarita-core::request::shapes`](request/shapes.md) · The shapes of the picture of a request in whole numbers: a grid of 12 points, so that the same map gives the same picture on each computer. · uses 0, used by 6

@@ -12,7 +12,7 @@ mod quiet;
 mod sizes;
 
 pub(super) use sizes::has_two_columns;
-use sizes::{len, need, rows, split};
+use sizes::{beside, is_way, len, need, rows, split};
 
 /// A large box: the kind word, the name, the facts and the button.
 pub(super) const LARGE_HEIGHT: i32 = 96;
@@ -27,6 +27,8 @@ pub(super) const HEAD: i32 = 48;
 const PAD: i32 = 24;
 /// The space between two columns: a line with its word passes there.
 const COLUMN_GAP: i32 = 60;
+/// The same beside a folder that is its own routes: `requests` comes back.
+const WIDE_GAP: i32 = 120;
 /// The same between the two columns inside a frame.
 const INNER_GAP: i32 = 72;
 /// The space between two large items of a column.
@@ -81,14 +83,24 @@ impl<'a> Layout<'a> {
     pub(super) fn new(app: &'a StableName, items: &'a [Item], more: More, x: i32, y: i32) -> Self {
         let mut layout = Layout::default();
         let mut columns: [Vec<&Item>; 3] = Default::default();
+        let has_whole = items.iter().any(|item| item.whole);
         for item in items.iter().filter(|item| item.is_big()) {
-            let column = match item.stations.first() {
-                Some(Station::Answer | Station::Data) => 1,
-                Some(Station::Page | Station::Browser) => 2,
-                _ => 0,
+            let column = if has_whole {
+                match (item.whole, is_way(item)) {
+                    (true, _) => 1,
+                    (_, true) => 0,
+                    _ => 2,
+                }
+            } else {
+                match item.stations.first() {
+                    Some(Station::Answer | Station::Data) => 1,
+                    Some(Station::Page | Station::Browser) => 2,
+                    _ => 0,
+                }
             };
             columns[column].push(item);
         }
+        let gap = if has_whole { WIDE_GAP } else { COLUMN_GAP };
         let top = y + HEAD;
         let mut left = x + PAD;
         let mut bottom = top;
@@ -96,7 +108,11 @@ impl<'a> Layout<'a> {
             if column.is_empty() {
                 continue;
             }
-            column.sort_by_key(|item| item.stations.first().copied());
+            if has_whole {
+                column.sort_by_key(|item| beside(item));
+            } else {
+                column.sort_by_key(|item| item.stations.first().copied());
+            }
             let width = column.iter().map(|item| need(item)).max().unwrap_or(0);
             let mut next = top;
             let first = (layout.boxes.len(), layout.rows.len());
@@ -111,7 +127,7 @@ impl<'a> Layout<'a> {
             }
             bottom = bottom.max(next - GAP);
             layout.below.push((left, next, width));
-            left += width + COLUMN_GAP;
+            left += width + gap;
         }
         for placed in &layout.boxes {
             bottom = bottom.max(on_grid(placed.rect.bottom()));
@@ -122,7 +138,7 @@ impl<'a> Layout<'a> {
         layout.frame = Rect {
             x,
             y,
-            width: left - COLUMN_GAP + APP_RIGHT - x,
+            width: left - gap + APP_RIGHT - x,
             height: bottom + APP_BOTTOM - y,
         };
         layout
@@ -251,13 +267,13 @@ impl<'a> Layout<'a> {
                 item,
                 rect: Rect {
                     x: if column == 0 {
-                        x
+                        x + item.indent()
                     } else {
                         // The last column ends at the lane at the right.
                         x + room - width
                     },
                     y: y + row * SMALL_STEP + GRID - SMALL_HEIGHT / 2,
-                    width,
+                    width: width - item.indent(),
                     height: SMALL_HEIGHT,
                 },
             });

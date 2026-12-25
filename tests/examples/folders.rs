@@ -185,7 +185,7 @@ fn the_first_pictures_of_the_examples_of_20a() {
         14
     );
     assert_eq!(first_picture(&maps["committed-map-names"]).0.len(), 8);
-    for same in ["places-wide-rank", "js-workspace", "rust-one-crate"] {
+    for same in ["places-wide-rank", "js-one-package", "rust-one-crate"] {
         let today = levels(&maps[same], None);
         assert_eq!(page_levels(&maps[same], None), today, "{same}");
     }

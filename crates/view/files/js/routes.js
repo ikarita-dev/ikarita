@@ -67,7 +67,8 @@ function routeFinder(text) {
 function routeGroups(routes, ways) {
   const rows = new Map();
   for (const { owner, item: { label, page = '—' }, sure, number } of routes) {
-    const [method, path] = label.split(/ (.*)/s);
+    // The label of a page is only its address.
+    const [method, path] = label.includes(' ') ? label.split(/ (.*)/s) : ['ANY', label];
     const code = ways.code.get(number);
     const key = [owner.name, path, page, code?.path, code?.name].join('\n');
     const row = rows.get(key) || { owner, path, page, methods: '', number: ways.routes.has(number) ? number : null };
@@ -134,7 +135,7 @@ function findSection(name, title, hint, rowsOf, cls) {
 function routesSection(part, world) {
   if (!hasFact(part, 'urls')) return null;
   const app = nearestApp(part, world.parts);
-  const rows = routeGroups(world.reach.routes.filter(({ owner }) => nearestApp(owner, world.parts) === app), world.ways);
+  const rows = routeGroups(world.reach.routes.filter(({ owner, left }) => !left && nearestApp(owner, world.parts) === app), world.ways);
   const hint = element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
   return findSection('routes', 'All routes', hint, (finds) => {
     const found = rows.filter((row) => finds(row.path));

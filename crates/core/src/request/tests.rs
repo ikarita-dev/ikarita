@@ -13,6 +13,7 @@ use super::Look;
 mod alone;
 mod changed;
 mod maps;
+mod next;
 mod rails;
 mod tops;
 mod words;

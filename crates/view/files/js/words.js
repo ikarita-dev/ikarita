@@ -64,6 +64,7 @@ const FACT_WORDS = {
   'shown-at': 'shown at (approximate)',
   'served-at': 'served at',
   urls: 'URLs',
+  'runs-in': 'runs in',
 };
 
 // What the code does not prove, for each role that is not code (21d,
@@ -154,7 +155,7 @@ function foundWords(line, direct, reads = []) {
     // These name their item (19d: "serves `web/dist`"; 21d: "runs
     // `scheduled`"; 22d: "address `api.nasa.gov`"); an association
     // only its call, on one line (D444).
-    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', constant: 'constant', 'class-name': 'class', 'reads-folder': 'reads', 'includes-template': 'includes', 'loads-script': 'loads', 'uses-setting': 'uses a setting of', 'sends-mail': 'sends the e-mail' }[item.fact];
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls', 'calls-route': 'calls', 'calls-action': 'calls', constant: 'constant', 'class-name': 'class', 'reads-folder': 'reads', 'includes-template': 'includes', 'loads-script': 'loads', 'uses-setting': 'uses a setting of', 'sends-mail': 'sends the e-mail' }[item.fact];
     const word = named
       ? (item.name === null ? named : item.fact === 'constant' && item.name.includes(' ')
         ? `\`${item.name.replace(' ', '\u00a0')}\`` : `${named} \`${item.name}\``)

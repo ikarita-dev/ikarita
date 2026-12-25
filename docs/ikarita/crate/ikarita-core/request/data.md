@@ -29,18 +29,19 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:13`](../../../../../crates/core/src/request/data.rs#L13)
 - [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:11`](../../../../../crates/core/src/request/data.rs#L11)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/data.rs:10`](../../../../../crates/core/src/request/data.rs#L10)
-- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:144`](../../../../../crates/core/src/request/data.rs#L144)
+- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:154`](../../../../../crates/core/src/request/data.rs#L154)
 - [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/request/data.rs:14`](../../../../../crates/core/src/request/data.rs#L14)
+- [module `ikarita-core::served`](../served.md) · approximate · `use` line · [`crates/core/src/request/data.rs:15`](../../../../../crates/core/src/request/data.rs#L15)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line · [`crates/core/src/request/alone.rs:9`](../../../../../crates/core/src/request/alone.rs#L9)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:14`](../../../../../crates/core/src/request/level.rs#L14)
-- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:186`](../../../../../crates/core/src/request/numbers.rs#L186)
+- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:218`](../../../../../crates/core/src/request/numbers.rs#L218)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

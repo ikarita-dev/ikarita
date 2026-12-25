@@ -51,4 +51,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `legacy/pages`](legacy/pages.md) · No description yet. · uses 0, used by 0
+- [folder `legacy/pages`](legacy/pages.md) · Folder. · uses 0, used by 0

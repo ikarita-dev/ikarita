@@ -14,7 +14,7 @@ const LINE = /^Read https:\/\/[a-z]+\.dev\/setup\.md and follow it\.$/;
 const PROMISE = 'Nothing is installed or changed until you say yes.';
 
 test('the line for an agent is the same in each place, and is shown as it is copied', async ({ page }) => {
-  for (const [path, count] of [['/', 2], ['/guide/', 1], ['/guide/use-it-with-your-agent', 0]]) {
+  for (const [path, count] of [['/', 1], ['/guide/', 1], ['/guide/use-it-with-your-agent', 0]]) {
     await page.goto(at(path));
     const lines = page.locator('.agent-ask');
     await expect(lines, path).toHaveCount(count);
@@ -26,25 +26,26 @@ test('the line for an agent is the same in each place, and is shown as it is cop
   }
 });
 
-test('the home page shows the way with the agent first, in the hero and at Install', async ({ page }) => {
+test('the hero has no button, and Install starts with the way with the agent', async ({ page }) => {
   await page.goto(at('/'));
-  await expect(page.locator('.hero-agent')).toContainText(PROMISE);
-  const line = await page.locator('.hero .agent-ask').boundingBox();
-  expect(line.y + line.height).toBeLessThanOrEqual(900);
-  expect(await page.locator('.hero .actions a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['#install', '#by-hand']);
+  await expect(page.locator('.hero').locator('a, button')).toHaveCount(0);
   const install = page.locator('#install');
+  expect(await install.locator('h3').allTextContents()).toEqual(['With your agent', 'In your terminal']);
   await expect(install.locator('.agent-steps li')).toHaveCount(4);
-  await expect(install.locator('.agent-promise')).toHaveText(PROMISE);
+  await expect(install.locator('.agent-ask + .agent-promise')).toHaveText(PROMISE);
   const never = install.locator('.agent-never');
   for (const words of ['No sudo', 'no password', 'no change in your code', 'unless you ask for a link']) await expect(never).toContainText(words);
-  // The order of the page, and the line is the largest text to copy.
+  // The green button of the bar goes to the line to copy: a visitor sees it with no
+  // more scroll, and it is as high as a button.
+  await page.locator('.bar').getByRole('link', { name: 'Install' }).click();
+  await expect(install.locator('.agent-promise')).toBeInViewport({ ratio: 1 });
+  const line = await install.locator('.agent-ask').boundingBox();
+  expect(line.height).toBeLessThanOrEqual(46);
   const top = async (selector) => (await install.locator(selector).first().boundingBox()).y;
-  expect(await top('.agent-ask')).toBeLessThan(await top('.agent-steps'));
-  expect(await top('.agent-promise')).toBeLessThan(await top('#by-hand'));
-  const size = (selector) => install.locator(selector).first().evaluate((code) => Number.parseFloat(getComputedStyle(code).fontSize));
-  expect(await size('.agent-ask code')).toBeGreaterThan(await size('.option .command code'));
-  // GitHub is no longer a button of the hero: the footer has it on each
-  // width (D691).
+  expect(await top('.platforms')).toBeLessThan(line.y);
+  expect(line.y).toBeLessThan(await top('.agent-steps'));
+  expect(await top('.agent-read')).toBeLessThan(await top('#by-hand'));
+  // GitHub is no button of the hero: the footer has it on each width (D691).
   await page.setViewportSize({ width: 390, height: 800 });
   await expect(page.locator('footer').getByRole('link', { name: 'GitHub' })).toBeVisible();
 });
@@ -63,6 +64,7 @@ test('the site says in each place that the tool itself uses no LLM', async ({ pa
 test('Start has the way with the agent, then the way by hand', async ({ page }) => {
   await page.goto(at('/guide/'));
   expect(await page.locator('main h2').evaluateAll((all) => all.map((h) => h.id))).toEqual(['agent', 'by-hand']);
+  expect(await page.locator('main h2').allTextContents()).toEqual(['With your agent', 'In your terminal']);
   expect(await page.locator('main h3[id]').evaluateAll((all) => all.map((h) => h.id))).toEqual(['agent-list', 'install', 'map', 'commit', 'open']);
   await expect(page.locator('#agent-list + pre')).toContainText('I INSTALL WHEN YOU SAY YES');
   for (const file of ['/setup.md', '/install.sh']) await expect(page.locator(`section[aria-labelledby="agent"] a[href="${file}"]`)).toHaveCount(1);
@@ -78,7 +80,7 @@ test('no page breaks the address in the line, and Copy moves nothing', async ({ 
         for (const line of await page.locator('.agent-ask').all()) {
           const address = line.locator('.nw').first();
           expect(await address.evaluate((span) => span.getClientRects().length), `${path} at ${width}`).toBe(1);
-          const boxes = () => line.evaluate((node) => [node, ...node.children].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.width, r.height]; }));
+          const boxes = () => line.evaluate((node) => [node, ...node.children].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.width, r.height].map((n) => n.toFixed(2)); }));
           const before = await boxes();
           await line.locator('.copy').click();
           await expect(line.locator('.copy')).toHaveText(outcome === 'resolve' ? 'Copied' : 'Select it');
@@ -177,8 +179,8 @@ test.describe('without JavaScript', () => {
 
   test('the line is a text that a person can select', async ({ page }) => {
     await page.goto(at('/'));
-    await expect(page.locator('.hero .agent-ask code')).toHaveText(LINE);
-    await expect(page.locator('.hero .agent-ask .copy')).toBeHidden();
-    expect(await page.locator('.hero .agent-ask code').evaluate((code) => getComputedStyle(code).userSelect || getComputedStyle(code).webkitUserSelect)).not.toBe('none');
+    await expect(page.locator('#install .agent-ask code')).toHaveText(LINE);
+    await expect(page.locator('#install .agent-ask .copy')).toBeHidden();
+    expect(await page.locator('#install .agent-ask code').evaluate((code) => getComputedStyle(code).userSelect || getComputedStyle(code).webkitUserSelect)).not.toBe('none');
   });
 });

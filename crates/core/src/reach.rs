@@ -110,13 +110,19 @@ struct Seen {
     last: Vec<usize>,
 }
 
-/// The routes of a map, in the order of their numbers.
+/// The routes of a map, in the order of their numbers: the entry points
+/// `rest` of each part, then the pages of each part.
 pub(crate) fn routes(map: &Map) -> impl Iterator<Item = (&StableName, &str)> {
-    map.parts.iter().flat_map(|part| {
+    let pages = map.parts.iter().flat_map(|part| {
+        let own = part.pages.iter();
+        own.map(|page| (&part.name, page.label.as_str()))
+    });
+    let rest = map.parts.iter().flat_map(|part| {
         let own = part.entry_points.iter();
         own.filter(|entry| entry.interface == Interface::Rest)
             .map(|entry| (&part.name, entry.label.as_str()))
-    })
+    });
+    rest.chain(pages)
 }
 
 /// Follows each route of the map to the files that it reaches.

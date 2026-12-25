@@ -12,6 +12,8 @@
 // - `clinic`: an app whose root file only joins the routers; one address uses
 //   8 tables of two folders and perhaps a service.
 // - `plants`: an app that writes its queries with Diesel, with no text of SQL.
+// - `twoShops`: the clinic with two Next.js apps that use one library. A page
+//   of the first one is MDX, and the map does not follow it.
 // - `stock`: the Go module with an app for each of the five libraries.
 // - `stored`: the same module after a change of one file of a package; the
 //   map has another file of it as the place of the package.
@@ -86,6 +88,20 @@ async fn list() -> String {
 `,
 };
 
+const SHOP = (name, routes) => ({
+  [`${name}/package.json`]: `{ "name": "${name}", "dependencies": { "next": "^15.0.0", "@shop/ui": "*" } }\n`,
+  ...Object.fromEntries(routes.map((route) => [`${name}/app/${route}/page.tsx`, 'import { Price } from "@shop/ui";\n\nexport default function Page() { return <Price />; }\n'])),
+});
+const TWO_SHOPS = {
+  ...Object.fromEntries(Object.entries(CLINIC).map(([file, text]) => [`clinic/${file}`, text])),
+  'package.json': '{ "name": "shops", "private": true, "workspaces": ["shop", "office", "ui"] }\n',
+  'ui/package.json': '{ "name": "@shop/ui", "main": "price.tsx" }\n',
+  'ui/price.tsx': 'export function Price() { return null; }\n',
+  ...SHOP('shop', ['bikes', 'cart']),
+  'shop/app/help/page.mdx': '# Help\n',
+  ...SHOP('office', ['staff', 'pay']),
+};
+
 function rustPages(scratch, out) {
   const desk = ScratchRepo.ofExample(scratch, 'desk', 'rust-request-library', 'desk');
   write(desk.root, Object.fromEntries(NOTES.map((name) => [`src/${name}.rs`, `//! The words of ${name}.\n\npub const TEXT: &str = "${name}";\n`])));
@@ -112,7 +128,7 @@ function rustPages(scratch, out) {
   check.commitAll();
   const board = ScratchRepo.ofExample(scratch, 'board', 'rust-request-embedded', 'board');
   const stock = ScratchRepo.ofExample(scratch, 'stock', 'go-request-workshop', 'stock');
-  const small = Object.entries({ clinic: CLINIC, plants: PLANTS }).map(([name, files]) => {
+  const small = Object.entries({ clinic: CLINIC, plants: PLANTS, twoShops: TWO_SHOPS }).map(([name, files]) => {
     const repo = new ScratchRepo(scratch, name);
     write(repo.root, files);
     repo.commitAll();

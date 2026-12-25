@@ -34,6 +34,41 @@ pub(crate) fn providers(text: &str) -> Vec<String> {
     list
 }
 
+/// One model of a schema, and its table: the one of `@@map`, else the name.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Model {
+    pub name: String,
+    pub table: String,
+    pub line: u32,
+}
+
+/// The models of a schema, in the order of the file.
+pub(crate) fn models(text: &str) -> Vec<Model> {
+    let mut list: Vec<Model> = Vec::new();
+    let mut inside = false;
+    for (line, number) in text.lines().zip(1..) {
+        let line = line.trim();
+        if let Some(rest) = line.strip_prefix("model ").filter(|_| !inside) {
+            let name = rest.trim_end_matches('{').trim().to_owned();
+            inside = true;
+            list.push(Model {
+                table: name.clone(),
+                name,
+                line: number,
+            });
+        } else if line.starts_with('}') {
+            inside = false;
+        } else if inside
+            && let Some(rest) = line.strip_prefix("@@map(")
+            && let Some(value) = rest.split('"').nth(1)
+            && let Some(last) = list.last_mut()
+        {
+            value.clone_into(&mut last.table);
+        }
+    }
+    list
+}
+
 /// The Prisma schemas of an App: `prisma/schema.prisma`, `schema.prisma`
 /// and `prisma/schema/*.prisma` under its folder, in byte order.
 pub(crate) fn schemas<'a>(

@@ -38,6 +38,9 @@ pub(crate) struct PathCall {
 /// The method names of a call such as `axios.post` (22c, D482).
 const METHODS: [&str; 6] = ["get", "post", "put", "patch", "delete", "head"];
 
+/// The hook of SWR, whose first argument is the path that it asks.
+const SWR: &str = "useSWR";
+
 /// The method of a request call with a path (22c, D482): the name of the
 /// call (`axios.post`), else the literal `method` of its options, else
 /// `GET` when it has no options or options with no `method`. `None` for
@@ -45,6 +48,13 @@ const METHODS: [&str; 6] = ["get", "post", "put", "patch", "delete", "head"];
 fn method_of(name: Option<&str>, arguments: Node<'_>, source: &str) -> Option<String> {
     if let Some(name) = name.filter(|name| METHODS.contains(name)) {
         return Some(name.to_ascii_uppercase());
+    }
+    if name == Some("del") {
+        return Some("DELETE".to_owned());
+    }
+    // The second argument is the function that asks.
+    if name.is_some_and(|name| name.starts_with(SWR)) {
+        return (name == Some(SWR)).then(|| "GET".to_owned());
     }
     let mut cursor = arguments.walk();
     let Some(options) = arguments.named_children(&mut cursor).nth(1) else {
@@ -82,9 +92,9 @@ fn method_of(name: Option<&str>, arguments: Node<'_>, source: &str) -> Option<St
 pub(crate) const NAMES: usize = 4;
 
 /// The names of a request call (22a, "A request call").
-const REQUEST: [&str; 13] = [
+const REQUEST: [&str; 14] = [
     "fetch", "$fetch", "ofetch", "axios", "ky", "got", "request", "get", "post", "put", "patch",
-    "delete", "head",
+    "delete", "del", "head",
 ];
 
 /// The kinds of a node that is a function: a scope of bindings.
@@ -124,6 +134,7 @@ pub(crate) struct Collector<'t> {
 /// True for a name of a request call.
 fn is_request_name(name: &str) -> bool {
     REQUEST.contains(&name)
+        || name.starts_with(SWR)
         || name
             .strip_prefix("fetch")
             .is_some_and(|rest| rest.starts_with(|c: char| c.is_ascii_uppercase()))
@@ -280,6 +291,7 @@ impl<'t> Collector<'t> {
     /// The addresses, the path calls and the first string whose host is
     /// not a fixed text, into the facts of the file.
     pub(crate) fn finish(self, source: &'t str, file: &mut JsFile) {
+        self.routes(source, file);
         let (heads, paths) = self.requests(source);
         let mut reached: HashSet<usize> = HashSet::new();
         for (head, line) in heads {
@@ -329,6 +341,9 @@ impl<'t> Collector<'t> {
 }
 
 mod head;
+mod route;
+
+pub(crate) use route::{Passes, RouteCall, is_whole};
 
 #[cfg(test)]
 mod tests;

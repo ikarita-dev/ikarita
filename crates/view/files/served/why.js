@@ -120,6 +120,9 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
   const isAt = (box, y) => box.y <= y && y <= box.end;
   const startsAt = (box, [x, y]) => Math.abs(box.x - x) < 4 && isAt(box, y);
   const endsAt = (box, [x, y]) => Math.abs(box.right - x) < 4 && isAt(box, y);
+  // The open folders that hold one of these files: a line can start at one.
+  const framesOf = (paths) => [...svg.querySelectorAll('.open-folder')].map(({ dataset }) => world.parts.get(dataset.part))
+    .filter((part) => part && paths.some(holdsPath(part, world)));
   const tipOf = (head) => head.getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number);
 
   // The marked boxes of the picture of a request that no bright line
@@ -135,7 +138,8 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     const tips = [...svg.querySelectorAll('.why-way > .head, .head.why-near')].map(tipOf);
     alone = places.filter(({ box, part, quiet }) => {
       const at = placeOf(box);
-      return !quiet && follows(nearestApp(part, world.parts)) && !names.has(part.name) && !tips.some((tip) => startsAt(at, tip)) && !ends.some((end) => endsAt(at, end));
+      const inside = framesOf([part.code.path]).some(({ name }) => names.has(name));
+      return !quiet && !inside && follows(nearestApp(part, world.parts)) && !names.has(part.name) && !tips.some((tip) => startsAt(at, tip)) && !ends.some((end) => endsAt(at, end));
     });
     for (const { box } of alone) {
       box.querySelector('title').textContent += `: ${NO_LINE}`;
@@ -151,10 +155,9 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
   // The boxes with the code that answers the addresses of these files.
   function answersOf(reach, holds) {
     const numbers = [...routeNumbers(null, { ...world, reach }, true, holds).keys()];
-    const paths = numbers.map((number) => world.ways.code.get(number)?.path).filter(Boolean);
-    // For Go, the map knows only the part that has the address.
-    const owners = new Set(numbers.filter((number) => !world.ways.code.has(number)).map((number) => reach.routes[number].owner));
-    return { numbers, paths, boxes: boxes.filter((place) => paths.some(place.holds) || owners.has(place.part)) };
+    // Without the code of an address, the map knows the part that has it.
+    const paths = numbers.map((number) => (world.ways.code.get(number) || reach.routes[number].owner.code).path);
+    return { numbers, paths, boxes: boxes.filter((place) => paths.some(place.holds)) };
   }
 
   // From the request through the routes to the places of the commit that an
@@ -192,7 +195,7 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
         }
       }
     }
-    const names = new Set([...way].map(({ part }) => part.name));
+    const names = new Set([...way].map(({ part }) => part).concat(framesOf(all.paths)).map(({ name }) => name));
     const templates = (name) => world.parts.get(name)?.word === 'templates' && reached.some(holdsPath(world.parts.get(name), world));
     for (const line of svg.querySelectorAll('.line:not(.quiet-line), .line-word[data-to]')) {
       const { from, to } = line.dataset;

@@ -51,5 +51,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `apps/menu/app`](apps-menu/app.md) · No description yet. · uses 0, used by 0
+- [folder `apps/menu/app`](apps-menu/app.md) · Folder. · uses 0, used by 0
 - [static folder `apps/menu/public`](apps-menu/public.md) · Static folder: files `1 .svg`. · uses 0, used by 0

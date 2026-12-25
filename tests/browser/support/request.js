@@ -10,6 +10,7 @@
 // - `workshop` and `theatre`: the CakePHP and the Laravel app whose addresses
 //   a person can follow (35a); the ways are compared by hand.
 // - `bikes`: the Rails app of a bike workshop (33f).
+// - `cycles`: the same workshop in Next.js (33g), with its committed map.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
 const fs = require('node:fs');
@@ -67,10 +68,18 @@ function requestPages(scratch, out) {
   crowded.run(['open', '--out', pages.crowded, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
-  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop']]) {
+  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop']]) {
     pages[name] = out(scratch, `${name}.html`);
     ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
   }
+  // The payments change after the first commit: a file that the folder of
+  // another route comes before, and the page that uses it.
+  const paid = ScratchRepo.ofExample(scratch, 'paid', 'js-next-workshop', 'paid');
+  for (const file of ['lib/payments.ts', 'app/api/payments/route.ts']) fs.appendFileSync(path.join(paid.root, file), '\n// A change.\n');
+  write(paid.root, Object.fromEntries(['parts', 'tools', 'staff', 'days'].flatMap((name) => ['a', 'b', 'c', 'd', 'e'].map((page) => [`app/stock/${name}/${page}/page.tsx`, 'import { Price } from "@/components/price";\nexport default function Page() { return <Price cents={1} />; }\n']))));
+  paid.commitAll();
+  pages.paid = out(scratch, 'paid.html');
+  paid.run(['open', '--out', pages.paid, '--since', 'HEAD~1']);
   return pages;
 }
 

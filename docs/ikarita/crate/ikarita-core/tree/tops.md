@@ -24,7 +24,9 @@ None.
 
 ## Uses
 
-None.
+- [module `ikarita-core::tree::words`](words.md) · approximate · `use` line · [`crates/core/src/tree/tops.rs:5`](../../../../../crates/core/src/tree/tops.rs#L5)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -32,4 +34,10 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  crate__ikarita_core__tree__tops["module tops"]:::this
+  crate__ikarita_core__tree__words["module words"]
+  crate__ikarita_core__tree__tops -.-> crate__ikarita_core__tree__words
+  classDef this stroke-width:3px
+```
