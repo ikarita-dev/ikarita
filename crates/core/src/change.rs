@@ -15,6 +15,7 @@ use crate::build::CoreMap;
 use crate::flow::{Flow, with_flows};
 use crate::levels::{Folders, Level, folders, levels_with};
 use crate::request::Changed;
+use crate::request::with_data;
 
 pub use folders::FolderChange;
 
@@ -196,7 +197,11 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
         changed.as_ref(),
         &now.flows,
     );
-    with_flows(levels, now, before, changed.as_ref())
+    with_data(
+        with_flows(levels, now, before, changed.as_ref()),
+        &now.map,
+        &now.tables,
+    )
 }
 
 /// The levels of the page with no view Change: `page_levels`, with the
@@ -205,7 +210,11 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
 pub fn made_levels(now: &CoreMap, compared: Option<&Map>) -> Vec<Level> {
     let folders = folders(&now.map);
     let levels = levels_with(&now.map, compared, Some(&folders), None, &now.flows);
-    with_flows(levels, now, compared, None)
+    with_data(
+        with_flows(levels, now, compared, None),
+        &now.map,
+        &now.tables,
+    )
 }
 
 fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Change {

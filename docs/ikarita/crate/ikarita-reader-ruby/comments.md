@@ -23,6 +23,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/comments.rs:3`](../../../../crates/reader-ruby/src/comments.rs#L3)
+- [module `ikarita-reader-ruby::parse`](parse.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/comments.rs:6`](../../../../crates/reader-ruby/src/comments.rs#L6)
 
 ## Used by
 
@@ -34,7 +35,9 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_ruby__comments["module comments"]:::this
+  crate__ikarita_reader_ruby__parse["module parse"]
   crate__ikarita_reader_ruby__comments -.-> crate__ikarita_model
+  crate__ikarita_reader_ruby__comments -.-> crate__ikarita_reader_ruby__parse
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

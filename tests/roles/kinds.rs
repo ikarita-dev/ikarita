@@ -122,6 +122,14 @@ fn a_kind_that_comes_back_is_found() {
     }
 }
 
+/// The kinds that more than one reader gives.
+const SHARED: [PartKind; 4] = [
+    ikarita_model::STATIC_FOLDER,
+    ikarita_model::ROUTE_FILE,
+    ikarita_model::TEMPLATE_FOLDER,
+    ikarita_model::CONFIG_FOLDER,
+];
+
 /// The word of a kind is a fixed text of its reader that is safe in
 /// markdown, and the kind of an app is never a folder of the other roles
 /// in the committed map (09a).
@@ -138,10 +146,9 @@ fn each_declared_kind_is_well_formed_and_declared_once() {
         let reserved = ["data-store", "outside-service", "job"].contains(&kind.value);
         assert!(kind.role != Role::App || !reserved, "{kind:?}");
         assert!(
-            // The static folder is one kind of the model for each reader of a
-            // website (28a).
-            *kind == ikarita_model::STATIC_FOLDER
-                || kinds[..at].iter().all(|other| other.value != kind.value),
+            // These are kinds of the model for each reader of a website (28a,
+            // 33b).
+            SHARED.contains(kind) || kinds[..at].iter().all(|other| other.value != kind.value),
             "{kind:?}"
         );
     }

@@ -1,20 +1,20 @@
 ---
 type: Part
-title: "folder app/views/pwa"
-description: "No description yet."
+title: "templates app/views/pwa"
+description: "Templates: files `1 .js`."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [Rails views `app/views`](../views.md) › folder `app/views/pwa`
+[Map](../../../../README.md) › [Rails app `.`](../../../@root.md) › [folder `app`](../../app.md) › [templates `app/views`](../views.md) › templates `app/views/pwa`
 
-# folder `app/views/pwa`
+# templates `app/views/pwa`
 
-- Kind: folder
-- Code: [`app/views/pwa/service-worker.js`](../../../../../../app/views/pwa/service-worker.js)
+- Kind: templates
+- Code: [`app/views/pwa/`](../../../../../../app/views/pwa/)
 
 ## What it does
 
-No description yet.
+- Files: `1 .js`
 
 ## Entry points and pages
 
@@ -38,7 +38,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph ruby_app___Aroot__app__views__pwa ["folder pwa"]
+  subgraph ruby_app___Aroot__app__views__pwa ["templates pwa"]
     ruby_app___Aroot__app__views__pwa__service_T2dworker_T2ejs["JavaScript file service-worker.js"]
   end
 ```

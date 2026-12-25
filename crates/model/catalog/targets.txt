@@ -17,6 +17,8 @@ sendgrid               | outside | SendGrid             | email service        |
 postmark               | outside | Postmark             | email service        | POSTMARK_
 mailgun                | outside | Mailgun              | email service        | MAILGUN_
 amazon-ses             | outside | Amazon SES           | email service        | SES_
+mailjet                | outside | Mailjet              | email service        | MAILJET_
+brevo                  | outside | Brevo                | email service        | BREVO_
 zeptomail              | outside | ZeptoMail            | email service        | ZEPTOMAIL_
 smtp                   | outside | SMTP                 | e-mail server        | SMTP_
 twilio                 | outside | Twilio               | SMS service          | TWILIO_

@@ -10,6 +10,7 @@ use ikarita_model::{
 
 mod module;
 mod one_file;
+mod services;
 
 use super::layout::{HIGHEST, height, sizes};
 use super::texts::for_whom;
@@ -115,8 +116,9 @@ fn core(modules: &[&str]) -> CoreMap {
         map,
         tree,
         reach: Default::default(),
-        flows,
         from_files: Vec::new(),
+        flows,
+        tables: Default::default(),
     }
 }
 

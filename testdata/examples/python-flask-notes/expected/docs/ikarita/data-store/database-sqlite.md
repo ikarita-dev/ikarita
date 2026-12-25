@@ -21,7 +21,7 @@ x-ikarita-format: "1"
 ## What it does
 
 - Package: `flask-sqlalchemy ==3.1.1 in requirements.txt`
-- engine by default (the environment can change it): [`config.py`](../../../config.py)
+- engine by default (the environment can change it): [`config.py:7`](../../../config.py#L7)
 
 ## Not known from the code
 

@@ -1,0 +1,23 @@
+<% content_for :title, "Repair #{@repair.id}" %>
+<h1><%= @repair.work %></h1>
+<p><%= link_to @repair.bike.label, @repair.bike %> of <%= link_to @repair.customer.name, @repair.customer %></p>
+<p><%= @repair.mechanic.name %>, <%= @repair.hours %> hours, ready on <%= day(@repair.due_on) %></p>
+
+<ul>
+  <% @repair.fitted_parts.includes(:part).each do |fitted| %>
+    <li><%= fitted.quantity %> × <%= fitted.part.name %></li>
+  <% end %>
+</ul>
+<p>Total <%= money(@repair.total_cents) %></p>
+
+<% if @repair.finished_at.nil? %>
+  <%= link_to "Change", edit_repair_path(@repair) %>
+  <%= button_to "The bike is ready", finish_repair_path(@repair), method: :patch %>
+<% elsif @repair.invoice %>
+  <%= link_to "Invoice", @repair.invoice %>
+<% else %>
+  <%= button_to "Send the invoice", repair_invoice_path(@repair) %>
+<% end %>
+<% if @repair.finished_at && @repair.collected_at.nil? %>
+  <%= button_to "The customer has the bike", collect_repair_path(@repair), method: :patch %>
+<% end %>

@@ -243,7 +243,7 @@
           "height": 96,
           "look": "large",
           "name": "Controller/",
-          "text": "1 file for `/books`, 3 files for `/`"
+          "text": "4 files for 9 URLs"
         },
         {
           "part": "php-folder:src/Service",
@@ -283,7 +283,7 @@
           "height": 96,
           "look": "large",
           "name": "Model/",
-          "text": "3 tables"
+          "text": "3 tables: loans, books, members"
         },
         {
           "part": "template-folder:templates",
@@ -405,7 +405,8 @@
           "x": 588,
           "y": 744,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "3 tables"
         }
       ],
       "lines": [

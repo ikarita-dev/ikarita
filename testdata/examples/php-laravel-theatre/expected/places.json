@@ -199,7 +199,7 @@
           "height": 96,
           "look": "large",
           "name": "Models/",
-          "text": "9 models"
+          "text": "8 tables: shows, tickets, halls +5"
         },
         {
           "part": "template-folder:resources/views",
@@ -265,7 +265,8 @@
           "x": 504,
           "y": 684,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "8 tables"
         }
       ],
       "lines": [

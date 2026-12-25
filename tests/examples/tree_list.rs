@@ -10,7 +10,7 @@ use ikarita_core::{CoreMap, EntryKind, PartTree, Reason, Row, TreeEntry, TreeInp
 
 use ikarita_model::{LeftOutReason, Reader};
 
-use super::harness::{map_of, snapshot};
+use super::harness::{map_of, own_files};
 
 /// One folder of the disk: its folders and its files.
 #[derive(Default)]
@@ -43,7 +43,7 @@ pub fn list_of(made: &CoreMap, paths: impl Iterator<Item = String>) -> PartTree 
 ///
 /// The first difference.
 pub fn check_list(example: &Path, made: &CoreMap) -> Result<(), String> {
-    let files = snapshot(&example.join("repo")).map_err(|error| error.to_string())?;
+    let files = own_files(&example.join("repo")).map_err(|error| error.to_string())?;
     let mut disk = Folder::default();
     for path in files.keys() {
         let (folders, name) = path.rsplit_once('/').unwrap_or(("", path));

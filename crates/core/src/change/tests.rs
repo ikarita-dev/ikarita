@@ -1,6 +1,6 @@
 //! The cases of 07f on made maps: each rule of the change of 07c.
 
-use ikarita_model::{EntryPoint, FactKind, Interface, Map, Page, Place};
+use ikarita_model::{EntryPoint, Fact, FactKind, FactName, Interface, Map, Page, Place};
 
 use super::{Change, Mark, NewOrRemoved, PartChangeKind, change};
 use crate::build::CoreMap;
@@ -30,8 +30,9 @@ pub(super) fn core(map: Map) -> CoreMap {
         contents,
         tree: Default::default(),
         reach: Default::default(),
-        flows: Vec::new(),
         from_files: Vec::new(),
+        flows: Vec::new(),
+        tables: Default::default(),
     }
 }
 
@@ -272,4 +273,22 @@ fn the_same_map_has_no_change() {
             .all(|level| level.boxes.is_empty() && level.lines.is_empty())
     );
     assert_eq!(data.levels.len(), 6);
+}
+
+#[test]
+fn a_line_of_the_settings_that_moves_does_not_change_the_database() {
+    let with = |value: &str| {
+        let mut map = shop().build();
+        let at = map.parts.iter().position(|part| part.role.is_code());
+        let part = &mut map.parts[at.expect("a part")];
+        part.facts = vec![Fact {
+            name: FactName::Schema,
+            value: value.to_owned(),
+        }];
+        core(map)
+    };
+    let before = with("config/database.yml:3");
+    let parts = |now: &str| change(&before, &with(now)).parts.len();
+    assert_eq!(parts("config/database.yml:9"), 0);
+    assert_eq!(parts("config/other.yml:3"), 1);
 }

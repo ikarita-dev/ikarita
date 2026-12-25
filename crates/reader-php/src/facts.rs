@@ -172,6 +172,7 @@ pub(crate) fn facts(
         steps: asked.steps,
         starts: asked.starts,
         tables: asked.tables,
+        model_tables: asked.models,
         open_queries: asked.open,
         functions: asked.functions,
         not_followed: request::not_followed(&context, &apps),

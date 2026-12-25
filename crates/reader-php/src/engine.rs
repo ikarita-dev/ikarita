@@ -15,8 +15,8 @@ pub(crate) const LIMIT: usize = 10_000_000;
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Engine {
     pub variants: Vec<String>,
-    /// The file that names it.
-    pub file: Option<String>,
+    /// The file that names it, with the line when only one line does.
+    pub file: Option<Place>,
     /// For a default that the environment can change: its place.
     pub default: Option<Place>,
 }
@@ -62,8 +62,8 @@ pub(crate) fn engine(
             });
             if let Some((path, file)) = config.and_then(|path| Some((path, files.code(path)?))) {
                 let (found, default) = laravel(&file.settings);
-                if let Some(engine) = found.filter(|_| default.is_none()) {
-                    return Ok(fixed(vec![engine], path));
+                if let Some((engine, line)) = found.filter(|_| default.is_none()) {
+                    return Ok(fixed(vec![engine], Place::line(path, line)));
                 }
                 later = Some((path.clone(), file.settings.clone(), default));
             }
@@ -80,7 +80,12 @@ pub(crate) fn engine(
                 }
                 let found = drivers(&String::from_utf8_lossy(&files.bytes(&path, LIMIT)?));
                 if !found.is_empty() {
-                    return Ok(fixed(found, &path));
+                    let place = match found.as_slice() {
+                        [(_, line)] => Place::line(&path, *line),
+                        _ => Place::file(&path),
+                    };
+                    let found = found.into_iter().map(|(engine, _)| engine).collect();
+                    return Ok(fixed(found, place));
                 }
             }
         }
@@ -110,20 +115,20 @@ pub(crate) fn engine(
         }
     }
     if let Some((path, settings, Some(line))) = later
-        && let (Some(engine), _) = laravel(&settings)
+        && let (Some((engine, _)), _) = laravel(&settings)
     {
         return Ok(by_default(engine, &path, line));
     }
     Ok(Engine::default())
 }
 
-fn fixed(engines: Vec<&'static str>, path: &str) -> Engine {
+fn fixed(engines: Vec<&'static str>, file: Place) -> Engine {
     let mut variants: Vec<String> = engines.into_iter().map(str::to_owned).collect();
     variants.sort();
     variants.dedup();
     Engine {
         variants,
-        file: Some(path.to_owned()),
+        file: Some(file),
         default: None,
     }
 }
@@ -131,13 +136,14 @@ fn fixed(engines: Vec<&'static str>, path: &str) -> Engine {
 fn by_default(engine: &'static str, path: &str, line: u32) -> Engine {
     Engine {
         default: Some(Place::line(path, line)),
-        ..fixed(vec![engine], path)
+        ..fixed(vec![engine], Place::line(path, line))
     }
 }
 
 /// The engine of `default` of `config/database.php`: the driver of that
-/// connection. The line is there when the environment can change it.
-fn laravel(settings: &[Keyed]) -> (Option<&'static str>, Option<u32>) {
+/// connection, with the line of `default`. The second line is there when the
+/// environment can change it.
+fn laravel(settings: &[Keyed]) -> (Option<(&'static str, u32)>, Option<u32>) {
     let find = |keys: &[&str]| settings.iter().find(|setting| setting.keys == keys);
     let Some(default) = find(&["default"]) else {
         return (None, None);
@@ -154,7 +160,7 @@ fn laravel(settings: &[Keyed]) -> (Option<&'static str>, Option<u32>) {
         Some(Setting::Text(driver)) => driver.as_str(),
         _ => name,
     };
-    (variant(driver), line)
+    (variant(driver).map(|engine| (engine, default.line)), line)
 }
 
 /// The driver of `Datasources.default` of a CakePHP app.
@@ -170,10 +176,11 @@ fn cake(settings: &[Keyed]) -> Option<(&'static str, u32)> {
 }
 
 /// Each `driver:` of a YAML file whose value is a word for an engine.
-fn drivers(text: &str) -> Vec<&'static str> {
+fn drivers(text: &str) -> Vec<(&'static str, u32)> {
     text.lines()
-        .filter_map(|line| line.trim_start().strip_prefix("driver:"))
-        .filter_map(|value| variant(value.trim().trim_matches(['"', '\''])))
+        .zip(1..)
+        .filter_map(|(line, at)| Some((line.trim_start().strip_prefix("driver:")?, at)))
+        .filter_map(|(value, at)| Some((variant(value.trim().trim_matches(['"', '\'']))?, at)))
         .collect()
 }
 
@@ -187,7 +194,7 @@ fn extension(run: &Run, at: usize) -> Option<Engine> {
         .collect();
     found.sort_unstable();
     found.dedup();
-    (found.len() == 1).then(|| fixed(found, &composer.path))
+    (found.len() == 1).then(|| fixed(found, Place::file(&composer.path)))
 }
 
 /// The engine of `.env.example`: only the word of `DB_CONNECTION`, or the

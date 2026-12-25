@@ -10,6 +10,13 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Rails app `apps/help`](ruby-app/apps-help.md):
+
+- The way in: [routes `apps/help/config/routes.rb`](ruby-app/apps-help/config/routes~2erb.md) · URLs: 1
+- The code that answers: [Rails controllers `apps/help/app/controllers`](ruby-app/apps-help/app/controllers.md)
+
 ## What the map did not look for
 
 - SQL tables
@@ -23,7 +30,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 

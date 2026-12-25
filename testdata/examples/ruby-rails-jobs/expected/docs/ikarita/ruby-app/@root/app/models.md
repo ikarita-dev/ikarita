@@ -28,7 +28,7 @@ None.
 
 - [Rails controllers `app/controllers`](controllers.md) · approximate · 2 relations of parts inside · [`app/controllers/api/readings_controller.rb:5`](../../../../../app/controllers/api/readings_controller.rb#L5)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

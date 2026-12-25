@@ -38,11 +38,11 @@ None.
 - [module `ikarita-reader-ruby::run`](run.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:21`](../../../../crates/reader-ruby/src/jobs.rs#L21)
 - [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/jobs.rs:22`](../../../../crates/reader-ruby/src/jobs.rs#L22)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:306`](../../../../crates/reader-ruby/src/facts.rs#L306)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · path in the code · [`crates/reader-ruby/src/facts.rs:323`](../../../../crates/reader-ruby/src/facts.rs#L323)
 
 ## Neighbours
 

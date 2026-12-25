@@ -1,0 +1,4 @@
+<% content_for :title, "Repairs" %>
+<h1>Open repairs</h1>
+<%= link_to "Plan a repair", new_repair_path %>
+<table><%= render partial: "repair", collection: @repairs %></table>

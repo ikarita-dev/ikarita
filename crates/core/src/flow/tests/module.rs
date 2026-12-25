@@ -97,6 +97,7 @@ fn made() -> CoreMap {
         reach: Default::default(),
         flows,
         from_files: Vec::new(),
+        tables: Default::default(),
     }
 }
 

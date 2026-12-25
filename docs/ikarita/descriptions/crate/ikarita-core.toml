@@ -7,6 +7,13 @@ at = 2026-12-25T10:38:00+09:00
 commit = "998f1a4732c8f3161d74b0bbddc9154dbb81d07a"
 code = "sha256:da8e240e8df52491"
 
+["module:ikarita-core::levels::home"]
+text = "Chooses the part that the page opens first: the only app, or the only app that answers requests. A library or an engine that an app mounts does not count."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T00:03:08+09:00
+commit = "a5d986ea7d4e95481a1abfb45fb5d9234792c796"
+code = "sha256:f3ef508a3c010e60"
+
 ["module:ikarita-core::pages::to_check"]
 text = "Writes in the committed map which addresses to check after a change of a file: a template, a controller, a model, or each file of a Go package. A list with more than 16 addresses is one sentence, so a new route does not change many pages."
 by = "claude-code/claude-opus-5-6"
@@ -20,6 +27,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-25T01:13:43+09:00
 commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
 code = "sha256:e3984dc5aa40eaeb"
+
+["module:ikarita-core::request::alone"]
+text = "Finds the services, databases and stores that an app uses with no call in the code, so that the picture of a request still shows each one. It also gives the words that name the file, for example package in Gemfile."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T00:03:05+09:00
+commit = "a5d986ea7d4e95481a1abfb45fb5d9234792c796"
+code = "sha256:3d98bc85edb827e3"
 
 ["module:ikarita-core::request::changed"]
 text = "Shows a changed folder or file in the view Change when its frame is too full: it takes the place of one with no change, so a person sees each change and no other box moves."

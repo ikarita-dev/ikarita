@@ -4,9 +4,10 @@
 
 use std::collections::{BTreeSet, HashSet};
 
-use ikarita_model::{FactName, Part, Role, StableName, Station, TEMPLATE_FOLDER};
+use ikarita_model::{Part, Role, StableName, Station, TEMPLATE_FOLDER};
 
 use super::changed::{Changed, Choice, More, choose};
+use super::layout::has_two_columns;
 use super::numbers::{count, line_of};
 use super::{Item, Look, Row};
 use crate::levels::Index;
@@ -18,6 +19,8 @@ pub(super) struct Builder<'a, 'm> {
     pub before: Option<&'a Index<'m>>,
     /// The parts that call an outside service.
     pub callers: HashSet<&'a StableName>,
+    /// The pages that an answer to a request shows.
+    pub shown: HashSet<&'a StableName>,
 }
 
 /// True for a part of a folder: the key of its name is not its file.
@@ -107,6 +110,7 @@ impl<'m> Builder<'_, 'm> {
                 more: More::default(),
                 removed: true,
                 calls: false,
+                answers: false,
             })
             .collect()
     }
@@ -143,6 +147,8 @@ impl<'m> Builder<'_, 'm> {
             removed: false,
             calls: self.callers.contains(&part.name)
                 || inside.iter().any(|part| self.callers.contains(&part.name)),
+            answers: self.shown.contains(&part.name)
+                || inside.iter().any(|part| self.shown.contains(&part.name)),
         }
     }
 
@@ -177,10 +183,10 @@ impl<'m> Builder<'_, 'm> {
     fn chooses(&self, path: &str) -> Option<String> {
         let part = self.now.map.parts.iter().find(|part| {
             part.role == Role::Data
-                && part.facts.iter().any(|fact| {
-                    matches!(fact.name, FactName::Schema | FactName::DefaultOf)
-                        && fact.value == path
-                })
+                && part
+                    .facts
+                    .iter()
+                    .any(|fact| fact.chooser().is_some_and(|own| own.path == path))
         })?;
         Some(format!("chooses {}", part.label))
     }
@@ -199,6 +205,9 @@ fn template_files(part: &Part, inside: &[&Part]) -> Option<String> {
 pub(super) struct Cut<'a> {
     /// The most items of a frame.
     pub most: usize,
+    /// The same for a frame with two columns: its folders are in the left
+    /// one, which has more room (33f).
+    pub beside: usize,
     /// The changes, only for the picture of the view Change.
     pub changed: Option<&'a Changed<'a>>,
 }
@@ -211,20 +220,21 @@ impl Cut<'_> {
     /// Cuts the items of the App: each folder at the top stays (D759).
     pub(super) fn top(self, items: &mut Vec<Item>) -> More {
         let stays = |item: &Item| item.is_big() || item.name.ends_with('/');
-        self.cut(items, &mut Vec::new(), "", stays)
+        self.cut(self.most, items, &mut Vec::new(), "", stays)
     }
 
     /// Keeps at most `most` items in each frame, the stations first (33a):
     /// the others are the number of the last row.
     fn cut(
         self,
+        most: usize,
         items: &mut Vec<Item>,
         rows: &mut Vec<Row>,
         folder: &str,
         stays: impl Fn(&Item) -> bool,
     ) -> More {
         let small: Vec<usize> = (0..items.len()).filter(|at| !stays(&items[*at])).collect();
-        let room = self.most.saturating_sub(items.len() - small.len());
+        let room = most.saturating_sub(items.len() - small.len());
         // A row that says how many are not there needs its place too.
         let room = if small.len() + rows.len() > room {
             room.saturating_sub(1)
@@ -241,7 +251,8 @@ impl Cut<'_> {
             })
             .collect();
         let mut order = small.clone();
-        order.sort_by_key(|at| !choices[*at].first);
+        // The pages of a request come before the ones of an e-mail (33f).
+        order.sort_by_key(|at| (!choices[*at].first, !items[*at].answers));
         let (shown, hidden) = choose(&choices, &order, room);
         let mut more = More {
             count: small.len().saturating_sub(shown.len()),
@@ -262,14 +273,21 @@ impl Cut<'_> {
                     .is_some_and(|all| all.path(&format!("{folder}/{}", row.name))),
             })
             .collect();
-        let order: Vec<usize> = (0..rows.len()).collect();
+        // The file that chooses the database stays (33a).
+        let mut order: Vec<usize> = (0..rows.len()).collect();
+        order.sort_by_key(|at| !choices[*at].first);
         let (shown, hidden) = choose(&choices, &order, room.saturating_sub(small.len()));
         more.count += rows.len() - shown.len();
         more.changed += hidden;
         keep(rows, |at| shown.contains(&at));
         for item in items {
             let folder = item.part.key().to_owned();
-            item.more = self.cut(&mut item.items, &mut item.rows, &folder, Item::is_big);
+            let most = if has_two_columns(&item.items) {
+                self.beside
+            } else {
+                self.most
+            };
+            item.more = self.cut(most, &mut item.items, &mut item.rows, &folder, Item::is_big);
         }
         more
     }

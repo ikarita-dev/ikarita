@@ -29,9 +29,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/dsl.rs:9`](../../../../../crates/reader-ruby/src/parse/dsl.rs#L9)
-- [module `ikarita-reader-ruby::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/dsl.rs:13`](../../../../../crates/reader-ruby/src/parse/dsl.rs#L13)
-
-Indirect: 3 more parts, through the parts above.
+- [module `ikarita-reader-ruby::parse::constant`](constant.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/dsl.rs:13`](../../../../../crates/reader-ruby/src/parse/dsl.rs#L13)
 
 ## Used by
 
@@ -42,10 +40,10 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_reader_ruby__parse__constant["module constant"]
   crate__ikarita_reader_ruby__parse__dsl["module dsl"]:::this
-  crate__ikarita_reader_ruby__parse__walk["module walk"]
   crate__ikarita_reader_ruby__parse__dsl -.-> crate__ikarita_model
-  crate__ikarita_reader_ruby__parse__dsl -.-> crate__ikarita_reader_ruby__parse__walk
+  crate__ikarita_reader_ruby__parse__dsl -.-> crate__ikarita_reader_ruby__parse__constant
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -1,0 +1,220 @@
+//! The templates that a file of code names (33f): `render`, the partials of
+//! a stream, the layout of a class and the template of an e-mail. A name
+//! that is not a fixed text gives nothing.
+
+use serde::{Deserialize, Serialize};
+use tree_sitter::Node;
+
+use super::{line_of, symbol_or_text, text};
+
+/// What a name says.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) enum ShownKind {
+    /// A template: `render :edit`, `render "shared/error"`.
+    Template,
+    /// A partial, whose file starts with `_`.
+    Partial,
+    /// A page of Inertia: `render inertia: "Bikes/Index"`.
+    Inertia,
+    /// The layout of the class for each of its actions.
+    Layout,
+    /// A layout that the text of the code does not say, or none.
+    OpenLayout,
+    /// `template_name:` and `template_path:` of an e-mail.
+    MailName,
+    MailPath,
+}
+
+/// One name of a template.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct ShownName {
+    pub kind: ShownKind,
+    pub name: String,
+    pub line: u32,
+    /// True when no condition of its method is around it.
+    pub always: bool,
+}
+
+/// The nodes whose code does not always run.
+const CONDITIONS: [&str; 13] = [
+    "if",
+    "unless",
+    "elsif",
+    "else",
+    "if_modifier",
+    "unless_modifier",
+    "conditional",
+    "case",
+    "case_match",
+    "while",
+    "until",
+    "rescue",
+    "binary",
+];
+
+/// The option `key:` of a call.
+fn option<'t>(arguments: Node<'t>, key: &str, source: &str) -> Option<Node<'t>> {
+    let mut cursor = arguments.walk();
+    arguments
+        .named_children(&mut cursor)
+        .filter(|pair| pair.kind() == "pair")
+        .find(|pair| {
+            let own = pair.child_by_field_name("key");
+            own.is_some_and(|own| text(own, source).trim_matches(':') == key)
+        })
+        .and_then(|pair| pair.child_by_field_name("value"))
+}
+
+/// The names of templates in one call. `above` are the kinds of the nodes
+/// around it.
+pub(super) fn names(
+    call: Node<'_>,
+    method: &str,
+    receiver: Option<&str>,
+    above: &[&str],
+    source: &str,
+) -> Vec<ShownName> {
+    let of_stream = receiver.is_some_and(|receiver| receiver.starts_with("turbo_stream"));
+    let is_known = match receiver {
+        None => matches!(method, "render" | "render_to_string" | "layout" | "mail"),
+        Some(_) => of_stream,
+    };
+    let Some(arguments) = call.child_by_field_name("arguments").filter(|_| is_known) else {
+        return Vec::new();
+    };
+    let own = above.iter().rposition(|kind| *kind == "method");
+    let inside = own.map_or(&[][..], |at| &above[at..]);
+    let always = !inside.iter().any(|kind| CONDITIONS.contains(kind));
+    let line = line_of(call);
+    let made = |kind, name: String| ShownName {
+        kind,
+        name,
+        line,
+        always,
+    };
+    let first = arguments.named_child(0);
+    if method == "layout" {
+        // In a method it is something else.
+        let Some(first) = first.filter(|_| own.is_none()) else {
+            return Vec::new();
+        };
+        let fixed = super::fixed_text(first, source).filter(|_| arguments.named_child_count() == 1);
+        return vec![match fixed {
+            Some(name) => made(ShownKind::Layout, name),
+            None => made(ShownKind::OpenLayout, String::new()),
+        }];
+    }
+    let options: &[(&str, ShownKind)] = match (method, of_stream) {
+        ("mail", false) => &[
+            ("template_name", ShownKind::MailName),
+            ("template_path", ShownKind::MailPath),
+        ],
+        (_, true) => &[
+            ("partial", ShownKind::Partial),
+            ("template", ShownKind::Template),
+        ],
+        _ => &[
+            ("action", ShownKind::Template),
+            ("template", ShownKind::Template),
+            ("partial", ShownKind::Partial),
+            ("inertia", ShownKind::Inertia),
+        ],
+    };
+    let mut found = Vec::new();
+    if method != "mail"
+        && !of_stream
+        && let Some(name) = first.and_then(|first| symbol_or_text(first, source))
+    {
+        found.push(made(ShownKind::Template, name));
+    }
+    found.extend(options.iter().filter_map(|(key, kind)| {
+        let name = symbol_or_text(option(arguments, key, source)?, source)?;
+        Some(made(*kind, name))
+    }));
+    found.retain(|shown| !shown.name.is_empty());
+    found
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ShownKind;
+    use crate::parse::RbParser;
+
+    fn names(source: &str) -> Vec<(ShownKind, String, u32, bool)> {
+        let file = RbParser::new().expect("parser").code(source);
+        let found = file.shown.into_iter();
+        found
+            .map(|shown| (shown.kind, shown.name, shown.line, shown.always))
+            .collect()
+    }
+
+    #[test]
+    fn each_form_of_a_template_in_a_controller_is_read() {
+        let source = "\
+class BikesController < ApplicationController
+  layout \"desk\"
+
+  def create
+    if @bike.save
+      redirect_to @bike
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def show
+    render \"shared/bike\"
+  end
+
+  def move
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: turbo_stream.replace(@bike, partial: \"bikes/bike\") }
+      format.html { render template: 'bikes/moved' }
+    end
+  end
+
+  def app
+    render inertia: \"Bikes/Index\"
+    render json: @bike
+    render @bike
+    render \"bikes/#{kind}\"
+  end
+end
+";
+        let one = |kind, name: &str, line, always| (kind, name.to_owned(), line, always);
+        assert_eq!(
+            names(source),
+            [
+                one(ShownKind::Layout, "desk", 2, true),
+                one(ShownKind::Template, "new", 8, false),
+                one(ShownKind::Template, "shared/bike", 13, true),
+                one(ShownKind::Partial, "bikes/bike", 18, true),
+                one(ShownKind::Template, "bikes/moved", 19, true),
+                one(ShownKind::Inertia, "Bikes/Index", 24, true),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_layout_that_the_code_does_not_say_is_open() {
+        for source in ["layout :own", "layout false", "layout \"a\", only: :show"] {
+            let source = format!("class A < B\n  {source}\nend\n");
+            assert_eq!(names(&source)[0].0, ShownKind::OpenLayout, "{source}");
+        }
+        assert_eq!(
+            names("class A\n  def x\n    layout \"a\"\n  end\nend\n"),
+            []
+        );
+    }
+
+    #[test]
+    fn an_e_mail_can_name_its_template() {
+        let source = "class M < ApplicationMailer\n  def a\n    mail(to: x, template_name: \"b\", template_path: \"c\")\n  end\nend\n";
+        let found = names(source);
+        assert_eq!(found[0].0, ShownKind::MailName);
+        assert_eq!(
+            (found[1].0, found[1].1.as_str()),
+            (ShownKind::MailPath, "c")
+        );
+    }
+}

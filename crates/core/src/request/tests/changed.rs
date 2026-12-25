@@ -16,7 +16,7 @@ use crate::tests::name;
 use super::maps::laravel;
 
 /// The map, with another content of the parts of `changed`.
-fn core(map: Map, changed: &[String]) -> CoreMap {
+pub(super) fn core(map: Map, changed: &[String]) -> CoreMap {
     let contents = map.parts.iter().filter(|part| part.role.is_code());
     let contents = contents.map(|part| PartContent {
         part: part.name.clone(),
@@ -31,8 +31,9 @@ fn core(map: Map, changed: &[String]) -> CoreMap {
         map,
         tree: Default::default(),
         reach: Default::default(),
-        flows: Vec::new(),
         from_files: Vec::new(),
+        flows: Vec::new(),
+        tables: Default::default(),
     }
 }
 

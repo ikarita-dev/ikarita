@@ -14,7 +14,9 @@ x-ikarita-format: "1"
 
 ## Used for
 
-- [Rails app `.`](../ruby-app/@root.md): The clinic: patients, appointments and the notes of the staff. Package `sidekiq`.
+`. › config ›`
+
+- [routes `config/routes.rb`](../ruby-app/@root/config/routes~2erb.md): Routes. Package `sidekiq`.
 
 ## What it does
 
@@ -33,7 +35,7 @@ None.
 
 ## Used by
 
-- [Rails app `.`](../ruby-app/@root.md) · exact · package `sidekiq` · [`Gemfile:5`](../../../Gemfile#L5)
+- [Rails app `.`](../ruby-app/@root.md) · exact · package `sidekiq`, and 1 relation of a part inside · [`Gemfile:5`](../../../Gemfile#L5)
 
 ## Neighbours
 

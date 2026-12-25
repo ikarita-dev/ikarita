@@ -2,6 +2,34 @@
   "format": 9,
   "parts": [
     {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "ruby-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .rb"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/application.rb",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/application.rb"
+      ]
+    },
+    {
       "name": "js-app:cli-site",
       "kind": "js-app",
       "role": "app",
@@ -147,7 +175,7 @@
       "form": "plain",
       "word": "JavaScript file",
       "label": "service-worker.js",
-      "parent": "js-folder:app/views/pwa",
+      "parent": "template-folder:app/views/pwa",
       "outputs": [],
       "description": null,
       "facts": [],
@@ -229,48 +257,6 @@
       "files": []
     },
     {
-      "name": "js-folder:app/views",
-      "kind": "js-folder",
-      "role": "inside",
-      "form": "plain",
-      "word": "Rails views",
-      "label": "views",
-      "parent": "ruby-folder:app",
-      "outputs": [],
-      "description": null,
-      "facts": [],
-      "tags": [],
-      "entryPoints": [],
-      "pages": [],
-      "code": {
-        "path": "app/views/pwa/service-worker.js",
-        "line": null
-      },
-      "span": null,
-      "files": []
-    },
-    {
-      "name": "js-folder:app/views/pwa",
-      "kind": "js-folder",
-      "role": "inside",
-      "form": "plain",
-      "word": "folder",
-      "label": "pwa",
-      "parent": "js-folder:app/views",
-      "outputs": [],
-      "description": null,
-      "facts": [],
-      "tags": [],
-      "entryPoints": [],
-      "pages": [],
-      "code": {
-        "path": "app/views/pwa/service-worker.js",
-        "line": null
-      },
-      "span": null,
-      "files": []
-    },
-    {
       "name": "ruby-app:.",
       "kind": "ruby-app",
       "role": "app",
@@ -314,7 +300,6 @@
       "span": null,
       "files": [
         "Gemfile",
-        "config/application.rb",
         "package.json"
       ]
     },
@@ -605,6 +590,62 @@
         "public/406-unsupported-browser.html",
         "public/about.html"
       ]
+    },
+    {
+      "name": "template-folder:app/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "views",
+      "parent": "ruby-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .js"
+        },
+        {
+          "name": "folders",
+          "value": "pwa"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/pwa/service-worker.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:app/views/pwa",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "pwa",
+      "parent": "template-folder:app/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .js"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/views/pwa/service-worker.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
@@ -775,19 +816,21 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux",
       "place": null
+    },
+    {
+      "text": "the way in of this app: no pattern of this tool knows its routes",
+      "place": {
+        "path": "config/application.rb",
+        "line": null
+      }
     }
   ],
   "leftOut": [
     {
       "app": "ruby-app:.",
       "reason": "tests",
-      "files": 1
-    },
-    {
-      "app": "ruby-app:.",
-      "reason": "configuration",
       "files": 1
     }
   ],

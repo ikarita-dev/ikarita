@@ -42,11 +42,13 @@ pub struct CoreMap {
     pub tree: TreeFacts,
     /// The routes that reach each file (33b); never in the map data.
     pub reach: Reach,
-    /// The Apps whose picture has the columns of 33c; never in the map data.
-    pub flows: Vec<Flow>,
     /// The manifests that a reader read with no answer of the command of
     /// the language (05a); never in the map data.
     pub from_files: Vec<FromFiles>,
+    /// The Apps whose picture has the columns of 33c; never in the map data.
+    pub flows: Vec<Flow>,
+    /// The tables of the models of each App (33f); never in the map data.
+    pub tables: crate::request::Tables,
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -143,16 +145,18 @@ pub fn build_map(
     })?;
     let reach = reach::reach(&map, &all);
     let flows = flows(&map, &all, &listed);
+    let tables = crate::request::tables(&map, &all);
     Ok(CoreMap {
         map,
         contents,
         tree: listed,
         reach,
-        flows,
         from_files: all
             .into_iter()
             .flat_map(|facts| facts.facts.from_files)
             .collect(),
+        flows,
+        tables,
     })
 }
 

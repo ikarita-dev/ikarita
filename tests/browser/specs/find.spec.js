@@ -22,6 +22,15 @@ const word = (text) => async (page) => {
   await expect(page.locator('#map .line-word', { hasText: new RegExp(`^${text}$`) }).first()).toBeInViewport();
 };
 
+// A file of the settings in the first picture, with what it chooses.
+const chooses = (file, note) => async (page) => {
+  await expect(page.locator('#map .frame-row', { hasText: file })).toContainText(note);
+};
+// A line that shows with no click.
+const line = (from, to) => async (page) => {
+  await expect(page.locator(`#map .line:not(.quiet-line)[data-from="${from}"][data-to="${to}"]`)).toHaveCount(1);
+};
+
 const QUESTIONS = {
   library: {
     'Where does a request come in?': [word('request'), inPicture('route-file:config/routes.php', 'routes.php', '1 URL')],
@@ -29,7 +38,8 @@ const QUESTIONS = {
     'Where is the page of /Books?': [inCard('route-file:config/routes.php', '/Books', 'Books/index.php')],
     'Where are the pages?': [word('shows'), inPicture('template-folder:templates', 'templates/'), inPicture('template-folder:templates/Books', 'Books/')],
     'Where is the data?': [word('asks'), inPicture('php-folder:src/Model', 'Model/', '3 tables')],
-    'Which database, and which file chooses it?': [word('reads and writes'), inPicture('database:mysql', 'MySQL', 'chosen in config/app.php')],
+    'Which database, and which file chooses it?': [word('reads and writes'), inPicture('database:mysql', 'MySQL', '4 tables'), chooses('app.php', 'chooses MySQL')],
+    'Which line chooses the database?': [inCard('database:mysql', 'config/app.php:8')],
     'What does config/app.php choose?': [inCard('config-folder:config', 'app.php', 'chooses MySQL')],
     'Where are the files for the browser?': [inPicture('static-folder:webroot', 'webroot/', '1 .css')],
     'Where is `config`?': [inPicture('config-folder:config', 'config/')],
@@ -44,13 +54,30 @@ const QUESTIONS = {
     'Which code answers it?': [word('runs'), inPicture('php-folder:app/Http/Controllers', 'Controllers/')],
     'Where is the page of /orders/7?': [inCard('route-file:routes', '/orders/{order}', 'orders/show.blade.php')],
     'Where are the pages?': [inPicture('template-folder:resources/views', 'views/'), inPicture('template-folder:resources/views/orders', 'orders/')],
-    'Where is the data?': [inPicture('php-folder:app/Models', 'Models/', '2 models')],
+    'Where is the data?': [inPicture('php-folder:app/Models', 'Models/', '2 tables')],
     'Where are the files for the browser?': [inPicture('static-folder:public', 'public/')],
     'Where is `config`?': [inPicture('config-folder:config', 'config/', '2 files')],
     'Where is `database`?': [inPicture('dir:database', 'database/', 'migrations')],
     'Where is `resources`?': [inPicture('js-folder:resources', 'resources/')],
     'Where are the tests?': [inPicture('dir:tests/Feature', 'tests/Feature/', 'test code')],
     'Where is the CI?': [inPicture('dir:.github', '.github/', 'CI')],
+  },
+  bikes: {
+    'Where does a request come in?': [word('request'), inPicture('route-file:config/routes.rb', 'routes.rb', '27 URLs')],
+    'Which code answers it?': [word('runs'), inPicture('ruby-folder:app/controllers', 'controllers/', '6 files for 27 URLs')],
+    'Which code answers /repairs/7/finish?': [inCard('route-file:config/routes.rb', '/repairs/:id/finish', 'repairs_controller.rb')],
+    'Where is the page of /invoices/7?': [inCard('route-file:config/routes.rb', '/invoices/:id', 'invoices/show.html.erb')],
+    'Where are the pages?': [word('shows'), inPicture('template-folder:app/views', 'views/'), inPicture('template-folder:app/views/bikes', 'bikes/', '5 files')],
+    'Where is the data?': [word('asks'), inPicture('ruby-folder:app/models', 'models/', '7 tables: repairs, bikes, customers +4')],
+    'Which database, and which file chooses it?': [word('reads and writes'), inPicture('database:postgresql', 'PostgreSQL', '7 tables'), inPicture('config-folder:config', 'config/'), chooses('database.yml', 'chooses PostgreSQL')],
+    'Which line chooses the database?': [inCard('database:postgresql', 'config/database.yml:')],
+    'Where are the files for the browser?': [word('loads scripts'), inPicture('js-folder:app/javascript', 'javascript/', '5 files')],
+    'Which code takes a payment, and with which service?': [word('takes payments'), inPicture('ruby-folder:app/services', 'services/'), inPicture('service:stripe', 'Stripe', 'payment service'), line('ruby-folder:app/services', 'service:stripe')],
+    'Which code sends the e-mails, and where?': [word('sends e-mails'), inPicture('ruby-folder:app/mailers', 'mailers/'), inPicture('service:smtp', 'SMTP', 'host in the settings'), line('ruby-folder:app/mailers', 'service:smtp')],
+    'What runs with no request?': [inPicture('recurring-task:collection_reminder', 'collection_reminder'), line('recurring-task:collection_reminder', 'ruby-folder:app/jobs')],
+    'Where are the helpers?': [inPicture('ruby-folder:app/helpers', 'helpers/')],
+    'Where is `db`?': [inPicture('dir:db', 'db/', 'migrations')],
+    'Where are the tests?': [inPicture('dir:test', 'test/', 'test code')],
   },
 };
 

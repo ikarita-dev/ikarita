@@ -19,7 +19,7 @@ x-ikarita-format: "1"
 
 > The phone desk: calls between the support team and the customers.
 
-Not on the map: 1 test, 1 configuration file.
+Not on the map: 1 test.
 
 ## Entry points and pages
 
@@ -48,13 +48,14 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 2 related parts outside and 2 relations.
+This part has 3 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
   outside_service__service_anthropic[/"AI service Anthropic"/]:::outside
   outside_service__service_twilio[/"SMS service Twilio"/]:::outside
   subgraph ruby_app___Aroot ["Rails app . · website"]
+    ruby_app___Aroot__config["settings config"]
     ruby_app___Aroot__app["folder app"]
     ruby_app___Aroot__public["static folder public"]
   end
@@ -67,5 +68,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [settings `config`](@root/config.md) · Settings: files `1 .rb`. · uses 0, used by 0
 - [folder `app`](@root/app.md) · No description yet. · uses 2, used by 0
 - [static folder `public`](@root/public.md) · Static folder: files `3 .html`. · uses 0, used by 0

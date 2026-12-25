@@ -22,7 +22,7 @@ x-ikarita-format: "1"
 ## What it does
 
 - Package: `laravel/framework in composer.json`
-- engine by default (the environment can change it): [`.env.example`](../../../.env.example)
+- engine by default (the environment can change it): [`.env.example:1`](../../../.env.example#L1)
 
 ## Not known from the code
 

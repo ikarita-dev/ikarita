@@ -42,7 +42,7 @@ Indirect: 22 more parts, through the parts above.
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
-- [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/head.rs:6`](../../../../crates/core/src/request/head.rs#L6)
+- [module `ikarita-core::request`](request.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
 
 Indirect: 18 more parts, through the parts above.
 

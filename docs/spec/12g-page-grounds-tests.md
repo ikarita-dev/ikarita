@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:47:17+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -234,6 +234,12 @@ page of `open --out` has neither: it sends nothing.
   starts at that event would always be 0. A change of the view, of the
   level or of the selected part must draw again in less than 100 ms: from
   the click to the next animation frame, the median of 5 runs.
+- The page that the local server sends has the same limit of 300 ms, from
+  the request of the browser to the first animation frame with the picture.
+  It loads in turn with the reference page, 9 times each, at the usual
+  speed of the CPU; the reference page takes 65 ms on the normal machine.
+  The first byte must take less than 0.65 of the four calls of git that
+  open a repository, measured in the same run, or less than 20 ms.
 - The page has no timer and does no work in the background, except the
   tip of the copy, the short entry of a new level, and the time limit of
   60 seconds of a request of `Share`.

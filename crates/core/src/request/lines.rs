@@ -6,8 +6,12 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 
 use ikarita_model::{FactKind, Map, Role, StableName, Station};
 
+use super::alone::Uses;
 use super::{Item, LineLook, Look, all_items};
 use crate::levels::Index;
+
+/// The word of a line of the e-mails.
+const SENDS: &str = "sends e-mails";
 
 /// The most jobs with a line to one box.
 const JOBS: usize = 3;
@@ -78,8 +82,9 @@ impl<'a> Boxes<'a> {
         ends
     }
 
-    /// The pairs of boxes of each relation of a map.
-    pub(super) fn pairs(&self, index: &Index) -> Pairs {
+    /// The pairs of boxes of each relation of a map. `uses` are the services
+    /// and the stores of the App.
+    pub(super) fn pairs(&self, index: &Index, uses: &Uses) -> Pairs {
         let mut pairs = Pairs::new();
         for (number, relation) in index.map.relations.iter().enumerate() {
             let (Some(from), Some(to)) = (index.find(&relation.from), index.find(&relation.to))
@@ -105,6 +110,17 @@ impl<'a> Boxes<'a> {
                             .push(number);
                     }
                 }
+            }
+        }
+        // A service whose caller is under `+N more` has its line from the
+        // frame of the caller: the picture never leaves it out (D898).
+        let known: HashSet<StableName> = pairs.keys().map(|(_, to)| to.clone()).collect();
+        for (number, relation) in uses.iter().filter(|(_, own)| !known.contains(&own.to)) {
+            let from = index.find(&relation.from).map(|from| &index.chains[from]);
+            let mut above = from.into_iter().flatten().rev().map(|&at| index.name(at));
+            if let Some(frame) = above.find(|name| self.items.contains_key(name)) {
+                let pair = (frame.clone(), relation.to.clone());
+                pairs.entry(pair).or_default().push(*number);
             }
         }
         pairs
@@ -148,6 +164,7 @@ impl<'a> Boxes<'a> {
                 looks[most].word = store_word(map, end);
             }
         }
+        self.show_mail(map, pairs, &mut looks);
         // The lines of many jobs to one box would hide the path of the
         // request (D775).
         let is_job = |name: &StableName| {
@@ -167,6 +184,35 @@ impl<'a> Boxes<'a> {
             };
         }
         looks
+    }
+
+    /// The e-mails always show (33f): when the folder of their text has no
+    /// box, the line goes to the folder of the pages.
+    fn show_mail(&self, map: &Map, pairs: &Pairs, looks: &mut [LineLook]) {
+        let mails = |behind: &Vec<usize>| {
+            let mut found = behind.iter().flat_map(|&at| &map.relations[at].found);
+            found.all(|found| found.fact == FactKind::SendsMail)
+        };
+        let says: HashSet<&StableName> = pairs
+            .keys()
+            .zip(&*looks)
+            .filter(|(_, look)| look.word.as_deref() == Some(SENDS))
+            .map(|((from, _), _)| from)
+            .collect();
+        for (((from, to), behind), look) in pairs.iter().zip(looks) {
+            if self.is_page(map, to) && mails(behind) && !says.contains(from) {
+                *look = LineLook {
+                    word: Some(SENDS.to_owned()),
+                    quiet: false,
+                };
+            }
+        }
+    }
+
+    /// True for the box of the folder of the pages.
+    fn is_page(&self, map: &Map, name: &StableName) -> bool {
+        let item = self.items.get(name);
+        item.is_some_and(|item| item.look == Look::Frame && is_pages(map, name))
     }
 
     fn look(&self, map: &Map, from: &StableName, to: &StableName, behind: &[usize]) -> LineLook {
@@ -189,14 +235,10 @@ impl<'a> Boxes<'a> {
         if all(FactKind::UsesSetting) {
             return quiet;
         }
-        let is_page = |name: &StableName| {
-            self.items
-                .get(name)
-                .is_some_and(|item| item.look == Look::Frame && is_pages(map, name))
-        };
+        let is_page = |name: &StableName| self.is_page(map, name);
         let (a, b) = (self.station(from), self.station(to));
         if any(FactKind::SendsMail) && !is_page(to) {
-            return shown("sends e-mails".to_owned());
+            return shown(SENDS.to_owned());
         }
         if is_page(to) && all(FactKind::SendsMail) {
             // The line to the folder of the e-mails says it.

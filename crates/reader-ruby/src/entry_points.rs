@@ -9,7 +9,7 @@
 use std::collections::{BTreeSet, HashMap};
 
 use ikarita_jsonc::inflect::Inflections;
-use ikarita_model::{EntryPoint, Interface, NotLookedFor, PartFact, Place, ReaderError};
+use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place, ReaderError};
 
 use crate::child::{Kind, RbFiles, Read};
 use crate::entries::{NOT_ON_MAP, PARTIAL, REFUSED, entry};
@@ -17,7 +17,8 @@ use crate::index::Index;
 use crate::kinds::{RUBY_APP, RUBY_FILE};
 use crate::parse::DslFile;
 use crate::parts::name;
-use crate::paths::{at_or_below, below, in_folder};
+use crate::paths::{at_or_below, below, file_name, in_folder};
+use crate::request::{Answer, Pages};
 use crate::routes::{self, MOUNT, ROUTE};
 use crate::run::Run;
 use crate::views;
@@ -73,11 +74,14 @@ fn action_place(files: &RbFiles, path: &str, action: Option<&str>, class: &str) 
     line.map_or_else(|| Place::file(path), |line| Place::line(path, line))
 }
 
-/// Adds the routes and the pages to the parts; gives the entries.
-///
-/// # Errors
-///
-/// An error of the read of a file.
+/// What the entry points of a run give.
+pub(crate) struct Found<'a> {
+    pub entries: Vec<NotLookedFor>,
+    /// The views of each App, in the order of the Apps (33f).
+    pub pages: Vec<Pages<'a>>,
+    pub answers: Vec<Answer>,
+}
+
 /// The controller of a route of the host in a Rails engine of the
 /// repository: the one match of the index of the engines, else none
 /// (D451).
@@ -94,12 +98,34 @@ fn in_engine<'a>(context: &'a Context<'_>, at: usize, class: &str) -> Option<&'a
     found.next().is_none().then_some(one)
 }
 
-pub(crate) fn add(
-    context: &Context<'_>,
+/// The views of each App that its controllers and its mailers show.
+fn pages<'a>(context: &Context<'a>, files: &RbFiles) -> Vec<Pages<'a>> {
+    let apps = context.run.apps.list.iter().zip(context.own).enumerate();
+    let mut all: Vec<Pages<'a>> = apps
+        .map(|(at, (app, own))| Pages::new(context.repo, at, app, own))
+        .collect();
+    for path in context.kept {
+        let at = context.run.plan[*path].app;
+        if is_rails(context.run.words[at].word) {
+            all[at].add(files, path);
+        }
+    }
+    all
+}
+
+/// Adds the routes and the pages to the parts; gives the entries.
+///
+/// # Errors
+///
+/// An error of the read of a file.
+pub(crate) fn add<'a>(
+    context: &Context<'a>,
     files: &mut RbFiles,
     parts: &mut [PartFact],
-) -> Result<Vec<NotLookedFor>, ReaderError> {
+) -> Result<Found<'a>, ReaderError> {
     let mut list = Vec::new();
+    let mut pages = pages(context, files);
+    let mut answers = Vec::new();
     let at_part: HashMap<String, usize> = parts
         .iter()
         .enumerate()
@@ -126,6 +152,20 @@ pub(crate) fn add(
                 && let Some(index) = at_part.get(name(&RUBY_FILE, &owner)?.as_str())
             {
                 parts[*index].pages.push(page);
+            }
+        }
+        // The views of another folder that the code names (33f).
+        for shows in &pages[at].shows {
+            let is_partial = file_name(&shows.page).starts_with('_');
+            if let Some(index) = at_part.get(name(&RUBY_FILE, &shows.place.path)?.as_str())
+                && !is_partial
+                && !parts[*index].pages.iter().any(|p| p.label == shows.label)
+            {
+                parts[*index].pages.push(Page {
+                    label: shows.label.clone(),
+                    pattern: views::VIEW.to_owned(),
+                    place: Place::file(&shows.page),
+                });
             }
         }
         let main = in_folder(&app.folder, "config/routes.rb");
@@ -168,10 +208,20 @@ pub(crate) fn add(
                 continue;
             };
             let place = action_place(files, &path, route.action.as_deref(), &class);
+            let label = format!("{} {}", route.method, route.path);
+            let shown = &mut pages[run.plan[&path].app];
+            let action = route.action.as_deref();
+            let page = action.and_then(|action| shown.of_action(files, &path, action));
+            answers.push(Answer {
+                app: at,
+                label: label.clone(),
+                place: route.place,
+                file: path.clone(),
+            });
             let point = EntryPoint {
-                page: None,
+                page,
                 interface: Interface::Rest,
-                label: format!("{} {}", route.method, route.path),
+                label,
                 pattern: ROUTE.to_owned(),
                 place,
             };
@@ -219,5 +269,9 @@ pub(crate) fn add(
             give(parts, part.as_str(), point);
         }
     }
-    Ok(list)
+    Ok(Found {
+        entries: list,
+        pages,
+        answers,
+    })
 }

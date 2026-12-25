@@ -27,8 +27,11 @@ fn the_default_connection_of_laravel() {
             "<?php\nreturn [\n 'default' => {default},\n 'connections' => ['main' => ['driver' => 'pgsql'], 'mysql' => ['driver' => 'mysql']],\n];\n"
         )))
     };
-    assert_eq!(of("'main'"), (Some("pgsql"), None));
-    assert_eq!(of("env('DB_CONNECTION', 'main')"), (Some("pgsql"), Some(3)));
+    assert_eq!(of("'main'"), (Some(("pgsql", 3)), None));
+    assert_eq!(
+        of("env('DB_CONNECTION', 'main')"),
+        (Some(("pgsql", 3)), Some(3))
+    );
     assert_eq!(of("env('DB_CONNECTION')"), (None, Some(3)));
     assert_eq!(of("$x"), (None, None));
 }
@@ -66,7 +69,7 @@ fn the_example_of_the_environment_gives_only_a_word() {
 #[test]
 fn the_words_of_a_yaml_file() {
     let text = "dbal:\n  # url: '%env(OLD)%'\n  driver: pdo_pgsql\n  driver: '%env(DRIVER)%'\n  url: '%env(resolve:DATABASE_URL)%' # %env(A-B)%\n";
-    assert_eq!(drivers(text), ["pgsql"]);
+    assert_eq!(drivers(text), [("pgsql", 3)]);
     assert_eq!(
         yaml_variables(text),
         [("DRIVER".to_owned(), 4), ("DATABASE_URL".to_owned(), 5)]

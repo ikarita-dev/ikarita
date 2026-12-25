@@ -24,10 +24,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/core/src/levels.rs:13`](../../../../crates/core/src/levels.rs#L13)
-- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/levels.rs:15`](../../../../crates/core/src/levels.rs#L15)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/levels.rs:14`](../../../../crates/core/src/levels.rs#L14)
+- [module `ikarita-core::build`](build.md) · approximate · 1 relation of a part inside · [`crates/core/src/levels/home.rs:7`](../../../../crates/core/src/levels/home.rs#L7)
 - [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
 - [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
 
 Indirect: 25 more parts, through the parts above.
@@ -40,7 +40,7 @@ Indirect: 25 more parts, through the parts above.
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:23`](../../../../crates/core/src/pages.rs#L23)
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
-- [module `ikarita-core::request`](request.md) · approximate · 8 relations of parts inside · [`crates/core/src/request/deeper.rs:9`](../../../../crates/core/src/request/deeper.rs#L9)
+- [module `ikarita-core::request`](request.md) · approximate · 10 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
 Indirect: 16 more parts, through the parts above.
@@ -51,40 +51,15 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 5 parts inside, 3 related parts outside and 13 relations.
+This part has 6 parts inside, 5 related parts outside and 16 relations.
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__change["module change"]:::outside
-  crate__ikarita_core__flow["module flow"]:::outside
-  subgraph crate__ikarita_core__levels ["module levels"]
-    crate__ikarita_core__levels__folders["module folders"]
-    crate__ikarita_core__levels___T69ndex["module index"]
-    crate__ikarita_core__levels__lines["module lines"]
-    crate__ikarita_core__levels__one_Umap["module one_map"]
-    crate__ikarita_core__levels__texts["module texts"]
-  end
-  crate__ikarita_core__change -.-> crate__ikarita_core__levels__folders
-  crate__ikarita_core__levels__folders -.-> crate__ikarita_model
-  crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_model
-  crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_core__levels__folders
-  crate__ikarita_core__levels__lines -.-> crate__ikarita_model
-  crate__ikarita_core__levels__lines -.-> crate__ikarita_core__levels___T69ndex
-  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_model
-  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__flow
-  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__folders
-  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels___T69ndex
-  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__lines
-  crate__ikarita_core__levels__texts -.-> crate__ikarita_model
-  crate__ikarita_core__levels__texts -.-> crate__ikarita_core__levels__folders
-  classDef outside stroke-dasharray:4 3
-```
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
+- [module `ikarita-core::levels::home`](levels/home.md) · Chooses the part that the page opens first: the only app, or the only app that answers requests. · uses 3, used by 0
 - [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 5, used by 0
 - [module `ikarita-core::levels::texts`](levels/texts.md) · The texts of the path row and of the head of a picture (20b, "The path row", "The frame and its head"). · uses 2, used by 0
 

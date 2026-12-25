@@ -31,18 +31,21 @@ No description yet.
 
 ## Used by
 
+- [settings `config`](config.md) · exact · 2 relations of parts inside · [`config/routes.rb:4`](../../../../config/routes.rb#L4)
 - [recurring task `water_plants`](../../job/recurring-task-water_plants.md) · exact · 1 relation of a part inside · [`config/recurring.yml:7`](../../../../config/recurring.yml#L7)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  ruby_app___Aroot__config["settings config"]
   job__recurring_task_water_Uplants>"recurring task water_plants"]:::outside
   ruby_app___Aroot__app["folder app"]:::this
   outside_service__service_openai[/"AI service OpenAI"/]:::outside
   outside_service__service_posthog[/"analytics service PostHog"/]:::outside
   outside_service__web_address_sensorly_Ddev[/"web address hub.sensorly.dev"/]:::outside
   outside_service__web_address_skyfacts_Ddev[/"web address api.skyfacts.dev"/]:::outside
+  ruby_app___Aroot__config --> ruby_app___Aroot__app
   job__recurring_task_water_Uplants --> ruby_app___Aroot__app
   ruby_app___Aroot__app -.-> outside_service__service_openai
   ruby_app___Aroot__app --> outside_service__service_posthog
@@ -54,32 +57,9 @@ flowchart TB
 
 ## Inside
 
-This part has 5 parts inside, 5 related parts outside and 8 relations.
+This part has 5 parts inside, 6 related parts outside and 9 relations.
 
-```mermaid
-flowchart TB
-  job__recurring_task_water_Uplants>"recurring task water_plants"]:::outside
-  outside_service__service_openai[/"AI service OpenAI"/]:::outside
-  outside_service__service_posthog[/"analytics service PostHog"/]:::outside
-  outside_service__web_address_sensorly_Ddev[/"web address hub.sensorly.dev"/]:::outside
-  outside_service__web_address_skyfacts_Ddev[/"web address api.skyfacts.dev"/]:::outside
-  subgraph ruby_app___Aroot__app ["folder app"]
-    ruby_app___Aroot__app__javascript["browser code javascript"]
-    ruby_app___Aroot__app__controllers["Rails controllers controllers"]
-    ruby_app___Aroot__app__jobs["Rails jobs jobs"]
-    ruby_app___Aroot__app__models["Rails models models"]
-    ruby_app___Aroot__app__services["folder services"]
-  end
-  ruby_app___Aroot__app__javascript -.-> ruby_app___Aroot__app__controllers
-  ruby_app___Aroot__app__javascript --> outside_service__service_posthog
-  job__recurring_task_water_Uplants --> ruby_app___Aroot__app__jobs
-  ruby_app___Aroot__app__controllers -.-> ruby_app___Aroot__app__models
-  ruby_app___Aroot__app__jobs -.-> ruby_app___Aroot__app__services
-  ruby_app___Aroot__app__services -.-> outside_service__service_openai
-  ruby_app___Aroot__app__services -.-> outside_service__web_address_sensorly_Ddev
-  ruby_app___Aroot__app__services -.-> outside_service__web_address_skyfacts_Ddev
-  classDef outside stroke-dasharray:4 3
-```
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
@@ -90,6 +70,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [Rails controllers `app/controllers`](app/controllers.md) · No description yet. · uses 1, used by 1
+- [Rails controllers `app/controllers`](app/controllers.md) · No description yet. · uses 1, used by 2
 - [Rails models `app/models`](app/models.md) · No description yet. · uses 0, used by 1
 - [folder `app/services`](app/services.md) · No description yet. · uses 3, used by 1

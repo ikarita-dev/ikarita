@@ -3,6 +3,7 @@
 //! counts, and where the page starts.
 
 mod folders;
+mod home;
 mod index;
 mod lines;
 mod one_map;
@@ -10,14 +11,14 @@ mod texts;
 
 use std::collections::{BTreeSet, HashSet};
 
-use ikarita_model::{Map, Output, Relation, StableName};
+use ikarita_model::{Map, Relation, StableName};
 
-use crate::build::CoreMap;
 use crate::flow::{Flow, FlowPicture};
 use crate::request::{Changed, Request, with_request};
 use crate::tree::TopFolder;
 
 pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
+pub use home::{home_open, page_home};
 pub(crate) use index::Index;
 pub(crate) use one_map::MapLevels;
 
@@ -281,48 +282,6 @@ pub(crate) fn levels_with(
             }
         })
         .collect()
-}
-
-/// The part that home has open (07b, D42, D109): the one code part of
-/// level 1 when it has a level, else `None`. The other roles do not count.
-#[must_use]
-pub fn home_open(map: &Map) -> Option<StableName> {
-    let mut code = map
-        .parts
-        .iter()
-        .filter(|part| part.parent.is_none() && part.role.is_code());
-    let only = code.next()?;
-    if code.next().is_some() {
-        return None;
-    }
-    let has_level = map
-        .parts
-        .iter()
-        .any(|part| part.parent.as_ref() == Some(&only.name));
-    has_level.then(|| only.name.clone())
-}
-
-/// The part that the page has open at home: the only App of level 1, else the
-/// only App with the columns of 33c when it is in the root folder, or when
-/// each other one is a library or a folder. Else level 1 shows them all first.
-#[must_use]
-pub fn page_home(now: &CoreMap) -> Option<StableName> {
-    home_open(&now.map).or_else(|| match now.flows.as_slice() {
-        [flow] => {
-            let mut parts = now.map.parts.iter();
-            let others = parts.all(|part| {
-                part.parent.is_some()
-                    || !part.role.is_code()
-                    || part.name == flow.app
-                    || part.is_folder_part()
-                    || part.outputs == [Output::Library]
-            });
-            let folder = now.tree.folders.get(&flow.app);
-            let is_root = folder.is_some_and(|folder| folder == ".");
-            (is_root || others).then(|| flow.app.clone())
-        }
-        _ => None,
-    })
 }
 
 #[cfg(test)]

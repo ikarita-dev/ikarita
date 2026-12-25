@@ -145,6 +145,22 @@
     "open": "ruby-app:.",
     "selected": [
       {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "database:postgresql",
         "boxes": [
           {
@@ -177,6 +193,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
           {
             "from": "ruby-folder:app",
             "to": "database:postgresql",
@@ -273,11 +294,20 @@
         "part": "service:stripe",
         "boxes": [
           {
+            "part": "config-folder:config",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-folder:app",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-folder:app",
             "to": "service:stripe",
@@ -407,6 +437,10 @@
           {
             "part": "service:stripe",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -423,6 +457,11 @@
           {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
             "mark": "uses-direct"
           },
           {
@@ -665,6 +704,22 @@
             "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "template-folder:app/views",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -690,6 +745,10 @@
           {
             "part": "ruby-folder:app/services",
             "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -706,6 +765,11 @@
           {
             "from": "ruby-file:app/controllers/orders_controller.rb",
             "to": "ruby-folder:app/services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "template-folder:app/views",
             "mark": "uses-direct"
           }
         ]
@@ -724,6 +788,10 @@
           {
             "part": "ruby-folder:app/services",
             "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -740,6 +808,11 @@
           {
             "from": "ruby-file:app/controllers/orders_controller.rb",
             "to": "ruby-folder:app/services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "template-folder:app/views",
             "mark": "uses-direct"
           }
         ]
@@ -788,6 +861,22 @@
           {
             "from": "ruby-file:app/controllers/orders_controller.rb",
             "to": "ruby-folder:app/services",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/orders_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "template-folder:app/views",
             "mark": "used-by-direct"
           }
         ]
@@ -1704,6 +1793,59 @@
           {
             "from": "ruby-folder:app",
             "to": "ruby-file:lib/tax_table.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "template-folder:app/views",
+    "selected": [
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "template-folder:app/views/orders",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/orders",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/orders",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:app/views/orders",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views/orders",
             "mark": "used-by-direct"
           }
         ]

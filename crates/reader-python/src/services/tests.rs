@@ -92,7 +92,7 @@ fn the_database_of_django_and_a_model_of_hugging_face() {
                 f.name.as_str(),
                 f.variants.clone(),
                 f.declared,
-                f.schema.as_deref(),
+                f.schema.as_ref().map(|place| place.path.as_str()),
             )
         })
         .collect();

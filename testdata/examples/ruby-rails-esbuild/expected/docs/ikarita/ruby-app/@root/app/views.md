@@ -1,20 +1,21 @@
 ---
 type: Part
-title: "Rails views app/views"
-description: "No description yet."
+title: "templates app/views"
+description: "Templates: files `1 .js`."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../README.md) › [Rails app `.`](../../@root.md) › [folder `app`](../app.md) › Rails views `app/views`
+[Map](../../../README.md) › [Rails app `.`](../../@root.md) › [folder `app`](../app.md) › templates `app/views`
 
-# Rails views `app/views`
+# templates `app/views`
 
-- Kind: Rails views
-- Code: [`app/views/pwa/service-worker.js`](../../../../../app/views/pwa/service-worker.js)
+- Kind: templates
+- Code: [`app/views/`](../../../../../app/views/)
 
 ## What it does
 
-No description yet.
+- Files: `1 .js`
+- Folders: `pwa`
 
 ## Entry points and pages
 
@@ -38,8 +39,8 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph ruby_app___Aroot__app__views ["Rails views views"]
-    ruby_app___Aroot__app__views__pwa["folder pwa"]
+  subgraph ruby_app___Aroot__app__views ["templates views"]
+    ruby_app___Aroot__app__views__pwa["templates pwa"]
   end
 ```
 
@@ -47,4 +48,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app/views/pwa`](views/pwa.md) · No description yet. · uses 0, used by 0
+- [templates `app/views/pwa`](views/pwa.md) · Templates: files `1 .js`. · uses 0, used by 0

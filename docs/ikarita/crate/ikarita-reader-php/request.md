@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 12 relations of parts inside · [`crates/reader-php/src/request.rs:7`](../../../../crates/reader-php/src/request.rs#L7)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 13 relations of parts inside · [`crates/reader-php/src/request.rs:7`](../../../../crates/reader-php/src/request.rs#L7)
 - [module `ikarita-reader-php::apps`](apps.md) · approximate · 8 relations of parts inside · [`crates/reader-php/src/request/data.rs:11`](../../../../crates/reader-php/src/request/data.rs#L11)
 - [module `ikarita-reader-php::cake`](cake.md) · approximate · 3 relations of parts inside · [`crates/reader-php/src/request/data/lookup.rs:10`](../../../../crates/reader-php/src/request/data/lookup.rs#L10)
 - [module `ikarita-reader-php::child`](child.md) · approximate · 5 relations of parts inside · [`crates/reader-php/src/request/layouts.rs:8`](../../../../crates/reader-php/src/request/layouts.rs#L8)

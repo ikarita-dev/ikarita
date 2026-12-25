@@ -14,7 +14,7 @@ const FOLDER: PartKind = PartKind::new("php-folder", Role::Inside, "folder");
 const FILE: PartKind = PartKind::new("php-file", Role::Inside, "PHP file");
 const DATABASE: PartKind = PartKind::new("database", Role::Data, "MySQL database");
 
-fn part(kind: &PartKind, path: &str, label: &str, parent: Option<&str>) -> Part {
+pub(super) fn part(kind: &PartKind, path: &str, label: &str, parent: Option<&str>) -> Part {
     let code = if [FILE.value, "route-file"].contains(&kind.value) {
         Place::file(path)
     } else if path == "." {
@@ -25,12 +25,12 @@ fn part(kind: &PartKind, path: &str, label: &str, parent: Option<&str>) -> Part 
     map_part(&format!("{}:{path}", kind.value), kind, label, parent, code)
 }
 
-fn at(mut part: Part, station: Station) -> Part {
+pub(super) fn at(mut part: Part, station: Station) -> Part {
     part.stations = vec![station];
     part
 }
 
-fn files(mut part: Part, list: &[&str]) -> Part {
+pub(super) fn files(mut part: Part, list: &[&str]) -> Part {
     part.files = list.iter().map(|file| (*file).to_owned()).collect();
     part.facts = vec![Fact {
         name: FactName::Files,
@@ -52,7 +52,7 @@ pub(super) fn uses(from: &str, to: &str, fact: FactKind, item: Option<&str>) -> 
     }
 }
 
-fn made(parts: Vec<Part>, relations: Vec<Relation>) -> Map {
+pub(super) fn made(parts: Vec<Part>, relations: Vec<Relation>) -> Map {
     let mut map = Map {
         format: ikarita_model::FORMAT,
         parts,

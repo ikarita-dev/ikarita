@@ -30,20 +30,25 @@ x-ikarita-format: "1"
 
 - [Rails mailers `app/mailers`](../mailers.md) · approximate · 1 relation of a part inside · [`app/controllers/appointments_controller.rb:8`](../../../../../../app/controllers/appointments_controller.rb#L8)
 - [Rails models `app/models`](../models.md) · approximate · 1 relation of a part inside · [`app/controllers/appointments_controller.rb:8`](../../../../../../app/controllers/appointments_controller.rb#L8)
+- [templates `app/views`](../views.md) · exact · 1 relation of a part inside · [`app/controllers/appointments_controller.rb:3`](../../../../../../app/controllers/appointments_controller.rb#L3)
 
 ## Used by
 
-None.
+- [settings `config`](../../config.md) · exact · 1 relation of a part inside · [`config/routes.rb:13`](../../../../../../config/routes.rb#L13)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  ruby_app___Aroot__config["settings config"]:::outside
   ruby_app___Aroot__app__controllers__appointments_Ucontroller_T2erb["Ruby file appointments_controller.rb"]:::this
   ruby_app___Aroot__app__mailers["Rails mailers mailers"]:::outside
   ruby_app___Aroot__app__models["Rails models models"]:::outside
+  ruby_app___Aroot__app__views["templates views"]:::outside
+  ruby_app___Aroot__config --> ruby_app___Aroot__app__controllers__appointments_Ucontroller_T2erb
   ruby_app___Aroot__app__controllers__appointments_Ucontroller_T2erb -.-> ruby_app___Aroot__app__mailers
   ruby_app___Aroot__app__controllers__appointments_Ucontroller_T2erb -.-> ruby_app___Aroot__app__models
+  ruby_app___Aroot__app__controllers__appointments_Ucontroller_T2erb --> ruby_app___Aroot__app__views
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

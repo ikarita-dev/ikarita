@@ -1,0 +1,29 @@
+# The descriptions of the parts of this repository with no App. Write them with: ikarita describe
+
+["database:postgresql"]
+text = "Keeps the customers, their bikes, the repairs, the stock and the invoices."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:17+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:96a31cd1cf7e681a"
+
+["recurring-task:collection_reminder"]
+text = "Each morning, starts the reminder for the bikes that wait for their owner."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:17+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:d45902ca572907fd"
+
+["service:smtp"]
+text = "Sends the e-mails to the customers."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:17+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:598920f9414fb61b"
+
+["service:stripe"]
+text = "Takes the payment of an invoice by card."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T15:53:17+09:00
+commit = "c80fedace98cdfa003aeefd32a4d8f7bf53322ee"
+code = "sha256:83d4edc254f3691c"

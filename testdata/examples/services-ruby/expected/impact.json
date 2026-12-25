@@ -147,6 +147,11 @@
     "open": "ruby-app:admin",
     "selected": [
       {
+        "part": "config-folder:admin/config",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "ruby-app:admin",
         "boxes": [
           {
@@ -233,6 +238,11 @@
   {
     "open": "ruby-app:api",
     "selected": [
+      {
+        "part": "config-folder:api/config",
+        "boxes": [],
+        "lines": []
+      },
       {
         "part": "database:postgresql",
         "boxes": [
