@@ -12,7 +12,7 @@ const HOME = () => `${service().origin}/`;
 const live = (page) => page.frameLocator('.frame iframe');
 const box = (page, part) => live(page).locator(`#map .box[data-part="${part}"]`);
 const view = (page, name) => expect(live(page).locator(`#views [data-view="${name}"]`)).toHaveAttribute('aria-selected', 'true');
-const app = (page, name) => page.getByRole('group', { name: 'The same app in' }).getByRole('radio', { name });
+const app = (page, name) => page.getByRole('radiogroup', { name: 'The same app in' }).getByRole('radio', { name });
 const framed = (page) => page.evaluate(() => {
   const { pathname, hash } = document.querySelector('.frame iframe').contentWindow.location;
   return pathname + hash;
@@ -96,6 +96,9 @@ test('the switch shows the same tab in the other app, and Back leaves the page',
 
 test('the switch works with the keyboard and has its names', async ({ page, browserName }) => {
   await page.goto(HOME(), { waitUntil: 'networkidle' });
+  // One line in each browser: the label is beside the choices.
+  const [label, choice] = await Promise.all(['.same-app p', '.same-app label'].map((one) => page.locator(one).first().boundingBox()));
+  expect(Math.abs(label.y + label.height / 2 - choice.y - choice.height / 2)).toBeLessThanOrEqual(1);
   await page.locator('#tab-1').focus();
   // Tab goes from the tabs to the switch. Safari goes to a choice only with
   // Option and Tab, as its setting says.

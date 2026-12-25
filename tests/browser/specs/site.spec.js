@@ -118,7 +118,7 @@ test('the hero has its title, its subtitle and its lede, and fits the first scre
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Understand any codebase at a glance\.$/);
   const bottom = async (selector) => { const box = await page.locator(selector).boundingBox(); return box.y + box.height; };
   for (const selector of ['.hero .actions', '.hero .languages', '.map-top']) expect(await bottom(selector), selector).toBeLessThanOrEqual(900);
-  expect((await page.locator('.frame').boundingBox()).y).toBeLessThanOrEqual(660);
+  expect((await page.locator('.frame').boundingBox()).y).toBeLessThanOrEqual(590);
 });
 
 // The need depends on the language of the code (D247).

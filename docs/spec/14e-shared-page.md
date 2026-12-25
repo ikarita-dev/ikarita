@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:22:00+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -278,7 +278,8 @@ the `Copy` buttons, which show only with the script.
   `What it will do` and `Do it yourself` (30b, D690), and the line of the
   platforms. There is no window with commands: Install, Share and the guide
   have them. So the tabs and the start of the map are in the first screen at
-  1440 x 900; on a phone, the tabs start there. The `og:image:alt` of each page names the title.
+  1440 x 900; on a phone, the tabs start there. The right column stands in
+  the middle of the height of the left one. The `og:image:alt` of each page names the title.
 - **What ikarita needs** (D247) is under the platforms at Install (`Or do it yourself`), and in
   the page `Start`: git 2.31 or later; `cargo` to read Rust code; `go` to
   read Go code; nothing more for TypeScript and JavaScript.

@@ -1,14 +1,12 @@
 /* The home page: the hero with its terminal window, the four tabs and the
    live map, and the line of limits. */
 
-.hero { padding-block: clamp(24px, 3vw, 40px) clamp(40px, 4vw, 56px); }
+.hero { padding-block: clamp(20px, 2vw, 28px) clamp(28px, 2.4vw, 32px); }
 .hero .in {
   display: grid;
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   gap: var(--s-4) var(--gap);
-  /* The last lines of the two columns stand on one line. */
-  align-items: end;
-  align-items: last baseline;
+  align-items: center;
 }
 .hero h1 {
   font-size: clamp(2.5rem, 3.9vw, 3.5rem);
@@ -30,6 +28,8 @@
 /* Where the program runs: a quiet line that belongs to the lede. */
 .no-llm { margin-top: 12px; color: var(--soft); font-size: 16px; line-height: 1.5; }
 .lede-note { margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+/* One small block of two lines. */
+.no-llm + .lede-note { margin-top: 2px; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
 
 /* The terminal window. */
@@ -100,8 +100,8 @@
    small, because the first app shows with no choice. */
 .map-top { display: flex; align-items: center; justify-content: space-between; gap: 12px var(--s-3); margin-top: 12px; }
 .map-top .panel { padding-top: 0; }
-.same-app { display: flex; flex: none; align-items: center; margin: 0; padding: 0; border: 0; }
-.same-app legend { float: left; margin-right: 10px; padding: 0; color: var(--muted); font-size: 15px; }
+.same-app { display: flex; flex: none; align-items: center; }
+.same-app p { margin-right: 10px; color: var(--muted); font-size: 15px; }
 .same-app label { position: relative; cursor: pointer; }
 .same-app input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .same-app span { display: block; min-width: 72px; padding: 6px 14px; border: 1px solid var(--line-bright); background: var(--panel); color: var(--soft); font-size: 15px; line-height: 1.4; text-align: center; }
@@ -148,7 +148,7 @@ html:not(.js) .small:not([hidden]) { display: block; margin-top: 14px; }
   .small:not([hidden]) { display: block; margin-top: 16px; }
   .map-top { flex-wrap: wrap; }
   .same-app { width: 100%; }
-  .same-app legend { margin-right: auto; }
+  .same-app p { margin-right: auto; }
   .same-app span { min-width: 84px; padding-block: 11px; }
   .small.pan { overflow-x: auto; overscroll-behavior-x: contain; }
   .small.pan img { width: 960px; max-width: none; }
@@ -156,7 +156,7 @@ html:not(.js) .small:not([hidden]) { display: block; margin-top: 14px; }
 }
 
 @media (max-width: 560px) {
-  .hero { padding-block: 20px 36px; }
+  .hero { padding-block: 20px 32px; }
   .hero h1 { font-size: 2.4rem; line-height: 1.05; }
   .lede { font-size: 17.5px; }
   /* On a phone the bar has Install, and the map comes sooner. */
