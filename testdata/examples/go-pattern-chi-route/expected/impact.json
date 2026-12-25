@@ -13,6 +13,11 @@
     "open": "go-module:.",
     "selected": [
       {
+        "part": "dir:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "go-module:.",
         "boxes": [],
         "lines": []

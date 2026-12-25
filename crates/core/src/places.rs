@@ -35,7 +35,7 @@ pub(crate) use items::{outside_size, path_width};
 pub use number::Decimal;
 pub(crate) use of_request::path_places;
 pub use of_request::{RequestPlace, RowPlace, WordPlace};
-pub(crate) use quiet::{Block, QUIET_HEIGHT, QUIET_STEP, fit, quiet_width};
+pub(crate) use quiet::{Block, PART_OF, QUIET_HEIGHT, QUIET_STEP, fit, quiet_width};
 pub use quiet::{QuietPlace, QuietPlaces};
 
 /// The size of a box of the band `code` or `store`, and of the box of the

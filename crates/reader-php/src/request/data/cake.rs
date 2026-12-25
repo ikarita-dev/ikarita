@@ -20,7 +20,7 @@ const WRITES: [&str; 11] = [
     "updateall",
 ];
 /// The methods of a query that name other tables.
-const JOINS: [&str; 5] = [
+pub(super) const JOINS: [&str; 5] = [
     "contain",
     "innerjoinwith",
     "leftjoinwith",
@@ -97,6 +97,9 @@ impl Tables<'_> {
                 (!ENDS.contains(&call.method)).then_some(Of::Query(data))
             }
             Of::Open => {
+                if JOINS.contains(&call.method) {
+                    self.joined_here(call, here);
+                }
                 self.unnamed(call, here);
                 Some(Of::Open)
             }
@@ -154,6 +157,9 @@ impl Tables<'_> {
             }
         }
         self.finder(&data, call, here);
+        if method == "find" {
+            self.joined(&data, call, "contain.", here);
+        }
         // They write the table between the two, which has a name by rule.
         if matches!(method, "link" | "unlink" | "replacelinks") {
             here.open(call.line);
@@ -174,6 +180,8 @@ impl Tables<'_> {
                 here.write(&data, call.line);
                 Some(Of::Query(data))
             }
+            // The name of the table stands for the table in a join.
+            "gettable" => Some(Of::Table(data)),
             "getassociation" => {
                 let other = self.association(own?, last(call.words.first()?))?;
                 Some(Of::Table(other))
@@ -190,19 +198,6 @@ impl Tables<'_> {
             && let (Some(own), Some(word)) = (own, call.words.first())
         {
             here.step(&own, &format!("find{}", word.to_ascii_lowercase()));
-        }
-    }
-
-    /// The tables that a query names by its associations: `Loans.Members`.
-    fn joined(&self, data: &Data, call: Call<'_>, start: &str, here: &mut Here<'_>) {
-        for path in with(call, start) {
-            let mut of = Some(data.clone());
-            for name in path.split('.') {
-                let own = of.and_then(|of| self.class(of.class.as_deref()?));
-                of = own.and_then(|own| self.association(&own, name));
-                let Some(other) = &of else { break };
-                here.read(other, call.line);
-            }
         }
     }
 
@@ -223,12 +218,20 @@ impl Tables<'_> {
             let mut words = asks
                 .flat_map(|member| &member.asks)
                 .filter_map(|ask| match ask {
-                    Ask::Call(_, method, words, ..) if method == "addassociations" => Some(words),
+                    Ask::Call(_, method, words, ..) => Some((method.as_str(), words)),
                     _ => None,
                 });
             let ends = format!(".{name}");
             words
-                .any(|words| words.iter().any(|word| word.ends_with(&ends)))
+                .any(|(method, words)| match method {
+                    "addassociations" => words.iter().any(|word| word.ends_with(&ends)),
+                    // PHP does not see the case of a method: `belongsto('Users')`.
+                    "belongsto" | "hasone" | "hasmany" | "belongstomany" => {
+                        words.first().is_some_and(|word| word == name)
+                            && !words.iter().any(|word| word.starts_with("className."))
+                    }
+                    _ => false,
+                })
                 .then(|| self.table(name, own.line[0].1))
         })
     }

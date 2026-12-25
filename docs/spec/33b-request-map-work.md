@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:27:50+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -76,8 +76,8 @@ below. It gives the complete list; the page cuts it.
 - **The size.** The style and the script are 177 764 of 180 000 bytes (D336).
   The patch of the prototype has about 14 000 bytes with its places by
   hand, which the core will do. The estimate for the page alone is 8 000 to
-  10 000 bytes. It does not fit in 180 000, so the limit became 192 000
-  bytes (D748). It is 200 000 bytes today (D880).
+  10 000 bytes. It does not fit in 180 000, so the limit is 192 000 bytes
+  (D748). It is 204 000 bytes today (D893).
 - **The list of all files** makes the data larger. `example-fleet` has
   283 421 of 285 000 bytes (D338). The tree is written with each folder one
   time. A repository with more than 5 000 files with no part has only the
@@ -214,7 +214,7 @@ CakePHP with no app (croogo) has no path of a request and no list.
 The owner answered the two open questions on 2026-12-24:
 
 1. **The size of the page:** the style and the script have at most 192 000
-   bytes (D748; 200 000 today, D880). The first picture still shows in less than 300 ms.
+   bytes (D748; 204 000 today, D893). The first picture still shows in less than 300 ms.
 2. **Release A is first:** the complete tree (D749).
 
 There is no open question.

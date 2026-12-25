@@ -4,7 +4,7 @@ title: "ikarita spec 28a — content folders and static folders: the rule, the p
 description: "How the map shows the pieces of an app that are not code: a folder of content that the code reads (lessons, articles, data files) as a data part on level 1, and the static folder that a website serves (fonts, pictures, text files) as a part inside its App. One box for each folder, with facts in place of a description, a line from the parts that read it, and the fact `shown at`: the pages and routes that show the content. The stacks of the first release and of the second release. The owner accepted the design on 2026-12-23; release A (JavaScript and Ruby) is built."
 tags: [ikarita, spec, content, static, map-every-piece]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:28:00+09:00" }
 ---
 
 This file is the first of two files on the pieces of an app that are not
@@ -437,9 +437,9 @@ the folder of an App.
 Translations are content: a person reads them in the app.
 
 **`shown at`** follows the Go and Rust lines `go-import`, `use-line` and
-`path` to a part with routes (net/http, chi, Axum, `worker::Router`). It
-stops at 6 steps as before. The map has no routes of Gin, Echo, Fiber,
-Actix, Rocket and Warp, so there it gives no fact. A route in the root file
+`path` to a part with routes (net/http, chi, Gin, Echo, gorilla/mux, Axum,
+`worker::Router`). It stops at 6 steps as before. The map has no routes of
+Fiber, Actix, Rocket and Warp, so there it gives no fact. A route in the root file
 of a crate (`main.rs`) belongs to the App, and the map draws no line from
 an App to a module inside it: a folder that only such a module reads has
 no `shown at`.

@@ -24,7 +24,8 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:7`](../../../../../crates/core/src/flow/more.rs#L7)
-- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/more.rs:10`](../../../../../crates/core/src/flow/more.rs#L10)
+- [module `ikarita-core::flow::source`](source.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:9`](../../../../../crates/core/src/flow/more.rs#L9)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/more.rs:11`](../../../../../crates/core/src/flow/more.rs#L11)
 
 ## Used by
 
@@ -39,9 +40,11 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__flow__level["module level"]
   crate__ikarita_core__flow__more["module more"]:::this
+  crate__ikarita_core__flow__source["module source"]
   crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__flow__level -.-> crate__ikarita_core__flow__more
   crate__ikarita_core__flow__more -.-> crate__ikarita_model
+  crate__ikarita_core__flow__more -.-> crate__ikarita_core__flow__source
   crate__ikarita_core__flow__more -.-> crate__ikarita_core__request
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

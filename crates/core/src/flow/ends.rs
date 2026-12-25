@@ -6,6 +6,7 @@ use std::collections::BTreeMap;
 use ikarita_model::{Map, Part, Relation, Role, StableName};
 
 use super::level::{Maker, Pair};
+use super::source::inside;
 use super::{Column, FlowBox};
 use crate::request::app_of;
 
@@ -34,14 +35,18 @@ impl Maker<'_> {
         });
         gone.map(|part| {
             let path = part.code.path.as_str();
-            let module = path
-                .strip_suffix("/mod.rs")
+            let folder = path.rsplit_once('/').map(|(folder, _)| folder);
+            let module = folder
+                .filter(|folder| path.ends_with("/mod.rs") || *folder == part.name.key())
                 .map(|folder| format!("{folder}/"));
             let path = module.unwrap_or_else(|| path.to_owned());
+            // As the other boxes of a module: `internal/stock/`.
+            let is_module = !self.flow.name.ends_with('/');
+            let own = is_module.then(|| inside(&self.flow.source, &path));
             let last = path.trim_end_matches('/').rfind('/').map_or(0, |at| at + 1);
             FlowBox {
                 part: part.name.clone(),
-                name: path[last..].to_owned(),
+                name: own.flatten().unwrap_or(&path[last..]).to_owned(),
                 column: Column::Helper,
                 urls: 0,
                 kind: String::new(),
@@ -57,7 +62,9 @@ impl Maker<'_> {
 
     /// The box of a part of a map, or of the file of the App with the fact.
     fn end(&self, map: &Map, relation: &Relation, name: &StableName) -> Option<End> {
-        if *name == self.flow.app {
+        // The files of a found line are the ones of its start.
+        let is_split = self.flow.split.as_ref() == Some(name) && relation.from == *name;
+        if *name == self.flow.app || is_split {
             let mut files = relation
                 .found
                 .iter()

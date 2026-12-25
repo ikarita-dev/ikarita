@@ -417,6 +417,74 @@
       ]
     },
     {
+      "name": "php-file:src/Controller/ReportsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "ReportsController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Counts the work of a month.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Counts the work of a month.",
+          "place": {
+            "path": "src/Controller/ReportsController.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /reports/compare/{table}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/ReportsController.php",
+            "line": 34
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /reports/month",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/ReportsController.php",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /reports/parts",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/ReportsController.php",
+            "line": 23
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/ReportsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/ReportsController.php"
+      ]
+    },
+    {
       "name": "php-file:src/Model/Table/BikesTable.php",
       "kind": "php-file",
       "role": "inside",
@@ -741,7 +809,7 @@
       "facts": [
         {
           "name": "urls",
-          "value": "10, 5 of them under /repairs"
+          "value": "13, 5 of them under /repairs"
         }
       ],
       "tags": [],
@@ -1274,6 +1342,21 @@
       ]
     },
     {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/ReportsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 17
+          },
+          "name": "ANY /reports/compare/{table}"
+        }
+      ]
+    },
+    {
       "from": "template-folder:templates/Bikes",
       "to": "template-folder:templates/element",
       "exact": true,
@@ -1398,6 +1481,13 @@
       }
     },
     {
+      "text": "queries of a CakePHP or a Laravel app whose table the code does not name",
+      "place": {
+        "path": "src/Controller/ReportsController.php",
+        "line": 37
+      }
+    },
+    {
       "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
@@ -1421,7 +1511,7 @@
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel and Rails",
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux",
       "place": null
     }
   ],

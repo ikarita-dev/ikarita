@@ -20,3 +20,10 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-25T07:02:24+09:00
 commit = "3382b229c0c6b28ba3cd7574622808f07530e81c"
 code = "sha256:8270ec023f12586a"
+
+["module:ikarita-reader-go::request::reach::kept"]
+text = "Finds the functions that a variable of a Go package keeps in a list or a map, so that the map shows, as approximate, what a request can run through it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-25T11:33:42+09:00
+commit = "bd2454f3a41adc602b6fffbcca9bf94d236b80ba"
+code = "sha256:4d279584902d8906"

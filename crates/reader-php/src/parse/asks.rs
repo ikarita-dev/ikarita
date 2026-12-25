@@ -1,17 +1,22 @@
 //! What each method does with its objects, in the order of the code: the calls, the relations and the rows, so that the map knows which tables an address reads and writes (35a).
 
+pub(crate) use joins::Join;
 use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
 
-use super::eval::Members;
 use super::inside::{Inside, property, type_of};
 use super::members::Seen;
-use super::{fixed_text, line_of, text};
+use super::{line_of, text};
+use closures::{Outside, is_closure};
+use joins::Part;
 
 mod closures;
+mod joins;
 mod words;
+
+pub(super) use words::table;
 
 /// One value that a method uses. A number is the place of an earlier value
 /// of the same method.
@@ -42,6 +47,12 @@ pub(crate) enum Ask {
     /// The query that a closure gets.
     #[serde(rename = "q")]
     Query(u32),
+    /// A table that a call joins to a query.
+    #[serde(rename = "j")]
+    Join(Join),
+    /// The query of a relation that a closure gets: `Lines` of a query.
+    #[serde(rename = "l")]
+    Related(u32, String),
 }
 
 /// The state inside one method.
@@ -51,6 +62,12 @@ pub(super) struct Room {
     /// The values by node, and the properties by their name.
     nodes: HashMap<usize, Option<u32>>,
     named: HashMap<(u32, String), u32>,
+    /// The texts and the lists that the code gives to each variable.
+    parts: HashMap<String, Vec<Part>>,
+    /// The value that a call gives to a closure, and what is outside the
+    /// open closures.
+    given: HashMap<usize, u32>,
+    outside: Vec<Outside>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -73,13 +90,16 @@ pub(super) fn take(
     inside: &mut Inside,
 ) {
     let field = |name: &str| node.child_by_field_name(name);
+    inside.room.close(node);
     match kind {
+        "anonymous_function" | "arrow_function" => inside.room.open(node, seen.source),
         "simple_parameter" | "property_promotion_parameter" => {
             let class = field("type").and_then(|node| type_of(node, seen));
             if let (Some(name), Some(class)) = (field("name"), class) {
                 let name = property(text(name, seen.source));
                 // A closure of a query names only `Builder`.
-                let known = inside.room.vars.contains_key(&name) && is_builder(&class);
+                let is_query = is_builder(&class) || class.starts_with("Cake\\ORM\\Query");
+                let known = inside.room.vars.contains_key(&name) && is_query;
                 if !known {
                     inside.room.vars.insert(name, Var::Class(class));
                 }
@@ -89,7 +109,9 @@ pub(super) fn take(
             let (Some(left), Some(right)) = (field("left"), field("right")) else {
                 return;
             };
-            let value = Asks::new(seen, member, inside).value(right, 0);
+            let mut asks = Asks::new(seen, member, inside);
+            let value = asks.value(right, 0);
+            asks.keep_part(left, right);
             if left.kind() == "variable_name" {
                 let name = property(text(left, seen.source));
                 match value {
@@ -100,29 +122,20 @@ pub(super) fn take(
                 inside.members[member].sets.push((name.to_owned(), at));
             }
         }
-        "foreach_statement" => {
-            let (Some(list), Some(item)) = (node.named_child(0), node.named_child(1)) else {
-                return;
-            };
-            let item = match item.kind() {
-                "pair" => item.named_child(1),
-                _ => Some(item),
-            };
-            let mut asks = Asks::new(seen, member, inside);
-            if let Some(item) = item.filter(|item| item.kind() == "variable_name")
-                && let Some(list) = asks.value(list, 0)
-                && let Some(row) = asks.push(Ask::Row(list))
-            {
-                let name = property(text(item, seen.source));
-                inside.room.vars.insert(name, Var::At(row));
+        "augmented_assignment_expression" => {
+            if let (Some(left), Some(right)) = (field("left"), field("right")) {
+                Asks::new(seen, member, inside).keep_part(left, right);
             }
+        }
+        "foreach_statement" => {
+            Asks::new(seen, member, inside).rows(node);
         }
         "return_statement" => {
             let mut above = seen.above.iter().rev();
             let closure = above
                 .by_ref()
                 .take_while(|node| node.kind() != "method_declaration")
-                .any(|node| matches!(node.kind(), "anonymous_function" | "arrow_function"));
+                .any(|node| is_closure(*node));
             if !closure
                 && let Some(value) = node.named_child(0)
                 && let Some(at) = Asks::new(seen, member, inside).value(value, 0)
@@ -141,14 +154,6 @@ pub(super) fn take(
         }
         _ => {}
     }
-}
-
-/// The fixed name of the table of a model, or of the default table of a
-/// controller.
-pub(super) fn table(members: &Members<'_>, source: &str) -> Option<String> {
-    let names = ["$table", "$_table", "$defaultTable"];
-    let value = names.iter().find_map(|name| members.get(*name))?;
-    fixed_text(*value, source)
 }
 
 pub(crate) fn is_builder(class: &str) -> bool {
@@ -298,9 +303,11 @@ impl<'a, 's, 't> Asks<'a, 's, 't> {
                         }
                     },
                     None => self.value(field("object")?, depth + 1),
-                }?;
+                };
                 let name = field("name").filter(|name| name.kind() == "name")?;
                 let method = text(name, source).to_ascii_lowercase();
+                self.joins(&method, node, of);
+                let of = of?;
                 self.closures(node, of, &method);
                 // `$this->paginate($this->Orders)`, `$this->visible($query)`.
                 let given = first(node)
@@ -309,7 +316,12 @@ impl<'a, 's, 't> Asks<'a, 's, 't> {
                     })
                     .and_then(|value| self.value(value, depth + 1));
                 let words = self.words_of(&method, node);
-                self.push(Ask::Call(of, method, words, line_of(name), given))
+                let find = method == "find";
+                let at = self.push(Ask::Call(of, method, words, line_of(name), given))?;
+                if find {
+                    self.joins_of_options(node, at);
+                }
+                self.returned(node).or(Some(at))
             }
             "function_call_expression" => {
                 let function = field("function").filter(|name| name.kind().ends_with("name"))?;

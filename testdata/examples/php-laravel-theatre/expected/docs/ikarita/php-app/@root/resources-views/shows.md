@@ -26,7 +26,7 @@ None.
 
 ## Used by
 
-- [folder `app`](../app.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:22`](../../../../../app/Http/Controllers/ShowController.php#L22)
+- [folder `app`](../app.md) · exact · 1 relation of a part inside · [`app/Http/Controllers/ShowController.php:23`](../../../../../app/Http/Controllers/ShowController.php#L23)
 
 ## Addresses to check
 

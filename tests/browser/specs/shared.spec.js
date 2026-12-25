@@ -200,8 +200,9 @@ test('the HTML of a snapshot is drawn as text', async ({ page }) => {
 // format 5 (D412), and a share of 0.1.0-alpha.18 a snapshot 8 with format 6
 // (D543), and a share of 0.1.0-alpha.19 a snapshot 9 with format 7 (D548).
 // 0.1.0-alpha.20 to 0.1.0-alpha.26 write a snapshot 10 with format 8 (D575), and
-// 0.1.0-alpha.27 a snapshot 12 with format 9 (D770), and 0.1.0-alpha.28 a
-// snapshot 13 (D786). This version writes a snapshot 14 (D849).
+// 0.1.0-alpha.27 a snapshot 12 with format 9 (D770), 0.1.0-alpha.28 a
+// snapshot 13 (D786), and 0.1.0-alpha.29 a snapshot 14 (D850). This version
+// writes a snapshot 15 (D849).
 // Each share still opens with the view of its own version: the legend of
 // 0.1.0-alpha.8 and older has no line `Version:`, and from 0.1.0-alpha.9
 // the line names the version of the share (D345).

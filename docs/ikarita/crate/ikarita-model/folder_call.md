@@ -35,7 +35,9 @@ Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-model::page_files`](page_files.md) · approximate · `use` line · [`crates/model/src/page_files.rs:5`](../../../../crates/model/src/page_files.rs#L5)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -44,12 +46,14 @@ flowchart TB
   crate__ikarita_model__folder_Ucall["module folder_call"]:::this
   crate__ikarita_model__folder_Upart["module folder_part"]
   crate__ikarita_model__map["module map"]
+  crate__ikarita_model__page_Ufiles["module page_files"]
   crate__ikarita_model__repo_Upath["module repo_path"]
   crate__ikarita_model__stable_Uname["module stable_name"]
   crate__ikarita_model__folder_Ucall -.-> crate__ikarita_model__folder_Upart
   crate__ikarita_model__folder_Ucall -.-> crate__ikarita_model__map
   crate__ikarita_model__folder_Ucall -.-> crate__ikarita_model__repo_Upath
   crate__ikarita_model__folder_Ucall -.-> crate__ikarita_model__stable_Uname
+  crate__ikarita_model__page_Ufiles -.-> crate__ikarita_model__folder_Ucall
   classDef this stroke-width:3px
 ```
 

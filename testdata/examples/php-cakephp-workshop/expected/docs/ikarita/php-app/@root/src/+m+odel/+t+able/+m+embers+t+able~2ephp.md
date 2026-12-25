@@ -32,7 +32,7 @@ None.
 
 ## Addresses to check
 
-- `/`, `/bikes`, `/bikes/{id}`, `/export/{table}`, `/help`, `/repairs`, `/repairs/add`, `/repairs/{id}`, `/repairs/{id}/close`, `/repairs/{id}/delete`
+- `/`, `/bikes`, `/bikes/{id}`, `/export/{table}`, `/help`, `/repairs`, `/repairs/add`, `/repairs/{id}`, `/repairs/{id}/close`, `/repairs/{id}/delete`, `/reports/compare/{table}`, `/reports/month`, `/reports/parts`
 
 ## Neighbours
 

@@ -29,7 +29,8 @@ None.
 - [module `ikarita-reader-go::env`](env.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/parse.rs:9`](../../../../crates/reader-go/src/parse.rs#L9)
 - [module `ikarita-reader-go::folders`](folders.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/parse.rs:10`](../../../../crates/reader-go/src/parse.rs#L10)
 - [module `ikarita-reader-go::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:11`](../../../../crates/reader-go/src/parse.rs#L11)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · path in the code · [`crates/reader-go/src/parse.rs:93`](../../../../crates/reader-go/src/parse.rs#L93)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · path in the code · [`crates/reader-go/src/parse.rs:96`](../../../../crates/reader-go/src/parse.rs#L96)
+- [module `ikarita-reader-go::request`](request.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-go/src/parse.rs:12`](../../../../crates/reader-go/src/parse.rs#L12)
 
 Indirect: 13 more parts, through the parts above.
 
@@ -40,9 +41,9 @@ Indirect: 13 more parts, through the parts above.
 - [module `ikarita-reader-go::env`](env.md) · approximate · `use` line · [`crates/reader-go/src/env.rs:8`](../../../../crates/reader-go/src/env.rs#L8)
 - [module `ikarita-reader-go::folders`](folders.md) · approximate · `use` line · [`crates/reader-go/src/folders.rs:11`](../../../../crates/reader-go/src/folders.rs#L11)
 - [module `ikarita-reader-go::package`](package.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:12`](../../../../crates/reader-go/src/package.rs#L12)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/reader-go/src/patterns.rs:23`](../../../../crates/reader-go/src/patterns.rs#L23)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/reader-go/src/patterns.rs:20`](../../../../crates/reader-go/src/patterns.rs#L20)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

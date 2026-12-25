@@ -37,7 +37,7 @@ fn the_walk_enters_and_leaves_each_node_once() {
             count += 1;
             most = most.max(depth);
         }
-        Step::Leave(_) => depth -= 1,
+        Step::Leave => depth -= 1,
     });
     assert_eq!(depth, 0);
     assert_eq!(count, nodes(root).len());

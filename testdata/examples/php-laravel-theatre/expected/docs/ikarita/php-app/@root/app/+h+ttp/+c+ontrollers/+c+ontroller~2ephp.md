@@ -30,7 +30,7 @@ None.
 
 ## Addresses to check
 
-- `/`, `/about`, `/account`, `/account/export/{table}`, `/report`, `/shows/{show}`, `/shows/{show}/tags`, `/shows/{show}/tickets`, `/tickets/{ticket}`
+- `/`, `/about`, `/account`, `/account/export/{table}`, `/report`, `/report/seats`, `/report/with/{table}`, `/shows/{show}`, `/shows/{show}/tags`, `/shows/{show}/tickets`, `/tickets/{ticket}`
 
 ## Neighbours
 

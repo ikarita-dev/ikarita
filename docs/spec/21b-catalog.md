@@ -4,7 +4,7 @@ title: "ikarita spec — the catalog of known packages"
 description: "The one reviewed catalog that maps a package of npm, crates.io or Go modules to an outside service or a database engine in 0.1.0-alpha.7: where it lives, its format, the match of a package, the rules of review, its tests, how a contributor adds a row, and the first 58 targets with their exact package names. The second of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:27:50+09:00" }
 ---
 
 This file is the second of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -293,7 +293,7 @@ Two notes for the owner:
 | --- | --- | --- | --- | --- | --- |
 | `postgresql` | PostgreSQL | `DATABASE_URL` `POSTGRES_` `PG` | `pg`, `postgres`, `@neondatabase/serverless`, `@vercel/postgres`, `drizzle-orm/pg-core`, `drizzle-orm/node-postgres`, `drizzle-orm/postgres-js`, `drizzle-orm/neon-http`, `drizzle-orm/neon-serverless`, `drizzle-orm/vercel-postgres`, `@prisma/client` with `postgresql` | `tokio-postgres`, `postgres`, `deadpool-postgres`, `sqlx` with `postgres`, `diesel` with `postgres`, `sea-orm` with `sqlx-postgres` | `github.com/jackc/pgx`, `github.com/lib/pq`, `gorm.io/driver/postgres` |
 | `mysql` | MySQL | `MYSQL_` | `mysql2`, `mysql`, `@planetscale/database`, `drizzle-orm/mysql-core`, `drizzle-orm/mysql2`, `drizzle-orm/planetscale-serverless`, `@prisma/client` with `mysql` | `mysql_async`, `mysql`, `sqlx` with `mysql`, `diesel` with `mysql`, `sea-orm` with `sqlx-mysql` | `github.com/go-sql-driver/mysql`, `gorm.io/driver/mysql` |
-| `sqlite` | SQLite | `SQLITE_` | `better-sqlite3`, `sqlite3`, `drizzle-orm/better-sqlite3`, `drizzle-orm/bun-sqlite`, `@prisma/client` with `sqlite` | `rusqlite`, `sqlx` with `sqlite`, `diesel` with `sqlite`, `sea-orm` with `sqlx-sqlite` | `github.com/mattn/go-sqlite3`, `modernc.org/sqlite`, `gorm.io/driver/sqlite` |
+| `sqlite` | SQLite | `SQLITE_` | `better-sqlite3`, `sqlite3`, `drizzle-orm/better-sqlite3`, `drizzle-orm/bun-sqlite`, `@prisma/client` with `sqlite` | `rusqlite`, `sqlx` with `sqlite`, `diesel` with `sqlite`, `sea-orm` with `sqlx-sqlite` | `github.com/mattn/go-sqlite3`, `modernc.org/sqlite`, `github.com/glebarez/sqlite`, `gorm.io/driver/sqlite` |
 | `libsql` | libSQL | `LIBSQL_` `TURSO_` | `@libsql/client`, `drizzle-orm/libsql` | `libsql` | `github.com/tursodatabase/libsql-client-go` |
 | `mongodb` | MongoDB | `MONGODB_` `MONGO_` | `mongodb`, `mongoose`, `@prisma/client` with `mongodb` | `mongodb` | `go.mongodb.org/mongo-driver` |
 | `redis` | Redis | `REDIS_` `UPSTASH_REDIS_` | `redis`, `ioredis`, `@upstash/redis` | `redis`, `fred` | `github.com/redis/go-redis`, `github.com/gomodule/redigo` |

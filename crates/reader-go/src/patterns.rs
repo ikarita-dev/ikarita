@@ -3,11 +3,8 @@
 //! its built files that parse and have the name of the package. The owner
 //! of each entry point is the Go package.
 
-pub(crate) mod chi;
 pub(crate) mod cobra;
-pub(crate) mod net_http;
 mod node;
-mod receiver;
 mod source;
 
 pub(crate) use node::{
@@ -62,13 +59,9 @@ pub(crate) trait GoSearch {
     fn end(self: Box<Self>, unit: &GoUnit) -> (PatternFound, Budget);
 }
 
-/// The patterns of the Go reader, in the order of 05c. A new pattern adds
-/// one line here (03c).
-pub(crate) const PATTERNS: [&dyn GoPattern; 3] = [
-    &net_http::NetHttpRoute,
-    &chi::ChiRoute,
-    &cobra::CobraCommand,
-];
+/// The patterns of the Go reader that read one package. The patterns of the
+/// routes read the packages of the repository together (33e).
+pub(crate) const PATTERNS: [&dyn GoPattern; 1] = [&cobra::CobraCommand];
 
 /// The unit of a Go pattern: one Go package (03c).
 pub(crate) struct GoUnit {
@@ -153,15 +146,6 @@ impl Default for Searches {
 }
 
 impl Searches {
-    /// The searches after the first sweep on each file of the unit, for
-    /// the tests.
-    #[cfg(test)]
-    pub(crate) fn of(unit: &GoUnit) -> Self {
-        let mut searches = Searches::default();
-        unit.each(|at, file, syntax| searches.first(at, &file.path, syntax));
-        searches
-    }
-
     /// The first sweep, on the file at this index of the unit.
     pub(crate) fn first(&mut self, at: usize, path: &str, syntax: &Syntax) {
         for search in &mut self.searches {

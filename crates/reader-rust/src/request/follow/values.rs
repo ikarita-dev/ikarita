@@ -11,8 +11,8 @@ use ikarita_model::{HOLE, Place, TableAccess};
 use super::index::Index;
 use super::names::{Def, Space};
 use crate::request::outline::{Names, Text, TextPart, TypeKind, TypeText};
-use crate::request::sql::Schema;
 use crate::request::words::is_holder;
+use ikarita_model::sql::Schema;
 
 mod run;
 
@@ -44,6 +44,8 @@ pub(crate) struct Reached {
     pub tables: BTreeMap<TableUse, bool>,
     /// The types with a template.
     pub templates: BTreeSet<usize>,
+    /// The files with the SQL that it runs.
+    pub queries: BTreeSet<String>,
 }
 
 /// The values and what the function reaches.

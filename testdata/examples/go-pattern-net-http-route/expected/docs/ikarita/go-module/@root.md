@@ -19,7 +19,9 @@ No description yet.
 ## Entry points and pages
 
 - REST `ANY /ping` · [Go package `admin`](@root/admin.md) · [`admin/admin.go:24`](../../../admin/admin.go#L24)
+- REST `ANY /staff/report` · [Go package `admin`](@root/admin.md) · [`admin/admin.go:25`](../../../admin/admin.go#L25)
 - REST `ANY /static/` · [Go package `api`](@root/api.md) · [`api/api.go:8`](../../../api/api.go#L8)
+- REST `ANY /unknown` · [Go package `admin`](@root/admin.md) · [`admin/admin.go:27`](../../../admin/admin.go#L27)
 - REST `ANY example.com/health` · [Go package `api`](@root/api.md) · [`api/api.go:11`](../../../api/api.go#L11)
 - REST `DELETE /orders/{id}` · [Go package `admin`](@root/admin.md) · [`admin/admin.go:23`](../../../admin/admin.go#L23)
 - REST `GET /products/{id}` · [Go package `api`](@root/api.md) · [`api/api.go:7`](../../../api/api.go#L7)

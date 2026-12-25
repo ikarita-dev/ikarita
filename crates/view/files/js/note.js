@@ -32,7 +32,7 @@ function changeSummary(data, levelChange) {
 }
 
 // The sentence of the impact view (12c, D187).
-function impactLine(label, { usedBy, uses }) {
+function impactLine(label, { usedBy, uses }, routes) {
   const sign = (cls, text) => element('span', `impact-sign ${cls}`, text, { 'aria-hidden': 'true' });
   const name = element('strong', null, label);
   const [users, needs] = [usedBy, uses].map((walk) => {
@@ -41,20 +41,21 @@ function impactLine(label, { usedBy, uses }) {
   });
   return element('span', 'impact-line', [
     users.direct ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]
-      : ['Nothing on the map uses ', name, '.'],
+      // The routes reach a file of templates or SQL, and no part does.
+      : routes ? [sign('i-usedby', '▲'), ` ${routes} can use a file of `, name, '.'] : ['Nothing on the map uses ', name, '.'],
     needs.direct ? [' ', sign('i-uses', '▼'), ` It uses ${plural(needs.direct, 'part')}.`] : ' It uses no other part on the map.',
   ]);
 }
 
 // With the notices of a changed position (12f).
-function showNote(node, data, change, state, notices, impact, label) {
+function showNote(node, data, change, state, notices, impact, label, routes) {
   const help = (text) => element('span', 'help', text);
   node.replaceChildren();
   append(node, [
     data.mode !== 'local' && snapshotLine(data),
     state.view === 'change' && changeSummary(data, change ? change.level(state.open) : null),
     state.view === 'impact' && state.sel === null && help('Select a part to see what can break if you change it.'),
-    state.view === 'impact' && impact && impactLine(label, impact),
+    state.view === 'impact' && impact && impactLine(label, impact, routes),
     state.view !== 'impact' && byId('map').matches('.many-lines') && help('Select a part to see its lines.'),
     notices.map((text) => element('span', 'notice', text)),
   ]);

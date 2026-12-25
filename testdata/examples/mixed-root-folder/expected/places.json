@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 762,
+      "width": 751,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 702,
+        "width": 691,
         "height": 192,
         "heightNow": 192
       },
@@ -56,7 +56,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 145,
         "boxes": [
           [
             "scripts",
@@ -68,13 +68,13 @@
     },
     {
       "open": "crate:mixed-tools",
-      "width": 605,
+      "width": 594,
       "height": 352,
       "rowCount": 3,
       "frame": {
         "x": 39,
         "y": 134,
-        "width": 535.6,
+        "width": 524.6,
         "height": 216,
         "heightNow": 216
       },
@@ -132,7 +132,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 145,
         "boxes": [
           [
             "scripts",
@@ -144,13 +144,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 668,
+      "width": 657,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 607.6,
+        "width": 596.6,
         "height": 192,
         "heightNow": 192
       },
@@ -195,7 +195,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 145,
         "boxes": [
           [
             "scripts",

@@ -32,7 +32,7 @@ x-ikarita-format: "1"
 
 ## Used by
 
-- [routes `routes`](../../../routes.md) · exact · runs `POST /shows/{show}/tickets` · [`routes/web.php:13`](../../../../../../../routes/web.php#L13)
+- [routes `routes`](../../../routes.md) · exact · runs `POST /shows/{show}/tickets` · [`routes/web.php:15`](../../../../../../../routes/web.php#L15)
 
 ## Neighbours
 

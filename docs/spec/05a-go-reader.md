@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:59:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:24:00+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -355,8 +355,7 @@ package:
   sweeps**, in the order of the unit. Each sweep goes over the files one
   time and gives each syntax tree to each pattern that needs the sweep;
   between the sweeps a pattern resolves what it took from the files (the
-  known names of the receiver rule, the functions and constructors of
-  cobra). The first sweep runs while the reader reads the files, on each
+  functions and constructors of cobra). The first sweep runs while the reader reads the files, on each
   tree that it holds, for each pattern, before the reader knows which
   patterns the package turns on; the second sweep runs after the read.
 - The reader keeps the syntax trees of the files of a package, at most

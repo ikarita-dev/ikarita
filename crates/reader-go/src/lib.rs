@@ -27,6 +27,7 @@ mod parse;
 mod paths;
 mod patterns;
 mod relations;
+mod request;
 mod stack;
 mod tags;
 mod tokens;
@@ -43,6 +44,7 @@ use ikarita_model::{
 
 use crate::child::GoPackages;
 use crate::package::{module_part, read_package};
+use crate::request::request_facts;
 use crate::stack::STACK;
 use ikarita_model::on_large_stack;
 
@@ -111,8 +113,9 @@ impl Reader for GoReader {
         let (package_facts, variables, env_entries) =
             packages::facts(&packages, &owners, &modules, &go_mods);
         let (addresses, address_entries) = packages::address_facts(&packages);
-        let folders = folders::folder_calls(&tree.files, &packages, &owners, &modules);
+        let mut folders = folders::folder_calls(&tree.files, &packages, &owners, &modules);
         let (uses, ambiguous) = relations::relations(&packages);
+        let folders_served = std::mem::take(&mut folders.served);
         let mut not_looked_for = entries::entries(&tree.files, &modules, &packages);
         not_looked_for.extend(ambiguous);
         not_looked_for.extend(env_entries);
@@ -121,6 +124,21 @@ impl Reader for GoReader {
         for package in &mut packages {
             not_looked_for.append(&mut package.pattern_entries);
         }
+        let request = on_large_stack("go-request", STACK, || {
+            let read = |path: &str| std::fs::read_to_string(tree.root.join(path)).ok();
+            let folders: Vec<&str> = modules.iter().map(|own| own.folder.as_str()).collect();
+            request_facts(&mut packages, &tree.files, &read, &folders_served, &folders)
+        })?;
+        // The code of each module.
+        let files = modules.iter().enumerate().map(|(at, module)| {
+            let own = packages.iter().zip(&owners);
+            let own = own.filter(|(_, owner)| **owner == at);
+            let files = own.flat_map(|(package, _)| &package.content);
+            let files = files.map(|(path, _)| path.clone()).collect();
+            (module.name.clone(), files)
+        });
+        let not_followed = request.not_followed(files);
+        not_looked_for.extend(request.entries);
         let mut parts: Vec<_> = modules
             .iter()
             .map(|module| module_part(module, &packages))
@@ -135,12 +153,17 @@ impl Reader for GoReader {
                 .collect(),
             not_owned,
             not_looked_for,
-            served: folders.served,
+            served: folders_served,
             reads: folders.reads,
             packages: package_facts,
             variables,
             runs: Vec::new(),
             addresses,
+            starts: request.starts,
+            steps: request.steps,
+            tables: request.tables,
+            not_followed,
+            can_reach: true,
             from_files: modules
                 .iter()
                 .filter_map(|module| module.from_files.clone())

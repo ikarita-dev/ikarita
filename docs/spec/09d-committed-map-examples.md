@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: examples"
 description: "Gives two files of the committed map of example-shop byte for byte, the README and the page of the crate shop-api, written exactly by the rules of the committed map; the tests are in 09e."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:16:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:27:50+09:00" }
 ---
 
 This file is the fourth of five files on the committed map. It gives two
@@ -42,6 +42,10 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. This list can miss an address. The map does not follow a layer, a job, a function that a template calls or a trait of a library.
+
 ## What the map did not look for
 
 - Axum routes from .route_service and .nest_service
@@ -58,7 +62,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - clap commands made with the builder API
 - cobra command trees across Go packages
 - entry points of frameworks with no pattern
-- net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
@@ -66,7 +69,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - whether a Tauri command is registered
 - which Rust code a cfg condition or a feature turns off
 - worker::Router routes that are not in one chain from Router::new

@@ -28,6 +28,10 @@ None.
 
 - [crate `library-desk`](../library-desk.md) · approximate · 1 relation of a part inside · [`src/loans/mod.rs:6`](../../../../src/loans/mod.rs#L6)
 
+## Addresses to check
+
+- `/loans`, `/loans/{id}`
+
 ## Neighbours
 
 ```mermaid

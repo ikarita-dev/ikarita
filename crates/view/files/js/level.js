@@ -196,7 +196,7 @@ function drawLevel(svg, view, entering) {
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
   const words = svgElement('g', { class: 'words' }, [
     places.request && requestNode(places.request),
-    places.flow && [places.flow.shared.map(sharedNode), places.flow.captions.map(wordNode)],
+    places.flow && [places.flow.shared.map(requestNode), places.flow.captions.map(wordNode)],
     places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
     (places.rows || []).map((row) => {
       const node = rowNode(row, places.flow ? view.unfold : view.open, parts.get(row.part));
@@ -209,8 +209,9 @@ function drawLevel(svg, view, entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
-  const full = !places.request && !places.flow && lines.childNodes.length > FULL_LINES;
-  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? ' many-lines' : ''}`);
+  const full = lines.childNodes.length > FULL_LINES;
+  const isRequest = places.request || places.flow;
+  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? (isRequest ? ' many-pairs' : ' many-lines') : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 

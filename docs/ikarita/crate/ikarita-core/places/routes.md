@@ -25,11 +25,12 @@ None.
 ## Uses
 
 - [module `ikarita-core::places::frame`](frame.md) · approximate · `use` line, path in the code · [`crates/core/src/places/routes.rs:8`](../../../../../crates/core/src/places/routes.rs#L8)
-- [module `ikarita-core::places::items`](items.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:9`](../../../../../crates/core/src/places/routes.rs#L9)
-- [module `ikarita-core::places::layout`](layout.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:10`](../../../../../crates/core/src/places/routes.rs#L10)
-- [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line, path in the code · [`crates/core/src/places/routes.rs:11`](../../../../../crates/core/src/places/routes.rs#L11)
+- [module `ikarita-core::places::holder`](holder.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:9`](../../../../../crates/core/src/places/routes.rs#L9)
+- [module `ikarita-core::places::items`](items.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:10`](../../../../../crates/core/src/places/routes.rs#L10)
+- [module `ikarita-core::places::layout`](layout.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:11`](../../../../../crates/core/src/places/routes.rs#L11)
+- [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line, path in the code · [`crates/core/src/places/routes.rs:12`](../../../../../crates/core/src/places/routes.rs#L12)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
@@ -42,6 +43,7 @@ Indirect: 2 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_core__places__frame["module frame"]
+  crate__ikarita_core__places__holder["module holder"]
   crate__ikarita_core__places__items["module items"]
   crate__ikarita_core__places__layout["module layout"]
   crate__ikarita_core__places__now["module now"]
@@ -53,6 +55,7 @@ flowchart TB
   crate__ikarita_core__places__output -.-> crate__ikarita_core__places__routes
   crate__ikarita_core__places__path -.-> crate__ikarita_core__places__routes
   crate__ikarita_core__places__routes -.-> crate__ikarita_core__places__frame
+  crate__ikarita_core__places__routes -.-> crate__ikarita_core__places__holder
   crate__ikarita_core__places__routes -.-> crate__ikarita_core__places__items
   crate__ikarita_core__places__routes -.-> crate__ikarita_core__places__layout
   crate__ikarita_core__places__routes -.-> crate__ikarita_core__places__rows

@@ -25,6 +25,8 @@ pub(super) struct Here<'h> {
     pub(super) this: &'h Own<'h>,
     pub(super) out: Option<&'h mut (Found, Steps)>,
     pub(super) depth: usize,
+    /// False while the code only says it probably.
+    pub(super) sure: bool,
 }
 
 impl Here<'_> {
@@ -44,7 +46,7 @@ impl Here<'_> {
             from: self.from(),
             table: table.to_owned(),
             access,
-            sure: true,
+            sure: self.sure,
             place: Place::line(self.path, line),
         };
         let above = self.above().map(|from| TableFact {
@@ -59,7 +61,11 @@ impl Here<'_> {
     }
 
     pub(super) fn read(&mut self, data: &Data, line: u32) {
-        self.table(&data.table, TableAccess::Read, line);
+        self.reads(&data.table, line);
+    }
+
+    pub(super) fn reads(&mut self, table: &str, line: u32) {
+        self.table(table, TableAccess::Read, line);
     }
 
     pub(super) fn write(&mut self, data: &Data, line: u32) {

@@ -148,3 +148,10 @@ pub(super) fn holds_browser_files(listed: &Listed<'_>, folder: &str) -> bool {
 pub fn is_browser_file(path: &str) -> bool {
     BROWSER_FILES.contains(&extension(path).as_str())
 }
+
+/// True for a file with SQL that the code holds: a request passes it, and it
+/// is no page.
+#[must_use]
+pub fn is_query_file(path: &str) -> bool {
+    extension(path) == "sql"
+}

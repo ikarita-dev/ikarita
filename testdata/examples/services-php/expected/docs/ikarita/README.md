@@ -42,7 +42,7 @@ In [Laravel app `fixed`](php-app/fixed.md):
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`chosen/.env.example:2`](../../chosen/.env.example#L2)
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - the way in of this app: no pattern of this tool knows its routes
   - [`chosen/composer.json`](../../chosen/composer.json)
   - [`fixed/composer.json`](../../fixed/composer.json)

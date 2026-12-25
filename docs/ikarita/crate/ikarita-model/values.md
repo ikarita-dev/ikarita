@@ -41,7 +41,7 @@ None.
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:8`](../../../../crates/model/src/runner.rs#L8)
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line, path in the code · [`crates/model/src/stable_name.rs:10`](../../../../crates/model/src/stable_name.rs#L10)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 

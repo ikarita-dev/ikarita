@@ -60,6 +60,7 @@ fn example() -> (ikarita_model::Map, Reach) {
         label: label.to_owned(),
         place: at("routes.php", line),
         way_in: "routes.php".to_owned(),
+        through: Vec::new(),
         to: Some(to.clone()),
     };
     let step = |from: &Stop, to: &Stop, sure: bool| StepFact {

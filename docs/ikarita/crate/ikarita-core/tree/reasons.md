@@ -18,7 +18,7 @@ The description file:
 
 > Says for each file why it has no part on the map: the reason of a reader, the part that has it, its folder or its name.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit a90815d. The code changed after this text.
 
 The doc comment:
 
@@ -33,10 +33,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/tree/reasons.rs:8`](../../../../../crates/core/src/tree/reasons.rs#L8)
-- [module `ikarita-core::not_read`](../not_read.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:12`](../../../../../crates/core/src/tree/reasons.rs#L12)
-- [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:13`](../../../../../crates/core/src/tree/reasons.rs#L13)
-- [module `ikarita-core::tree::words`](words.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:10`](../../../../../crates/core/src/tree/reasons.rs#L10)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:8`](../../../../../crates/core/src/tree/reasons.rs#L8)
+- [module `ikarita-core::not_read`](../not_read.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:14`](../../../../../crates/core/src/tree/reasons.rs#L14)
+- [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:15`](../../../../../crates/core/src/tree/reasons.rs#L15)
+- [module `ikarita-core::tree::words`](words.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:12`](../../../../../crates/core/src/tree/reasons.rs#L12)
 
 ## Used by
 

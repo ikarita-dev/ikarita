@@ -47,13 +47,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 661,
+      "width": 690,
       "height": 378,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 600.4,
+        "width": 629.4,
         "height": 214,
         "heightNow": 214
       },
@@ -98,12 +98,13 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 156,
+        "width": 185,
         "boxes": [
           [
             "Formula",
             450.4,
-            182
+            182,
+            "part of the Go module"
           ],
           [
             "scripts",
@@ -113,7 +114,8 @@
           [
             "tools",
             450.4,
-            282
+            282,
+            "part of the Go module"
           ]
         ]
       }

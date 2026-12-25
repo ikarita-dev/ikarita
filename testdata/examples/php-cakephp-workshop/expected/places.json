@@ -216,7 +216,7 @@
           "height": 96,
           "look": "large",
           "name": "routes.php",
-          "text": "10 URLs, 5 of them under `/repairs`"
+          "text": "13 URLs, 5 of them under `/repairs`"
         },
         {
           "part": "php-folder:src",
@@ -243,7 +243,7 @@
           "height": 96,
           "look": "large",
           "name": "Controller/",
-          "text": "3 files for 10 URLs"
+          "text": "4 files for 13 URLs"
         },
         {
           "part": "php-folder:src/Service",
@@ -851,21 +851,21 @@
     {
       "open": "php-folder:src/Controller",
       "width": 1058,
-      "height": 588,
-      "rowCount": 5,
+      "height": 738,
+      "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 242,
         "width": 998,
-        "height": 192,
-        "heightNow": 192
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 256,
         "width": 308,
         "height": 28,
-        "text": "CakePHP controllers Controller · 4 inside"
+        "text": "CakePHP controllers Controller · 5 inside"
       },
       "path": [
         {
@@ -959,13 +959,24 @@
           "height": 96
         },
         {
+          "part": "php-file:src/Controller/ReportsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "php-folder:src/Model",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 232.9,
-          "y": 504,
+          "y": 654,
           "width": 172,
           "height": 54
         },
@@ -974,9 +985,9 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 438.9,
-          "y": 504,
+          "y": 654,
           "width": 172,
           "height": 54
         },
@@ -985,9 +996,9 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 644.9,
-          "y": 504,
+          "y": 654,
           "width": 180.2,
           "height": 54
         }
@@ -997,7 +1008,7 @@
           "from": "config-folder:config",
           "to": "php-file:src/Controller/BikesController.php",
           "removed": false,
-          "path": "M529 172C529 203 613.5 203 613.5 234L613.5 250L613.5 248L613.5 292C613.5 297.5 648 297.5 648 303",
+          "path": "M545.3 172C545.3 203 613.5 203 613.5 234L613.5 250L613.5 248L613.5 292C613.5 297.5 648 297.5 648 303",
           "arrow": {
             "x": 648,
             "y": 310,
@@ -1008,7 +1019,7 @@
           "from": "config-folder:config",
           "to": "php-file:src/Controller/DeskController.php",
           "removed": false,
-          "path": "M572.6 172C572.6 203 782.5 203 782.5 234L782.5 250L782.5 248L782.5 292C782.5 297.5 886 297.5 886 303",
+          "path": "M578 172C578 203 782.5 203 782.5 234L782.5 250L782.5 248L782.5 292C782.5 297.5 886 297.5 886 303",
           "arrow": {
             "x": 886,
             "y": 310,
@@ -1019,7 +1030,7 @@
           "from": "config-folder:config",
           "to": "php-file:src/Controller/RepairsController.php",
           "removed": false,
-          "path": "M485.4 172C485.4 203 444.5 203 444.5 234L444.5 250L444.5 248L444.5 292C444.5 297.5 410 297.5 410 303",
+          "path": "M480 172C480 203 444.5 203 444.5 234L444.5 250L444.5 248L444.5 292C444.5 297.5 410 297.5 410 303",
           "arrow": {
             "x": 410,
             "y": 310,
@@ -1027,13 +1038,24 @@
           }
         },
         {
+          "from": "config-folder:config",
+          "to": "php-file:src/Controller/ReportsController.php",
+          "removed": false,
+          "path": "M512.7 172C512.7 203 529 203 529 234L529 250L529 248L529 292L529 302L529 414L529 453",
+          "arrow": {
+            "x": 529,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
           "from": "php-file:src/Controller/AppController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M172 406L172 426L172 442C172 469.5 275.3 469.5 275.3 497",
+          "path": "M172 406C172 429 232.4 429 232.4 452L232.4 564L232.4 576L232.4 592C232.4 619.5 275.3 619.5 275.3 647",
           "arrow": {
             "x": 275.3,
-            "y": 504,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -1041,10 +1063,10 @@
           "from": "php-file:src/Controller/BikesController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M609.2 406L609.2 426L609.2 442C609.2 469.5 362.5 469.5 362.5 497",
+          "path": "M609.2 406C609.2 429 411.6 429 411.6 452L411.6 564L411.6 576L411.6 592C411.6 619.5 362.5 619.5 362.5 647",
           "arrow": {
             "x": 362.5,
-            "y": 504,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -1052,10 +1074,10 @@
           "from": "php-file:src/Controller/BikesController.php",
           "to": "template-folder:templates",
           "removed": false,
-          "path": "M686.8 406L686.8 426L686.8 442C686.8 469.5 735 469.5 735 497",
+          "path": "M686.8 406C686.8 429 683.8 429 683.8 452L683.8 564L683.8 576L683.8 592C683.8 619.5 735 619.5 735 647",
           "arrow": {
             "x": 735,
-            "y": 504,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -1063,10 +1085,10 @@
           "from": "php-file:src/Controller/DeskController.php",
           "to": "template-folder:templates",
           "removed": false,
-          "path": "M886 406L886 426L886 442C886 469.5 780.7 469.5 780.7 497",
+          "path": "M886 406C886 429 823.9 429 823.9 452L823.9 564L823.9 576L823.9 592C823.9 619.5 780.7 619.5 780.7 647",
           "arrow": {
             "x": 780.7,
-            "y": 504,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -1074,10 +1096,10 @@
           "from": "php-file:src/Controller/RepairsController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M358.3 406L358.3 426L358.3 442C358.3 469.5 318.9 469.5 318.9 497",
+          "path": "M358.3 406C358.3 429 372.5 429 372.5 452L372.5 564L372.5 576L372.5 592C372.5 619.5 318.9 619.5 318.9 647",
           "arrow": {
             "x": 318.9,
-            "y": 504,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -1085,10 +1107,10 @@
           "from": "php-file:src/Controller/RepairsController.php",
           "to": "php-folder:src/Service",
           "removed": false,
-          "path": "M410 406L410 426L410 442C410 469.5 524.9 469.5 524.9 497",
+          "path": "M410 406C410 429 408.4 429 408.4 452L408.4 564L408.4 576L408.4 592C408.4 619.5 524.9 619.5 524.9 647",
           "arrow": {
             "x": 524.9,
-            "y": 504,
+            "y": 654,
             "direction": "down"
           }
         },
@@ -1096,10 +1118,10 @@
           "from": "php-file:src/Controller/RepairsController.php",
           "to": "template-folder:templates",
           "removed": false,
-          "path": "M461.7 406L461.7 426L461.7 442C461.7 469.5 689.3 469.5 689.3 497",
+          "path": "M461.7 406C461.7 429 648 429 648 452L648 564L648 576L648 592C648 619.5 689.3 619.5 689.3 647",
           "arrow": {
             "x": 689.3,
-            "y": 504,
+            "y": 654,
             "direction": "down"
           }
         }

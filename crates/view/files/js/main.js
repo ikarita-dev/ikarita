@@ -135,7 +135,7 @@ function startMap(data) {
     nodes: models.plain.nodes,
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
-    reach: readReach(data, parts),
+    reach: readReach(data, parts, models.change),
     ways: readWays(data),
     limits: limitsOf(data.now.notLookedFor, models.plain, parts),
     leftOut: (data.now.leftOut || []).reduce((all, item) => all.set(item.app, [...(all.get(item.app) || []), item]), new Map()),
@@ -244,7 +244,7 @@ function startMap(data) {
     }
     showSelection(svg, state.sel, state.view !== 'impact');
     lightPart(svg, hovered, hovered !== null, impact);
-    showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label);
+    showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label, impact && drawn.get(state.sel)?.quiet && routeCount(models.plain.nodes.get(state.sel), world));
     tree.show({ ...state });
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     if (follow !== null) showWay(how.keyboard);

@@ -301,13 +301,13 @@
     },
     {
       "open": "php-app:.",
-      "width": 1368,
+      "width": 1188,
       "height": 918,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 1260,
+        "width": 1080,
         "height": 564,
         "heightNow": 564
       },
@@ -322,7 +322,7 @@
         {
           "name": null,
           "text": "php-laravel-shop",
-          "x": 586,
+          "x": 496,
           "y": 24,
           "width": 148.8,
           "height": 34
@@ -330,13 +330,13 @@
         {
           "name": "php-app:.",
           "text": "shop",
-          "x": 768.8,
+          "x": 678.8,
           "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M805.4 58V84",
+      "contains": "M715.4 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -505,9 +505,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1164,
-          "y": 182,
-          "width": 156,
+          "x": 108,
+          "y": 422,
+          "width": 228,
           "height": 42,
           "look": "small",
           "name": "config/",
@@ -706,22 +706,23 @@
         }
       },
       "quiet": {
-        "width": 156,
+        "width": 228,
         "boxes": [
           [
             "bootstrap",
-            1164,
-            132
+            108,
+            372,
+            "part of the Laravel app"
           ],
           [
             "database",
-            1164,
-            232
+            108,
+            472
           ],
           [
             "tests/Feature",
-            1164,
-            282
+            108,
+            522
           ]
         ]
       }

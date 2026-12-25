@@ -29,9 +29,9 @@ None.
 
 - [module `ikarita-reader-go::entries`](entries.md) · approximate · `use` line · [`crates/reader-go/src/entries.rs:14`](../../../../crates/reader-go/src/entries.rs#L14)
 - [module `ikarita-reader-go::package`](package.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:14`](../../../../crates/reader-go/src/package.rs#L14)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/chi.rs:14`](../../../../crates/reader-go/src/patterns/chi.rs#L14)
+- [module `ikarita-reader-go::request`](request.md) · approximate · path in the code · [`crates/reader-go/src/request.rs:216`](../../../../crates/reader-go/src/request.rs#L216)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 
@@ -39,10 +39,10 @@ Indirect: 7 more parts, through the parts above.
 flowchart TB
   crate__ikarita_reader_go__entries["module entries"]
   crate__ikarita_reader_go__package["module package"]
-  crate__ikarita_reader_go__patterns["module patterns"]
+  crate__ikarita_reader_go__request["module request"]
   crate__ikarita_reader_go__tags["module tags"]:::this
   crate__ikarita_reader_go__entries -.-> crate__ikarita_reader_go__tags
   crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__tags
-  crate__ikarita_reader_go__patterns -.-> crate__ikarita_reader_go__tags
+  crate__ikarita_reader_go__request -.-> crate__ikarita_reader_go__tags
   classDef this stroke-width:3px
 ```

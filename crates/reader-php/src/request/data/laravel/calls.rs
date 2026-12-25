@@ -154,3 +154,15 @@ pub(super) const SAME: [&str; 15] = [
     "values",
     "where",
 ];
+/// The calls of `DB` that take the text of SQL.
+pub(super) const SQL: [&str; 9] = [
+    "affectingstatement",
+    "delete",
+    "insert",
+    "scalar",
+    "select",
+    "selectone",
+    "statement",
+    "unprepared",
+    "update",
+];

@@ -65,91 +65,49 @@
     "open": "go-module:.",
     "selected": [
       {
-        "part": "content-folder:content",
+        "part": "dir:.",
         "boxes": [
           {
-            "part": "go-package:cmd/shop",
-            "mark": "used-by-indirect"
+            "part": "static-folder:static",
+            "mark": "uses-direct"
           },
           {
-            "part": "go-package:internal/recipes",
-            "mark": "used-by-direct"
+            "part": "static-folder:web/site",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "go-package:cmd/shop",
-            "to": "go-package:internal/recipes",
-            "mark": "used-by-indirect"
+            "from": "dir:.",
+            "to": "static-folder:static",
+            "mark": "uses-direct"
           },
           {
-            "from": "go-package:internal/recipes",
-            "to": "content-folder:content",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "content-folder:internal/pages/locales",
-        "boxes": [
-          {
-            "part": "go-package:cmd/shop",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "go-package:internal/pages",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "go-package:cmd/shop",
-            "to": "go-package:internal/pages",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "go-package:internal/pages",
-            "to": "content-folder:internal/pages/locales",
-            "mark": "used-by-direct"
+            "from": "dir:.",
+            "to": "static-folder:web/site",
+            "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "go-module:.",
-        "boxes": [
-          {
-            "part": "content-folder:content",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "content-folder:internal/pages/locales",
-            "mark": "uses-direct"
-          }
-        ],
+        "boxes": [],
         "lines": [
           {
-            "from": "go-package:internal/pages",
-            "to": "content-folder:internal/pages/locales",
-            "mark": "uses-direct"
+            "from": "dir:.",
+            "to": "static-folder:static",
+            "mark": "used-by-direct"
           },
           {
-            "from": "go-package:internal/recipes",
-            "to": "content-folder:content",
-            "mark": "uses-direct"
+            "from": "dir:.",
+            "to": "static-folder:web/site",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "go-package:cmd/shop",
         "boxes": [
-          {
-            "part": "content-folder:content",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "content-folder:internal/pages/locales",
-            "mark": "uses-indirect"
-          },
           {
             "part": "go-package:internal/pages",
             "mark": "uses-direct"
@@ -193,16 +151,6 @@
             "mark": "uses-direct"
           },
           {
-            "from": "go-package:internal/pages",
-            "to": "content-folder:internal/pages/locales",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "go-package:internal/recipes",
-            "to": "content-folder:content",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "go-package:web",
             "to": "static-folder:web/site",
             "mark": "uses-indirect"
@@ -213,10 +161,6 @@
         "part": "go-package:internal/pages",
         "boxes": [
           {
-            "part": "content-folder:internal/pages/locales",
-            "mark": "uses-direct"
-          },
-          {
             "part": "go-package:cmd/shop",
             "mark": "used-by-direct"
           }
@@ -226,21 +170,12 @@
             "from": "go-package:cmd/shop",
             "to": "go-package:internal/pages",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "go-package:internal/pages",
-            "to": "content-folder:internal/pages/locales",
-            "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "go-package:internal/recipes",
         "boxes": [
-          {
-            "part": "content-folder:content",
-            "mark": "uses-direct"
-          },
           {
             "part": "go-package:cmd/shop",
             "mark": "used-by-direct"
@@ -251,11 +186,6 @@
             "from": "go-package:cmd/shop",
             "to": "go-package:internal/recipes",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "go-package:internal/recipes",
-            "to": "content-folder:content",
-            "mark": "uses-direct"
           }
         ]
       },
@@ -294,6 +224,11 @@
         ],
         "lines": [
           {
+            "from": "dir:.",
+            "to": "static-folder:static",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "go-package:cmd/shop",
             "to": "static-folder:static",
             "mark": "used-by-direct"
@@ -313,6 +248,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:.",
+            "to": "static-folder:web/site",
+            "mark": "used-by-direct"
+          },
           {
             "from": "go-package:cmd/shop",
             "to": "go-package:web",

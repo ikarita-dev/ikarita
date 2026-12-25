@@ -2,6 +2,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use super::source::inside;
+
 /// The characters of one line of a large box.
 pub(super) const ROOM: usize = 31;
 /// The characters of the kind word and the words `for ...` beside it.
@@ -9,6 +11,50 @@ const HEAD_ROOM: usize = 29;
 
 pub(super) fn count(number: usize, one: &str, many: &str) -> String {
     format!("{number} {}", if number == 1 { one } else { many })
+}
+
+/// The counts of the line at the bottom.
+pub(super) fn summary(urls: usize, files: usize, tables: usize, pages: usize) -> Vec<String> {
+    let mut summary = vec![format!(
+        "{} in {}",
+        count(urls, "URL", "URLs"),
+        count(files, "file", "files")
+    )];
+    if tables > 0 {
+        summary.push(format!(
+            "a request can reach {}",
+            count(tables, "table", "tables")
+        ));
+    }
+    if pages > 0 {
+        summary.push(format!("{} shown", count(pages, "page", "pages")));
+    }
+    summary
+}
+
+/// What the SQL of the requests does.
+pub(super) fn store_word(reads: bool, writes: bool) -> Option<&'static str> {
+    match (reads, writes) {
+        (true, true) => Some("reads and writes"),
+        (true, false) => Some("reads"),
+        (false, true) => Some("writes"),
+        (false, false) => None,
+    }
+}
+
+/// The words of the folders at the top: which boxes ask their files.
+pub(super) fn tops<'a>(
+    asked: impl Iterator<Item = (&'a str, String)>,
+    home: &str,
+) -> BTreeMap<String, String> {
+    let mut tops: BTreeMap<&str, BTreeSet<String>> = BTreeMap::new();
+    for (path, from) in asked {
+        if let Some((top, _)) = inside(home, path).and_then(|own| own.split_once('/')) {
+            tops.entry(top).or_default().insert(from);
+        }
+    }
+    let words = |(top, from): (&str, BTreeSet<String>)| (top.to_owned(), for_whom(&from, 28));
+    tops.into_iter().map(words).collect()
 }
 
 /// The path of a route: its label with no method.

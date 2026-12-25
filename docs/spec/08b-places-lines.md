@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: lines"
 description: "Specifies the route of each line in the picture of one level, the text form of the numbers, the rules that make the places the same on each computer, the examples and the tests of the places."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T07:56:39+09:00" }
 ---
 
 This file specifies the route of each line in the picture of one level, the
@@ -82,6 +82,13 @@ bottom:
    space nearest to the ideal x. On equal distance, the lowest number.
 5. A free pass in a row with limits takes x = min(high limit,
    max(low limit, x)). So a line stays inside the frame.
+
+6. The frame of an open folder (D839) that holds the row R, for a line with
+   no end in this folder, is one pass for all its rows, from the top of the
+   frame to its bottom (D866). When the ideal x < x of the frame − 17, or >
+   the right side of the frame + 17, the pass is free. Else it takes space 0
+   (x of the frame − 17) or space 1 (the right side + 17), the nearest one.
+   So no line goes through a folder that it does not use, or under its name.
 
 ## The gates
 

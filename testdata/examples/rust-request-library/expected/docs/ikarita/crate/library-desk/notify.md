@@ -33,6 +33,10 @@ Indirect: 4 more parts, through the parts above.
 
 Indirect: 7 more parts, through the parts above.
 
+## Addresses to check
+
+- approximate: `/members/{id}/remind`
+
 ## Neighbours
 
 ```mermaid

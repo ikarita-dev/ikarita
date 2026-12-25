@@ -29,6 +29,12 @@ None.
 
 - [module `library-desk::routes`](routes.md) · exact · serves `static` · [`src/routes.rs:25`](../../../../src/routes.rs#L25)
 
+## Addresses to check
+
+- `app.js`: `/books`, `/books/{id}`, `/members`
+- `members.js`: `/members`
+- `site.css`: `/books`, `/books/{id}`, `/members`
+
 ## Neighbours
 
 ```mermaid

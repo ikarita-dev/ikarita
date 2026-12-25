@@ -25,7 +25,7 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/reader-php/src/request/data.rs:7`](../../../../../crates/reader-php/src/request/data.rs#L7)
 - [module `ikarita-reader-php::apps`](../apps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/data.rs:11`](../../../../../crates/reader-php/src/request/data.rs#L11)
 - [module `ikarita-reader-php::cake`](../cake.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/request/data/lookup.rs:10`](../../../../../crates/reader-php/src/request/data/lookup.rs#L10)
-- [module `ikarita-reader-php::parse`](../parse.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-php/src/request/data.rs:12`](../../../../../crates/reader-php/src/request/data.rs#L12)
+- [module `ikarita-reader-php::parse`](../parse.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-php/src/request/data.rs:12`](../../../../../crates/reader-php/src/request/data.rs#L12)
 - [module `ikarita-reader-php::request::layouts`](layouts.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-php/src/request/data.rs:9`](../../../../../crates/reader-php/src/request/data.rs#L9)
 - [module `ikarita-reader-php::request::stations`](stations.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/request/data/lookup.rs:6`](../../../../../crates/reader-php/src/request/data/lookup.rs#L6)
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/request/data.rs:10`](../../../../../crates/reader-php/src/request/data.rs#L10)
@@ -44,7 +44,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 7 parts inside, 6 related parts outside and 20 relations.
+This part has 8 parts inside, 6 related parts outside and 23 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -54,14 +54,15 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-php::request::data::cake`](data/cake.md) · The calls of CakePHP that read and write a table (35a). · uses 3, used by 0
 - [module `ikarita-reader-php::request::data::follow`](data/follow.md) · The values of one method, in the order of its code, and the result of a method that it calls (35a). · uses 4, used by 0
+- [module `ikarita-reader-php::request::data::joins`](data/joins.md) · The tables that a query reads together with its own one: the joins, the associations of CakePHP and the relations of Laravel, with the table between two (35a). · uses 3, used by 0
 - [module `ikarita-reader-php::request::data::models`](data/models.md) · Finds the table of each model of a CakePHP or Laravel app, for the table names on the box of the models. · uses 1, used by 0
 
 ### Row 2
 
-- [module `ikarita-reader-php::request::data::lookup`](data/lookup.md) · The classes, their tables and their properties (35a). · uses 6, used by 1
+- [module `ikarita-reader-php::request::data::lookup`](data/lookup.md) · The classes, their tables and their properties (35a). · uses 6, used by 2
 
 ### Row 3
 
 - [module `ikarita-reader-php::request::data::here`](data/here.md) · The method that the reader follows now, and what it finds there: tables, steps and queries with no name (35a). · uses 2, used by 1
 - [module `ikarita-reader-php::request::data::laravel`](data/laravel.md) · The calls of Laravel that read and write a table (35a). · uses 3, used by 2
-- [module `ikarita-reader-php::request::data::names`](data/names.md) · The name of a table from the name of a class, as CakePHP and Laravel make it (35a). · uses 1, used by 4
+- [module `ikarita-reader-php::request::data::names`](data/names.md) · The name of a table from the name of a class, as CakePHP and Laravel make it (35a). · uses 1, used by 5

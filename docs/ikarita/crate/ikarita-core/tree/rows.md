@@ -18,7 +18,7 @@ The description file:
 
 > Makes the rows of the list "Parts" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4871be2.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4871be2. The code changed after this text.
 
 The doc comment:
 

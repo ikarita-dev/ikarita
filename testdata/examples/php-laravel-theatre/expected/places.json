@@ -119,7 +119,7 @@
           "height": 96,
           "look": "large",
           "name": "routes/",
-          "text": "9 URLs, 3 of them under `/shows`"
+          "text": "11 URLs, 3 of them under `/report`"
         },
         {
           "part": "php-folder:app",
@@ -159,7 +159,7 @@
           "height": 96,
           "look": "large",
           "name": "Controllers/",
-          "text": "3 files for 9 URLs"
+          "text": "3 files for 11 URLs"
         },
         {
           "part": "php-folder:app/Actions",
@@ -458,7 +458,8 @@
           [
             "bootstrap",
             876,
-            360
+            360,
+            "part of the Laravel app"
           ],
           [
             "public",
@@ -1568,7 +1569,7 @@
           "from": "php-file:app/Models/Seat.php",
           "to": "php-file:app/Models/Stage.php",
           "removed": false,
-          "path": "M448.8 610C448.8 584 847.2 577 847.2 603",
+          "path": "M461.7 610C461.7 584 847.2 577 847.2 603",
           "arrow": {
             "x": 847.2,
             "y": 610,
@@ -1601,9 +1602,9 @@
           "from": "php-file:app/Models/Show.php",
           "to": "php-file:app/Models/Seat.php",
           "removed": false,
-          "path": "M747.6 556C747.6 579.5 371.2 579.5 371.2 603",
+          "path": "M747.6 556C747.6 579.5 410 579.5 410 603",
           "arrow": {
-            "x": 371.2,
+            "x": 410,
             "y": 610,
             "direction": "down"
           }
@@ -1722,7 +1723,7 @@
           "from": "php-folder:app/Actions",
           "to": "php-file:app/Models/Ticket.php",
           "removed": false,
-          "path": "M822.3 172C822.3 203 751.3 203 751.3 234L751.3 250L751.3 248L751.3 292C751.3 297 648 297 648 302L648 414C648 433.5 529 433.5 529 453",
+          "path": "M822.3 172C822.3 203 751.3 203 751.3 234L751.3 250L751.3 248L751.3 292C751.3 297 649.6 297 649.6 302L649.6 414C649.6 433.5 529 433.5 529 453",
           "arrow": {
             "x": 529,
             "y": 460,
@@ -1742,9 +1743,20 @@
         },
         {
           "from": "php-folder:app/Http",
+          "to": "php-file:app/Models/Seat.php",
+          "removed": false,
+          "path": "M616.3 172C616.3 203 604 203 604 234L604 250L604 248L604 292C604 297 643.2 297 643.2 302L643.2 414C643.2 433 410 433 410 452L410 564C410 583.5 358.3 583.5 358.3 603",
+          "arrow": {
+            "x": 358.3,
+            "y": 610,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
           "to": "php-file:app/Models/Show.php",
           "removed": false,
-          "path": "M692.6 172C692.6 203 696.3 203 696.3 234L696.3 250L696.3 248L696.3 292C696.3 297 651.2 297 651.2 302L651.2 414C651.2 433.5 728.2 433.5 728.2 453",
+          "path": "M703.5 172C703.5 203 696.3 203 696.3 234L696.3 250L696.3 248L696.3 292C696.3 297 652.8 297 652.8 302L652.8 414C652.8 433.5 728.2 433.5 728.2 453",
           "arrow": {
             "x": 728.2,
             "y": 460,
@@ -1755,7 +1767,7 @@
           "from": "php-folder:app/Http",
           "to": "php-file:app/Models/Ticket.php",
           "removed": false,
-          "path": "M627.2 172C627.2 203 615.4 203 615.4 234L615.4 250L615.4 248L615.4 292C615.4 297 644.8 297 644.8 302L644.8 414C644.8 433.5 477.3 433.5 477.3 453",
+          "path": "M659.9 172C659.9 203 615.4 203 615.4 234L615.4 250L615.4 248L615.4 292C615.4 297 646.4 297 646.4 302L646.4 414C646.4 433.5 477.3 433.5 477.3 453",
           "arrow": {
             "x": 477.3,
             "y": 460,

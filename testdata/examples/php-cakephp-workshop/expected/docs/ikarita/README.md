@@ -14,7 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 In [CakePHP app `bike-workshop`](php-app/@root.md):
 
-- The way in: [routes `config/routes.php`](php-app/@root/config/routes~2ephp.md) · URLs: 10, 5 of them under /repairs
+- The way in: [routes `config/routes.php`](php-app/@root/config/routes~2ephp.md) · URLs: 13, 5 of them under /repairs
 - The code that answers: [CakePHP controllers `src/Controller`](php-app/@root/src/+c+ontroller.md)
 - The data: [folder `src/Model`](php-app/@root/src/+m+odel.md)
 - The pages: [templates `templates`](php-app/@root/templates.md)
@@ -38,17 +38,18 @@ A page with the section "Addresses to check" names the addresses that use its fi
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - queries of a CakePHP or a Laravel app whose table the code does not name
   - [`src/Controller/DeskController.php:19`](../../src/Controller/DeskController.php#L19)
+  - [`src/Controller/ReportsController.php:37`](../../src/Controller/ReportsController.php#L37)
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`config/app.php:7`](../../config/app.php#L7)
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel and Rails
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 
-8 of 17 parts have no description.
+8 of 18 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

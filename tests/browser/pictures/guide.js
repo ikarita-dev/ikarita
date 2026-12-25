@@ -1,7 +1,8 @@
-// Two pictures of the guide "Read the map" from the example
+// Three pictures of the guide "Read the map" from the example
 // `php-cakephp-pages`, for make.js: the section `Addresses to check` of a
 // card (33a), and a Markdown file that is open over the map (34a). The text
 // of a file comes only from the local server, so the second one needs it.
+// The third one is the way of one address (35a) in `php-cakephp-workshop`.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,7 +29,21 @@ This app lends the books of a small library.
 Run \`bin/cake server\`, then open the list of the books.
 `;
 
+async function followPicture(browser, scratch, { mapPage, openMap, save }) {
+  const server = await serve(ScratchRepo.ofExample(scratch, 'follow', 'php-cakephp-workshop', 'workshop'), ['open']);
+  try {
+    const page = await mapPage(browser, null, { width: 1440, height: 820 }, false);
+    await openMap(page, `${server.url}#follow=${encodeURIComponent('ANY /repairs/{id}/close')}`);
+    await page.locator('.card .way-steps').waitFor();
+    await save(browser, 'follow.webp', await page.screenshot());
+    await page.context().close();
+  } finally {
+    await stop(server);
+  }
+}
+
 async function guidePictures(browser, scratch, { mapPage, openMap, save }) {
+  await followPicture(browser, scratch, { mapPage, openMap, save });
   const repo = ScratchRepo.ofExample(scratch, 'guide', 'php-cakephp-pages', 'library');
   fs.writeFileSync(path.join(repo.root, 'README.md'), README);
   repo.commitAll();

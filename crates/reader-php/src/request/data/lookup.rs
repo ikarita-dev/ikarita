@@ -147,9 +147,17 @@ impl<'c> Tables<'c> {
         if let (Of::Row(_), false) = (of, self.cake) {
             // A relation of a model is a property too, and it reads.
             let relation = self.relation(own, &name.to_ascii_lowercase(), here.depth);
-            if let Some(Of::Query(data) | Of::Between(data, _)) = relation {
-                here.read(&data, line);
-                return Some(Of::Row(data));
+            match relation {
+                Some(Of::Between(data, between)) => {
+                    here.read(&data, line);
+                    here.reads(&between, line);
+                    return Some(Of::Row(data));
+                }
+                Some(Of::Query(data)) => {
+                    here.read(&data, line);
+                    return Some(Of::Row(data));
+                }
+                _ => {}
             }
         }
         let held = self.held(own, name, here.depth);
@@ -220,6 +228,7 @@ impl<'c> Tables<'c> {
                     this: own,
                     out: None,
                     depth: depth + 1,
+                    sure: true,
                 };
                 let values = self.follow(member, &mut here);
                 let mut sets = member.sets.iter().filter(|(own, _)| own == name);

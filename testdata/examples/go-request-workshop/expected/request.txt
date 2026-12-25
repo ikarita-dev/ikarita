@@ -1,0 +1,109 @@
+# The path of each request, written by hand from the code in repo/, before
+# the reader ran. "~" is approximate: the code has more than one way, or no
+# declaration proves the table.
+# After the handler: each function that the request can reach. A page
+# belongs to the function that names it, so pages.go is a helper.
+
+ANY /static/*
+
+DELETE /…/kiosk/bookings/:id
+  answer cmd/kiosk/main.go bookings.remove
+  write bookings
+
+GET /
+  answer cmd/desk/main.go closure at line 34
+  code internal/pages/pages.go Show
+  page web/templates/missing.html
+
+GET /admin
+  answer cmd/desk/admin.go adminPage.ServeHTTP
+  code internal/store/tools.sql.go Queries.ListTools
+  read loans
+  read tools
+
+GET /admin/export/{table}
+  answer cmd/desk/admin.go app.export
+  code internal/store/db.go Queries.Export
+
+GET /api/news
+  answer cmd/board/main.go news
+
+GET /board/today
+  answer cmd/board/main.go today
+  code cmd/board/main.go onlyInside
+  code internal/clock/clock.go Today
+
+GET /loans/members/{id}
+  answer cmd/desk/tools.go closure at line 47
+  page internal/views/frame.templ
+  page internal/views/member.templ
+
+GET /status/open
+  answer cmd/status/main.go server.open
+  code internal/clock/clock.go Today
+
+GET /tools
+  answer cmd/desk/tools.go app.listTools
+  code internal/pages/pages.go Show
+  code internal/store/tools.sql.go Queries.ListTools
+  page web/templates/head.html
+  page web/templates/tools.html
+  browser web/static/workshop.css
+  browser web/static/workshop.js
+  read loans
+  read tools
+
+GET /…/kiosk/bookings
+  answer cmd/kiosk/main.go bookings.list
+  page web/templates/head.html
+  page web/templates/tools.html
+  browser web/static/workshop.css
+  browser web/static/workshop.js
+  read booking_notes
+  read bookings
+  read workbench
+
+GET /…/kiosk/lamps
+  answer cmd/kiosk/main.go bookings.lamps
+  read ~lamps
+
+HEAD /api/news
+  answer cmd/board/main.go news
+
+POST /loans
+  answer cmd/desk/tools.go app.lend
+  code internal/clock/clock.go Today
+  code internal/notify/notify.go ~Mail.Send
+  code internal/notify/notify.go ~Paper.Send
+  code internal/stock/stock.go Shelf.Lend
+  write loans
+
+POST /status/bell
+  answer cmd/status/main.go server.bell
+  code internal/notify/notify.go ~Mail.Send
+  code internal/notify/notify.go ~Paper.Send
+
+POST /tools/{id}
+  answer cmd/desk/tools.go app.renameTool
+  code cmd/desk/tools.go app.requireMember
+  code internal/store/db.go Queries.Member
+  code internal/store/tools.sql.go Queries.RenameTool
+  read members
+  write tools
+
+POST /…/kiosk/bookings
+  answer cmd/kiosk/main.go bookings.add
+  code cmd/kiosk/main.go bookings.signedIn
+  read workbench
+  write bookings
+
+PUT /api/news/{id}
+  answer cmd/board/main.go change
+
+helpers
+  internal/clock/clock.go
+  internal/notify/notify.go
+  internal/pages/pages.go
+
+not looked for
+  SQL with a table name that is not a fixed text internal/store/db.go:21

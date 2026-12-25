@@ -19,7 +19,7 @@ use crate::messages::{compared_map_failed, read_from_files};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, name_root_apps, snapshot_json};
-use crate::tree_json::tree_entries;
+use crate::tree_json::{changed_paths, tree_entries};
 
 /// The snapshot of now, before its time and its mode are set.
 pub struct Now<'a> {
@@ -126,7 +126,7 @@ impl<'a> Now<'a> {
             name_root_apps(&mut before.map, &repository);
             before
         });
-        let views = Views::of(&now, before.as_ref());
+        let views = Views::of(&now, before.as_ref(), &changed_paths(&entries, leaves));
         // The position, step 4: before the page and before any request.
         position.check(
             |name| views.knows(&now.map, name),
@@ -210,7 +210,11 @@ impl<'a> Now<'a> {
         let (all, _) = EntryFiles::load_all(root, &repository.paths).ok()?;
         let mut now = self.map.clone();
         all.put_into(&mut now, root).ok()?;
-        let views = Views::of(&now, self.before.as_ref());
+        let views = Views::of(
+            &now,
+            self.before.as_ref(),
+            &changed_paths(&self.entries, false),
+        );
         let leaving = match &self.leaving {
             Some(leaving) => {
                 let mut map = leaving.map.clone();
@@ -254,7 +258,11 @@ impl<'a> Now<'a> {
             compared: header.compared.clone(),
             ..*header
         };
-        let views_there = Views::of(map, self.before.as_ref());
+        let views_there = Views::of(
+            map,
+            self.before.as_ref(),
+            &changed_paths(&self.entries, true),
+        );
         let tree_there = self.tree(true, map, &views_there);
         let sent = snapshot_json(&other, map, &views_there, &tree_there, &[]);
         // The text of a snapshot always parses.

@@ -11,22 +11,17 @@ use crate::modules::Module;
 use crate::package::ReadPackage;
 use crate::paths::{file_name, folder_of, is_inside, is_skipped};
 use crate::patterns::is_library;
-use crate::tags::{CHI, COBRA, is_in_family};
+use crate::tags::COBRA;
 
 /// The entry of Go code that `GOOS=linux` and `GOARCH=amd64` exclude.
 const CONSTRAINTS: &str = "Go code that build constraints exclude for linux/amd64";
 
 /// The entries with no place when a Go module exists.
-const ALWAYS: [&str; 4] = [
+const ALWAYS: [&str; 3] = [
     CONSTRAINTS,
     "Go imports that a replace directive sends to a different module",
     "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
-    "net/http routes on a mux that the map does not know by its type or its constructor",
 ];
-
-/// The entry when a Go package imports chi.
-const CHI_ROUTERS: &str =
-    "chi routes in a router that Mount or Route gets from a variable or a function";
 
 /// The entry when a Go package imports cobra.
 const COBRA_TREES: &str = "cobra command trees across Go packages";
@@ -63,8 +58,8 @@ pub(crate) fn entries(
                 .any(|import| import.path.as_deref().is_some_and(accept))
         })
     };
-    if imports(&|path| is_in_family(path, CHI)) {
-        entries.push(entry(CHI_ROUTERS, None));
+    for text in crate::request::not_followed(packages) {
+        entries.push(entry(text, None));
     }
     // cobra turns on only for its path, as its pattern (05c).
     if imports(&|path| is_library(path, COBRA)) {
@@ -139,7 +134,6 @@ fn excluded_folders(
 #[must_use]
 pub fn not_looked_for_texts() -> Vec<String> {
     let fixed = [
-        CHI_ROUTERS,
         COBRA_TREES,
         SYNTAX_ERROR,
         OVER_A_LIMIT,
@@ -155,18 +149,19 @@ pub fn not_looked_for_texts() -> Vec<String> {
         ikarita_model::TWO_FOLDERS,
         crate::patterns::cobra::NOT_FOUND,
         crate::patterns::cobra::NO_NAME,
-        crate::patterns::net_http::UNREADABLE,
-        crate::patterns::chi::UNREADABLE,
     ];
     ALWAYS
         .iter()
         .copied()
         .chain(fixed)
+        .chain(crate::request::texts())
         .map(str::to_owned)
         .chain(
             crate::patterns::PATTERNS
                 .iter()
-                .map(|pattern| ikarita_model::over_the_limit(pattern.id())),
+                .map(|pattern| pattern.id())
+                .chain(crate::request::patterns())
+                .map(ikarita_model::over_the_limit),
         )
         .collect()
 }

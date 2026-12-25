@@ -27,11 +27,11 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/relations.rs:7`](../../../../crates/reader-go/src/relations.rs#L7)
 - [module `ikarita-reader-go::package`](package.md) · approximate · `use` line · [`crates/reader-go/src/relations.rs:9`](../../../../crates/reader-go/src/relations.rs#L9)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-go::entries`](entries.md) · approximate · path in the code · [`crates/reader-go/src/entries.rs:148`](../../../../crates/reader-go/src/entries.rs#L148)
+- [module `ikarita-reader-go::entries`](entries.md) · approximate · path in the code · [`crates/reader-go/src/entries.rs:142`](../../../../crates/reader-go/src/entries.rs#L142)
 
 ## Neighbours
 

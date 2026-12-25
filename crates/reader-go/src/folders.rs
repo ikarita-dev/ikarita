@@ -14,34 +14,14 @@ use crate::patterns::{
 };
 
 mod embed;
+mod found;
 mod mount;
 mod path;
 mod resolve;
 
 pub(crate) use embed::{Embed, Flow, Sink};
+pub(crate) use found::{GoFolders, GoPath, OpenServe};
 pub(crate) use resolve::folder_calls;
-
-/// One path of a running program: it starts where the program starts.
-#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub(crate) struct GoPath {
-    pub path: String,
-    pub open: bool,
-    pub used: FolderUse,
-    pub line: u32,
-}
-
-/// The folders of one file.
-#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub(crate) struct GoFolders {
-    pub paths: Vec<GoPath>,
-    /// The first line of a read and of a served folder whose path is not a
-    /// fixed text.
-    pub read_dynamic: Option<u32>,
-    pub serve_dynamic: Option<u32>,
-    pub embeds: Vec<Embed>,
-    pub flows: Vec<Flow>,
-    pub sinks: Vec<Sink>,
-}
 
 /// A file with none of these texts names no folder.
 const SIGNS: [&str; 14] = [
@@ -251,7 +231,11 @@ impl<'t> Look<'t> {
                 line: at,
             }),
             (None, FolderUse::Read) => lowest(&mut found.read_dynamic, at),
-            (None, _) => lowest(&mut found.serve_dynamic, at),
+            (None, FolderUse::Serve(served)) => found.serve_open.push(OpenServe {
+                line: at,
+                at: served,
+            }),
+            (None, FolderUse::Hold) => {}
         }
     }
 

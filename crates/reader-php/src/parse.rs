@@ -23,7 +23,7 @@ mod value;
 mod walk;
 
 pub(crate) use address::{FoundAddress, LocalAddress};
-pub(crate) use asks::{Ask, is_builder};
+pub(crate) use asks::{Ask, Join, is_builder};
 pub(crate) use convention::{Convention, Named};
 pub(crate) use doc::Doc;
 pub(crate) use env::EnvRead;

@@ -35,6 +35,10 @@ Indirect: 5 more parts, through the parts above.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `/books`, `/loans`
+
 ## Neighbours
 
 ```mermaid

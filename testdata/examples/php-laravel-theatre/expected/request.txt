@@ -36,9 +36,25 @@ GET /report
   read shows
   read ticket_sales
 
+GET /report/seats
+  answer app/Http/Controllers/ShowController.php seats
+  read halls
+  read seats
+  read tickets
+
+GET /report/with/{table}
+  answer app/Http/Controllers/ShowController.php with
+  read prices
+  read seats
+  read show_tag
+  read shows
+  read tags
+  open app/Http/Controllers/ShowController.php:58
+
 GET /shows/{show}
   answer app/Http/Controllers/ShowController.php show
   read halls
+  read show_tag
   read shows
   read tags
 

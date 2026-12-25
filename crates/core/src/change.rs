@@ -180,12 +180,15 @@ pub fn page_change(now: &CoreMap, before: &CoreMap) -> Change {
 
 /// The levels of the page (20a) for all its views: a level whose full
 /// frame hides something that changed has its own picture for the view
-/// Change (33a).
+/// Change (33a). `files` are the paths of the changed files: a file of a
+/// frame can be in no part (33c).
 #[must_use]
-pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>) -> Vec<Level> {
+pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> Vec<Level> {
     let folders = folders(&now.map);
     let changes = before.map(|before| parts::part_changes(now, before).0);
-    let changed = changes.as_deref().map(Changed::of);
+    let changed = changes
+        .as_deref()
+        .map(|changes| Changed::with(changes, files));
     let before = before.map(|before| &before.map);
     let levels = levels_with(&now.map, before, Some(&folders), changed.as_ref());
     with_data(

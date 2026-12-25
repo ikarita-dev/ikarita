@@ -9,6 +9,8 @@ Route::get('/', [ShowController::class, 'index']);
 Route::get('/shows/{show}', [ShowController::class, 'show']);
 Route::put('/shows/{show}/tags', [ShowController::class, 'tags']);
 Route::get('/report', [ShowController::class, 'report']);
+Route::get('/report/seats', [ShowController::class, 'seats']);
+Route::get('/report/with/{table}', [ShowController::class, 'with']);
 Route::get('/about', [ShowController::class, 'about']);
 Route::post('/shows/{show}/tickets', [TicketController::class, 'store']);
 Route::get('/tickets/{ticket}', [TicketController::class, 'show']);

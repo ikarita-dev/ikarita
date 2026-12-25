@@ -14,6 +14,7 @@ use crate::parse::{Ask, Member, PhpFile};
 mod cake;
 mod follow;
 mod here;
+mod joins;
 mod laravel;
 mod lookup;
 mod models;
@@ -194,6 +195,7 @@ impl<'c> Tables<'c> {
                     } else {
                         below.contains(member.name.as_str())
                     };
+                    let needs = needs || (self.cake && member.asks.iter().any(joins));
                     at > 0 && !hook && needs
                 } else {
                     at == 0
@@ -205,6 +207,7 @@ impl<'c> Tables<'c> {
                         this,
                         out: Some(out),
                         depth: 0,
+                        sure: true,
                     };
                     self.follow(member, &mut here);
                 }
@@ -295,6 +298,11 @@ const MOST: usize = 4;
 /// True for the object itself, and for its class.
 fn is_this(ask: &Ask) -> bool {
     matches!(ask, Ask::This) || matches!(ask, Ask::Scope(class) if class.is_empty())
+}
+
+/// True for a call that names the associations of the class.
+fn joins(ask: &Ask) -> bool {
+    matches!(ask, Ask::Call(_, name, ..) if cake::JOINS.contains(&name.as_str()))
 }
 
 #[cfg(test)]

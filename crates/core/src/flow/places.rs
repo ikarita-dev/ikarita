@@ -74,12 +74,11 @@ fn some(text: String) -> Option<String> {
 }
 
 fn boxes(flow: &FlowPicture, layout: &Layout) -> Vec<BoxPlace> {
-    let top = flow.source.rsplit('/').next().unwrap_or_default();
     let mut boxes = vec![BoxPlace {
         text: Some(super::texts::count(flow.files, "file", "files")),
         ..box_place(
             &folder_box(&flow.source),
-            &format!("{top}/"),
+            &flow.name,
             Look::Frame,
             &layout.source,
         )
@@ -248,7 +247,10 @@ fn drawing(picture: &LevelPicture, flow: &FlowPicture, all: bool) -> LevelPlaces
             boxes: layout
                 .quiet
                 .iter()
-                .map(|(folder, rect)| QuietPlace::new(folder, decimal(rect.x), decimal(rect.y)))
+                .map(|(folder, rect)| {
+                    let (x, y) = (decimal(rect.x), decimal(rect.y));
+                    QuietPlace::new(folder, x, y, decimal(rect.width))
+                })
                 .collect(),
         }),
         head: Some(HeadPlace {

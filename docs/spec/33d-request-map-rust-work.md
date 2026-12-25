@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:45:00+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -219,7 +219,8 @@ of a request and the quiet boxes".
    for` that the core gives (D782). It starts with the fault of the folder
    `src/` (D839), which is for each Rust crate in the root folder.
 4. The other libraries of the table in 33c, one small release for each group.
-   Go comes after the first Rust release.
+   Go comes after the first Rust release; its facts are in
+   [33e](/spec/33e-request-map-go.md).
 
 # The tests of step 3
 
@@ -230,6 +231,17 @@ of a request and the quiet boxes".
 - No picture has a box for a module of `src/` outside `src/`.
 - The person test of 33b, with questions for a Rust app: `Which URLs does a
   change of this file reach?`, `Which code writes this table?`.
+
+# The check with real apps
+
+On 2026-12-25 an independent script took files at random and printed each step
+from the route to the file with the line of the code. A reader compared 33
+files with the code, with one address for each: 13 of two public apps (atuin,
+realworld-axum-sqlx), 10 of crates.io and 10 of a private app. The addresses of
+two files were sure and are not proven: a `{% match %}` chooses these
+templates, and they are approximate now (D873). The others were right.
+crates.io makes most of its routes with utoipa-axum, so its lists are short, and the
+card says it.
 
 # The decisions
 
@@ -245,6 +257,9 @@ of a request and the quiet boxes".
 | D837 | The tables come from `CREATE TABLE` |
 | D838 | The first libraries |
 | D839 | `src/` is there one time |
+| D871 | The addresses to check of an app that "can" reach a file |
+| D872 | A route passes each file that joins its routers |
+| D873 | What is approximate in a template, and the libraries of other routes |
 | D844 | The static folder of the files that the program holds |
 
 # Related
