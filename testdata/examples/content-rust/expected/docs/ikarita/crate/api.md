@@ -20,7 +20,7 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-- REST `GET /plants/{name}` · [`crates/api/src/main.rs:12`](../../../crates/api/src/main.rs#L12)
+- REST `GET /plants/{name}` · [module `api::plants`](api/plants.md) · [`crates/api/src/main.rs:12`](../../../crates/api/src/main.rs#L12)
 - REST `GET /tips` · [`crates/api/src/main.rs:13`](../../../crates/api/src/main.rs#L13)
 
 ## Uses

@@ -1,0 +1,200 @@
+---
+type: Spec
+title: "ikarita spec 33c — the path of a request in a Rust app: what the reader sees"
+description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
+tags: [ikarita, spec, page, layout, rust]
+status: draft
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:48:37+09:00" }
+---
+
+This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
+has the facts, the example, the speed and the order of work. The two rules
+and the stations are in [33a](/spec/33a-request-map.md).
+
+# The problem
+
+A framework of PHP or Ruby gives the folders their names: the controllers,
+the models, the views. A Rust app has no such names. One app has a folder
+for each feature, with its routes, its SQL and its helpers together. Another
+app has some files directly in `src/`. So the map cannot know a station from
+the name of a folder, and today it draws no path of a request:
+
+- `src/` is a small quiet box, and its modules stand outside it. This is a
+  fault for each Rust crate in the root folder of a repository, also for one
+  with no route: rule 1 of 33a says that `src/` is there one time and holds
+  its modules (D839).
+- The templates are a quiet box, but most requests end in one.
+- Most lines go to helpers that each file uses. They hide the path.
+- No line has a word.
+
+# The form
+
+```text
+ ┌ src/ ───────────────────────────────────────────────┐
+ │ the way in       the folders         the folders    │      ┌ templates/ ─┐
+ │                  that answer         that are asked │ ───▶ │ orders/     │
+ │ ┌ routes.rs ┐    ┌ orders/ ──┐       ┌ stock/ ────┐ │shows │ layout.html │
+─┼▶│ 41 URLs   │ ─▶ │ 18 URLs   │ ────▶ │ 3 tables   │ │      └──────┬──────┘
+ │ └───────────┘runs│ 4 tables  │ asks  │ for orders/│ │       loads │ scripts
+ │  helpers         └───────────┘       └────────────┘ │      ┌──────▼──────┐
+ │  clock.rs  9     ┌ billing/ ─┐                      │      │ static/     │
+ │  text.rs   6     └───────────┘                      │      └─────────────┘
+ └──────────────────────────┬──────────────────────────┘
+          reads and writes  ▼
+                         PostgreSQL
+```
+
+- **`src/` is open one time,** and holds each of its folders and files. A
+  workspace with one crate that answers opens the folder of this crate
+  first: `crates/web/src/` is one frame, as a chain of folders in the tree.
+- **Column 1, the way in:** the file or the folder that joins the routers,
+  with the number of URLs and of the files that give them. Under it are the
+  **helpers** (below), as small boxes.
+- **Column 2, the folders that answer:** each folder or file directly in
+  `src/` that holds the code of a URL. The one with the most URLs is first.
+  A folder that calls an outside service is last, so that its line down to
+  the service does not cross the others. The box says the number of URLs,
+  the most frequent starts of the URLs, its own main tables, and
+  `N inside ›`.
+- **Column 3, the folders that are asked for data:** each folder or file
+  with no URL whose code a request reaches, and that reads or writes a
+  table. The box says the number of tables, **for whom** it does this, and
+  its main tables.
+- **At the right:** the templates, as rows of folders (at most 12, then
+  `+N more`), and the static folder under them. **Below:** the stores and
+  the outside services.
+- Each other top folder is a quiet box with its reason (D759). When the
+  repository has other Apps, the box of their top folder says so:
+  `1 Go module, 2 jobs`.
+
+A folder that answers and is also asked is one box, in column 2. The two
+rules of 33a win: no box leaves its folder, and no name is made.
+
+## The main tables of a folder
+
+A box names at most three tables: the ones that this folder asks more than
+each other folder does. When two folders ask a table the same number of
+times, both can name it. The card has them all.
+
+## An app with no route
+
+The picture keeps the places of 08a. A folder at the top that holds the
+parts of the picture is a frame around them, with its name (D839):
+
+- This is `src/` of a crate, `crates/` of a workspace with one crate, and
+  the same folder of an app in another language.
+- The parts beside the folder keep their own rows: the ones that use its
+  parts are above it, the others are below it.
+- A removed part of the folder stays in the frame, in the view Change.
+- Two such folders in one picture stay quiet boxes, as today.
+- In the list, the row `src/` of a crate is the crate. So the frame is the
+  box of the crate, and a click on it opens the card of the crate.
+
+# The helpers
+
+**A part is a helper when no request reaches a URL, a table, a page or an
+outside service in it** (D832). The rule has no list of names and no
+threshold: a file with the name `utils.rs` that asks the database is no
+helper, and a file that each folder uses but that asks nothing is one.
+
+- A helper is a small box with the number of the parts that use it.
+- It has no line at rest. A person who selects it sees each part that uses
+  it. This is the answer to question 4 for this file.
+- A part that no request reaches is not a helper of a request (a command, a
+  job, code that only a test uses). It is a small box too, with its reason:
+  `command`, `job`, `no request`.
+
+# The lines
+
+**When several items of a frame have the same relation to the same target,
+the frame has the one line** (D833). So a picture at rest has:
+
+| Line | From | To | Word |
+| --- | --- | --- | --- |
+| the request | the browser | the way in | `request` |
+| one shared line | the way in | each box of column 2 | `runs` |
+| one shared line | column 2 | each box of column 3 | `asks` |
+| one line | the frame `src/` | the templates | `shows` |
+| one line | the templates | the static folder | `loads scripts` |
+| one line for each store | the frame `src/` | the store | `reads and writes`, `reads` or `writes` |
+| one line for each service | the box that calls it | the service | the word of the service |
+
+## The shared line must not say too much
+
+The shared line `asks` joins each box of column 2 with each box of column 3.
+Alone, it says that each folder asks each other folder. That is not true. So:
+
+- **Each box of column 3 names the folders that ask it:** `for orders/` or
+  `for orders/ and billing/`. It names at most two. With three or more it
+  says the number: `for 5 folders`. It never says `for orders/ +1` (D834).
+- **These words are never cut.** When the box has too little room, the names
+  of the tables go first, then the names become a number. A test fails when
+  the end of these words does not show.
+- **When a person points at a box or selects it, only its real pairs light
+  up:** the folders that it asks, and the folders that ask it. The other
+  boxes of the shared line stay quiet.
+- The words `for ...` come from the steps of the requests (33d), not from a
+  `use` line.
+
+# The words of the card
+
+**The map says what the code can reach, not what each request does**
+(D835). A function that a request calls can have a branch that this request
+never takes. The map reads the text of the code and does not run it. So the
+card always says `can`:
+
+| The fact | The words |
+| --- | --- |
+| a table that a request reaches | `can read orders`, `can write orders`, `can read or write orders` |
+| a page | `can show orders/list.html` |
+| a file that a change impacts | `Pages to check`, as in 33a, with the line `A request can reach this file.` |
+
+- The card explains it one time: `"Can" means: the code of this URL can
+  reach it. A request does not always do it.`
+- **A step that the code does not decide is approximate**, and its row has
+  the word `perhaps`: a call through a trait with more than one
+  implementation in the repository. The map gives each one, and never
+  chooses.
+- **A name alone is never a step.** The map follows a call only when the
+  written types or paths say which function it is. A call that it cannot
+  follow gives no step. The entry of the list "What the map did not look
+  for" says it.
+- The check of the sign-in is on the card and not in the picture, because
+  almost each URL has it. A check that a handler takes as a parameter (an
+  extractor) is a step. A check in a layer is not read, and the map says so.
+
+# What the map covers
+
+| | Covered first | Next | Then |
+| --- | --- | --- | --- |
+| Routes | axum | actix-web | Rocket, Warp, Poem |
+| Database | SQL text of sqlx, rusqlite, tokio-postgres and each other library that takes SQL as text | Diesel, SeaORM | |
+| Templates | askama | minijinja, Tera | maud and other templates in Rust code |
+
+An app that uses a library of the first column and one of a later column
+gets the picture with the facts that the map has. **The map says what it did
+not look for,** by the name of the library, only when the app uses it:
+
+- `Rust routes of actix-web, Rocket, Warp and Poem`
+- `tables of Diesel and SeaORM`
+- `Rust templates of a library other than askama`
+- `Axum routes of utoipa-axum, and of TypedPath in axum-extra`
+- `Axum routes from .route_service and .nest_service`
+- `checks that a layer does before an Axum handler`
+
+An app with no route that the map can read has no station. It keeps the
+places of 08a, with `src/` open one time.
+
+A command that `main.rs` finds by a comparison of texts is not read. It is a
+limit that the general entry `entry points of frameworks with no pattern`
+already says.
+
+# Decisions covered
+
+D830 to D839, in [decisions](/decisions.md).
+
+# Related
+
+- [33a: what the reader sees](/spec/33a-request-map.md)
+- [33d: the facts and the work](/spec/33d-request-map-rust-work.md)
+- [The Rust patterns](/spec/04d-rust-patterns.md)

@@ -5,7 +5,7 @@ const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
   'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'seed', 'stale'];
 
 function clearMarks(svg) {
-  svg.classList.remove('has-focus');
+  svg.classList.remove('has-focus', 'many-marks', 'shows-way');
   for (const node of svg.querySelectorAll('.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
   for (const word of svg.querySelectorAll('.mark-word, .stale-word')) {
     word.hidden = true;
@@ -36,21 +36,22 @@ function countBox(box, words) {
   else if (badges) {
     badges.prepend(node);
     // Beside the button of a large folder: `208 routes`, never a cut number.
-    if (node.offsetWidth > badges.clientWidth) node.textContent = plural(parseInt(words, 10), 'route', 'routes');
+    if (node.offsetWidth > badges.clientWidth) node.textContent = plural(parseInt(words, 10), 'route');
   }
   else box.querySelector('.mark-word').after(node);
   box.classList.add('counted');
   sayBox(box, `${box.getAttribute('aria-label').slice(box.dataset.label.length)}, ${words}`);
 }
 
-// `mark` is { classes, word, stale }.
+// `mark` is { classes, word, quiet, way, stale }; a quiet one shows its
+// sign only.
 function markBox(box, mark) {
   box.classList.add('marked', ...mark.classes);
   const word = box.querySelector('.mark-word');
   // A path box, an open folder and a small box show the sign of the mark
   // (20b, D789): the name needs the room. The frame takes its colour.
   const path = box.classList.contains('path-box');
-  word.textContent = path || box.matches('.item:not(.quiet-box)') ? mark.word[0] : mark.word;
+  word.textContent = path || mark.quiet || box.matches('.item:not(.quiet-box)') ? mark.word[0] : mark.word;
   word.dataset.word = mark.word;
   if (path) box.ownerSVGElement.querySelector('.frame').classList.add('marked', ...mark.classes);
   word.hidden = false;
@@ -60,7 +61,7 @@ function markBox(box, mark) {
     stale.textContent = NOT_UPDATED;
     stale.hidden = false;
   }
-  sayBox(box, `, ${mark.word}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
+  sayBox(box, `, ${mark.word}${mark.way ? `: ${mark.way}` : ''}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
 }
 
 // The first of 0.5, 0.4, 0.6, 0.3, 0.7 of the length of the line not
@@ -101,6 +102,7 @@ function paintChange(svg, marks, frame) {
     addSign(line, change === 'new' ? '+' : '−', frame);
     marked.push(line);
   }
+  svg.classList.toggle('many-marks', marked.length > FULL_LINES);
   raiseLines(marked);
 }
 
@@ -109,13 +111,17 @@ function paintImpact(svg, impact) {
   clearMarks(svg);
   if (impact === null) return;
   svg.classList.add('has-focus');
+  const classes = (mark) => [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'];
+  const labels = new Map([...svg.querySelectorAll('.box')].map((box) => [box.dataset.part, (box.querySelector('.label') || box).textContent]));
   for (const box of svg.querySelectorAll('.box')) {
     const name = box.dataset.part;
     const mark = box.classList.contains('open-part') ? null : impact.boxes.get(name);
     if (mark) {
       markBox(box, {
-        classes: [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'],
+        classes: classes(mark),
         word: impactWord(mark),
+        quiet: !mark.direct,
+        way: !mark.direct && wayWords(impact, name, (part) => labels.get(part)),
         stale: false,
       });
     } else if (impact.seeds.has(name) || box.classList.contains('open-part')) {
@@ -128,9 +134,11 @@ function paintImpact(svg, impact) {
   for (const line of svg.querySelectorAll('.line')) {
     const mark = impact.lines.get(lineKey(line.dataset.from, line.dataset.to));
     if (!mark) continue;
-    line.classList.add('marked', mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect');
+    line.classList.add('marked', ...classes(mark));
     marked.push(line);
   }
   raiseLines(marked.filter((line) => line.classList.contains('indirect')));
-  raiseLines(marked.filter((line) => line.classList.contains('direct')));
+  const direct = marked.filter((line) => line.classList.contains('direct'));
+  svg.classList.toggle('many-marks', impact.seeds.size > 1 && direct.length > FULL_LINES);
+  raiseLines(direct);
 }

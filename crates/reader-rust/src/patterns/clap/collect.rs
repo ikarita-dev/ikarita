@@ -177,7 +177,7 @@ impl<'ast> Visit<'ast> for Collector {
         let arguments = clap_arguments(&item.attrs);
         self.items.push(Item {
             file: self.file,
-            name: unraw(&item.ident.to_string()),
+            name: unraw(&item.ident),
             parser: derives(&item.attrs, "Parser"),
             command_name: text_of(&arguments, "name"),
             line: vis_line(&item.vis).unwrap_or_else(|| line_of(item.struct_token.span)),
@@ -198,7 +198,7 @@ impl<'ast> Visit<'ast> for Collector {
                 let own = clap_arguments(&variant.attrs);
                 let line = line_of(variant.ident.span());
                 Variant {
-                    ident: unraw(&variant.ident.to_string()),
+                    ident: unraw(&variant.ident),
                     command_name: text_of(&own, "name"),
                     line,
                     kind: variant_kind(&own, &variant.fields, line),
@@ -207,7 +207,7 @@ impl<'ast> Visit<'ast> for Collector {
             .collect();
         self.items.push(Item {
             file: self.file,
-            name: unraw(&item.ident.to_string()),
+            name: unraw(&item.ident),
             parser: derives(&item.attrs, "Parser"),
             command_name: text_of(&arguments, "name"),
             line: vis_line(&item.vis).unwrap_or_else(|| line_of(item.enum_token.span)),

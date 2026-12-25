@@ -43,7 +43,7 @@ function changeMark(change, levelChange, name) {
   const part = change.part(name);
   // A folder changes only inside (20a).
   if (box.mark === 'changed' && (part ? part.change !== 'changed' : name.startsWith('dir:'))) mark.word = CHANGED_INSIDE;
-  if (box.mark !== 'may-be-affected' && part && part.descriptionNotUpdated) mark.stale = true;
+  if (box.mark !== 'may-be-affected' && part?.descriptionNotUpdated) mark.stale = true;
   return mark;
 }
 
@@ -53,7 +53,7 @@ function levelAbove(name, parts, levels) {
   for (let up = name; up !== null;) {
     up = (parts.get(up) || { parent: null }).parent;
     const level = levels.get(up ?? '');
-    if (level && level.places.boxes.some((place) => place.part === name)) return level;
+    if (level?.places.boxes.some((place) => place.part === name)) return level;
   }
   return null;
 }
@@ -121,7 +121,7 @@ function impactMarks(level, selected) {
   for (const [name, d] of usedBy) {
     const other = boxes.get(name);
     // In both walks: the direct one, else "used by" (07d).
-    if (other && other.direct && d > 1) continue;
+    if (other?.direct && d > 1) continue;
     boxes.set(name, { uses: false, direct: d === 1 });
   }
   const own = new Set(seeds);
@@ -132,7 +132,41 @@ function impactMarks(level, selected) {
     const direct = from || own.has(line.to);
     if (!both(own) && (direct || both(usedBy) || both(uses))) marks.set(lineKey(line.from, line.to), { uses: direct ? from : !both(usedBy), direct });
   }
-  return { seeds: own, boxes, lines: marks, usedBy: usedBy.size, uses: uses.size };
+  return { seeds: own, boxes, lines: marks, usedBy, uses, walked: lines };
+}
+
+// The shortest ways from a marked box to the selected part: the names of
+// the boxes and the keys of the lines on them (12c).
+function wayTo(impact, name) {
+  const mark = impact.boxes.get(name);
+  const boxes = new Set([name]);
+  const lines = new Set();
+  const depth = mark && (mark.uses ? impact.uses : impact.usedBy);
+  const at = (part) => (impact.seeds.has(part) ? 0 : depth.get(part));
+  for (const box of mark ? boxes : []) {
+    for (const line of impact.walked) {
+      const [near, far] = mark.uses ? [line.from, line.to] : [line.to, line.from];
+      if (far !== box || at(near) !== at(far) - 1) continue;
+      lines.add(lineKey(line.from, line.to));
+      boxes.add(near);
+    }
+  }
+  return { boxes, lines };
+}
+
+// One of these ways in words, in the direction of the lines "uses":
+// `A → B → C` (12c). `label` gives the label of a box.
+function wayWords(impact, name, label) {
+  const { uses } = impact.boxes.get(name);
+  const depth = uses ? impact.uses : impact.usedBy;
+  const way = [name];
+  for (let at = depth.get(name); at > 0; at -= 1) {
+    const last = way[way.length - 1];
+    const isNext = (part) => (at === 1 ? impact.seeds.has(part) : depth.get(part) === at - 1);
+    const line = impact.walked.find(({ from, to }) => (uses ? to === last && isNext(from) : from === last && isNext(to)));
+    way.push(uses ? line.from : line.to);
+  }
+  return (uses ? way.reverse() : way).map(label).join(' → ');
 }
 
 // The word of an impact mark on a box: `▲ used by · direct`.
@@ -162,4 +196,16 @@ function comparedWords(compared, uncommitted) {
 // The tooltip: the full commit and the time.
 function comparedTitle(compared) {
   return [compared.commit, compared.time].filter(Boolean).join(' · ');
+}
+
+// The mark of a row of the tree (12c, "The marks in the tree").
+function markInTree(name, view, change, removed, impact) {
+  const item = view === 'change' && change ? change.part(name) : null;
+  const kind = item?.change ? item.change : (view === 'change' && removed.has(name) && 'removed');
+  if (CHANGE_MARKS[kind] && kind !== 'may-be-affected') {
+    return { ...CHANGE_MARKS[kind], sign: CHANGE_MARKS[kind].word[0], light: false };
+  }
+  if (item?.changedInside) return { cls: 'm-changed', word: CHANGED_INSIDE, sign: '~', light: true };
+  const mark = view === 'impact' && impact ? impact.boxes.get(name) : null;
+  return mark && { cls: mark.uses ? 'i-uses' : 'i-usedby', word: impactWord(mark), sign: mark.uses ? '▼' : '▲', light: !mark.direct };
 }

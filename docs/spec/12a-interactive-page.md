@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:12:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:31:43+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -254,6 +254,7 @@ summary of the change view at 1440 px).
 | The line of a snapshot | in the modes `file` and `shared` | the words of [Sharing: the shared page](/spec/14e-shared-page.md) (D89); in a box with a 1 px border `--line-bright`, padding 1 px 8 px, `--soft`; its first words in bold |
 | The summary of the change view | in the change view | the count of each mark (see [The views](/spec/12c-page-views.md), D99), then the words of the compared point of [The compared point](/spec/13a-compared-point.md) |
 | The help of the impact view | in the impact view, no part selected | `Select a part to see what can break if you change it.` |
+| The help of a picture with many lines | in the structure view and the change view, when the picture has more than 40 lines ([The map of a level](/spec/12b-page-map.md), D842); also with a selected part, so that the stage does not move | `Select a part to see its lines.` |
 | The sentence of the impact view | in the impact view, a part selected | what can break if the reader changes the part (see [The views](/spec/12c-page-views.md), "The sentence of the impact view", D187) |
 | The notice of a position | after the page changed a position that it read | see [The position](/spec/12f-page-position-keys.md) |
 

@@ -5,6 +5,7 @@ mod bands;
 mod cases;
 mod checks;
 mod generated;
+mod holder;
 mod now;
 mod numbers;
 

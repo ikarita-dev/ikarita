@@ -6,7 +6,7 @@ use ikarita_model::{ParseChannel, ParseStop};
 
 use super::*;
 use crate::code::PATHS;
-use crate::patterns::axum::AxumRoute;
+use crate::patterns::worker_router::WorkerRouter;
 use crate::source::Sources;
 
 /// The crate of the example of the pattern `axum-route`.
@@ -52,7 +52,8 @@ fn a_file_through_the_channel_gives_the_same_facts_and_summaries() {
     let (mut through, requests) = sources(None);
     let mut here = Sources::new(root());
     for sources in [&mut through, &mut here] {
-        sources.summarize(vec![&AxumRoute]);
+        sources.summarize(vec![&WorkerRouter]);
+        sources.follow(true);
     }
     let a = through.get("src/routes/mod.rs");
     let b = here.get("src/routes/mod.rs");
@@ -60,10 +61,13 @@ fn a_file_through_the_channel_gives_the_same_facts_and_summaries() {
     assert!(!a.items.is_empty());
     assert_eq!(through.summed(), 1);
     assert_eq!(here.summed(), 1);
+    let (a, b) = (through.outlines(), here.outlines());
+    assert_eq!(format!("{a:?}"), format!("{b:?}"));
+    assert_eq!(a["src/routes/mod.rs"].functions.len(), 1);
     let requests = requests.lock().expect("the list").clone();
     assert_eq!(
         requests,
-        [r#"{"path":"src/routes/mod.rs","patterns":["axum-route"],"file":true}"#]
+        [r#"{"path":"src/routes/mod.rs","patterns":["worker-router"],"file":true,"outline":true}"#]
     );
     assert!(through.failure().is_none());
 }
@@ -71,7 +75,7 @@ fn a_file_through_the_channel_gives_the_same_facts_and_summaries() {
 #[test]
 fn a_file_whose_child_stops_is_a_file_that_a_limit_refuses() {
     let (mut sources, _) = sources(Some(Err(ParseStop::Stopped)));
-    sources.summarize(vec![&AxumRoute]);
+    sources.summarize(vec![&WorkerRouter]);
     let file = sources.get("src/routes/mod.rs");
     assert!(file.syntax_error && file.refused);
     assert!(file.items.is_empty());
@@ -102,14 +106,14 @@ fn sources_with(reply: &[u8]) -> (Sources, Arc<Mutex<Vec<String>>>) {
 
 #[test]
 fn the_server_counts_the_tokens_and_refuses_a_request_that_is_not_valid() {
-    let request = br#"{"path":"src/lib.rs","patterns":[],"file":true}"#;
+    let request = br#"{"path":"src/lib.rs","patterns":[],"file":true,"outline":false}"#;
     let served = serve_request(&root(), request);
     assert!(served.work > 10);
     let served = serve_request(&root(), b"not json");
     let reply: Result<Reply, String> = serde_json::from_slice(&served.reply).expect("JSON");
     assert!(reply.is_err());
     assert_eq!(served.work, 0);
-    let unknown = br#"{"path":"src/lib.rs","patterns":["none"],"file":true}"#;
+    let unknown = br#"{"path":"src/lib.rs","patterns":["none"],"file":true,"outline":false}"#;
     let reply: Result<Reply, String> =
         serde_json::from_slice(&serve_request(&root(), unknown).reply).expect("JSON");
     assert_eq!(
@@ -127,11 +131,11 @@ fn paths(count: usize) -> String {
 
 #[test]
 fn a_file_keeps_at_most_the_budget_of_paths() {
-    let (reply, _) = reply_of("src/a.rs", paths(PATHS).as_bytes(), &[], true);
+    let (reply, _) = reply_of("src/a.rs", paths(PATHS).as_bytes(), &[], true, false);
     let file = reply.file.expect("the facts");
     assert!(!file.over_paths);
     assert_eq!(file.code.paths.len(), PATHS);
-    let (reply, _) = reply_of("src/a.rs", paths(PATHS + 1).as_bytes(), &[], true);
+    let (reply, _) = reply_of("src/a.rs", paths(PATHS + 1).as_bytes(), &[], true, false);
     let file = reply.file.expect("the facts");
     assert!(file.over_paths);
     assert_eq!(file.code.paths.len(), PATHS);
@@ -154,7 +158,7 @@ fn the_budget_counts_the_paths_of_each_scope_of_the_file() {
     let inner: String = (0..=half).map(|at| format!("b{at}::c;")).collect();
     let outer: String = (0..half).map(|at| format!("a{at}::b;")).collect();
     let text = format!("mod m {{ fn g() {{ {inner} }} }}\nfn f() {{ {outer} }}\n");
-    let (reply, _) = reply_of("src/a.rs", text.as_bytes(), &[], true);
+    let (reply, _) = reply_of("src/a.rs", text.as_bytes(), &[], true, false);
     let file = reply.file.expect("the facts");
     assert!(file.over_paths);
     let body = file.items.first().and_then(|item| item.body.as_ref());
@@ -180,6 +184,6 @@ fn a_file_of_deeply_nested_modules_goes_through_the_channel() {
 
 /// The reply of the server for a text as the file `src/lib.rs`.
 fn serve_text(text: &str) -> Vec<u8> {
-    let (reply, _) = reply_of("src/lib.rs", text.as_bytes(), &[], true);
+    let (reply, _) = reply_of("src/lib.rs", text.as_bytes(), &[], true, false);
     serde_json::to_vec(&Ok::<Reply, String>(reply)).expect("JSON")
 }

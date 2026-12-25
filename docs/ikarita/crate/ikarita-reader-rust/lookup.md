@@ -32,13 +32,14 @@ None.
 - [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/lookup.rs:14`](../../../../crates/reader-rust/src/lookup.rs#L14)
 - [module `ikarita-reader-rust::module_ids`](module_ids.md) · approximate · `use` line · [`crates/reader-rust/src/lookup.rs:15`](../../../../crates/reader-rust/src/lookup.rs#L15)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-rust::request`](request.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:9`](../../../../crates/reader-rust/src/request/follow/index.rs#L9)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/reader-rust/src/uses.rs:15`](../../../../crates/reader-rust/src/uses.rs#L15)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 
@@ -48,10 +49,12 @@ flowchart TB
   crate__ikarita_reader_rust__code["module code"]
   crate__ikarita_reader_rust__lookup["module lookup"]:::this
   crate__ikarita_reader_rust__module_Uids["module module_ids"]
+  crate__ikarita_reader_rust__request["module request"]
   crate__ikarita_reader_rust__uses["module uses"]
   crate__ikarita_reader_rust__lookup -.-> crate__ikarita_model
   crate__ikarita_reader_rust__lookup -.-> crate__ikarita_reader_rust__code
   crate__ikarita_reader_rust__lookup -.-> crate__ikarita_reader_rust__module_Uids
+  crate__ikarita_reader_rust__request -.-> crate__ikarita_reader_rust__lookup
   crate__ikarita_reader_rust__uses -.-> crate__ikarita_reader_rust__lookup
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

@@ -183,7 +183,7 @@ fn the_map_data_of_the_facts() {
             ],
         }]
     );
-    assert_eq!(map.not_looked_for.len(), 12);
+    assert_eq!(map.not_looked_for.len(), 11);
     assert_eq!(map.check(), Ok(()));
 }
 

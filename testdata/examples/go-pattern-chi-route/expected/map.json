@@ -319,10 +319,6 @@
       "place": null
     },
     {
-      "text": "calls through a trait",
-      "place": null
-    },
-    {
       "text": "chi route patterns that the map cannot read",
       "place": {
         "path": "admin/admin.go",

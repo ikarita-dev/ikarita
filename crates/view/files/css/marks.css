@@ -16,8 +16,8 @@
 .box.marked .shape-extra, .frame.marked { stroke: var(--mk); }
 .box.m-removed .shape { stroke-dasharray: 7 4; }
 .frame.m-affected { stroke-dasharray: 1.6 3.4; }
-.box.m-affected .shape { stroke-dasharray: 1.6 3.4; stroke-linecap: round; stroke-width: 2; }
-.box.indirect .shape { fill: var(--box); stroke-width: 1; }
+.box.m-affected .shape { fill: var(--box); stroke-dasharray: 1.6 3.4; stroke-linecap: round; stroke-width: 2; }
+.box.indirect .shape, .box.i-uses .shape { fill: var(--box); stroke-width: 1; }
 .box.marked.selected .shape, .box.marked.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
 .box.marked .kind, .box.marked .chip.outside-word { color: var(--soft); }
 .box.m-removed .label { text-decoration: line-through; text-decoration-thickness: 1.5px; }
@@ -36,7 +36,8 @@
   pointer-events: none;
 }
 .mark-word { border-color: var(--mk); background: var(--mk); color: var(--bg); }
-.box.indirect .mark-word { background: var(--box); color: var(--mk); }
+.box.indirect .mark-word, .box.i-uses .mark-word, .box.m-affected .mark-word { background: var(--box); color: var(--mk); }
+.box.indirect .mark-word { padding: 0 3px; }
 .path-box.marked .l1 { gap: 5px; }
 .path-box .mark-word { padding: 0 3px; }
 .stale-word { align-self: flex-start; margin-top: 1px; font-weight: 600; border-color: var(--earth); background: var(--box); color: var(--earth); }
@@ -56,12 +57,21 @@
 .sign rect { fill: var(--box); stroke: var(--lc); stroke-width: 1; }
 .sign text { font: 700 12px var(--mono); fill: var(--lc); text-anchor: middle; }
 
-/* The impact view with a selected part (12c, "The impact view"). */
-.box.dim { opacity: 0.4; }
+/* The impact view with a selected part (12c, "The impact view"): what can
+   break is strong, what the part needs is quieter. */
+.box.dim, .box.i-uses.indirect { opacity: 0.4; }
+.shows-way .box.lit { opacity: 1; }
 .has-focus .line { opacity: 0.2; }
 .line.i-usedby { --lc: var(--usedby); }
 .line.i-uses { --lc: var(--uses); }
-.view-impact .line.lit { --lc: var(--accent); --lw: 1; opacity: 1; }
-.has-focus .line.direct { --lw: 2.4; opacity: 1; }
-.has-focus .line.indirect { --lw: 1.2; opacity: 0.8; }
-.has-focus .line.indirect.lit { opacity: 1; }
+.has-focus .line.marked { --lw: 1.2; opacity: 0.8; }
+.has-focus .line.i-usedby.direct { --lw: 2.4; opacity: 1; }
+.has-focus.shows-way .line.direct { opacity: 0.3; }
+.has-focus .line.line.line.lit { opacity: 1; }
+.has-focus .line.marked.lit { --lw: 2.4; }
+
+/* A picture with many lines (12b): faint at rest; the lines of one part,
+   an answer of the impact view and a change stand alone. */
+.many-lines .line:not(.lit, .chosen, .marked) { opacity: 0.13; }
+.many-lines:is(.view-change, .has-focus, .one-part) .line:not(.lit, .chosen, .direct, .m-new, .m-removed),
+.many-marks .line:not(.lit, .chosen) { display: none; }

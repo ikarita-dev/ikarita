@@ -33,13 +33,13 @@ None.
 - [module `ikarita-reader-php::parse::inside`](inside.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/calls.rs:7`](../../../../../crates/reader-php/src/parse/calls.rs#L7)
 - [module `ikarita-reader-php::parse::members`](members.md) · approximate · `use` line · [`crates/reader-php/src/parse/calls.rs:8`](../../../../../crates/reader-php/src/parse/calls.rs#L8)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::parse::inside`](inside.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/inside.rs:8`](../../../../../crates/reader-php/src/parse/inside.rs#L8)
+- [module `ikarita-reader-php::parse::inside`](inside.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/inside.rs:9`](../../../../../crates/reader-php/src/parse/inside.rs#L9)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

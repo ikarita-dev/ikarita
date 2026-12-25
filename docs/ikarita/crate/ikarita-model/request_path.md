@@ -38,6 +38,7 @@ Indirect: 4 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:24`](../../../../crates/model/src/boundary.rs#L24)
+- [module `ikarita-model::table_use`](table_use.md) · approximate · `use` line · [`crates/model/src/table_use.rs:5`](../../../../crates/model/src/table_use.rs#L5)
 
 ## Neighbours
 
@@ -47,8 +48,10 @@ flowchart TB
   crate__ikarita_model__map["module map"]
   crate__ikarita_model__request_Upath["module request_path"]:::this
   crate__ikarita_model__stable_Uname["module stable_name"]
+  crate__ikarita_model__table_Uuse["module table_use"]
   crate__ikarita_model__boundary -.-> crate__ikarita_model__request_Upath
   crate__ikarita_model__request_Upath -.-> crate__ikarita_model__map
   crate__ikarita_model__request_Upath -.-> crate__ikarita_model__stable_Uname
+  crate__ikarita_model__table_Uuse -.-> crate__ikarita_model__request_Upath
   classDef this stroke-width:3px
 ```

@@ -9,7 +9,7 @@ use crate::apps::Source;
 use crate::child::PhpFiles;
 use crate::classes::Classes;
 use crate::entries::{
-    self, CONTAINER, DATA, OVER_FILES, SERVER_CRON, TEMPLATES, UNREADABLE, entry,
+    self, CONTAINER, DATA, OPEN_QUERY, OVER_FILES, SERVER_CRON, TEMPLATES, UNREADABLE, entry,
 };
 use crate::entry_points;
 use crate::keep::{Plan, by_folder, is_built};
@@ -70,7 +70,9 @@ pub(crate) fn facts(
         classes: &classes,
         folders: &folders,
     };
-    let (steps, routes) = request::steps(&context, &passes, &around)?;
+    let asked = request::steps(&context, &passes, &around)?;
+    let open = asked.open.iter();
+    list.extend(open.map(|open| entry(OPEN_QUERY, Some(open.place.clone()))));
     let of_request = request::uses(
         repo,
         run,
@@ -167,8 +169,11 @@ pub(crate) fn facts(
         local_calls: services.locals,
         reads: found,
         shown: request::shown(run, &passes),
-        steps,
-        starts: routes,
+        steps: asked.steps,
+        starts: asked.starts,
+        tables: asked.tables,
+        open_queries: asked.open,
+        functions: asked.functions,
         not_followed: request::not_followed(&context, &apps),
         not_owned,
         not_looked_for: list,

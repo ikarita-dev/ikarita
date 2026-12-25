@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "content folder crates/view/files"
-description: "Content folder: files `38 .js, 12 .css, 1 .html`."
+description: "Content folder: files `40 .js, 13 .css, 1 .html`."
 x-ikarita-format: "1"
 ---
 
@@ -20,7 +20,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- Files: `38 .js, 12 .css, 1 .html`
+- Files: `40 .js, 13 .css, 1 .html`
 - Folders: `css, js, served`
 
 ## Uses
@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita-view`](../crate/ikarita-view.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:136`](../../../crates/view/src/lib.rs#L136)
+- [crate `ikarita-view`](../crate/ikarita-view.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:139`](../../../crates/view/src/lib.rs#L139)
 
 Indirect: 2 more parts, through the parts above.
 

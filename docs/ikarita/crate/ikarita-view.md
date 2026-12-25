@@ -37,7 +37,7 @@ None.
 
 ## Uses
 
-- [content folder `crates/view/files`](../data-store/content-folder-crates~2fview~2ffiles.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:136`](../../../crates/view/src/lib.rs#L136)
+- [content folder `crates/view/files`](../data-store/content-folder-crates~2fview~2ffiles.md) · approximate · reads `crates/view/files`, and reads `crates/view/files`, 1 relation of a part inside · [`crates/view/src/lib.rs:139`](../../../crates/view/src/lib.rs#L139)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line · [`crates/view/Cargo.toml:13`](../../../crates/view/Cargo.toml#L13)
 
 Indirect: 1 more part, through the parts above.

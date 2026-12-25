@@ -1,6 +1,10 @@
 // The drawing of one level (12b) from the places of the tool: the page
 // calculates no place and no route (D91).
 
+// With more lines than this, a picture is a net: its lines at rest are
+// faint, or not shown (12b).
+const FULL_LINES = 40;
+
 function lineKey(from, to) {
   return `${from}\n${to}`;
 }
@@ -40,7 +44,8 @@ function lineGroup(place, line, parts, relations) {
   ]);
 }
 
-const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level'));
+// Not the open folder around the parts (D839).
+const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level') && !(place.look && place.part.startsWith('dir:')));
 
 // `<n> inside ›`: the parts of now of its level, or the inside boxes that
 // the change view shows (12b).
@@ -56,7 +61,7 @@ function onlyFolder(name, levels, parts, all) {
   const inner = levels.get(name);
   const inside = inner ? insideBoxes(inner).filter((place) => all || !place.changeOnly) : [];
   const part = inside.length === 1 ? parts.get(inside[0].part) : null;
-  return part && part.word === 'folder' && levels.has(part.name) ? part.name : null;
+  return part?.word === 'folder' && levels.has(part.name) ? part.name : null;
 }
 
 // The frame of a view: `frame.height` in the change view, else
@@ -173,7 +178,7 @@ function drawLevel(svg, view, entering) {
     if (!part) continue;
     const look = {
       outside: place.band.endsWith('level'),
-      insideCount: insideOf(levels.get(place.part), all),
+      insideCount: place.part === data.open ? 0 : insideOf(levels.get(place.part), all),
       open: () => view.open(place.part),
       readers: readers.get(place.part),
     };
@@ -191,15 +196,20 @@ function drawLevel(svg, view, entering) {
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
   const words = svgElement('g', { class: 'words' }, [
     places.request && requestNode(places.request),
-    places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => wordNode(line.word)),
-    (places.rows || []).map((row) => rowNode(row, view.open, parts.get(row.part))),
+    places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
+    (places.rows || []).map((row) => {
+      const node = rowNode(row, view.open, parts.get(row.part));
+      if (row.more) node.firstChild.dataset.part = row.part;
+      return node;
+    }),
   ]);
   const path = pathGroup(places, all, data.open, view.go, view.texts);
   if (entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
-  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}`);
+  const full = !places.request && lines.childNodes.length > FULL_LINES;
+  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${full ? ' many-lines' : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 
@@ -218,12 +228,28 @@ function raiseLines(lines) {
   for (const line of lines) line.parentNode.appendChild(line);
 }
 
-// The look "under the pointer" of a part and of its lines (12b, D94).
-function lightPart(svg, name, on) {
-  for (const box of boxesOf(svg, name)) box.classList.toggle('lit', on);
-  const lines = linesOf(svg, name);
-  for (const line of lines) line.classList.toggle('lit', on);
-  if (on) raiseLines(lines);
+// With a line under the pointer or of the selected part, a picture with
+// many lines shows only these lines (12b).
+function markOnePart(svg) {
+  svg.classList.toggle('one-part', svg.querySelector('.line.lit, .line.chosen') !== null);
+}
+
+// The look "under the pointer" of a part and of its lines (12b, D94); of a
+// marked box in the impact view, its ways to the selected part (12c). The
+// box with the focus of the keyboard has it when the pointer leaves.
+function lightPart(svg, name, on, impact) {
+  for (const node of svg.querySelectorAll('.box.lit, .line.lit')) node.classList.remove('lit');
+  const kept = on ? null : svg.querySelector('.box:focus-visible');
+  const part = kept ? kept.dataset.part : on && name;
+  const way = part && impact?.boxes.has(part) ? wayTo(impact, part) : null;
+  svg.classList.toggle('shows-way', way !== null);
+  if (part) {
+    for (const box of svg.querySelectorAll('.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');
+    const lines = way ? [...svg.querySelectorAll('.line')].filter((line) => way.lines.has(lineKey(line.dataset.from, line.dataset.to))) : linesOf(svg, part);
+    for (const line of lines) line.classList.add('lit');
+    raiseLines(lines);
+  }
+  markOnePart(svg);
 }
 
 // The selected part and its lines (12b). In the impact view its lines keep
@@ -232,9 +258,10 @@ function showSelection(svg, name, lines) {
   for (const box of svg.querySelectorAll('.box')) {
     const chosen = box.dataset.part === name;
     box.classList.toggle('selected', chosen);
-    box.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    box.setAttribute('aria-pressed', chosen);
   }
   const chosen = name === null || !lines ? [] : linesOf(svg, name);
   for (const line of svg.querySelectorAll('.line')) line.classList.toggle('chosen', chosen.includes(line));
   raiseLines(chosen);
+  markOnePart(svg);
 }

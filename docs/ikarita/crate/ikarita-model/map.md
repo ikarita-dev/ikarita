@@ -44,6 +44,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-model::pattern`](pattern.md) · approximate · `use` line · [`crates/model/src/pattern.rs:7`](../../../../crates/model/src/pattern.rs#L7)
 - [module `ikarita-model::request_path`](request_path.md) · approximate · `use` line · [`crates/model/src/request_path.rs:3`](../../../../crates/model/src/request_path.rs#L3)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:5`](../../../../crates/model/src/runner.rs#L5)
+- [module `ikarita-model::table_use`](table_use.md) · approximate · `use` line · [`crates/model/src/table_use.rs:4`](../../../../crates/model/src/table_use.rs#L4)
 
 Indirect: 2 more parts, through the parts above.
 

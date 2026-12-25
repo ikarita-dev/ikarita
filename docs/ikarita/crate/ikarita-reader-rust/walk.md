@@ -34,16 +34,16 @@ None.
 - [module `ikarita-reader-rust::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/walk.rs:16`](../../../../crates/reader-rust/src/walk.rs#L16)
 - [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line · [`crates/reader-rust/src/walk.rs:17`](../../../../crates/reader-rust/src/walk.rs#L17)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:67`](../../../../crates/reader-rust/src/entries.rs#L67)
+- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:87`](../../../../crates/reader-rust/src/entries.rs#L87)
 - [module `ikarita-reader-rust::merge`](merge.md) · approximate · `use` line · [`crates/reader-rust/src/merge.rs:12`](../../../../crates/reader-rust/src/merge.rs#L12)
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/parts.rs:18`](../../../../crates/reader-rust/src/parts.rs#L18)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:19`](../../../../crates/reader-rust/src/uses.rs#L19)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

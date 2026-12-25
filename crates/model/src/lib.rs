@@ -27,6 +27,7 @@ mod route;
 mod runner;
 mod stable_name;
 mod stack;
+mod table_use;
 pub mod tokens;
 mod values;
 
@@ -35,7 +36,8 @@ pub use address::{
     VarAddressFact, address_of, is_reserved, local_port,
 };
 pub use boundary::{
-    Facts, FolderWord, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact, UsesTarget,
+    Facts, FolderWord, FromFiles, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact,
+    UsesTarget,
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
@@ -71,6 +73,7 @@ pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
+pub use table_use::{FunctionLines, OpenQuery, TableAccess, TableFact};
 pub use values::{
     Ecosystem, FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
     SharedNameType, Station, StoreKind,

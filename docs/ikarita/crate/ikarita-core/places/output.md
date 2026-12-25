@@ -24,14 +24,15 @@ None.
 ## Uses
 
 - [module `ikarita-core::places::frame`](frame.md) · approximate · `use` line · [`crates/core/src/places/output.rs:4`](../../../../../crates/core/src/places/output.rs#L4)
-- [module `ikarita-core::places::items`](items.md) · approximate · `use` line · [`crates/core/src/places/output.rs:5`](../../../../../crates/core/src/places/output.rs#L5)
-- [module `ikarita-core::places::layout`](layout.md) · approximate · `use` line · [`crates/core/src/places/output.rs:6`](../../../../../crates/core/src/places/output.rs#L6)
-- [module `ikarita-core::places::number`](number.md) · approximate · `use` line · [`crates/core/src/places/output.rs:7`](../../../../../crates/core/src/places/output.rs#L7)
-- [module `ikarita-core::places::path`](path.md) · approximate · `use` line · [`crates/core/src/places/output.rs:8`](../../../../../crates/core/src/places/output.rs#L8)
-- [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line · [`crates/core/src/places/output.rs:9`](../../../../../crates/core/src/places/output.rs#L9)
-- [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line · [`crates/core/src/places/output.rs:10`](../../../../../crates/core/src/places/output.rs#L10)
+- [module `ikarita-core::places::holder`](holder.md) · approximate · `use` line · [`crates/core/src/places/output.rs:5`](../../../../../crates/core/src/places/output.rs#L5)
+- [module `ikarita-core::places::items`](items.md) · approximate · `use` line · [`crates/core/src/places/output.rs:6`](../../../../../crates/core/src/places/output.rs#L6)
+- [module `ikarita-core::places::layout`](layout.md) · approximate · `use` line · [`crates/core/src/places/output.rs:7`](../../../../../crates/core/src/places/output.rs#L7)
+- [module `ikarita-core::places::number`](number.md) · approximate · `use` line · [`crates/core/src/places/output.rs:8`](../../../../../crates/core/src/places/output.rs#L8)
+- [module `ikarita-core::places::path`](path.md) · approximate · `use` line · [`crates/core/src/places/output.rs:9`](../../../../../crates/core/src/places/output.rs#L9)
+- [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line · [`crates/core/src/places/output.rs:10`](../../../../../crates/core/src/places/output.rs#L10)
+- [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line · [`crates/core/src/places/output.rs:11`](../../../../../crates/core/src/places/output.rs#L11)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

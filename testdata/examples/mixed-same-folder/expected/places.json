@@ -69,18 +69,18 @@
     },
     {
       "open": "js-app:.",
-      "width": 579,
-      "height": 328,
+      "width": 452,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 134,
-        "width": 518.6,
-        "height": 192,
-        "heightNow": 192
+        "width": 355.6,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 148,
         "width": 221.6,
         "height": 28,
@@ -90,7 +90,7 @@
         {
           "name": null,
           "text": "mixed-same-folder",
-          "x": 56.4,
+          "x": 74.4,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -98,38 +98,40 @@
         {
           "name": "js-app:.",
           "text": "shop-page",
-          "x": 247,
+          "x": 265,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M303.1 64C303.1 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "contains": "M321.1 64C321.1 95 163.8 95 163.8 126L163.8 142L163.8 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 85.8,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "js-folder:src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 105.8,
-          "y": 202,
+          "x": 123.8,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            385.6,
-            182,
-            "2 parts inside"
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "js-folder:src",

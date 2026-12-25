@@ -1,0 +1,1241 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 599,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 539,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "rust-request-library · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-library",
+          "x": 125,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M215 64C215 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "crate:library-desk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 113,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:ledger",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 113,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 113,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:ledger",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M215 448C215 471.5 253.8 471.5 253.8 495",
+          "arrow": {
+            "x": 253.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:library-desk",
+          "to": "crate:ledger",
+          "removed": false,
+          "path": "M253.8 298C253.8 321.5 215 321.5 215 345",
+          "arrow": {
+            "x": 215,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:library-desk",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M176.2 298C176.2 321 96 321 96 344L96 456C96 475.5 176.2 475.5 176.2 495",
+          "arrow": {
+            "x": 176.2,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "migrations",
+            400,
+            182
+          ],
+          [
+            "queries",
+            400,
+            232
+          ],
+          [
+            "src",
+            400,
+            282,
+            "16 parts inside"
+          ],
+          [
+            "static",
+            400,
+            332,
+            "3 files"
+          ],
+          [
+            "templates",
+            400,
+            382
+          ]
+        ]
+      }
+    },
+    {
+      "open": "crate:ledger",
+      "width": 618,
+      "height": 612,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 540,
+        "height": 216,
+        "heightNow": 216
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "crate ledger · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-library",
+          "x": 157.6,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "crate:ledger",
+          "text": "ledger",
+          "x": 371.6,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M416 64C416 87 190.2 87 190.2 110L190.2 180C190.2 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "boxes": [
+        {
+          "part": "dir:crates/ledger/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 50,
+          "y": 296,
+          "width": 500,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
+        {
+          "part": "crate:library-desk",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 207.2,
+          "y": 118,
+          "width": 203.6,
+          "height": 54
+        },
+        {
+          "part": "module:ledger::change",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 88,
+          "y": 334,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:ledger::late",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 326,
+          "y": 334,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 208.8,
+          "y": 528,
+          "width": 200.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:library-desk",
+          "to": "module:ledger::change",
+          "removed": false,
+          "path": "M270.3 172C270.3 203 246.6 203 246.6 234L246.6 250L246.6 248L246.6 292C246.6 309.5 190 309.5 190 327",
+          "arrow": {
+            "x": 190,
+            "y": 334,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:library-desk",
+          "to": "module:ledger::late",
+          "removed": false,
+          "path": "M347.7 172C347.7 203 381 203 381 234L381 250L381 248L381 292C381 309.5 428 309.5 428 327",
+          "arrow": {
+            "x": 428,
+            "y": 334,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:ledger::change",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M190 430L190 450L190 466C190 493.5 270.9 493.5 270.9 521",
+          "arrow": {
+            "x": 270.9,
+            "y": 528,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:ledger::late",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M428 430L428 450L428 466C428 493.5 347.1 493.5 347.1 521",
+          "arrow": {
+            "x": 347.1,
+            "y": 528,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:library-desk",
+      "width": 1465,
+      "height": 1106,
+      "rowCount": 8,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 1405,
+        "height": 816,
+        "heightNow": 816
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "crate library-desk · 14 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-library",
+          "x": 473.2,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "crate:library-desk",
+          "text": "library-desk",
+          "x": 687.2,
+          "y": 30,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M755 64C755 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 1196,
+          "height": 600,
+          "look": "frame",
+          "name": "src/"
+        },
+        {
+          "part": "module:library-desk::routes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 226,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::report",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 665,
+          "y": 226,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::loans",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 376,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::books",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 376,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 665,
+          "y": 376,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::session",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 903,
+          "y": 376,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::state",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 526,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::notify",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 665,
+          "y": 526,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::members",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 70,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::paths",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 308,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::shelf",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 546,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::clock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 784,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::error",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 1022,
+          "y": 676,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "static-folder:static",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 6,
+          "x": 546,
+          "y": 826,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:ledger",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 7,
+          "x": 444.8,
+          "y": 1022,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 7,
+          "x": 650.8,
+          "y": 1022,
+          "width": 200.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:library-desk::admin",
+          "to": "crate:ledger",
+          "removed": false,
+          "path": "M747.6 472C747.6 495 651.2 495 651.2 518L651.2 630C651.2 649 762.2 649 762.2 668L762.2 780C762.2 799 529 799 529 818L529 930L529 942L529 958C529 986.5 563.5 986.5 563.5 1015",
+          "arrow": {
+            "x": 563.5,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::admin",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M786.4 472C786.4 495 657.6 495 657.6 518L657.6 630C657.6 649 768.6 649 768.6 668L768.6 780C768.6 799 770.2 799 770.2 818L770.2 930L770.2 942L770.2 958C770.2 986.5 707.5 986.5 707.5 1015",
+          "arrow": {
+            "x": 707.5,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::admin",
+          "to": "module:library-desk::error",
+          "removed": false,
+          "path": "M825.1 472C825.1 495 945.5 495 945.5 518L945.5 630C945.5 649.5 1155 649.5 1155 669",
+          "arrow": {
+            "x": 1155,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::admin",
+          "to": "module:library-desk::session",
+          "removed": false,
+          "path": "M869 424L896 424",
+          "arrow": {
+            "x": 903,
+            "y": 424,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:library-desk::admin",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M708.9 472C708.9 495.5 567.8 495.5 567.8 519",
+          "arrow": {
+            "x": 567.8,
+            "y": 526,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books",
+          "to": "module:library-desk::clock",
+          "removed": false,
+          "path": "M560 472C560 495 644.8 495 644.8 518L644.8 630C644.8 649.5 886 649.5 886 669",
+          "arrow": {
+            "x": 886,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books",
+          "to": "module:library-desk::error",
+          "removed": false,
+          "path": "M591 472C591 495 884.4 495 884.4 518L884.4 630C884.4 649.5 1124 649.5 1124 669",
+          "arrow": {
+            "x": 1124,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books",
+          "to": "module:library-desk::paths",
+          "removed": false,
+          "path": "M467 472C467 495 411.6 495 411.6 518L411.6 630C411.6 649.5 448.8 649.5 448.8 669",
+          "arrow": {
+            "x": 448.8,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books",
+          "to": "module:library-desk::session",
+          "removed": false,
+          "path": "M567.8 376C567.8 350 1043.8 343 1043.8 369",
+          "arrow": {
+            "x": 1043.8,
+            "y": 376,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books",
+          "to": "module:library-desk::shelf",
+          "removed": false,
+          "path": "M529 472C529 495 638.4 495 638.4 518L638.4 630C638.4 649.5 686.8 649.5 686.8 669",
+          "arrow": {
+            "x": 686.8,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M498 472C498 495.5 516.1 495.5 516.1 519",
+          "arrow": {
+            "x": 516.1,
+            "y": 526,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::error",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1124 772C1124 795 971.8 795 971.8 818L971.8 930L971.8 942L971.8 958C971.8 986.5 816.3 986.5 816.3 1015",
+          "arrow": {
+            "x": 816.3,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::loans",
+          "to": "crate:ledger",
+          "removed": false,
+          "path": "M239.3 472C239.3 495 335.5 495 335.5 518L335.5 630C335.5 649 291 649 291 668L291 780C291 799 466.3 799 466.3 818L466.3 930L466.3 942L466.3 958C466.3 986.5 498.1 986.5 498.1 1015",
+          "arrow": {
+            "x": 498.1,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::loans",
+          "to": "module:library-desk::error",
+          "removed": false,
+          "path": "M342.7 472C342.7 495 648 495 648 518L648 630C648 649.5 1093 649.5 1093 669",
+          "arrow": {
+            "x": 1093,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::loans",
+          "to": "module:library-desk::session",
+          "removed": false,
+          "path": "M329.8 376C329.8 344 966.2 337 966.2 369",
+          "arrow": {
+            "x": 966.2,
+            "y": 376,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::loans",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M291 472C291 495.5 464.4 495.5 464.4 519",
+          "arrow": {
+            "x": 464.4,
+            "y": 526,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::members",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M172 772C172 795 408.2 795 408.2 818L408.2 930L408.2 942L408.2 958C408.2 986.5 685.7 986.5 685.7 1015",
+          "arrow": {
+            "x": 685.7,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::members",
+          "to": "module:library-desk::clock",
+          "removed": false,
+          "path": "M210.8 676C210.8 644 834.3 637 834.3 669",
+          "arrow": {
+            "x": 834.3,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::members",
+          "to": "module:library-desk::error",
+          "removed": false,
+          "path": "M236.6 676C236.6 640 1062 633 1062 669",
+          "arrow": {
+            "x": 1062,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::members",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M470.9 629C470.9 652.5 133.2 652.5 133.2 676",
+          "arrow": {
+            "x": 470.9,
+            "y": 622,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:library-desk::notify",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M805.8 622C805.8 645 771.8 645 771.8 668L771.8 780C771.8 799 773.4 799 773.4 818L773.4 930L773.4 942L773.4 958C773.4 986.5 729.2 986.5 729.2 1015",
+          "arrow": {
+            "x": 729.2,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::notify",
+          "to": "module:library-desk::members",
+          "removed": false,
+          "path": "M728.2 622C728.2 645.5 184.9 645.5 184.9 669",
+          "arrow": {
+            "x": 184.9,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::report",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M767 322C767 345 651.2 345 651.2 368L651.2 480C651.2 499 654.4 499 654.4 518L654.4 630C654.4 649 765.4 649 765.4 668L765.4 780C765.4 799 767 799 767 818L767 930L767 942L767 958C767 986.5 751 986.5 751 1015",
+          "arrow": {
+            "x": 751,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::report",
+          "to": "module:library-desk::clock",
+          "removed": false,
+          "path": "M818.7 322C818.7 345 886 345 886 368L886 480C886 499 887.6 499 887.6 518L887.6 630C887.6 649.5 937.7 649.5 937.7 669",
+          "arrow": {
+            "x": 937.7,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::report",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M715.3 322C715.3 345 648 345 648 368L648 480C648 499.5 541.9 499.5 541.9 519",
+          "arrow": {
+            "x": 541.9,
+            "y": 526,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::routes",
+          "to": "module:library-desk::admin",
+          "removed": false,
+          "path": "M595.4 322C595.4 345.5 767 345.5 767 369",
+          "arrow": {
+            "x": 767,
+            "y": 376,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::routes",
+          "to": "module:library-desk::books",
+          "removed": false,
+          "path": "M551.1 322C551.1 345.5 490.2 345.5 490.2 369",
+          "arrow": {
+            "x": 490.2,
+            "y": 376,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::routes",
+          "to": "module:library-desk::loans",
+          "removed": false,
+          "path": "M462.6 322C462.6 345.5 252.2 345.5 252.2 369",
+          "arrow": {
+            "x": 252.2,
+            "y": 376,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::routes",
+          "to": "module:library-desk::members",
+          "removed": false,
+          "path": "M484.7 322C484.7 345 406.8 345 406.8 368L406.8 480C406.8 499 274.9 499 274.9 518L274.9 630C274.9 649.5 107.4 649.5 107.4 669",
+          "arrow": {
+            "x": 107.4,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::routes",
+          "to": "module:library-desk::paths",
+          "removed": false,
+          "path": "M506.9 322C506.9 345 410 345 410 368L410 480C410 499 408.4 499 408.4 518L408.4 630C408.4 649.5 371.2 649.5 371.2 669",
+          "arrow": {
+            "x": 371.2,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::routes",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M529 322C529 345 413.2 345 413.2 368L413.2 480C413.2 499.5 490.2 499.5 490.2 519",
+          "arrow": {
+            "x": 490.2,
+            "y": 526,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::routes",
+          "to": "static-folder:static",
+          "removed": false,
+          "path": "M573.3 322C573.3 345 644.8 345 644.8 368L644.8 480C644.8 499 641.6 499 641.6 518L641.6 630C641.6 649 530.6 649 530.6 668L530.6 780C530.6 799.5 648 799.5 648 819",
+          "arrow": {
+            "x": 648,
+            "y": 826,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::session",
+          "to": "module:library-desk::error",
+          "removed": false,
+          "path": "M1043.8 472C1043.8 495 1064.5 495 1064.5 518L1064.5 630C1064.5 649.5 1186 649.5 1186 669",
+          "arrow": {
+            "x": 1186,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::session",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M966.2 472C966.2 495.5 593.6 495.5 593.6 519",
+          "arrow": {
+            "x": 593.6,
+            "y": 526,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::shelf",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M648 772C648 795 763.8 795 763.8 818L763.8 930L763.8 942L763.8 958C763.8 986.5 772.8 986.5 772.8 1015",
+          "arrow": {
+            "x": 772.8,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::state",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M548.4 622C548.4 645 527.4 645 527.4 668L527.4 780C527.4 799 760.6 799 760.6 818L760.6 930L760.6 942L760.6 958C760.6 986.5 794.5 986.5 794.5 1015",
+          "arrow": {
+            "x": 794.5,
+            "y": 1022,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::state",
+          "to": "module:library-desk::members",
+          "removed": false,
+          "path": "M509.6 622C509.6 645.5 159.1 645.5 159.1 669",
+          "arrow": {
+            "x": 159.1,
+            "y": 676,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::state",
+          "to": "module:library-desk::notify",
+          "removed": false,
+          "path": "M631 574L658 574",
+          "arrow": {
+            "x": 665,
+            "y": 574,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:library-desk::state",
+          "to": "module:library-desk::shelf",
+          "removed": false,
+          "path": "M587.1 622C587.1 645.5 609.2 645.5 609.2 669",
+          "arrow": {
+            "x": 609.2,
+            "y": 676,
+            "direction": "down"
+          }
+        }
+      ],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "migrations",
+            1266,
+            182
+          ],
+          [
+            "queries",
+            1266,
+            232
+          ],
+          [
+            "templates",
+            1266,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "open": "module:library-desk::books",
+      "width": 850,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 164,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 178,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "module books · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-library",
+          "x": 201.7,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "crate:library-desk",
+          "text": "library-desk",
+          "x": 415.7,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "module:library-desk::books",
+          "text": "books",
+          "x": 567.3,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M607.8 64C607.8 95 270.8 95 270.8 126L270.8 142L270.8 148",
+      "boxes": [
+        {
+          "part": "module:library-desk::books::pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 204,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::books::search",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 442,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:library-desk::clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "module:library-desk::error",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "module:library-desk::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 442,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "module:library-desk::shelf",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 648,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "module:library-desk::state",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 339,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:library-desk::books::pages",
+          "to": "module:library-desk::clock",
+          "removed": false,
+          "path": "M244 298L244 318L244 334C244 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books::pages",
+          "to": "module:library-desk::error",
+          "removed": false,
+          "path": "M275 298L275 318L275 334C275 361.5 322 361.5 322 389",
+          "arrow": {
+            "x": 322,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books::pages",
+          "to": "module:library-desk::session",
+          "removed": false,
+          "path": "M306 298L306 318L306 334C306 361.5 528 361.5 528 389",
+          "arrow": {
+            "x": 528,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books::pages",
+          "to": "module:library-desk::shelf",
+          "removed": false,
+          "path": "M337 298L337 318L337 334C337 361.5 734 361.5 734 389",
+          "arrow": {
+            "x": 734,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books::pages",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M368 298L368 318L368 334C368 361 423.4 361 423.4 388L423.4 458C423.4 477.5 392.3 477.5 392.3 497",
+          "arrow": {
+            "x": 392.3,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:library-desk::books::search",
+          "to": "module:library-desk::state",
+          "removed": false,
+          "path": "M544 298L544 318L544 334C544 361 426.6 361 426.6 388L426.6 458C426.6 477.5 457.7 477.5 457.7 497",
+          "arrow": {
+            "x": 457.7,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "module:library-desk::members",
+      "width": 523,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 94.1,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 108.1,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "module members · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-library",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "crate:library-desk",
+          "text": "library-desk",
+          "x": 244,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "module:library-desk::members",
+          "text": "members",
+          "x": 395.6,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M443.9 64C443.9 95 208.1 95 208.1 126L208.1 142L208.1 148",
+      "boxes": [
+        {
+          "part": "module:library-desk::members::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 159.1,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 160.9,
+          "y": 396,
+          "width": 200.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:library-desk::members::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M261.1 298L261.1 318L261.1 334L261.1 389",
+          "arrow": {
+            "x": 261.1,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

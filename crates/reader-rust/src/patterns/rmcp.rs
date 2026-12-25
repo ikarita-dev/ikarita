@@ -55,7 +55,7 @@ impl Tools<'_> {
         };
         let name = match key_value(&arguments(attr), "name") {
             KeyValue::Text(name) => name,
-            KeyValue::Missing | KeyValue::Other => unraw(&ident.to_string()),
+            KeyValue::Missing | KeyValue::Other => unraw(ident),
         };
         if self.budget.item(name.len() + 5) {
             self.found.items.push(PatternItem {

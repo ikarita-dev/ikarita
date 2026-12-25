@@ -201,10 +201,13 @@ function afterFit() {
   const facts = document.getElementById('facts');
   const covers = [['the card', card.getBoundingClientRect()]];
   if (facts && facts.getClientRects().length > 0) covers.push(['the line of facts', facts.getBoundingClientRect()]);
+  // An open folder can be as wide as the picture: no fit shows all of it
+  // beside the card.
+  const room = card.getBoundingClientRect().left - document.getElementById('stage').getBoundingClientRect().left - 32;
   for (const box of document.querySelectorAll('#map .box')) {
     const s = box.querySelector('.shape').getBoundingClientRect();
     for (const [what, c] of covers) {
-      if (what === 'the card' && !box.classList.contains('selected')) continue;
+      if (what === 'the card' && (!box.classList.contains('selected') || (box.matches('.open-folder') && s.width > room))) continue;
       const x = Math.min(s.right, c.right) - Math.max(s.left, c.left);
       const y = Math.min(s.bottom, c.bottom) - Math.max(s.top, c.top);
       if (x > 0.5 && y > 0.5) problems.push(`6: after a fit, box ${box.dataset.part} is under ${what}`);

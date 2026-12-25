@@ -19,7 +19,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
-- calls through a trait
 - configuration files of JavaScript that cannot be read
   - [`packages/bad/package.json`](../../packages/bad/package.json)
   - [`packages/deep/package.json`](../../packages/deep/package.json)

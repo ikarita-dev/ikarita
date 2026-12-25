@@ -10,25 +10,24 @@ const OUTPUT_WORDS = {
 
 // Why files of an App are not on the map (19b, D203): one file, more.
 const LEFT_OUT_WORDS = {
-  tests: ['test', 'tests'],
-  benchmarks: ['benchmark', 'benchmarks'],
-  examples: ['example', 'examples'],
+  tests: ['test'],
+  benchmarks: ['benchmark'],
+  examples: ['example'],
   stories: ['story', 'stories'],
-  scripts: ['script', 'scripts'],
-  helpers: ['helper', 'helpers'],
-  configuration: ['configuration file', 'configuration files'],
-  generated: ['generated file', 'generated files'],
-  built: ['built file', 'built files'],
+  scripts: ['script'],
+  helpers: ['helper'],
+  configuration: ['configuration file'],
+  generated: ['generated file'],
+  built: ['built file'],
   types: ['file of types', 'files of types'],
-  minified: ['minified file', 'minified files'],
-  'third-party': ['third-party file', 'third-party files'],
+  minified: ['minified file'],
+  'third-party': ['third-party file'],
 };
 
 // The quiet line of an App (D203): `Not on the map: 50 tests, 4 helpers.`
 function leftOutLine(items) {
   const words = items.map((item) => {
-    const [one, many] = LEFT_OUT_WORDS[item.reason] || [item.reason, item.reason];
-    return plural(item.files, one, many);
+    return plural(item.files, ...(LEFT_OUT_WORDS[item.reason] || [item.reason, item.reason]));
   });
   return words.length > 0 ? `Not on the map: ${words.join(', ')}.` : null;
 }
@@ -110,17 +109,17 @@ function isCode(part) {
   return part.role === 'app' || part.role === 'inside';
 }
 
+const hasFact = (part, name) => part.facts.some((fact) => fact.name === name);
+
 // A folder of files: its facts take the place of a description (D503).
-function hasFiles(part) {
-  return part.facts.some((fact) => fact.name === 'files');
-}
+const hasFiles = (part) => hasFact(part, 'files');
 
 // The path in the name of a folder.
 const pathOf = (part) => part.name.replace(/.*?:/, '');
 
 // Folders of files and routes need no description: they have facts.
 function hasFacts(part) {
-  return hasFiles(part) || part.facts.some((fact) => fact.name === 'urls');
+  return hasFiles(part) || hasFact(part, 'urls');
 }
 
 // The outputs that the word does not say: a `Vite website` is a website,
@@ -164,9 +163,7 @@ function foundWords(line, direct, reads = []) {
   }
   let text = words.join(', ');
   if (line.insideCount > 0) {
-    const inside = line.insideCount === 1
-      ? '1 relation of a part inside'
-      : `${line.insideCount} relations of parts inside`;
+    const inside = plural(line.insideCount, 'relation of a part inside', 'relations of parts inside');
     text = direct ? `${text}, and ${inside}` : [...words, inside].join(', ');
   }
   return text;

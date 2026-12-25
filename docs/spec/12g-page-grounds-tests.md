@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T00:53:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:31:57+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -361,6 +361,12 @@ and view. For each combination it checks:
   and a selected removed part shows the box at the left of the card and
   above the line of facts; after a selection and a switch to the impact
   view, the selected box is still at the left of the card.
+- A picture with many lines (D840 to D843, `specs/many-lines.spec.js`), on
+  the 140 lines of the crates of `example-fleet`: which lines show at rest,
+  under the pointer, with the focus of the keyboard and with a selection,
+  in the three views; the ways of an indirect box, as lines and in words;
+  the same places in the structure and the impact; a small picture keeps
+  its lines.
 - Share position (D168): in the modes `file` and `shared` the link, when
   the browser copies and when it refuses.
 - Share in the mode `local` (D192 to D194), against the local share

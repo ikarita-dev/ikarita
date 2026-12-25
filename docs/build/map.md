@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:00:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:31:23+09:00" }
 ---
 
 ## Destination
@@ -150,6 +150,11 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   CakePHP and Laravel (`33a`, `33b`, D785 to D794), and the text of a file in
   the map (`34a`, D810 to D815), with map data format 9 and snapshot 13: it is
   released, with no new crate.
+  `0.1.0-alpha.29` is the way of one address for CakePHP and Laravel (`35a`,
+  D850 to D857), the clear picture of the impact (`12b`, `12c`, D840 to D843),
+  the map of a Go app with an old `go` (`05a`, D858, D859) and the facts of the
+  Rust reader with the complete addresses of Axum (`33d`, D839), with map data
+  format 9 and snapshot 14: it is prepared, with no new crate.
 
 ## Decisions so far
 

@@ -69,18 +69,18 @@
     },
     {
       "open": "crate:xtask@tools/release",
-      "width": 529,
-      "height": 328,
+      "width": 409,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 134,
-        "width": 468.4,
-        "height": 192,
-        "heightNow": 192
+        "width": 312.4,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -90,7 +90,7 @@
         {
           "name": null,
           "text": "rust-same-package-name",
-          "x": 30.9,
+          "x": 48.9,
           "y": 30,
           "width": 195.6,
           "height": 34
@@ -98,53 +98,55 @@
         {
           "name": "crate:xtask@tools/release",
           "text": "xtask",
-          "x": 260.5,
+          "x": 278.5,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M301 64C301 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M319 64C319 95 142.2 95 142.2 126L142.2 142L142.2 148",
       "boxes": [
+        {
+          "part": "dir:tools/release/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 64.2,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:xtask@tools/release::cli",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 84.2,
-          "y": 202,
+          "x": 102.2,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "tools/release/src",
-            342.4,
-            182,
-            "1 part inside"
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "crate:xtask@xtask",
-      "width": 529,
-      "height": 328,
+      "width": 409,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 30,
+        "x": 39,
         "y": 134,
-        "width": 468.4,
-        "height": 192,
-        "heightNow": 192
+        "width": 312.4,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 44,
+        "x": 53,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -154,7 +156,7 @@
         {
           "name": null,
           "text": "rust-same-package-name",
-          "x": 30.9,
+          "x": 48.9,
           "y": 30,
           "width": 195.6,
           "height": 34
@@ -162,38 +164,40 @@
         {
           "name": "crate:xtask@xtask",
           "text": "xtask",
-          "x": 260.5,
+          "x": 278.5,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M301 64C301 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M319 64C319 95 142.2 95 142.2 126L142.2 142L142.2 148",
       "boxes": [
+        {
+          "part": "dir:xtask/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 64.2,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:xtask@xtask::lint",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 84.2,
-          "y": 202,
+          "x": 102.2,
+          "y": 226,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 132,
-        "boxes": [
-          [
-            "xtask/src",
-            342.4,
-            182,
-            "1 part inside"
-          ]
-        ]
-      }
+      "lines": []
     }
   ],
   "compared": null

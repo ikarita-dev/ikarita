@@ -18,7 +18,8 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-None.
+- REST `GET /products` · [`crates/api/src/routes/mod.rs:9`](../../../../../crates/api/src/routes/mod.rs#L9)
+- REST `POST /products` · [`crates/api/src/routes/mod.rs:9`](../../../../../crates/api/src/routes/mod.rs#L9)
 
 ## Uses
 

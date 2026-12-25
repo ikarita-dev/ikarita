@@ -47,15 +47,15 @@
     },
     {
       "open": "crate:tool",
-      "width": 983,
-      "height": 478,
+      "width": 820,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 923,
-        "height": 342,
-        "heightNow": 342
+        "width": 760,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -85,13 +85,26 @@
       "contains": "M532.6 64C532.6 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 720,
+          "height": 300,
+          "look": "frame",
+          "name": "src/"
+        },
+        {
           "part": "binary:src/main.rs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 189,
-          "y": 202,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -102,7 +115,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 427,
-          "y": 202,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -113,7 +126,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -124,7 +137,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -135,7 +148,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 546,
-          "y": 352,
+          "y": 376,
           "width": 204,
           "height": 96
         }
@@ -145,10 +158,10 @@
           "from": "binary:src/bin/repair.rs",
           "to": "module:tool::store",
           "removed": false,
-          "path": "M529 298C529 321.5 686.8 321.5 686.8 345",
+          "path": "M529 322C529 345.5 686.8 345.5 686.8 369",
           "arrow": {
             "x": 686.8,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -156,10 +169,10 @@
           "from": "binary:src/main.rs",
           "to": "module:tool::args",
           "removed": false,
-          "path": "M239.3 298C239.3 321.5 172 321.5 172 345",
+          "path": "M239.3 322C239.3 345.5 172 345.5 172 369",
           "arrow": {
             "x": 172,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -167,10 +180,10 @@
           "from": "binary:src/main.rs",
           "to": "module:tool::server",
           "removed": false,
-          "path": "M291 298C291 321.5 410 321.5 410 345",
+          "path": "M291 322C291 345.5 410 345.5 410 369",
           "arrow": {
             "x": 410,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -178,25 +191,14 @@
           "from": "binary:src/main.rs",
           "to": "module:tool::store",
           "removed": false,
-          "path": "M342.7 298C342.7 321.5 609.2 321.5 609.2 345",
+          "path": "M342.7 322C342.7 345.5 609.2 345.5 609.2 369",
           "arrow": {
             "x": 609.2,
-            "y": 352,
+            "y": 376,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            790,
-            182,
-            "5 parts inside"
-          ]
-        ]
-      }
+      ]
     }
   ],
   "compared": null

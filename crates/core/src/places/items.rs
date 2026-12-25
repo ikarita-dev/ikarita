@@ -29,6 +29,8 @@ pub(super) struct Item {
     pub rank: usize,
     /// A part with the role `outside` (21d).
     pub outside: bool,
+    /// A part in the open folder at the top (33c, D839).
+    pub held: bool,
     pub width: f64,
     pub height: f64,
 }
@@ -59,6 +61,8 @@ pub(super) struct Level {
     /// The least height of the frame: the block of the quiet boxes needs it
     /// (33a, D759).
     pub least: f64,
+    /// The path and the name of the open folder at the top (33c, D839).
+    pub holder: Option<(String, String)>,
 }
 
 impl Level {
@@ -77,6 +81,8 @@ impl Level {
         // result does not depend on the order of the input.
         boxes.sort_by(|a, b| (&a.part, a.band, a.removed).cmp(&(&b.part, b.band, b.removed)));
         boxes.dedup_by(|a, b| a.part == b.part);
+        let holder = picture.holder.as_ref();
+        let is_held = |part| holder.is_some_and(|holder| holder.parts.contains(part));
         let mut items: Vec<Item> = boxes
             .iter()
             .map(|item| {
@@ -90,6 +96,7 @@ impl Level {
                     path: false,
                     rank: 0,
                     outside: item.outside,
+                    held: is_held(&item.part),
                     width,
                     height,
                 }
@@ -144,6 +151,7 @@ impl Level {
                 path: false,
                 rank: 0,
                 outside: false,
+                held: false,
                 width,
                 height,
             });
@@ -167,6 +175,7 @@ impl Level {
                     path: true,
                     rank: 0,
                     outside: false,
+                    held: false,
                     width,
                     height: PATH_HEIGHT,
                 });
@@ -180,6 +189,7 @@ impl Level {
             path,
             head: picture.head.clone(),
             least: 0.0,
+            holder: holder.map(|holder| (holder.folder.path.clone(), holder.folder.name.clone())),
         };
         level.set_ranks();
         level

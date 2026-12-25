@@ -31,14 +31,16 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/exec/src/call.rs:162`](../../crates/exec/src/call.rs#L162)
   - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
   - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
-  - [`crates/reader-go/src/lib.rs:105`](../../crates/reader-go/src/lib.rs#L105)
+  - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)
+  - [`crates/reader-go/src/lib.rs:108`](../../crates/reader-go/src/lib.rs#L108)
+  - [`crates/reader-go/src/modules.rs:73`](../../crates/reader-go/src/modules.rs#L73)
   - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
   - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
   - [`crates/reader-js/src/lib.rs:141`](../../crates/reader-js/src/lib.rs#L141)
   - [`crates/reader-ruby/src/child.rs:114`](../../crates/reader-ruby/src/child.rs#L114)
-  - [`crates/reader-rust/src/child.rs:156`](../../crates/reader-rust/src/child.rs#L156)
-  - [`crates/reader-rust/src/lib.rs:91`](../../crates/reader-rust/src/lib.rs#L91)
+  - [`crates/reader-rust/src/child.rs:170`](../../crates/reader-rust/src/child.rs#L170)
+  - [`crates/reader-rust/src/lib.rs:92`](../../crates/reader-rust/src/lib.rs#L92)
   - [`crates/reader-wrangler/src/lib.rs:159`](../../crates/reader-wrangler/src/lib.rs#L159)
   - [`src/agents.rs:79`](../../src/agents.rs#L79)
   - [`src/commands.rs:221`](../../src/commands.rs#L221)
@@ -92,7 +94,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 694 parts have no description.
+0 of 734 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -143,6 +145,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 7
 
 - [content folder `crates/model/catalog`](data-store/content-folder-crates~2fmodel~2fcatalog.md) · Content folder: files `3 .txt`. · uses 0, used by 1
-- [content folder `crates/view/files`](data-store/content-folder-crates~2fview~2ffiles.md) · Content folder: files `38 .js, 12 .css, 1 .html`. · uses 0, used by 1
+- [content folder `crates/view/files`](data-store/content-folder-crates~2fview~2ffiles.md) · Content folder: files `40 .js, 13 .css, 1 .html`. · uses 0, used by 1
 - [content folder `skill`](data-store/content-folder-skill.md) · Content folder: files `1 .md`. · uses 0, used by 1
 - [R2 bucket `ikarita-shares`](data-store/r2-ikarita-shares.md) · R2 bucket: binding `SHARES`, bucket name `ikarita-shares`. · uses 0, used by 1

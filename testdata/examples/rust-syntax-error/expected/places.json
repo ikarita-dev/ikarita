@@ -47,15 +47,15 @@
     },
     {
       "open": "crate:shop-parse",
-      "width": 983,
-      "height": 478,
+      "width": 618,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 923,
-        "height": 342,
-        "heightNow": 342
+        "width": 540,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-syntax-error",
-          "x": 254.7,
+          "x": 153.7,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -76,22 +76,35 @@
         {
           "name": "crate:shop-parse",
           "text": "shop-parse",
-          "x": 445.3,
+          "x": 344.3,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M505.3 64C505.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M404.3 64C404.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 500,
+          "height": 300,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "binary:src/bin/repair.rs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -101,8 +114,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -111,9 +124,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
+          "row": 3,
+          "x": 88,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -123,24 +136,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 352,
+          "x": 326,
+          "y": 376,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            790,
-            182,
-            "7 parts inside"
-          ]
-        ]
-      }
+      "lines": []
     },
     {
       "open": "module:shop-parse::parser",

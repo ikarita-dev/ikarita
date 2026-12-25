@@ -1,0 +1,2 @@
+{% extends "layout.html" %}
+{% block body %}<h1>{{ today }}</h1>{% for book in books %}{% include "parts/book_row.html" %}{% endfor %}{% endblock %}

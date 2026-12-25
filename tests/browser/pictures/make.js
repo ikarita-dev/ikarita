@@ -161,6 +161,12 @@ async function pictures(browser, origin, link) {
   for (const [name, position] of [['structure.webp', 'view=structure&open=dir:crates'], ['impact.webp', 'view=impact&sel=crate:shop-store']]) {
     const page = await mapPage(browser, origin, tab, false);
     await openMap(page, `${origin}/example#${position}`);
+    // The card keeps the zoom (D331): the whole picture is beside it only at
+    // a smaller one, as a person makes it with the wheel.
+    if (position.includes('sel=')) {
+      await scaleTo(page, 78);
+      await moveTo(page, 'crate:shop-admin', 62, 263);
+    }
     await besideCard(page, name);
     await save(browser, name, await underBar(page));
     await page.context().close();

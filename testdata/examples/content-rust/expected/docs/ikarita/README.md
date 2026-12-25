@@ -12,7 +12,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions
+- Axum routes from .route_service and .nest_service
 - Rust code inside macro calls
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
@@ -20,6 +20,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- checks that a layer does before an Axum handler
 - content folders that the code names by a path that is not a fixed text
   - [`crates/api/src/plants.rs:13`](../../crates/api/src/plants.rs#L13)
 - entry points of frameworks with no pattern

@@ -12,6 +12,7 @@ mod aspect;
 #[cfg(any(test, feature = "reference"))]
 pub mod checks;
 mod frame;
+mod holder;
 mod items;
 mod layout;
 mod now;
@@ -83,6 +84,12 @@ const HEAD_CHARS: usize = 40;
 /// top, so 26 more give the 34 between two boxes of a row, not the 54 of
 /// a row of boxes.
 const HEAD_GAP: f64 = 26.0;
+/// The open folder at the top (33c, D839): the space for its name above its
+/// first row, the head of its frame, and the space at its sides and below.
+const HOLDER_ROOM: f64 = 24.0;
+const HOLDER_HEAD: f64 = 38.0;
+const HOLDER_SIDE: f64 = 20.0;
+const HOLDER_BOTTOM: f64 = 16.0;
 /// A box of the path row (20b): 34 high, 24 + 7.8 × n wide for a text of
 /// n characters, n at most 30, and at least 72.
 const PATH_HEIGHT: f64 = 34.0;
@@ -266,7 +273,7 @@ fn parts_places(picture: &LevelPicture, least: f64) -> LevelPlaces {
     layout::sweep(&level, &mut rows, &change_rows, true, &mut placement);
     // 3. The final places, the frame and the routes.
     let mut placement = layout::place(&level, &rows, true);
-    let frame = frame::frame(&level, &mut placement);
+    let frame = frame::frame(&level, &rows, &mut placement);
     let (routes, contains) = routes::routes(&level, &rows, &placement, frame.as_ref());
     let mut placed = output::output(
         &level,

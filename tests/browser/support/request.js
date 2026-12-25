@@ -7,6 +7,8 @@
 //   name and a class that each request can use, and changes of some files.
 // - `crowded`: the same app with more folders of templates and more settings
 //   than a frame shows, and a change of two that it hides.
+// - `workshop` and `theatre`: the CakePHP and the Laravel app whose addresses
+//   a person can follow (35a); the ways are compared by hand.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
 const fs = require('node:fs');
@@ -64,6 +66,10 @@ function requestPages(scratch, out) {
   crowded.run(['open', '--out', pages.crowded, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
+  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre']]) {
+    pages[name] = out(scratch, `${name}.html`);
+    ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
+  }
   return pages;
 }
 

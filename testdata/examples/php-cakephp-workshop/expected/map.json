@@ -1,0 +1,1531 @@
+{
+  "format": 9,
+  "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/app.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/app.php"
+      ]
+    },
+    {
+      "name": "database:mysql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MySQL database",
+      "label": "MySQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "cakephp/cakephp in composer.json"
+        },
+        {
+          "name": "default-of",
+          "value": "config/app.php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BikesTable.php",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "CakePHP app",
+      "label": "bike-workshop",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A bike workshop: the bikes, their repairs and their parts.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A bike workshop: the bikes, their repairs and their parts.",
+          "place": {
+            "path": "composer.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "cakephp/cakephp"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bin/cake.php",
+        "composer.json"
+      ]
+    },
+    {
+      "name": "php-file:src/Application.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Application.php",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Application.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/AppController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "AppController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/AppController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/AppController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/BikesController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BikesController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Finds a bike and shows it.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Finds a bike and shows it.",
+          "place": {
+            "path": "src/Controller/BikesController.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /bikes",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/BikesController.php",
+            "line": 10
+          },
+          "page": "Bikes/search.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /bikes/{id}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/BikesController.php",
+            "line": 16
+          },
+          "page": "Bikes/view.php"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Bikes/search.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Bikes/search.php",
+            "line": null
+          }
+        },
+        {
+          "label": "Bikes/view.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Bikes/view.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/BikesController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/BikesController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/DeskController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "DeskController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the work of today.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the work of today.",
+          "place": {
+            "path": "src/Controller/DeskController.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/DeskController.php",
+            "line": 12
+          },
+          "page": "Desk/index.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /export/{table}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/DeskController.php",
+            "line": 17
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /help",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/DeskController.php",
+            "line": 22
+          },
+          "page": "Desk/help.php"
+        }
+      ],
+      "pages": [
+        {
+          "label": "Desk/help.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Desk/help.php",
+            "line": null
+          }
+        },
+        {
+          "label": "Desk/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Desk/index.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/DeskController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/DeskController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/RepairsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "RepairsController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Takes a bike in, and gives it back.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Takes a bike in, and gives it back.",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /repairs",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 12
+          },
+          "page": "Repairs/index.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /repairs/add",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 23
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /repairs/{id}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 17
+          },
+          "page": "Repairs/view.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /repairs/{id}/close",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 31
+          },
+          "page": "Repairs/view.php"
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /repairs/{id}/delete",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 38
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "Repairs/index.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Repairs/index.php",
+            "line": null
+          }
+        },
+        {
+          "label": "Repairs/view.php",
+          "pattern": "cakephp-template",
+          "place": {
+            "path": "templates/Repairs/view.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/Controller/RepairsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/RepairsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Controller/ReportsController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "ReportsController.php",
+      "parent": "php-folder:src/Controller",
+      "outputs": [],
+      "description": {
+        "summary": "Counts the work of a month.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Counts the work of a month.",
+          "place": {
+            "path": "src/Controller/ReportsController.php",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [
+        {
+          "name": "base-class",
+          "value": "AppController"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /reports/compare/{table}",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/ReportsController.php",
+            "line": 34
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /reports/month",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/ReportsController.php",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "ANY /reports/parts",
+          "pattern": "cakephp-route",
+          "place": {
+            "path": "src/Controller/ReportsController.php",
+            "line": 23
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/ReportsController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Controller/ReportsController.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/BikesTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BikesTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The bikes that the workshop knows.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The bikes that the workshop knows.",
+          "place": {
+            "path": "src/Model/Table/BikesTable.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BikesTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/BikesTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/MembersTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "MembersTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The people who own a bike.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The people who own a bike.",
+          "place": {
+            "path": "src/Model/Table/MembersTable.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/MembersTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/MembersTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/PartsTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "PartsTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The parts that a repair used.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The parts that a repair used.",
+          "place": {
+            "path": "src/Model/Table/PartsTable.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/PartsTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/PartsTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/RepairsTable.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "RepairsTable.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": {
+        "summary": "The repairs, open and closed.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The repairs, open and closed.",
+          "place": {
+            "path": "src/Model/Table/RepairsTable.php",
+            "line": 9
+          },
+          "lastLine": 9
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/RepairsTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/RepairsTable.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Model/Table/SearchTrait.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "SearchTrait.php",
+      "parent": "php-folder:src/Model/Table",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/SearchTrait.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Model/Table/SearchTrait.php"
+      ]
+    },
+    {
+      "name": "php-file:src/Service/RepairClose.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "RepairClose.php",
+      "parent": "php-folder:src/Service",
+      "outputs": [],
+      "description": {
+        "summary": "Closes a repair and writes its bill.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Closes a repair and writes its bill.",
+          "place": {
+            "path": "src/Service/RepairClose.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Service/RepairClose.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Service/RepairClose.php"
+      ]
+    },
+    {
+      "name": "php-folder:src",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Application.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Controller",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP controllers",
+      "label": "Controller",
+      "stations": [
+        "answer"
+      ],
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Controller/AppController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Model",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Model",
+      "stations": [
+        "data"
+      ],
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BikesTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Model/Table",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "CakePHP tables",
+      "label": "Table",
+      "parent": "php-folder:src/Model",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Model/Table/BikesTable.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:src/Service",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Service",
+      "parent": "php-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Service/RepairClose.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "route-file:config/routes.php",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes.php",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "config-folder:config",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "13, 5 of them under /repairs"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/routes.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/routes.php"
+      ]
+    },
+    {
+      "name": "static-folder:webroot",
+      "kind": "static-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "static folder",
+      "label": "webroot",
+      "stations": [
+        "browser"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .css"
+        },
+        {
+          "name": "folders",
+          "value": "css"
+        },
+        {
+          "name": "served-at",
+          "value": "/"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "webroot/css/main.css",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "webroot/css/main.css"
+      ]
+    },
+    {
+      "name": "template-folder:templates",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "templates",
+      "stations": [
+        "page"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "8 .php"
+        },
+        {
+          "name": "folders",
+          "value": "Bikes, Desk, Repairs, element, layout"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Bikes/search.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:templates/Bikes",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Bikes",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Bikes/search.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Bikes/search.php",
+        "templates/Bikes/view.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/Desk",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Desk",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Desk/help.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Desk/help.php",
+        "templates/Desk/index.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/Repairs",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "Repairs",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/Repairs/index.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/Repairs/index.php",
+        "templates/Repairs/view.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/element",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "element",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/element/bike.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/element/bike.php"
+      ]
+    },
+    {
+      "name": "template-folder:templates/layout",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "layout",
+      "parent": "template-folder:templates",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "templates/layout/default.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "templates/layout/default.php"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:src/Controller/AppController.php",
+      "to": "php-file:src/Model/Table/MembersTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/AppController.php",
+            "line": 11
+          },
+          "name": "fetchTable Members"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BikesController.php",
+      "to": "php-file:src/Model/Table/BikesTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/BikesController.php",
+            "line": 12
+          },
+          "name": "table Bikes"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/BikesController.php",
+      "to": "template-folder:templates/Bikes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/BikesController.php",
+            "line": 10
+          },
+          "name": "Bikes/search.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/DeskController.php",
+      "to": "template-folder:templates/Desk",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/DeskController.php",
+            "line": 12
+          },
+          "name": "Desk/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/RepairsController.php",
+      "to": "php-file:src/Model/Table/RepairsTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 19
+          },
+          "name": "table Repairs"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/RepairsController.php",
+      "to": "php-file:src/Service/RepairClose.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 5
+          },
+          "name": "App\\Service\\RepairClose"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Controller/RepairsController.php",
+      "to": "template-folder:templates/Repairs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "src/Controller/RepairsController.php",
+            "line": 12
+          },
+          "name": "Repairs/index.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BikesTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/BikesTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BikesTable.php",
+      "to": "php-file:src/Model/Table/MembersTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/BikesTable.php",
+            "line": 16
+          },
+          "name": "belongsTo Owners"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BikesTable.php",
+      "to": "php-file:src/Model/Table/RepairsTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Model/Table/BikesTable.php",
+            "line": 17
+          },
+          "name": "hasMany Repairs"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/BikesTable.php",
+      "to": "php-file:src/Model/Table/SearchTrait.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Model/Table/BikesTable.php",
+            "line": 12
+          },
+          "name": "App\\Model\\Table\\SearchTrait"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/MembersTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/MembersTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/MembersTable.php",
+      "to": "php-file:src/Model/Table/SearchTrait.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "src/Model/Table/MembersTable.php",
+            "line": 12
+          },
+          "name": "App\\Model\\Table\\SearchTrait"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/PartsTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/PartsTable.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Model/Table/RepairsTable.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Model/Table/RepairsTable.php",
+            "line": 6
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Service/RepairClose.php",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/Service/RepairClose.php",
+            "line": 5
+          },
+          "name": "cakephp/cakephp"
+        }
+      ]
+    },
+    {
+      "from": "php-file:src/Service/RepairClose.php",
+      "to": "php-file:src/Model/Table/RepairsTable.php",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "src/Service/RepairClose.php",
+            "line": 17
+          },
+          "name": "fetchTable Repairs"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/BikesController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 8
+          },
+          "name": "ANY /bikes"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/DeskController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 7
+          },
+          "name": "ANY /"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/RepairsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 12
+          },
+          "name": "ANY /repairs"
+        }
+      ]
+    },
+    {
+      "from": "route-file:config/routes.php",
+      "to": "php-file:src/Controller/ReportsController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "config/routes.php",
+            "line": 17
+          },
+          "name": "ANY /reports/compare/{table}"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Bikes",
+      "to": "template-folder:templates/element",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Bikes/search.php",
+            "line": 1
+          },
+          "name": "element/bike.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Bikes",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Bikes/search.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Desk",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Desk/help.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/Repairs",
+      "to": "template-folder:templates/layout",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "templates/Repairs/index.php",
+            "line": null
+          },
+          "name": "layout/default.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:templates/layout",
+      "to": "static-folder:webroot",
+      "exact": true,
+      "found": [
+        {
+          "fact": "loads-script",
+          "place": {
+            "path": "templates/layout/default.php",
+            "line": 2
+          },
+          "name": "css/main.css"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "queries of a CakePHP or a Laravel app whose table the code does not name",
+      "place": {
+        "path": "src/Controller/DeskController.php",
+        "line": 19
+      }
+    },
+    {
+      "text": "queries of a CakePHP or a Laravel app whose table the code does not name",
+      "place": {
+        "path": "src/Controller/ReportsController.php",
+        "line": 37
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
+      "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": "config/app.php",
+        "line": 7
+      }
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP and Laravel",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "scripts",
+      "files": 1
+    },
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

@@ -96,6 +96,7 @@ fn crates(removed: bool) -> LevelPicture {
         ],
         request: None,
         quiet: Vec::new(),
+        holder: None,
     }
 }
 

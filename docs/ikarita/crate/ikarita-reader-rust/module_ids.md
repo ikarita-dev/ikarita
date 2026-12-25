@@ -31,6 +31,7 @@ None.
 - [module `ikarita-reader-rust::lookup`](lookup.md) · approximate · `use` line · [`crates/reader-rust/src/lookup.rs:15`](../../../../crates/reader-rust/src/lookup.rs#L15)
 - [module `ikarita-reader-rust::merge`](merge.md) · approximate · `use` line · [`crates/reader-rust/src/merge.rs:11`](../../../../crates/reader-rust/src/merge.rs#L11)
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:16`](../../../../crates/reader-rust/src/parts.rs#L16)
+- [module `ikarita-reader-rust::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-rust/src/request.rs:25`](../../../../crates/reader-rust/src/request.rs#L25)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-rust/src/uses.rs:16`](../../../../crates/reader-rust/src/uses.rs#L16)
 - [module `ikarita-reader-rust::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/walk.rs:15`](../../../../crates/reader-rust/src/walk.rs#L15)
 
@@ -38,18 +39,4 @@ Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_rust__lookup["module lookup"]
-  crate__ikarita_reader_rust__merge["module merge"]
-  crate__ikarita_reader_rust__module_Uids["module module_ids"]:::this
-  crate__ikarita_reader_rust__parts["module parts"]
-  crate__ikarita_reader_rust__uses["module uses"]
-  crate__ikarita_reader_rust__walk["module walk"]
-  crate__ikarita_reader_rust__lookup -.-> crate__ikarita_reader_rust__module_Uids
-  crate__ikarita_reader_rust__merge -.-> crate__ikarita_reader_rust__module_Uids
-  crate__ikarita_reader_rust__parts -.-> crate__ikarita_reader_rust__module_Uids
-  crate__ikarita_reader_rust__uses -.-> crate__ikarita_reader_rust__module_Uids
-  crate__ikarita_reader_rust__walk -.-> crate__ikarita_reader_rust__module_Uids
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

@@ -47,15 +47,15 @@
     },
     {
       "open": "crate:shop-cli",
-      "width": 983,
-      "height": 628,
+      "width": 856,
+      "height": 652,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 923,
-        "height": 492,
-        "heightNow": 492
+        "width": 778,
+        "height": 516,
+        "heightNow": 516
       },
       "head": {
         "x": 44,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-lib-and-bins",
-          "x": 262.5,
+          "x": 280.5,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -76,22 +76,35 @@
         {
           "name": "crate:shop-cli",
           "text": "shop-cli",
-          "x": 453.1,
+          "x": 471.1,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M505.3 64C505.3 95 144 95 144 126L144 142L144 148",
+      "contains": "M523.3 64C523.3 95 144 95 144 126L144 142L144 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 50,
+          "y": 188,
+          "width": 738,
+          "height": 450,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "binary:src/bin/shop-migrate.rs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
-          "y": 202,
+          "x": 88,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -101,8 +114,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 202,
+          "x": 326,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -112,8 +125,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 546,
-          "y": 202,
+          "x": 564,
+          "y": 226,
           "width": 204,
           "height": 96
         },
@@ -123,8 +136,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
-          "y": 352,
+          "x": 88,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -134,8 +147,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
-          "y": 352,
+          "x": 326,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -145,8 +158,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 546,
-          "y": 352,
+          "x": 564,
+          "y": 376,
           "width": 204,
           "height": 96
         },
@@ -156,24 +169,13 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 308,
-          "y": 502,
+          "x": 326,
+          "y": 526,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "src",
-            790,
-            182,
-            "7 parts inside"
-          ]
-        ]
-      }
+      "lines": []
     }
   ],
   "compared": null

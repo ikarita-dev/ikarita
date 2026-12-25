@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:00:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:35:00+09:00" }
 ---
 
 ## Question
@@ -826,6 +826,49 @@ and the snapshot has version 13 (D786):
   `cargo install` of the unpacked packages, in an empty folder and with the
   versions of the lock file, gives a command that makes, checks and opens a map.
   The install from crates.io can be tested only after the publication.
+
+The release `0.1.0-alpha.29` is prepared on `release/0.1.0-alpha.29`, on
+2026-12-25; nothing is published. It has the way of one address for CakePHP and
+Laravel (`35a`, D850 to D857), the clear picture of the impact (`12b`, `12c`,
+D840 to D843), the map of a Go app with a missing or an old `go` (`05a`, D858 and
+D859), and the facts of the Rust reader (`33d`), because the PHP facts have the
+same form. The picture of a Rust app (`33c`) is not in it. It adds no crate. The map data
+keeps format 9 and the snapshot has version 14 (D850):
+
+- **Texts.** The guide "Read the map" has "Follow one address" with a picture that
+  `tests/browser/pictures/guide.js` makes. The tool of the pictures stopped at the
+  picture of the impact, because its note is shorter now; it makes all pictures
+  again.
+- **An older share.** A share of `0.1.0-alpha.28` holds a snapshot 13, so the
+  test of the older shares gives it the file `snapshot-13.json`, the live map
+  that `0.1.0-alpha.28` made for its site.
+- **A repository on `0.1.0-alpha.28`.** The published binary of `0.1.0-alpha.28`
+  (macOS arm64, its checksum compared) made the map of each example of
+  `testdata/examples/` that it can read (180), then a release build of this
+  branch ran on each.
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.28` on the
+    new map gives exit 2. No page comes and no page goes. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails in both versions,
+    as it must.
+  - In 52 examples only the version changes. In 119 the line `calls through a
+    trait` goes too. The 9 others are Axum apps (the complete addresses,
+    the handlers and the entries of what the map did not look for) and the two
+    new examples with CakePHP and Laravel (the queries with no known table, and
+    one address more in "Addresses to check").
+  - `go-newer-version`, which `0.1.0-alpha.28` refuses, has a map now.
+  - A text that `0.1.0-alpha.28` wrote stays, with no mark that the code
+    changed: 185 texts in seven examples (three with PHP, one each with
+    Rust, Python and Ruby, and `example-shop`), by `map` and by the hook.
+- **A repaired fault.** In `0.1.0-alpha.27` and `0.1.0-alpha.28` a mouse click on
+  `+N more` in the picture of a request opened nothing, because the move of the
+  picture took the pointer first. A browser test clicks it now.
+- **The joined tables.** The review of the lead found that the way did not name a
+  table that a query joins. The PHP reader reads the joins, the associations and
+  the relations now, with the table between two ([35a](/spec/35a-follow-one-address.md),
+  "How sure it is"). In four public apps 79 of 627 tables named by the text of a
+  join were missing, and now none.
+- **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
+  ([16b](/spec/16b-tests-release.md)).
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

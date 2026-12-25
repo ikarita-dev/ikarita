@@ -107,7 +107,7 @@ pub(crate) fn path_of(path: &syn::Path) -> CodePath {
         segments: path
             .segments
             .iter()
-            .map(|segment| unraw(&segment.ident.to_string()))
+            .map(|segment| unraw(&segment.ident))
             .collect(),
         line,
     }

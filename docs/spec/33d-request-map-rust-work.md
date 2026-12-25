@@ -1,0 +1,221 @@
+---
+type: Spec
+title: "ikarita spec 33d — the path of a request in a Rust app: the facts and the work"
+description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
+tags: [ikarita, spec, reader, rust, work]
+status: draft
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:27:26+09:00" }
+---
+
+[33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
+the facts and the work.
+
+# The data
+
+The reader gives the same facts as the PHP reader gives for the pages to
+check (I1), so the card of 33a and the way of one address (I4) need no
+second design (D831):
+
+| Fact | What it is |
+| --- | --- |
+| a **stop** | a place that a request passes: a file, or one function of it |
+| a **start** | one route: the part that has it, its label, the place of the route, and the stop of its handler |
+| a **step** | a request that passes one stop can also pass the other one; `sure` is false for an approximate step |
+| a **table use** (new) | the stop, the name of the table, `read` or `write`, `sure`, and the place of the SQL text |
+
+- The name of a function in a stop is `name`, `Type::name` for a method, and
+  `module::name` inside a module that is written in the file. A closure in
+  a route is `closure at line N`.
+- A template, a script and a style are stops of a whole file.
+- `sure` means: **the code can reach it, and the written types say so**
+  (D835). It does not mean that each request does it.
+- The reader gives only the steps that a request can reach from a start.
+
+The parts, the relations, the stations and the map data do not change with
+these facts. The core and the page use them in step 3 (below).
+
+# Which code the reader follows
+
+The reader follows the functions of each crate that has a normal dependency
+on `axum`, and of each crate of the repository that such a crate uses by a
+path dependency, at each depth. Another repository costs nothing. Test code
+is not read.
+
+The parse child reads each file one time, as today. For the followed
+crates it also gives the **outline** of the file: the functions with their
+parameters, their result and their calls, the fields of the types, the
+constants with a text, and the SQL texts. The outline has no syntax tree,
+and it has a budget: a file over the budget gives the entry
+`Rust files with functions over the limit of the map`.
+
+# The routes
+
+The pattern `axum-route` ([04d](/spec/04d-rust-patterns.md)) stays the source
+of the entry points. It now follows the routers between functions (D836):
+
+| Code | What the reader does |
+| --- | --- |
+| `.route("/a", get(f).post(g))` | one entry point for each method |
+| `.route(paths::LIST, get(f))` | the path of a constant, also of a type (`List::PATH`), of `concat!` and of `format!` with constants |
+| `.merge(orders::router())` | the routes of that function, with no change |
+| `.nest("/admin", admin::router())` | the routes of that function, each with the prefix; a function in two nests gives two URLs |
+| `let app = app.nest(...)` | the variable is followed in the function |
+| `with_state`, `layer`, `route_layer`, a function that takes a router and gives one | the same routes |
+| `.fallback(f)` | the entry point `ANY /*`, with the prefix of its nest |
+| `on(MethodFilter::GET, f)` | the method of the filter |
+
+- A prefix that the code gives only when it runs is `…` in the label, as in
+  31e: `GET /…/orders`. The label is never a wrong path. The entry `Axum
+  routes or prefixes that are not a string literal or a string constant`
+  names the call.
+- A router that no other function uses is a root. A route in a router that
+  reaches no root keeps its own path.
+- The part of the route is the module of its handler, as today (D365), now
+  also through a re-export (`pub use`).
+- `.route_service` and `.nest_service` are no code of the app: the reader
+  does not give them as a route. The static folders come from 28a.
+
+# How a call is followed
+
+The reader finds the function of a call from the text only, with no
+compiler:
+
+1. **A path** (`stock::reserve(..)`, `Self::check(..)`): through the
+   modules, the `use` items, the re-exports, a glob import, and the library
+   of another crate of the repository. When a module and a function have the
+   same name (`pub use commit::commit;`), the call takes the function.
+2. **A method** (`self.stock.reserve(..)`): by the type of the receiver. The
+   types come from the parameters, the fields, the results of functions, the
+   struct expressions, and the patterns of `let`, `match`, `if let` and
+   `for`, also of a tuple.
+3. The wrappers that only hold a value are looked through: `Arc`, `Rc`,
+   `Box`, `Option`, `Result`, `Vec`, `State`, `Extension`, `Json`, `Form`,
+   `Path`, `Query`, `Cow`, `RwLock`, `Mutex`, a reference, `impl Future`; and
+   the methods that give the same value: `clone`, `as_ref`, `unwrap`,
+   `await`, `?`, `map_err`, `lock` and so on.
+4. **A trait:** a call through `dyn Store`, `impl Store` or `S: Store` goes to
+   the one implementation of the repository. With more than one, it goes to
+   each one, and the steps are approximate.
+5. **An extractor and a reply:** a handler with a parameter of a type that
+   has `from_request` or `from_request_parts` in the repository passes this
+   function. A handler whose result is a type with `into_response` in the
+   repository passes it too. For a `Result`, this is the type of `Ok`: the
+   page of an error is not followed.
+6. **A macro:** the arguments of `format!`, `join!`, `vec!` and each other
+   macro that has Rust expressions are read as code. A macro of the
+   repository gives the SQL texts and the calls that it holds.
+
+A method that only its name finds is not followed: a name is no proof (D835).
+
+# The tables
+
+- **The names** come from each `CREATE TABLE` of the `.sql` files and of the
+  SQL texts of the code, in the order of the files, with `DROP TABLE` and
+  `ALTER TABLE ... RENAME TO`. A file `down.sql` or `*.down.sql` undoes a
+  migration, and it is not read. A
+  `CREATE TABLE` in a test folder does not count.
+- **The use** comes from the SQL texts of a followed function: a string, a
+  constant, `concat!`, `format!`, `query!` and the like, `query_file!` and
+  `include_str!`. `INSERT INTO`, `REPLACE INTO`, `UPDATE ... SET`, `DELETE
+  FROM`, `TRUNCATE` and `MERGE INTO` write. `FROM`, `JOIN` and `USING` read.
+- **A name counts only when a `CREATE TABLE` of the repository has it**
+  (D837). So a word of a message is never a table. When the repository has
+  no `CREATE TABLE`, the names of complete SQL statements count, and they are
+  approximate.
+- A text whose table name is not fixed gives the entry `SQL with a table
+  name that is not a fixed text`, with its place.
+- A text that a program logs or gives as an error is not SQL.
+
+# The templates and the scripts
+
+- A function that makes a value of a type with `#[template(path = "...")]`
+  shows this template. The folder is `templates/` of the crate, or the
+  `dirs` of its `askama.toml`.
+- A template passes each template that it names in `extends`, `include`,
+  `import` and `from`.
+- `<script src>` and `<link href>` with a fixed path pass the file of the
+  static folder that the code serves at this path (28a). A query at the end
+  (`?v=3`) does not count. An address of another site is no file.
+  When the code serves no such path, but one file has the same path, the
+  step is approximate.
+
+# The example
+
+`testdata/examples/rust-request-library` is a small lending library with
+invented names, with a folder for each feature. It has each case of this
+file: joined routers in two levels, a constant path, a fallback, a closure,
+an extractor, a trait with one and with two implementations, a tuple result,
+a re-export with the name of its module, a shared function, a macro with
+SQL, a constant with SQL that another text starts with, a helper, a table that no `CREATE TABLE` has, a log
+text with SQL words, a template with a layout, a part and a script.
+
+`expected/request.txt` has its facts. **A person or an agent writes this file
+by hand from the code, before the reader runs.** It has one line for each
+route with its handler, its templates, its scripts and its tables, and the
+helpers. A test compares it with the reader.
+
+# The speed
+
+The Rust reader of this version is at most 15 % slower than the one before,
+on a large axum app. The two run in turns on the same machine. The count is
+the number of instructions of the processor (`/usr/bin/time -l` on a Mac),
+because other work on the machine changes the time and not this number.
+Another repository is not slower.
+
+The measure of 2026-12-25, for the reader alone, without `cargo metadata`:
+
+| Repository | Instructions |
+| --- | --- |
+| crates.io | + 6.1 % |
+| matrix-authentication-service | + 7.8 % |
+| ikarita, with no axum | − 2.3 % |
+
+- The outline has short keys and no empty field in the reply of the parse
+  child.
+- The reader reads the `.sql` files only when an SQL text of a request asks
+  for a table.
+- The guard of the parse compares a word with the keywords in one step, and
+  a name is copied one time. This helps each Rust repository.
+
+# The order of work
+
+1. **The spec** (this file and 33c).
+2. **The facts** in the Rust reader, the example, the tests and the measures.
+3. **The core and the page,** after the release with the pages to check:
+   the stations, the frames, the helpers, the lines and the words of 33c, the
+   card, the committed map, and the entries of `What the map did not look
+   for` that the core gives (D782). It starts with the fault of the folder
+   `src/` (D839), which is for each Rust crate in the root folder.
+4. The other libraries of the table in 33c, one small release for each group.
+   Go comes after the first Rust release.
+
+# The tests of step 3
+
+- The words `for ...` show completely, for 1, 2, 3 and 12 folders that ask,
+  and with names of 30 letters.
+- A person points at one box of column 3: exactly the folders that ask it
+  light up. The test compares them with the steps.
+- No picture has a box for a module of `src/` outside `src/`.
+- The person test of 33b, with questions for a Rust app: `Which URLs does a
+  change of this file reach?`, `Which code writes this table?`.
+
+# The decisions
+
+| Decision | What it says |
+| --- | --- |
+| D830 | The three columns of an app with no fixed folder names |
+| D831 | The same facts as the pages to check, and the use of a table |
+| D832 | The rule of the helpers |
+| D833 | One line for a frame |
+| D834 | The words `for ...` |
+| D835 | `can`, and what `sure` means |
+| D836 | The routers between functions |
+| D837 | The tables come from `CREATE TABLE` |
+| D838 | The first libraries |
+| D839 | `src/` is there one time |
+
+# Related
+
+- [33c: what the reader sees](/spec/33c-request-map-rust.md)
+- [33b: the work of the first release](/spec/33b-request-map-work.md)
+- [The Rust relations](/spec/04c-rust-relations.md)

@@ -15,6 +15,8 @@ mod examples {
     pub mod level_lines;
     pub mod packages;
     pub mod places;
+    pub mod request;
+    pub mod request_php;
     pub mod shop;
     pub mod shop_join;
     pub mod shop_levels;

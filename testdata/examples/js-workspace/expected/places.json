@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 745,
-      "height": 478,
+      "width": 708,
+      "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 685,
-        "height": 342,
-        "heightNow": 342
+        "width": 585,
+        "height": 366,
+        "heightNow": 366
       },
       "head": {
         "x": 44,
@@ -23,21 +23,34 @@
         {
           "name": null,
           "text": "js-workspace",
-          "x": 232.2,
+          "x": 295.2,
           "y": 30,
           "width": 117.6,
           "height": 34
         }
       ],
-      "contains": "M291 64C291 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M354 64C354 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
+        {
+          "part": "dir:packages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 169,
+          "y": 338,
+          "width": 307,
+          "height": 150,
+          "look": "frame",
+          "name": "packages/"
+        },
         {
           "part": "js-app:apps/web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
+          "x": 133,
           "y": 202,
           "width": 204,
           "height": 96
@@ -48,7 +61,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
+          "x": 371,
           "y": 202,
           "width": 204,
           "height": 96
@@ -59,8 +72,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 189,
-          "y": 352,
+          "x": 252,
+          "y": 376,
           "width": 204,
           "height": 96
         }
@@ -70,10 +83,10 @@
           "from": "js-app:apps/web",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M172 298C172 321.5 252.2 321.5 252.2 345",
+          "path": "M235 298C235 333.5 315.2 333.5 315.2 369",
           "arrow": {
-            "x": 252.2,
-            "y": 352,
+            "x": 315.2,
+            "y": 376,
             "direction": "down"
           }
         },
@@ -81,25 +94,14 @@
           "from": "js-app:tools/report",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M410 298C410 321.5 329.8 321.5 329.8 345",
+          "path": "M473 298C473 333.5 392.8 333.5 392.8 369",
           "arrow": {
-            "x": 329.8,
-            "y": 352,
+            "x": 392.8,
+            "y": 376,
             "direction": "down"
           }
         }
-      ],
-      "quiet": {
-        "width": 139,
-        "boxes": [
-          [
-            "packages",
-            552,
-            182,
-            "4 parts inside"
-          ]
-        ]
-      }
+      ]
     },
     {
       "open": "js-app:apps/web",

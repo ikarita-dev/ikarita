@@ -1,10 +1,16 @@
 //! The routes that reach each file, from the steps of the readers (33b, "Release C"): it answers which addresses a person must check after a change of a file.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
-use ikarita_model::{Interface, Map, NotFollowed, StableName, Stop};
+use ikarita_model::{Interface, Map, NotFollowed, RouteStart, StableName, Stop};
 
 use crate::run::ReaderFacts;
+
+use ways::Uses;
+
+mod ways;
+
+pub use ways::{WayFile, WayFunction, WayUse, Ways};
 
 /// The numbers of the routes that reach one file, sorted. The number of a
 /// route is its place in the list of the routes: the entry points `rest` of
@@ -17,6 +23,16 @@ pub struct Reached {
     pub approximate: Vec<u32>,
 }
 
+impl Reached {
+    fn add(&mut self, number: u32, sure: bool) {
+        if sure {
+            self.sure.push(number);
+        } else {
+            self.approximate.push(number);
+        }
+    }
+}
+
 /// The files that a route reaches, and what the readers do not follow.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Reach {
@@ -24,40 +40,60 @@ pub struct Reach {
     pub files: BTreeMap<String, Reached>,
     /// One sentence for an App.
     pub not_followed: Vec<NotFollowed>,
+    /// What a person sees who follows one address (35a).
+    pub ways: Ways,
+}
+
+impl Reach {
+    /// True when the map can follow the address with this label (35a).
+    #[must_use]
+    pub fn follows(&self, map: &Map, label: &str) -> bool {
+        let lines = self.ways.values().flat_map(|file| file.routes.values());
+        let followed: HashSet<&u32> = lines.flatten().collect();
+        let mut all = (0..).zip(routes(map));
+        all.any(|(number, (_, own))| own == label && followed.contains(&number))
+    }
 }
 
 /// The steps as a graph of numbers.
 #[derive(Default)]
 struct Graph<'f> {
     at: HashMap<&'f Stop, usize>,
-    paths: Vec<&'f str>,
+    stops: Vec<&'f Stop>,
     next: Vec<Vec<(usize, bool)>>,
 }
 
 impl<'f> Graph<'f> {
     fn stop(&mut self, stop: &'f Stop) -> usize {
         *self.at.entry(stop).or_insert_with(|| {
-            self.paths.push(&stop.path);
+            self.stops.push(stop);
             self.next.push(Vec::new());
-            self.paths.len() - 1
+            self.stops.len() - 1
         })
     }
 
-    /// Each stop that a route reaches from `start`, only by sure steps or by
-    /// each step.
-    fn walk(&self, start: usize, sure: bool, seen: &mut Seen) -> Vec<usize> {
+    /// The stops that `start` reaches, with itself: only by sure steps or by
+    /// each step. A `way` goes from no class into its functions: the class
+    /// around a function does not run the others (35a).
+    fn walk(&self, start: usize, sure: bool, way: bool, seen: &mut Seen) -> Vec<usize> {
+        let whole = |at: usize| {
+            let member = self.stops[at].member.as_deref();
+            member.is_none_or(str::is_empty)
+        };
         seen.walk += 1;
-        let mut reached = Vec::new();
         let mut front = vec![start];
+        let mut found = Vec::new();
         while let Some(at) = front.pop() {
             if std::mem::replace(&mut seen.last[at], seen.walk) == seen.walk {
                 continue;
             }
-            reached.push(at);
+            found.push(at);
+            let inside = way && whole(at);
             let next = self.next[at].iter();
-            front.extend(next.filter(|(_, own)| *own || !sure).map(|(to, _)| *to));
+            let next = next.filter(|(to, own)| (*own || !sure) && !(inside && !whole(*to)));
+            front.extend(next.map(|(to, _)| *to));
         }
-        reached
+        found
     }
 }
 
@@ -80,42 +116,52 @@ pub(crate) fn routes(map: &Map) -> impl Iterator<Item = (&StableName, &str)> {
 /// Follows each route of the map to the files that it reaches.
 pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     let mut graph = Graph::default();
-    let mut starts: HashMap<(&StableName, &str), (&str, Option<usize>)> = HashMap::new();
-    for ReaderFacts { facts, .. } in all {
+    let mut starts: HashMap<(&StableName, &str), (&RouteStart, usize)> = HashMap::new();
+    // The words of the card say "uses". Steps that only "can" reach a file
+    // need other words first (33c, D835).
+    let ready = all.iter().filter(|all| !all.facts.can_reach);
+    let uses: Vec<Uses> = ready.clone().map(|own| Uses::of(map, &own.facts)).collect();
+    for (reader, ReaderFacts { facts, .. }) in ready.enumerate() {
         for step in &facts.steps {
             let from = graph.stop(&step.from);
             let to = graph.stop(&step.to);
             graph.next[from].push((to, step.sure));
         }
         for start in &facts.starts {
-            let to = start.to.as_ref().map(|to| graph.stop(to));
+            if let Some(to) = &start.to {
+                graph.stop(to);
+            }
             let key = (&start.owner, start.label.as_str());
-            starts.entry(key).or_insert((&start.place.path, to));
+            starts.entry(key).or_insert((start, reader));
         }
     }
     let mut seen = Seen {
         walk: 0,
-        last: vec![0; graph.paths.len()],
+        last: vec![0; graph.stops.len()],
     };
     let mut reach: BTreeMap<&str, Reached> = BTreeMap::new();
+    let mut ways = Ways::new();
     for (number, route) in (0..).zip(routes(map)) {
-        let Some((declared, to)) = starts.get(&route) else {
+        let Some((start, reader)) = starts.get(&route) else {
             continue;
         };
+        let declared = &start.place;
+        let own = ways.entry(declared.path.clone()).or_default();
+        let line = own.routes.entry(declared.line.unwrap_or(1));
+        line.or_default().push(number);
         // The best answer of each file.
-        let mut files: BTreeMap<&str, bool> = BTreeMap::from([(*declared, true)]);
-        for (to, sure) in to.iter().flat_map(|to| [(*to, true), (*to, false)]) {
-            for at in graph.walk(to, sure, &mut seen) {
-                files.entry(graph.paths[at]).or_insert(sure);
+        let mut files: BTreeMap<&str, bool> = BTreeMap::from([(declared.path.as_str(), true)]);
+        let to = start.to.as_ref().map(|to| (to, graph.at[to]));
+        for (at, sure) in to.iter().flat_map(|(_, at)| [(*at, true), (*at, false)]) {
+            for at in graph.walk(at, sure, false, &mut seen) {
+                files.entry(&graph.stops[at].path).or_insert(sure);
             }
         }
         for (path, sure) in files {
-            let reached = reach.entry(path).or_default();
-            if sure {
-                reached.sure.push(number);
-            } else {
-                reached.approximate.push(number);
-            }
+            reach.entry(path).or_default().add(number, sure);
+        }
+        if let Some(to) = to {
+            uses[*reader].follow(&graph, &mut seen, number, to, &mut ways);
         }
     }
     let limits = all.iter().flat_map(|reader| &reader.facts.not_followed);
@@ -125,6 +171,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             .into_iter()
             .map(|(path, reached)| (path.to_owned(), reached))
             .collect(),
+        ways,
     }
 }
 

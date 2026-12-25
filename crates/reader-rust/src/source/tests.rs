@@ -51,7 +51,7 @@ fn the_summaries_are_taken_only_for_the_patterns_of_the_crate() {
     let mut sources = Sources::new(root);
     sources.get("src/lib.rs");
     assert_eq!(sources.summed(), 0);
-    sources.summarize(vec![&crate::patterns::axum::AxumRoute]);
+    sources.summarize(vec![&crate::patterns::worker_router::WorkerRouter]);
     sources.get("src/routes/mod.rs");
     sources.get("src/routes/admin.rs");
     assert_eq!(sources.summed(), 2);

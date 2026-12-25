@@ -4,7 +4,7 @@
 const tabs = () => document.querySelectorAll('#views [role="tab"]');
 
 function showTabs(view) {
-  for (const tab of tabs()) tab.setAttribute('aria-selected', tab.dataset.view === view ? 'true' : 'false');
+  for (const tab of tabs()) tab.setAttribute('aria-selected', tab.dataset.view === view);
 }
 
 function startTabs(show) {
@@ -15,7 +15,7 @@ function startTabs(show) {
 function makeLegendButton(panel, draw) {
   const button = actionButton('tool legend-button', 'Legend', () => {
     panel.hidden = !panel.hidden;
-    button.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+    button.setAttribute('aria-expanded', !panel.hidden);
     draw();
   }, { 'aria-controls': panel.id, 'aria-expanded': 'false' });
   // A small mark when the committed map is older (D497).

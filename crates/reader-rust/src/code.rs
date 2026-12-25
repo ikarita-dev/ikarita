@@ -85,10 +85,10 @@ pub(crate) fn scope_code(items: &[Item], top: bool, budget: &PathBudget) -> Scop
             Item::Mod(_) => {}
             Item::ExternCrate(extern_crate) if top && !is_test_item(&extern_crate.attrs) => {
                 if let Some((_, alias)) = &extern_crate.rename {
-                    collector.code.externs.push((
-                        unraw(&extern_crate.ident.to_string()),
-                        unraw(&alias.to_string()),
-                    ));
+                    collector
+                        .code
+                        .externs
+                        .push((unraw(&extern_crate.ident), unraw(alias)));
                 }
             }
             other => collector.visit_item(other),
@@ -155,7 +155,7 @@ impl<'b> Collector<'b> {
         if let Some(text) = text
             && self.budget.take()
         {
-            self.code.strings.push((unraw(&name.to_string()), text));
+            self.code.strings.push((unraw(name), text));
         }
     }
 
@@ -256,7 +256,7 @@ impl<'ast> Visit<'ast> for Collector<'_> {
                 segments: path
                     .segments
                     .iter()
-                    .map(|segment| unraw(&segment.ident.to_string()))
+                    .map(|segment| unraw(&segment.ident))
                     .collect(),
                 line: first,
             });

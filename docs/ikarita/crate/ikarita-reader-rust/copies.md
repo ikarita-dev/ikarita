@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:65`](../../../../crates/reader-rust/src/entries.rs#L65)
+- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:85`](../../../../crates/reader-rust/src/entries.rs#L85)
 
 ## Neighbours
 

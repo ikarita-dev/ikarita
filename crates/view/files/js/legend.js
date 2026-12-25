@@ -22,11 +22,11 @@ const VIEW_ENTRIES = {
     ['stale', 'The part changed, and its description did not.'],
     ['line m-new', 'a new relation: a "+" sign on the line'],
     ['line m-removed', 'a removed relation: a "−" sign, and the line is dashed'],
-    ['line quiet', 'a relation that did not change: quieter in this view'],
+    ['line quiet', 'a relation that did not change: quieter, or hidden in a picture with many lines'],
   ],
   impact: [
     ['box i-usedby direct', '▲ used by, direct: it uses the selected part'],
-    ['box i-usedby indirect', '▲ used by, indirect: through other parts'],
+    ['box i-usedby indirect', '▲ used by, indirect: through other parts. Point at it to see the way.'],
     ['box i-uses direct', '▼ uses, direct: the selected part uses it'],
     ['box i-uses indirect', '▼ uses, indirect: through other parts'],
   ],
@@ -50,8 +50,7 @@ function noDescriptionEntry(data) {
   const code = data.now.parts.filter((part) => isCode(part) && !hasFiles(part));
   const n = code.filter((part) => !part.description).length;
   if (n === 0) return [];
-  const many = code.length === 1 ? 'part' : 'parts';
-  return [['none', `The part has no description. This map has ${n} of ${code.length} ${many} with no description.`]];
+  return [['none', `The part has no description. This map has ${n} of ${plural(code.length, 'part')} with no description.`]];
 }
 
 // The shapes of the roles with a sign, when the map has such a part (D216).
@@ -72,14 +71,14 @@ const VERSION_LINE = 'Version: {{NAME}} {{VERSION}}';
 // `open` only, never in a share (D497).
 function olderMap() {
   const meta = document.querySelector('meta[name="{{NAME}}-map-older"]');
-  return meta && meta.content;
+  return meta?.content;
 }
 
 // For the view and the picture (20b).
 function showLegend(node, data, view, places) {
   const has = (test) => places.boxes.some(test);
   const entries = FRAME_ENTRIES.concat(
-    has((place) => place.part.startsWith('dir:')) ? [FOLDER_ENTRY] : [],
+    has((place) => place.part.startsWith('dir:') && place.look !== 'frame') ? [FOLDER_ENTRY] : [],
     has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
     VIEW_ENTRIES[view], roleEntries(data), noDescriptionEntry(data),
   );

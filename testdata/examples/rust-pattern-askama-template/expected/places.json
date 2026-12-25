@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:shop-pages",
-      "width": 602,
-      "height": 328,
+      "width": 611,
+      "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 54,
+        "x": 63,
         "y": 134,
         "width": 517.4,
-        "height": 192,
-        "heightNow": 192
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 68,
+        "x": 77,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-pattern-askama-template",
-          "x": 30,
+          "x": 48,
           "y": 30,
           "width": 242.4,
           "height": 34
@@ -76,22 +76,35 @@
         {
           "name": "crate:shop-pages",
           "text": "shop-pages",
-          "x": 306.4,
+          "x": 324.4,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M366.4 64C366.4 95 175.2 95 175.2 126L175.2 142L175.2 148",
+      "contains": "M384.4 64C384.4 95 184.2 95 184.2 126L184.2 142L184.2 148",
       "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 106.2,
+          "y": 188,
+          "width": 262,
+          "height": 150,
+          "look": "frame",
+          "name": "src/"
+        },
         {
           "part": "module:shop-pages::mail",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 126.2,
-          "y": 202,
+          "x": 144.2,
+          "y": 226,
           "width": 204,
           "height": 96
         }
@@ -101,15 +114,9 @@
         "width": 145,
         "boxes": [
           [
-            "src",
-            402.4,
-            182,
-            "1 part inside"
-          ],
-          [
             "templates",
-            402.4,
-            232
+            411.4,
+            182
           ]
         ]
       }
