@@ -54,7 +54,7 @@ jobs:
           - macos-15 # macOS arm64
           - macos-15-intel # macOS x86-64
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 45 # the Intel Mac needs up to 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -182,8 +182,21 @@ jobs:
   # the release build of this commit; Playwright, pinned in
   # tests/browser/package-lock.json, runs them in Chromium, Firefox and
   # WebKit. The browsers are installed in a step before the tests, so no
-  # test downloads a browser. Go is for the readers of the examples.
+  # test downloads a browser. Go is for the readers of the examples. Each
+  # browser has its own job: together they need more than 30 minutes. The
+  # tests that need no browser (`page-file`) run next to Chromium.
   browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            projects: --project=page-file --project=chromium
+          - browser: firefox
+            projects: --project=firefox
+          - browser: webkit
+            projects: --project=webkit
+    name: browser (${{ matrix.browser }})
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -209,10 +222,10 @@ jobs:
         working-directory: share-service
       - run: npm ci
         working-directory: tests/browser
-      - name: Install the three browsers of Playwright
-        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Install the browser of Playwright
+        run: npx playwright install --with-deps ${{ matrix.browser }}
         working-directory: tests/browser
-      - run: npm test
+      - run: npm test -- ${{ matrix.projects }}
         working-directory: tests/browser
 
   # The share service (16b, "The share service"): the unit tests of the
