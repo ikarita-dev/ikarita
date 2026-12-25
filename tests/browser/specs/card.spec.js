@@ -222,7 +222,7 @@ test('a page load starts on the kept ground and with the kept tree', async ({ pa
 test('a page whose data cannot be read shows the page of an error', async ({ page }, info) => {
   const broken = path.join(info.outputDir, 'broken.html');
   fs.mkdirSync(info.outputDir, { recursive: true });
-  fs.writeFileSync(broken, fs.readFileSync(pages().shop, 'utf8').replace('"snapshot":15', '"snapshot":99'));
+  fs.writeFileSync(broken, fs.readFileSync(pages().shop, 'utf8').replace('"snapshot":16', '"snapshot":99'));
   const watched = await watch(page, broken);
   await page.goto(`${fileUrl(broken)}#`);
   await expect(page.locator('.error h1')).toHaveText('The map cannot be opened');

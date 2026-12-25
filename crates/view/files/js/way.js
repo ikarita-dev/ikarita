@@ -25,12 +25,12 @@ function wayBoxes(svg, way, places, world) {
       own.steps.add(number);
       if (tables) (own.names[kind] ||= new Set()).add(name);
     };
-    for (const { path, name } of uses) {
+    for (const { path, name, joins } of uses) {
       const own = holders.find(({ part }) => holdsPath(part, world)(path));
       if (own && isFrame(own)) hidden.push({ frame: own, path, number });
       else if (own) {
         if (!own.files.includes(path)) own.files.push(path);
-        own.kinds.add(kind);
+        own.kinds.add(joins ? 'joins' : kind);
         if (kind === 'calls') own.calls.add(name);
         add(own, name);
       }
@@ -51,11 +51,12 @@ const wayNumbers = (steps) => element('span', 'way-number', [...steps].join(' ')
 // `keep` says how important each one is.
 function boxWords({ box, files, names, kinds, asks }, way, title, room) {
   const [file, ...more] = files.map(fileName);
+  const sends = kinds.has('routes') || kinds.has('joins');
   const isNamed = box.querySelector('.label').textContent === file;
   return [
-    { keep: 3, text: kinds.has('routes') && title },
+    { keep: 3, text: sends && title },
     { keep: 1, text: kinds.has('code') && way.answer.name },
-    { keep: 0, text: !kinds.has('code') && !isNamed && (kinds.has('routes') || !asks) && file && `${file}${more.length > 0 ? ` +${more.length}` : ''}` },
+    { keep: 0, text: !kinds.has('code') && !isNamed && (sends || !asks) && file && `${file}${more.length > 0 ? ` +${more.length}` : ''}` },
     ...Object.entries(names).map(([kind, own]) => ({ keep: 2, text: tableWords(kind, [...own], room) })),
   ].filter(({ text }) => text);
 }

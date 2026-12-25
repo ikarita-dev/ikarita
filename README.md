@@ -57,7 +57,7 @@ What each app has now:
 | --- | --- | --- | --- | --- |
 | The path of a request | yes | yes | yes | no: a box for each top folder |
 | Addresses to check | yes | yes | yes | no |
-| Follow one address | yes | not yet | not yet | no |
+| Follow one address | yes | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
 
 **Another framework** is, for example, Symfony, Rails, Django, FastAPI, Flask,
 Next.js, Nuxt, SvelteKit, Astro, Express, Actix, Rocket or Fiber. The map says in

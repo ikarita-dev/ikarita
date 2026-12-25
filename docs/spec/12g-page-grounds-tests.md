@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:20:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -179,7 +179,7 @@ page of `open --out` has neither: it sends nothing.
   without its style and its script (D338). The accepted prototype was
   293 KB with its code.
 - The style and the script together, without the data, must be at most
-  204 KB (204000 bytes; D893; before it D262, D286, D336, D748, D880), with no minification. The bytes are
+  209 KB (209000 bytes; D906; before it D262, D286, D336, D748, D880, D893), with no minification. The bytes are
   the ones of the delivery, which has no comment lines (D785). The script has no outside
   library (D91). The limit applies to each of the three deliveries of the
   view, and the largest counts (D336): the local page of `open` (mode

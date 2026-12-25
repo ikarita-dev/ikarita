@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -13,7 +13,8 @@ read and write, which page comes back, and what goes out to a service. It is
 initiative I4 of the [initiatives](/initiatives.md). It answers questions 2
 and 4 of the brief for one address.
 
-It works for CakePHP and Laravel. Rust is the next step ([33c](/spec/33c-request-map-rust.md)).
+It works for CakePHP and Laravel, and for Rust with Axum
+([35b](/spec/35b-follow-one-address-rust.md)). Go comes next.
 For each other framework an address stays as it was: a row selects the file of
 its code.
 
@@ -69,7 +70,8 @@ The card is 380 px wide, and it must hide no part of the way (D854):
 
 1. The list "Parts" closes. The button `Parts` opens it again.
 2. When the way does not fit at the left of the card, the picture gets
-   smaller, but never below 75 % of the scale that it had with the list.
+   smaller, but never below 75 % of the scale that it had with the list, and
+   never below 50 % (D905).
 3. When the way still does not fit, the picture moves, so that the most boxes
    of the way show.
 
@@ -96,6 +98,8 @@ What the map does not follow
 - The order is fixed: the routes, the code, reads, writes, queries with no
   known table, services, the page. It is the order of the kinds, not a promise
   about each line of code.
+- More than 6 tables stand in a list by folder (D902, 35b).
+- A file that only joins the routes of the address is in step 1 too (D901).
 - The tables of the function that answers are first, then the ones that the
   address names, then the most used.
 - Each place opens the file at its line in the page of the local server
@@ -112,7 +116,7 @@ What the map does not follow
 ## What the map does not follow
 
 The card always has this list, also when the map found no gap: a table can be
-missing with no sign.
+missing with no sign. The words come from the reader (D900). For PHP:
 
 - the code before each address: sign-in, permissions, middleware
 - events and jobs that this code starts
@@ -165,18 +169,20 @@ the code does not name, and the lines of each function.
 
 # The data
 
-The snapshot is version 14 (D850). Its key `ways` has one row for each file:
+The snapshot is version 16 (D850, D900). Its key `ways` has one row for each file:
 
 ```text
-[path, [[line, routes]], [[name, line, routes, uses]]]
+[path, [[line, routes]], [[name, line, routes, uses]], [first, joined]]
 uses = [[line, kind, name, exact routes, approximate routes]]
 ```
 
 - `routes` of a line: the ones that this line sends to the code. `routes` of a
   function: the ones that it answers. Each list has the runs of the key
   `reach` ([14a](/spec/14a-sharing.md)).
-- `kind` is `reads`, `writes`, `open` (no known table, the name is empty) or
-  `calls` (the stable name of a service).
+- `first` and `joined`: the routes that come in at this file, and the ones
+  whose routers it joins on the way, when the route is in another file (D901).
+- `kind` is `reads`, `writes`, `open` (no known table, the name is empty),
+  `calls` (the stable name of a service) or `shows` (the path of a template).
 - It is a list, so a shared map can lose a row and name no file that is in no
   commit (D757, D780).
 
@@ -185,6 +191,10 @@ class to one of its functions does not count for the way: the class around a
 function does not run the others. So `beforeFilter` and a constructor are "the
 code before each address". `Other files that it passes` counts the files of
 the key `reach`, thus the two lists agree.
+
+The key `wayLimits` has a row for each App: its name, the list "What the map
+does not follow", and its libraries that write queries with no text of SQL.
+When a reader gives no limits, the App has no way of an address.
 
 An app with no address gets no byte.
 
@@ -226,7 +236,8 @@ their file.
 | --- | --- | --- |
 | A | the facts of the PHP reader | built |
 | B | the data, the picture, the card, the position | built |
-| C | the same for Rust | after the picture of 33c |
+| C | the same for Rust ([35b](/spec/35b-follow-one-address-rust.md)) | built |
+| D | the same for Go | next |
 | later | the view Change with an address: which files of the way changed | its own release |
 
 # The tests

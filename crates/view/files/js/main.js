@@ -175,7 +175,7 @@ function startMap(data) {
     const focused = document.activeElement?.closest?.('.box');
     const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
     drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go,
-      // The rows of the templates, and the ones of the helpers.
+      routes: world.ways.limits.has(state.open) && (() => select(state.open)),
       unfold: (name) => (pictures.opensAll(state.open, name) ? showAll(name) : tree.unfold(name)) }, entering);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
     // A part that does not show is not selected (12f), but a helper is (33c).

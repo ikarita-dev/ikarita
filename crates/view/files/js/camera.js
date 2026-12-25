@@ -4,7 +4,7 @@
 const SMALLEST = 0.25;
 const LARGEST = 3;
 const LARGEST_FIT = 1.5;
-// The numbers of a way must be readable.
+// The numbers of a way must be readable; a small window shows its way.
 const READABLE = 0.5;
 
 // The dot grid of the stage moves with the picture: one dot each 20
@@ -96,7 +96,7 @@ function makeCamera(stage, svg, percent, room) {
       const own = boxes.map((box) => box[at]).sort((a, b) => a[0] - b[0]);
       return { room: room - 24, whole, part, own, length: Math.max(...own.map(([from, size]) => from + size)) - own[0][0] };
     });
-    const k = Math.max(READABLE, Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length)))));
+    const k = Math.max(stage.clientWidth > 760 ? READABLE : 0, Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length)))));
     camera.k = k;
     [camera.x, camera.y] = sides.map(({ room, whole, part, own, length }) => {
       if (whole * k <= room) return (whole - (room + 24) / k) * part;

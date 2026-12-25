@@ -22,8 +22,8 @@ use crate::reach_json::{ReachData, WayData, not_followed_data, reach_data, ways_
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 15 since it holds the picture
-/// of a request with `src/` open (33c, D849).
+/// The version of the snapshot document (14a): 16 since it holds the way of
+/// an address for each reader that follows one (35a, D900).
 pub const SNAPSHOT: u32 = 16;
 
 /// The mode of a page (12a, "The three modes").

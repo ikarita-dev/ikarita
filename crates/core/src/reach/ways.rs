@@ -34,6 +34,10 @@ pub struct WayFunction {
 pub struct WayFile {
     /// The routes that each line of the file sends to the code.
     pub routes: BTreeMap<u32, Vec<u32>>,
+    /// The routes that come in at this file and are in another one.
+    pub way_in: Vec<u32>,
+    /// The routes whose routers this file joins on the way.
+    pub through: Vec<u32>,
     /// By the first line and the name; no name for a line outside all
     /// functions.
     pub functions: BTreeMap<(u32, String), WayFunction>,

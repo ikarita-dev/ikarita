@@ -156,6 +156,17 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             let own = ways.entry(declared.path.clone()).or_default();
             let line = own.routes.entry(declared.line.unwrap_or(1));
             line.or_default().push(number);
+            if start.way_in != declared.path {
+                let own = ways.entry(start.way_in.clone()).or_default();
+                own.way_in.push(number);
+            }
+            let through: BTreeSet<&String> = start.through.iter().collect();
+            for path in through {
+                if *path != declared.path && *path != start.way_in {
+                    let own = ways.entry(path.clone()).or_default();
+                    own.through.push(number);
+                }
+            }
             if let Some(app) = app_of(map, &start.owner) {
                 let own = way_limits.entry(app.name.clone());
                 own.or_insert_with(|| limits.clone());

@@ -124,9 +124,28 @@ test('an app whose addresses the map cannot follow keeps its rows as text', asyn
   await expect(field(page)).toHaveCount(0);
 });
 
-// The map does not have the way of an address for Rust and Go yet.
+test('a Rust app: the field and each row of its card follow an address, and the box of the routes has the green mark', async ({ page }) => {
+  await open(page, pages().desk);
+  const mark = page.locator('#map .box .inside', { hasText: 'URL' });
+  await expect(mark).toHaveText([/^\d+ URLs in \d+ files›$/]);
+  await mark.click();
+  await expect(card(page).locator('h2')).toHaveText('library-desk');
+  await expect(field(page)).toBeVisible();
+  for (const part of ['crate:library-desk', 'module:library-desk::books']) {
+    await open(page, pages().desk, `sel=${part}`);
+    await address(page, 'GET /books/{id}').click();
+    await follows(page, 'GET /books/{id}');
+  }
+  await open(page, pages().desk, 'sel=crate:library-desk');
+  await field(page).fill('https://desk.example/books/7');
+  await field(page).press('Enter');
+  await follows(page, 'GET /books/{id}');
+  await open(page, pages().desk, 'view=impact&sel=module:library-desk::clock');
+  await expect(card(page).locator('.to-check .route').first()).toHaveAttribute('title', 'Follow this address');
+});
+
+// The map does not have the way of an address for Go yet.
 for (const [name, app, answers, from] of [
-  ['desk', 'crate:library-desk', 'module:library-desk::books', 'module:library-desk::clock'],
   ['stock', 'go-module:.', 'go-package:cmd/desk', 'go-package:internal/clock'],
 ]) {
   test(`the page of ${name} promises no way: no field, no mark, and a row of the list selects its code`, async ({ page }) => {

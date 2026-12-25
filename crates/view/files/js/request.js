@@ -139,6 +139,7 @@ function nameFrames({ folders, levels }, { nodes, paths }) {
 // A large box of `src/` (33c): the kind with the words for whom it is there,
 // the name, and one line for each fact.
 function flowBox(place, part, look) {
+  const lines = (place.text || '').split('\n');
   const label = partName(part);
   return svgElement('g', boxAttributes(place, 'box station flow', label, part.name), [
     svgElement('path', { class: 'shape', d: roundedRectangle(place.width, place.height, 2.5) }),
@@ -147,7 +148,7 @@ function flowBox(place, part, look) {
         place.aside ? element('span', 'aside-word', place.aside) : look.insideCount > 0 && insideButton(look.insideCount, look.open)]),
       element('div', 'label', pathName(place.name, 'label').slice(1)),
       markWord('stale-word'),
-      (place.text || '').split('\n').map((line) => element('div', 'fact-line', line)),
+      lines.map((line, at) => element('div', 'fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
     ]),
     svgElement('title', {}, label),
   ]);

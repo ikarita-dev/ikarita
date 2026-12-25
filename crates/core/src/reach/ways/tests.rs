@@ -46,7 +46,7 @@ fn example_with(change: impl FnOnce(&mut Facts)) -> (ikarita_model::Map, Reach) 
     };
     let mut map = MapMaker::new()
         .tops(&["crate:a", "r2:mail"])
-        .uses("crate:a", "r2:mail", FactKind::UsePath)
+        .uses("crate:a", "r2:mail", FactKind::Binding)
         .with("crate:a", |part| {
             part.entry_points = vec![entry("GET /none"), entry("GET /one"), entry("GET /two")];
         })
