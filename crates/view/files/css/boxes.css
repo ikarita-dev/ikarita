@@ -21,7 +21,7 @@
 .path-box .text { padding: 8px 10px 0; font-size: 12.5px; font-weight: 600; }
 .path-box .l1 { flex-wrap: nowrap; height: 18px; justify-content: center; }
 .path-box .stale-word { display: none; }
-.path-box .label { min-width: 0; overflow: hidden; font-size: 12.5px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.path-box .label { flex-shrink: 1; min-width: 0; overflow: hidden; font-size: 12.5px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The text of a box, in a foreignObject of the size of the box. The
    words of a mark are in the text, so inside the box (12c). */

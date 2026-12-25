@@ -59,6 +59,7 @@ fn example() -> (ikarita_model::Map, Reach) {
         owner: map.parts[0].name.clone(),
         label: label.to_owned(),
         place: at("routes.php", line),
+        way_in: "routes.php".to_owned(),
         to: Some(to.clone()),
     };
     let step = |from: &Stop, to: &Stop, sure: bool| StepFact {

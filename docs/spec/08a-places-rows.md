@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T04:24:12+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -389,6 +389,23 @@ LevelPlaces { rows: [{ part, text, note?, more?, x, y, width }],
 BoxPlace    { look: "frame" | "large" | "small", name, text }
 LinePlace   { word: { text, x, y }, quiet: true }
 ```
+
+A picture of [33c](/spec/33c-request-map-rust.md) also has these keys:
+
+```text
+LevelPlaces { flow: { shared: [{ path, arrows, word }],
+                      captions: [{ text, x, y }], summary } }
+BoxPlace    { kind, aside? }
+```
+
+- `shared` are the lines that several boxes share, each with its arrow heads.
+  The real pairs are in `lines`, and each one is `quiet`.
+- `captions` are the words above the helpers. `summary` is the line of counts
+  at the bottom of the page.
+- `kind` is the word above the name, and `aside` has the words `for ...`.
+  Each line of `text` is one line of the box.
+- A box with no part has the name of its folder (`dir:src/text`) or of its
+  file (`file:src/main.rs`).
 
 - `rows` are the files and folders of a frame with no box of their own, and
   `+N more` (`more`).

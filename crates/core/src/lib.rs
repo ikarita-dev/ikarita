@@ -13,6 +13,7 @@ mod describe;
 mod entries;
 mod error;
 mod files;
+mod flow;
 mod folder_parts;
 mod hash;
 mod hosted;
@@ -43,7 +44,7 @@ use ikarita_model::{CommandRunner, Reader, Tree};
 pub use build::{CoreMap, build_map};
 pub use change::{
     BoxMark, Change, Counts, FolderChange, ItemChange, LevelChange, LineChange, Mark, NewOrRemoved,
-    PartChange, PartChangeKind, change, page_change, view_levels,
+    PartChange, PartChangeKind, change, made_levels, page_change, view_levels,
 };
 pub use code_text::{CommentReader, NoComments};
 pub use content::{FileHash, PartContent};
@@ -52,10 +53,11 @@ pub use entries::{
     says_current,
 };
 pub use error::CoreError;
+pub use flow::{Flow, FlowPlaces, SharedPlace};
 pub use levels::{
     Band, FOLDER_PREFIX, Folder, Folders, Level, LevelFacts, LevelLine, LevelPicture, PathBox,
     PictureBox, PictureLine, RelationKey, folder_name, folders, home_open, is_folder, levels,
-    page_levels, part_folder,
+    page_home, page_levels, part_folder,
 };
 pub use neighbours::{Neighbour, Neighbours, neighbours};
 pub use not_looked_for::{GENERAL as GENERAL_NOT_LOOKED_FOR, not_looked_for_texts};

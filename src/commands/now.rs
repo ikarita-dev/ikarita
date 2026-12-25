@@ -100,6 +100,7 @@ impl<'a> Now<'a> {
                     tree: old.tree,
                     reach: Default::default(),
                     from_files: Vec::new(),
+                    flows: Vec::new(),
                 }),
                 None,
             ),

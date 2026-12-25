@@ -45,6 +45,8 @@ function chooser(part) {
 }
 
 const nearestApp = (part, parts) => [part, ...partsAbove(part, parts)].find((up) => up.role === 'app');
+// The picture that shows an address: the one of its App, when it has one.
+const pictureOfAddress = ({ owner }, parts, levels) => [nearestApp(owner, parts)?.name].find((name) => levels.has(name));
 
 // The route with the path of an address, where `{x}` and `*` stand for any
 // text, or a path with this text.

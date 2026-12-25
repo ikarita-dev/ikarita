@@ -8,7 +8,7 @@ use std::path::Path;
 
 use ikarita::places_json::places_json;
 use ikarita_core::places_checks::{problems, rows_of_now};
-use ikarita_core::{Band, CoreMap, LevelPlaces, page_levels, places};
+use ikarita_core::{Band, BoxPlace, CoreMap, LevelPlaces, Look, made_levels, page_levels, places};
 use ikarita_model::{Map, Role};
 
 use super::extra::compare;
@@ -33,7 +33,7 @@ pub fn all_places(
     let now = &made.map;
     // Each file of the tree has a reason in the facts of the list.
     let list = list_of(made, made.tree.reasons.keys().cloned());
-    let all: Vec<LevelPlaces> = page_levels(now, compared)
+    let all: Vec<LevelPlaces> = made_levels(made, compared)
         .iter()
         .map(|level| {
             let picture = level.page_picture(now, repository);
@@ -47,6 +47,7 @@ pub fn all_places(
             problems(placed)
                 .into_iter()
                 .chain(beside_its_folder(placed, made))
+                .chain(in_its_folder(placed, made))
                 .map(move |problem| format!("{open}: {problem}"))
         })
         .collect();
@@ -77,6 +78,34 @@ fn beside_its_folder(placed: &LevelPlaces, made: &CoreMap) -> Vec<String> {
             let first = folder.split('/').next().unwrap_or_default();
             if !part.label.starts_with(first) {
                 problems.push(format!("{} is beside its folder {folder}", part.name));
+            }
+        }
+    }
+    problems
+}
+
+/// Each box of a flow whose file is in an open folder is in the frame of this
+/// folder, and no other box is (33a, rule 1; 33c).
+fn in_its_folder(placed: &LevelPlaces, made: &CoreMap) -> Vec<String> {
+    if placed.flow.is_none() {
+        return Vec::new();
+    }
+    let boxes = placed.boxes.iter().filter(|item| item.look.is_some());
+    let (frames, items): (Vec<_>, Vec<_>) = boxes.partition(|item| item.look == Some(Look::Frame));
+    let is_in = |item: &BoxPlace, frame: &BoxPlace| {
+        let (x, y) = (item.x.value(), item.y.value());
+        let (left, top) = (frame.x.value(), frame.y.value());
+        x > left && x < left + frame.width.value() && y > top && y < top + frame.height.value()
+    };
+    let mut problems = Vec::new();
+    for item in items.iter().filter(|item| !item.removed) {
+        let name = &item.part;
+        let part = made.map.parts.iter().find(|part| part.name == *name);
+        let path = part.map_or(name.key(), |part| part.code.path.as_str());
+        for frame in &frames {
+            let folder = format!("{}/", frame.part.key());
+            if path.starts_with(&folder) != is_in(item, frame) {
+                problems.push(format!("{name} ({path}) and the frame {folder}"));
             }
         }
     }

@@ -176,8 +176,14 @@ impl ikarita_model::Reader for RustReader {
                 crates: &places,
             };
             let outlines = sources.outlines();
-            let request =
-                request::request_facts(&found, &codes, &outlines, &tree, &facts.served, parts);
+            let request = request::request_facts(
+                &found,
+                &codes,
+                &outlines,
+                &tree,
+                (&facts.served, &facts.reads),
+                parts,
+            );
             facts.starts = request.starts;
             facts.steps = request.steps;
             facts.tables = request.tables;

@@ -10,8 +10,10 @@ mod texts;
 
 use std::collections::{BTreeSet, HashSet};
 
-use ikarita_model::{Map, Relation, StableName};
+use ikarita_model::{Map, Output, Relation, StableName};
 
+use crate::build::CoreMap;
+use crate::flow::FlowPicture;
 use crate::request::{Changed, Request, with_request};
 use crate::tree::TopFolder;
 
@@ -69,6 +71,8 @@ pub struct LevelPicture {
     pub outside: Vec<(StableName, String, String)>,
     /// The frames and the words of an App with a request (33a).
     pub request: Option<Request>,
+    /// The columns of an App with no fixed folder names (33c).
+    pub flow: Option<FlowPicture>,
     /// The folders at the top with no part of the picture in their box, in
     /// the order of the list "Parts" (33a, D759).
     pub quiet: Vec<TopFolder>,
@@ -163,9 +167,15 @@ pub struct Level {
     /// The frames and the words of an App with a request (33a); `None` for
     /// each other level, which keeps the picture of 08a.
     pub request: Option<Request>,
+    /// The columns of an App with no fixed folder names (33c).
+    pub flow: Option<FlowPicture>,
     /// The picture of the view Change, when it has other boxes: a full
     /// frame of this one hides something that changed (33a).
     pub in_change: Option<Box<Level>>,
+    /// The picture with each helper, when `+N more` hides some (33c): the
+    /// page draws it after a click on this row, and in the view Impact when
+    /// the selected part or a direct neighbour of it is hidden.
+    pub in_full: Option<Box<Level>>,
 }
 
 impl Level {
@@ -190,6 +200,7 @@ impl Level {
             head: None,
             outside: Vec::new(),
             request: self.request.clone(),
+            flow: self.flow.clone(),
             quiet: Vec::new(),
             holder: None,
         }
@@ -287,6 +298,29 @@ pub fn home_open(map: &Map) -> Option<StableName> {
         .iter()
         .any(|part| part.parent.as_ref() == Some(&only.name));
     has_level.then(|| only.name.clone())
+}
+
+/// The part that the page has open at home: the only App of level 1, else the
+/// only App with the columns of 33c when it is in the root folder, or when
+/// each other one is a library or a folder. Else level 1 shows them all first.
+#[must_use]
+pub fn page_home(now: &CoreMap) -> Option<StableName> {
+    home_open(&now.map).or_else(|| match now.flows.as_slice() {
+        [flow] => {
+            let mut parts = now.map.parts.iter();
+            let others = parts.all(|part| {
+                part.parent.is_some()
+                    || !part.role.is_code()
+                    || part.name == flow.app
+                    || part.is_folder_part()
+                    || part.outputs == [Output::Library]
+            });
+            let folder = now.tree.folders.get(&flow.app);
+            let is_root = folder.is_some_and(|folder| folder == ".");
+            (is_root || others).then(|| flow.app.clone())
+        }
+        _ => None,
+    })
 }
 
 #[cfg(test)]

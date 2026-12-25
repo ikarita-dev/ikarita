@@ -10,8 +10,8 @@ use serde_json::Value;
 use levels::{Placed, SnapshotLevel};
 
 use ikarita_core::{
-    Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, home_open,
-    page_change, part_folder, view_levels,
+    Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, page_change,
+    page_home, part_folder, view_levels,
 };
 use ikarita_model::{Map, Part, Role, StableName};
 
@@ -23,7 +23,8 @@ use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
 /// The version of the snapshot document (14a): 14 since it holds the way of
-/// each address (35a, D850).
+/// each address (35a, D850) and the picture of a request with `src/` open (33c,
+/// D849).
 pub const SNAPSHOT: u32 = 14;
 
 /// The mode of a page (12a, "The three modes").
@@ -94,7 +95,7 @@ impl Views {
         Views {
             change: before.map(|before| page_change(now, before)),
             levels: all,
-            home_open: home_open(&now.map),
+            home_open: page_home(now),
             folders: folders(&now.map),
         }
     }

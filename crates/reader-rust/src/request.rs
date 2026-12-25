@@ -7,7 +7,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::repo_path::folders_below;
 use ikarita_model::{
-    Budget, EntryPoint, Interface, NotLookedFor, PartFact, Place, RouteStart, ServedFact,
+    Budget, EntryPoint, Interface, NotLookedFor, PartFact, Place, ReadFact, RouteStart, ServedFact,
     StableName, StepFact, Stop, TableFact,
 };
 
@@ -89,7 +89,7 @@ pub(crate) fn request_facts(
     codes: &[CrateCode],
     outlines: &HashMap<String, Outline>,
     files: &Files<'_>,
-    served: &[ServedFact],
+    (served, reads): (&[ServedFact], &[ReadFact]),
     mut parts: Parts<'_>,
 ) -> RequestFacts {
     let mut facts = RequestFacts::default();
@@ -128,8 +128,8 @@ pub(crate) fn request_facts(
             .and_then(|(from, _)| parts.all.get(*from));
         let unit = Place::file(unit.map_or("", |part| part.code.path.as_str()));
         facts.entries.extend(budget.entry(PATTERN, unit));
-        front.extend(found.routes.iter().filter_map(|route| route.answer));
-        let to = |route: &AxumRoute| module_part(&index, codes, krate, route.answer);
+        front.extend(found.routes.iter().filter_map(|(route, _)| route.answer));
+        let to = |(route, _): &(AxumRoute, usize)| module_part(&index, codes, krate, route.answer);
         let to: Vec<Option<StableName>> = found.routes.iter().map(to).collect();
         give(
             &index,
@@ -142,7 +142,7 @@ pub(crate) fn request_facts(
     }
     let reached = reach(&follower, front, &mut facts);
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();
-    let mut templates = Templates::new(files, served);
+    let mut templates = Templates::new(files, served, reads);
     let mut shown = BTreeSet::new();
     for (function, ty) in reached {
         let source = &index.types[ty];
@@ -189,7 +189,7 @@ fn module_part(
 /// Gives each route to its part, and its start to the facts.
 fn give(
     index: &Index<'_>,
-    routes: Vec<AxumRoute>,
+    routes: Vec<(AxumRoute, usize)>,
     to: Vec<Option<StableName>>,
     krate: usize,
     parts: &mut Parts<'_>,
@@ -202,14 +202,17 @@ fn give(
         return;
     };
     let owners = Owners::new(own);
-    let places: Vec<Place> = routes.iter().map(|route| route.place.clone()).collect();
+    let places: Vec<Place> = routes
+        .iter()
+        .map(|(route, _)| route.place.clone())
+        .collect();
     let at = owners.owners(&places);
     let names: HashMap<StableName, usize> = own
         .iter()
         .enumerate()
         .map(|(at, part)| (part.name.clone(), at))
         .collect();
-    for ((route, to), at) in routes.into_iter().zip(to).zip(at) {
+    for (((route, top), to), at) in routes.into_iter().zip(to).zip(at) {
         let at = to.and_then(|to| names.get(&to).copied()).unwrap_or(at);
         let Some(part) = own.get_mut(at) else {
             continue;
@@ -225,6 +228,7 @@ fn give(
             owner: part.name.clone(),
             label: route.label,
             place: route.place,
+            way_in: index.functions[top].file.to_owned(),
             to: route.answer.map(|answer| stop(index, answer.function)),
         });
     }

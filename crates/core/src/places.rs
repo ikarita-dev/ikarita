@@ -26,6 +26,7 @@ mod rows;
 
 use ikarita_model::StableName;
 
+use crate::flow::FlowPlaces;
 use crate::levels::{Band, LevelPicture};
 use crate::request::Look;
 
@@ -91,11 +92,13 @@ const HOLDER_HEAD: f64 = 38.0;
 const HOLDER_SIDE: f64 = 20.0;
 const HOLDER_BOTTOM: f64 = 16.0;
 /// A box of the path row (20b): 34 high, 24 + 7.8 × n wide for a text of
-/// n characters, n at most 30, and at least 72.
+/// n characters, n at most 60, and at least 72: the name of a Go module is
+/// an address.
 const PATH_HEIGHT: f64 = 34.0;
 const PATH_PAD: f64 = 24.0;
 const PATH_CHAR: f64 = 7.8;
 const PATH_CHARS: usize = 30;
+const PATH_MOST: usize = 60;
 const PATH_LEAST: f64 = 72.0;
 /// The room of the sign of a mark in the last path box of a picture with
 /// an open part (20b, "The path box and the head on the page"; D260).
@@ -160,6 +163,8 @@ pub struct LevelPlaces {
     pub rows: Vec<RowPlace>,
     /// The line of the request, into the way in (33a).
     pub request: Option<RequestPlace>,
+    /// The shared lines of an App with no fixed folder names (33c).
+    pub flow: Option<FlowPlaces>,
     /// The top folders with no part in the picture (33a, D759).
     pub quiet: Option<QuietPlaces>,
     /// The places that the structure view and the impact view draw, when
@@ -229,6 +234,10 @@ pub struct BoxPlace {
     pub look: Option<Look>,
     pub name: Option<String>,
     pub text: Option<String>,
+    /// Only in the picture of 33c: the kind word of a large box, and the
+    /// words for whom it is there. The text then has one line for each fact.
+    pub kind: Option<String>,
+    pub aside: Option<String>,
 }
 
 /// The route of one line: its path in the text form of 08b, and its
@@ -252,6 +261,9 @@ pub struct LinePlace {
 pub fn places(picture: &LevelPicture) -> LevelPlaces {
     if let Some(request) = &picture.request {
         return crate::request::places(picture, request);
+    }
+    if let Some(flow) = &picture.flow {
+        return crate::flow::places(picture, flow);
     }
     quiet::with_block(picture, |least| parts_places(picture, least))
 }

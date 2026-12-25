@@ -81,7 +81,9 @@ fn the_js_reader_gives_the_packages_and_variables_of_services_catalog() {
         packages,
         vec![
             "js-app:web npm @stripe/stripe-js declared web/package.json:7 @stripe/stripe-js ^4.1.0 web/package.json []",
+            "js-app:web npm nodemailer declared web/package.json:8 nodemailer ^6.9.14 web/package.json []",
             "js-app:web npm stripe declared web/package.json:9 stripe ^14.2.0 web/package.json []",
+            "js-file:web/src/mail.ts npm nodemailer used web/src/mail.ts:2 nodemailer ^6.9.14 web/package.json []",
             "js-file:web/src/main.ts npm @stripe/stripe-js used web/src/main.ts:2 @stripe/stripe-js ^4.1.0 web/package.json []",
             "js-file:web/src/pay.ts npm stripe used web/src/pay.ts:2 stripe ^14.2.0 web/package.json []",
             "js-file:web/src/track.ts npm posthog-js used web/src/track.ts:2 posthog-js ^1.150.0 web/package.json []",

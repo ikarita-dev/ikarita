@@ -248,6 +248,11 @@
       ],
       "lines": [
         {
+          "from": "dir:crates/shop-api/src",
+          "to": "crate:shop-notify",
+          "change": "new"
+        },
+        {
           "from": "module:shop-api::routes",
           "to": "crate:shop-notify",
           "change": "new"

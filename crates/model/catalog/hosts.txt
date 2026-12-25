@@ -48,11 +48,11 @@ securetoken.googleapis.com         | firebase
 api.github.com                     | github
 uploads.github.com                 | github
 *.googleapis.com                   | google
-accounts.google.com                | google
 oauth2.googleapis.com              | google
 www.googleapis.com                 | google
 storage.googleapis.com             | google-cloud-storage
 generativelanguage.googleapis.com  | google-gemini
+accounts.google.com                | google-sign-in
 api.groq.com                       | groq
 api-inference.huggingface.co       | hugging-face
 router.huggingface.co              | hugging-face

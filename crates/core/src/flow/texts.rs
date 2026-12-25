@@ -1,0 +1,88 @@
+//! The words on the boxes of a flow (33c, "The form").
+
+use std::collections::{BTreeMap, BTreeSet};
+
+/// The characters of one line of a large box.
+pub(super) const ROOM: usize = 31;
+/// The characters of the kind word and the words `for ...` beside it.
+const HEAD_ROOM: usize = 29;
+
+pub(super) fn count(number: usize, one: &str, many: &str) -> String {
+    format!("{number} {}", if number == 1 { one } else { many })
+}
+
+/// The path of a route: its label with no method.
+pub(super) fn path_of(label: &str) -> &str {
+    label.split_once(' ').map_or(label, |(_, path)| path)
+}
+
+/// The most frequent starts of the URLs: `/users, /contacts, …`.
+pub(super) fn url_starts(urls: &BTreeSet<&str>) -> Option<String> {
+    let mut starts: BTreeMap<&str, usize> = BTreeMap::new();
+    for url in urls.iter().filter(|url| **url != "/*") {
+        let mut slashes = url.match_indices('/').map(|(at, _)| at);
+        let end = slashes.find(|at| *at > 0).unwrap_or(url.len());
+        *starts.entry(&url[..end]).or_default() += 1;
+    }
+    let mut starts: Vec<(&str, usize)> = starts.into_iter().collect();
+    starts.sort_by_key(|(start, count)| (std::cmp::Reverse(*count), start.contains('.'), *start));
+    let names: Vec<&str> = starts.iter().map(|(start, _)| *start).collect();
+    fit("", &names, names.len(), |left| {
+        if left == 0 {
+            String::new()
+        } else {
+            " …".to_owned()
+        }
+    })
+}
+
+/// The first of these names that fit in one line, at most three; the end
+/// says that there are more. Never a cut name.
+fn fit(before: &str, names: &[&str], all: usize, end: impl Fn(usize) -> String) -> Option<String> {
+    (1..=names.len().min(3)).rev().find_map(|shown| {
+        let text = format!("{before}{}{}", names[..shown].join(", "), end(all - shown));
+        (text.chars().count() <= ROOM).then_some(text)
+    })
+}
+
+/// The main tables: the ones that this folder asks more than each other
+/// folder does (33c).
+pub(super) fn main_tables(
+    before: &str,
+    own: &BTreeMap<&str, usize>,
+    most: &BTreeMap<&str, usize>,
+) -> Option<String> {
+    let mut tables: Vec<(&str, usize)> = own.iter().map(|(name, count)| (*name, *count)).collect();
+    tables.sort_by_key(|(name, count)| (std::cmp::Reverse(*count), *name));
+    let main = |(name, count): &&(&str, usize)| most.get(name).is_none_or(|most| count >= most);
+    let names: Vec<&str> = tables.iter().filter(main).map(|(name, _)| *name).collect();
+    fit(before, &names, own.len(), |left| {
+        if left == 0 {
+            String::new()
+        } else {
+            format!(" +{left}")
+        }
+    })
+}
+
+/// `for orders/`, `for orders/, billing/`, or the number of three or more:
+/// `for 5 folders` (D834). `room` is for the kind word beside it.
+pub(super) fn for_whom(names: &BTreeSet<String>, room: usize) -> String {
+    let all: Vec<&str> = names.iter().map(String::as_str).collect();
+    let text = format!("for {}", all.join(", "));
+    if all.len() <= 2 && text.chars().count() <= room {
+        return text;
+    }
+    let folders = all.iter().filter(|name| name.ends_with('/')).count();
+    let (one, many) = match (folders, all.len() - folders) {
+        (_, 0) => ("folder", "folders"),
+        (0, _) => ("file", "files"),
+        _ => ("part", "parts"),
+    };
+    format!("for {}", count(all.len(), one, many))
+}
+
+/// The same beside a kind word.
+pub(super) fn aside(names: &BTreeSet<String>, kind: &str) -> String {
+    for_whom(names, HEAD_ROOM.saturating_sub(kind.chars().count()))
+}

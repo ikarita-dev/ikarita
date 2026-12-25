@@ -1,0 +1,214 @@
+//! The boxes of `src/` (33c): the column of each folder and file from what a
+//! request reaches in it, and its words. No list of names says what is a
+//! helper (D832).
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use ikarita_model::{Interface, Part, StableName};
+
+use super::texts::{aside, count, main_tables, url_starts};
+use super::{Column, FlowBox, folder_box};
+
+/// What one folder or file directly in `src/` holds.
+#[derive(Default)]
+pub(super) struct Child<'a> {
+    /// The module of the folder or the file itself.
+    part: Option<&'a Part>,
+    pub urls: BTreeSet<&'a str>,
+    /// How many texts of it name each table, with a request.
+    pub tables: BTreeMap<&'a str, usize>,
+    pub pages: BTreeSet<&'a str>,
+    pub reached: bool,
+    /// The other ones with a relation to it.
+    pub users: BTreeSet<String>,
+    /// Each outside service that it calls, and whether it sends e-mails.
+    pub services: BTreeSet<(&'a str, bool)>,
+    is_command: bool,
+}
+
+impl<'a> Child<'a> {
+    /// A part whose code is in this folder or file.
+    pub(super) fn see(&mut self, part: &'a Part, source: &str, name: &str) {
+        let mut entries = part.entry_points.iter();
+        self.is_command |= entries.any(|own| own.interface == Interface::Cli);
+        let rest = part.code.path.strip_prefix(source).unwrap_or_default();
+        let rest = rest.strip_prefix('/').unwrap_or_default();
+        let stem = name.strip_suffix('/').unwrap_or(name);
+        // `orders.rs` or `orders/mod.rs`: at most one file below.
+        let depth = rest.matches('/').count();
+        let is_module = rest == name
+            || (depth == 0 && rest.starts_with(stem))
+            || (depth == 1 && rest.ends_with("/mod.rs"));
+        if is_module && part.span.is_none() {
+            self.part = Some(part);
+        }
+    }
+}
+
+/// The file that starts the program or the library: it uses each part, so
+/// it is no user of a helper.
+fn root_word(name: &str) -> Option<&'static str> {
+    match name.split('.').next() {
+        Some("main") => Some("program"),
+        Some("lib") => Some("library"),
+        _ => (name == "bin/").then_some("programs"),
+    }
+}
+
+/// The ones that a request passes, or that such a one uses.
+fn touched<'c>(children: &'c BTreeMap<String, Child>, way_in: &str) -> BTreeSet<&'c str> {
+    let mut found: BTreeSet<&str> = BTreeSet::new();
+    let own = children
+        .iter()
+        .filter(|(name, child)| child.reached || !child.urls.is_empty() || *name == way_in);
+    found.extend(own.map(|(name, _)| name.as_str()));
+    loop {
+        let more: Vec<&str> = children
+            .iter()
+            .filter(|(name, child)| {
+                !found.contains(name.as_str())
+                    && child
+                        .users
+                        .iter()
+                        .any(|user| found.contains(user.as_str()) && root_word(user).is_none())
+            })
+            .map(|(name, _)| name.as_str())
+            .collect();
+        if more.is_empty() {
+            return found;
+        }
+        found.extend(more);
+    }
+}
+
+pub(super) fn boxes(
+    children: &BTreeMap<String, Child>,
+    source: &str,
+    way_in: &str,
+) -> BTreeMap<String, FlowBox> {
+    // The most that one folder asks each table.
+    let mut most: BTreeMap<&str, usize> = BTreeMap::new();
+    for (table, count) in children.values().flat_map(|child| &child.tables) {
+        let own = most.entry(table).or_default();
+        *own = (*own).max(*count);
+    }
+    let touched = touched(children, way_in);
+    let made = children.iter().map(|(name, child)| {
+        let asks =
+            !child.tables.is_empty() || !child.pages.is_empty() || !child.services.is_empty();
+        let column = if name == way_in {
+            Column::WayIn
+        } else if !child.urls.is_empty() {
+            Column::Answers
+        } else if child.reached && asks {
+            Column::Asked
+        } else {
+            Column::Helper
+        };
+        let part = child.part.map_or_else(
+            || match name.strip_suffix('/') {
+                Some(folder) => folder_box(&format!("{source}/{folder}")),
+                None => StableName::from_text(&format!("file:{source}/{name}")),
+            },
+            |part| part.name.clone(),
+        );
+        let item = FlowBox {
+            part,
+            name: name.clone(),
+            column,
+            urls: child.urls.len(),
+            kind: kind(child, column),
+            aside: None,
+            lines: lines(child, column, &most),
+            small: small(name, child, column, touched.contains(name.as_str())),
+            calls: !child.services.is_empty() && column != Column::Helper,
+            removed: false,
+        };
+        (name.clone(), item)
+    });
+    made.collect()
+}
+
+fn kind(child: &Child, column: Column) -> String {
+    match column {
+        Column::WayIn => "routes".to_owned(),
+        Column::Answers if child.urls.iter().all(|url| *url == "/*") => "other URLs".to_owned(),
+        Column::Answers => count(child.urls.len(), "URL", "URLs"),
+        _ if !child.tables.is_empty() => count(child.tables.len(), "table", "tables"),
+        _ if child.services.iter().any(|(_, mail)| *mail) => "e-mails".to_owned(),
+        _ if !child.services.is_empty() => count(child.services.len(), "service", "services"),
+        _ => count(child.pages.len(), "page", "pages"),
+    }
+}
+
+/// The lines of a large box, the most useful first.
+fn lines(child: &Child, column: Column, most: &BTreeMap<&str, usize>) -> Vec<String> {
+    let mut lines = Vec::new();
+    let number = count(child.tables.len(), "table", "tables");
+    let pages = (!child.pages.is_empty()).then(|| count(child.pages.len(), "page", "pages"));
+    if column == Column::Asked {
+        lines.extend(main_tables("", &child.tables, most));
+        if child.tables.is_empty() {
+            lines.extend(
+                child
+                    .services
+                    .iter()
+                    .find(|(_, mail)| !mail)
+                    .map(|(name, _)| format!("asks {name}")),
+            );
+        }
+    } else {
+        lines.extend(url_starts(&child.urls));
+        if let Some(main) = main_tables(&format!("{number}: "), &child.tables, most) {
+            lines.push(main);
+        } else if !child.tables.is_empty() {
+            // Another folder asks each of its tables more.
+            lines.push(pages.map_or(number.clone(), |pages| format!("{number}, shows {pages}")));
+            return lines;
+        }
+    }
+    lines.extend(pages.map(|pages| format!("shows {pages}")));
+    lines
+}
+
+fn small(name: &str, child: &Child, column: Column, touched: bool) -> String {
+    match column {
+        Column::Answers if !child.tables.is_empty() => {
+            format!(
+                "{}, {}",
+                kind(child, column),
+                count(child.tables.len(), "table", "tables")
+            )
+        }
+        Column::Helper => match root_word(name) {
+            Some(word) => word.to_owned(),
+            None if touched => {
+                let users = child.users.iter().filter(|user| root_word(user).is_none());
+                users.count().max(1).to_string()
+            }
+            None if child.is_command => "command".to_owned(),
+            None => "no request".to_owned(),
+        },
+        _ => kind(child, column),
+    }
+}
+
+/// Names the folders that ask each box of the third column (D834).
+pub(super) fn name_askers(
+    boxes: &mut BTreeMap<String, FlowBox>,
+    asks: &BTreeSet<(String, String)>,
+) {
+    for (name, item) in boxes
+        .iter_mut()
+        .filter(|(_, item)| item.column == Column::Asked)
+    {
+        let askers: BTreeSet<String> = asks
+            .iter()
+            .filter(|(_, to)| to == name)
+            .map(|(from, _)| from.clone())
+            .collect();
+        if !askers.is_empty() {
+            item.aside = Some(aside(&askers, &item.kind));
+        }
+    }
+}

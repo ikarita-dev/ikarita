@@ -36,13 +36,8 @@ function startMap(data) {
   const removed = new Map((change ? change.removedParts : []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
   const drawn = new Map([...parts, ...removed]);
-  // A level can have its own picture for the view Change (33a).
-  const pictures = new Map(data.levels.map((level) => [level.open ?? '', level]));
-  const pictureIn = (open, view) => {
-    const level = pictures.get(open ?? '');
-    return level && view === 'change' && level.changed ? { open: level.open, ...level.changed } : level;
-  };
-  const levels = { has: (open) => pictures.has(open), get: (open) => pictureIn(open, state.view) };
+  const pictures = makePictures(data.levels);
+  const levels = { has: pictures.has, get: (open) => pictures.of(open, state.view, state.sel) };
   const [stage, svg, legend, note] = ['stage', 'map', 'legend', 'note'].map(byId);
   const legendButton = makeLegendButton(legend, () => showLegendFor());
   const camera = makeCamera(stage, svg, byId('percent'), () => card.room());
@@ -52,10 +47,8 @@ function startMap(data) {
   const inChange = () => state.view === 'change';
   const address = () => canonical({ ...state, follow: state.follow === null ? null : world.reach.routes[state.follow].item.label }, data.homeOpen);
   let impact = null;
-  // The button `Parts`.
-  let list = null;
-  let pendingFit = false;
-  let hovered = null;
+  // `list`: the button `Parts`.
+  let [list, hovered, pendingFit] = [null, null, false];
   // The box that the last click opened: Escape goes back to it (D243).
   let clicked = null;
 
@@ -86,7 +79,7 @@ function startMap(data) {
     },
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
       || quietPlaces(levelOf(open).places, models.plain).some((place) => place.part === name)
-      || pictureIn(open, view).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
+      || pictures.of(open, view).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
   };
 
   function showLegendFor() {
@@ -126,9 +119,14 @@ function startMap(data) {
     else go({ ...state, open: parts.get(name).parent, sel: name });
   }
   // The picture that shows an address: the one of its App.
-  function appOf(number) {
-    const app = nearestApp(world.reach.routes[number].owner, parts);
-    return app && levels.has(app.name) ? app.name : data.homeOpen;
+  const appOf = (number) => pictureOfAddress(world.reach.routes[number], parts, levels) || data.homeOpen;
+  // The rest of the helpers, in the picture.
+  function showAll(folder) {
+    pictures.showAll(state.open);
+    drawMap(false);
+    go({ ...state }, { replace: true });
+    fit();
+    focusBox(folder);
   }
   const levelOne = () => go({ ...state, open: null, sel: null });
 
@@ -154,15 +152,14 @@ function startMap(data) {
     drawMap(false);
     showSelection(svg, state.sel, state.view !== 'impact');
   }
-  // Only the local server gives the edit of a description (`edit.js`, 29c,
-  // D526).
+  // Only the local server gives the edit of a description (29c, D526).
   const editor = globalThis.{{NAME}}Editor;
   world.edit = editor && data.served
     ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
   // And the text of a file (`read.js`, 34a).
   world.read = data.served ? globalThis.{{NAME}}Reader?.({ element, paths: models.plain.paths }) : null;
   const tree = makeTree(byId('aside'), {
-    models, read: world.read, removed, open: openLevel, markOf: treeMark,
+    models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), inChange()) > 0,
@@ -177,10 +174,13 @@ function startMap(data) {
     const level = levelOf(state.open);
     const focused = document.activeElement?.closest?.('.box');
     const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
-    drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go }, entering);
+    drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go,
+      // The rows of the templates, and the ones of the helpers.
+      unfold: (name) => (pictures.opensAll(state.open, name) ? showAll(name) : tree.unfold(name)) }, entering);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
-    // A part that the view does not show is not selected (12f).
-    if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
+    // A part that does not show is not selected (12f), but a helper is (33c).
+    const hidden = level.places.flow && drawn.get(state.sel)?.parent === state.open;
+    if (state.sel !== null && !hidden && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (inChange()) {
       const marks = changeMarks(change, level, parts, levels);
       for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
@@ -221,12 +221,14 @@ function startMap(data) {
   // each other change leaves it, 35a), keyboard }.
   function go(next, how = {}) {
     const follow = how.follow ?? null;
-    const other = follow !== state.follow;
+    let other = follow !== state.follow;
     const level = next.open !== state.open || how.first;
     const view = next.view !== state.view;
     const chosen = next.sel !== state.sel;
+    const drawnPlaces = level ? null : levelOf(state.open).places;
     const before = level || view ? motionBefore(svg) : null;
     Object.assign(state, next, { follow });
+    other ||= !level && !view && levelOf(state.open).places !== drawnPlaces;
     if (level) clicked = how.clicked || null;
     world.read?.(null);
     if (level || view || other) drawMap(level && !how.first);
@@ -336,8 +338,7 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  // `sendshare.js` in a local page, else `copy.js` (D335).
-  startShare(byId('share'), byId('tip'), address, data.mode);
+  startShare(byId('share'), byId('tip'), address, data.mode); // sendshare.js or copy.js (D335)
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);

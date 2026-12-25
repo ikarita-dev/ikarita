@@ -1,0 +1,112 @@
+//! The shared lines of a flow (33c, D833): one line from the way in to each
+//! box that answers, and one between the boxes that answer and the ones that
+//! are asked for data.
+
+use super::layout::{Layout, Placed};
+use super::places::SharedPlace;
+use super::roads::{into, out};
+use super::{Column, FlowPicture};
+use crate::levels::LevelPicture;
+use crate::places::{Arrow, Direction, WordPlace};
+use crate::request::{decimal, drawn};
+
+fn word(text: &str, x: i32, y: i32) -> WordPlace {
+    WordPlace {
+        text: text.to_owned(),
+        x: decimal(x),
+        y: decimal(y),
+    }
+}
+
+/// One line with several starts and several ends, through one lane.
+fn shared(
+    from: &[(i32, i32)],
+    to: &[(i32, i32)],
+    lane: i32,
+    word: WordPlace,
+) -> Option<SharedPlace> {
+    let top = from.iter().chain(to).map(|point| point.1).min()?;
+    let low = from.iter().chain(to).map(|point| point.1).max()?;
+    let mut path = String::new();
+    for (x, y) in from {
+        path.push_str(&format!("M{x} {y}H{lane}"));
+    }
+    // Down the lane, with a round corner when it ends at an arrow.
+    let last = to.last().filter(|last| last.1 == low && low > top);
+    if let Some((x, y)) = last {
+        path.push_str(&drawn(&[(lane, top), (lane, *y), (*x, *y)]).0);
+    } else {
+        path.push_str(&format!("M{lane} {top}V{low}"));
+    }
+    let mut arrows = Vec::new();
+    for (x, y) in to {
+        if last != Some(&(*x, *y)) {
+            path.push_str(&format!("M{lane} {y}H{}", x - 7));
+        }
+        arrows.push(Arrow {
+            x: decimal(*x),
+            y: decimal(*y),
+            direction: Direction::Right,
+        });
+    }
+    Some(SharedPlace { path, arrows, word })
+}
+
+pub(super) fn shared_lines(
+    picture: &LevelPicture,
+    flow: &FlowPicture,
+    layout: &Layout,
+) -> Vec<SharedPlace> {
+    let of = |column: Column| {
+        layout
+            .boxes
+            .iter()
+            .filter(move |own| own.item.column == column && !own.item.removed)
+    };
+    let starts = |own: &Placed| (own.rect.x, into(own));
+    let mut lines = Vec::new();
+    let answers: Vec<&Placed> = of(Column::Answers).collect();
+    if let (Some(way_in), false) = (of(Column::WayIn).next(), answers.is_empty()) {
+        let to: Vec<_> = answers.iter().map(|own| starts(own)).collect();
+        let from = (way_in.rect.right(), into(way_in));
+        lines.extend(shared(
+            &[from],
+            &to,
+            layout.columns[0].lane,
+            word("runs", from.0 + 4, from.1 - 9),
+        ));
+    }
+    let asked: Vec<&Placed> = of(Column::Asked).collect();
+    let asks = |own: &&Placed| {
+        let mut lines = picture.lines.iter().zip(&flow.lines);
+        lines.any(|(line, _)| {
+            line.from == own.item.part
+                && !line.removed
+                && asked.iter().any(|to| to.item.part == line.to)
+        })
+    };
+    let from: Vec<&Placed> = if answers.is_empty() {
+        of(Column::WayIn).collect()
+    } else {
+        answers
+    }
+    .into_iter()
+    .filter(asks)
+    .collect();
+    if let (Some(first), Some(to)) = (from.first(), asked.first()) {
+        let points: Vec<_> = from
+            .iter()
+            .map(|own| (own.rect.right(), out(own)))
+            .collect();
+        let ends: Vec<_> = asked.iter().map(|own| starts(own)).collect();
+        // Above the first line that leaves a box, or the first arrow.
+        let y = into(to).min(out(first)) - 9;
+        lines.extend(shared(
+            &points,
+            &ends,
+            layout.columns[first.column].lane,
+            word("asks", first.rect.right() + 8, y),
+        ));
+    }
+    lines
+}

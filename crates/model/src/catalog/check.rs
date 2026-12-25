@@ -10,6 +10,7 @@ use crate::values::{Ecosystem, Role};
 const OUTSIDE_WORDS: &[&str] = &[
     "payment service",
     "email service",
+    "e-mail server",
     "SMS service",
     "AI service",
     "object storage",

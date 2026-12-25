@@ -2,7 +2,7 @@
 //! routes"): a router is a small tree of routes, prefixes and other
 //! routers, and a root is a router that no other function uses.
 
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::rc::Rc;
 
 use ikarita_model::{Budget, HOLE, Place};
@@ -37,7 +37,8 @@ pub(crate) struct AxumRoute {
 /// The routes of one crate, and the entries of what is not read.
 #[derive(Debug, Default)]
 pub(crate) struct Routes {
-    pub routes: Vec<AxumRoute>,
+    /// Each route with the function of its first router.
+    pub routes: Vec<(AxumRoute, usize)>,
     pub entries: BTreeSet<(&'static str, Place)>,
 }
 
@@ -97,7 +98,7 @@ impl<'f, 'a> Routers<'f, 'a> {
         for function in &with_routes {
             self.of(*function);
         }
-        let mut found = BTreeSet::new();
+        let mut found = BTreeMap::new();
         let top = Around {
             given: &[],
             up: None,
@@ -106,8 +107,12 @@ impl<'f, 'a> Routers<'f, 'a> {
             let own = self.of(function);
             let gives = own.gives.filter(|_| !self.used.contains(&function));
             for router in own.others.iter().chain(&gives) {
-                let mut seen = HashSet::new();
-                if !self.list(router, "", &top, budget, &mut seen, &mut found) {
+                let (mut seen, mut routes) = (HashSet::new(), BTreeSet::new());
+                let complete = self.list(router, "", &top, budget, &mut seen, &mut routes);
+                for route in routes {
+                    found.entry(route).or_insert(function);
+                }
+                if !complete {
                     break;
                 }
             }
@@ -115,7 +120,12 @@ impl<'f, 'a> Routers<'f, 'a> {
         // A route whose router reaches no root keeps its own path.
         let calls = std::mem::take(&mut self.calls);
         for (function, at) in calls.difference(&std::mem::take(&mut self.listed)) {
-            if !self.route(*function, *at, "", budget, &mut found) {
+            let mut routes = BTreeSet::new();
+            let complete = self.route(*function, *at, "", budget, &mut routes);
+            for route in routes {
+                found.entry(route).or_insert(*function);
+            }
+            if !complete {
                 break;
             }
         }

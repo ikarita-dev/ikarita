@@ -4,7 +4,7 @@ title: "ikarita spec — the hosts of the catalog"
 description: "The third file of the catalog in 0.1.0-alpha.8: hosts.txt maps the host of an address to the same targets as the packages, so that a package and an address of one service give one box. Its format, the match with one-label wildcards, the review (only hosts that serve an API), the tests, the five new targets and four new words, the first 95 host rows and the 14 hosts that are never a service. The second of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T07:49:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T10:05:00+09:00" }
 ---
 
 This file is the second of four files on `0.1.0-alpha.8`.
@@ -192,7 +192,8 @@ engine whose address is a connection string (22a).
 | `pusher` | `*.pusher.com` |
 | `ably` | `rest.ably.io`, `realtime.ably.io` |
 | `redis` | `*.upstash.io` (the REST API of Upstash Redis) |
-| `google` | `www.googleapis.com`, `oauth2.googleapis.com`, `*.googleapis.com`, `accounts.google.com` |
+| `google` | `www.googleapis.com`, `oauth2.googleapis.com`, `*.googleapis.com` |
+| `google-sign-in` | `accounts.google.com` |
 | `github` | `api.github.com`, `uploads.github.com` |
 | `cloudflare-turnstile` | `challenges.cloudflare.com` |
 | `slack` | `hooks.slack.com` |
@@ -202,8 +203,9 @@ Notes for the review:
 
 - `*.r2.cloudflarestorage.com` goes to `s3` (S3 storage): the S3 API of
   R2. A bucket of a Wrangler file is a data store (06b), not this row.
-- `accounts.google.com` is a page that a person sees at sign-in, but the
-  code names it only to start the sign-in of Google, so it stays.
+- `accounts.google.com` is a page that a person sees at sign-in. The code
+  names it only to start the sign-in of Google, so it is a service of its
+  own, `Google sign-in` (D847).
 - `*.pusher.com` is wider than rule 1 wants (`dashboard.pusher.com`);
   the hosts of the API (`api-mt1.pusher.com`) differ by cluster, and a
   label cannot hold a `*` in part. The doubt is small: a link to the

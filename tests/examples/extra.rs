@@ -10,7 +10,7 @@ use serde::Serialize;
 
 use ikarita::change_json::change_json;
 use ikarita_core::impact::{LevelImpact, impact};
-use ikarita_core::{CoreMap, page_change, page_levels};
+use ikarita_core::{CoreMap, made_levels, page_change};
 use ikarita_model::StableName;
 
 use super::committed::check_committed;
@@ -34,7 +34,7 @@ pub fn check_extras(example: &Path, made: &CoreMap, run: &Run) -> Result<(), Str
     let expected = example.join("expected");
     let wanted = |file: &str| expected.join(file).exists() || run.update == Update::New;
     if wanted(IMPACT) {
-        let text = impact_json(&impact(&page_levels(&made.map, None)));
+        let text = impact_json(&impact(&made_levels(made, None)));
         compare(&expected, IMPACT, &text, run.update)?;
     }
     let compared = match before_of(example) {

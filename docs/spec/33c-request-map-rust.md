@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:48:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:10:00+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -46,7 +46,13 @@ the name of a folder, and today it draws no path of a request:
 
 - **`src/` is open one time,** and holds each of its folders and files. A
   workspace with one crate that answers opens the folder of this crate
-  first: `crates/web/src/` is one frame, as a chain of folders in the tree.
+  first, when each other part of level 1 is a library: `crates/web/src/` is
+  one frame, as a chain of folders in the tree. With one more program (a
+  worker, a command, a module of another language) level 1 comes first,
+  because it shows them all.
+- **A crate in the root folder** is the repository itself, so its picture
+  comes first also with other programs: each one is in the quiet box of its
+  top folder.
 - **Column 1, the way in:** the file or the folder that joins the routers,
   with the number of URLs and of the files that give them. Under it are the
   **helpers** (below), as small boxes.
@@ -61,11 +67,27 @@ the name of a folder, and today it draws no path of a request:
   table. The box says the number of tables, **for whom** it does this, and
   its main tables.
 - **At the right:** the templates, as rows of folders (at most 12, then
-  `+N more`), and the static folder under them. **Below:** the stores and
-  the outside services.
+  `+N more`), and the static folder under them. This is the folder at the
+  top with the most scripts and styles that the pages load, for example
+  `assets/`, also when the code serves only a folder in it. An App that
+  serves more folders has a box for each one (D844).
+- **Below:** the stores and the outside services, in one row when the row is
+  at most a quarter wider than the App (D848). The database says how many
+  tables a request can reach (D845). The server of an SMTP library has the
+  words `host in the settings` (D846).
 - Each other top folder is a quiet box with its reason (D759). When the
   repository has other Apps, the box of their top folder says so:
   `1 Go module, 2 jobs`.
+
+A URL is one address: `GET /orders` and `POST /orders` are one URL. The card
+has one row for each method.
+
+A mark on a box of `src/` is only its sign, as on a small box: the words `for
+...` and the button keep their room.
+
+When a column is too high for the window, the last line of the longest boxes
+goes first, then the boxes with the least to say become small ones. No box
+of the columns 2 and 3 goes away.
 
 A folder that answers and is also asked is one box, in column 2. The two
 rules of 33a win: no box leaves its folder, and no name is made.
@@ -87,6 +109,8 @@ parts of the picture is a frame around them, with its name (D839):
   parts are above it, the others are below it.
 - A removed part of the folder stays in the frame, in the view Change.
 - Two such folders in one picture stay quiet boxes, as today.
+- On level 1, a crate in the root folder beside other crates is the box of
+  its `src/`, as in the list: there is no second box `src/`.
 - In the list, the row `src/` of a crate is the crate. So the frame is the
   box of the crate, and a click on it opens the card of the crate.
 
@@ -100,9 +124,15 @@ helper, and a file that each folder uses but that asks nothing is one.
 - A helper is a small box with the number of the parts that use it.
 - It has no line at rest. A person who selects it sees each part that uses
   it. This is the answer to question 4 for this file.
+- The helper with the most users is first. With the same number,
+  the alphabet decides. There are at most 12 rows, and the last one is
+  `+N more` (D848). A click on it shows the others in the picture.
+- The view Change never hides a changed helper: the list can then be longer.
+  The view Impact shows them all when the selected part or a part with a
+  direct relation to it is under `+N more`.
 - A part that no request reaches is not a helper of a request (a command, a
   job, code that only a test uses). It is a small box too, with its reason:
-  `command`, `job`, `no request`.
+  `program`, `library`, `command` or `no request`.
 
 # The lines
 
@@ -119,22 +149,29 @@ the frame has the one line** (D833). So a picture at rest has:
 | one line for each store | the frame `src/` | the store | `reads and writes`, `reads` or `writes` |
 | one line for each service | the box that calls it | the service | the word of the service |
 
+The word of a service comes from its kind: `takes payments`, `signs in`,
+`sends messages`, `sends e-mails`, `keeps files`, `asks` (AI). Each other
+kind and each web address has `calls` (D847).
+
 ## The shared line must not say too much
 
 The shared line `asks` joins each box of column 2 with each box of column 3.
 Alone, it says that each folder asks each other folder. That is not true. So:
 
 - **Each box of column 3 names the folders that ask it:** `for orders/` or
-  `for orders/ and billing/`. It names at most two. With three or more it
+  `for orders/, billing/`. It names at most two. With three or more it
   says the number: `for 5 folders`. It never says `for orders/ +1` (D834).
 - **These words are never cut.** When the box has too little room, the names
   of the tables go first, then the names become a number. A test fails when
   the end of these words does not show.
 - **When a person points at a box or selects it, only its real pairs light
   up:** the folders that it asks, and the folders that ask it. The other
-  boxes of the shared line stay quiet.
+  boxes of the shared line stay quiet. The real pairs are also what the view
+  Change marks as new or removed.
 - The words `for ...` come from the steps of the requests (33d), not from a
-  `use` line.
+  `use` line. **On a box with tables, only a step that reaches the use of a
+  table in this folder counts.** A page that only needs a type of `stock/`
+  does not ask it for data.
 
 # The words of the card
 
@@ -191,7 +228,7 @@ already says.
 
 # Decisions covered
 
-D830 to D839, in [decisions](/decisions.md).
+D830 to D839 and D844 to D849, in [decisions](/decisions.md).
 
 # Related
 

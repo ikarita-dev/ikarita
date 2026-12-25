@@ -22,6 +22,7 @@ fn with_tops(map: &Map, count: usize, has_request: bool) -> LevelPlaces {
             name: format!("folder{number:02}/"),
             text: "test code".to_owned(),
             is_counted: false,
+            part: None,
         })
         .collect();
     places(&picture)
@@ -66,6 +67,7 @@ fn a_folder_with_no_reason_says_how_much_is_in_it() {
         name: "docs/".to_owned(),
         text: "152 files".to_owned(),
         is_counted: true,
+        part: None,
     }];
     let drawn = places(&picture);
     let quiet = drawn.quiet.expect("the quiet box");

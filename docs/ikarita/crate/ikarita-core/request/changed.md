@@ -18,7 +18,7 @@ The description file:
 
 > Shows a changed folder or file in the view Change when its frame is too full: it takes the place of one with no change, so a person sees each change and no other box moves.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 2ea6a64.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 2ea6a64. The code changed after this text.
 
 The doc comment:
 
@@ -31,7 +31,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/request/changed.rs:5`](../../../../../crates/core/src/request/changed.rs#L5)
-- [module `ikarita-core::change`](../change.md) · approximate · `use` line · [`crates/core/src/request/changed.rs:7`](../../../../../crates/core/src/request/changed.rs#L7)
+- [module `ikarita-core::change`](../change.md) · approximate · `use` line · [`crates/core/src/request/changed.rs:8`](../../../../../crates/core/src/request/changed.rs#L8)
 
 ## Used by
 

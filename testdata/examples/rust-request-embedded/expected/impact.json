@@ -1,0 +1,409 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:notice-board",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:notice-board",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:notice-board",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "crate:notice-board",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:notice-board",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "service:smtp",
+        "boxes": [
+          {
+            "part": "crate:notice-board",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:notice-board",
+            "to": "service:smtp",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:notice-board",
+    "selected": [
+      {
+        "part": "crate:notice-board",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "dir:assets",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:notice-board::assets",
+            "to": "dir:assets",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:notice-board::mail",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "module:notice-board::pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:src",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:assets",
+        "boxes": [
+          {
+            "part": "dir:templates",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:notice-board::assets",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:notice-board::pages",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:templates",
+            "to": "dir:assets",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:notice-board::assets",
+            "to": "dir:assets",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "module:notice-board::assets",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:src",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "dir:assets",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "dir:templates",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:src",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "dir:templates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:templates",
+            "to": "dir:assets",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:templates",
+        "boxes": [
+          {
+            "part": "dir:assets",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:src",
+            "to": "dir:templates",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:templates",
+            "to": "dir:assets",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:notice-board::assets",
+        "boxes": [
+          {
+            "part": "dir:assets",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:notice-board::pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:notice-board::assets",
+            "to": "dir:assets",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "module:notice-board::assets",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:notice-board::mail",
+        "boxes": [
+          {
+            "part": "module:notice-board::pages",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:notice-board::mail",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "module:notice-board::mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:notice-board::pages",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "dir:assets",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "module:notice-board::assets",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:notice-board::mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:notice-board::assets",
+            "to": "dir:assets",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:notice-board::mail",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "module:notice-board::assets",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "module:notice-board::mail",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:smtp",
+        "boxes": [
+          {
+            "part": "module:notice-board::mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:notice-board::pages",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:src",
+            "to": "service:smtp",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:notice-board::mail",
+            "to": "service:smtp",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:notice-board::pages",
+            "to": "module:notice-board::mail",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:assets",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:assets",
+    "selected": [
+      {
+        "part": "js-folder:assets",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:assets/source",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:assets/source",
+    "selected": [
+      {
+        "part": "js-file:assets/source/app.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:assets/source",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

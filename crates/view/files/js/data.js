@@ -25,7 +25,7 @@ function keepDescription(data, part, description) {
   const first = !part.description && isCode(part) && !hasFacts(part);
   for (const { now, levels } of [data, sent]) {
     now.parts.find((item) => item.name === part.name).description = description;
-    for (const { data: level } of levels.flatMap((item) => (item.changed ? [item, item.changed] : [item]))) if (first && level.parts.includes(part.name)) level.facts.noDescription -= 1;
+    for (const { data: level } of levels.flatMap(picturesOf)) if (first && level.parts.includes(part.name)) level.facts.noDescription -= 1;
   }
   part.description = description;
   savedData = JSON.stringify(sent);

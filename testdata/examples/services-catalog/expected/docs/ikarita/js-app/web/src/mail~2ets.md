@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [e-mail server `SMTP`](../../../outside-service/service-smtp.md) · exact · package `nodemailer` · [`web/src/mail.ts:2`](../../../../../web/src/mail.ts#L2)
 
 ## Used by
 
@@ -34,6 +34,9 @@ None.
 flowchart TB
   js_app__web__src__mail_T2ets["TypeScript file mail.ts"]:::this
   js_app__web__src__main_T2ets["TypeScript file main.ts"]
+  outside_service__service_smtp[/"e-mail server SMTP"/]:::outside
+  js_app__web__src__mail_T2ets --> outside_service__service_smtp
   js_app__web__src__main_T2ets --> js_app__web__src__mail_T2ets
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

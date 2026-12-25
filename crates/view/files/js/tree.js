@@ -142,13 +142,24 @@ function makeTree(aside, world) {
       if (!tree.contains(document.activeElement)) focusKey = null;
     }
     render();
-    if (moved) reveal(rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))));
+    // The first picture leaves the list at its top.
+    if (moved && (state.sel !== null || state.open !== world.home)) reveal(rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))));
   }
 
   function toggle(key) {
     if (!expanded.delete(key)) expanded.add(key);
     focusKey = key;
     render();
+  }
+  // The row of a folder with no picture shows what is in it.
+  function unfold(name) {
+    const key = keyOf(name);
+    if (key === null) return;
+    above(name).forEach((item) => expanded.add(item));
+    expanded.add(key);
+    focusKey = key;
+    render();
+    focusRow(rowOf(key));
   }
   // A click on a row (12d): its part, else its rows; a file with no part
   // gets the focus, which shows its reason, and
@@ -220,5 +231,5 @@ function makeTree(aside, world) {
     if (name !== null) world.light(name, on);
   };
   onHover(tree, pointer);
-  return { show, markFromMap };
+  return { show, markFromMap, unfold };
 }

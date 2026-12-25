@@ -17,6 +17,8 @@ pub struct TopFolder {
     pub text: String,
     /// True when `text` is such a number.
     pub is_counted: bool,
+    /// The part that the row carries, by its position in the map.
+    pub part: Option<usize>,
 }
 
 /// What is directly in one folder of the list.
@@ -152,6 +154,10 @@ impl PartTree {
             path: format!("{above}{}", name.trim_end_matches('/')),
             name,
             is_counted: last.is_none(),
+            part: match items.first() {
+                Some(Row::Part(at)) => usize::try_from(*at).ok(),
+                _ => None,
+            },
             text: last.unwrap_or_else(|| inside(items)),
         }
     }

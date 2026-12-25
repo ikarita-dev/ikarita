@@ -4,6 +4,7 @@ use std::collections::HashSet;
 
 use ikarita_model::StableName;
 
+use super::Row;
 use crate::change::PartChange;
 
 /// What `+N more` stands for: the items of a frame that the picture does
@@ -16,7 +17,7 @@ pub struct More {
 
 impl More {
     /// The text of the last row of the frame.
-    pub(super) fn text(self) -> String {
+    pub(crate) fn text(self) -> String {
         match self.changed {
             0 => format!("+{} more", self.count),
             changed => format!("+{} more, {changed} changed", self.count),
@@ -41,12 +42,12 @@ impl<'a> Changed<'a> {
         }
     }
 
-    pub(super) fn part(&self, name: &StableName) -> bool {
+    pub(crate) fn part(&self, name: &StableName) -> bool {
         self.parts.contains(name)
     }
 
     /// The same for a row: a file, or a folder with a final `/`.
-    pub(super) fn path(&self, path: &str) -> bool {
+    pub(crate) fn path(&self, path: &str) -> bool {
         self.files.contains(path)
             || (path.ends_with('/') && self.files.iter().any(|file| file.starts_with(path)))
     }
@@ -54,7 +55,7 @@ impl<'a> Changed<'a> {
 
 /// One item or one row that can be under `+N more`.
 #[derive(Clone, Copy)]
-pub(super) struct Choice {
+pub(crate) struct Choice {
     /// True when it stays before the others: it calls a service, or it has
     /// a note.
     pub first: bool,
@@ -65,7 +66,7 @@ pub(super) struct Choice {
 /// ones it hides. `order` is the order in which they get the room. A hidden
 /// changed one takes the place of the last shown one with no change, so no
 /// other box moves.
-pub(super) fn choose(all: &[Choice], order: &[usize], room: usize) -> (HashSet<usize>, usize) {
+pub(crate) fn choose(all: &[Choice], order: &[usize], room: usize) -> (HashSet<usize>, usize) {
     let (shown, hidden) = order.split_at(room.min(order.len()));
     let mut shown: HashSet<usize> = shown.iter().copied().collect();
     let mut leaves: Vec<usize> = order
@@ -86,4 +87,28 @@ pub(super) fn choose(all: &[Choice], order: &[usize], room: usize) -> (HashSet<u
         }
     }
     (shown, left)
+}
+
+/// Keeps the rows of a folder that the picture has room for.
+pub(crate) fn choose_rows(rows: &mut Vec<Row>, folder: &str, changed: Option<&Changed>) -> More {
+    const MOST: usize = 12;
+    if rows.len() <= MOST {
+        return More::default();
+    }
+    let choices: Vec<Choice> = rows
+        .iter()
+        .map(|row| Choice {
+            first: false,
+            changed: changed.is_some_and(|all| all.path(&format!("{folder}/{}", row.name))),
+        })
+        .collect();
+    let order: Vec<usize> = (0..rows.len()).collect();
+    let (shown, left) = choose(&choices, &order, MOST - 1);
+    let count = rows.len() - shown.len();
+    let mut at = 0..;
+    rows.retain(|_| at.next().is_some_and(|at| shown.contains(&at)));
+    More {
+        count,
+        changed: left,
+    }
 }
