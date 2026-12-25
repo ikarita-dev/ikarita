@@ -1496,7 +1496,7 @@ const MOTION_MS = 200;
 const SAMPLES = 40;
 let motionRun = 0;
 
-const numbersOf = (text) => (text || '').split(/[\s,()a-zA-Z]+/).filter(Boolean).map(Number);
+const numbersOf = (text) => ((text || '').match(/-?[\d.]+(?:e[-+]?\d+)?/g) || []).map(Number);
 const between = (a, b, t) => a + (b - a) * t;
 const keyOf = (line) => lineKey(line.dataset.from, line.dataset.to);
 function fade(node, p, opacity) {

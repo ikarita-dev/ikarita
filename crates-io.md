@@ -44,6 +44,8 @@ Fixed:
 - Two correct forms of new Ruby stopped the reader in the middle of a file:
   `tag.div id: 1, &` and `def index = render json: notes`. The map lost the code
   after them, also a call to a service.
+- After a zoom to the complete picture, a change of the view could stop the page.
+  All older versions have this fault.
 
 What each app has now:
 
