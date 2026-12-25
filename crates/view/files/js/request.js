@@ -95,11 +95,12 @@ function wordNode(word) {
   return svgElement('text', { class: 'line-word', x: word.x, y: word.y }, word.text);
 }
 
-// The line of the request into the way in.
-function requestNode({ path, arrow, word }) {
+// The line of the request into the way in, or one line that several boxes
+// share (33c, D833).
+function requestNode({ path, arrow, arrows = [arrow], word }) {
   return svgElement('g', { class: 'request' }, [
     svgElement('path', { class: 'path', d: path }),
-    svgElement('path', { class: 'head', d: arrowHead(arrow) }),
+    arrows.map((own) => svgElement('path', { class: 'head', d: arrowHead(own) })),
     wordNode(word),
   ]);
 }
@@ -149,15 +150,6 @@ function flowBox(place, part, look) {
       (place.text || '').split('\n').map((line) => element('div', 'fact-line', line)),
     ]),
     svgElement('title', {}, label),
-  ]);
-}
-
-// One line that several boxes share (33c, D833).
-function sharedNode({ path, arrows, word }) {
-  return svgElement('g', { class: 'request' }, [
-    svgElement('path', { class: 'path', d: path }),
-    arrows.map((arrow) => svgElement('path', { class: 'head', d: arrowHead(arrow) })),
-    wordNode(word),
   ]);
 }
 

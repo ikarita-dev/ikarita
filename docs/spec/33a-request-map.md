@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T15:35:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:49:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -124,8 +124,10 @@ for its path of a request (D782).
 | row | a file or a folder that needs no box of its own: a file of the settings, a folder of templates |
 
 - **The names end with `/` for a folder**, with the folder icon of the tree.
-- **The fact line of a station says numbers that help:** `153 URLs, 118 of
-  them under /admins`, `25 files for /admins, 16 files for /`, `27 tables,
+- **The box of the routes has the green mark `153 URLs ›`** (D892): a click
+  opens the list of all routes. A box that opens no such list has no mark.
+- **The fact line of a station says numbers that help:** `118 under /admins`,
+  `25 files for /admins, 16 files for /`, `27 tables,
   26 entities`. Each number comes from the map data.
 - **At most 12 items in one frame**, the stations first. The last row is
   then `+N more`, and a click opens the folder. The folders that call an

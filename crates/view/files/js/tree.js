@@ -94,6 +94,9 @@ function makeTree(aside, world) {
     return item;
   }
 
+  // The first row that is there: the focus, the selected part, the open one.
+  const shownRow = (focus) => [focus, keyOf(state.sel), keyOf(state.open), ''].map(rowOf).find(Boolean);
+
   function render() {
     const focused = tree.contains(document.activeElement);
     const items = [];
@@ -104,8 +107,9 @@ function makeTree(aside, world) {
     walk(nodeOf(''), 0);
     if (nodeOf(OUTSIDE)) walk(nodeOf(OUTSIDE), 0);
     tree.replaceChildren(...items);
-    focusKey = [focusKey, keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key));
-    rowOf(focusKey).tabIndex = 0;
+    const first = shownRow(focusKey);
+    focusKey = first.dataset.key;
+    first.tabIndex = 0;
     if (focused) rowOf(focusKey).focus();
     if (lit !== null) markFromMap(lit, true);
   }
@@ -143,7 +147,7 @@ function makeTree(aside, world) {
     }
     render();
     // The first picture leaves the list at its top.
-    if (moved && (state.sel !== null || state.open !== world.home)) reveal(rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))));
+    if (moved && (state.sel !== null || state.open !== world.home)) reveal(shownRow(null));
   }
 
   function toggle(key) {

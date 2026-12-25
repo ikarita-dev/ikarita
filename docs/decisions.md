@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:47:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:50:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -755,10 +755,15 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D874 | 2026-12-25 | **The reason of a quiet box is never cut** (12d, 33a; it details D759). A folder that is only a folder of the open App says `part of the Go module`, because the name of the App is above the picture. When two reasons have no room, the box says the first one. The title of the box, its card and the list have the complete words. Asked for by the lead; the owner has not confirmed it. |
 | D875 | 2026-12-25 | **"Addresses to check" for Go, in the form of Rust** (33e; it details D835). The files that make the routers of a route, or put one in another one, have its address. A step is approximate when an interface has different methods for it, or when the code takes the function from a list or a map. One sentence names what the list can miss. In the committed map, the page of a Go package has one line for each file directly in its folder. Asked for by the lead; the details are proposals; the owner has not confirmed them. |
 | D880 | 2026-12-25 | **The limit of the style and the script is 200 000 bytes, not 192 000** (12g; it amends D748 and D857, which lets it go up to 256 000 bytes when a feature needs it). Two features came together: follow one address (35a) and the picture of a request for Rust and Go (33c). The page has 199 489 bytes in the mode `local`, 189 461 in the mode `file` and 196 104 in the mode `shared`, with the addresses to check for Rust. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
+| D890 | 2026-12-25 | **Each address on a card follows its way** (35a; it adds to D851): also in `Entry points and pages` of the App, of a controller and of its folder, when the map can follow it. The place in the code stays a link of its own. The owner opened the card of an App and found no way to follow one of its 244 addresses. Proposed by the lead; the owner has not confirmed it. |
+| D891 | 2026-12-25 | **The card of the App has the field `Paste or type a URL` above its addresses** (12e, 33a), the same field as on the card of the routes. Each other list with more than 30 items has it too, because `and N more` hides an address. Proposed by the lead; the owner has not confirmed it. |
+| D892 | 2026-12-25 | **A box that opens the list of all routes has the green mark `155 URLs ›`** (33a), in the form of `4 inside ›`. The number leaves the fact line, which keeps the rest: `118 under /admins`. A box whose click opens no such list has no mark, in each language: the fact `urls` decides both. The lead accepted it from a picture on 2026-12-25; the owner has not confirmed it. |
+| D893 | 2026-12-25 | **The limit of the style and the script is 204 000 bytes, not 200 000** (12g; it amends D880, inside D857). Three features came together in `0.1.0-alpha.30`: the picture of a request for Rust and for Go (33c, 33e), the addresses to check for them, and the way of an address from each card (D890 to D892), which needs about 1 450 bytes. The code that was there two times went out first. The page has 200 969 bytes in the mode `local`, 190 941 in the mode `file` and 197 584 in the mode `shared`. The first picture stays under 300 ms (D339, D712). Decided by the lead inside D857; the owner has not confirmed the number. |
 
 # Notes
 
 - D860–D870, D874 and D875 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
+- D880 and D893 are the limits of the style and the script, where the features come together. D890 to D892 come from a question of the owner on 2026-12-25: "How do I see this flow from here?".
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
 - D858 and D859 come from two faults that the study of the path of a request for Go found (I6), on 2026-12-25.

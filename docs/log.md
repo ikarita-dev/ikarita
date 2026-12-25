@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- A person finds the way of an address from the card of the App (35a, D890, D891), on the branch `feat/find-the-way`, for `0.1.0-alpha.30`; the version is not raised and nothing is published. The owner opened the card of an App with 244 addresses and asked how to see their flow: a row did nothing. Now each address on the card of an App, a controller and its folder follows its way, and the field `Paste or type a URL` is above the addresses of the App. The box of the routes has the green mark `155 URLs ›` (D892).
 - The release `0.1.0-alpha.29` is published (run 51747034206, the tag on 9c49a5e5): the way of one address for CakePHP and Laravel (35a), and the clear picture of the impact (12b, 12c). The owner tried it and did not find the way of an address from the card of the App: `feat/find-the-way` repairs this for `0.1.0-alpha.30`. The words "Outside the folder" and the mark `outside` are ideas in issue 23, with no decision.
 - The first CI run of `0.1.0-alpha.29` stopped in the tests of the share service: the test of the names in a share got a sixth app, and the service takes five shares in a minute from one address (14b). The test now starts a service for each five apps. The product did not change. `cargo xtask ci` does not run these tests: run `cargo test --test share` before each release.
 - The branch `feat/rust-request` holds the content of `0.1.0-alpha.29`; nothing is published. The snapshot is version 15 (D849), and the style and the script have at most 200 000 bytes (D880).
