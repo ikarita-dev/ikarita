@@ -243,7 +243,10 @@ fn a_view_has_the_methods_of_its_controller() {
         ("app/controllers/rooms_controller.rb", &rooms),
         ("app/controllers/desks_controller.rb", &desks),
         ("app/views/rooms/index.html.erb", "<%= state %>\n"),
-        ("app/views/desks/index.html.erb", "<%= render \"state\" %>\n"),
+        (
+            "app/views/desks/index.html.erb",
+            "<%= render \"state\" %>\n",
+        ),
         ("app/views/desks/_state.html.erb", "<%= state %>\n"),
         ("app/services/open.rb", "class Open\nend\n"),
         ("app/services/shut.rb", "class Shut\nend\n"),

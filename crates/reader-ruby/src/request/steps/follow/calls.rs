@@ -99,20 +99,10 @@ impl<'f> Follow<'f> {
     }
 
     /// True for `attribute :user` of `Current`, and for `attr_reader :user`.
-    /// An `attribute` of another model is a value, not an object.
     pub(super) fn has_attribute(&self, path: &str, name: &str) -> bool {
         let line = self.classes.line(path);
         let mut files = line.iter().filter_map(|path| self.classes.get(path));
-        files.any(|class| {
-            class.file.inside.macros.iter().any(|own| {
-                let is_one = match own.name.as_str() {
-                    "attr_reader" | "attr_accessor" => true,
-                    "attribute" => class.role == Role::Current,
-                    _ => false,
-                };
-                is_one && own.args.iter().any(|own| own == name)
-            })
-        })
+        files.any(|class| class.names.attributes.contains(name))
     }
 
     /// The value of an attribute: from what the class sets, else its name.
@@ -215,7 +205,8 @@ impl<'f> Follow<'f> {
             return Some(value);
         }
         for path in self.classes.line(on.path).iter() {
-            let file = self.classes.get(path)?.file;
+            let class = self.classes.get(path)?;
+            let file = class.file;
             if let Some(own) = file.associations.iter().find(|own| own.name == name) {
                 if own.unknown {
                     return None;
@@ -236,23 +227,13 @@ impl<'f> Follow<'f> {
                     is_new: None,
                 });
             }
-            for own in file
-                .inside
-                .macros
-                .iter()
-                .filter(|own| own.name == "delegate")
-            {
-                let to = own.option("to").and_then(<[String]>::first);
-                if let Some(to) = to.filter(|to| *to != name)
-                    && own.args.iter().any(|own| own == name)
-                {
-                    let this = Value {
-                        form: Form::One,
-                        ..on
-                    };
-                    let next = self.apply(this, &Link::named(to), out).1?;
-                    return self.apply(next, &Link::named(name), out).1;
-                }
+            if let Some(to) = class.names.delegates.get(name) {
+                let this = Value {
+                    form: Form::One,
+                    ..on
+                };
+                let next = self.apply(this, &Link::named(to), out).1?;
+                return self.apply(next, &Link::named(name), out).1;
             }
         }
         None

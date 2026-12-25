@@ -108,7 +108,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::change_json`](ikarita/change_json.md) · The JSON form of the change data (07c, "The data of the change"): the names of the JSON keys of 07c, in the form of the map data (02c). · uses 3, used by 1
 - [module `ikarita::comment_reader`](ikarita/comment_reader.md) · The comments of the files of a tree for the hash of the code (29a, D595): asks the reader of each language, in its parse child when the tool has one (03e), as for the parse of the map. · uses 5, used by 2
-- [module `ikarita::defects`](ikarita/defects.md) · A panic is a defect of the tool (07a, 10d): the person gets the error `internal` with the place in the code, and never a stop with no message. · uses 2, used by 3
+- [module `ikarita::defects`](ikarita/defects.md) · Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message. · uses 2, used by 3
 - [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 14
 - [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 7, used by 17
 - [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language. · uses 4, used by 3

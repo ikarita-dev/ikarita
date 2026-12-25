@@ -4,10 +4,14 @@
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use super::{Context, named};
+use super::Context;
 use crate::index::Index;
 use crate::parse::{Macro, Member, RbFile};
 use crate::paths::{at_or_below, in_folder};
+
+mod said;
+
+use said::Names;
 
 /// What a class is for Rails.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -31,6 +35,7 @@ pub(super) struct Class<'f> {
     /// True for `class Engine < Rails::Engine`: its body runs one time, when
     /// the app starts, and not for a request.
     pub starts_app: bool,
+    pub names: Names<'f>,
 }
 
 /// True for the class of Rails that starts an app, an engine or a gem.
@@ -139,6 +144,7 @@ impl<'f> Classes<'f> {
                         bases,
                         of_gem,
                         starts_app,
+                        names: Names::of(file, role),
                     },
                 );
             }
@@ -223,8 +229,8 @@ impl<'f> Classes<'f> {
     /// The method of a class, with the file that has it.
     pub(super) fn method(&self, path: &str, name: &str) -> Option<(&'f str, &'f Member)> {
         self.line(path).iter().find_map(|path| {
-            let file = self.all.get(path)?.file;
-            Some((*path, named(&file.inside.members, name)?))
+            let member = self.all.get(path)?.names.members.get(name)?;
+            Some((*path, *member))
         })
     }
 

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::defects"
-description: "A panic is a defect of the tool (07a, 10d): the person gets the error `internal` with the place in the code, and never a stop with no message."
+description: "Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`src/defects.rs`](../../../../src/defects.rs)
 
 ## What it does
+
+The description file:
+
+> Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 916fe2c.
+
+The doc comment:
 
 > A panic is a defect of the tool (07a, 10d): the person gets the error
 > `internal` with the place in the code, and never a stop with no message.

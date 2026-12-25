@@ -74,6 +74,8 @@ pub(super) struct Follow<'f> {
     known: RefCell<HashMap<(&'f str, &'f str), Option<Value<'f>>>>,
     held: RefCell<HashMap<(String, String), Option<Value<'f>>>>,
     open: RefCell<HashSet<(usize, String)>>,
+    /// The model that each name suggests.
+    suggested: RefCell<HashMap<String, Option<Value<'f>>>>,
     depth: Cell<usize>,
     /// The controllers that can show each view.
     shown_by: HashMap<&'f str, Vec<&'f str>>,
@@ -122,6 +124,7 @@ impl<'f> Follow<'f> {
             known: RefCell::default(),
             held: RefCell::default(),
             open: RefCell::default(),
+            suggested: RefCell::default(),
             depth: Cell::new(0),
             shown_by,
         }

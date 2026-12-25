@@ -1,5 +1,12 @@
 # The descriptions of the parts of ikarita. Write them with: ikarita describe
 
+["module:ikarita::defects"]
+text = "Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T04:47:10+09:00
+commit = "916fe2c0ca016c7273943c98bcb331a2ec5e7711"
+code = "sha256:985623e862a3995f"
+
 ["module:ikarita::description_file::renew"]
 text = "Keeps a description current when only the version of ikarita changed. A newer version can find more in a part, so the part gets another hash with no change of its code. This module gives such an entry its new hash, with the page and the code of HEAD as the proof (29a, D760)."
 by = "claude-code/claude-opus-5-6"

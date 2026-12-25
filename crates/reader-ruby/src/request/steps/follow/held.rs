@@ -168,6 +168,15 @@ impl<'f> Follow<'f> {
     pub(super) fn by_name(&self, name: &str) -> Option<Value<'f>> {
         let name = name.trim_start_matches('@');
         let name = name.strip_prefix("current_").unwrap_or(name);
+        if let Some(known) = self.suggested.borrow().get(name) {
+            return *known;
+        }
+        let value = self.suggested_by(name);
+        self.suggested.borrow_mut().insert(name.to_owned(), value);
+        value
+    }
+
+    fn suggested_by(&self, name: &str) -> Option<Value<'f>> {
         let rules = &self.context.rules[self.at];
         let one = rules.singular(name);
         let path = self.classes.exact(&rules.camel(&one))?;
