@@ -174,6 +174,13 @@ fn tables_made(all: &[ReaderFacts]) -> Vec<TableMade> {
             places: Vec::new(),
             ..own.clone()
         });
+        if made.columns != own.columns {
+            // The code does not say which one runs.
+            made.columns = made.columns.take().or_else(|| own.columns.clone());
+            if let Some(columns) = &mut made.columns {
+                columns.is_open = true;
+            }
+        }
         for place in &own.places {
             if !made.places.contains(place) {
                 made.places.push(place.clone());

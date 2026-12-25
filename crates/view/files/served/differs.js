@@ -12,6 +12,7 @@ const USE_WORDS = {
 const SAME_WAY = 'It uses the same tables, services and pages. A rule in this code can be different.';
 // The rows that show before `+n more`.
 const FIRST = 4;
+const COLUMNS = 12;
 // The arrow keys can pass many changes: only the one that stays is asked.
 const PAUSE = 150;
 
@@ -51,6 +52,21 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   }
   const addressRows = (items) => firstRows([...items].sort(byPath).map((item) => addressRow(item.label, numberOf(item))), FIRST, 'more address', 'more addresses');
 
+  // The columns of now, and the query with them. The map never asks a
+  // database: the person puts the query in their own program.
+  function columnRows({ list, open, query }) {
+    const note = open && element('p', 'none-here', list.length > 0 ? 'The list of columns can be incomplete.' : 'The map cannot read the columns of this table.');
+    const copy = query && actionButton('table-copy', 'Copy query', () => {
+      const written = navigator.clipboard ? navigator.clipboard.writeText(query) : Promise.reject();
+      written.then(() => {
+        copy.textContent = 'Copied';
+        setTimeout(() => { copy.textContent = 'Copy query'; }, 2000);
+      }, () => copy.replaceWith(element('pre', 'table-query', query)));
+    }, { title: query });
+    const rows = list.map(({ name, type }) => element('div', 'table-column', [element('b', null, breakable(name, /(?<=_)/)), element('span', null, type)]));
+    return element('div', 'table-columns', [element('h4', 'table-title', ['Columns', list.length > 0 && element('span', 'count-chip', list.length), copy]), firstRows(rows, COLUMNS, 'more column', 'more columns'), note]);
+  }
+
   // The card of a table: under the line with its name, one at a time.
   function tableCard(name) {
     const users = { reads: [], writes: [] };
@@ -63,12 +79,13 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     }
     const list = (title, rows) => element('div', 'table-users', [element('h4', 'table-title', [title, element('span', 'count-chip', rows.length)]), rows.length > 0 ? firstRows(rows, FIRST, 'more address', 'more addresses') : element('p', 'none-here', 'The map found none.')]);
     const link = (place) => element('span', 'way-place', actionButton('place link', breakable(`${place.path}:${place.line}`), () => world.read(place.path, place.line)));
-    const { places = [], words, was } = made.get(name) || {};
+    const { places = [], words, was, columns } = made.get(name) || {};
     return element('div', 'table-card', [
       element('b', 'table-name', breakable(name, /(?<=_)/)),
       places.length === 0 ? element('p', 'none-here', 'The map does not know where this table is made.')
         : element('p', 'table-made', [`Made in${places.length > 1 ? ' one of' : ''} `, places.map((place, at) => [at > 0 && ', ', link(place)]), was && `, with the name ${was}`]),
       words && element('div', 'table-words', [element('p', null, words.text), element('p', 'why-source', words.inDatabase ? ['From the comment in the database, ', link(words.place)] : 'From the comment above it')]),
+      columns && columnRows(columns),
       list('Addresses that write it', users.writes), list('Addresses that read it', users.reads),
     ]);
   }

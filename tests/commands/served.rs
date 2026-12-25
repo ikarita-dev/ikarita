@@ -220,6 +220,7 @@ fn the_differences_and_the_tables_are_in_no_page_and_in_no_file() {
         for own in [
             "must read",
             "inDatabase",
+            "LIMIT 20",
             "tables_made",
             "tablesMade",
             "sameWay",

@@ -1,3 +1,5 @@
+mod columns;
+
 use super::*;
 use crate::{Place, TableMade};
 

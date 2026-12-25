@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 36b — what an address does now that it did not do before"
-description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it and the words of its author. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
+description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it, the words of its author, its columns and a query to copy. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
 tags: [ikarita, spec, page, local-server, request]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:56:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:28:57+09:00" }
 ---
 
 The view Change says where an agent changed the code and why
@@ -69,7 +69,11 @@ an address. It opens a card under the line:
 3. The words of the author: a comment directly above the statement, or
    `COMMENT ON TABLE`, with the source. ikarita writes no words. One word, a
    line of a tool (`+goose Up`) and code in a comment do not show.
-4. The addresses that write it, then the ones that read it, in the code of now.
+4. **(D969)** `Columns`: each column with its type, as the code writes it. The
+   first 12 show, the others open with a click. The button `Copy query` copies a
+   `SELECT` with these columns and `LIMIT 20`. The person puts it into their own
+   database program. When the browser does not copy, the card shows the query.
+5. The addresses that write it, then the ones that read it, in the code of now.
 
 The place is the last statement that makes the table that exists now. A table
 that the migrations drop and make again has the place of the later one. When two
@@ -77,6 +81,24 @@ statements can be the one that runs, for example a dump and a migration, the car
 shows both. With no place: `The map does not know where this table is made.`
 Migrations of tests, fixtures and examples, and the part that undoes a
 migration, do not count.
+
+**(D969) The columns are the ones of now**: `CREATE TABLE`, then each
+`ALTER TABLE` in the order of the migrations (add, drop, rename, another type).
+The card says `The list of columns can be incomplete.` when the map does not know
+the result:
+
+- a statement that it cannot read, or that names a column which it does not know;
+- a statement in the code of a `DO` block that changes a column: a condition
+  decides if it runs. This is also so for SQL in a text (`EXECUTE`);
+- two statements that make the table with other columns, for example a table with
+  the same name in two schemas, or migrations for two kinds of database;
+- columns that come from another table (`LIKE`, `INHERITS`, `AS SELECT`).
+
+ikarita never connects to a database. It asks for no password and shows no data.
+
+**Measured on 2026-12-26** against PostgreSQL 18, which ran the same migrations
+of four Rust apps: of 180 tables, 177 lists were the same as in the database, 3
+said that they can be incomplete, and none was wrong. Each copied query ran.
 
 # What each language gives
 
@@ -88,10 +110,15 @@ The comparison and the page know no language. They need the way of an address
 | what is different for an address | yes | yes | yes | no part in the card: the map does not have the way of an address |
 | the place of a table | `CREATE TABLE` in `.sql` files and in the texts of the code | `Schema::create`, SQL in a migration, `.sql` files | `$this->table(…)->create()` of Phinx, SQL in a migration, `.sql` files | no |
 | the words of its author | a comment above, `COMMENT ON TABLE` | also `$table->comment(…)` | also the option `comment` | no |
+| the columns of a table | yes, from the SQL | not yet | not yet | no |
 
 The tables that Diesel, SeaORM or an entity of Doctrine declares with no SQL and
 no migration have no place. In a PHP migration, a name that is not a fixed text
-has none, and `save()` gives none: it can also change a table that exists.
+has none, and `save()` gives none: it can also change a table that exists. The
+columns come from SQL only: PostgreSQL, MySQL and SQLite. A PHP app has no
+`Columns` in the card yet, because the builder of its framework can change them.
+Nothing looks for a change that a person makes in the database by hand. SQL
+Server has no `LIMIT`: the person must change the query.
 
 # How the map compares
 
@@ -123,7 +150,7 @@ A quiet machine has no measured number yet.
 # What never leaves the computer
 
 **(D966)** Only the local server gives the differences (`GET /differs/<commit>`)
-and the places of the tables (`GET /tables`), with the key of the page
+and the places and the columns of the tables (`GET /tables`), with the key of the page
 ([23b](/spec/23b-local-server.md)). No snapshot, no shared map and no page of
 `open --out` has them, and none has the files `/differs.js` and `/differs.css`.
 The words of an author go in as text, never as HTML.
@@ -134,7 +161,7 @@ The words of an author go in as text, never as HTML.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/differs.js` and `/differs.css` | 16 599 | 18 000 |
+| `/differs.js` and `/differs.css` | 18 308 | 19 000 (D969) |
 | `/why.js` and `/why.css` | 20 173 | 21 000 |
 | the style and the script of the local page | 215 252 | 216 000 (D941) |
 
@@ -153,7 +180,8 @@ The words of an author go in as text, never as HTML.
 
 - **Rust**: `crates/core/src/differs/tests.rs` (new, no longer, a function that
   moved, a changed rule, a parameter with another name), `crates/model/src/sql/`
-  (the place after a drop, a rename and two places; the words),
+  (the place after a drop, a rename and two places; the words; the columns after
+  each kind of statement, and each cause of an open list),
   `crates/reader-rust` and `crates/reader-php` (the migrations of each
   framework), `src/serve/tests.rs` (the key, a commit that is not there),
   `tests/commands/served.rs` (nothing in the served page, in `open --out`, in
@@ -161,12 +189,12 @@ The words of an author go in as text, never as HTML.
   `tests/share/share_tables.rs` (nothing in a share).
 - **The browser** (`differs.spec.js`; Chromium, Firefox and WebKit): each list,
   the card before the answer, a change that the reader passes, the signs on the
-  picture, the position, the card of a table, a hostile comment and work that is
+  picture, the position, the card of a table, its columns and the copied query, a hostile comment and work that is
   not committed. `why-check.spec.js`: Rails and Next.js have no such part.
 
 # Out of scope
 
-- The columns of a table and a query to copy: the next step of I12.
+- The columns of the tables of PHP apps: the next step of I14.
 - A connection to a database: ikarita never makes one.
 
 # Related

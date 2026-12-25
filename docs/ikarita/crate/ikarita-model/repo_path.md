@@ -36,7 +36,7 @@ None.
 - [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 3 relations of parts inside · [`crates/reader-rust/src/packages.rs:7`](../../../../crates/reader-rust/src/packages.rs#L7)
 - [module `ikarita-model::folder_call`](folder_call.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/folder_call.rs:12`](../../../../crates/model/src/folder_call.rs#L12)
 - [module `ikarita-model::page_files`](page_files.md) · approximate · `use` line · [`crates/model/src/page_files.rs:7`](../../../../crates/model/src/page_files.rs#L7)
-- [module `ikarita-model::sql`](sql.md) · approximate · 1 relation of a part inside · [`crates/model/src/sql/schema.rs:9`](../../../../crates/model/src/sql/schema.rs#L9)
+- [module `ikarita-model::sql`](sql.md) · approximate · 1 relation of a part inside · [`crates/model/src/sql/schema.rs:11`](../../../../crates/model/src/sql/schema.rs#L11)
 
 ## Neighbours
 

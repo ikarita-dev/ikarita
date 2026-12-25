@@ -162,6 +162,18 @@ test('the name of a table shows where it is made, the words of its author, and w
     await expect(table.locator('.table-made')).toHaveText('Made in migrations/0001_books.sql:6');
     await expect(table.locator('.table-words')).toContainText('What a member must read. <img');
     await expect(table.locator('.table-words')).toContainText('From the comment above it');
+    // The columns of the migrations, and a query that the person pastes.
+    await expect(table.locator('.table-column').first()).toHaveText('member_idbigint');
+    await expect(table.locator('.table-columns .none-here')).toHaveCount(0);
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.__copied = text; } } }));
+    await table.getByRole('button', { name: 'Copy query' }).click();
+    await expect(table.locator('.table-copy')).toHaveText('Copied');
+    expect(await page.evaluate(() => window.__copied)).toBe('SELECT member_id, body\nFROM notices\nLIMIT 20;');
+    await expect(table.locator('.table-copy')).toHaveText('Copy query', { timeout: 4000 });
+    // A browser that does not copy shows the query.
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }));
+    await table.locator('.table-copy').click();
+    await expect(table.locator('.table-query')).toContainText('FROM notices');
     await expect(table.locator('.table-users').nth(0)).toContainText('POST /members/{id}/remind');
     await expect(table.locator('.table-users').nth(1)).toContainText('The map found none.');
     await expect(name).toHaveAttribute('aria-expanded', 'true');

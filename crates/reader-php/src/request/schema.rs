@@ -39,7 +39,13 @@ pub(crate) fn tables_made(repo: &[String], files: &PhpFiles) -> Vec<TableMade> {
             migration(&mut schema, path, &text);
         }
     }
-    schema.all_made()
+    let mut all = schema.all_made();
+    for own in &mut all {
+        // The builder of a framework can change the columns, and this reader
+        // does not read them yet: a list of the SQL only could be wrong.
+        own.columns = None;
+    }
+    all
 }
 
 /// True for a PHP file in a folder of migrations, and not of the tests.

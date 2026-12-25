@@ -63,6 +63,39 @@ pub struct TableMade {
     /// name of now.
     pub was: Option<String>,
     pub words: Option<TableWords>,
+    /// None when the reader does not read them: code of a framework makes
+    /// the table.
+    pub columns: Option<TableColumns>,
+}
+
+/// The columns that a table has now, after each migration (36b).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TableColumns {
+    /// The table as the code writes it, with its schema and its quotes.
+    pub table: String,
+    pub list: Vec<TableColumn>,
+    /// True when a statement cannot be read: the list can be incomplete.
+    pub is_open: bool,
+}
+
+/// One column.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TableColumn {
+    pub name: String,
+    /// The name with its quotes, as the code writes it.
+    pub written: String,
+    /// The type, empty when the code writes none.
+    pub kind: String,
+}
+
+impl TableColumns {
+    /// The query that a person copies. None when no column is known.
+    #[must_use]
+    pub fn query(&self) -> Option<String> {
+        let names: Vec<&str> = self.list.iter().map(|own| own.written.as_str()).collect();
+        let (names, table) = (names.join(", "), &self.table);
+        (!names.is_empty()).then(|| format!("SELECT {names}\nFROM {table}\nLIMIT 20;"))
+    }
 }
 
 /// What the author wrote about a table.

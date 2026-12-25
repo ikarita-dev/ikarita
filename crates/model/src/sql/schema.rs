@@ -3,11 +3,13 @@
 
 use std::collections::BTreeMap;
 
+use super::columns::{Statement, renamed};
+use super::in_text::{Changed, changed_by_text};
 use super::made::{Making, Own, comment_above, quoted};
-use super::words::placed;
+use super::words::{Word, placed};
 use super::{name, skip, starts as starts_with};
 use crate::repo_path::folders_below;
-use crate::{HOLE, Place};
+use crate::{HOLE, Place, TableColumns};
 
 /// The tables of a repository: each name in small letters, with the name
 /// as the code writes it.
@@ -105,25 +107,40 @@ impl Schema {
     /// The same, with the place of a line of the text, from 0, that names a
     /// table.
     pub fn read_at(&mut self, text: &str, place: &dyn Fn(u32, &str) -> Option<Place>) {
-        let (words, starts) = placed(text);
+        let (words, places) = placed(text);
         let place = |at: usize, name: &str| {
-            let before = text.get(..starts[at])?.matches('\n').count();
+            let before = text.get(..places[at].start)?.matches('\n').count();
             place(u32::try_from(before).ok()?, name)
         };
+        // `DO $$ … $$`: the code in it runs only when its condition is true.
+        let mut is_in_code = false;
         let mut at = 0;
         while at < words.len() {
             let rest = &words[at..];
             let here = at;
             at += 1;
+            if rest[0] == Word::Value {
+                let own = &text[places[here].clone()];
+                is_in_code ^= own.len() > 1 && own.starts_with('$') && own.ends_with('$');
+                self.open_when_code_writes_sql(own);
+                continue;
+            }
+            let statement = Statement::first(text, rest, &places[here..]);
             let start = if starts_with(rest, &["create"]) {
                 1
             } else if starts_with(rest, &["drop", "table"]) {
-                self.remove(name(rest, skip(rest, 2, &["if", "exists"])));
+                let mut own = skip(rest, 2, &["if", "exists"]);
+                self.remove(name(rest, own));
+                // `DROP TABLE a, b`.
+                while rest.get(own + 1) == Some(&Word::Sign(',')) {
+                    own += 2;
+                    self.remove(name(rest, own));
+                }
                 continue;
             } else if starts_with(rest, &["comment", "on", "table"]) {
                 let is_text = rest.get(4).is_some_and(|word| word.is("is"));
                 if let Some(table) = name(rest, 3).filter(|_| is_text) {
-                    let own = starts.get(here + 5).and_then(|at| quoted(text, *at));
+                    let own = places.get(here + 5).and_then(|at| quoted(text, at.start));
                     let own = own.and_then(|own| Some((own, place(here, table)?)));
                     if let Some(table) = self.tables.get_mut(&table.to_ascii_lowercase()) {
                         table.comment = own;
@@ -135,8 +152,20 @@ impl Schema {
                 let to = rest.get(own + 1..).unwrap_or_default();
                 if starts_with(to, &["rename", "to"]) {
                     // The statement that made it stays.
-                    let table = self.remove(name(rest, own)).unwrap_or_default();
-                    self.add(name(to, 2), table.makings, table.comment);
+                    let mut table = self.remove(name(rest, own)).unwrap_or_default();
+                    if let (Some(columns), Some(to)) =
+                        (&mut table.columns, statement.written(own + 3))
+                    {
+                        columns.table = renamed(&columns.table, to);
+                    }
+                    self.add(name(to, 2), table.makings, table.comment, table.columns);
+                } else if let Some(columns) = name(rest, own)
+                    .and_then(|name| self.tables.get_mut(&name.to_ascii_lowercase()))
+                    .and_then(|own| own.columns.as_mut())
+                {
+                    let before = columns.list.clone();
+                    statement.from(own + 1).change(columns);
+                    columns.is_open |= is_in_code && columns.list != before;
                 }
                 continue;
             } else {
@@ -148,15 +177,20 @@ impl Schema {
                 &["unlogged", "virtual", "foreign", "or", "replace"],
             );
             if starts_with(rest.get(kind..).unwrap_or_default(), &["table"]) {
-                let table = name(rest, skip(rest, kind + 1, &["if", "not", "exists"]));
+                let start = skip(rest, kind + 1, &["if", "not", "exists"]);
+                let table = name(rest, start);
                 let making = table.and_then(|name| {
                     Some(Making {
                         name: name.to_owned(),
                         place: place(here, name)?,
-                        above: comment_above(text, starts[here]),
+                        above: comment_above(text, places[here].start),
                     })
                 });
-                self.add(table, making.into_iter().collect(), None);
+                let mut columns = statement.from(start).made();
+                if let Some(columns) = &mut columns {
+                    columns.is_open |= is_in_code;
+                }
+                self.add(table, making.into_iter().collect(), None, columns);
             }
         }
     }
@@ -168,6 +202,7 @@ impl Schema {
         name: Option<&str>,
         makings: Vec<Making>,
         comment: Option<(String, Place)>,
+        columns: Option<TableColumns>,
     ) {
         if let Some(name) = name {
             let own = self.tables.entry(name.to_ascii_lowercase()).or_default();
@@ -178,12 +213,33 @@ impl Schema {
                 }
             }
             own.comment = comment.or(own.comment.take());
+            match (&mut own.columns, columns) {
+                // The code does not say which one runs.
+                (Some(own), Some(other)) => own.is_open |= other.is_open || own.list != other.list,
+                (own, other) => *own = own.take().or(other),
+            }
+        }
+    }
+
+    /// `EXECUTE 'ALTER TABLE …'`: the code does not say if it runs.
+    fn open_when_code_writes_sql(&mut self, value: &str) {
+        let Some(changed) = changed_by_text(value) else {
+            return;
+        };
+        for (name, own) in &mut self.tables {
+            let is_it = match &changed {
+                Changed::One(own) => own == name,
+                Changed::Each => true,
+            };
+            if let Some(columns) = own.columns.as_mut().filter(|_| is_it) {
+                columns.is_open = true;
+            }
         }
     }
 
     /// Adds a table that the code makes with no SQL text.
     pub fn insert(&mut self, name: &str) {
-        self.add(Some(name), Vec::new(), None);
+        self.add(Some(name), Vec::new(), None, None);
     }
 
     /// The text with a space between a known table and a part that is not

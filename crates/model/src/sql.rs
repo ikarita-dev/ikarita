@@ -4,6 +4,8 @@
 
 use crate::{HOLE, TableAccess};
 
+mod columns;
+mod in_text;
 mod made;
 pub use made::comment_above;
 mod schema;

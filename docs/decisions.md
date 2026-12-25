@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:56:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:28:57+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -825,10 +825,11 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D966 | 2026-12-26 | **The differences and the places of the tables never leave the computer** (36b; as D935): they are in no snapshot, no shared map and no page of `open --out`. Decided by the lead on 2026-12-26; the owner has not confirmed it. |
 | D967 | 2026-12-26 | **`/differs.js` and `/differs.css` have at most 18 000 bytes, and `/why.js` and `/why.css` 21 000, not 20 000** (36b, 12g; it amends D937). The list of the changes got the open folders of Next.js (D942) and the hooks for the differences: it has 20 173 bytes. The limit of the page stays at 216 000 bytes (D941): it has 215 252 in the mode `local`, 173 more than before, because the new part is in files that only the local server sends. Proposed by the agent that built it; the owner has not confirmed it. |
 | D968 | 2026-12-26 | **The differences of the work that is not committed are the ones of the start of the page, and the card says the time** (36b). The server reads the code of the working folder one time, directly after the map of now. Before, it read the files at the click, with the lines of the older map: when an agent worked while the page was open, a function could look changed that was not. Found by the lead on 2026-12-26; the owner has not confirmed it. |
+| D969 | 2026-12-26 | **The card of a table has its columns of now, with their types, and a button that copies a `SELECT` with them** (36b, I14). They come from the SQL of the migrations, for Rust first. When a statement cannot be read, the card says that the list can be incomplete. ikarita never connects to a database, asks for no password and shows no data. Only the local server gives the columns (D966). `/differs.js` and `/differs.css` have at most 19 000 bytes, not 18 000 (D967): 18 308 with the columns. The owner asked for the columns to query them; the lead decided the form on 2026-12-26. |
 
 # Notes
 
-- D960–D968 come from the build of I12 (what an address does now, 36b) on 2026-12-26. The owner accepted the form; the details are proposals.
+- D960–D969 come from the build of I12 and I14 (what an address does now, and the columns of a table, 36b) on 2026-12-26. The owner accepted the form; the details are proposals.
 - D930–D939 come from the build of I10 (where and why, 36a) on 2026-12-25 and 2026-12-26. The owner accepted the form of the picture; the details are proposals.
 - D860–D870, D874 and D875 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
 - D880 and D893 are the limits of the style and the script, where the features come together. D890 to D892 come from a question of the owner on 2026-12-25: "How do I see this flow from here?".
