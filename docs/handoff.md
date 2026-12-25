@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:51:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:26:23+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -53,7 +53,8 @@ and the newest entries of the [log](/log.md).
 - **`0.1.0-alpha.31`** (prepared, not published): the path of a request for Rails
   ([33f](/spec/33f-request-map-rails.md)); the names of the tables and the words of
   the services for CakePHP and Laravel (D894); the line of the file that chooses a
-  database (D896); two forms of new Ruby (D895). Map data format 9, snapshot 16.
+  database (D896); two forms of new Ruby (D895); the page of the local server
+  comes sooner (29c). Map data format 9, snapshot 16.
   No new crate. The owner has not confirmed the decisions of the lead, but D888.
 - **`0.1.0-alpha.30`** (final): the path of a request and the
   addresses to check for Rust with Axum ([33c](/spec/33c-request-map-rust.md)) and

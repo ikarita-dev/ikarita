@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:43:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:26:23+09:00" }
 ---
 
 ## Question
@@ -896,6 +896,10 @@ data keeps format 9 and the snapshot has version 16 (D897):
     settings file too. The other 16 are Ruby apps, or have one.
   - No text of a description is lost. A Rails app gets new pages for its routes,
     its settings and its views.
+- **The page of the local server.** Two release builds of this branch, before and
+  after the repair (29c), sent the same map in turn, 11 loads each (macOS arm64).
+  The first picture of ikarita itself takes 190 ms and not 517 ms, and the one of
+  `ruby-rails-workshop` 75 ms and not 178 ms.
 
 The release `0.1.0-alpha.30` is prepared on `release/0.1.0-alpha.30`, on
 2026-12-25; nothing is published. It has the path of a request and the addresses

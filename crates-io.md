@@ -38,6 +38,8 @@ the map names the tables of your models.
 - **What the app does with a service, for CakePHP and Laravel too.**
 - **The card of a database names the line that chooses it,** for example
   `config/database.yml:2`.
+- **The page of `ikarita open` opens sooner.** For the repository of ikarita, the
+  first picture shows after 0.2 seconds, not after 0.5.
 
 Fixed:
 
