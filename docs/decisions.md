@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:08:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:20:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -759,11 +759,16 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D918 | 2026-12-25 | **The code that calls a server action has a relation to its file** (33g): exact for a file of the browser and for a form, approximate for a component that gets the function from a page. Proposed by the lead; the owner has not confirmed it. |
 | D919 | 2026-12-25 | **The `matcher` says which folders the code before the routes runs for** (33g). The relation goes to the largest folders whose addresses all match. With an unknown pattern it goes to the folder of the addresses. Proposed by the lead; the owner has not confirmed it. |
 | D920 | 2026-12-25 | **The general entry of D782 names Next.js too, and a Next.js app has an entry of its own** (33g) for the calls that the map cannot follow. Proposed by the lead; the owner has not confirmed it. |
+| D921 | 2026-12-25 | **The addresses to check are there for a Next.js app: its pages, and each method of its other addresses** (33g; it extends D786 and D792). The reader follows each name that the code takes, not each file that it imports: with files, one `index.ts` of a large app would join almost each address with each file. In the snapshot, the numbers of the pages come after the ones of the entry points. Asked for by the lead; the details are proposals; the owner has not confirmed them. |
+| D922 | 2026-12-25 | **A layout counts for each page below it, and the code before the routes for each address of its `matcher`** (33g). `error` and `not-found` are approximate: they show only sometimes. Proposed by the lead; the owner has not confirmed it. |
+| D923 | 2026-12-25 | **Where the folder is the address, the card has one row for each address, and a long list says a complete folder one time** (33g; it details D792). `/websites/… · 26 routes` tells a person more than 16 rows and `+46 more`. In the picture, a row keeps its own address under a mark, and it has no number of routes: the address says more. Proposed by the lead; the owner has not confirmed it. |
+| D924 | 2026-12-25 | **A changed folder is no changed file.** The place of a folder of JavaScript is its first file, so the view Change named the addresses of a file that did not change. Now only the files that changed count. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
 - D850–D857 come from the build of I4 (follow one address, 35a) on 2026-12-25. The owner confirmed D854 and decided D857; the lead proposed the others, and the owner has not confirmed them.
 - D840–D843 come from the build of I8 (a readable picture of the impact) on 2026-12-25. The lead proposed them; the owner has not confirmed them.
+- D921 to D924 come from the addresses to check for Next.js (I1 and I9, 33g) on 2026-12-25. The lead asked for the feature; the owner has not confirmed the details.
 - D910 to D920 come from the path of a request for Next.js (I9, 33g) on 2026-12-25. The owner accepted the form of the picture; the lead proposed the others.
 - D880 and the numbers after it come from the path of a request for Rails (I9, 33f) on 2026-12-25; D880 is the size of the page after the join of I4 and I6. The owner confirmed D888; the lead proposed the others.
 - D858 and D859 come from two faults that the study of the path of a request for Go found (I6), on 2026-12-25.

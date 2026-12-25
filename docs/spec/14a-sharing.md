@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:20:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -85,7 +85,7 @@ snapshot; a new run makes a new one.
 
 **From the path of a request** the snapshot is version 12: its `now` is map data of format 9, and the places have the optional keys of the frames, the rows, the words and the quiet boxes ([08a](/spec/08a-places-rows.md), "The output"; D770).
 
-**From the addresses to check** the snapshot is version 13: the key `reach` after `now` has one row for each file that a route reaches, `[path, [exact, approximate]]`, sorted by path (D786). Each of the two lists has the first and the last number of each run of routes: `[0, 3, 7, 7]` is 0, 1, 2, 3 and 7. The number of a route is its place in the list of the entry points `rest` of `now.parts`, in their order. The key is not there when the map follows no request. The key `notFollowed` after it has one row for each App with such a way, `[App, end of the paths, sentence]` (D793). A level whose first picture hides something that changed has the key `changed`, `{ places, data }`: the picture of the view Change (D794). The other views never read it.
+**From the addresses to check** the snapshot is version 13: the key `reach` after `now` has one row for each file that a route reaches, `[path, [exact, approximate]]`, sorted by path (D786). A route is an entry point `rest`; the pages of the parts follow with the next numbers (D921). Each of the two lists has the first and the last number of each run of routes: `[0, 3, 7, 7]` is 0, 1, 2, 3 and 7. The number of a route is its place in the list of the entry points `rest` of `now.parts`, in their order. The key is not there when the map follows no request. The key `notFollowed` after it has one row for each App with such a way, `[App, end of the paths, sentence]` (D793). A level whose first picture hides something that changed has the key `changed`, `{ places, data }`: the picture of the view Change (D794). The other views never read it.
 
 **From one address** the snapshot is version 14: the key `ways` after `reach` has the way of each address, one row for each file ([35a](/spec/35a-follow-one-address.md), "The data"; D850). It is not there when the map follows no request. A box of the places has the key `changeOnly` only when it is true: this gives the page of `example-fleet` the room for the frames of D839.
 

@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 33g — the path of a request in a Next.js app"
-description: "The first picture of a Next.js app: the folder that is its own addresses, the code that runs before it, the folders that it asks, the pieces of its pages and the way back from the browser; the facts of the JavaScript reader behind it, which apps it covers, what the map does not follow, the example js-next-workshop and the comparison with three public apps."
+description: "The first picture of a Next.js app: the folder that is its own addresses, the code that runs before it, the folders that it asks, the pieces of its pages and the way back from the browser; the facts of the JavaScript reader behind it, which apps it covers, what the map does not follow, the addresses to check after a change, the example js-next-workshop and the comparison with three public apps."
 tags: [ikarita, spec, reader, javascript, nextjs, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:08:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:20:00+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -162,13 +162,53 @@ on a server.
   object or a function. The map says it: `calls to a route of a Next.js app with
   a variable in place of a fixed word, or with an address from a property, an object or a
   function` (D920).
-- The layouts around a page: a change of `layout.tsx` changes each page below
-  it, and the picture does not say so.
+- The layouts around a page: the picture does not show them. The addresses to
+  check do.
 - A server action inside a component (`"use server"` in a function): it is in
   the same file, so no relation shows it.
 - A route in a hidden folder (`.well-known/`), and a page that shows over another one
   (`@modal/(.)photo`): its address is already there.
-- The addresses to check after a change, and the way of one address (I1, I4).
+- The way of one address (I4).
+
+# The addresses to check
+
+The section of [33a](/spec/33a-request-map.md) is on the card in the views Impact
+and Change, and on the pages of the committed map (D921). A page is an address
+too, with no method: `/repairs/[id]`.
+
+**A request uses:**
+
+1. The code that answers: the page, or the function of the method (`GET`) in a
+   `route.ts`. One file with `GET` and `POST` has two different ways.
+2. **Each name that this code takes from another file,** and what this name uses. A
+   file `index.ts` that only passes names on does not join the files behind it. A
+   function that the code does not take is not on the way. A type is nothing: it
+   is gone when the app runs.
+3. For a page, the `layout`, `template` and `loading` of its folder and of each
+   folder above it, or `_app` and `_document` (D922). `error` and `not-found` show only
+   sometimes: approximate.
+4. The code before the routes, when its `matcher` names the address. With a pattern
+   that the reader does not know: approximate.
+5. **A server action:** a page uses it when the page, or a piece of it, takes its name.
+6. **A call of an address** from the browser: the page uses the code of this
+   address too. The step is exact when the call is exact (D917), and goes to the method
+   that the call names (`axios.post`). With only one method in the file, it is this one. When
+   the code does not say the method, each one is approximate.
+
+A name of a whole module (`import * as db`) leads only to the functions that the code
+takes from it. When the code gives the whole module away, or when the map cannot find the
+name in the file, the complete file is approximate.
+
+**The card has one row for each address** (D923): the address at the left, `page` or the
+methods at the right. The file has no row of its own, because each address has a file. A
+list with more than 16 rows says a folder one time when all its addresses use the
+file: `/websites/… · 26 routes`. When each address of the app uses it, there is one row:
+`Every address · 12 routes`. A click opens such a row. In the picture, a row with its own
+address keeps it under a mark and has no number of routes.
+
+**What the list can miss** is one sentence at its end: `An address that uses it only through
+a URL that the code makes from a variable, a rewrite or a job is not in this list.` A setting
+(`next.config`) and a file of styles are no code on the map, so they have no list.
 
 # The example
 
@@ -196,6 +236,26 @@ by a text search and by reading.
 | Server actions | 10 of 10 | none | none |
 | Files that say `"use client"` | 12 of 12 | none | 116 of 116 |
 
+**The addresses to check** of the same apps and of the example. The TypeScript compiler
+followed each name from each address, and the two lists were compared, file by file and
+address by address:
+
+| | the example | nextjs/saas-starter | boxyhq/saas-starter-kit | umami |
+| --- | --- | --- | --- | --- |
+| Addresses, one for each method | 12 | 12 | 73 | 278 |
+| Pairs of an address and a file: exact | 84 | 161 | 2 684 | 14 906 |
+| Exact and wrong | 0 | 0 | 0 | 0 |
+| Found by the compiler and missing | 0 | 0 | 0 | 0 |
+| Approximate | 0 | 8 | 130 | 5 280 |
+
+- "Wrong" is a pair that neither the compiler, nor a call of an address, a file that passes
+  names on or the code before the routes explains.
+- The compiler does not follow a call of an address. The calls that are missing in the table
+  above (3 and about 10) are missing here too.
+- In umami, the approximate pairs come from its approximate calls.
+
+About the calls:
+
 - umami has only approximate calls: its client takes the start of the path from
   two settings, with `/api` as the default. The code does not prove the start.
 - One call of umami asks an address that no route answers.
@@ -203,4 +263,4 @@ by a text search and by reading.
 
 # The decisions
 
-D910 to D920, in [the decisions](/decisions.md).
+D910 to D924, in [the decisions](/decisions.md).
