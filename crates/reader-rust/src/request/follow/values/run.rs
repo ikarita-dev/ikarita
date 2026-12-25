@@ -216,7 +216,10 @@ impl Run<'_, '_> {
                 let TypeKind::Fields(fields) = &source.item.kind else {
                     return Value::Unknown;
                 };
-                let field = fields.iter().find(|(own, _)| own == name);
+                // The pattern of a struct can have a path too: `shop::App { store }`.
+                let plain = name.rsplit_once('.').map_or(name, |(_, own)| own);
+                let named = |name: &str| fields.iter().find(|(own, _)| own == name);
+                let field = named(name).or_else(|| named(plain));
                 match field {
                     Some((_, ty)) => self.follower.typed(ty, source.module),
                     // `state.0` of `state: State<App>`: the value inside.

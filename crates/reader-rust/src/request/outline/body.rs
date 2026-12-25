@@ -253,7 +253,7 @@ impl<'i, 'a> Body<'i, 'a> {
                 let both = self.either(typed.into_iter().chain(value).collect());
                 self.bind(&pat.pat, both);
             }
-            Pat::Tuple(tuple) => self.bind_places(tuple.elems.iter(), value),
+            Pat::Tuple(tuple) => self.bind_places("", tuple.elems.iter(), value),
             Pat::TupleStruct(pat) => {
                 let names = names_of(&pat.path);
                 if is_same_call(&names) {
@@ -262,16 +262,19 @@ impl<'i, 'a> Body<'i, 'a> {
                     }
                 } else {
                     let value = value.filter(|_| names.last().is_none_or(|last| last != "Err"));
-                    self.bind_places(pat.elems.iter(), value);
+                    self.bind_places(&of_variant(&names), pat.elems.iter(), value);
                 }
             }
             Pat::Struct(pat) => {
+                let variant = of_variant(&names_of(&pat.path));
                 for field in &pat.fields {
                     let name = match &field.member {
                         syn::Member::Named(name) => unraw(name),
                         syn::Member::Unnamed(place) => place.index.to_string(),
                     };
-                    let at = value.and_then(|value| self.step(Step::Field(value, name)));
+                    let at = value.and_then(|value| {
+                        self.step(Step::Field(value, format!("{variant}{name}")))
+                    });
                     self.bind(&field.pat, at);
                 }
             }
@@ -295,7 +298,12 @@ impl<'i, 'a> Body<'i, 'a> {
         }
     }
 
-    fn bind_places<'p>(&mut self, places: impl Iterator<Item = &'p Pat>, value: Option<At>) {
+    fn bind_places<'p>(
+        &mut self,
+        variant: &str,
+        places: impl Iterator<Item = &'p Pat>,
+        value: Option<At>,
+    ) {
         // After `..` the number of a place is not known.
         let mut known = value;
         for (number, inner) in places.enumerate() {
@@ -303,7 +311,7 @@ impl<'i, 'a> Body<'i, 'a> {
                 known = None;
                 continue;
             }
-            let at = known.and_then(|at| self.step(Step::Field(at, number.to_string())));
+            let at = known.and_then(|at| self.step(Step::Field(at, format!("{variant}{number}"))));
             self.bind(inner, at);
         }
     }
@@ -326,5 +334,14 @@ impl<'i, 'a> Body<'i, 'a> {
         self.closures -= 1;
         self.back_to(mark);
         value
+    }
+}
+
+/// `Paid.` for a pattern of `Status::Paid`: the fields of an enum have the
+/// name of their variant in front.
+fn of_variant(names: &Names) -> String {
+    match names.as_slice() {
+        [.., _, variant] => format!("{variant}."),
+        _ => String::new(),
     }
 }

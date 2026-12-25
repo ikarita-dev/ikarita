@@ -122,15 +122,7 @@ impl Items {
             }
             Item::Struct(item) => {
                 let around = Around::of(&item.generics);
-                let field = |(at, field): (usize, &syn::Field)| {
-                    let name = field.ident.as_ref();
-                    let name = name.map_or_else(|| at.to_string(), unraw);
-                    (name, around.type_text(&field.ty))
-                };
-                let fields = match &item.fields {
-                    Fields::Unit => Vec::new(),
-                    fields => fields.iter().enumerate().map(field).collect(),
-                };
+                let fields = fields_of(&around, "", &item.fields).collect();
                 let name = unraw(&item.ident);
                 let template = template_of(&item.attrs).map(|(path, _)| path);
                 self.named(name, TypeKind::Fields(fields), template);
@@ -138,7 +130,14 @@ impl Items {
             Item::Enum(item) => {
                 let name = unraw(&item.ident);
                 let template = template_of(&item.attrs).map(|(path, _)| path);
-                self.named(name, TypeKind::Fields(Vec::new()), template);
+                let around = Around::of(&item.generics);
+                let fields = item.variants.iter().flat_map(|own| {
+                    let variant = format!("{}.", unraw(&own.ident));
+                    fields_of(&around, &variant, &own.fields)
+                });
+                // Most enums hold no value of the repository.
+                let fields = fields.filter(|(_, ty)| *ty != TypeText::Unknown);
+                self.named(name, TypeKind::Fields(fields.collect()), template);
             }
             Item::Type(item) => {
                 let alias = Around::of(&item.generics).type_text(&item.ty);
@@ -183,7 +182,13 @@ impl Items {
             TextPart::Fixed(text) => text.len(),
             _ => 0,
         };
-        if !has_sql(&text) && text.iter().map(bytes).sum::<usize>() > SHORT {
+        // `(SELECT …) recent`: a part of a longer text.
+        let is_part = |part: &TextPart| match part {
+            TextPart::Fixed(text) => text.contains("SELECT ") || text.contains("select "),
+            _ => false,
+        };
+        let is_long = text.iter().map(bytes).sum::<usize>() > SHORT;
+        if is_long && !has_sql(&text) && !text.iter().any(is_part) {
             return;
         }
         self.outline.constants.push(Constant {
@@ -236,4 +241,19 @@ impl Items {
         made.lines = Some((line_of(sig.fn_token.span), line_of(last)));
         self.outline.functions.push(made);
     }
+}
+
+/// The fields with their types; a field with no name has its number.
+/// `variant` is the text in front of each name.
+fn fields_of<'f>(
+    around: &'f Around,
+    variant: &str,
+    fields: &'f Fields,
+) -> impl Iterator<Item = (String, TypeText)> + use<'f> {
+    let variant = variant.to_owned();
+    fields.iter().enumerate().map(move |(at, field)| {
+        let name = field.ident.as_ref();
+        let name = name.map_or_else(|| at.to_string(), unraw);
+        (format!("{variant}{name}"), around.type_text(&field.ty))
+    })
 }

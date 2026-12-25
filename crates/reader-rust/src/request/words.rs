@@ -218,13 +218,14 @@ pub(super) const SQL_LIBRARIES: [&str; 11] = [
 ];
 
 /// The libraries that write the text of a query for the code.
-pub(super) const BUILDERS: [&str; 7] = [
+pub(super) const BUILDERS: [&str; 8] = [
     "diesel",
     "mongodb",
     "ormlite",
     "rbatis",
     "sea-orm",
     "sea-query",
+    "sql-builder",
     "welds",
 ];
 
@@ -241,8 +242,10 @@ pub(super) const QUERY_CALLS: [&str; 8] = [
 ];
 
 /// The functions of `BUILDERS` that start a query.
-pub(super) const ENTITY_CALLS: [&str; 18] = [
+pub(super) const ENTITY_CALLS: [&str; 20] = [
     "delete",
+    "delete_from",
+    "select_from",
     "delete_by_id",
     "delete_many",
     "find",

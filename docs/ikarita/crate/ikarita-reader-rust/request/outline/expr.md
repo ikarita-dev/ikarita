@@ -35,7 +35,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::request::outline::items`](items.md) · approximate · path in the code · [`crates/reader-rust/src/request/outline/items.rs:193`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L193)
+- [module `ikarita-reader-rust::request::outline::items`](items.md) · approximate · path in the code · [`crates/reader-rust/src/request/outline/items.rs:198`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L198)
 
 Indirect: 2 more parts, through the parts above.
 
