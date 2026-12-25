@@ -18,7 +18,7 @@ The description file:
 
 > Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 916fe2c.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 916fe2c. The code changed after this text.
 
 The doc comment:
 

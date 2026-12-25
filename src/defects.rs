@@ -65,8 +65,8 @@ mod tests {
 
     #[test]
     fn a_place_starts_at_the_folder_of_the_crate() {
-        let own = "/home/x/.cargo/registry/src/index/ikarita-core-1.0.0/src/request/data.rs";
-        assert_eq!(short(own), "ikarita-core-1.0.0/src/request/data.rs");
+        let own = "/home/x/.cargo/registry/src/index/tool-core-1.0.0/src/request/data.rs";
+        assert_eq!(short(own), "tool-core-1.0.0/src/request/data.rs");
         assert_eq!(short("crates/core/src/flow.rs"), "core/src/flow.rs");
         assert_eq!(short("src/cli.rs"), "src/cli.rs");
     }
