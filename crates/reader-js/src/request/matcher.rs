@@ -54,6 +54,19 @@ fn takes(pattern: &str, route: &str) -> Option<bool> {
     Some(at == route.len())
 }
 
+/// Whether the code runs for a path; false for a pattern that this reader
+/// does not know. `None`: it does not run for it.
+pub(super) fn runs_for(file: &JsFile, path: &str) -> Option<bool> {
+    let Some(matcher) = &file.matcher else {
+        return Some(true);
+    };
+    let mut all = matcher.patterns.iter().map(|own| takes(own, path));
+    if all.clone().any(|own| own == Some(true)) {
+        return Some(true);
+    }
+    all.any(|own| own.is_none()).then_some(false)
+}
+
 /// Adds the relations of the file that runs before the routes: to the folder
 /// of the routes when it runs for each one, else to the largest folders and
 /// the files that it runs for.

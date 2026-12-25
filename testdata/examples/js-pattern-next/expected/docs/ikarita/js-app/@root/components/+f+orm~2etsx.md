@@ -31,6 +31,10 @@ Indirect: 1 more part, through the parts above.
 
 - [folder `app`](../app.md) · exact · 1 relation of a part inside · [`app/page.tsx:1`](../../../../../app/page.tsx#L1)
 
+## Addresses to check
+
+- `/`
+
 ## Neighbours
 
 ```mermaid

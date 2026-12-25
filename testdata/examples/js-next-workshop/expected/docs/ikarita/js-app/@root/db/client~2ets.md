@@ -35,6 +35,10 @@ None.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `/`, `/api/bikes`, `/api/payments`, `/bikes`, `/bikes/[id]`, `/customers`, `/customers/[id]`, `/invoices/[id]`, `/login`, `/repairs`, `/repairs/[id]`, `/repairs/new`
+
 ## Neighbours
 
 ```mermaid

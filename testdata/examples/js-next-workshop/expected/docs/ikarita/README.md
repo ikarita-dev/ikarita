@@ -21,6 +21,10 @@ In [Next.js app `bike-workshop`](js-app/@root.md):
 - The pages: [folder `app`](js-app/@root/app.md)
 - The pages: [folder `components`](js-app/@root/components.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that use its file: check them after a change of it. An address that uses it only through a URL that the code makes from a variable, a rewrite or a job is not in this list.
+
 ## What the map did not look for
 
 - SQL tables

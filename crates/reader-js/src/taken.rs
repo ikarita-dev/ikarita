@@ -54,6 +54,11 @@ pub(crate) fn import(node: Node<'_>, module: Node<'_>, source: &str, file: &mut 
         if own.kind() == "identifier" {
             push("default", text(own, source), line_of(own));
         }
+        if own.kind() == "namespace_import"
+            && let Some(name) = own.named_child(0)
+        {
+            push(crate::blocks::ALL, text(name, source), line_of(own));
+        }
         if own.kind() != "named_imports" {
             continue;
         }

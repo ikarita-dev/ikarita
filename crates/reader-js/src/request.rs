@@ -22,10 +22,14 @@ use crate::scan::Repo;
 mod actions;
 mod calls;
 mod matcher;
+mod steps;
 
 /// The words of a file whose side its first line proves.
 const BROWSER: &str = "browser";
 const ACTIONS: &str = "server";
+
+/// The code before the routes.
+const BEFORE: [&str; 4] = ["middleware", "proxy", "src/middleware", "src/proxy"];
 
 /// The packages that open a connection to a database.
 const DRIVERS: [&str; 9] = [
@@ -115,8 +119,10 @@ pub(crate) fn add(
         }
         facts.not_looked_for.push(entry(NEXT_CALLS, None));
         pieces(run, &app.folder, &files, &in_routes, facts)?;
-        calls::add(&files, facts)?;
+        let asked = calls::add(&files, facts)?;
         actions::add(run, &files, facts)?;
+        let own = part(&crate::kinds::JS_APP, &app.folder)?;
+        steps::add(run, kept, &own, &app.folder, &roots, &asked, facts);
     }
     Ok(())
 }
@@ -136,8 +142,7 @@ fn before(
     roots: &[String],
     facts: &mut Facts,
 ) -> Result<(), ReaderError> {
-    let names = ["middleware", "proxy", "src/middleware", "src/proxy"];
-    for name in names {
+    for name in BEFORE {
         for end in ["ts", "js"] {
             let path = in_folder(folder, &format!("{name}.{end}"));
             let Some(file) = files.get(path.as_str()) else {

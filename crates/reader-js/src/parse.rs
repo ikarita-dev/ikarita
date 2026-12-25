@@ -16,7 +16,7 @@ pub(crate) const IMPORTS: usize = 10_000;
 
 /// The kinds of a node of a type: an `import()` inside one is a type, not
 /// an import (19c).
-const TYPE_KINDS: [&str; 7] = [
+pub(crate) const TYPE_KINDS: [&str; 7] = [
     "type_annotation",
     "type_alias_declaration",
     "type_query",
@@ -76,6 +76,10 @@ pub(crate) struct JsFile {
     pub named: Vec<crate::named::Named>,
     /// The line of its first `export default`.
     pub default_export: Option<u32>,
+    /// Its statements at the top, and the names that it gives from another
+    /// place.
+    pub blocks: Vec<crate::blocks::Block>,
+    pub exports: Vec<crate::blocks::Export>,
     /// The line of the tag of the first script block of a component file
     /// in a language that the map cannot read (D378).
     pub unread: Option<u32>,
@@ -128,6 +132,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
         let taken: std::collections::HashSet<&str> =
             file.taken.iter().map(|own| own.local.as_str()).collect();
         file.given.retain(|own| taken.contains(own.local.as_str()));
+        crate::blocks::blocks(&top, source, &mut file);
         (file.named, file.default_export) = crate::named::named(&top, source);
     }
     file.side = crate::data_calls::side(&top, source);

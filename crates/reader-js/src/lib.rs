@@ -14,6 +14,7 @@
 mod address;
 mod alias;
 mod apps;
+mod blocks;
 mod browser;
 mod calls;
 mod child;

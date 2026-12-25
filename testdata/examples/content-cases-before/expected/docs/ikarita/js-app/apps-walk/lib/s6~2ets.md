@@ -30,6 +30,10 @@ Indirect: 6 more parts, through the parts above.
 
 - [folder `apps/walk/app`](../app.md) · exact · 1 relation of a part inside · [`apps/walk/app/far/page.tsx:2`](../../../../../apps/walk/app/far/page.tsx#L2)
 
+## Addresses to check
+
+- `/far`
+
 ## Neighbours
 
 ```mermaid

@@ -29,6 +29,10 @@ None.
 
 - [TypeScript file `app/login/page.tsx`](page~2etsx.md) · exact · import, calls `login` · [`app/login/page.tsx:5`](../../../../../../app/login/page.tsx#L5)
 
+## Addresses to check
+
+- `/login`
+
 ## Neighbours
 
 ```mermaid

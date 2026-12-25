@@ -29,6 +29,10 @@ None.
 
 - [folder `app`](../app.md) · exact · 1 relation of a part inside · [`app/login/actions.ts:5`](../../../../../app/login/actions.ts#L5)
 
+## Addresses to check
+
+- `/login`
+
 ## Neighbours
 
 ```mermaid

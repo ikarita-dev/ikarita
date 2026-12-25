@@ -23,9 +23,12 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/calls.rs:7`](../../../../../crates/reader-js/src/request/calls.rs#L7)
-- [module `ikarita-reader-js::address`](../address.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/calls.rs:11`](../../../../../crates/reader-js/src/request/calls.rs#L11)
-- [module `ikarita-reader-js::kinds`](../kinds.md) · approximate · `use` line · [`crates/reader-js/src/request/calls.rs:12`](../../../../../crates/reader-js/src/request/calls.rs#L12)
-- [module `ikarita-reader-js::parse`](../parse.md) · approximate · `use` line · [`crates/reader-js/src/request/calls.rs:13`](../../../../../crates/reader-js/src/request/calls.rs#L13)
+- [module `ikarita-reader-js::address`](../address.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/calls.rs:12`](../../../../../crates/reader-js/src/request/calls.rs#L12)
+- [module `ikarita-reader-js::kinds`](../kinds.md) · approximate · `use` line · [`crates/reader-js/src/request/calls.rs:13`](../../../../../crates/reader-js/src/request/calls.rs#L13)
+- [module `ikarita-reader-js::parse`](../parse.md) · approximate · `use` line · [`crates/reader-js/src/request/calls.rs:14`](../../../../../crates/reader-js/src/request/calls.rs#L14)
+- [module `ikarita-reader-js::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-js/src/request/calls.rs:11`](../../../../../crates/reader-js/src/request/calls.rs#L11)
+
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
@@ -40,10 +43,12 @@ flowchart TB
   crate__ikarita_reader_js__kinds["module kinds"]:::outside
   crate__ikarita_reader_js__parse["module parse"]:::outside
   crate__ikarita_reader_js__request__calls["module calls"]:::this
+  crate__ikarita_reader_js__request__steps["module steps"]
   crate__ikarita_reader_js__request__calls -.-> crate__ikarita_model
   crate__ikarita_reader_js__request__calls -.-> crate__ikarita_reader_js__address
   crate__ikarita_reader_js__request__calls -.-> crate__ikarita_reader_js__kinds
   crate__ikarita_reader_js__request__calls -.-> crate__ikarita_reader_js__parse
+  crate__ikarita_reader_js__request__calls -.-> crate__ikarita_reader_js__request__steps
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -30,6 +30,10 @@ None.
 
 - [folder `app`](../app.md) · exact · 4 relations of parts inside · [`app/api/bikes/route.ts:2`](../../../../../app/api/bikes/route.ts#L2)
 
+## Addresses to check
+
+- `/api/bikes`, `/bikes`, `/bikes/[id]`, `/repairs/new`
+
 ## Neighbours
 
 ```mermaid

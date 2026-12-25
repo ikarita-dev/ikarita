@@ -35,6 +35,10 @@ None.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `/`, `/api/bikes`, `/api/payments`, `/bikes`, `/bikes/[id]`, `/customers`, `/customers/[id]`, `/invoices/[id]`, `/login`, `/repairs`, `/repairs/[id]`, `/repairs/new`
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

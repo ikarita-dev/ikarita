@@ -30,6 +30,10 @@ None.
 
 - [TypeScript file `app/invoices/[id]/page.tsx`](page~2etsx.md) · exact · import, calls `payInvoice` · [`app/invoices/[id]/page.tsx:4`](../../../../../../../app/invoices/%5Bid%5D/page.tsx#L4)
 
+## Addresses to check
+
+- `/invoices/[id]`
+
 ## Neighbours
 
 ```mermaid

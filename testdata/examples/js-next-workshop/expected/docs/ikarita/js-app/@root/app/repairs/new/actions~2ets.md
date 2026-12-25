@@ -30,6 +30,10 @@ None.
 - [TypeScript file `app/repairs/new/page.tsx`](page~2etsx.md) · exact · import · [`app/repairs/new/page.tsx:4`](../../../../../../../app/repairs/new/page.tsx#L4)
 - [folder `components`](../../../components.md) · approximate · 1 relation of a part inside · [`app/repairs/new/page.tsx:7`](../../../../../../../app/repairs/new/page.tsx#L7)
 
+## Addresses to check
+
+- `/repairs/new`
+
 ## Neighbours
 
 ```mermaid

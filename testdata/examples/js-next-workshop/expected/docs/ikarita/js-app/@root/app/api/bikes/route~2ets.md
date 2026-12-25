@@ -28,6 +28,10 @@ x-ikarita-format: "1"
 
 - [folder `components`](../../../components.md) · exact · 1 relation of a part inside · [`components/bike-search.tsx:11`](../../../../../../../components/bike-search.tsx#L11)
 
+## Addresses to check
+
+- `/api/bikes`, `/bikes`
+
 ## Neighbours
 
 ```mermaid

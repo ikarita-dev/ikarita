@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/`, `/bikes`, `/bikes/[id]`, `/customers`, `/customers/[id]`, `/invoices/[id]`, `/login`, `/repairs`, `/repairs/[id]`, `/repairs/new`
+
 ## Neighbours
 
 None.

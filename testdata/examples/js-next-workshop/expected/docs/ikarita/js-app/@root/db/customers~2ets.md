@@ -31,6 +31,10 @@ None.
 - [folder `app`](../app.md) · exact · 2 relations of parts inside · [`app/customers/[id]/page.tsx:2`](../../../../../app/customers/%5Bid%5D/page.tsx#L2)
 - [folder `lib`](../lib.md) · exact · 1 relation of a part inside · [`lib/mail.ts:3`](../../../../../lib/mail.ts#L3)
 
+## Addresses to check
+
+- `/customers`, `/customers/[id]`, `/repairs/[id]`
+
 ## Neighbours
 
 ```mermaid

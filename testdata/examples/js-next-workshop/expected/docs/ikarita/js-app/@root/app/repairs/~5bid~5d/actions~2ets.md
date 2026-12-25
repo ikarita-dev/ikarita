@@ -30,6 +30,10 @@ None.
 
 - [TypeScript file `app/repairs/[id]/page.tsx`](page~2etsx.md) · exact · import, calls `finishRepair` · [`app/repairs/[id]/page.tsx:4`](../../../../../../../app/repairs/%5Bid%5D/page.tsx#L4)
 
+## Addresses to check
+
+- `/repairs/[id]`
+
 ## Neighbours
 
 ```mermaid

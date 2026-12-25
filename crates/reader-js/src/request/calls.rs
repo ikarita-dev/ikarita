@@ -8,6 +8,7 @@ use ikarita_model::{
 };
 
 use super::part;
+use super::steps::Asked;
 use crate::address::{Passes, is_whole};
 use crate::kinds::JS_FILE;
 use crate::parse::JsFile;
@@ -119,8 +120,12 @@ fn asked(
     }
 }
 
-/// Adds one relation for each file, route and path.
-pub(super) fn add(files: &BTreeMap<&str, &JsFile>, facts: &mut Facts) -> Result<(), ReaderError> {
+/// Adds one relation for each file, route and path, and gives each call.
+pub(super) fn add(
+    files: &BTreeMap<&str, &JsFile>,
+    facts: &mut Facts,
+) -> Result<Vec<Asked>, ReaderError> {
+    let mut calls = Vec::new();
     let own: BTreeSet<StableName> = files
         .keys()
         .map(|path| part(&JS_FILE, path))
@@ -159,6 +164,13 @@ pub(super) fn add(files: &BTreeMap<&str, &JsFile>, facts: &mut Facts) -> Result<
             if *to == from {
                 continue;
             }
+            calls.push(Asked {
+                from: (*path).to_owned(),
+                line: call.line,
+                to: to.key().to_owned(),
+                exact,
+                name: call.name.clone(),
+            });
             let place = Place::line(path, call.line);
             let own = found
                 .entry((from.clone(), to.clone(), whole))
@@ -187,7 +199,7 @@ pub(super) fn add(files: &BTreeMap<&str, &JsFile>, facts: &mut Facts) -> Result<
     facts
         .path_calls
         .retain(|call| !starts.contains(&(call.from.clone(), call.path.clone())));
-    Ok(())
+    Ok(calls)
 }
 
 #[cfg(test)]

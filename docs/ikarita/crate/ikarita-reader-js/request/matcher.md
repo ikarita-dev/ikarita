@@ -29,7 +29,9 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-js::request::steps`](steps.md) · approximate · path in the code · [`crates/reader-js/src/request/steps.rs:182`](../../../../../crates/reader-js/src/request/steps.rs#L182)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -40,10 +42,12 @@ flowchart TB
   crate__ikarita_reader_js__parse["module parse"]:::outside
   crate__ikarita_reader_js__paths["module paths"]:::outside
   crate__ikarita_reader_js__request__matcher["module matcher"]:::this
+  crate__ikarita_reader_js__request__steps["module steps"]
   crate__ikarita_reader_js__request__matcher -.-> crate__ikarita_model
   crate__ikarita_reader_js__request__matcher -.-> crate__ikarita_reader_js__kinds
   crate__ikarita_reader_js__request__matcher -.-> crate__ikarita_reader_js__parse
   crate__ikarita_reader_js__request__matcher -.-> crate__ikarita_reader_js__paths
+  crate__ikarita_reader_js__request__steps -.-> crate__ikarita_reader_js__request__matcher
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
