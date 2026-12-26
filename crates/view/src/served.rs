@@ -10,13 +10,14 @@ pub(crate) const NEXT_TO_PAGE: &[&str] = &["js/lock.js", "js/sendshare.js"];
 
 /// The most bytes of the style and the script of each part, in the order of
 /// `FILES`: the edit, the text of a file, what is different for an address,
-/// the reasons of the changes, the button `Share`.
-pub const LIMITS: [usize; 5] = [24_000, 16_000, 20_500, 21_000, 16_000];
+/// the reasons of the changes, the ages of the descriptions,
+/// the button `Share`.
+pub const LIMITS: [usize; 6] = [24_000, 16_000, 20_500, 21_000, 3_000, 16_000];
 
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";
 
-const FILES: [(&str, &str, &str); 9] = [
+const FILES: [(&str, &str, &str); 11] = [
     ("/edit.css", CSS, include_str!("../files/served/edit.css")),
     ("/edit.js", JS, include_str!("../files/served/edit.js")),
     ("/read.css", CSS, include_str!("../files/served/read.css")),
@@ -40,6 +41,8 @@ const FILES: [(&str, &str, &str); 9] = [
             include_str!("../files/served/why.js")
         ),
     ),
+    ("/age.css", CSS, include_str!("../files/served/age.css")),
+    ("/age.js", JS, include_str!("../files/served/age.js")),
     (
         "/share.js",
         JS,
@@ -152,9 +155,9 @@ mod tests {
             &"0".repeat(64),
             None,
         );
-        assert!(page.contains("<link rel=\"stylesheet\" href=\"/edit.css\"><link rel=\"stylesheet\" href=\"/read.css\"><link rel=\"stylesheet\" href=\"/differs.css\"><link rel=\"stylesheet\" href=\"/why.css\">"));
+        assert!(page.contains("<link rel=\"stylesheet\" href=\"/edit.css\"><link rel=\"stylesheet\" href=\"/read.css\"><link rel=\"stylesheet\" href=\"/differs.css\"><link rel=\"stylesheet\" href=\"/why.css\"><link rel=\"stylesheet\" href=\"/age.css\">"));
         assert!(page.contains(
-            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script src=\"/differs.js\"></script>\n<script src=\"/why.js\"></script>\n<script src=\"/share.js\"></script>\n<script>"
+            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script src=\"/differs.js\"></script>\n<script src=\"/why.js\"></script>\n<script src=\"/age.js\"></script>\n<script src=\"/share.js\"></script>\n<script>"
         ));
         assert!(policy.contains("script-src 'self' 'sha256-"));
         assert!(policy.contains("style-src 'self' 'sha256-"));

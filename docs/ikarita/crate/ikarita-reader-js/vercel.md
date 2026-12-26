@@ -37,7 +37,7 @@ Indirect: 13 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:233`](../../../../crates/reader-js/src/facts.rs#L233)
+- [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:242`](../../../../crates/reader-js/src/facts.rs#L242)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · path in the code · [`crates/reader-js/src/scan.rs:40`](../../../../crates/reader-js/src/scan.rs#L40)
 
 Indirect: 39 more parts, through the parts above.

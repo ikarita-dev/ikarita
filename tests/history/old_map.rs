@@ -216,12 +216,13 @@ fn the_old_map_and_the_ages_are_made_at_the_same_time() {
     let history = history(&hist, &repository);
     let now = hist.map_now(&repository);
     let status = history.uncommitted().expect("the status");
-    let (old, ages) = history.old_map_and_ages(Some(&first), &now, &status);
+    let (old, ages) = history.old_map_and_ages(Some(&first), &now, &status, false);
     let old = old.expect("a compared commit").expect("the old map");
     assert_eq!(old.map, expected_map("rust-one-crate"));
+    let ages = ages.known();
     assert_eq!(ages.len(), 2);
     let crate_age = crate::history::ages::age_of(&ages, "crate:shop-notes");
     assert_eq!(crate_age.after, Some(1));
-    let (none, _) = history.old_map_and_ages(None, &now, &status);
+    let (none, _) = history.old_map_and_ages(None, &now, &status, true);
     assert!(none.is_none());
 }

@@ -30,8 +30,9 @@ None.
 
 ## Used by
 
-- [module `ikarita::history::ages::cache`](cache.md) · approximate · `use` line, path in the code · [`src/history/ages/cache.rs:11`](../../../../../../src/history/ages/cache.rs#L11)
-- [module `ikarita::history::ages::calls`](calls.md) · approximate · `use` line, path in the code · [`src/history/ages/calls.rs:14`](../../../../../../src/history/ages/calls.rs#L14)
+- [module `ikarita::history::ages::cache`](cache.md) · approximate · `use` line, path in the code · [`src/history/ages/cache.rs:15`](../../../../../../src/history/ages/cache.rs#L15)
+- [module `ikarita::history::ages::calls`](calls.md) · approximate · `use` line, path in the code · [`src/history/ages/calls.rs:10`](../../../../../../src/history/ages/calls.rs#L10)
+- [module `ikarita::history::ages::store`](store.md) · approximate · `use` line · [`src/history/ages/store.rs:15`](../../../../../../src/history/ages/store.rs#L15)
 
 ## Neighbours
 
@@ -43,11 +44,13 @@ flowchart TB
   crate__ikarita__history__ages__calls["module calls"]
   crate__ikarita__history__ages__hunks["module hunks"]
   crate__ikarita__history__ages__prepare["module prepare"]:::this
+  crate__ikarita__history__ages__store["module store"]
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__prepare
   crate__ikarita__history__ages__calls -.-> crate__ikarita__history__ages__prepare
   crate__ikarita__history__ages__prepare -.-> crate__ikarita_git
   crate__ikarita__history__ages__prepare -.-> crate__ikarita_model
   crate__ikarita__history__ages__prepare -.-> crate__ikarita__history__ages__hunks
+  crate__ikarita__history__ages__store -.-> crate__ikarita__history__ages__prepare
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

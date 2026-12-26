@@ -62,7 +62,7 @@ pub fn share(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     // 2. The repository, the setup and the hooks; 3. the snapshot.
     let repository = Repository::open(run.folder, run.env)?;
     let _ = repair(&repository, run.env, run.output, true, Report::Silent);
-    let now = Now::make(run, &repository, &position, options.since, true)?;
+    let now = Now::make(run, &repository, &position, options.since, true, false)?;
     let header = now.header(time::now(), Mode::Shared, false);
     let plain = now.json(&header);
     // 4. The lock, with its limits, before any request.

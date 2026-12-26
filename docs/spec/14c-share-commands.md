@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the commands"
 description: "Specifies ikarita share as far as sharing goes, its request, output and errors, the local record of shares, ikarita unshare and share --list."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T21:29:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:22:14+09:00" }
 ---
 
 This file is the third of six files on sharing. It specifies the steps
@@ -353,6 +353,9 @@ local". The steps:
    it writes again from the parsed values is the head of the text, else
    it stops with the reason "could not read its map". `made` stays the
    time of `open`: the time of the map that the person sees (D80).
+   A page of the local server first asks its server for all ages of the
+   descriptions and puts them in the key `ages` (`GET /ages`, D974; [The age
+   of a description](/spec/13b-description-age.md)).
 2. The lock, with the steps of the tool in
    [Sharing: the lock](/spec/14d-share-lock.md), in WebCrypto: a new key
    of 32 bytes and a new nonce of 12 bytes from `crypto.getRandomValues`,

@@ -38,7 +38,7 @@ host or vendor:
 - The repository is public: put no private fact in a file (no personal name,
   no local path, no e-mail, no name or code of a private project).
 
-<!-- ikarita:start 0.1.0-alpha.37 -->
+<!-- ikarita:start 0.1.0-alpha.38 -->
 ## The map of this repository (ikarita)
 
 `docs/ikarita/` is the map of the architecture of this repository. The tool

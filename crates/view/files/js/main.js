@@ -57,11 +57,7 @@ function startMap(data) {
       return found.find((item) => item.open === open) || found[0];
     },
     removedPlace,
-    inFolder: (open, name) => {
-      if (!held.has(name)) return false;
-      for (let up = drawn.get(name).parent; up !== null; up = parts.get(up).parent) if (up === open) return true;
-      return open === null;
-    },
+    inFolder: (open, name) => held.has(name) && name !== open && isIn(drawn, name, open),
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
       || quietPlaces(levelOf(open).places, models.plain).some((place) => place.part === name)
       || pictures.of(open, view).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
@@ -175,7 +171,7 @@ function startMap(data) {
     if (inChange() && !isOne) {
       const marks = changeMarks(change, level, parts, levels);
       for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
-      paintChange(svg, marks, frameOf(level.places, true));
+      paintChange(svg, marks, frameOf(level.places, true), drawn, data.now.relations);
       markRows(svg, world.reach);
     }
     if (!isOne) paintReach(svg, world, null);
@@ -232,7 +228,7 @@ function startMap(data) {
       list.hold(reasons);
       camera.setWay(null);
     }
-    impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
+    impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel, drawn) : null;
     if (state.view === 'impact') {
       paintImpact(svg, impact);
       paintReach(svg, world, drawn.get(state.sel));

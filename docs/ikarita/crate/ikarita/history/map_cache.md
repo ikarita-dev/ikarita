@@ -33,7 +33,7 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::history::ages`](ages.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:12`](../../../../../src/history/ages/cache.rs#L12)
+- [module `ikarita::history::ages`](ages.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
 - [module `ikarita::history::old_map`](old_map.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:16`](../../../../../src/history/old_map.rs#L16)
 
 Indirect: 1 more part, through the parts above.

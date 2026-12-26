@@ -74,7 +74,7 @@
    an answer of the impact view and a change stand alone. */
 .many-lines .line:not(.lit, .chosen, .marked) { opacity: 0.13; }
 .many-lines:is(.view-change, .has-focus, .one-part) .line:not(.lit, .chosen, .direct, .m-new, .m-removed),
-.many-marks .line:not(.lit, .chosen) { display: none; }
+.many-marks .line:not(.lit, .chosen), .by-rows:not(.lit, .chosen) { display: none; }
 /* The picture of a request keeps its columns, and only the pairs of the
    selected part stand out (33a, 33c). */
 .many-pairs.has-focus .quiet-line:not(.lit, .chosen, .direct) { display: none; }

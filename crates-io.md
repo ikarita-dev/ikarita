@@ -16,33 +16,73 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.37`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.38`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.36`: the card of a table says more, in an app in Rust with Axum
-whose code has SQL. Click the name of a table in `ikarita open` to see the card.
+New since `0.1.0-alpha.37`: in a Next.js app, the first picture shows which file signs people
+in, which one sends the e-mails and which one takes payments. And `ikarita open` in a terminal
+shows the page before the dates of the descriptions are ready. A broken file no longer removes
+your descriptions: see "Fixed".
 
-- **What the table is for comes first.** The words of its author are directly below the
-  name. When there are none, the card says `The map found no comment about this table.`
-  ikarita writes no purpose itself. Laravel and CakePHP have this too.
-- **The tables that point to another one.** For example `Points to releases` and
-  `builds_logs points to it`. A click on a name shows the card of that table.
-- **The columns, with their types.** They are the ones of now, after each migration.
-- **`Copy query`** copies a `SELECT` with these columns and `LIMIT 20`. Put it into your own
-  database program. ikarita never connects to a database, asks for no password and shows no
-  data.
-- **The card says when it is not sure.** When the map cannot read a statement for sure, the
-  card says that the list can be incomplete. In four apps with 197 tables, no list that the
-  card gave as complete was different from PostgreSQL.
-- **Your computer keeps this.** A shared map and the page of `--out` have no column and no
-  such line.
+**The folder of the helpers of a Next.js app is open when it hides a way.** Before, `lib/` was
+one closed box. In [boxyhq/saas-starter-kit](https://github.com/boxyhq/saas-starter-kit) you
+now see inside it, with no click:
 
-Faster, for each language: `Different now`, the git hook and `ikarita check` do not copy
-pictures, fonts, videos and other media any more. In a generated repository with 5 000 code
-files and 300 MB of media, `Different now` takes 1.7 s; it took 2.4 s. The map is the same.
+- `nextAuth.ts` `signs in`. From there the lines go through `email/sendMagicLink.ts` and
+  `accountLock.ts` to `email/sendEmail.ts`, which `sends e-mails`.
+- `stripe.ts` `takes payments`, `recaptcha.ts` asks `www.google.com`, and `prisma.ts` and
+  `permissions.ts` ask the database. `+37 more` opens the complete folder.
+
+The rows come from what the code does, never from the name of a file. The folder opens in a
+Next.js app when one of these is in it:
+
+- a way from the file that sets up a sign-in library to a file that calls a service. The
+  libraries are Better Auth, NextAuth (Auth.js), Clerk, AuthKit of WorkOS, Auth0 and Lucia;
+- two or more files that call a service.
+
+Only one folder opens, with at most 8 rows. It stays one box when the picture would be too
+small to read. **A sign-in that you wrote by hand, or with another library, is not found:** no
+row says `signs in`. The files that call a service still have their rows.
+
+**`ikarita open` is faster at the first time:**
+
+- **The page does not wait.** The card of a part says when the comment that describes it last
+  changed. ikarita asks git for each of these dates. Before, the page waited for all of them,
+  and again after each commit. In a generated repository with 5 000 described files, the page
+  opens after 2.0 s; it took 29.7 s.
+- **The date comes after the rest of the card.** The card shows the description at once. The
+  other dates are made while you look at the map.
+- **After a commit, only some dates are asked again:** the ones of the files that the new
+  commits changed. The others stay.
+- **`Share` waits for all dates,** because a shared map has them. Directly after the first
+  `ikarita open` of a very large repository this can take about as long as the page took
+  before: 24 s in the same repository. The page says that it waits.
+- `ikarita open --out` and `ikarita share` still wait for all dates the first time.
+
+This is for comments in the code, in each language. A description that `ikarita describe`
+wrote has its own date and never waited.
+
+**Fixed:**
+
+- **A broken file no longer removes your descriptions.** When you committed, for example, a
+  `package.json` with a conflict mark of git, ikarita removed the texts that `ikarita describe`
+  had written for its parts. After the repair, the parts came back with no text. Now the texts
+  stay, and the terminal names the file to repair.
+  - **To get a lost text back,** take the description file from the commit before the loss: the
+    guide has the two commands, in
+    [Keep it current](https://ikarita.dev/guide/keep-it-current).
+  - **What still goes:** when you delete an ordinary code file, or leave it empty, its
+    description goes too, as before.
+- **Each line to a service has its word,** for example `sends e-mails`. At the edge of the
+  picture the word could be missing. This is for each framework whose path of a request is on
+  the map.
+- **A service that only a library of the repository calls has its line,** for example the
+  e-mail server behind `packages/mail`. Before, its box had no line.
+- **When you select an open folder in `Impact`,** the parts inside it have their normal look.
+  Before, they were dim, as if they had no relation with it.
 
 What each app has now:
 
@@ -71,17 +111,17 @@ SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The m
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.36`
+### When you update from `0.1.0-alpha.37`
 
 The committed map changes one time, and only its version:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.36` until you commit the new map.
-- With `0.1.0-alpha.37`, `ikarita check` fails until you run
+  `0.1.0-alpha.37` until you commit the new map.
+- With `0.1.0-alpha.38`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.37`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.38`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
@@ -155,14 +195,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.37
+cargo install ikarita --locked --version 0.1.0-alpha.38
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.37
+cargo binstall ikarita@0.1.0-alpha.38
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -656,6 +696,8 @@ boxes of its top folders. These limits stay:
   for the data. A CakePHP plugin with its own routes is a quiet box;
 - in Rails, a table counts only when the model names it with a fixed text, or when
   a schema in `db/` has it. An engine with its own routes has its own picture;
+- in Next.js, a sign-in that the app writes by hand, or with a library that is not in the list
+  of "Status", has no row that says `signs in`;
 - in Next.js, the tables come from Prisma and Drizzle, not from another library and not
   from SQL text. The address of a call that the code makes from a variable, a property or
   a function is not on the map, and a route of `rewrites`, `redirects` or a custom server
@@ -726,7 +768,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.37+source`). The first release
+with `+source` (for example `0.1.0-alpha.38+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

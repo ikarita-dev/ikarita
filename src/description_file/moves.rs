@@ -1,4 +1,4 @@
-//! The move of an entry with its part (29a, "Moves and removals"; D522, D549): when git renames the file of a part, or an App gets a new name in its manifest, the entry goes to the new stable name; the entry of a part that the change removes goes. A text of a part that `HEAD` never had stays.
+//! The move of an entry with its part (29a, "Moves and removals"; D522, D549): when git renames the file of a part, or an App gets a new name in its manifest, the entry goes to the new stable name; the entry of a part that the change removes goes. A text of a part that `HEAD` never had stays. While a file that says which parts there are cannot be read, no entry goes (D985).
 
 use std::collections::BTreeSet;
 
@@ -11,6 +11,9 @@ use super::{EntryFiles, Homes};
 pub struct Head {
     pub map: Map,
     pub renames: Vec<(String, String)>,
+    /// True when a manifest of that commit cannot be read, or a file that
+    /// changed since then has conflict marks of git.
+    pub unread: bool,
 }
 
 /// What `settle` did with one entry.
@@ -22,11 +25,54 @@ pub enum Moved {
     Removed { from: String },
 }
 
+/// The tree of now: its map, and what the readers could not read of it.
+#[derive(Clone, Copy, Debug)]
+pub struct Now<'a> {
+    pub map: &'a Map,
+    /// The files that say which parts there are and that cannot be read.
+    pub unread: &'a [String],
+    /// The files of the tree.
+    pub files: &'a [String],
+}
+
 /// What happens to the entry of a part that is gone.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Gone {
     Remove,
     Keep,
+}
+
+/// The files of the code that the map reads only in part, or not at all
+/// (the entries of the readers): each part that only this file shows is
+/// missing, for example a service.
+#[must_use]
+pub fn partly_read(map: &Map) -> BTreeSet<&str> {
+    map.not_looked_for
+        .iter()
+        .filter(|entry| is_partly(&entry.text))
+        .filter_map(|entry| Some(entry.place.as_ref()?.path.as_str()))
+        .collect()
+}
+
+/// True for the text of an entry of a code file that a reader read only in
+/// part or not at all.
+#[must_use]
+pub fn is_partly(text: &str) -> bool {
+    text.ends_with(" that the map reads only in part")
+        || text == "files with a syntax error"
+        || text == "files too large or too deeply nested to read"
+}
+
+/// True when a part that is not on the map of now is perhaps not gone
+/// (D985): a manifest cannot be read, now or at `HEAD`, or a code file is
+/// read only in part and it was not so at `HEAD`.
+fn perhaps_there(now: Now, head: &Head) -> bool {
+    let before = partly_read(&head.map);
+    !now.unread.is_empty()
+        || head.unread
+        || partly_read(now.map)
+            .iter()
+            .any(|path| !before.contains(path))
 }
 
 /// Gives each entry its place for the map of now: the entry of a renamed
@@ -35,11 +81,11 @@ pub enum Gone {
 /// is asked only when an entry is no part of the map.
 pub fn settle<'h>(
     all: &mut EntryFiles,
-    now: &Map,
+    now: Now,
     gone: Gone,
     head: impl FnOnce() -> Option<&'h Head>,
 ) -> Vec<Moved> {
-    let homes = Homes::of(now);
+    let homes = Homes::of(now.map);
     let misplaced: Vec<String> = all
         .files
         .iter()
@@ -52,13 +98,14 @@ pub fn settle<'h>(
             all.set(&name, entry, &homes);
         }
     }
-    let orphans = all.orphans(now);
+    let orphans = all.orphans(now.map);
     if orphans.is_empty() {
         return Vec::new();
     }
     let Some(head) = head() else {
         return Vec::new();
     };
+    let perhaps = perhaps_there(now, head);
     let mut done = Vec::new();
     for (from, _) in orphans {
         let Some(old) = head
@@ -69,8 +116,12 @@ pub fn settle<'h>(
         else {
             continue;
         };
-        match new_parts(old, now, head, &all.names()).as_slice() {
-            [] if gone == Gone::Keep => {}
+        // Its code is still there: only the map does not show it.
+        if perhaps && is_there(&old.code.path, now.files) {
+            continue;
+        }
+        match new_parts(old, now.map, head, &all.names()).as_slice() {
+            [] if perhaps || gone == Gone::Keep => {}
             [] => {
                 all.remove(&from);
                 done.push(Moved::Removed { from });
@@ -87,6 +138,15 @@ pub fn settle<'h>(
         }
     }
     done
+}
+
+/// True when the path is a file of the tree, or a folder with one.
+fn is_there(path: &str, files: &[String]) -> bool {
+    let folder = format!("{}/", path.trim_end_matches('/'));
+    path == "."
+        || files
+            .iter()
+            .any(|file| file == path || file.starts_with(&folder))
 }
 
 /// The parts of now that can be the old part under a new name: new since
@@ -142,4 +202,4 @@ fn new_path(path: &str, now: &Map, head: &Head) -> String {
 }
 
 #[cfg(test)]
-mod tests;
+pub(super) mod tests;

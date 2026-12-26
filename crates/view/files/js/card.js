@@ -66,12 +66,10 @@ function aboutSection(part, removed, world) {
     content = texts.map(([block, from]) => element('div', 'text-block', [
       named && element('div', 'text-from', `From ${from}`), docText(block.text), block === own && writtenLine(own, world.links)]));
   }
-  const age = text && !removed ? world.ages.get(part.name) : null;
-  if (ageWords(age)) {
-    const changed = changeOf(part, world);
-    content.push(element('p', changed?.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age),
-      age.commit ? { title: age.commit } : null));
-  }
+  // The local server makes an age when its card opens (13b).
+  const ageLine = (age) => element('p', changeOf(part, world)?.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age), age.commit ? { title: age.commit } : null);
+  const age = world.ages.get(part.name);
+  if (text && !removed) content.push(age ? ageLine(age) : globalThis.{{NAME}}Age?.(part, world.ages, ageLine));
   const quiet = !removed && leftOutLine(world.leftOut.get(part.name) || []);
   return section('about', 'What it does', null, [
     removed ? content : world.edit(part, content),

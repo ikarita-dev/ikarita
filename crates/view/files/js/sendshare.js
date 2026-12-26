@@ -31,7 +31,7 @@ function base64urlText(bytes) {
 // The snapshot as `share` makes it (14c, step 3): the mode `shared`, no
 // name of a person (D596), nothing of the local server, and the edits of
 // `leaving`: they take out each file that is in no commit (14a, D780).
-function sharedSnapshot(position) {
+function sharedSnapshot(position, ages) {
   const { leaving = [], ...data } = JSON.parse(dataText());
   for (const [path, ...edit] of leaving) {
     const last = path.pop();
@@ -46,7 +46,7 @@ function sharedSnapshot(position) {
     // `<tool>/<model>` and `unknown` stay.
     if (own?.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';
   }
-  return `${JSON.stringify({ ...data, mode: 'shared', start: position, descriptionFiles: null, served: false })}\n`;
+  return `${JSON.stringify({ ...data, ...ages, mode: 'shared', start: position, descriptionFiles: null, served: false })}\n`;
 }
 
 // The steps 4 and 5 of the lock (14d): AES-256-GCM with the data `IKS1`,
@@ -107,10 +107,10 @@ function refusal(status, body) {
 
 // Lock, send, keep the token (14c, steps 3 to 9). Gives the link with the
 // key and the position.
-async function shareMap(service, position) {
+async function shareMap(service, position, ages) {
   const subtle = globalThis.crypto && crypto.subtle;
   if (!subtle || typeof CompressionStream !== 'function' || typeof fetch !== 'function') throw sendFailure('browser');
-  const { key, locked } = await lockShare(new TextEncoder().encode(sharedSnapshot(position)));
+  const { key, locked } = await lockShare(new TextEncoder().encode(sharedSnapshot(position, ages)));
   const token = base64urlText(crypto.getRandomValues(new Uint8Array(32)));
   const digest = new Uint8Array(await subtle.digest('SHA-256', new TextEncoder().encode(token)));
   const { status, body } = await askService(service, SHARES_ROUTE.slice(0, -1), {
@@ -242,9 +242,15 @@ function startShare(button, tip, position) {
     busy = true;
     button.setAttribute('aria-busy', 'true');
     const text = position();
-    const sharing = shareMap(service, text);
+    const locking = () => show([`Locking the map and sending it to ${service}…`]);
+    locking();
+    // A page of the local server first gets the ages that it does not have.
+    // The name is in quotes: the test page of the lock loads this file as it is.
+    const sharing = Promise.resolve(globalThis['{{NAME}}Ages']?.(show)).then((ages) => {
+      locking();
+      return shareMap(service, text, ages);
+    });
     const copied = copyLater(sharing.then((shared) => shared.link)).then(() => true, () => false);
-    show([`Locking the map and sending it to ${service}…`]);
     sharing.then(async (shared) => showShared(shared, await copied), (error) => show([
       element('strong', null, 'The map was not shared.'), ' ', sendReason(error, service),
       line('To share it, run:'), element('code', 'tip-command', shareCommand(service, text)), actions(),

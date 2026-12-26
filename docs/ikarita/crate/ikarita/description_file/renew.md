@@ -34,11 +34,11 @@ None.
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/renew.rs:13`](../../../../../src/description_file/renew.rs#L13)
 - [module `ikarita::version`](../version.md) · approximate · `use` line · [`src/description_file/renew.rs:14`](../../../../../src/description_file/renew.rs#L14)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::description_file::keep`](keep.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:9`](../../../../../src/description_file/keep.rs#L9)
+- [module `ikarita::description_file::keep`](keep.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:10`](../../../../../src/description_file/keep.rs#L10)
 
 Indirect: 3 more parts, through the parts above.
 

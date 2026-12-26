@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:35:10+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -354,6 +354,8 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 | `descriptions-bad` | error (each command that reads the map) | a description file of 29a cannot be read or breaks a rule | `ikarita: <file>:<line>: <reason>. Repair the file, then run the command again.` |
 | `descriptions-key-unknown` | warning | an entry has a key that this version does not know; it stays | `ikarita: <file>:<line>: this version of ikarita does not know the key '<key>'. It stays as it is.` |
 | `description-orphan` | warning (`map`, `check`, the hook) | an entry is no part of the map | `ikarita: <file> describes <stable name>, which is no part of the map. Run: ikarita describe --prune` |
+| `descriptions-kept` | warning (`map`, `check`, the hook) | a manifest cannot be read, or a code file only in part, and entries are no part of the map (29a, D985); it takes the place of `description-orphan` | `ikarita: cannot read <file>, so ikarita keeps <n> descriptions. Their parts are not on the map now. Repair the file, and they show again.` (for one: `1 description. Its part is … Repair the file, and it shows again.`; `<file> (and <n> more)`). For a code file that the map reads only in part: `cannot read all of <file>, …` with a last sentence, `If a part is really gone, run: ikarita describe --prune` |
+| `describe-prune-unread` | error (`describe --prune`) | the same | `ikarita: removed nothing: ikarita cannot read <file>, so these parts can come back. Repair the file first. To remove one text now, run "ikarita describe <name> --remove" with its name:`, then each name on its line |
 | `description-moved` | warning (`map`, the hook) | an entry followed its part | `ikarita: the description of <stable name> is now the description of <stable name>.` |
 | `description-removed` | warning (`map`, the hook) | an entry went with its part | `ikarita: removed the description of <stable name>: the part is gone.` |
 | `descriptions-renewed` | warning (`map`, the hook) | entries got a new hash of the same code at an update of the tool (D760) | `ikarita: <n> descriptions have a new code hash: this version of ikarita finds more in their parts, and their code did not change.` (`1 description has … its part, and its code`) |

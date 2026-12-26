@@ -4,12 +4,12 @@ title: "ikarita spec 29a — the description file: descriptions outside the code
 description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code with no comments, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, a folder that git ignores, and the move of an entry when a part moves. The first of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T18:58:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:30:13+09:00" }
 ---
 
 This file is the first of three files on the description file. It says what the file is. The owner accepted the
 design on 2026-12-23, and it is built. The rows D513 to D527, D547 to
-D549 and D590 to D596 are in [the decisions](/decisions.md).
+D549, D590 to D596 and D985 are in [the decisions](/decisions.md).
 
 | File | What it specifies |
 | --- | --- |
@@ -343,7 +343,8 @@ stable name, and its entry must follow it.
      (an App with a new name in its manifest), when exactly one new part
      fits (D549);
   3. for each part of `HEAD` with an entry that is not on the map of the
-     index and that no rename explains: the entry is removed.
+     index and that no rename explains: the entry is removed, but not while
+     ikarita cannot read a file ("A file that ikarita cannot read").
 
   An entry of a name that `HEAD` never had, or with two possible new
   parts, stays, with the warning `description-orphan`.
@@ -357,6 +358,56 @@ stable name, and its entry must follow it.
   ikarita describe --prune` (exit as before: it never fails).
 - So the committed pages depend only on the commit (D69): the moves are a
   write of an input file at the commit, as the hook writes the map.
+
+## A file that ikarita cannot read
+
+(D985, I25) A part that is not on the map is not always gone. When a person
+commits a `package.json` with a conflict mark of git, the map has no App for
+it, and its parts come back when the file is repaired. Before
+`0.1.0-alpha.38` the hook removed their texts at the first commit, so they
+came back with no text.
+
+**While ikarita cannot read one or more manifests of the tree, no entry goes,
+from no folder.** The rule is wide on purpose. A service, a table or a
+library is not in the folder of the file, and one root file can hide members
+in other folders.
+
+- **A manifest** says which parts there are: a `package.json`, a
+  `tsconfig.json` or `jsconfig.json`, a `vercel.json`, a `composer.json`, a
+  Python manifest, a `Gemfile`, a gemspec and a schedule file of Ruby. It
+  cannot be read when its format is broken, also by a conflict mark of git.
+  An empty manifest counts too, in each language, also when the language
+  accepts it.
+- **A broken `Cargo.toml`, `go.mod` or Wrangler file** stops the map (D59),
+  so no entry changes.
+- **A code file with a syntax error** hides parts too: a service that only
+  this file calls, or the modules of a Rust file. The same rule holds when the
+  map reads a code file only in part and did not at `HEAD`. A file that was
+  already so at `HEAD` does not count, because some repositories hold one for
+  ever, and their old entries must go. A changed file with conflict marks of git
+  counts in the same way, because some parsers read it with no error.
+- **A file that the person deletes, and an empty code file,** is a removal, as
+  before.
+- **A move:** the entry of a part whose code is still at its path stays at
+  its name. It never goes to another part, also not to a new part at the same
+  path. A rename of git moves the entry as before.
+- **The commit of the repair of a manifest** also removes nothing, because
+  `HEAD` cannot say which parts were gone and which ones were not read.
+- **`map`, the hook and `check`** print one line for all these entries in
+  place of `description-orphan`: `descriptions-kept`
+  ([10d](/spec/10d-commands-output.md)). It names the file. With no such
+  entry there is no line, so a repository that holds a broken file for a test
+  does not see it at each commit.
+- **`describe --prune`** removes nothing while a manifest cannot be read, and
+  gives the error `describe-prune-unread`. With only a code file that is read
+  in part, it works as before. `describe <stable name> --remove` removes one
+  text whose part is not on the map
+  ([29b](/spec/29b-description-file-command.md)).
+- **After the repair**, an entry of a part that is really gone has the
+  warning `description-orphan`, as before.
+
+The cost: a part that a person removes in the same commit as such a file
+keeps its text until `describe --prune`.
 
 # An update of the tool
 

@@ -15,7 +15,7 @@ pub fn ages(hist: &Hist) -> Vec<DescriptionAge> {
     let history = history(hist, &repository);
     let map = hist.map_now(&repository);
     let status = history.uncommitted().expect("the status");
-    history.ages(&map, &status)
+    history.ages(&map, &status).all()
 }
 
 /// The age of one part.
@@ -137,7 +137,9 @@ fn in_a_shallow_clone_on_or_before_the_oldest_commit() {
     let repository = hist.repository_in(&clone);
     let history = history(&hist, &repository);
     let map = hist.map_now(&repository);
-    let ages = history.ages(&map, &history.uncommitted().expect("the status"));
+    let ages = history
+        .ages(&map, &history.uncommitted().expect("the status"))
+        .all();
     let age = &ages[0];
     let head = hist.rev("HEAD");
     assert_eq!(age.commit.as_deref(), Some(head.as_str()));
@@ -196,7 +198,9 @@ fn a_git_call_that_does_not_stop_in_its_limit_gives_an_unknown_age() {
         .expect("a history")
         .with_age_limit(Duration::from_secs(1));
     let map = hist.map_now(&repository);
-    let ages = history.ages(&map, &history.uncommitted().expect("the status"));
+    let ages = history
+        .ages(&map, &history.uncommitted().expect("the status"))
+        .all();
     assert_eq!(ages.len(), 2);
     assert!(ages.iter().all(|age| age.state == AgeState::Unknown));
     let age = age_of(&ages, "crate:shop-notes");

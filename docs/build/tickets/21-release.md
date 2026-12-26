@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:46:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:40:50+09:00" }
 ---
 
 ## Question
@@ -872,8 +872,54 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`, on
-2026-12-26; nothing is published. It has the card of a table with what the table is for
+The release `0.1.0-alpha.38` is prepared on `release/0.1.0-alpha.38`, on
+2026-12-26; nothing is published. It has three parts. The first one: the page of `ikarita open` in a
+terminal shows before the ages of the descriptions are ready, and a new commit asks git only
+for the ages that it can change (I18, D974), in `13b`. The second one: the folder
+of the helpers of a Next.js app is open when it hides a way (I20, D977, D978), in `33g`, with
+two repairs of the picture of a request (I19, D975, D976), in `33f`.
+The third one: a file that ikarita cannot read removes no description (I25, D985), in `29a`.
+The release adds no crate. The map data keeps format 10 and the snapshot keeps version 19.
+
+- **The snapshot.** The new facts of the sign-in are only for the places of the picture. For
+  the example `js-next-workshop` and for `boxyhq/saas-starter-kit`, the snapshots of
+  `0.1.0-alpha.37` and of this version have the same keys with the same types. The view of each version
+  opened the data of the other one in Chromium: each of the three pictures is the same as in
+  its own view, with no error. In the cards only the number of `Indirect` is different (D987). An older view shows the open folder too.
+- **The committed map.** Its 55 and 309 files are the same for these two apps, but for the
+  version.
+- **The time.** On a generated repository with 5 000 PHP files, each with a comment, the
+  first `open` takes 2.0 s; it took 29.7 s. With 500 files it takes 0.5 to 0.9 s; it took
+  2.7 to 3.3 s. The other ages are ready 24 s and 3 s after that. A click on `Share` before
+  then waits for them.
+- **The ages are the same.** At 320 commits of five repositories, one of them also as a
+  shallow clone, the ages with the kept ones of an older commit are the ages with no cache.
+- **The size.** `/age.js` and `/age.css` have 1 566 bytes, with a limit of 3 000.
+- **Texts.** The README and the guide say that the date comes after the rest of the card and
+  that `Share` waits for all dates.
+- **The site.** The home page keeps its look. The live map of the Next.js example is at 85 % at
+  1440 × 900; it was at 82 % in `0.1.0-alpha.37`. The pictures of the site and the guide are
+  new.
+- **The marks of an open folder.** In Impact its inside is not dim (D987), and in Change one new
+  relation has one line (D988). In 86 examples with two commits, 16 of 724 marked lines do not
+  show, and no relation is without its line.
+- **The size of the page.** The style and the script have 215 969 bytes in the mode `local`, with
+  a limit of 216 000. The next change of the page must first make room.
+- **The hook.** With the rules of the third part, a commit takes the same time as with
+  `0.1.0-alpha.37`: 3.4 s of processor time in the repository with 5 000 files, and 2.8 s in
+  this repository, for each of the two versions.
+- **A repository on `0.1.0-alpha.37`.** The local builds of the two versions, which act as
+  release builds (`IKARITA_TEST_RELEASE_BUILD`), ran on each example that `0.1.0-alpha.37` can
+  read (189 of 195).
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.37` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - Only the version changes. No page comes and no page goes.
+- **The tests.** `cargo xtask ci` passes. The complete browser tests in Chromium, Firefox and
+  WebKit pass: 1 382, with 13 skipped. The tests of the share service and of `share` pass.
+
+The release `0.1.0-alpha.37` is published on 2026-12-26 (run 51903586168, the tag
+on 20b38bcf). It has the card of a table with what the table is for
 first (D972), its columns and a query to copy (D969), and the tables that a foreign key
 joins with it (D973), in `36b`, and a map of a commit that does not copy the media of the
 repository (D971), in `13a`. It adds no crate. The map data keeps format 10 and the
@@ -902,8 +948,8 @@ snapshot keeps version 19: only the local server gives this data (D966).
 - **An older share.** The test of the older shares gives the view of `0.1.0-alpha.36` the
   file `snapshot-19.json`.
 
-The release `0.1.0-alpha.36` is prepared on `release/0.1.0-alpha.36`, on
-2026-12-26; nothing is published. It has the addresses to check for Rails and one closed
+The release `0.1.0-alpha.36` is published on 2026-12-26 (run 51898786515, the tag
+on 620288ab). It has the addresses to check for Rails and one closed
 row for the approximate addresses of each framework (`33h`, D950 to D959). It adds no
 crate. The map data keeps format 10 and the snapshot has version 19 (D959).
 
@@ -934,8 +980,8 @@ crate. The map data keeps format 10 and the snapshot has version 19 (D959).
 - **An older share.** The views of `0.1.0-alpha.34` and `0.1.0-alpha.35` open the file
   `snapshot-18.json`.
 
-The release `0.1.0-alpha.35` is prepared on `release/0.1.0-alpha.35`, on
-2026-12-26; nothing is published. It has what an address does now that it did not do
+The release `0.1.0-alpha.35` is published on 2026-12-26 (run 51886298637, the tag
+on df56933d). It has what an address does now that it did not do
 before and the place that makes a table (`36b`, D960 to D968), and the commit of the map
 that `ikarita map` suggests (`10b`, D970). It adds no crate. The map data keeps format 10
 and the snapshot keeps version 18: only the local server gives the differences (D966).

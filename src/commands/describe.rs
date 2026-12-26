@@ -14,7 +14,7 @@ use crate::history::time::utc_time;
 use crate::history::{AgeState, History};
 use crate::messages::{
     describe_ambiguous, describe_bad_by, describe_bad_text, describe_by_missing,
-    describe_import_skipped, describe_unknown_part, describe_words,
+    describe_import_skipped, describe_prune_unread, describe_unknown_part, describe_words,
 };
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
@@ -57,7 +57,7 @@ struct DescribeResult<'a> {
 ///
 /// `describe-unknown-part`, `describe-ambiguous`, `describe-bad-text`,
 /// `describe-by-missing`, `describe-bad-by`, `descriptions-bad`,
-/// `write-failed`, and the errors of `map`.
+/// `describe-prune-unread`, `write-failed`, and the errors of `map`.
 pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32, ErrorMessage> {
     // The words first: a wrong one needs no map.
     if let Some(rule) = options.by.as_deref().and_then(by_rule) {
@@ -84,15 +84,36 @@ pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32
     }
     let map = working.made.map.clone();
     let homes = Homes::of(&map);
+    if options.act == Act::Prune {
+        let orphans = working.all.orphans(&map).into_iter();
+        let names = orphans.map(|(name, _)| name).collect();
+        if let Some(stop) = describe_prune_unread(&working.made.unread, names) {
+            return Err(stop);
+        }
+    }
+    // The text of a part that is not on the map goes by its stable name.
+    let orphan = match (options.act, &options.part) {
+        (Act::Remove, Some(name)) => working
+            .all
+            .orphans(&map)
+            .into_iter()
+            .find(|(orphan, _)| orphan == name),
+        _ => None,
+    };
     let part = match &options.part {
+        Some(_) if orphan.is_some() => None,
         Some(name) => Some(find(&map, name).map_err(|error| match error {
             NotFound::Unknown => describe_unknown_part(name),
             NotFound::Ambiguous(names) => describe_ambiguous(name, &names),
         })?),
         None => None,
     };
-    let (items, line) = match (options.act, part) {
-        (Act::Write, Some(part)) => {
+    let (items, line) = match (options.act, part, orphan) {
+        (_, _, Some((name, file))) => {
+            let line = describe_words::removed(&name, Some(&file));
+            (vec![removed(&mut working, name, file)], line)
+        }
+        (Act::Write, Some(part), None) => {
             let by = match &options.by {
                 Some(by) => by.clone(),
                 None => person(repository.git(), &repository.root),
@@ -111,34 +132,25 @@ pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32
                 describe_words::wrote(&label_of(part, &repository.root), file, changed),
             )
         }
-        (Act::Remove, Some(part)) => {
+        (Act::Remove, Some(part), None) => {
             let items = items_of(&working, &homes, &[part]);
             working.all.remove(part.name.as_str());
             let file = items.first().map(|item| item.file.as_str());
             let line = describe_words::removed(&label_of(part, &repository.root), file);
             (items, line)
         }
-        (Act::Import, _) => import(run, &repository, &mut working, &homes)?,
-        (Act::Prune, _) => {
+        (Act::Import, _, None) => import(run, &repository, &mut working, &homes)?,
+        (Act::Prune, _, None) => {
             let items: Vec<Item> = working
                 .all
                 .orphans(&map)
                 .into_iter()
-                .map(|(name, file)| {
-                    let old = working.all.remove(&name).map(|old| old.entry);
-                    Item {
-                        label: name.clone(),
-                        part: name,
-                        file,
-                        by: old.as_ref().and_then(|old| old.by.clone()),
-                        at: old.and_then(|old| old.at),
-                    }
-                })
+                .map(|(name, file)| removed(&mut working, name, file))
                 .collect();
             let line = describe_words::pruned(items.len());
             (items, line)
         }
-        (Act::Stale | Act::Write | Act::Remove, _) => {
+        (Act::Stale | Act::Write | Act::Remove, _, None) => {
             let old = |part: &Part| {
                 let (_, entry) = working.all.entry(part.name.as_str(), &homes)?;
                 entry.entry.code.clone()
@@ -213,6 +225,18 @@ fn print(
     run.output.result(&text);
 }
 
+/// Removes the entry of a stable name, for the result.
+fn removed(working: &mut Working, name: String, file: String) -> Item {
+    let old = working.all.remove(&name).map(|old| old.entry);
+    Item {
+        label: name.clone(),
+        part: name,
+        file,
+        by: old.as_ref().and_then(|old| old.by.clone()),
+        at: old.and_then(|old| old.at),
+    }
+}
+
 /// The entries of parts, for the result.
 fn items_of(working: &Working, homes: &Homes, parts: &[&Part]) -> Vec<Item> {
     parts
@@ -254,7 +278,7 @@ fn import(
         }
     }
     let history = History::new(repository, run.env, run.version)?;
-    let ages = history.ages(&comments, &history.uncommitted()?);
+    let ages = history.ages(&comments, &history.uncommitted()?).all();
     let now = Moment::now(repository.git(), &repository.root)?;
     let mut done = Vec::new();
     // The code with its comment has the hash of the code without it.

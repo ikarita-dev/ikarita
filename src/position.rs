@@ -165,7 +165,7 @@ impl Position {
 /// Decodes each `%XX`; never `+` to a space. A `%` that is not followed by
 /// two hexadecimal digits stays as it is. None when the bytes are not
 /// valid UTF-8.
-fn decode(value: &str) -> Option<String> {
+pub(crate) fn decode(value: &str) -> Option<String> {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut at = 0;
