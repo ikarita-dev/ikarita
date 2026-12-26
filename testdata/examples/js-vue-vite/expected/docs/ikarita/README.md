@@ -24,6 +24,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - scripts of component files in a language that the map cannot read
   - [`src/components/Legacy.vue:1`](../../src/components/Legacy.vue#L1)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write

@@ -49,6 +49,7 @@ A page with the section "Addresses to check" names the addresses that can use it
   - [`config/routes.rb:5`](../../config/routes.rb#L5)
 - routes whose path is not a fixed text
   - [`config/routes.rb:32`](../../config/routes.rb#L32)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write

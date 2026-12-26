@@ -25,6 +25,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`library/api/readers.py:14`](../../library/api/readers.py#L14)
 - routes whose path is not a fixed text
   - [`library/api/readers.py:22`](../../library/api/readers.py#L22)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write

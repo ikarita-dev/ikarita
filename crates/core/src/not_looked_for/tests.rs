@@ -33,6 +33,7 @@ fn the_general_entries_are_always_present() {
             "entry points of frameworks with no pattern",
             "outside services and databases that no package of the catalog names",
             "pages that show a content folder through more than 6 steps, or with no line of the map",
+            "services at an address that the code gives to a function of its own, which sends the request",
             "services that the code reaches by an address from configuration or a variable",
             "tests, examples, benchmarks and build scripts",
             "the difference between a read and a write",

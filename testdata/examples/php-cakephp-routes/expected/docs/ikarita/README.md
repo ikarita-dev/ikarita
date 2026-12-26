@@ -40,6 +40,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
   - [`config/routes.php:31`](../../config/routes.php#L31)
 - routes whose path is not a fixed text
   - [`config/routes.php:30`](../../config/routes.php#L30)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates

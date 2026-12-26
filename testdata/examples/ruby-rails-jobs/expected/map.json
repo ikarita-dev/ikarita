@@ -1316,6 +1316,10 @@
       "place": null
     },
     {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
       "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },

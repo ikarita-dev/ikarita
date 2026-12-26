@@ -8,7 +8,7 @@ use crate::run::ReaderFacts;
 /// The general entries (02b; 21a; 22a; 28a; 33a). No reader gives them; they are always
 /// present, also when a reader did not run. The guide of the site lists
 /// each one (D186), and a test checks it.
-pub const GENERAL: [&str; 11] = [
+pub const GENERAL: [&str; 12] = [
     "calls over the network with no fixed address or path in the code",
     "SQL tables",
     "the difference between a read and a write",
@@ -16,6 +16,7 @@ pub const GENERAL: [&str; 11] = [
     "entry points of frameworks with no pattern",
     "outside services and databases that no package of the catalog names",
     "services that the code reaches by an address from configuration or a variable",
+    "services at an address that the code gives to a function of its own, which sends the request",
     "tests, examples, benchmarks and build scripts",
     "a static folder that a configuration of the framework moves",
     "pages that show a content folder through more than 6 steps, or with no line of the map",

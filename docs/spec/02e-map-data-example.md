@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data: an example"
 description: "Gives one complete example of valid map data, an excerpt of example-shop, in the exact byte form of the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:45:36+09:00" }
 ---
 
 This file is the fifth of five files on the model of ikarita v0. It gives
@@ -274,6 +274,10 @@ the same texts.
     },
     {
       "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
       "place": null
     },
     {

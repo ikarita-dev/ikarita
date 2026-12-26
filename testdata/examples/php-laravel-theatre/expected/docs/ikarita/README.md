@@ -38,6 +38,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
 - queries of a CakePHP or a Laravel app whose table the code does not name
   - [`app/Http/Controllers/AccountController.php:22`](../../app/Http/Controllers/AccountController.php#L22)
   - [`app/Http/Controllers/ShowController.php:58`](../../app/Http/Controllers/ShowController.php#L58)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates

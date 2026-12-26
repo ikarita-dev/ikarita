@@ -39,6 +39,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
 - queries of a CakePHP or a Laravel app whose table the code does not name
   - [`src/Controller/DeskController.php:19`](../../src/Controller/DeskController.php#L19)
   - [`src/Controller/ReportsController.php:37`](../../src/Controller/ReportsController.php#L37)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates

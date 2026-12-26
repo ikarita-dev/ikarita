@@ -32,6 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`app.rb:1`](../../app.rb#L1)
 - requires whose path is not a fixed text
   - [`app.rb:2`](../../app.rb#L2)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write

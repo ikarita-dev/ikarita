@@ -4,7 +4,7 @@ title: "ikarita spec — outside services found by an address in the code"
 description: "How 0.1.0-alpha.8 finds the outside services that the code reaches by an address: what an address is, where it counts and where it does not, the host and nothing more, the request rule for an address that no catalog names, the address facts of the Rust, Go and JavaScript readers, the hosts of the Wrangler routes, the address join of the core, the web address part, the relations and facts, the entries of what the map did not look for, and the tests. The first of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:45:36+09:00" }
 ---
 
 This file is the first of four files on `0.1.0-alpha.8` (D213, D288,
@@ -336,6 +336,12 @@ facts. In the order of the names of facts (02b), `host` comes after
   catalog (21a). A rule by the function can come later.
 
 # What the map did not look for
+
+The request rule finds an address only in the call that sends the request. An
+app that gives the address to a function of its own (`send("https://…")`) has
+no box for a host that no catalog names. The general entry
+`services at an address that the code gives to a function of its own, which sends the request`
+says it (D1073).
 
 The general entry `services that the code reaches by an address` of 21a
 becomes `services that the code reaches by an address from configuration

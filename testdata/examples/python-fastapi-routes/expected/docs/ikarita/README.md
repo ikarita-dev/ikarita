@@ -26,6 +26,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - routes whose path is not a fixed text
   - [`booking/routers/drafts.py:4`](../../booking/routers/drafts.py#L4)
   - [`booking/routers/reports.py:6`](../../booking/routers/reports.py#L6)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
