@@ -52,12 +52,15 @@ pub struct Work {
 pub struct Line {
     pub text: String,
     pub over: bool,
+    /// Above 5/6 of the limit: it passes here, and another machine can fail.
+    pub near: bool,
 }
 
 pub fn line(what: &str, times: f64, limit: f64) -> Line {
     Line {
         text: format!("{what}: {times:.2} (at most {limit})"),
         over: times > limit,
+        near: times > limit * 5.0 / 6.0,
     }
 }
 
@@ -111,6 +114,14 @@ fn found(works: &[Work], machine: f64) -> Vec<String> {
     let lines = languages(works, Least(0.5 * machine), 14.0);
     let over = lines.into_iter().filter(|line| line.over);
     over.map(|line| line.text).collect()
+}
+
+#[test]
+fn a_number_near_its_limit_is_marked_and_passes() {
+    // The way of an address in Next.js had 1.46 here and 1.70 on a runner.
+    let marks = [1.2, 1.46, 1.6].map(|times| line("a", times, SHARE));
+    assert_eq!(marks.each_ref().map(|line| line.near), [false, true, true]);
+    assert_eq!(marks.each_ref().map(|line| line.over), [false, false, true]);
 }
 
 #[test]
