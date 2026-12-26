@@ -131,8 +131,14 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     let mut starts: HashMap<(&StableName, &str), (&RouteStart, usize)> = HashMap::new();
     let uses: Vec<Uses> = all.iter().map(|own| Uses::of(map, &own.facts)).collect();
     for (reader, ReaderFacts { facts, .. }) in all.iter().enumerate() {
+        // The steps are in the order of their starts.
+        let mut last: Option<(&Stop, usize)> = None;
         for step in &facts.steps {
-            let from = graph.stop(&step.from);
+            let from = match last {
+                Some((stop, at)) if *stop == step.from => at,
+                _ => graph.stop(&step.from),
+            };
+            last = Some((&step.from, from));
             let to = graph.stop(&step.to);
             graph.next[from].push((to, step.sure));
         }

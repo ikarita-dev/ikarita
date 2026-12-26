@@ -98,7 +98,7 @@ test('a window of 1024 px shows the bar and the controls of the size with no cut
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024);
 });
 
-test('a Rails app: the words show completely, and the map says that it does not know the addresses of a change', async ({ page }) => {
+test('a Rails app: the words show completely, and Impact has the addresses to check', async ({ page }) => {
   const watched = await watch(page, pages().bikes);
   await open(page, pages().bikes);
   const cut = await page.locator('#map .item-text, #map .station .kind, #map .fact-line, #map .path-box .label').evaluateAll((all) => all
@@ -106,6 +106,7 @@ test('a Rails app: the words show completely, and the map says that it does not 
   expect(cut).toEqual([]);
   await box(page, 'ruby-folder:app/models').click({ position: { x: 30, y: 12 } });
   await page.locator('#views [data-view="impact"]').click();
-  await expect(page.locator('.card')).toContainText('The map does not know the addresses for this framework yet.');
+  await expect(page.locator('.card .to-check .route').first()).toBeVisible();
+  await expect(page.locator('.card')).not.toContainText('does not know the addresses');
   expect(await watched.all()).toEqual([]);
 });

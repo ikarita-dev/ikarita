@@ -165,6 +165,7 @@ impl<'s> Walk<'s> {
             line: line_of(node),
             top: self.scopes.is_empty(),
             superclass,
+            outer: self.scopes.last().map_or(0, |outer| outer.nesting),
             doc: None,
         });
         self.rows.push(node.start_position().row);
@@ -319,6 +320,7 @@ impl<'s> Walk<'s> {
             decl.doc = doc::above(&self.comments, *row);
         }
         let lines: Vec<&str> = self.source.lines().collect();
+        self.file.autoload = super::autoload::folders(self.source);
         self.file.doc = doc::file_comment(&self.comments, &lines);
         super::env::link(&mut self.file.locals, &self.file.env);
         self.file

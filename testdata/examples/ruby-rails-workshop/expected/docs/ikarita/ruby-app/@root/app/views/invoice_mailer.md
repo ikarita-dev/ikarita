@@ -30,6 +30,10 @@ Indirect: 4 more parts, through the parts above.
 
 - [Rails mailers `app/mailers`](../mailers.md) · exact · 1 relation of a part inside · [`app/mailers/invoice_mailer.rb:3`](../../../../../../app/mailers/invoice_mailer.rb#L3)
 
+## Addresses to check
+
+- `issued.html.erb`: `/repairs/:repair_id/invoice`
+
 ## Neighbours
 
 ```mermaid

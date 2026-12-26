@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/patients/:patient_id/appointments`
+
 ## Neighbours
 
 None.

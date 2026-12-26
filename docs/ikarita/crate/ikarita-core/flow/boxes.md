@@ -33,6 +33,8 @@ None.
 - [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:13`](../../../../../crates/core/src/flow/facts.rs#L13)
 - [module `ikarita-core::flow::module`](module.md) · approximate · `use` line · [`crates/core/src/flow/module.rs:10`](../../../../../crates/core/src/flow/module.rs#L10)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

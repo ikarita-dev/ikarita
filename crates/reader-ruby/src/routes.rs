@@ -17,7 +17,7 @@ use ikarita_model::{Budget, HOLE, NotLookedFor, Place};
 use crate::entries::{GEM_ROUTES, PATH_NOT_FIXED, entry};
 use crate::parse::{Arg, DslFile};
 
-pub(crate) use scope::Scope;
+pub(crate) use scope::{Options, Scope};
 
 /// The pattern of a route (03c).
 pub(crate) const ROUTE: &str = "rails-route";
@@ -197,6 +197,15 @@ pub(crate) fn words(arg: &Arg) -> Vec<String> {
 /// routes.
 const HELPERS: [&str; 2] = ["direct", "resolve"];
 
+/// The scope of a file of `draw` and of a concern: their code is not in the
+/// block of `with_options`.
+fn without_options(scope: &Scope) -> Scope {
+    Scope {
+        options: Options::default(),
+        ..scope.clone()
+    }
+}
+
 impl Draw<'_> {
     fn place(&self, source: usize, index: usize) -> Place {
         let source = &self.sources[source];
@@ -225,18 +234,13 @@ impl Draw<'_> {
     fn call(&mut self, source: usize, index: usize, scope: &Scope, depth: usize) {
         let call = &self.sources[source].file.calls[index];
         let inner = self.sources[source].children[index].clone();
-        let (method, args, block, receiver) = (
-            call.method.clone(),
-            call.args.clone(),
-            call.block,
-            call.receiver.is_some(),
-        );
-        if receiver {
+        let (method, block, param) = (call.method.clone(), call.block, call.param.clone());
+        let Some(args) = scope.options.of(call.receiver.as_deref(), &call.args) else {
             // A loop (`%w[a b].each do`) holds routes; another call with a
             // receiver adds none.
             self.block(source, &inner, scope, depth + 1);
             return;
-        }
+        };
         if let Some(verb) = verbs::verb(&method) {
             self.verb(source, index, verb, &args, scope);
             return;
@@ -259,6 +263,13 @@ impl Draw<'_> {
                 let next = scope.enter(&method, &args);
                 self.block(source, &inner, &next, depth + 1);
             }
+            "with_options" => {
+                let next = Scope {
+                    options: scope.options.enter(param.as_deref(), args),
+                    ..scope.clone()
+                };
+                self.block(source, &inner, &next, depth + 1);
+            }
             "concern" => {}
             "concerns" => {
                 for name in args.iter().flat_map(words) {
@@ -274,7 +285,7 @@ impl Draw<'_> {
                     if !self.open.contains(&path) {
                         self.open.push(path);
                         let roots = self.sources[at].roots.clone();
-                        self.block(at, &roots, scope, depth + 1);
+                        self.block(at, &roots, &without_options(scope), depth + 1);
                         self.open.pop();
                     }
                 }
@@ -296,7 +307,7 @@ impl Draw<'_> {
         }
         self.open.push(key);
         let inner = self.sources[source].children[index].clone();
-        self.block(source, &inner, scope, depth + 1);
+        self.block(source, &inner, &without_options(scope), depth + 1);
         self.open.pop();
     }
 
@@ -318,5 +329,7 @@ impl Draw<'_> {
     }
 }
 
+#[cfg(test)]
+mod options_tests;
 #[cfg(test)]
 mod tests;

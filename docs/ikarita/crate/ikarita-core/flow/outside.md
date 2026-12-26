@@ -34,7 +34,7 @@ Indirect: 6 more parts, through the parts above.
 - [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:16`](../../../../../crates/core/src/flow/facts.rs#L16)
 - [module `ikarita-core::flow::level`](level.md) · approximate · `use` line · [`crates/core/src/flow/level.rs:10`](../../../../../crates/core/src/flow/level.rs#L10)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

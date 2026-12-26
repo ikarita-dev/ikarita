@@ -29,6 +29,10 @@ None.
 
 - [Rails controllers `app/controllers`](../controllers.md) · approximate · 2 relations of parts inside · [`app/controllers/api/readings_controller.rb:5`](../../../../../../app/controllers/api/readings_controller.rb#L5)
 
+## Addresses to check
+
+- `/api/readings`, `/plants`, `/plants/:id`
+
 ## Neighbours
 
 ```mermaid

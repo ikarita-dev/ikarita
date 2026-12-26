@@ -37,6 +37,23 @@ pub(super) fn format(path: &str) -> &str {
     format.split(['+', '.']).next().unwrap_or(format)
 }
 
+/// The views that Rails shows in a page of a format: the ones of the format,
+/// else the ones of HTML, as a stream does. With none of the two, all.
+pub(super) fn in_format<'v, 'a>(views: &'v [&'a str], wanted: &str) -> Vec<&'a str> {
+    let is_html = |own: &str| matches!(own, "html" | "");
+    let of = |wanted: &str| -> Vec<&'a str> {
+        let same = |path: &&&str| {
+            let own = format(path);
+            own.is_empty() || own == wanted || (is_html(own) && is_html(wanted))
+        };
+        views.iter().filter(same).copied().collect()
+    };
+    [of(wanted), of("html"), views.to_vec()]
+        .into_iter()
+        .find(|found| !found.is_empty())
+        .unwrap_or_default()
+}
+
 impl<'a> Views<'a> {
     pub(crate) fn new(repo: &'a [String], app: &App) -> Self {
         let root = views_of(app);
@@ -128,13 +145,7 @@ pub(super) fn levels<'f>(
         else {
             break;
         };
-        let mut nesting = Vec::new();
-        let mut outer = decl.name.as_str();
-        while let Some((up, _)) = outer.rsplit_once("::") {
-            nesting.push(up.to_owned());
-            outer = up;
-        }
-        match index.resolve(above, &nesting) {
+        match index.above(file, decl) {
             Some(up) => up.clone_into(&mut own),
             None => {
                 let name = above.trim_start_matches("::").strip_suffix("Controller");
@@ -154,7 +165,7 @@ pub(super) fn levels<'f>(
 
 #[cfg(test)]
 mod tests {
-    use super::format;
+    use super::{format, in_format};
 
     #[test]
     fn the_format_of_a_view_is_between_its_name_and_its_handler() {
@@ -167,5 +178,15 @@ mod tests {
         ] {
             assert_eq!(format(path), expected, "{path}");
         }
+    }
+
+    #[test]
+    fn a_page_shows_the_partial_of_its_format() {
+        let all = ["a/_x.html.erb", "a/_x.json.jbuilder"];
+        assert_eq!(in_format(&all, "html"), [all[0]]);
+        assert_eq!(in_format(&all, "json"), [all[1]]);
+        assert_eq!(in_format(&all, "turbo_stream"), [all[0]]);
+        assert_eq!(in_format(&all[1..], "html"), [all[1]]);
+        assert_eq!(in_format(&["a/_x.erb", all[0]], "json"), ["a/_x.erb"]);
     }
 }

@@ -10,24 +10,31 @@ use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Parser, Tree};
 
 mod address;
+mod autoload;
+mod chain;
 mod collect;
 mod constant;
 mod doc;
 mod dsl;
 mod env;
 mod gemfile;
+mod inside;
 mod model;
 mod reads;
+mod redirects;
 pub(crate) mod repair;
 mod settings;
 mod shown;
+mod views;
 mod walk;
 
 pub(crate) use address::FoundAddress;
+pub(crate) use chain::{Chain, Link, Root};
 pub(crate) use doc::Doc;
 pub(crate) use dsl::{Arg, DslFile};
 pub(crate) use env::{EnvRead, LocalAddress};
 pub(crate) use gemfile::{Gem, Gemfile, Gemspec};
+pub(crate) use inside::{Inside, Macro, Member};
 pub(crate) use model::{Association, Def};
 pub(crate) use reads::{FoundRead, Start as ReadStart};
 pub(crate) use settings::{Setting, SettingKind, stores, tables};
@@ -47,6 +54,9 @@ pub(crate) struct Decl {
     pub top: bool,
     /// The superclass of a `class`, when it is a constant name.
     pub superclass: Option<String>,
+    /// The index in `RbFile::nestings` of the statements around it: Ruby
+    /// looks for the superclass there, and not in the new class.
+    pub outer: u32,
     /// The `#` block directly above the statement (27b).
     pub doc: Option<Doc>,
 }
@@ -95,6 +105,8 @@ pub(crate) struct RbFile {
     pub doc: Option<Doc>,
     /// The names of `config.autoload_lib(ignore: …)` (27a).
     pub autoload_ignore: Vec<String>,
+    /// The other folders that a Rails app loads (33h).
+    pub autoload: Vec<String>,
     /// The reads of an environment variable (27c, "Variables").
     pub env: Vec<EnvRead>,
     /// The local addresses (27c, D441).
@@ -105,6 +117,8 @@ pub(crate) struct RbFile {
     pub defs: Vec<Def>,
     /// The templates that the code names (33f).
     pub shown: Vec<ShownName>,
+    /// What each method does (33h).
+    pub inside: Inside,
     /// The tables of the models, and the names in the settings of the e-mails,
     /// the files and the sign-in (33f).
     pub settings: Vec<Setting>,
@@ -161,6 +175,7 @@ impl RbParser {
             },
             |(tree, source)| {
                 let mut file = walk::facts_of(&tree, &source);
+                file.inside = inside::inside(&tree, &source);
                 if address::has_address(&source) || reads::has_read(&source) {
                     let collector = collect::collect(&tree, &source);
                     address::addresses(&collector, &source, &mut file);
@@ -169,6 +184,13 @@ impl RbParser {
                 file
             },
         )
+    }
+
+    /// What the Ruby code of a view does (33h).
+    pub(crate) fn view(&mut self, path: &str, source: &str) -> Inside {
+        let code = views::code(path, source);
+        let tree = self.parser.parse(&code, None);
+        tree.map_or_else(Inside::default, |tree| inside::inside(&tree, &code))
     }
 
     /// The gems of a `Gemfile`.

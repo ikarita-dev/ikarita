@@ -29,6 +29,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/repairs/:id/finish`, `/repairs/:repair_id/invoice`
+
 ## Neighbours
 
 ```mermaid

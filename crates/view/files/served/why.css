@@ -32,6 +32,7 @@
 .shows-commit .frame-row:not(:has(.row-sign)) { opacity: 0.42; }
 .shows-commit .line-word:not(.why-near) { opacity: 0.45; }
 .shows-commit .line.why-near { opacity: 0.9; }
+.shows-commit .quiet-line.why-near { display: inline; }
 .why-place summary { cursor: pointer; }
 .shows-commit .request :is(.path, .head) { opacity: 0.25; }
 .shows-commit .request .head.why-near, .shows-commit .request.why-way :is(.path, .head) { opacity: 1; }

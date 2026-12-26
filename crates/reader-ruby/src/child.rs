@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 use ikarita_model::{ParseServer, ReaderError, Served, tokens};
 use serde::{Deserialize, Serialize};
 
-use crate::parse::{DslFile, Gemfile, Gemspec, RbFile, RbParser};
+use crate::parse::{DslFile, Gemfile, Gemspec, Inside, RbFile, RbParser};
 use crate::stack::STACK;
 
 /// The largest file that the reader reads: 4 MiB (27a).
@@ -35,6 +35,8 @@ pub(crate) enum Kind {
     Dsl,
     /// A schedule file of YAML (27e, D418).
     Yaml,
+    /// A view: what its Ruby code does (33h).
+    View,
 }
 
 /// One request: its files, in order, each with what it asks for.
@@ -68,6 +70,7 @@ pub(crate) enum Read {
     Tables(Vec<String>),
     /// The calls of a file of calls as data (27e).
     Dsl(Box<DslFile>),
+    View(Box<Inside>),
     /// The top mapping of a schedule file of YAML, or `None` for a file
     /// that the small reader cannot read (27e, D418).
     Yaml(Option<Vec<ikarita_jsonc::yaml::Entry>>),
@@ -128,11 +131,11 @@ impl RbServer {
             };
             return (Err(failure), 0);
         }
-        self.content(kind, &bytes)
+        self.content(path, kind, &bytes)
     }
 
     /// The facts of the bytes of one file, and its tokens.
-    fn content(&mut self, kind: Kind, bytes: &[u8]) -> (Result<Read, Failure>, usize) {
+    fn content(&mut self, path: &str, kind: Kind, bytes: &[u8]) -> (Result<Read, Failure>, usize) {
         if bytes.len() as u64 > LIMIT {
             return (Ok(Read::Refused), 0);
         }
@@ -174,6 +177,7 @@ impl RbServer {
             Kind::Gemfile => Read::Gemfile(Box::new(parser.gemfile(source))),
             Kind::Gemspec => Read::Gemspec(Box::new(parser.gemspec(source))),
             Kind::Dsl => Read::Dsl(Box::new(parser.dsl(source))),
+            Kind::View => Read::View(Box::new(parser.view(path, source))),
             Kind::Database | Kind::Storage | Kind::Schema | Kind::Yaml => Read::Refused,
         };
         (Ok(read), count)

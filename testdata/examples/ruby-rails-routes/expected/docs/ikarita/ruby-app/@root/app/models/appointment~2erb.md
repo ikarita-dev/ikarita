@@ -39,6 +39,10 @@ Indirect: 1 more part, through the parts above.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `/patients/:patient_id/appointments`
+
 ## Neighbours
 
 ```mermaid

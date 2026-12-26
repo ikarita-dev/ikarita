@@ -4,7 +4,7 @@ title: "ikarita spec 27b — the Ruby reader: the parts inside an App and their 
 description: "How the Ruby reader makes the folder and file parts of a gem, a Rails app, a Rails engine, a Rack app and a Ruby program, what it keeps (the autoload folders of Rails, lib, the executables) and what it leaves out (tests, migrations, configuration, scripts, generator templates, Homebrew formulas), where a description comes from (the # comment directly above the class or module that the file is named after; the summary of a gemspec), and the Ruby rule of the description templates, the hook, CI, AGENTS.md and the skill. The second of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:53:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:45:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -110,7 +110,8 @@ At any depth below the App folder, compared in lowercase:
 
 ## By the name or the text of a file
 
-- tests: `<x>_test.rb`, `<x>_spec.rb`, `test_<x>.rb`;
+- tests: `<x>_test.rb`, `<x>_spec.rb`, `test_<x>.rb` (in `app/` of a Rails
+  app, `test_<x>.rb` is code: D954);
 - configuration: `Gemfile`, `Rakefile`, `Guardfile`, `Capfile`,
   `.irbrc`, `<x>.gemspec` are no code files (27a);
 - generated: one of the first 5 lines holds `@generated`, `DO NOT EDIT`,

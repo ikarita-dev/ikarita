@@ -237,12 +237,18 @@ impl Running {
 
     /// Reads one full line from the output of the child, without its end.
     fn line(&mut self, deadline: Instant) -> Result<Vec<u8>, Lost> {
+        // Each part that arrives is searched one time: a line can be long.
+        let mut searched = 0;
         loop {
-            if let Some(end) = self.rest.iter().position(|byte| *byte == b'\n') {
-                let mut line: Vec<u8> = self.rest.drain(..=end).collect();
+            let new = self.rest.get(searched..).unwrap_or_default();
+            if let Some(end) = new.iter().position(|byte| *byte == b'\n') {
+                let end = searched + end;
+                let after = self.rest.split_off(end + 1);
+                let mut line = std::mem::replace(&mut self.rest, after);
                 line.pop();
                 return Ok(line);
             }
+            searched = self.rest.len();
             wait(&self.output, PollFlags::IN, deadline)?;
             let mut buffer = [0_u8; 64 * 1024];
             match self.output.read(&mut buffer) {

@@ -25,9 +25,10 @@ pub(crate) fn with_flows(
     changed: Option<&Changed>,
 ) -> Vec<Level> {
     for flow in &now.flows {
+        // One App has one picture: the one of its request stays (33a).
         let Some(level) = levels
             .iter_mut()
-            .find(|level| level.open.as_ref() == Some(&flow.app))
+            .find(|level| level.open.as_ref() == Some(&flow.app) && level.request.is_none())
         else {
             continue;
         };

@@ -4,7 +4,7 @@ title: "ikarita spec 33e — the path of a request in a Go app"
 description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
 tags: [ikarita, spec, reader, go, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T19:53:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:19:00+09:00" }
 ---
 
 A Go app has a folder for each feature, as a Rust app. So its picture is the
@@ -184,7 +184,7 @@ The card and the committed map say which addresses can use a file, as for Rust
 1. A route has the files that its steps reach. It has also the file with the
    route, and each file that makes one of its routers or puts one in another
    one: a change there can change the address.
-2. The word `approximate` is there when the code does not prove the step: an
+2. An address is in the closed row of the approximate ones (D956) when the code does not prove the step: an
    interface whose types have different methods, or a function that the code
    takes from a list or a map of its package. A type that only embeds another
    one has the same method, so it adds no doubt.

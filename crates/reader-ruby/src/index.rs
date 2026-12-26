@@ -5,6 +5,7 @@
 
 use std::collections::{BTreeSet, HashMap};
 
+use crate::parse::{Decl, RbFile};
 use crate::paths::{at_or_below, below, in_folder};
 
 /// What the index knows of one name.
@@ -187,6 +188,13 @@ impl Index {
             })
             .chain(std::iter::once(segments.clone()))
             .find_map(|full| self.owner(&full))
+    }
+
+    /// The file of the class above a class of a file. `Api` is not around
+    /// `class Api::Rooms < Rooms`, so it has the `Rooms` of the top.
+    pub(crate) fn above(&self, file: &RbFile, decl: &Decl) -> Option<&str> {
+        let outer = &file.nestings[decl.outer as usize];
+        self.resolve(decl.superclass.as_deref()?, outer)
     }
 
     /// The file of a reference in a file, with its nesting (the full

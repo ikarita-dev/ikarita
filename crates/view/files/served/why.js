@@ -102,33 +102,17 @@ function makeWhy(page) {
     return [...folders].map(([name, paths]) => ({ name, paths, quiet: !name.endsWith('/') || paths.every((path) => QUIET_FILE.test(path)) }));
   }
 
-  function placeOf(box) {
-    const { e: x, f: y } = box.transform.baseVal.consolidate().matrix;
-    const { width, height } = box.querySelector('.shape').getBBox();
-    return { x, y, right: x + width, end: y + height };
-  }
-
-  // One line of a column that several boxes share: where it starts, its
-  // upright part, and its arrows. Null for the line of the request.
-  function sharedLine(group) {
-    const starts = [...group.querySelector('.path').getAttribute('d').matchAll(/M([\d.]+) ([\d.]+)H([\d.]+)/g)].map((found) => found.slice(1).map(Number));
-    if (starts.length === 0) return null;
-    const [[, , middle]] = starts;
-    const heads = [...group.querySelectorAll('.head')].map((node) => ({ node, tip: tipOf(node) }));
-    return { group, middle, from: starts.filter(([x]) => x !== middle).map(([x, y]) => [x, y]), heads };
-  }
-  const isAt = (box, y) => box.y <= y && y <= box.end;
-  const startsAt = (box, [x, y]) => Math.abs(box.x - x) < 4 && isAt(box, y);
-  const endsAt = (box, [x, y]) => Math.abs(box.right - x) < 4 && isAt(box, y);
   // The open folders that hold one of these files: a line can start at one.
   const framesOf = (paths) => [...svg.querySelectorAll('.open-folder')].map(({ dataset }) => world.parts.get(dataset.part))
     .filter((part) => part && paths.some(holdsPath(part, world)));
-  const tipOf = (head) => head.getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number);
 
   // The marked boxes of the picture of a request that no bright line
   // touches: the reader looks for their way, and must know why there is none.
   // Not in an App with no lines, because the map does not follow it.
   let alone = [];
+  // The lines that the picture hides, from the code that answers to a part
+  // of the change. One shows when no other line goes to this part.
+  let hiddenLines = [];
   function readAlone(places) {
     alone = [];
     if (!svg.querySelector('.request')) return;
@@ -140,6 +124,10 @@ function makeWhy(page) {
       const at = placeOf(box);
       const inside = framesOf([part.code.path]).some(({ name }) => names.has(name));
       return !quiet && !inside && follows(nearestApp(part, world.parts)) && !names.has(part.name) && !tips.some((tip) => startsAt(at, tip)) && !ends.some((end) => endsAt(at, end));
+    }).filter(({ part }) => {
+      const own = hiddenLines.filter(({ dataset }) => dataset.to === part.name);
+      for (const line of own) line.classList.add('why-near');
+      return own.length === 0;
     });
     for (const { box } of alone) {
       box.querySelector('title').textContent += `: ${NO_LINE}`;
@@ -165,6 +153,7 @@ function makeWhy(page) {
   // `FEW_ADDRESSES`, the code that answers them is on the way too.
   function paintPath(commit) {
     const { reach } = only(commit);
+    hiddenLines = [];
     const all = answersOf(reach);
     const [request, ...shared] = svg.querySelectorAll('.request');
     if (!request || all.numbers.length === 0) return;
@@ -195,12 +184,18 @@ function makeWhy(page) {
         }
       }
     }
-    const names = new Set([...way].map(({ part }) => part).concat(framesOf(all.paths)).map(({ name }) => name));
-    const templates = (name) => world.parts.get(name)?.word === 'templates' && reached.some(holdsPath(world.parts.get(name), world));
-    for (const line of svg.querySelectorAll('.line:not(.quiet-line), .line-word[data-to]')) {
-      const { from, to } = line.dataset;
-      line.classList.toggle('why-near', (names.has(from) && names.has(to)) || templates(to));
-    }
+    // A line with only two ends, as in a Rails app: from the code that answers
+    // to a part with a changed file that its addresses use.
+    const direct = [...svg.querySelectorAll('.line')].filter((line) => {
+      const part = world.parts.get(line.dataset.to);
+      if (!part?.code) return false;
+      const holds = holdsPath(part, world);
+      return reached.some(holds) && answersOf(reach, holds).boxes.some((place) => place.part.name === line.dataset.from);
+    });
+    const names = new Set([...way].map(({ part }) => part).concat(framesOf(all.paths)).map(({ name }) => name)
+      .concat(direct.flatMap(({ dataset }) => [dataset.from, dataset.to])));
+    for (const line of svg.querySelectorAll('.line:not(.quiet-line), .line-word[data-to]')) line.classList.toggle('why-near', names.has(line.dataset.from) && names.has(line.dataset.to));
+    hiddenLines = direct.filter((line) => line.matches('.quiet-line'));
     for (const { box } of way) if (!box.matches('.marked')) box.classList.add('why-near');
     // The code that answers, when it is behind the row `+n more`: a line of
     // the routes goes to this row.

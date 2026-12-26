@@ -117,7 +117,7 @@ impl Finder<'_> {
         let above = if base.trim_start_matches("::") == RECORD {
             None
         } else if depth < BASES {
-            let (path, up) = self.base(decl, base)?;
+            let (path, up) = self.base(path, decl, base)?;
             self.record(path, up, depth + 1)?
         } else {
             return None;
@@ -137,10 +137,8 @@ impl Finder<'_> {
     }
 
     /// The class that a class names after `<`.
-    fn base(&self, decl: &Decl, base: &str) -> Option<(&str, &Decl)> {
-        let outer = decl.name.rsplit_once("::");
-        let outer = outer.map(|(outer, _)| outer.to_owned());
-        let to = self.index.resolve(base, outer.as_slice())?;
+    fn base(&self, path: &str, decl: &Decl, base: &str) -> Option<(&str, &Decl)> {
+        let to = self.index.above(self.files.code(path)?, decl)?;
         let last = |name: &str| name.rsplit("::").next().map(str::to_owned);
         let up = self.files.code(to)?.decls.iter().find(|up| {
             up.superclass.is_some() && up.name != decl.name && last(&up.name) == last(base)

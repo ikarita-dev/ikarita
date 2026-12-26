@@ -24,13 +24,17 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-ruby::apps`](../apps.md) · approximate · `use` line · [`crates/reader-ruby/src/request/templates.rs:6`](../../../../../crates/reader-ruby/src/request/templates.rs#L6)
-- [module `ikarita-reader-ruby::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/templates.rs:7`](../../../../../crates/reader-ruby/src/request/templates.rs#L7)
-- [module `ikarita-reader-ruby::paths`](../paths.md) · approximate · `use` line · [`crates/reader-ruby/src/request/templates.rs:8`](../../../../../crates/reader-ruby/src/request/templates.rs#L8)
+- [module `ikarita-reader-ruby::apps`](../apps.md) · approximate · `use` line · [`crates/reader-ruby/src/request/templates.rs:7`](../../../../../crates/reader-ruby/src/request/templates.rs#L7)
+- [module `ikarita-reader-ruby::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/templates.rs:8`](../../../../../crates/reader-ruby/src/request/templates.rs#L8)
+- [module `ikarita-reader-ruby::paths`](../paths.md) · approximate · `use` line · [`crates/reader-ruby/src/request/templates.rs:9`](../../../../../crates/reader-ruby/src/request/templates.rs#L9)
+- [module `ikarita-reader-ruby::request::views`](views.md) · approximate · `use` line · [`crates/reader-ruby/src/request/templates.rs:6`](../../../../../crates/reader-ruby/src/request/templates.rs#L6)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-ruby::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/lines.rs:13`](../../../../../crates/reader-ruby/src/request/lines.rs#L13)
+- [module `ikarita-reader-ruby::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps.rs:9`](../../../../../crates/reader-ruby/src/request/steps.rs#L9)
 
 Indirect: 1 more part, through the parts above.
 
@@ -42,11 +46,15 @@ flowchart TB
   crate__ikarita_reader_ruby__parse["module parse"]:::outside
   crate__ikarita_reader_ruby__paths["module paths"]:::outside
   crate__ikarita_reader_ruby__request__lines["module lines"]
+  crate__ikarita_reader_ruby__request__steps["module steps"]
   crate__ikarita_reader_ruby__request__templates["module templates"]:::this
+  crate__ikarita_reader_ruby__request__views["module views"]
   crate__ikarita_reader_ruby__request__lines -.-> crate__ikarita_reader_ruby__request__templates
+  crate__ikarita_reader_ruby__request__steps -.-> crate__ikarita_reader_ruby__request__templates
   crate__ikarita_reader_ruby__request__templates -.-> crate__ikarita_reader_ruby__apps
   crate__ikarita_reader_ruby__request__templates -.-> crate__ikarita_reader_ruby__parse
   crate__ikarita_reader_ruby__request__templates -.-> crate__ikarita_reader_ruby__paths
+  crate__ikarita_reader_ruby__request__templates -.-> crate__ikarita_reader_ruby__request__views
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

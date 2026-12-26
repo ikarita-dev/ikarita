@@ -28,7 +28,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
 - [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/folder.rs:141`](../../../../src/folder.rs#L141)
 
-Indirect: 40 more parts, through the parts above.
+Indirect: 41 more parts, through the parts above.
 
 ## Used by
 

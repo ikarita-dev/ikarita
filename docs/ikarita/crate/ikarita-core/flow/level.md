@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/level.rs:7`](../../../../../crates/core/src/flow/level.rs#L7)
 - [module `ikarita-core::build`](../build.md) · approximate · `use` line · [`crates/core/src/flow/level.rs:12`](../../../../../crates/core/src/flow/level.rs#L12)
 - [module `ikarita-core::flow::ends`](ends.md) · approximate · `use` line · [`crates/core/src/flow/level.rs:9`](../../../../../crates/core/src/flow/level.rs#L9)
-- [module `ikarita-core::flow::more`](more.md) · approximate · path in the code · [`crates/core/src/flow/level.rs:179`](../../../../../crates/core/src/flow/level.rs#L179)
+- [module `ikarita-core::flow::more`](more.md) · approximate · path in the code · [`crates/core/src/flow/level.rs:180`](../../../../../crates/core/src/flow/level.rs#L180)
 - [module `ikarita-core::flow::outside`](outside.md) · approximate · `use` line · [`crates/core/src/flow/level.rs:10`](../../../../../crates/core/src/flow/level.rs#L10)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/level.rs:13`](../../../../../crates/core/src/flow/level.rs#L13)
 - [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/level.rs:14`](../../../../../crates/core/src/flow/level.rs#L14)
@@ -38,7 +38,7 @@ Indirect: 2 more parts, through the parts above.
 
 - [module `ikarita-core::flow::ends`](ends.md) · approximate · `use` line · [`crates/core/src/flow/ends.rs:8`](../../../../../crates/core/src/flow/ends.rs#L8)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

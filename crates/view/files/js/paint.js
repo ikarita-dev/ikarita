@@ -31,18 +31,19 @@ function sayBox(box, words) {
 // bottom left, else after the words of the mark.
 function countBox(box, words) {
   const node = element('span', 'route-count', words);
+  const short = words.includes(' of ') ? plural(parseInt(words, 10), 'route', 'routes') : words;
   const [small, badges] = ['.item-line', '.badges'].map((cls) => box.querySelector(cls));
   if (small) small.append(node);
   else if (badges) {
     badges.prepend(node);
     // Beside the button of a large folder: `208 routes`, never a cut number.
-    if (node.offsetWidth > badges.clientWidth) node.textContent = plural(parseInt(words, 10), 'route');
+    if (node.offsetWidth > badges.clientWidth) node.textContent = short;
   }
   else box.querySelector('.mark-word').after(node);
   box.classList.add('counted');
   // In the place of the number of URLs, beside the button and `for ...`.
   const line = node.closest('.flow .l1');
-  if (line && line.scrollWidth > line.clientWidth) node.textContent = plural(parseInt(words, 10), 'route', 'routes');
+  if (line && line.scrollWidth > line.clientWidth) node.textContent = short;
   sayBox(box, `${box.getAttribute('aria-label').slice(box.dataset.label.length)}, ${words}`);
 }
 

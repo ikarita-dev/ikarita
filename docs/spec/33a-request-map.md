@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:54:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:19:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -263,7 +263,7 @@ of the App. The card of a changed file says:
   address and the page that it shows (`—` is no page), by the code that
   answers it. The way goes from the file to the templates that include it,
   to the methods that show them or use it, to the routes. The first 16
-  addresses show, the exact ones first, then `+N more`. The title, the
+  addresses show, then `+N more`, then the approximate ones in one closed row (below). The title, the
   numbers on the boxes and `N` count paths: GET and POST of one path that run
   different code have two rows, together, and are one address (D939).
 
@@ -271,12 +271,20 @@ In the view Change, only the files that changed count (D924). The place of a
 part can be another file: a Go package has one of its files as its place.
 
 One line says what the routes use: `Each of these routes uses loans.php.`,
-for a folder with more changed files `one of the 3 changed files`. A route
-with the word `approximate` can use the file, but the code does not say it
-for sure. When more than half of the routes of the app are only approximate,
-the line is `Many routes can use it; the code does not say which.`, and only
-the exact ones show and count (D790). A file that no route reaches has the
-line `The map found no route that uses it.`
+for a folder with more changed files `one of the 3 changed files`. A file
+that no route reaches has the line `The map found no route that uses it.`
+
+**The approximate addresses are in one closed row at the end** (D956), for
+each language: `+12 approximate: the code does not say it for sure`. A route
+in it can use the file, but the code does not prove it.
+
+- The title, the numbers on the boxes and the rows of a folder count the exact
+  addresses only. The number of the row counts its own addresses. An address that
+  is also exact is not in it.
+- With no exact address, the row is open and the line above it is `The map found
+  no route that uses it for sure.` The title and the box say `12 approximate`,
+  because a box with no number looks as if nothing uses the part.
+- The row has its first 16 addresses, then `+N more`.
 
 **What the list can miss** (D793) is one quiet sentence at its end, for a
 table, a model or another class: `An address that uses it only through an

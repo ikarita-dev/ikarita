@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.35 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.36 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Read the map: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.35">
-<script src="/site/site.js?v=0.1.0-alpha.35"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.36">
+<script src="/site/site.js?v=0.1.0-alpha.36"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -116,7 +116,7 @@
 <p>The first picture of some apps goes from the left to the right, as a request does: the way in, the code that answers, the code that asks the database, and the pages. The boxes are your own folders. The map has this picture for:</p>
 <ul class="g-list">
 <li><strong>CakePHP and Laravel.</strong> See <a href="#php">an example</a>.</li>
-<li><strong>Ruby on Rails.</strong> The tables come from the models and from the schema in <code>db/</code>. The addresses to check and the way of one address are not there yet.</li>
+<li><strong>Ruby on Rails.</strong> The tables come from the models and from the schema in <code>db/</code>. The way of one address is not there yet.</li>
 <li><strong>Next.js.</strong> The folder <code>app/</code> or <code>pages/</code> is one frame, and each row has its address. The map on the <a href="/#map">home page</a> is an example. The way of one address is not there yet.</li>
 <li><strong>Rust with Axum.</strong> The tables come from the SQL in your code, the pages from Askama.</li>
 <li><strong>Go with net/http, chi, Gin, Echo or gorilla/mux.</strong> The tables come from the SQL in your code and from GORM, the pages from <code>html/template</code> and templ.</li>
@@ -129,12 +129,12 @@
 <h2 id="impact"><a href="#impact">See what uses what</a></h2>
 <p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. In a folder with many parts, only the lines of the selected part show. A strong mark is a direct relation, a light mark an indirect one. Point at a part with a light mark to see its way to the part that you selected.</p>
 <h3 id="to-check">Addresses to check</h3>
-<p>For an app that <a href="#request">follows a request</a>, the card also names the addresses of your app that use the selected file. This is not there yet for Rails. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
+<p>For an app that <a href="#request">follows a request</a>, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/addresses.webp" width="380" height="373" loading="lazy" alt="The card of the folder templates/element: Addresses to check, 5 of 9 routes. Each address has the controller that answers it and the page that it shows."></figure>
 <ul class="g-list">
 <li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page. In a CakePHP, a Laravel or an Axum app, click an address to <a href="#follow">follow it</a>.</li>
 <li>In a Next.js app the folder is the address, so a row has only the address. When each address in a folder uses the file, the folder is one row: click it to see them.</li>
-<li><code>approximate</code>: the address can use the file, but the code does not say it for sure.</li>
+<li><code>+12 approximate</code>: a closed row at the end. These addresses can use the file, but the code does not say it for sure. The numbers do not count them.</li>
 <li>One to three short sentences at the end say what the list can miss, for example an event, a queue or a job.</li>
 <li>The pages in <code>docs/ikarita/</code> have the same section, so an agent can read it before a change.</li>
 <li>In a Rust or a Go app the card says that a route <em>can</em> use the file: its code can reach it, and a request does not always do it. The card does not name the page. In a Go app a click on an address selects its code.</li>

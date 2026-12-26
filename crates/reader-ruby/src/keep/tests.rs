@@ -18,6 +18,7 @@ fn a_rails_app_keeps_the_folders_that_rails_loads() {
         "app/models/concerns/priceable.rb",
         "app/services/billing/refund.rb",
         "app/components/card.rb",
+        "app/controllers/test_notifications_controller.rb",
         "lib/tax_table.rb",
         "lib/pdf/writer.rb",
     ] {
@@ -49,6 +50,7 @@ fn each_reason_of_a_left_out_file() {
     );
     assert_eq!(left("app/models/order_spec.rb"), Some(LeftOutReason::Tests));
     assert_eq!(left("spec/factories/x.rb"), Some(LeftOutReason::Tests));
+    assert_eq!(left("lib/test_order.rb"), Some(LeftOutReason::Tests));
     assert_eq!(left("db/migrate/1_create.rb"), Some(LeftOutReason::Scripts));
     assert_eq!(left("db/schema.rb"), Some(LeftOutReason::Scripts));
     assert_eq!(left("bin/setup.rb"), Some(LeftOutReason::Scripts));

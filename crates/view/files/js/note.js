@@ -42,7 +42,7 @@ function impactLine(label, { usedBy, uses }, routes) {
   return element('span', 'impact-line', [
     users.direct ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]
       // The routes reach a file of templates or SQL, and no part does.
-      : routes ? [sign('i-usedby', '▲'), ` ${routes} can use a file of `, name, '.'] : ['Nothing on the map uses ', name, '.'],
+      : routes ? [sign('i-usedby', '▲'), ` ${routes.replace(/approximate$/, '$& routes')} can use a file of `, name, '.'] : ['Nothing on the map uses ', name, '.'],
     needs.direct ? [' ', sign('i-uses', '▼'), ` It uses ${plural(needs.direct, 'part')}.`] : ' It uses no other part on the map.',
   ]);
 }

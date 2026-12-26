@@ -23,45 +23,53 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.35`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.36`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.34`: the card of a change says what each address does now that it
-did not do before.
+New since `0.1.0-alpha.35`: the map of a Ruby on Rails app says which addresses to check
+after a change.
 
-- **Different now.** In `ikarita open`, choose a change in the view `Change`. The card
-  has one line for each difference of an address, for example `+ It can now write loans.`
-  - The sign `+` is new. The sign `−` is no longer there.
-  - `Changed, same way` lists the addresses whose code changed, but that use the same
-    tables, services and pages. A rule in this code can be different: the map does not
-    see rules.
-  - Click an address. Its picture has the same signs, and the change stays open.
-  - The work that is not committed yet has it too. The card says from which time its
-    code is.
-- **Where a table is made.** Click the name of a table on the card of a change or of an
-  address. You see the file and the line that make it, the comment of its author, and the
-  addresses that write it and read it.
-- **Your computer keeps this.** A shared map and the page of `--out` have no difference,
-  no place of a table and no comment of its author.
-- **`ikarita map` suggests the commit of the map.** It shows the git commands to copy.
-  They commit only the map, and leave your other files as they are. When the code changed
-  too, it says to commit the map with the code.
+- **Addresses to check for Rails.** The card of a model, a view, a helper, a job, an e-mail
+  or a script names the addresses that can use it. So does the card of a change, and the
+  picture shows the way of a request to it.
+  - The map follows the code from `config/routes.rb`: the controllers and their filters,
+    the callbacks of the models, the views and their layouts.
+  - A callback has only the addresses that cause it. For example, `after_create` has the
+    addresses that create a record.
+- **One closed row for `approximate`, for each framework.** An address is `approximate` when
+  the code does not say for sure that it uses the file. The title and the boxes count only
+  the other ones. Open the row to see the approximate ones.
+
+Fixed:
+
+- In `config/routes.rb`, the options of `with_options` count. Before, the map named
+  addresses that the app does not have.
+- In a Rails app, a file of `app/` with a name such as `test_mail_controller.rb` is on the
+  map. Rails loads it, and the map took it for a test.
+- In the card of a change, `no line here` could stand at a part that the addresses use,
+  because the picture hides the line. The line shows now, in each framework. In the
+  example app in Go, 9 of 23 files had this fault.
+- When ikarita stops because of a defect, it says so and names the place. Before, it could
+  stop with no message.
 
 What each app has now:
 
 | | CakePHP, Laravel | Ruby on Rails | Next.js | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |
 | --- | --- | --- | --- | --- | --- | --- |
 | The path of a request | yes | yes | yes, with the tables of Prisma and Drizzle | yes | yes | no: a box for each top folder |
-| Addresses to check | yes | not yet | yes | yes | yes | no |
+| Addresses to check | yes | yes | yes | yes | yes | no |
 | Follow one address | yes | not yet | not yet | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
-| Where and why the code changed | yes | yes, without the way of a request | yes | yes | yes | yes, without the way of a request |
+| Where and why the code changed | yes | yes | yes | yes | yes | yes, without the way of a request |
 | Different now | yes | not yet | not yet | yes | not yet | no |
 | Where a table is made | yes, from the migrations and SQL files | not yet | not yet | yes, from SQL files and SQL text (not from Diesel or SeaORM) | not yet | no |
 | The columns of a table, and a query to copy | not yet | not yet | not yet | yes, from SQL files and SQL text | not yet | no |
 | The tables that a foreign key joins with a table | not yet | not yet | not yet | yes, from SQL files and SQL text | not yet | no |
+
+**Not there yet for Rails:** the way of one address and what is different for it, and the
+place that makes a table.
 
 **Not there yet for Next.js:** the way of one address and what is different for it, the tables of another library or
 of SQL text, and the addresses of `rewrites`, `redirects` or a custom server.
@@ -71,21 +79,29 @@ SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The m
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.34`
+### When you update from `0.1.0-alpha.35`
 
-The committed map changes one time, and only its version:
+The committed map changes one time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.34` until you commit the new map.
-- With `0.1.0-alpha.35`, `ikarita check` fails until you run
+  `0.1.0-alpha.35` until you commit the new map.
+- With `0.1.0-alpha.36`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
+- **With a Rails app,** the first page and the pages of the files get the section
+  "Addresses to check". A page comes for a file `test_<name>.rb` of `app/`. When the
+  routes use `with_options`, wrong addresses go away and missing ones come.
+- **With an app of another framework,** a line can change in "Addresses to check": the
+  limit of 16 is now one for the sure addresses and one for the approximate ones, so a line
+  that said `More than 16 routes` can name them.
+- **With other code,** only the version changes.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.35`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.36`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
-  own version. The map data keeps format 10 (`ikarita map --json`).
+  own version. A link that you share now has a snapshot of version 19. The map data keeps
+  format 10 (`ikarita map --json`).
 
 An update from `0.1.0-alpha.33` or older changes more, for example the pages of a
 Next.js app and the format of the map data: see the
@@ -155,14 +171,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.35
+cargo install ikarita --locked --version 0.1.0-alpha.36
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.35
+cargo binstall ikarita@0.1.0-alpha.36
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -682,11 +698,13 @@ The way of one address is only for CakePHP, Laravel and Axum. It does not have:
 that an address uses, so it does not see a new condition or a new text. An address that
 the map finds no more can still be there: the card says `The map no longer finds`.
 
-"Addresses to check" is for the same apps as the path of a request, but not for
-Rails yet. The list does not have an address that uses the file only through:
+"Addresses to check" is for the same apps as the path of a request. The list does
+not have an address that uses the file only through:
 
 - in CakePHP and Laravel, an association or a relation of another table or model,
   a facade, an event, a queue, or a name that the code makes when it runs;
+- in Rails, a gem, an object that the code does not name, or the code that starts
+  the app or an engine;
 - in Next.js, a URL that the code makes from a variable, a rewrite or a job;
 - in Rust, a layer, a job, a function that a template calls or a trait of a
   library;
@@ -709,7 +727,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.35+source`). The first release
+with `+source` (for example `0.1.0-alpha.36+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

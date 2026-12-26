@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:33:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:46:00+09:00" }
 ---
 
 ## Destination
@@ -176,6 +176,9 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.35` is what an address does now that it did not do before, and the
   place that makes a table (`36b`, D960 to D968), with the commit that `ikarita map`
   suggests (`10b`, D970): it is prepared, with no new crate.
+  `0.1.0-alpha.36` is the addresses to check for Rails and one closed row for the
+  approximate addresses of each framework (`33h`, D950 to D959), with snapshot 19: it is
+  prepared, with no new crate.
 
 ## Decisions so far
 

@@ -4,7 +4,7 @@ use super::{Kind, LIMIT, RbFiles, RbServer, Read};
 
 fn content(kind: Kind, bytes: &[u8]) -> Read {
     let mut server = RbServer::new(".".into());
-    server.content(kind, bytes).0.expect("a reply")
+    server.content("x.rb", kind, bytes).0.expect("a reply")
 }
 
 #[test]
