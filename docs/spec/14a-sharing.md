@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:54:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:22:09+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -160,7 +160,7 @@ place of the relations: see "The lines of a level in the snapshot".
 | `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
 | `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part (in the form of a part of `now`), and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
 | `levels` | one item for level 1, for each part that has parts inside and for each folder, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces` without `open`, `rowCount` and the `row` of each box, and with each path box as `{ name, x, y, width }` (D260), and `now` (D271) in a short form `{ height, frame, head, contains, y, lines }`: `y` gives the y of each box of now that moves, by part, and `lines` the route `{ path, arrow }` of each line of now that changes, by its position in `lines`; the page takes each other value from the places; `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
-| `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89) | [The age of a description](/spec/13b-description-age.md) |
+| `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89); the page of the local server has only the ones that are known when it opens, and its button Share adds the others (D974) | [The age of a description](/spec/13b-description-age.md) |
 | `codeLinks` | `{ now, before, notCommitted }` | [The card](/spec/12e-page-card.md) |
 
 - `uncommitted` is true when the `git status` call of "Now" in

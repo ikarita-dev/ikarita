@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:21:27+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -152,20 +152,16 @@ All dates of the page and of a snapshot are calendar dates in UTC,
 
 # Keeping `open` fast
 
-Measured on a temporary repository with 402 commits and 150 Rust files,
-each with a doc comment, on a computer with 10 cores:
-
-| Calls for 150 parts | One at a time | 10 at the same time |
-| --- | --- | --- |
-| `git log -n 1 -L` | 1.26 s | 0.23 s |
-| `git log -n 1 -L` and `git rev-list --count` | 2.58 s | about 0.5 s (estimated from the first row) |
+A repository with 500 commented files needs 1 000 git calls for its ages,
+and one with 5 000 files needs 10 000. The page does not wait for them.
 
 The tool:
 
 1. Runs the calls of the ages at the same time as the export and the
    reading of the compared map.
 2. Runs at most as many git calls at the same time as the computer has
-   cores, and at most 8.
+   cores, and at most 8. In the background of the local server (below), at
+   most half of that number.
 3. Stops a git call after 10 seconds: each call of this file, also
    `git diff` and the call of `HEAD`. The age of that part is then "not
    known". A failure of a call never stops `open` or `share`; when the
@@ -203,6 +199,96 @@ The tool:
    Two parts with the same `ranges` and `files` (or `span`) have one
    entry (for example a Rust module that names its own file again with
    `#[path]`).
+
+## The local server asks later
+
+**(D974)** The page of the local server ([23b](/spec/23b-local-server.md))
+needs an age only in the card of one part, and for a shared map. So
+`ikarita open` in a terminal starts no call of the sections "When the
+description last changed" and "How many commits changed the part after
+that" before the page opens. `open --out`, `open` with no terminal, `share`
+and `describe --import` need all ages at once, and wait for them.
+
+1. The tool compares the descriptions with `HEAD` at the start ("Changes that
+   are not committed"), at the same time as the map. The ages are the ones of
+   this moment, also when a file changes later. The data of the page has the
+   ages that need no call: not committed, not known, and the ones of the
+   cache.
+2. A card of a part whose age is not in the data shows its texts at once,
+   and an empty place of three lines for the age, so that the rest of the card
+   does not move. The page asks
+   `GET /age/<part>`, one time for each part. The answer is the item of "The
+   data of the ages", or `null` for a part with no age. After 0.7 seconds the
+   line says `Asking git when this description last changed…`. When the
+   server stopped, it says `The age of the description is not known.`
+3. The server makes the missing ages by itself, from 1 second after the page
+   asks for the reasons of the changes (36a), which it does after its first
+   picture. It runs at most half of the calls of rule 2 above, so a card that
+   opens does not wait for them. A page that nobody opens starts no such
+   work.
+4. The button Share asks `GET /ages` first: all ages of the map that leaves
+   the computer, so a shared map has the same ages as the one of `share`. The
+   server then makes the missing ones with all calls of rule 2. After 0.7
+   seconds the message says `Asking git when each description last changed. A
+   large map can take a minute…`.
+5. The server keeps the ages in the cache after each 200 new ones and at the
+   end. When the server stops, its git calls stop too, and the next `open`
+   asks for the rest.
+
+`/age/<part>` answers 404 for a name that is not a part of the map. Both
+routes need the key. The files `/age.js` and `/age.css` hold this part of the
+page.
+
+## The ages of an older `HEAD`
+
+**(D974)** The cache is for one `HEAD`. After a new commit most ages are the
+same. When there is no file for the new `HEAD`, the tool takes the newest
+file of an older commit O, and keeps each entry of it when:
+
+- O is on the first-parent line of `HEAD`; and
+- no commit on this line after O, compared with its first parent, changes a
+  file of the entry: a path of `ranges`, of `files` or of `span`; and
+- `oldest` is false. The oldest commits of a shallow clone can change.
+
+One call gives the changed files:
+
+```text
+git log --no-show-signature --no-color --first-parent -m -n 1000 --no-renames --no-relative --no-ext-diff --name-only -z --format=%x01%H%x20%P O..HEAD --
+```
+
+O is on the line when it is the first parent of the last commit of this
+list. With more than 1 000 commits, or when O is not on the line (a rebase, an
+amended commit, another branch), the tool tries the next file, then asks
+git for all.
+
+This gives the same ages as with no cache. At a merge, `git log -L` and `git
+rev-list` go on over the first parent when it has the same content. Each
+commit of the line has the same content of these files as its first parent, so
+both calls go from `HEAD` to O and find there what the older calls found.
+Two equal contents of O and `HEAD` are not enough: a commit can change a
+description and a later one can take it back, and both count.
+
+It was compared with the ages with no cache at 320 commits of five
+repositories, one of them also as a shallow clone, in the order of a person who
+works, changes the branch and goes back: all were the same.
+
+## Measured
+
+On a laptop, on 2026-12-26; other programs ran at some of the times. The generated
+repositories have one comment in each PHP file and 404 commits.
+
+| | 500 files | 5 000 files |
+| --- | --- | --- |
+| first `open` in a terminal, before | 2.7 to 3.3 s | 29.7 s |
+| first `open` in a terminal, now | 0.5 to 0.9 s | 2.0 s |
+| calls for the ages before the page opens, before and now | 1 000, 0 | 10 000, 0 |
+| the age of one card, first time | 18 ms | 44 ms |
+| all ages made in the background, after | 3 s | 24 s |
+| `open --out` after a commit that changes one file, before | 2.8 to 6.4 s | - |
+| `open --out` after a commit that changes one file, now | 1.0 to 1.1 s | - |
+| calls for the ages after such a commit, before and now | 1 000, 2 | - |
+
+`open --out` with no cache takes the same time as before.
 
 # The data of the ages
 
@@ -247,6 +333,7 @@ compared (D80). The format is owned by
 | D69 | The introduction |
 | D80, D89 | What a snapshot holds of the change view |
 | D141 | When the description last changed; The words of the card |
+| D974 | The local server asks later; The ages of an older `HEAD` |
 
 # Related
 
@@ -256,3 +343,4 @@ compared (D80). The format is owned by
 - [The interactive page: the card](/spec/12e-page-card.md)
 - [The change view: the compared point](/spec/13a-compared-point.md)
 - [Sharing: the snapshot and the link](/spec/14a-sharing.md)
+- [The local server](/spec/23b-local-server.md)

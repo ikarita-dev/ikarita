@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:14:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:22:09+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -827,11 +827,13 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D968 | 2026-12-26 | **The differences of the work that is not committed are the ones of the start of the page, and the card says the time** (36b). The server reads the code of the working folder one time, directly after the map of now. Before, it read the files at the click, with the lines of the older map: when an agent worked while the page was open, a function could look changed that was not. Found by the lead on 2026-12-26; the owner has not confirmed it. |
 | D970 | 2026-12-26 | **The last lines of `map` are a suggestion of the commit** (10b, "The lines for the commit"): the commands to copy, for only the files of ikarita that wait, also at a run that writes nothing. Other files of the person, staged or not, stay as they are. When the map shows code that is not in a commit, the lines say to commit the code with the map: measured, a commit of only the map fails `ikarita check` without the hooks and is empty with them. The owner asked for a suggestion that is safe with other files that are not committed (2026-12-26); the exact words are a choice of the lead. |
 | D971 | 2026-12-26 | **An export writes no picture, font, sound, video, document or archive, and the tool compares them by their blob in git** (13a, "The files that are not written"; 07a, "The files that no reader reads"). The rule is a fixed list of endings: a file with an ending that is not in the list is written and read, whatever its size, because a wrong map is worse than a slow one. The path stays in the list, with an empty file in the tree. The hash of the contents is made only for the change. `map`, `check` and the hooks open each file, so that a file that cannot be read still stops them. Proposed by the agent that built it; the owner has not confirmed it. |
+| D974 | 2026-12-26 | **The page of the local server does not wait for the ages of the descriptions, and a new commit asks git only for the ages that can change** (13b, "The local server asks later" and "The ages of an older `HEAD`"; it amends the steps of `Keeping open fast`). A card asks for the age of its part when it opens; the server makes the others after the first picture with at most half of the calls; Share asks for all, so a shared map has the same ages as before. The cache of an older commit counts when it is on the first-parent line of `HEAD` and no commit of this line changed a file of the part. Not chosen: our own copy of the line rules of `git log -L`, which could differ from git. Proposed by the agent that built it with the lead; the owner has not confirmed it. |
 
 # Notes
 
 - D960–D968 come from the build of I12 (what an address does now, 36b) on 2026-12-26. The owner accepted the form; the details are proposals.
 - D930–D939 come from the build of I10 (where and why, 36a) on 2026-12-25 and 2026-12-26. The owner accepted the form of the picture; the details are proposals.
+- D974 comes from I18 (the first open does not wait for the ages) on 2026-12-26.
 - D971 comes from I16 (the export writes only what is read) on 2026-12-26.
 - D970 comes from I15 (the commit example) on 2026-12-26. D969 is kept for the columns of a table (I14).
 - D860–D870, D874 and D875 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
