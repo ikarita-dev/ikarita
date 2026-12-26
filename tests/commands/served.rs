@@ -11,7 +11,7 @@ use super::harness::TestRepo;
 
 /// A served command. It ends with the test, also when an assertion fails:
 /// else the server waits for ever with no parent.
-struct Server(Child);
+pub struct Server(Child);
 
 impl Drop for Server {
     fn drop(&mut self) {
@@ -21,12 +21,13 @@ impl Drop for Server {
     }
 }
 
-/// The served command, started; gives the child and its first two lines.
-fn start(repo: &TestRepo, args: &[&str]) -> (Server, String, String) {
+/// The served command, started, with more variables; gives the child and its first two lines.
+pub fn start(repo: &TestRepo, args: &[&str], env: &[(&str, &str)]) -> (Server, String, String) {
     let mut child = Server(
         repo.command(args)
             .env("IKARITA_TEST_TERMINAL", "1")
             .env("CI", "true")
+            .envs(env.iter().copied())
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .spawn()
@@ -50,7 +51,7 @@ fn ask(port: &str, request: &str) -> String {
 }
 
 /// Stops the child with SIGTERM; gives its exit code.
-fn stop(mut child: Server) -> Option<i32> {
+pub fn stop(mut child: Server) -> Option<i32> {
     let status = Command::new("/bin/kill")
         .args(["-TERM", &child.0.id().to_string()])
         .status()
@@ -62,7 +63,7 @@ fn stop(mut child: Server) -> Option<i32> {
 #[test]
 fn open_in_a_terminal_serves_the_page_and_saves_a_description() {
     let repo = TestRepo::with_example("js-imports");
-    let (child, first, second) = start(&repo, &["open"]);
+    let (child, first, second) = start(&repo, &["open"], &[]);
     let repository = repo
         .root
         .file_name()
@@ -143,7 +144,7 @@ fn the_reasons_need_the_key_and_are_in_no_page() {
     let ran = repo.run(&["open", "--out", "out.html", "--since", "HEAD~1", start_at]);
     assert_eq!(ran.code, Some(0), "{ran:?}");
     let file = repo.read("out.html");
-    let (child, first, _) = start(&repo, &["open", "--since", "HEAD~1", start_at]);
+    let (child, first, _) = start(&repo, &["open", "--since", "HEAD~1", start_at], &[]);
     let port = first.trim_end().rsplit(':').next().expect("a port");
     let port = port.trim_end_matches('/');
     let get = |path: &str, more: &str| {
@@ -213,7 +214,7 @@ fn the_differences_and_the_tables_are_in_no_page_and_in_no_file() {
     let path = path.rev().find(|word| word.ends_with(".html"));
     let in_folder = std::fs::read_to_string(path.expect("the path of the page")).expect("a page");
     let json = repo.run(&["open", "--json", since[0], since[1]]);
-    let (child, first, _) = start(&repo, &["open", since[0], since[1]]);
+    let (child, first, _) = start(&repo, &["open", since[0], since[1]], &[]);
     let get = page_of(&first);
     let page = get("/", false);
     for text in [&repo.read("out.html"), &in_folder, &json.stdout, &page] {
@@ -250,7 +251,7 @@ fn the_differences_and_the_tables_are_in_no_page_and_in_no_file() {
 fn a_change_after_the_start_is_not_mixed_with_the_map_of_the_start() {
     let repo = library_that_writes_a_notice();
     let head = repo.git(&["rev-parse", "HEAD"]);
-    let (child, first, _) = start(&repo, &["open"]);
+    let (child, first, _) = start(&repo, &["open"], &[]);
     let get = page_of(&first);
     // The first answer comes after the code of the start is read.
     let other = get(&format!("/differs/{}", head.trim()), true);
@@ -274,7 +275,7 @@ fn a_change_after_the_start_is_not_mixed_with_the_map_of_the_start() {
 
 /// A request for a path of the served page, with its key or with
 /// none.
-fn page_of(first: &str) -> impl Fn(&str, bool) -> String {
+pub fn page_of(first: &str) -> impl Fn(&str, bool) -> String {
     let port = first.trim_end().rsplit(':').next().expect("a port");
     let port = port.trim_end_matches('/').to_owned();
     let get = move |path: &str, more: &str| {

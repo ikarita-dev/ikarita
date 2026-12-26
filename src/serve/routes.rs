@@ -9,6 +9,7 @@ use super::describe::{BODY as DESCRIPTION_BODY, Editor};
 use super::http::{Answer, Request};
 use super::read::Reader;
 use crate::description_file::Homes;
+use crate::position::decode;
 use crate::sharing::client::{self, Failure};
 use crate::snapshot::DescriptionFiles;
 
@@ -39,6 +40,10 @@ pub type Remake<'a> = Box<dyn Fn(&DescriptionFiles) -> Option<String> + Send + S
 /// The function that compares the addresses at a change and before it.
 pub type Differs<'a> = Box<dyn Fn(&str) -> Option<serde_json::Value> + Send + Sync + 'a>;
 
+/// The age of the description of one part (null for none), or with no part all ages of the
+/// map that leaves the computer (13b).
+pub type Ages<'a> = Box<dyn Fn(Option<&str>) -> serde_json::Value + Send + Sync + 'a>;
+
 /// What the server serves.
 pub struct Site<'a> {
     pub port: u16,
@@ -65,6 +70,8 @@ pub struct Site<'a> {
     pub reasons: Box<dyn Fn() -> serde_json::Value + Send + Sync + 'a>,
     /// What is different for the addresses in one change (36b): data too.
     pub differs: Differs<'a>,
+    /// Data too, and git calls: only for a part of the map.
+    pub ages: Ages<'a>,
     /// Where the code makes each table (36b).
     pub tables: serde_json::Value,
 }
@@ -87,6 +94,10 @@ fn same(a: &str, b: &str) -> bool {
             .zip(b.bytes())
             .fold(0u8, |acc, (x, y)| acc | (x ^ y))
             == 0
+}
+
+fn found(data: Option<serde_json::Value>) -> Answer {
+    data.map_or_else(|| Answer::empty(404), |data| Answer::json(200, &data))
 }
 
 /// The JSON error of an answer.
@@ -154,10 +165,14 @@ impl Site<'_> {
                 .commit(&request.body, &self.map, |part| self.file_of(part)),
             ("GET", "/reasons") => Answer::json(200, &(self.reasons)()),
             ("GET", _) if path.starts_with("/differs/") => {
-                match (self.differs)(&path["/differs/".len()..]) {
-                    Some(found) => Answer::json(200, &found),
-                    None => Answer::empty(404),
-                }
+                found((self.differs)(&path["/differs/".len()..]))
+            }
+            ("GET", "/ages") => found(Some((self.ages)(None))),
+            ("GET", _) if path.starts_with("/age/") => {
+                let name = decode(&path["/age/".len()..]);
+                let part = name
+                    .filter(|name| self.map.parts.iter().any(|part| part.name.as_str() == name));
+                found(part.map(|name| (self.ages)(Some(&name))))
             }
             ("GET", "/tables") => Answer::json(200, &self.tables),
             ("POST", "/read") => self.reader.answer(&request.body),

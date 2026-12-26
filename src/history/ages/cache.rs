@@ -1,10 +1,14 @@
 //! The cache of the ages for one `HEAD` (13b, "Keeping open fast"):
 //! `<common>/<name>/cache/<tool version>/ages-<HEAD>.json`, with only the
-//! committed ages, at most 5 files.
+//! committed ages, at most 5 files. After a new commit, the entries of an
+//! older `HEAD` that are the same now are used again.
 
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 
+use ikarita_git::Git;
 use serde::{Deserialize, Serialize};
 
 use super::calls::Found;
@@ -35,7 +39,7 @@ pub(crate) struct Entry {
     after: u64,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RangeJson {
     path: String,
@@ -52,7 +56,9 @@ fn range_json(range: &Range) -> RangeJson {
 }
 
 /// The key of a job: its ranges, its files and its span.
-fn key(job: &Job) -> (Vec<RangeJson>, Option<Vec<String>>, Option<RangeJson>) {
+type Key = (Vec<RangeJson>, Option<Vec<String>>, Option<RangeJson>);
+
+fn key(job: &Job) -> Key {
     let ranges = job.ranges.iter().map(range_json).collect();
     match &job.count {
         Count::Files(files) => (ranges, Some(files.clone()), None),
@@ -66,34 +72,102 @@ fn ages_path(common: &Path, version: &str, head: &str) -> PathBuf {
         .join(format!("ages-{head}.json"))
 }
 
-/// The kept entries of `HEAD`; none when the file is not valid.
-pub(crate) fn load(common: &Path, version: &str, head: &str) -> Vec<Entry> {
-    let path = ages_path(common, version, head);
-    let Some(file) = fs::read(&path)
-        .ok()
-        .and_then(|bytes| serde_json::from_slice::<AgesFile>(&bytes).ok())
-    else {
-        return Vec::new();
-    };
-    if file.cache != 1 || file.tool != version || file.head != head {
-        return Vec::new();
-    }
-    touch(&path);
-    file.ages
+/// The kept ages, by the key of their job.
+#[derive(Default)]
+pub(crate) struct Kept {
+    found: HashMap<Key, Found>,
+    of_older: bool,
 }
 
-/// The kept result of a job, when an entry has its key.
-pub(crate) fn find(entries: &[Entry], job: &Job) -> Option<Found> {
-    let (ranges, files, span) = key(job);
-    entries
+impl Kept {
+    /// The kept result of a job, when an entry has its key.
+    pub(crate) fn find(&self, job: &Job) -> Option<Found> {
+        self.found.get(&key(job)).cloned()
+    }
+
+    /// True when they come from the file of an older `HEAD`.
+    pub(crate) fn is_of_older(&self) -> bool {
+        self.of_older
+    }
+
+    fn of(entries: Vec<Entry>, of_older: bool) -> Kept {
+        let entries = entries.into_iter().map(|entry| {
+            let found = Found {
+                commit: entry.commit,
+                time: entry.time,
+                oldest: entry.oldest,
+                after: entry.after,
+            };
+            ((entry.ranges, entry.files, entry.span), found)
+        });
+        Kept {
+            found: entries.collect(),
+            of_older,
+        }
+    }
+}
+
+/// The entries of the file of one commit; `None` when it is not valid.
+fn read(common: &Path, version: &str, head: &str) -> Option<Vec<Entry>> {
+    let bytes = fs::read(ages_path(common, version, head)).ok()?;
+    let file: AgesFile = serde_json::from_slice(&bytes).ok()?;
+    let valid = file.cache == 1 && file.tool == version && file.head == head;
+    valid.then_some(file.ages)
+}
+
+/// The kept ages of `HEAD`; with no valid file, the ones of an older `HEAD`
+/// that are the same now.
+pub(crate) fn load(git: &Git, top: &Path, common: &Path, version: &str, head: &str) -> Kept {
+    if let Some(entries) = read(common, version, head) {
+        touch(&ages_path(common, version, head));
+        return Kept::of(entries, false);
+    }
+    older(common, version)
         .iter()
-        .find(|entry| entry.ranges == ranges && entry.files == files && entry.span == span)
-        .map(|entry| Found {
-            commit: entry.commit.clone(),
-            time: entry.time,
-            oldest: entry.oldest,
-            after: entry.after,
+        .find_map(|old| {
+            let entries = read(common, version, old)?;
+            let changed = git.first_parent_changes(top, old, head).ok()??;
+            Some(Kept::of(same_after(entries, &changed), true))
         })
+        .unwrap_or_default()
+}
+
+/// The entries that are the same at a newer `HEAD` (13b, "The ages of an
+/// older `HEAD`"): no commit of its first-parent line since the older one
+/// changed a file of the entry, so git finds the same lines and files at the
+/// older one. The edge of a shallow clone can move: it is asked again.
+fn same_after(mut entries: Vec<Entry>, changed: &HashSet<String>) -> Vec<Entry> {
+    entries.retain(|entry| {
+        let ranges = entry.ranges.iter().chain(&entry.span);
+        let mut paths = ranges
+            .map(|range| &range.path)
+            .chain(entry.files.iter().flatten());
+        !entry.oldest && !paths.any(|path| changed.contains(path))
+    });
+    entries
+}
+
+/// The commits that have a file of ages of this version, the newest file
+/// first.
+fn older(common: &Path, version: &str) -> Vec<String> {
+    let Ok(files) = fs::read_dir(cache_root(common).join(version)) else {
+        return Vec::new();
+    };
+    let mut found: Vec<(SystemTime, String)> = files
+        .flatten()
+        .filter_map(|file| {
+            let name = file.file_name();
+            let commit = name
+                .to_str()?
+                .strip_prefix("ages-")?
+                .strip_suffix(".json")?;
+            let hex = commit.bytes().all(|byte| byte.is_ascii_hexdigit());
+            let time = file.metadata().ok()?.modified().ok()?;
+            (hex && commit.len() >= 40).then(|| (time, commit.to_owned()))
+        })
+        .collect();
+    found.sort();
+    found.into_iter().rev().map(|(_, commit)| commit).collect()
 }
 
 /// Keeps the results of `HEAD`, sorted by their ranges, then deletes the

@@ -5,6 +5,8 @@
 
 use std::ffi::OsString;
 
+use serde_json::json;
+
 use super::browser::open_address;
 use super::differs::{Made, answer, tables_json};
 use super::reasons::reasons;
@@ -77,7 +79,15 @@ pub fn serve_page(
         reader: Reader::new(repository.root.clone(), &repository.paths),
         map: now.map().clone(),
         remake: Box::new(again),
-        reasons: Box::new(|| reasons(now)),
+        // The first question of the page, after its picture.
+        reasons: Box::new(|| {
+            now.all_ages.look();
+            reasons(now)
+        }),
+        ages: Box::new(|part| match part {
+            Some(part) => json!(now.all_ages.one(part)),
+            None => json!({ "ages": now.ages_to_share() }),
+        }),
         tables: tables_json(&now.map.tables_made),
         differs: Box::new(|commit| answer(now, &repository.root, &made_differs, made, commit)),
     };
@@ -85,6 +95,7 @@ pub fn serve_page(
     std::thread::scope(|scope| {
         // The page does not wait for the code of the functions (36b).
         scope.spawn(|| made_differs.read_now(now, &repository.root));
+        scope.spawn(|| now.all_ages.in_background());
         serve(&listener, &site, || {
             run.output
                 .result(&served_lines(&repository_name, &address, opened));

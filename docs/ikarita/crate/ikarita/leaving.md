@@ -42,7 +42,7 @@ Indirect: 40 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:17`](../../../../src/commands/now.rs#L17)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/now.rs:18`](../../../../src/commands/now.rs#L18)
 - [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line · [`src/tree_json.rs:13`](../../../../src/tree_json.rs#L13)
 
 Indirect: 16 more parts, through the parts above.

@@ -254,7 +254,7 @@ fn import(
         }
     }
     let history = History::new(repository, run.env, run.version)?;
-    let ages = history.ages(&comments, &history.uncommitted()?);
+    let ages = history.ages(&comments, &history.uncommitted()?).all();
     let now = Moment::now(repository.git(), &repository.root)?;
     let mut done = Vec::new();
     // The code with its comment has the hash of the code without it.

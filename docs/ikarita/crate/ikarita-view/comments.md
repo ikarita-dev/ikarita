@@ -41,7 +41,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-view::served`](served.md) · approximate · path in the code · [`crates/view/src/served.rs:52`](../../../../crates/view/src/served.rs#L52)
+- [module `ikarita-view::served`](served.md) · approximate · path in the code · [`crates/view/src/served.rs:54`](../../../../crates/view/src/served.rs#L54)
 
 Indirect: 1 more part, through the parts above.
 

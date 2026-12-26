@@ -28,22 +28,23 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:8`](../../../../src/serve/describe.rs#L8)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:9`](../../../../src/serve/describe.rs#L9)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 3 relations of parts inside · [`src/serve/describe.rs:11`](../../../../src/serve/describe.rs#L11)
-- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:216`](../../../../src/serve/routes.rs#L216)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:55`](../../../../src/serve/routes.rs#L55)
+- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:231`](../../../../src/serve/routes.rs#L231)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:60`](../../../../src/serve/routes.rs#L60)
 - [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:16`](../../../../src/serve/describe.rs#L16)
 - [module `ikarita::errors`](errors.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:17`](../../../../src/serve/describe.rs#L17)
 - [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:18`](../../../../src/serve/describe.rs#L18)
+- [module `ikarita::position`](position.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
 - [module `ikarita::repository`](repository.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
-- [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
+- [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:13`](../../../../src/serve/routes.rs#L13)
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:20`](../../../../src/serve/describe.rs#L20)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:22`](../../../../src/serve/describe.rs#L22)
 
-Indirect: 31 more parts, through the parts above.
+Indirect: 30 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 4 relations of parts inside · [`src/commands/open/served.rs:20`](../../../../src/commands/open/served.rs#L20)
+- [module `ikarita::commands`](commands.md) · approximate · 4 relations of parts inside · [`src/commands/open/served.rs:22`](../../../../src/commands/open/served.rs#L22)
 
 Indirect: 17 more parts, through the parts above.
 
@@ -53,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 4 parts inside, 14 related parts outside and 27 relations.
+This part has 4 parts inside, 15 related parts outside and 28 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,7 +66,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::serve::routes`](serve/routes.md) · The routes of the local server and its safety rules (23b, D348): the `Host`, the key, the `Origin`, `OPTIONS`, no path from the request. · uses 9, used by 3
+- [module `ikarita::serve::routes`](serve/routes.md) · The routes of the local server and its safety rules (23b, D348): the `Host`, the key, the `Origin`, `OPTIONS`, no path from the request. · uses 10, used by 3
 
 ### Row 3
 
