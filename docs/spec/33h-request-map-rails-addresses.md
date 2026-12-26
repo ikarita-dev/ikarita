@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:19:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:29:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -247,7 +247,7 @@ in the first sample of 40 approximate pairs, 14 never use the file. Between the 
 ones they made a person trust each row less.
 
 ```text
-Addresses to check                         5 of 26 routes
+Addresses to check                         5 of 27 routes
   ... the exact addresses ...
   +1 approximate: the code does not say it for sure
 ```
