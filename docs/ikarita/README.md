@@ -29,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - content folders that the code names by a path that is not a fixed text
   - [`crates/core/src/source.rs:83`](../../crates/core/src/source.rs#L83)
   - [`crates/core/src/unread.rs:45`](../../crates/core/src/unread.rs#L45)
-  - [`crates/exec/src/call.rs:162`](../../crates/exec/src/call.rs#L162)
+  - [`crates/exec/src/call.rs:165`](../../crates/exec/src/call.rs#L165)
   - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
   - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
   - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)

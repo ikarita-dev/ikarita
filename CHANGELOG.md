@@ -46,6 +46,9 @@ a description and share the map. This was so in each version with the local serv
 only at an address with a secret, which your command prints. Each other address gives a page with
 no data. Another computer could never ask this server.
 
+**Each command can be a little faster.** After a call of `git` or `go`, ikarita could wait 20 ms for
+nothing. It happened by chance, in each version until now, and a command makes many such calls.
+
 **What you can notice:** an open page of an older server does not open the new map. Use the page that
 opened last. A bookmark of `http://127.0.0.1:4317/` does not work any more.
 

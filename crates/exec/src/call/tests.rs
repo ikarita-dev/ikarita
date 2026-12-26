@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use rustix::process::{Pid, test_kill_process};
 
-use super::{Call, CallError, find_program};
+use super::{Call, CallError, FIRST_WAIT, LONGEST_WAIT, find_program, longer};
 use crate::support::{TempDir, lines, write_program};
 
 const LIMIT: Duration = Duration::from_secs(10);
@@ -165,12 +165,61 @@ fn still_runs(pid_file: &Path) -> bool {
 }
 
 #[test]
+fn a_program_that_closes_its_output_just_before_its_end_is_not_waited_for_longer() {
+    let folder = TempDir::new();
+    // Each program does this for a moment: the system closes its files, and
+    // then says that it ended.
+    let program = write_program(folder.path(), "tool", "exec >&- 2>&-; sleep 0.001");
+    let call = Call::new(program, folder.path(), LIMIT);
+    // The fastest of many runs: a busy machine slows some, not all.
+    let fastest = (0..40).map(|_| timed(&call).1).min();
+    assert!(fastest.expect("a run") < LONGEST_WAIT, "{fastest:?}");
+}
+
+#[test]
 fn stops_a_run_after_its_time_limit() {
     let folder = TempDir::new();
     let program = write_program(folder.path(), "tool", "exec sleep 2");
     let (result, elapsed) = timed(&Call::new(program, folder.path(), SHORT));
     assert!(matches!(result, Err(CallError::TimedOut)), "{result:?}");
     assert!(elapsed < Duration::from_secs(1));
+}
+
+#[test]
+fn a_program_that_closes_its_output_and_lives_on_stops_at_the_time_limit() {
+    let folder = TempDir::new();
+    let pid_file = folder.path().join("pid");
+    let body = format!(
+        "exec >&- 2>&-; sleep 30 & echo $! > '{}'; wait",
+        pid_file.display()
+    );
+    let program = write_program(folder.path(), "tool", &body);
+    let (result, elapsed) = timed(&Call::new(program, folder.path(), SHORT));
+    assert!(matches!(result, Err(CallError::TimedOut)), "{result:?}");
+    assert!(elapsed >= SHORT && elapsed < Duration::from_secs(1));
+    assert!(!still_runs(&pid_file));
+}
+
+#[test]
+fn the_exit_code_of_a_program_that_closed_its_output_long_before_its_end() {
+    let folder = TempDir::new();
+    let body = "echo out; exec >&- 2>&-; sleep 0.1; exit 3";
+    let program = write_program(folder.path(), "tool", body);
+    let finished = run(&Call::new(program, folder.path(), LIMIT)).expect("a finished run");
+    assert_eq!(finished.code, Some(3));
+    assert_eq!(finished.stdout, b"out\n");
+}
+
+#[test]
+fn the_waits_for_the_end_of_a_program_grow_to_the_longest_wait() {
+    let (mut wait, mut sum, mut looks) = (FIRST_WAIT, Duration::ZERO, 0);
+    while sum < Duration::from_secs(1) {
+        sum += wait;
+        wait = longer(wait);
+        looks += 1;
+    }
+    assert_eq!(wait, LONGEST_WAIT);
+    assert!(looks < 60, "{looks} looks in one second");
 }
 
 #[test]
