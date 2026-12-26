@@ -82,22 +82,42 @@ test('the view Impact has the same list before a change', async ({ page }) => {
   await expect(section(page)).toHaveCount(0);
 });
 
-test('a class that each route can use has one sentence, and its routes stay closed', async ({ page }) => {
+test('the approximate addresses are in one closed row at the end, and no number counts them', async ({ page }) => {
+  const part = 'ruby-file:app/models/fitted_part.rb';
+  await open(page, pages().bikes, `view=impact&open=ruby-folder:app/models&sel=${part}`);
+  const all = await section(page).locator('.count-chip').textContent();
+  expect(all).toMatch(/^5 of \d+ routes$/);
+  await expect(box(page, part).locator('.route-count')).toHaveText(all);
+  const closed = section(page).locator('details');
+  await expect(closed).toHaveCount(1);
+  await expect(closed.locator('summary')).toHaveText('+1 approximate: the code does not say it for sure');
+  const row = closed.locator('.route', { hasText: '/repairs/:repair_id/invoice' });
+  await expect(row).toBeHidden();
+  await expect(section(page).locator('.route:visible')).not.toHaveCount(0);
+  await expect(section(page).locator('.route-hint')).toContainText('Each of these routes');
+  await closed.locator('summary').click();
+  await expect(row).toBeVisible();
+  // The heading of the row says it, so no address repeats it.
+  await expect(section(page).locator('.route', { hasText: 'approximate' })).toHaveCount(0);
+});
+
+test('with no exact address the row is open, and the number says approximate', async ({ page }) => {
   await at(page, 'view=impact&open=php-folder:src/Service&sel=php-file:src/Service/Money.php');
-  await expect(section(page).locator('.route-hint')).toHaveText('Many routes can use it; the code does not say which.');
-  await expect(section(page).locator('.count-chip')).toHaveCount(0);
-  await expect(section(page).locator('.route').first()).toBeHidden();
-  await section(page).locator('summary').click();
+  await expect(section(page).locator('.route-hint')).toHaveText('The map found no route that uses it for sure.');
+  const words = await section(page).locator('.count-chip').textContent();
+  expect(words).toMatch(/^\d+ approximate$/);
+  await expect(box(page, 'php-file:src/Service/Money.php').locator('.route-count')).toHaveText(words);
+  await expect(section(page).locator('summary').first()).toHaveText(`${words}: the code does not say it for sure`);
   await expect(section(page).locator('.route').first()).toBeVisible();
 });
 
 test('an app whose requests the map does not follow says so one time, and not on a part with its own routes', async ({ page }) => {
-  const show = (folder, file, view) => open(page, pages().railsRoutes, `view=${view}&open=ruby-folder:app/${folder}&sel=ruby-file:app/${folder}/${file}`);
-  await show('models', 'note.rb', 'impact');
+  const show = (file, view) => open(page, pages().notFollowed, `view=${view}&open=python-folder:orders&sel=python-file:orders/${file}`);
+  await show('models.py', 'impact');
   await expect(section(page)).toContainText('The map does not know the addresses for this framework yet.');
-  await show('controllers', 'notes_controller.rb', 'impact');
+  await show('views.py', 'impact');
   await expect(section(page)).toHaveCount(0);
-  await show('models', 'note.rb', 'change');
+  await show('models.py', 'change');
   await expect(section(page)).toHaveCount(0);
 });
 

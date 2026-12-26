@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:01:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:19:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -16,7 +16,7 @@ file has only what is different for Rails (D950). The picture is in
 
 - The card says `Each of these routes can use this file.` (D835): the map reads
   the code and does not run it.
-- A route with the word `approximate` can use the file, but the code does not
+- A route in the closed row `approximate` can use the file, but the code does not
   prove it.
 - The stops, the starts and the steps are the facts of
   [33d](/spec/33d-request-map-rust-work.md). The core makes the lists.
@@ -239,44 +239,28 @@ grows 3.45 times for 4 times the files.
   the 15 wrong ones of the sample.
 - The way of one address ([35a](/spec/35a-follow-one-address.md)) for Rails.
 
-# Proposed: the approximate addresses in one closed row
+# The approximate addresses are in one closed row
 
-Proposed in D956, for each language. It is not built.
-
-**Today** ([33a](/spec/33a-request-map.md)), the card has one list: the exact
-addresses first, then the ones with the word `approximate`. The number on the box
-and in the heading counts both. Only when more than half of the routes of the app are
-approximate, they do not count, and the list does not say which they are
-(D790). In the committed map ([09c](/spec/09c-committed-map-pages.md)) a line has
-the exact ones, then `approximate:` and the others. With more than 16 of the two together it
-says only `More than 16 routes`, so approximate ones can hide exact ones.
-
-**The card:**
+The rules are the same for each language, and they are in
+[33a](/spec/33a-request-map.md) and [09c](/spec/09c-committed-map-pages.md) (D956). The reason came from Rails:
+in the first sample of 40 approximate pairs, 14 never use the file. Between the exact
+ones they made a person trust each row less.
 
 ```text
-Addresses to check                         16 of 27 routes
-  ... the exact addresses, as today ...
-  +12 approximate: the code does not say it for sure
+Addresses to check                         5 of 26 routes
+  ... the exact addresses ...
+  +1 approximate: the code does not say it for sure
 ```
 
-1. The list has the exact addresses only. The first 16 rows show, then `+N more`.
-2. The approximate ones are in one closed row at the end. A click opens them. Its
-   number counts addresses, as the heading does. An address that is also exact is not in it.
-3. The heading and the box count the exact ones only. So do the rows of the files on the card
-   of a folder.
-4. **With no exact address,** the row is open, so the card is never empty. The
-   box says `12 approximate`, because a box with no number looks as if nothing uses
-   the part.
-5. The special case of D790 goes away: a long approximate list is closed, and a
-   person can still open it.
-
-**The committed map:** the limit of 16 counts the two lists apart, so the exact ones always
-show when they are at most 16. More than 16 others are `approximate: more than 16 routes`.
+Before, one list had both, and each number counted both. Only when more than half of
+the routes of the app were approximate, the list had the exact ones only (D790). In the
+committed map, more than 16 of the two together gave `More than 16 routes`, so
+approximate ones could hide exact ones (D791).
 
 **The same form is good for all languages.** The data has the two lists for each file
-already, so its form does not change.
+already, so its form did not change.
 
-| Language | What is approximate today | With the closed row |
+| Language | What is approximate | With the closed row |
 | --- | --- | --- |
 | CakePHP, Laravel | a method that only a template calls | the same meaning |
 | Rust | a trait with more than one implementation, a template that `match` chooses | the same meaning; these are often right, and a person sees them with one click |
@@ -298,4 +282,4 @@ already, so its form does not change.
 
 # The decisions
 
-D950 to D958, in [the decisions](/decisions.md).
+D950 to D959, in [the decisions](/decisions.md).

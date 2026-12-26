@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The approximate addresses to check are in one closed row at the end of the list, for each language (D956, 33a, 09c). The title and the boxes count the exact ones only, and in the committed map the two lists have a limit of 16 each. The snapshot is version 19 (D959). It is on `feat/rails-addresses`; nothing is published.
 - For Rails (33h, D957, D958), an action that always redirects has no view, and `layout:` of a call or a class counts. Two faults of the list are repaired: a module of a gem led to a file of the app, and `validates :short_id` led to a class. A new random sample: 79 of 80 exact pairs and 25 of 40 approximate ones can use the file. Nothing is published.
 - The Rails list follows `super`, looks for a class above from outside the new class, and has rules against addresses that never use a file (33h), on `feat/rails-addresses`; nothing is published. In mastodon, 5 846 pairs that the code does not prove are approximate now. A new random sample: 76 of 80 exact pairs and 30 of 40 approximate ones can use the file. On mastodon the release build takes 1.48 s; 0.1.0-alpha.32 takes 1.09 s.
 - The addresses to check for Rails (I9, [33h](/spec/33h-request-map-rails-addresses.md), D950, D952, D955) are built on the branch `feat/rails-addresses`; the version is not raised and nothing is published. A changed model, view, helper, service, job, e-mail or script of a Rails app names the routes that can use it. The lists of five public apps were compared with the code in a random sample of 120 pairs.

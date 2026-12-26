@@ -180,16 +180,50 @@ fn addresses(pages: &Pages, reached: &Reached) -> String {
         .difference(&sure)
         .copied()
         .collect();
-    if sure.len() + other.len() > MOST {
-        return format!("More than {MOST} routes");
-    }
-    let list = |all: &BTreeSet<&str>| {
+    listed(&sure, &other)
+}
+
+fn listed(sure: &BTreeSet<&str>, other: &BTreeSet<&str>) -> String {
+    // Each list has its own limit: many approximate addresses never hide the
+    // exact ones (D956).
+    let list = |all: &BTreeSet<&str>, more: &str| {
+        if all.len() > MOST {
+            return format!("{more} than {MOST} routes");
+        }
         let all: Vec<String> = all.iter().map(|address| code_span(address)).collect();
         all.join(", ")
     };
     match (sure.is_empty(), other.is_empty()) {
-        (_, true) => list(&sure),
-        (true, false) => format!("approximate: {}", list(&other)),
-        (false, false) => format!("{}, approximate: {}", list(&sure), list(&other)),
+        (_, true) => list(sure, "More"),
+        (true, false) => format!("approximate: {}", list(other, "more")),
+        (false, false) => format!(
+            "{}, approximate: {}",
+            list(sure, "More"),
+            list(other, "more")
+        ),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeSet;
+
+    use super::listed;
+
+    /// Many approximate addresses do not hide the exact ones (D956).
+    #[test]
+    fn each_of_the_two_lists_has_its_own_limit() {
+        let many: Vec<String> = (0..17).map(|at| format!("/{at}")).collect();
+        let many: BTreeSet<&str> = many.iter().map(String::as_str).collect();
+        let (one, none) = (BTreeSet::from(["/bikes"]), BTreeSet::new());
+        for (sure, other, words) in [
+            (&one, &none, "`/bikes`"),
+            (&none, &one, "approximate: `/bikes`"),
+            (&one, &many, "`/bikes`, approximate: more than 16 routes"),
+            (&many, &one, "More than 16 routes, approximate: `/bikes`"),
+            (&none, &many, "approximate: more than 16 routes"),
+        ] {
+            assert_eq!(listed(sure, other), words);
+        }
     }
 }
