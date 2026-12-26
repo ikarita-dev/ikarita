@@ -61,7 +61,8 @@ the note `no-comment` on standard error, and exits 0.
 
 - **A URL** is an App and a path. `GET /books` and `POST /books` are one URL. The names of the
   parameters do not count when the two points are compared (36b).
-- **The changed part** is the smallest part that holds the changed file. A changed file with no
+- **The changed part** is the smallest part that holds the changed file. The row has the path of
+  the file, or the folder when more files of the part changed. A changed file with no
   part is a row only when a request uses it.
 - **The URLs of a part** use at least one of its changed files (33b). For a removed file, they are the
   URLs of before that are still there.

@@ -24,7 +24,7 @@ pub enum PartState {
 pub struct TouchedPart {
     /// None for a changed file that a request uses and that is in no part.
     pub part: Option<StableName>,
-    /// The file, or the folder of a part with more changed files.
+    /// The changed file, or the folder of more changed files.
     pub path: String,
     pub description: Option<String>,
     pub state: PartState,
@@ -147,9 +147,8 @@ pub(super) fn parts(
 }
 
 fn touched_part(own: Changed) -> TouchedPart {
-    let is_folder = own.part.is_some_and(|part| is_one_folder(part, &own.files));
     let path = match own.files.as_slice() {
-        [file] if !is_folder => (*file).to_owned(),
+        [file] => (*file).to_owned(),
         files => common_folder(files).unwrap_or_else(|| {
             let label = own.part.map(|part| part.label.clone());
             label.unwrap_or_else(|| files.concat())
@@ -164,17 +163,6 @@ fn touched_part(own: Changed) -> TouchedPart {
         urls: own.urls,
         lists: own.lists,
     }
-}
-
-/// True for a part inside an App that is the folder of its files, as a
-/// package of Go: the person knows it by the folder.
-fn is_one_folder(part: &Part, files: &[&str]) -> bool {
-    let name = part.name.as_str().split_once(':').map(|(_, name)| name);
-    part.role == Role::Inside
-        && files.iter().all(|file| {
-            let folder = file.rsplit_once('/').map_or(".", |(folder, _)| folder);
-            name == Some(folder)
-        })
 }
 
 /// The deepest folder that holds all these files; none for the top folder.
