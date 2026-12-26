@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:08:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:43:02+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,35 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.40` is prepared on `release/0.1.0-alpha.40`, on
+2026-12-26; nothing is published. Each repository with Rust has a map (I26, D986, in `04a`), one
+broken manifest takes only its own parts from the map (D1010 to D1013), and the order of the
+members of a workspace changes nothing (I27, D1014). The release adds no crate. The map data
+keeps format 10 and the snapshot keeps version 20.
+
+- **The public repositories with Rust.** Of 22, 9 had no map in `0.1.0-alpha.39`, and all have
+  one now. The maps of the others were the same, byte for byte.
+- **A repository on `0.1.0-alpha.39`.** The local builds of the two versions ran on each of the
+  195 examples; the program of this version had the mark of a release, and the version in the old
+  map was written as a release writes it. `0.1.0-alpha.39` can make the map of 189. `check` on the
+  old map gives exit 1, and `check` of `0.1.0-alpha.39` on the new map gives exit 2. After `map`,
+  `check` gives exit 0 for 188; the example with a page that is not of ikarita
+  (`committed-map-safety`) fails, as it must. In all 189 only the version changes. Of the 6
+  others, 5 have a broken manifest and get their first map now.
+- **The size of the page.** The style and the script have 213 102 bytes from the local server,
+  222 611 as a local page in a file, 212 541 in the mode `file` and 219 184 in the mode
+  `shared`, with a limit of 224 000 for each.
+- **The first picture** of `example-fleet` shows in 247 ms on the normal machine (12g), and the
+  served page in 133 ms. The limit is 300 ms.
+- **The work of `open --out`** is the same as in `0.1.0-alpha.39` for `dubinc/dub` and
+  `formbricks/formbricks`, in instructions of the processor (less than 1 % of difference).
+- **An older share.** A share of `0.1.0-alpha.39` holds a snapshot 20, so the test of the older
+  shares has the file `snapshot-20.json`, which `0.1.0-alpha.39` made.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit, with the smallest app
+  of each language: 1 460 pass and 13 are skipped. One test failed, because another program took
+  the port of its stopped server; the test needs no free port now, and it passes in the three
+  browsers.
 
 The release `0.1.0-alpha.39` is prepared on `release/0.1.0-alpha.39`, on
 2026-12-26; nothing is published. A person can follow one address in a Next.js app (I21,
