@@ -20,7 +20,7 @@ const { laterPage } = require('./later');
 const { referencePage } = require('./reference');
 const { jsPages } = require('./js');
 const { addressPages } = require('./addresses');
-const { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, snapshotTwelve, snapshotThirteen, snapshotFourteen, snapshotFifteen, snapshotSixteen, snapshotSeventeen, snapshotEighteen, snapshotNineteen, olderForm } = require('./older');
+const { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, snapshotTwelve, snapshotThirteen, snapshotFourteen, snapshotFifteen, snapshotSixteen, snapshotSeventeen, snapshotEighteen, snapshotNineteen, snapshotTwenty, olderForm } = require('./older');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
 // strings must never be in a page.
@@ -204,6 +204,7 @@ module.exports = async function setup() {
     'older-seventeen': lockPlain(snapshotSeventeen(), scratch, 'older-seventeen'),
     'older-eighteen': lockPlain(snapshotEighteen(), scratch, 'older-eighteen'),
     'older-nineteen': lockPlain(snapshotNineteen(), scratch, 'older-nineteen'),
+    'older-twenty': lockPlain(snapshotTwenty(), scratch, 'older-twenty'),
     'map-older': lockPlain(plainOfPage(pages.olderMap), scratch, 'map-older'),
     smallest: lockPlain(plainOfPage(pages['smallest-rust-table']), scratch, 'smallest'),
     unknown: lockPlain(`${JSON.stringify({ ...JSON.parse(fleetPlain), snapshot: 99 })}\n`, scratch, 'unknown'),

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:15:58+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -24,8 +24,10 @@ and the newest entries of the [log](/log.md).
   dates of the descriptions (I18).
 - **Prepared after it, not published:** `0.1.0-alpha.39` on `release/0.1.0-alpha.39`: follow one address for
   Next.js (I21).
-- **In work:** a manifest that
-  ikarita cannot read never stops the map, on `fix/one-manifest-stops-the-map`.
+- **In preparation after it:** `0.1.0-alpha.40` on `release/0.1.0-alpha.40`: a map for each
+  repository with Rust, also when `cargo` refuses a file (I26, I27).
+- **In work:** right addresses for Rust, on `fix/addresses-with-no-prefix`, for
+  `0.1.0-alpha.41`.
 - **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
   (I14, I17).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
@@ -37,7 +39,8 @@ and the newest entries of the [log](/log.md).
   the first prototype with the product; never delete it.
 - **Branches with work on them:** `release/0.1.0-alpha.38` (with `feat/work-in-folder`,
   `fix/words-and-lines-outside`, `fix/keep-descriptions` and `fix/description-dates`),
-  `feat/next-follow`, `fix/one-manifest-stops-the-map`, and the branches of the audit (below).
+  `feat/next-follow`, `release/0.1.0-alpha.40` (with `fix/one-manifest-stops-the-map` and
+  `fix/order-of-members`), `fix/addresses-with-no-prefix`, and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.37`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
@@ -56,6 +59,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.40`** (in preparation, not published): the Rust reader reads each `Cargo.toml`
+  itself and runs no `cargo` (I26, D986, [04a](/spec/04a-rust-reader.md)). One broken `Cargo.toml`,
+  `go.mod` or Wrangler file takes only its own parts from the map, and the terminal and the page
+  name it (D1010 to D1013). The order of the members of a workspace changes nothing (I27, D1014).
+  Snapshot 20, map data format 10. The owner has not confirmed the decisions of the lead.
 - **`0.1.0-alpha.39`** (prepared, not published): follow one address for
   Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D1000), with the
   actions, the sign-in library and the gaps. Snapshot 20, map data format 10. Tables in SQL

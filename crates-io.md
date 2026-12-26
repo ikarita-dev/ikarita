@@ -16,52 +16,45 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.39`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.40`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.38`: **in a Next.js app, you can follow one address.** Before, a click on
-an address only selected its code.
+New since `0.1.0-alpha.39`: **a repository with Rust gets a map, also with no Rust on your
+computer.** And one broken file does not stop the map of the complete repository any more.
 
-Click the box of the folder with the pages, for example `app/`. Its card lists all addresses:
-click one, or paste a URL. The boxes that are not on the way become quiet, and the card says the way in
-numbered steps, each with its file and line:
+**Before,** ikarita asked `cargo` which crates there are. When `cargo` refused one `Cargo.toml`,
+you got no map at all: for example for a feature of a nightly Rust, or for a toolchain that is
+not installed. Of 22 public repositories with Rust that we tried, 9 had no map.
 
-- the page, then each server action and each API route that the page asks, one step for each;
-- in each step, the tables that it can read and write, and the services that it can call, for
-  example Stripe or the e-mail server, with the functions between;
-- with NextAuth or Better Auth, what the library runs at a sign-in or a sign-up: the e-mail that
-  it sends and the tables that the app gives to it.
+**Now ikarita reads each `Cargo.toml` itself.** All 22 have a map, for example
+[windmill](https://github.com/windmill-labs/windmill),
+[quickwit](https://github.com/quickwit-oss/quickwit) and
+[bevy](https://github.com/bevyengine/bevy). ikarita runs no `cargo` and installs nothing, and the map is
+the same on each computer.
 
-**The card does not hide what it does not know:**
+**One broken `Cargo.toml`, `go.mod` or Wrangler file takes only its own parts from the map:**
 
-- `Perhaps` says that the code does not prove a step. In the picture, the line to a box is
-  dashed when each step that uses it says `Perhaps`. This is now the rule for CakePHP, Laravel
-  and Axum too.
-- A sentence names each gap, for example a package of your repository that the map does not
-  follow.
-- The last line of the way names the packages that get a key, an address or a value of the
-  environment, and that the way does not follow, for example `@axiomhq/js`.
+- The terminal names the file, the line and the reason, and what is missing. `ikarita check` does
+  not fail for it:
 
-**It works best with Prisma or Drizzle in the app itself.** With Supabase, with SQL text, or with
-the database in another package of the repository, the way has mostly gaps, and the card says
-it. The table in [Known limits](#known-limits) has each case.
+  ```text
+  ikarita: cannot read tools/gen/Cargo.toml:4 (a conflict of git), so its crate is not on the map. Repair the file, and it comes back.
+  ```
+
+- The page names the file too. In `Change`, the missing parts are not "removed", and after
+  the repair they are not "new". The list `Addresses to check` says that it can be incomplete.
+- The descriptions of the missing parts stay.
+
+A manifest that is broken in another way than its text, for example a dependency that does not
+exist, does not change the map: ikarita does not check your build.
 
 **Fixed:**
 
-- When you follow an address, each part of its way is beside the card. Before, the end of a line
-  could be under the card, and the picture was smaller than it had to be. This is for CakePHP,
-  Laravel and Axum too.
-- In a Next.js app, a call of another library was read as a query when its name was the one
-  of a Drizzle table: `stripe.checkout.sessions.create` was a write to the table `sessions`.
-  The picture had a line from this file to the database. Both are gone.
-- In a repository with a Next.js app and an app of another framework, the card of a commit
-  that changes both could say `No address uses another table, service or page.` ikarita does
-  not compare the addresses of Next.js yet, so the card does not say it any more.
-- The list `All routes` of a Next.js, Axum or Go app said that each address has no page, also
-  for the address of a page. The map does not know the page there, so the list does not say it.
+- **The order of `members` in a `Cargo.toml` changes no address.** With another order, a route of
+  Axum could get a second address that the app does not have, or be in another app.
 
 What each app has now:
 
@@ -90,24 +83,25 @@ SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The m
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.38`
+### When you update from `0.1.0-alpha.39`
 
-The committed map changes one time. Most apps get only the new version in it. In a Next.js app
-also these lines can change: a false line to the database goes (see "Fixed"), and an address
-that was `approximate` for a file can be sure now.
+The committed map changes one time, and only its version. A repository that had no map before
+gets its first one.
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.38` until you commit the new map.
-- With `0.1.0-alpha.39`, `ikarita check` fails until you run
+  `0.1.0-alpha.39` until you commit the new map.
+- With `0.1.0-alpha.40`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.39`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.40`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data keeps format 10 (`ikarita map --json`).
 
+An update from `0.1.0-alpha.38` can change some lines of a Next.js app: see the
+[README of 0.1.0-alpha.39](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.39/README.md#status).
 An update from `0.1.0-alpha.35` or older changes more, for example the pages of a
 Rails app: see the
 [README of 0.1.0-alpha.36](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.36/README.md#status).
@@ -176,14 +170,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.39
+cargo install ikarita --locked --version 0.1.0-alpha.40
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.39
+cargo binstall ikarita@0.1.0-alpha.40
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -749,7 +743,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.39+source`). The first release
+with `+source` (for example `0.1.0-alpha.40+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
