@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+- The release `0.1.0-alpha.37` is published (run 51903586168, the tag on 20b38bcf): the card of a table says what the table is for, its columns and the tables that point to it, with a query to copy. The CI job `view` failed one time, because the lead pushed the merge before the tag of `0.1.0-alpha.36` existed; it passed after the tag.
+- The release `0.1.0-alpha.36` is published (run 51898786515, the tag on 620288ab): the map of a Rails app says which addresses to check.
 - The release `0.1.0-alpha.35` is published (run 51886298637, the tag on df56933d): the card of a change says what each address does now that it did not do before, and `ikarita map` suggests the commit of the map.
 - The release `0.1.0-alpha.34` is published (run 51876373905, the tag on 4b0bac46): the map of a Next.js app follows a request to the data, and the new home page is live. The publication stopped one time before the tag, because the release branch was not at the commit of `main`; the lead moved the branch forward, and nothing wrong went out.
 - `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`; nothing is published. It has the card of a table with what the table is for first, its columns, the button `Copy query` and the tables that a foreign key joins with it (I14, I17, 36b), for Rust with SQL; and a map of a commit does not copy pictures, fonts and other media, so `Different now`, the hook and `check` are faster (I16, 13a). The map data and the snapshot keep their versions: an update from `0.1.0-alpha.36` changes only the version of the map.

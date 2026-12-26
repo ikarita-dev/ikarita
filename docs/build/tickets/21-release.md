@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:21:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:01:44+09:00" }
 ---
 
 ## Question
@@ -872,8 +872,8 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`, on
-2026-12-26; nothing is published. It has the card of a table with what the table is for
+The release `0.1.0-alpha.37` is published on 2026-12-26 (run 51903586168, the tag
+on 20b38bcf). It has the card of a table with what the table is for
 first (D972), its columns and a query to copy (D969), and the tables that a foreign key
 joins with it (D973), in `36b`, and a map of a commit that does not copy the media of the
 repository (D971), in `13a`. It adds no crate. The map data keeps format 10 and the
@@ -902,8 +902,8 @@ snapshot keeps version 19: only the local server gives this data (D966).
 - **An older share.** The test of the older shares gives the view of `0.1.0-alpha.36` the
   file `snapshot-19.json`.
 
-The release `0.1.0-alpha.36` is prepared on `release/0.1.0-alpha.36`, on
-2026-12-26; nothing is published. It has the addresses to check for Rails and one closed
+The release `0.1.0-alpha.36` is published on 2026-12-26 (run 51898786515, the tag
+on 620288ab). It has the addresses to check for Rails and one closed
 row for the approximate addresses of each framework (`33h`, D950 to D959). It adds no
 crate. The map data keeps format 10 and the snapshot has version 19 (D959).
 
