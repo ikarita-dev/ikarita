@@ -18,17 +18,27 @@ fn a_forged_folder_name_stays_on_the_line_of_its_error() {
     let repo = TestRepo::new();
     repo.write(&format!("{FORGED}/wrangler.toml"), "name = \n");
     repo.commit_all();
+    // The file is no error (D992): the warning is one line, and the map has
+    // no line that the name forged.
     let message = format!(
-        "{SHOWN}/wrangler.toml:1: it is not valid TOML. Repair the file, then run the command again."
+        "cannot read {SHOWN}/wrangler.toml:1 (it is not valid TOML), so its data stores and jobs are not on the map. Repair the file, and they come back."
     );
     for command in ["map", "check"] {
         let ran = repo.run(&[command]);
-        assert_eq!(ran.code, Some(2), "{}", ran.stderr);
-        assert_eq!(ran.stderr, format!("ikarita: {message}\n"));
+        assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+        let mut lines = ran.stderr.lines();
+        assert_eq!(lines.next(), Some(&*format!("ikarita: {message}")));
+        assert!(!lines.any(|line| line.contains("is current: 3 files")));
         let ran = repo.run(&[command, "--json"]);
         let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
-        assert_eq!(document["error"]["message"], message.as_str());
+        let warning = &document[command]["warnings"][0]["message"];
+        assert_eq!(warning, message.as_str(), "{document}");
     }
+    let page = repo.read("docs/ikarita/README.md");
+    assert!(
+        !page.lines().any(|line| line.starts_with("ikarita:")),
+        "{page}"
+    );
 }
 
 #[test]
@@ -70,10 +80,11 @@ fn a_tab_and_a_text_direction_mark_are_escaped() {
     repo.write("a\tb\u{202e}c/wrangler.toml", "name = \n");
     repo.commit_all();
     let ran = repo.run(&["map"]);
-    assert_eq!(ran.code, Some(2));
+    assert_eq!(ran.code, Some(0));
     assert!(
-        ran.stderr
-            .starts_with("ikarita: a\\tb\\u{202e}c/wrangler.toml:1: it is not valid TOML."),
+        ran.stderr.starts_with(
+            "ikarita: cannot read a\\tb\\u{202e}c/wrangler.toml:1 (it is not valid TOML), so"
+        ),
         "{}",
         ran.stderr
     );
