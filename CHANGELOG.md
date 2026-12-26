@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:23:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:00:00+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,60 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.43`
+
+New since `0.1.0-alpha.42`: **the map that your agent opens says why the code changed.** When your
+agent opens the map, you now see the list of commits, the reasons and what is different, as in
+your terminal.
+
+**What was wrong:** with an agent or a script, `ikarita open` made a page in a file. This page
+cannot ask for the commits, so Change had only colours. You had to run the command again in a
+terminal, and nothing said so.
+
+**What it does now:** a small server stays on your computer after the command.
+
+- It listens only on `127.0.0.1`, and it sends nothing to another computer.
+- It stops by itself 30 minutes after you close the last page. The sleep of the computer does not
+  count.
+- To stop it now, run the `kill` command that `ikarita open` prints.
+- Each repository has one such server. A new `ikarita open` of an agent replaces it, and never stops
+  the one in your terminal.
+- When the server stopped, the map still works. A place that needs the server says it in one line.
+
+`ikarita open --json` has two new keys, `address` and `server`. The key `page` is the file, as before;
+it is `null` when the server has the page and the file cannot be written.
+
+**When the map is still a file:** when a sandbox blocks the server, or when no browser opens in 10
+seconds, for example on a computer in the cloud. Nothing continues then. The page says that it has no
+list. When your agent has a sandbox, allow it to run `ikarita open`.
+
+**A repair for a computer with more than one account.** While `ikarita open` ran in a terminal, each
+account of the same computer could ask the server for the map, read the files of the repository, save
+a description and share the map. This was so in each version with the local server. Now the map is
+only at an address with a secret, which your command prints. Each other address gives a page with
+no data. Another computer could never ask this server.
+
+**What you can notice:** an open page of an older server does not open the new map. Use the page that
+opened last. A bookmark of `http://127.0.0.1:4317/` does not work any more.
+
+### When you update from `0.1.0-alpha.42`
+
+In the committed map, only the version changes.
+
+- CI installs the version that the CI job file names. So CI stays on
+  `0.1.0-alpha.42` until you commit the new map.
+- With `0.1.0-alpha.43`, `ikarita check` fails until you run
+  `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
+  and the CI job file together.
+- Your descriptions stay as they are.
+- Then each person of the team needs `0.1.0-alpha.43`: an older ikarita
+  never writes over the map of a newer one, and its `ikarita check` says
+  which version to install.
+- A link that an older ikarita shared still opens, with the view of its
+  own version. The map data keeps format 10 (`ikarita map --json`).
+
+An update from an older version also brings what each version below changed.
 
 ## `0.1.0-alpha.42`
 

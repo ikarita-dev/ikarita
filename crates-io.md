@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.42
+cargo install ikarita --locked --version 0.1.0-alpha.43
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.42
+cargo binstall ikarita@0.1.0-alpha.43
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -145,21 +145,24 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.41`
+## New since `0.1.0-alpha.42`
 
-**Right checks for Ruby on Rails.** The older versions could show a sign-in check on an
-address that is open to all. A person could then believe that the address is protected.
-The map did not see each form in which a controller skips a check. Of seven public apps
-that we compared with the older version, four had this fault. Now the map follows these
-forms, and says "approximate" when the code does not prove that a check runs. Read the
-controller before you say that an address is protected.
+**The map that your agent opens says why the code changed.** When your agent opens the map,
+you now see the list of commits, the reasons and what is different, as in your terminal.
+Before, that map had only the colours of the change.
 
-An address that answers only with JSON or a file no longer shows a page that it never
-shows.
+For this, a small server stays on your computer after the command. It listens only on
+`127.0.0.1`, and it stops by itself 30 minutes after you close the last page. The command
+prints how to stop it now. When a sandbox blocks the server, the map is a file, and it says
+that the list is missing.
+
+**A repair for a computer with more than one account.** While `ikarita open` ran, another
+account of the same computer could read the map and the files. Now only the address that
+your command prints opens the map.
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.42`. Your descriptions stay.
+of the team needs `0.1.0-alpha.43`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in

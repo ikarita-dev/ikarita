@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:23:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:00:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -25,6 +25,8 @@ and the newest entries of the [log](/log.md).
   addresses of a Rust app with Axum (I30).
 - **Prepared after that, not published:** `0.1.0-alpha.42` on `release/0.1.0-alpha.42`: the right
   checks of a Rails app, only repairs.
+- **Prepared after that, not published:** `0.1.0-alpha.43` on `release/0.1.0-alpha.43`: the list of the
+  commits in the map that an agent opens, with `fix/agent-opens-the-list`.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
   pull request. Then come a shorter guide and README, and the feedback of other engineers.
 - **In work:** the comment in a pull request, on `docs/pull-request-comment`.
@@ -64,6 +66,10 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.43`** (prepared, not published): the map that an agent opens has the list of the commits
+  (I33, D1021, [23c](/spec/23c-open-for-an-agent.md)): the local server continues after the command and
+  stops by itself. The local server gives the map only at an address with a secret (D1022). Snapshot 20,
+  map data format 10. The owner has not confirmed the decisions of the lead.
 - **`0.1.0-alpha.42`** (prepared, not published): repairs for Rails
   ([33h](/spec/33h-request-map-rails-addresses.md)). A callback that a controller skips is not on its
   addresses (D1030): older versions could show a sign-in check on an open address. An action that
