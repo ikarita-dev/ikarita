@@ -877,9 +877,9 @@ The release `0.1.0-alpha.39` is prepared on `release/0.1.0-alpha.39`, on
 D990 to D999), in `35c`. The release adds no crate. The map data keeps format 10 and the
 snapshot has version 20.
 
-- **The way beside the card** (D1000). At 1440 × 900, no lit part of 533 addresses in 15 apps is
+- **The way beside the card** (D1000). At 1440 × 900, no lit part of 438 addresses in 15 apps is
   under the card or out of the window. In the size of the map of the home page, a part leaves
-  the window at 50 % in two very large apps only. `0.1.0-alpha.38` had the fault for Axum.
+  the window for 45 of them, in two wide apps, where 50 % is not small enough. `0.1.0-alpha.38` had the fault for Axum.
 - **The size of the page.** The style and the script have 213 060 bytes from the local server,
   222 569 as a local page in a file, 212 499 in the mode `file` and 219 142 in the mode
   `shared`, with a limit of 224 000 for each (D997).
