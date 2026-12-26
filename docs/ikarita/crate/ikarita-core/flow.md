@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`crates/core/src/flow.rs:28`](../../../../crates/core/src/flow.rs#L28)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 15 relations of parts inside · [`crates/core/src/flow.rs:28`](../../../../crates/core/src/flow.rs#L28)
 - [module `ikarita-core::build`](build.md) · approximate · 1 relation of a part inside · [`crates/core/src/flow/level.rs:12`](../../../../crates/core/src/flow/level.rs#L12)
 - [module `ikarita-core::folder_parts`](folder_parts.md) · approximate · 1 relation of a part inside · [`crates/core/src/flow/browser.rs:9`](../../../../crates/core/src/flow/browser.rs#L9)
 - [module `ikarita-core::levels`](levels.md) · approximate · 5 relations of parts inside · [`crates/core/src/flow/around.rs:10`](../../../../crates/core/src/flow/around.rs#L10)
@@ -52,7 +52,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 18 parts inside, 8 related parts outside and 80 relations.
+This part has 18 parts inside, 8 related parts outside and 81 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -89,4 +89,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::flow::browser`](flow/browser.md) · Finds the folders of scripts, styles and pictures that a request picture shows beside the pages. · uses 3, used by 1
 - [module `ikarita-core::flow::more`](flow/more.md) · The helpers that the picture has room for (33c): the ones that the most parts use, then `+N more`. · uses 3, used by 1
 - [module `ikarita-core::flow::source`](flow/source.md) · The folder of the code of an App, and the box that holds each path in it: `src/`, or the folder of a module whose code is in several folders. · uses 1, used by 7
-- [module `ikarita-core::flow::texts`](flow/texts.md) · The words on the boxes of a flow (33c, "The form"). · uses 1, used by 5
+- [module `ikarita-core::flow::texts`](flow/texts.md) · The words on the boxes of a flow (33c, "The form"). · uses 2, used by 5

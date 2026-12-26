@@ -6,8 +6,8 @@ use std::cell::OnceCell;
 use std::collections::BTreeSet;
 
 use ikarita_model::{
-    EntryPoint, Interface, NotFollowed, NotLookedFor, Place, RouteStart, ServedFact, StableName,
-    StepFact, TableFact,
+    EntryPoint, Interface, NotFollowed, NotLookedFor, Place, RouteGap, RouteStart, ServedFact,
+    StableName, StepFact, TableFact,
 };
 
 mod folder_texts;
@@ -58,9 +58,11 @@ pub(crate) struct RequestFacts {
 
 impl RequestFacts {
     /// The sentence for each module with code that a request passes (D875).
-    /// `modules` are the names of the modules with their files.
+    /// `modules` are the names of the modules with their files. A module
+    /// names only the routes of its own packages.
     pub(crate) fn not_followed(
         &self,
+        packages: &[ReadPackage],
         modules: impl Iterator<Item = (StableName, BTreeSet<String>)>,
     ) -> Vec<NotFollowed> {
         let Some(text) = &self.can_miss else {
@@ -73,38 +75,51 @@ impl RequestFacts {
         let is_passed = |files: &BTreeSet<String>| files.iter().any(|own| passed.contains(&**own));
         modules
             .filter(|(_, files)| is_passed(files))
-            .map(|(app, _)| NotFollowed {
-                app,
-                ending: ".go".to_owned(),
-                text: text.clone(),
+            .map(|(app, files)| {
+                let own = packages.iter().filter(|package| {
+                    let mut content = package.content.iter();
+                    content.any(|(path, _)| files.contains(path))
+                });
+                let routers = other_routers(own);
+                let mut text = text.clone();
+                if !routers.is_empty() {
+                    text.push_str(&format!(
+                        " The map does not read the routes of {}: many addresses can be missing.",
+                        routers.join(" and ")
+                    ));
+                }
+                NotFollowed {
+                    app,
+                    ending: ".go".to_owned(),
+                    text,
+                    gaps: match routers.is_empty() {
+                        true => Vec::new(),
+                        false => vec![RouteGap::Libraries(routers)],
+                    },
+                }
             })
             .collect()
     }
 }
 
-/// What the list of the addresses of a file can miss, in short sentences,
-/// with one for the routes of the libraries that the reader does not read.
-fn can_miss(packages: &[ReadPackage], middleware: bool) -> String {
+/// The router libraries of these packages that the reader does not read.
+fn other_routers<'p>(packages: impl Iterator<Item = &'p ReadPackage>) -> Vec<String> {
+    let used = not_followed(packages).into_iter();
+    used.filter_map(|own| own.strip_prefix("routes of "))
+        .map(str::to_owned)
+        .collect()
+}
+
+/// What the list of the addresses of a file can miss, in short sentences.
+fn can_miss(middleware: bool) -> String {
     let around = if middleware {
         "the middleware of a router, "
     } else {
         ""
     };
-    let mut text = format!(
+    format!(
         "This list can miss an address. The map does not follow a call through {around}an interface of a library, a field or a list. It also does not follow a function that a library or a template calls, or a job or a goroutine that starts outside the request."
-    );
-    let others = not_followed(packages);
-    let others: Vec<&str> = others
-        .into_iter()
-        .filter_map(|own| own.strip_prefix("routes of "))
-        .collect();
-    if !others.is_empty() {
-        text.push_str(&format!(
-            " The map does not read the routes of {}: many addresses can be missing.",
-            others.join(" and ")
-        ));
-    }
-    text
+    )
 }
 
 /// The path of the requests. It also gives each route to its part as an
@@ -181,7 +196,7 @@ pub(crate) fn request_facts(
         }
     }
     if !facts.starts.is_empty() {
-        facts.can_miss = Some(can_miss(packages, middleware));
+        facts.can_miss = Some(can_miss(middleware));
     }
     for (package, point) in points {
         packages[package].part.entry_points.push(point);
@@ -207,8 +222,11 @@ pub(crate) fn patterns() -> impl Iterator<Item = &'static str> {
 }
 
 /// The entries of the libraries that the reader does not follow.
-pub(crate) fn not_followed(packages: &[ReadPackage]) -> Vec<&'static str> {
-    let files = packages.iter().flat_map(|package| &package.content);
+pub(crate) fn not_followed<'p>(
+    packages: impl IntoIterator<Item = &'p ReadPackage>,
+) -> Vec<&'static str> {
+    let packages = packages.into_iter();
+    let files = packages.flat_map(|package| &package.content);
     let imports = files.flat_map(|(_, file)| &file.imports);
     let paths: BTreeSet<&str> = imports.filter_map(|own| own.path.as_deref()).collect();
     let is_used = |library: &str| {

@@ -16,7 +16,7 @@ use super::module::{add_users, ending_of, frame_name, held, other_apps, pages_of
 use super::outside::sends_mail;
 use super::pages::pages;
 use super::source::{OTHERS, Source, inside, joined};
-use super::texts::{path_of, store_word, summary, tops};
+use super::texts::{path_of, store_word, summary, tops, way_line};
 use crate::request::app_of;
 use crate::run::ReaderFacts;
 use crate::tree::{Reason, TreeFacts};
@@ -106,7 +106,6 @@ pub(super) fn flow(
         homes.insert(part.name.clone(), name);
     }
     let mut ways: BTreeMap<String, usize> = BTreeMap::new();
-    let mut places: BTreeSet<&str> = BTreeSet::new();
     for start in starts {
         let answer = start.to.as_ref().map_or(&start.place.path, |to| &to.path);
         if let Some(child) = source
@@ -118,7 +117,6 @@ pub(super) fn flow(
         if let Some(name) = source.child(&start.way_in) {
             *ways.entry(name).or_default() += 1;
         }
-        places.insert(&start.place.path);
     }
     let most = ways
         .iter()
@@ -265,10 +263,13 @@ pub(super) fn flow(
     // 5. The words of the folders at the top.
     let outside = found.outside.into_iter().filter(|(path, _)| is_code(path));
     let tops = tops(outside, home);
-    let paths: BTreeSet<&str> = starts.iter().map(|start| path_of(&start.label)).collect();
-    let summary = summary(paths.len(), places.len(), all_tables.len(), direct.len());
+    let mut limits = reader.facts.not_followed.iter();
+    let has_gap = limits.any(|own| own.app == app.name && !own.gaps.is_empty());
+    let summary = summary(starts, has_gap, all_tables.len(), direct.len());
+    let mut of_way = starts.to_vec();
+    of_way.retain(|start| source.child(&start.way_in).as_ref() == Some(&way_in));
     let way = made.get_mut(&way_in)?;
-    way.lines.insert(0, summary[0].clone());
+    way.lines.insert(0, way_line(&of_way, has_gap));
     let part_of = |name: &String| made.get(name).map(|item| item.part.clone());
     let mut homes: BTreeMap<StableName, StableName> = homes
         .iter()

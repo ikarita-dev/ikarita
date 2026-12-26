@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:48:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:57+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -208,6 +208,13 @@ steps are what the code can reach. It names no language:
 - **The way in** of a start is the file that joins the routers down to the
   route. The reader gives it with the start. The one with the most routes is
   the box of column 1.
+- **The routes that are not read** (D1072). A reader gives with `NotFollowed`
+  the router libraries of the App whose routes it does not read
+  (`RouteGap::Libraries`): for Rust `actix-web`, `aide`, `poem`, `rocket`,
+  `utoipa-axum` and `warp`, for Go Fiber, httprouter, Beego, Huma, Connect and
+  gRPC-Gateway. Only the libraries of the App itself count: of the crate, of
+  the crates that it uses or that use it, or of the packages of the module.
+  Another app of the same workspace says nothing about it.
 - **The column** of a folder or file directly in `src/` comes only from what
   the requests reach in it (D832).
 - **Who asks whom** comes from the steps: from a box to the next box that is

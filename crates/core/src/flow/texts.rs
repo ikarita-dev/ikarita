@@ -2,6 +2,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use ikarita_model::RouteStart;
+
 use super::source::inside;
 
 /// The characters of one line of a large box.
@@ -13,13 +15,42 @@ pub(super) fn count(number: usize, one: &str, many: &str) -> String {
     format!("{number} {}", if number == 1 { one } else { many })
 }
 
+/// The words beside a number of URLs when the reader knows that it does not
+/// read each route of the App.
+const NOT_READ: &str = "more are not read";
+
+/// The URLs of some starts, with the number of the files that have them.
+fn urls_of(starts: &[&RouteStart]) -> (String, String) {
+    let paths: BTreeSet<&str> = starts.iter().map(|own| path_of(&own.label)).collect();
+    let files: BTreeSet<&str> = starts.iter().map(|own| own.place.path.as_str()).collect();
+    (
+        count(paths.len(), "URL", "URLs"),
+        count(files.len(), "file", "files"),
+    )
+}
+
+/// The first line of the box of the routes: only the URLs that it joins.
+pub(super) fn way_line(starts: &[&RouteStart], has_gap: bool) -> String {
+    let (urls, files) = urls_of(starts);
+    if has_gap {
+        format!("{urls} · {NOT_READ}")
+    } else {
+        format!("{urls} in {files}")
+    }
+}
+
 /// The counts of the line at the bottom.
-pub(super) fn summary(urls: usize, files: usize, tables: usize, pages: usize) -> Vec<String> {
-    let mut summary = vec![format!(
-        "{} in {}",
-        count(urls, "URL", "URLs"),
-        count(files, "file", "files")
-    )];
+pub(super) fn summary(
+    starts: &[&RouteStart],
+    has_gap: bool,
+    tables: usize,
+    pages: usize,
+) -> Vec<String> {
+    let (urls, files) = urls_of(starts);
+    let mut summary = vec![format!("{urls} in {files}")];
+    if has_gap {
+        summary.push(NOT_READ.to_owned());
+    }
     if tables > 0 {
         summary.push(format!(
             "a request can reach {}",
