@@ -32,6 +32,7 @@ None.
 ## Used by
 
 - [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:76`](../../../../src/commands/open/served.rs#L76)
+- [module `ikarita-view::modes`](modes.md) · approximate · `use` line, path in the code · [`crates/view/src/modes.rs:3`](../../../../crates/view/src/modes.rs#L3)
 
 ## Neighbours
 
@@ -39,9 +40,11 @@ None.
 flowchart TB
   crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_view__comments["module comments"]
+  crate__ikarita_view__modes["module modes"]
   crate__ikarita_view__served["module served"]:::this
   crate__ikarita_view__static_folder_files["static folder files"]
   crate__ikarita -.-> crate__ikarita_view__served
+  crate__ikarita_view__modes -.-> crate__ikarita_view__served
   crate__ikarita_view__served -.-> crate__ikarita_view__comments
   crate__ikarita_view__served --> crate__ikarita_view__static_folder_files
   classDef this stroke-width:3px

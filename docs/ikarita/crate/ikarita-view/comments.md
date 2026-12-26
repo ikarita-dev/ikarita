@@ -43,7 +43,7 @@ None.
 
 - [module `ikarita-view::served`](served.md) · approximate · path in the code · [`crates/view/src/served.rs:78`](../../../../crates/view/src/served.rs#L78)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

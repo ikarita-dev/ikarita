@@ -99,7 +99,9 @@ for them.
 
 ### When you update from `0.1.0-alpha.38`
 
-The committed map changes one time, and only its version:
+The committed map changes one time. Most apps get only the new version in it. In a Next.js app
+also these lines can change: a false line to the database goes (see "Fixed"), and an address
+that was `approximate` for a file can be sure now.
 
 - CI installs the version that the CI job file names. So CI stays on
   `0.1.0-alpha.38` until you commit the new map.

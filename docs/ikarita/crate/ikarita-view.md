@@ -62,7 +62,7 @@ flowchart TB
 
 ## Inside
 
-This part has 5 parts inside, 2 related parts outside and 4 relations.
+This part has 6 parts inside, 2 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
@@ -70,6 +70,7 @@ flowchart TB
   crate__xtask("crate xtask · binary"):::outside
   subgraph crate__ikarita_view ["crate ikarita-view · library"]
     crate__ikarita_view__comments["module comments"]
+    crate__ikarita_view__modes["module modes"]
     crate__ikarita_view__policy["module policy"]
     crate__ikarita_view__served["module served"]
     crate__ikarita_view__service["module service"]
@@ -77,6 +78,7 @@ flowchart TB
   end
   crate__ikarita -.-> crate__ikarita_view__served
   crate__xtask -.-> crate__ikarita_view__service
+  crate__ikarita_view__modes -.-> crate__ikarita_view__served
   crate__ikarita_view__served -.-> crate__ikarita_view__comments
   crate__ikarita_view__served --> crate__ikarita_view__static_folder_files
   classDef outside stroke-dasharray:4 3
@@ -86,11 +88,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-view::modes`](ikarita-view/modes.md) · The three deliveries of the page, and the script files that each one leaves out (12a, 16a, D335). · uses 1, used by 0
 - [module `ikarita-view::policy`](ikarita-view/policy.md) · The content policy of the local page (12g, "The content policy"): a `<meta http-equiv="Content-Security-Policy">` that allows no outside source, and only the inline script and style blocks of the page, each by the SHA-256 hash of its exact text. · uses 0, used by 0
-- [module `ikarita-view::served`](ikarita-view/served.md) · The parts of the page that need the local server: the edit of a description (29c; D526) and the text of a file (34a). · uses 2, used by 1
 - [module `ikarita-view::service`](ikarita-view/service.md) · The view of the share service (16a, "The view"; 14b, "The views"): four files at `/v/<version>/`, with no inline script and no inline style, so that the content policy of the service needs no hash (14e). · uses 0, used by 1
 
 ### Row 2
 
 - [module `ikarita-view::comments`](ikarita-view/comments.md) · Leaves out the comment lines of the script and the style in each delivery of the page, so a person downloads less and the source keeps its explanations. · uses 0, used by 1
+- [module `ikarita-view::served`](ikarita-view/served.md) · The parts of the page that need the local server: the edit of a description (29c; D526) and the text of a file (34a). · uses 2, used by 2
 - [static folder `crates/view/files`](ikarita-view/static-folder-files.md) · Static folder: files `46 .js, 16 .css, 1 .html`. · uses 0, used by 1
