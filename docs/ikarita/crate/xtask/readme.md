@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-- [module `xtask::ci`](ci.md) · approximate · `use` line · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
+- [module `xtask::ci`](ci.md) · approximate · `use` line · [`xtask/src/ci.rs:18`](../../../../xtask/src/ci.rs#L18)
 
 ## Neighbours
 

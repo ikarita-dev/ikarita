@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `xtask::ci`](ci.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:15`](../../../../xtask/src/ci.rs#L15)
+- [module `xtask::ci`](ci.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:16`](../../../../xtask/src/ci.rs#L16)
 - [module `xtask::exceptions`](exceptions.md) · approximate · `use` line, path in the code · [`xtask/src/exceptions.rs:14`](../../../../xtask/src/exceptions.rs#L14)
 - [module `xtask::files`](files.md) · approximate · `use` line, path in the code · [`xtask/src/files.rs:12`](../../../../xtask/src/files.rs#L12)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/lines.rs:13`](../../../../xtask/src/lines.rs#L13)

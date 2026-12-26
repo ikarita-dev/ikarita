@@ -1,7 +1,8 @@
 //! The task `ci`: runs on this computer the steps of the jobs `lint` and
 //! `test` of `.github/workflows/ci.yml` (16b), in their order, and stops at
-//! the first step that fails.
+//! the first step that fails. On a Mac it also runs clippy for Linux.
 
+mod linux;
 #[cfg(test)]
 mod tests;
 
@@ -34,10 +35,11 @@ fn package_target() -> String {
     format!("{PACKAGE_TARGET}/{nanos}")
 }
 
-/// One step of the job: a cargo command, the removal of a folder of the
+/// One step of the job: a cargo command, clippy for Linux, the removal of a folder of the
 /// root, or a task of this program.
 enum Step {
     Cargo(Vec<String>),
+    Linux(Vec<String>),
     Remove(&'static str),
     Task(
         &'static str,
@@ -49,17 +51,11 @@ enum Step {
 fn steps(package_target: &str) -> Vec<Step> {
     let cargo = |args: &[&str]| Step::Cargo(args.iter().map(|arg| (*arg).to_owned()).collect());
     let service = format!("{NAME}-share-service");
-    vec![
+    let clippy = "clippy --workspace --all-targets --locked -- -D warnings";
+    let clippy: Vec<String> = clippy.split(' ').map(str::to_owned).collect();
+    let mut steps = vec![
         cargo(&["fmt", "--check"]),
-        cargo(&[
-            "clippy",
-            "--workspace",
-            "--all-targets",
-            "--locked",
-            "--",
-            "-D",
-            "warnings",
-        ]),
+        Step::Cargo(clippy.clone()),
         Step::Task("lines", lines::check),
         Step::Task("name", name::check),
         Step::Task("readme", readme::check),
@@ -78,24 +74,24 @@ fn steps(package_target: &str) -> Vec<Step> {
             package_target,
         ]),
         cargo(&["test", "--locked"]),
-    ]
+    ];
+    if cfg!(target_os = "macos") {
+        steps.insert(2, Step::Linux(linux::args(&clippy)));
+    }
+    steps
 }
 
 /// Runs each step. Gives `false` when a step fails.
 pub fn run(root: &Path) -> Result<bool, Error> {
     for step in steps(&package_target()) {
         let passed = match step {
-            Step::Cargo(args) => {
-                eprintln!("xtask ci: cargo {}", args.join(" "));
-                let status = Command::new("cargo")
-                    .args(&args)
-                    .current_dir(root)
-                    .status()
-                    .map_err(|error| Error::Program {
-                        program: "cargo".to_owned(),
-                        detail: error.to_string(),
-                    })?;
-                status.success()
+            Step::Cargo(args) => passes(root, "cargo", &args)?,
+            Step::Linux(args) => {
+                if let Some(line) = linux::skipped(linux::is_there) {
+                    eprintln!("{line}");
+                    continue;
+                }
+                passes(root, "cargo-zigbuild", &args)?
             }
             Step::Remove(folder) => {
                 eprintln!("xtask ci: remove {folder}");
@@ -114,6 +110,18 @@ pub fn run(root: &Path) -> Result<bool, Error> {
     }
     eprintln!("xtask ci: each step passed");
     Ok(true)
+}
+
+/// Runs a program in the root; true when it ends with no error.
+fn passes(root: &Path, program: &str, args: &[String]) -> Result<bool, Error> {
+    eprintln!("xtask ci: {program} {}", args.join(" "));
+    let mut command = Command::new(program);
+    let status = command.args(args).current_dir(root).status();
+    let status = status.map_err(|error| Error::Program {
+        program: program.to_owned(),
+        detail: error.to_string(),
+    })?;
+    Ok(status.success())
 }
 
 /// Removes the folder of the root with its content. A folder that does not
