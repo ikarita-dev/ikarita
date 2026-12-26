@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, manifests, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, reads the manifests with no cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:57:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:26:48+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -155,10 +155,14 @@ The root of the workspace of a package is the first of these:
 A workspace excludes a folder that is in or below a path of `exclude`, and
 not in or below a path of `members` as it is written.
 
-The members are, in this order: each folder of `members`, then the package of
+The members are each folder of `members`, then the package of
 the root manifest; after each of them, its path dependencies of each kind
 that have the same root. In a pattern, `*`, `?` and `[…]` are for one name and
-`**` is for any number of folders. This order is the order of `cargo`.
+`**` is for any number of folders.
+
+**(D1014)** The reader reads the crates of a workspace in the byte order of their
+folders, not in the order of `members`, as `cargo` does. The order of `members`
+says nothing about the code, so it changes nothing in the map.
 
 A member that is no folder with a `Cargo.toml` of the tree gives the entry
 `Cargo workspace members that are not in the repository`, at the line of
@@ -398,6 +402,7 @@ and "The Rust patterns" of [the smaller examples](/spec/03d-small-examples.md).
 | D36 | The output |
 | D57 | Rules for the whole reader |
 | D59 | Rules for the whole reader (changed by D986) |
+| D1014 | The workspace |
 | D69 | Sameness |
 | D72 | Sameness |
 | D76 | Rules for the whole reader |

@@ -164,7 +164,9 @@ fn differences(root: &Path) -> (Vec<String>, usize) {
             .collect();
         let names = |own: &Package| own.manifest.clone();
         let own: Vec<String> = workspace.packages.iter().map(names).collect();
-        let of_cargo: Vec<String> = expected.iter().map(|own| names(own)).collect();
+        // The reader has its own order: the folders in byte order (I27).
+        let mut of_cargo: Vec<String> = expected.iter().map(|own| names(own)).collect();
+        of_cargo.sort();
         if own != of_cargo {
             different.push(format!("{manifest}: {own:?} and not {of_cargo:?}"));
         }

@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:21:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:26:48+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -853,6 +853,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D992 | 2026-12-26 | **One broken Wrangler file takes only its own parts from the map** (06a, I26; it changes D59 and the end of D134). The reader takes nothing from such a file, also not its correct keys, because Wrangler refuses the file too. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 | D993 | 2026-12-26 | **The terminal says what to repair and what is missing** (10d, `manifest-unread`): the file, the line, the reason, what is not on the map, and that it comes back. `map`, `check`, `open` and `share` always say it. The hook says it only at the commit that changes the file, because some repositories hold a broken file for a test for ever. `check` ends with exit 0: a file that ikarita cannot read never makes the check of a person red. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 | D994 | 2026-12-26 | **A file that only one of two maps could not read makes no change, and the page says which file it is** (07c, 12a, 14a, 36b; it completes D993). A commit with a broken `Cargo.toml` showed all parts of the crate as removed, and its repair showed them as new; "Different now" listed its addresses as no longer found. Now these parts, addresses and tables are neither gone nor new, and the change, the impact and the card of the change name the file and its line. A real change in another folder still shows. The way in between, to hide the complete change view, was refused: one broken file would hide all other changes. The snapshot stays version 19. Asked for by the lead on 2026-12-26; the owner has not confirmed it. |
+| D1014 | 2026-12-26 | **The order of the members of a workspace changes nothing in the map** (04a, 33d, I27). For each crate with axum, the reader decided which routers another function uses before it read the crates that come later in `members`. When the crate with a router came before the crate that mounts it, its routes also got an address without the prefix: in the public repository windmill, a reversed list gave 1 372 addresses in place of 1 038, for example `/global/{key}` beside `/api/settings/global/{key}`. In tabby, the routes went to another App. Now all routers are read first, and the crates have the byte order of their folders. Asked for by the lead on 2026-12-26; the owner has not confirmed it. |
 
 # Notes
 

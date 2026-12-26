@@ -117,17 +117,20 @@ pub(crate) fn request_facts(
     let follower = Follower::new(&index, &schema, (folders, libraries.collect()), files.read);
     let mut routers = Routers::new(&follower);
     let mut front: Vec<Answer> = Vec::new();
-    for (krate, item) in crates.iter().enumerate() {
-        if !item.normal.contains("axum") {
-            continue;
+    // Each crate has its place, also one with no axum.
+    let mut of_crates: Vec<Vec<usize>> = vec![Vec::new(); crates.len()];
+    for (function, source) in index.functions.iter().enumerate() {
+        let krate = index.modules[source.module].krate;
+        let has_axum = crates
+            .get(krate)
+            .is_some_and(|own| own.normal.contains("axum"));
+        if let Some(own) = of_crates.get_mut(krate).filter(|_| has_axum) {
+            own.push(function);
         }
-        let own = |function: &usize| {
-            let module = index.functions[*function].module;
-            index.modules[module].krate == krate
-        };
-        let functions: Vec<usize> = (0..index.functions.len()).filter(own).collect();
-        let mut budget = Budget::default();
-        let found = routers.routes(&functions, &mut budget);
+    }
+    let mut budgets: Vec<Budget> = crates.iter().map(|_| Budget::default()).collect();
+    let all = routers.routes(&of_crates, &mut budgets);
+    for (krate, (found, budget)) in all.into_iter().zip(budgets).enumerate() {
         let entries = found.entries.into_iter();
         facts
             .entries
@@ -138,13 +141,12 @@ pub(crate) fn request_facts(
             .and_then(|(from, _)| parts.all.get(*from));
         let unit = Place::file(unit.map_or("", |part| part.code.path.as_str()));
         facts.entries.extend(budget.entry(PATTERN, unit));
-        front.extend(found.routes.iter().filter_map(|(route, _)| route.answer));
-        let to =
-            |(route, _): &(AxumRoute, Vec<usize>)| module_part(&index, codes, krate, route.answer);
-        let to: Vec<Option<StableName>> = found.routes.iter().map(to).collect();
+        front.extend(found.routes.keys().filter_map(|route| route.answer));
+        let to = |route: &AxumRoute| module_part(&index, codes, krate, route.answer);
+        let to: Vec<Option<StableName>> = found.routes.keys().map(to).collect();
         give(
             &index,
-            found.routes,
+            found.routes.into_iter().collect(),
             to,
             krate,
             &mut parts,

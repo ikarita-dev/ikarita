@@ -39,7 +39,7 @@ pub(crate) struct AxumRoute {
 pub(crate) struct Routes {
     /// Each route with the functions whose routers it passes; the first one
     /// has the root.
-    pub routes: Vec<(AxumRoute, Vec<usize>)>,
+    pub routes: BTreeMap<AxumRoute, Vec<usize>>,
     pub entries: BTreeSet<(&'static str, Place)>,
 }
 
@@ -88,27 +88,76 @@ impl<'f, 'a> Routers<'f, 'a> {
         }
     }
 
-    /// The routes of the functions of one crate.
-    pub(crate) fn routes(&mut self, functions: &[usize], budget: &mut Budget) -> Routes {
+    /// The routes of each crate, from its functions. First the routers of all
+    /// the crates are read: only then is it known which of them another
+    /// function uses, also one of another crate. So the order of the crates
+    /// changes nothing.
+    pub(crate) fn routes(&mut self, crates: &[Vec<usize>], budgets: &mut [Budget]) -> Vec<Routes> {
+        let crates: Vec<Vec<usize>> = crates.iter().map(|own| self.with_routes(own)).collect();
+        for function in crates.iter().flatten() {
+            self.of(*function);
+        }
+        let mut all: Vec<Routes> = Vec::new();
+        for (functions, budget) in crates.iter().zip(&mut *budgets) {
+            let routes = self.roots(functions, budget);
+            all.push(Routes {
+                routes,
+                entries: BTreeSet::new(),
+            });
+        }
+        // A route whose router reaches no root of any crate keeps its own path.
+        let calls = std::mem::take(&mut self.calls);
+        let listed = std::mem::take(&mut self.listed);
+        let mut full = HashSet::new();
+        for (function, at) in calls.difference(&listed) {
+            let index = self.follower.index;
+            let krate = index.modules[index.functions[*function].module].krate;
+            let (Some(own), Some(budget)) = (all.get_mut(krate), budgets.get_mut(krate)) else {
+                continue;
+            };
+            if full.contains(&krate) {
+                continue;
+            }
+            let mut listed = Listed::from(*function);
+            if !self.route(*function, *at, "", budget, &mut listed) {
+                full.insert(krate);
+            }
+            for (route, through) in listed.found {
+                own.routes.entry(route).or_insert(through);
+            }
+        }
+        if let Some(first) = all.first_mut() {
+            first.entries = std::mem::take(&mut self.entries);
+        }
+        all
+    }
+
+    /// The functions that make a router.
+    fn with_routes(&self, functions: &[usize]) -> Vec<usize> {
         let index = self.follower.index;
         let with_routes = functions.iter().filter(|function| {
             let steps = &index.functions[**function].item.steps;
             steps.iter().any(is_route)
         });
-        let with_routes: Vec<usize> = with_routes.copied().collect();
-        for function in &with_routes {
-            self.of(*function);
-        }
+        with_routes.copied().collect()
+    }
+
+    /// The routes of the routers that no other function uses.
+    fn roots(
+        &mut self,
+        functions: &[usize],
+        budget: &mut Budget,
+    ) -> BTreeMap<AxumRoute, Vec<usize>> {
         let mut found: BTreeMap<AxumRoute, Vec<usize>> = BTreeMap::new();
         let top = Around {
             given: &[],
             up: None,
         };
-        for function in with_routes {
-            let own = self.of(function);
-            let gives = own.gives.filter(|_| !self.used.contains(&function));
+        for function in functions {
+            let own = self.of(*function);
+            let gives = own.gives.filter(|_| !self.used.contains(function));
             for router in own.others.iter().chain(&gives) {
-                let mut listed = Listed::from(function);
+                let mut listed = Listed::from(*function);
                 let complete = self.list(router, "", &top, budget, &mut listed);
                 for (route, through) in listed.found {
                     let own = found.entry(route).or_default();
@@ -123,22 +172,7 @@ impl<'f, 'a> Routers<'f, 'a> {
                 }
             }
         }
-        // A route whose router reaches no root keeps its own path.
-        let calls = std::mem::take(&mut self.calls);
-        for (function, at) in calls.difference(&std::mem::take(&mut self.listed)) {
-            let mut listed = Listed::from(*function);
-            let complete = self.route(*function, *at, "", budget, &mut listed);
-            for (route, through) in listed.found {
-                found.entry(route).or_insert(through);
-            }
-            if !complete {
-                break;
-            }
-        }
-        Routes {
-            routes: found.into_iter().collect(),
-            entries: std::mem::take(&mut self.entries),
-        }
+        found
     }
 
     /// The routers of a function, read one time; a function on a cycle has

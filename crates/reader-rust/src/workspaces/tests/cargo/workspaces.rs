@@ -14,7 +14,7 @@ fn packages(root: &str, own: &[(&str, &str)]) -> Vec<(String, String)> {
 }
 
 #[test]
-fn the_members_of_a_workspace_and_their_order() {
+fn the_members_of_a_workspace() {
     let with_root = package(
         "r",
         "[workspace]\nmembers = [\"z\", \"b\"]\n[dependencies]\nm = { path = \"m\" }\n",

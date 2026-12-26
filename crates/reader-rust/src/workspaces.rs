@@ -2,7 +2,7 @@
 //! `Cargo.toml` with its workspace, as `cargo` finds them. A file that is
 //! broken takes only its own package from the map.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 
 use ikarita_model::{NotLookedFor, Place, Unread};
 
@@ -163,15 +163,12 @@ pub(crate) fn workspaces(
         }
         found.add(home.root, package);
     }
-    // The crates of a workspace in the order of its members.
+    // The crates of a workspace in the order of their folders: the order of
+    // `members` says nothing about the code, so it changes nothing.
     for workspace in &mut found.workspaces {
-        let folders = members.get(&workspace.root).into_iter().flatten();
-        let at: HashMap<String, usize> = folders
-            .enumerate()
-            .map(|(at, folder)| (join(folder, "Cargo.toml"), at))
-            .collect();
-        let place = |package: &Package| at.get(&package.manifest).copied();
-        workspace.packages.sort_by_key(place);
+        workspace
+            .packages
+            .sort_by(|a, b| a.manifest.cmp(&b.manifest));
     }
     found
 }

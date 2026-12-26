@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:26:48+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -69,7 +69,9 @@ of the entry points. It now follows the routers between functions (D836):
   routes or prefixes that are not a string literal or a string constant`
   names the call.
 - A router that no other function uses is a root. A route in a router that
-  reaches no root keeps its own path.
+  reaches no root keeps its own path. The reader decides both only after it read
+  the routers of all crates (D1014): a function of another crate can use the
+  router. Each route belongs to the App with the root.
 - The part of the route is the module of its handler, as today (D365), now
   also through a re-export (`pub use`).
 - `.route_service` and `.nest_service` are no code of the app: the reader
