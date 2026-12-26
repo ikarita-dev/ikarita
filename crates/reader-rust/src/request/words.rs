@@ -200,7 +200,7 @@ pub(super) fn verb(name: &str) -> Option<&'static str> {
 }
 
 /// The methods of a router that the reader follows.
-pub(super) const ROUTER: [&str; 4] = ["route", "nest", "merge", "fallback"];
+pub(super) const ROUTER: [&str; 5] = ["route", "nest", "nest_service", "merge", "fallback"];
 
 /// The libraries that get the text of a query.
 pub(super) const SQL_LIBRARIES: [&str; 11] = [

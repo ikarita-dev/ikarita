@@ -269,7 +269,7 @@ impl<'f, 'a> Routers<'f, 'a> {
                         let own = Rc::new(Router::Route(function, own));
                         joined(on.into_iter().chain([own]).collect())
                     }
-                    ("nest", [Some(path), inner]) => {
+                    ("nest" | "nest_service", [Some(path), inner]) => {
                         let Some(Step::Text(text, _)) = item.steps.get(*path as usize) else {
                             return on;
                         };
@@ -319,7 +319,7 @@ impl<'f, 'a> Routers<'f, 'a> {
 
 /// True for a step that makes a route, for the search of the routers.
 fn is_route(step: &Step) -> bool {
-    matches!(step, Step::Method(call) if matches!(call.name.as_str(), "route" | "nest" | "merge" | "fallback"))
+    matches!(step, Step::Method(call) if matches!(call.name.as_str(), "route" | "nest" | "nest_service" | "merge" | "fallback"))
 }
 
 fn is_text(step: Option<&Step>) -> bool {

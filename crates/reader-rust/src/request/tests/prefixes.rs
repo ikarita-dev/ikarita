@@ -28,3 +28,16 @@ fn app() -> Router { Router::new().nest("/hooks", hooks()).fallback(page) }
         ]
     );
 }
+
+#[test]
+fn a_router_that_is_a_service_keeps_its_prefix() {
+    let text = r#"
+fn app() -> Router {
+    Router::new()
+        .nest_service("/static", files())
+        .nest_service("/raw", ServeDir::new("raw").fallback(ServeDir::new("old")))
+}
+fn files() -> Router { Router::new().route("/style.css", get(h)) }
+"#;
+    assert_eq!(find(text), ["GET /static/style.css src/lib.rs:7"]);
+}
