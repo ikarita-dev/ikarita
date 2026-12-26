@@ -37,7 +37,7 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:24`](../../../../src/snapshot.rs#L24)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:25`](../../../../src/snapshot.rs#L25)
 
 Indirect: 17 more parts, through the parts above.
 

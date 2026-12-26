@@ -27,13 +27,14 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:13`](../../../../src/snapshot.rs#L13)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/snapshot.rs:16`](../../../../src/snapshot.rs#L16)
 - [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:18`](../../../../src/snapshot.rs#L18)
-- [module `ikarita::history`](history.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:20`](../../../../src/snapshot.rs#L20)
+- [module `ikarita::folders_json`](folders_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:19`](../../../../src/snapshot.rs#L19)
+- [module `ikarita::history`](history.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
 - [module `ikarita::levels_json`](levels_json.md) · approximate · 1 relation of a part inside · [`src/snapshot/levels.rs:9`](../../../../src/snapshot/levels.rs#L9)
 - [module `ikarita::places_json`](places_json.md) · approximate · 1 relation of a part inside · [`src/snapshot/levels.rs:10`](../../../../src/snapshot/levels.rs#L10)
-- [module `ikarita::reach_json`](reach_json.md) · approximate · `use` line · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
-- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:22`](../../../../src/snapshot.rs#L22)
-- [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:23`](../../../../src/snapshot.rs#L23)
-- [module `ikarita::unread_json`](unread_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:24`](../../../../src/snapshot.rs#L24)
+- [module `ikarita::reach_json`](reach_json.md) · approximate · `use` line · [`src/snapshot.rs:22`](../../../../src/snapshot.rs#L22)
+- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:23`](../../../../src/snapshot.rs#L23)
+- [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:24`](../../../../src/snapshot.rs#L24)
+- [module `ikarita::unread_json`](unread_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:25`](../../../../src/snapshot.rs#L25)
 
 Indirect: 36 more parts, through the parts above.
 

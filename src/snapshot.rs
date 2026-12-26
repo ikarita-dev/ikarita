@@ -10,12 +10,13 @@ use serde_json::Value;
 use levels::{Placed, SnapshotLevel};
 
 use ikarita_core::{
-    Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, comparable, folders,
-    page_change, page_home, part_folder, view_levels,
+    Change, CoreMap, Folders, Level, LevelPlaces, PartTree, comparable, folders, page_change,
+    page_home, view_levels,
 };
-use ikarita_model::{Map, Part, Role, StableName, Unread};
+use ikarita_model::{Map, Role, StableName, Unread};
 
 use crate::change_json::ChangeData;
+use crate::folders_json::FolderData;
 use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
 use crate::reach_json::{ReachData, WayData, not_followed_data, reach_data, ways_data};
@@ -207,60 +208,6 @@ struct Snapshot<'a> {
     /// make the map that its button `Share` sends (D780).
     #[serde(skip_serializing_if = "<[Value]>::is_empty")]
     leaving: &'a [Value],
-}
-
-/// `{ name, path, label, holder, items, relations }` (20a, "The data"):
-/// `relations` is the number of relations between the parts inside.
-#[derive(Serialize)]
-struct FolderData<'a> {
-    name: &'a StableName,
-    path: &'a str,
-    label: &'a str,
-    holder: Option<&'a StableName>,
-    items: &'a [StableName],
-    relations: usize,
-}
-
-impl<'a> FolderData<'a> {
-    fn of(folder: &'a Folder, now: &Map) -> Self {
-        let inside = |name: &StableName| {
-            let top = top_of(now, name);
-            let path = top.map(part_folder).unwrap_or_default().join("/");
-            top.is_some_and(|part| part.role == Role::App)
-                && path.starts_with(&folder.path)
-                && path[folder.path.len()..].starts_with('/')
-        };
-        FolderData {
-            name: &folder.name,
-            path: &folder.path,
-            label: &folder.label,
-            holder: folder.holder.as_ref(),
-            items: &folder.items,
-            relations: now
-                .relations
-                .iter()
-                .filter(|relation| inside(&relation.from) && inside(&relation.to))
-                .count(),
-        }
-    }
-}
-
-/// The part of level 1 that contains a part, or the part itself.
-fn top_of<'m>(map: &'m Map, name: &StableName) -> Option<&'m Part> {
-    let find = |name: &StableName| {
-        map.parts
-            .binary_search_by(|part| part.name.cmp(name))
-            .ok()
-            .map(|at| &map.parts[at])
-    };
-    let mut part = find(name)?;
-    for _ in 0..map.parts.len() {
-        match &part.parent {
-            Some(parent) => part = find(parent)?,
-            None => return Some(part),
-        }
-    }
-    None
 }
 
 /// The bytes of the snapshot (14a, "The encoding"): no space and no line

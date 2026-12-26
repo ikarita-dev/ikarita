@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line · [`src/snapshot.rs:22`](../../../../src/snapshot.rs#L22)
 
 Indirect: 18 more parts, through the parts above.
 

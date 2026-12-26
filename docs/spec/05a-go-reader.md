@@ -446,7 +446,7 @@ The same tree gives the same facts on each computer (D69, D72).
 | D46 | A file that does not parse |
 | D56 | The calls of go |
 | D59 | Rules for the whole reader; The calls of go; When go is missing |
-| D991 | A `go.mod` that cannot be read |
+| D991 | A go.mod that go refuses |
 | D69, D72 | Sameness |
 | D75, D76 | Rules for the whole reader |
 | D112 | Go modules |

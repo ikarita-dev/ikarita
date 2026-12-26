@@ -17,6 +17,7 @@ pub mod description_file;
 pub mod descriptions;
 pub mod errors;
 pub mod folder;
+pub mod folders_json;
 pub mod history;
 pub mod hook;
 pub mod json_edits;
