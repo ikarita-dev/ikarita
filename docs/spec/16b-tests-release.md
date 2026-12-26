@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:28:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:40:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -236,6 +236,11 @@ The speed tests are in their own test binary (D495). Cargo runs the test
 binaries one after the other, so no other test runs next to them. Each line
 is on the standard error of the test process, so the log of CI shows it:
 `speed: round 1 of 6: Python, growth (0.38 s to 1.19 s): 3.14 (at most 5)`.
+A line above 5/6 of its limit has the word `NEAR`: it passes here, and it can fail on
+another machine. A busy computer can also cause it, so run the test again. Before a
+release, look for `NEAR` in the log and find the cause when it stays. In
+`0.1.0-alpha.39` the addresses of JavaScript had 1.46 on one computer, and 1.70 and 1.66 on
+two runners of CI: the reader went through each statement four times.
 
 **The usual share is the middle of all machines** and not the number of one
 computer, since a language takes more of the work on one kind of processor

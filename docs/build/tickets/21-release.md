@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:43:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:59:52+09:00" }
 ---
 
 ## Question
@@ -900,6 +900,8 @@ keeps format 10 and the snapshot keeps version 20.
   of each language: 1 460 pass and 13 are skipped. One test failed, because another program took
   the port of its stopped server; the test needs no free port now, and it passes in the three
   browsers.
+  The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the last
+  step, on the last commit itself, after the merge of `0.1.0-alpha.39`.
 
 The release `0.1.0-alpha.39` is prepared on `release/0.1.0-alpha.39`, on
 2026-12-26; nothing is published. A person can follow one address in a Next.js app (I21,
