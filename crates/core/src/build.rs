@@ -56,6 +56,24 @@ pub struct CoreMap {
     pub work: crate::request::Work,
 }
 
+impl CoreMap {
+    /// The map of an older commit, with only what the tool keeps of it.
+    #[must_use]
+    pub fn stored(map: Map, contents: Vec<PartContent>, tree: TreeFacts) -> Self {
+        CoreMap {
+            map,
+            contents,
+            tree,
+            reach: Reach::default(),
+            from_files: Vec::new(),
+            flows: Vec::new(),
+            tables: Default::default(),
+            tables_made: Vec::new(),
+            work: Default::default(),
+        }
+    }
+}
+
 /// Makes the map data from the facts of the readers that ran. `files`
 /// gives the bytes of the files of the tree for the hashes of the contents;
 /// with none, there is no hash.

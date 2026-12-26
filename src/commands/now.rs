@@ -99,20 +99,7 @@ impl<'a> Now<'a> {
         let point = history.compared_point(since)?;
         let (old, ages) = history.old_map_and_ages(point.commit.as_deref(), &now.map, &status);
         let (before, failure) = match old {
-            Some(Ok(old)) => (
-                Some(CoreMap {
-                    map: old.map,
-                    contents: old.contents,
-                    tree: old.tree,
-                    reach: Default::default(),
-                    from_files: Vec::new(),
-                    flows: Vec::new(),
-                    tables: Default::default(),
-                    tables_made: Vec::new(),
-                    work: Default::default(),
-                }),
-                None,
-            ),
+            Some(Ok(old)) => (Some(CoreMap::stored(old.map, old.contents, old.tree)), None),
             Some(Err(error)) => (None, Some(error.message)),
             None => (None, None),
         };
