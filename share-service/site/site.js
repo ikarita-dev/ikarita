@@ -90,7 +90,8 @@ function wireWays() {
     way(other).hidden = other !== tab;
   });
   const follow = () => {
-    const place = document.getElementById(location.hash.slice(1));
+    const name = location.hash.slice(1);
+    const place = name && document.getElementById(name);
     const tab = place && tabs.find((one) => way(one).contains(place));
     if (!tab) return;
     show(tab);
