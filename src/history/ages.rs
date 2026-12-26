@@ -6,6 +6,7 @@ mod cache;
 mod calls;
 pub(crate) mod hunks;
 mod prepare;
+mod store;
 
 use std::path::Path;
 
@@ -15,8 +16,9 @@ use serde::{Serialize, Serializer};
 
 use super::time::{utc_date, utc_time};
 use crate::messages::short;
-use calls::{Found, run_jobs, shallow_commits};
+use calls::Found;
 use prepare::{Job, Prepare, Prepared};
+pub use store::Ages;
 
 /// The state of an age.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -107,22 +109,22 @@ impl DescriptionAge {
     }
 }
 
-/// The age of each code part with a description of the map of now,
-/// sorted by part. `status` is the list of `git status` of "Now" (13a).
-/// Each git call has the time limit of `git`; a failed call gives the
-/// state `Unknown` and never stops the command.
-pub(super) fn ages(
-    git: &Git,
-    top: &Path,
+/// The ages of the code parts with a description of the map of now.
+/// `status` is the list of `git status` of "Now" (13a). Each git call has
+/// the time limit of `git`; a failed call gives the state `Unknown` and
+/// never stops the command.
+pub(super) fn ages<'a>(
+    git: Git,
+    top: &'a Path,
     common: &Path,
-    version: &str,
+    version: &'a str,
     map: &Map,
     status: &[StatusEntry],
-) -> Vec<DescriptionAge> {
+) -> Ages<'a> {
     let head = git.revision(top, "HEAD^{commit}");
-    let prepare = Prepare::new(git, top, status);
-    let mut ages = Vec::new();
+    let mut ready = Vec::new();
     let mut jobs: Vec<Job> = Vec::new();
+    let prepare = Prepare::new(&git, top, status);
     for part in &map.parts {
         let Some(prepared) = prepare.prepare(part) else {
             continue;
@@ -135,31 +137,9 @@ pub(super) fn ages(
                 continue;
             }
         };
-        ages.push(DescriptionAge::without(part.name.clone(), state));
+        ready.push(DescriptionAge::without(part.name.clone(), state));
     }
-    if let Ok(Some(head)) = &head {
-        let kept = cache::load(common, version, head);
-        let (cached, to_run): (Vec<&Job>, Vec<&Job>) = jobs
-            .iter()
-            .partition(|job| cache::find(&kept, job).is_some());
-        let shallow = shallow_commits(git, top);
-        let ran = run_jobs(git, top, &to_run, &shallow);
-        let mut results: Vec<(&Job, Found)> = cached
-            .into_iter()
-            .filter_map(|job| Some((job, cache::find(&kept, job)?)))
-            .collect();
-        for (job, found) in to_run.into_iter().zip(ran) {
-            match found {
-                Some(found) => results.push((job, found)),
-                None => ages.push(DescriptionAge::without(job.part.clone(), AgeState::Unknown)),
-            }
-        }
-        let kept: Vec<(&Job, &Found)> = results.iter().map(|(job, found)| (*job, found)).collect();
-        cache::save(common, version, head, &kept);
-        for (job, found) in &results {
-            ages.push(DescriptionAge::found(job.part.clone(), found));
-        }
-    }
-    ages.sort_by(|a, b| a.part.cmp(&b.part));
-    ages
+    drop(prepare);
+    let head = head.ok().flatten();
+    Ages::new(git, top, common, version, head, ready, jobs)
 }

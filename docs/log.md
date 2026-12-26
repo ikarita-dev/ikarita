@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The first `ikarita open` does not wait for the ages of the comments (I18, [13b](/spec/13b-description-age.md), [23b](/spec/23b-local-server.md), D974), on `fix/description-dates`; nothing is published. The card of a part asks for its age when it opens, and the button Share asks for all. After a new commit, only the parts that it can change are asked again.
 - `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`; nothing is published. It has the card of a table with what the table is for first, its columns, the button `Copy query` and the tables that a foreign key joins with it (I14, I17, 36b), for Rust with SQL; and a map of a commit does not copy pictures, fonts and other media, so `Different now`, the hook and `check` are faster (I16, 13a). The map data and the snapshot keep their versions: an update from `0.1.0-alpha.36` changes only the version of the map.
 - The card of a table says which tables a foreign key joins with it (I17, [36b](/spec/36b-address-before-after.md), D973), on `feat/table-relations`, for Rust. Nothing is published.
 - The card of a table has its columns of now and the button `Copy query` (I14, [36b](/spec/36b-address-before-after.md), D969), on `feat/table-columns`, for Rust. Nothing is published.

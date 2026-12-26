@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:22:09+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -136,7 +136,8 @@ The heading is `What it does`. Its content:
   `--quiet`; `--earth` when the part has the mark "description not
   updated" in the change view). The words and the values are those of
   [The age of a description](/spec/13b-description-age.md) (D53). A part with a null
-  description has no age.
+  description has no age. In the page of the local server the texts show
+  first and the age comes after them (D974).
 
 A text of a doc comment shows as plain text: an empty line starts a new
 paragraph; the other line ends become spaces; a line that starts with

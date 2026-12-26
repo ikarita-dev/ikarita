@@ -5,21 +5,23 @@
 //! that moment.
 
 use ikarita_core::{CoreMap, PartTree, TreeEntry, TreeInput, tree_rows};
-use ikarita_git::StatusEntry;
 use ikarita_model::Map;
 
-use super::{Run, code_map_with_contents, map_of_tree_with};
+mod leaving;
+
+use super::{Run, map_of_tree_with};
 use crate::code_tree::CodeTree;
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
-use crate::history::{Compared, ComparedPoint, DescriptionAge, History};
+use crate::history::{Ages, Compared, ComparedPoint, DescriptionAge, History};
 use crate::json_edits::edits;
-use crate::leaving::{hidden, is_in_no_commit, touches};
+use crate::leaving::is_in_no_commit;
 use crate::messages::{compared_map_failed, read_from_files};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, name_root_apps, snapshot_json};
 use crate::tree_json::{changed_paths, tree_entries};
+use leaving::{Leaving, of_parts, without_hidden};
 
 /// The snapshot of now, before its time and its mode are set.
 pub struct Now<'a> {
@@ -31,7 +33,10 @@ pub struct Now<'a> {
     /// The canonical text of the position.
     pub start: String,
     pub compared: Compared,
+    /// The ages that the data of the page has.
     pub ages: Vec<DescriptionAge>,
+    /// All ages: the local server makes the others later (13b).
+    pub all_ages: Ages<'a>,
     pub code_links: CodeLinks,
     /// The words of the compared point: line 3 of `open` (10c).
     pub words: String,
@@ -46,19 +51,13 @@ pub struct Now<'a> {
     entries: Vec<TreeEntry>,
 }
 
-/// The map that leaves the computer: it names no file of `hidden`.
-struct Leaving {
-    map: CoreMap,
-    code_links: CodeLinks,
-    ages: Vec<DescriptionAge>,
-}
-
 impl<'a> Now<'a> {
     /// Makes the map of now, the compared point of `since` or of the
     /// default rule, its map, the change and the ages, then checks the
     /// position with step 4 of "The position text" (10a). `leaves` is true
-    /// for a page or a share that leaves the computer (D780). A failure of the
-    /// map of the compared point is a warning (13a).
+    /// for a page or a share that leaves the computer (D780); with `later`, the
+    /// ages that need the history wait for the local server (13b). A failure
+    /// of the map of the compared point is a warning (13a).
     ///
     /// # Errors
     ///
@@ -70,6 +69,7 @@ impl<'a> Now<'a> {
         position: &Position,
         since: Option<&str>,
         leaves: bool,
+        later: bool,
     ) -> Result<Now<'a>, ErrorMessage> {
         // The old temporary folders (13a, "The cleanup").
         let history = History::new(repository, run.env, run.version)?;
@@ -97,7 +97,9 @@ impl<'a> Now<'a> {
         }
         // The compared point, its map, the change and the ages.
         let point = history.compared_point(since)?;
-        let (old, ages) = history.old_map_and_ages(point.commit.as_deref(), &now.map, &status);
+        let (old, all_ages) =
+            history.old_map_and_ages(point.commit.as_deref(), &now.map, &status, later);
+        let ages = all_ages.known();
         let (before, failure) = match old {
             Some(Ok(old)) => (
                 Some(CoreMap {
@@ -149,15 +151,9 @@ impl<'a> Now<'a> {
         let leaving = (is_new && !leaves).then(|| {
             let mut map = other.unwrap_or_else(|| now.clone());
             name_root_apps(&mut map.map, &repository);
-            let is_part = |age: &&DescriptionAge| {
-                let parts = &map.map.parts;
-                parts
-                    .binary_search_by(|part| part.name.cmp(&age.part))
-                    .is_ok()
-            };
             Leaving {
                 code_links: links(&map.map),
-                ages: ages.iter().filter(is_part).cloned().collect(),
+                ages: of_parts(&ages, &map.map),
                 map,
             }
         });
@@ -172,6 +168,7 @@ impl<'a> Now<'a> {
             start: start.canonical(views.home_open.as_ref().map(|name| name.as_str())),
             compared: point.compared(failure.as_deref()),
             ages,
+            all_ages,
             code_links,
             words,
             history,
@@ -199,6 +196,17 @@ impl<'a> Now<'a> {
             code_links: self.code_links.clone(),
             description_files: None,
             served,
+        }
+    }
+
+    /// All ages of the map that leaves the computer, for the button `Share`
+    /// of a page of the local server: it makes the ones that are missing.
+    #[must_use]
+    pub fn ages_to_share(&self) -> Vec<DescriptionAge> {
+        let all = self.all_ages.all();
+        match &self.leaving {
+            Some(leaving) => of_parts(&all, &leaving.map.map),
+            None => all,
         }
     }
 
@@ -291,27 +299,6 @@ impl<'a> Now<'a> {
             leaves,
         })
     }
-}
-
-/// The map of now from the tree without the files that must not leave the
-/// computer (D780), with the texts of the same description files; `None`
-/// when nothing in the map comes from such a file.
-fn without_hidden(
-    run: &Run,
-    repository: &Repository,
-    now: &CoreMap,
-    status: &[StatusEntry],
-    texts: &EntryFiles,
-) -> Result<Option<CoreMap>, ErrorMessage> {
-    let hidden = hidden(now, status);
-    if !touches(now, &hidden) {
-        return Ok(None);
-    }
-    let mut code = CodeTree::working(repository);
-    code.tree.files.retain(|path| !hidden.contains(path));
-    let mut made = code_map_with_contents(&code, run.var("PATH").cloned())?;
-    texts.put_into(&mut made, &code)?;
-    Ok(Some(made))
 }
 
 /// The name of the repository (07a): the last name of the folder of the

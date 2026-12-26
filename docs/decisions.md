@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:45:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:34:47+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -840,12 +840,14 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D971 | 2026-12-26 | **An export writes no picture, font, sound, video, document or archive, and the tool compares them by their blob in git** (13a, "The files that are not written"; 07a, "The files that no reader reads"). The rule is a fixed list of endings: a file with an ending that is not in the list is written and read, whatever its size, because a wrong map is worse than a slow one. The path stays in the list, with an empty file in the tree. The hash of the contents is made only for the change. `map`, `check` and the hooks open each file, so that a file that cannot be read still stops them. Proposed by the agent that built it; the owner has not confirmed it. |
 | D972 | 2026-12-26 | **The card of a table says first what the table is for, in the words of its author, and then where it is made; with no words it says `The map found no comment about this table.`** (36b; it amends D965). A person who did not know a table read a long path first, and nothing said that a comment is missing. In three public Rust apps, 89 of 131 tables have such words. The map never makes a purpose from a name. Decided by the lead on 2026-12-26; the owner has not confirmed it. |
 | D973 | 2026-12-26 | **The card of a table says which tables a foreign key joins with it: `Points to releases` and `builds_logs points to it`** (36b, I17). In three public Rust apps, 35 of the 42 tables with no comment have such a key, so it says something about a table that its author did not explain. The keys come from the SQL of the migrations, for Rust first. A key that is not certain is not shown, and the card says that the list can be incomplete. A click shows the card of the other table. `/tables` has also the tables that such keys join with a used one. `/differs.js` and `/differs.css` have at most 20 500 bytes, not 19 000 (D969): 19 648 are measured, and the lead allowed at most 1 000 more, so that a small correction needs no new decision. Decided by the lead on 2026-12-26; the owner has not confirmed it |
+| D974 | 2026-12-26 | **The page of the local server does not wait for the ages of the descriptions, and a new commit asks git only for the ages that can change** (13b, "The local server asks later" and "The ages of an older `HEAD`"; it amends the steps of `Keeping open fast`). A card asks for the age of its part when it opens; the server makes the others after the first picture with at most half of the calls; Share asks for all, so a shared map has the same ages as before. The cache of an older commit counts when it is on the first-parent line of `HEAD` and no commit of this line changed a file of the part. Not chosen: our own copy of the line rules of `git log -L`, which could differ from git. Proposed by the agent that built it with the lead; the owner has not confirmed it. |
 
 # Notes
 
 - D960–D969, D972 and D973 come from the build of I12, I14 and I17 (what an address does now, the columns and the foreign keys of a table, 36b) on 2026-12-26. The owner accepted the form; the details are proposals.
 - D930–D939 come from the build of I10 (where and why, 36a) on 2026-12-25 and 2026-12-26. The owner accepted the form of the picture; the details are proposals.
 - D970 comes from I15 (the commit example) on 2026-12-26.
+- D974 comes from I18 (the first open does not wait for the ages) on 2026-12-26.
 - D971 comes from I16 (the export writes only what is read) on 2026-12-26.
 - D860–D870, D874 and D875 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
 - D880 and D893 are the limits of the style and the script, where the features come together. D890 to D892 come from a question of the owner on 2026-12-25: "How do I see this flow from here?".

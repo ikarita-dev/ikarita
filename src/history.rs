@@ -38,7 +38,7 @@ use crate::messages::of_git;
 use crate::repository::Repository;
 
 pub use addresses::of_map as addresses_of_map;
-pub use ages::{AgeState, DescriptionAge};
+pub use ages::{AgeState, Ages, DescriptionAge};
 pub use looks::Look;
 pub use old_map::OldMap;
 pub use point::{Case, Compared, ComparedPoint};
@@ -227,31 +227,31 @@ impl<'a> History<'a> {
         addresses::of_commit(self.git, self.top, self.path.clone(), commit)
     }
 
-    /// The age of each description of the map of now (13b), sorted by
-    /// part. `status` is the list of `uncommitted`.
+    /// The ages of the descriptions of the map of now (13b): the ones that
+    /// need no call of the history, and the others when something asks.
+    /// `status` is the list of `uncommitted`.
     #[must_use]
-    pub fn ages(&self, now: &Map, status: &[StatusEntry]) -> Vec<DescriptionAge> {
-        ages::ages(
-            &self.age_git,
-            self.top,
-            &self.common,
-            self.version,
-            now,
-            status,
-        )
+    pub fn ages(&self, now: &Map, status: &[StatusEntry]) -> Ages<'a> {
+        let git = self.age_git.clone();
+        ages::ages(git, self.top, &self.common, self.version, now, status)
     }
 
     /// The map of the compared commit and the ages, made at the same time
     /// (13b, "Keeping open fast", step 1). With no compared commit, no map.
+    /// With `later`, the ages that need the history wait (the local server).
     pub fn old_map_and_ages(
         &self,
         commit: Option<&str>,
         now: &Map,
         status: &[StatusEntry],
-    ) -> (Option<Result<OldMap, ErrorMessage>>, Vec<DescriptionAge>) {
+        later: bool,
+    ) -> (Option<Result<OldMap, ErrorMessage>>, Ages<'a>) {
         thread::scope(|scope| {
             let old = commit.map(|commit| scope.spawn(move || self.old_map(commit)));
             let ages = self.ages(now, status);
+            if !later {
+                let _ = ages.all();
+            }
             let old = old.map(|handle| {
                 handle.join().unwrap_or_else(|_| {
                     Err(crate::messages::internal("the map of a commit failed"))

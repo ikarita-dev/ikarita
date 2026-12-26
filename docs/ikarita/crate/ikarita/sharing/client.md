@@ -33,8 +33,8 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 3 relations of parts inside · [`src/commands/open/served.rs:22`](../../../../../src/commands/open/served.rs#L22)
-- [module `ikarita::serve`](../serve.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../../src/serve/routes.rs#L12)
+- [module `ikarita::commands`](../commands.md) · approximate · 3 relations of parts inside · [`src/commands/open/served.rs:24`](../../../../../src/commands/open/served.rs#L24)
+- [module `ikarita::serve`](../serve.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:13`](../../../../../src/serve/routes.rs#L13)
 - [module `ikarita::sharing::answer`](answer.md) · approximate · `use` line, path in the code · [`src/sharing/answer.rs:7`](../../../../../src/sharing/answer.rs#L7)
 
 ## Neighbours

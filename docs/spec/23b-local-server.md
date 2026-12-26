@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open, its safety, the size and the 
 description: "How ikarita open serves the page from 127.0.0.1 in a terminal, so that a person can edit and commit a description: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:35:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:21:27+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
@@ -85,6 +85,9 @@ removed with its route (D350, D397).
 | `GET /differs/<commit>` | what each address does now that it did not do before this commit, as JSON; `now` is the work that is not committed. It needs the key (36b, D963) |
 | `GET /tables` | where the code makes each table, and the words of its author, as JSON (36b, D965); it needs the key |
 | `GET /reasons` | the commits since the compared point with their messages, and the files that are not committed, as JSON (36a, D935); it needs the key |
+| `GET /age.js`, `GET /age.css` | the script and the style of the ages of the descriptions (13b), public |
+| `GET /age/<part>` | the age of the description of one part of the map, as JSON (13b, D974); it needs the key |
+| `GET /ages` | all ages of the map that leaves the computer, for the button Share (13b, D974); it needs the key |
 | `POST /description` | writes one entry of a description file (29c, "Save") |
 | `POST /commit` | commits one description file (29c, "Commit") |
 | `POST /share` | the Share button through the server (below) |

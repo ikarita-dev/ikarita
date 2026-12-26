@@ -38,6 +38,7 @@ mod commands {
     pub mod root_not_utf8;
     pub mod safety;
     pub mod served;
+    pub mod served_ages;
     pub mod share;
     pub mod signals;
     pub mod skill;
