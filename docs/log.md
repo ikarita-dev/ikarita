@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-27
+
+- The guide for new engineers ([30b](/spec/30b-agent-install.md)), on `docs/guide-for-new-engineers`; nothing is published. Seven short pages, a reference of nine pages, a README of less than 250 lines, `CHANGELOG.md`, `CONTRIBUTING.md` and the form `What stopped you?`.
+
 ## 2026-12-26
 
 - `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018, D1019).
