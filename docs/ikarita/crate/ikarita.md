@@ -31,7 +31,7 @@ None.
 ## Uses
 
 - [content folder `skill`](../data-store/content-folder-skill.md) · approximate · reads `skill`, 1 relation of a part inside · [`src/skill.rs:19`](../../../src/skill.rs#L19)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 44 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 45 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 9 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 28 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 91 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 36 parts inside, 9 related parts outside and 208 relations.
+This part has 37 parts inside, 9 related parts outside and 213 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,12 +65,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [binary `src/main.rs`](ikarita/binary-ikarita.md) · The binary: it gives the run of the tool the values of the process. · uses 3, used by 0
+- [binary `src/main.rs`](ikarita/binary-ikarita.md) · The binary: it gives the run of the tool the values of the process. · uses 4, used by 0
 
 ### Row 2
 
-- [module `ikarita::cli`](ikarita/cli.md) · The run of the tool (10a): the arguments, the help and the version, the command, its exit code, and the error on both streams. · uses 8, used by 2
-- [module `ikarita::hook`](ikarita/hook.md) · `<name> hook <event>` (10c, 11a): only for the hook scripts of the tool and the lines that a repository with its own folder of hooks adds (D121). · uses 16, used by 1
+- [module `ikarita::cli`](ikarita/cli.md) · The run of the tool (10a): the arguments, the help and the version, the command, its exit code, and the error on both streams. · uses 9, used by 2
+- [module `ikarita::hook`](ikarita/hook.md) · `<name> hook <event>` (10c, 11a): only for the hook scripts of the tool and the lines that a repository with its own folder of hooks adds (D121). · uses 17, used by 1
 
 ### Row 3
 
@@ -108,7 +108,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::change_json`](ikarita/change_json.md) · The JSON form of the change data (07c, "The data of the change"): the names of the JSON keys of 07c, in the form of the map data (02c). · uses 3, used by 1
 - [module `ikarita::comment_reader`](ikarita/comment_reader.md) · The comments of the files of a tree for the hash of the code (29a, D595): asks the reader of each language, in its parse child when the tool has one (03e), as for the parse of the map. · uses 5, used by 3
-- [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 13
+- [module `ikarita::defects`](ikarita/defects.md) · Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message. · uses 2, used by 3
+- [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 14
 - [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 7, used by 17
 - [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language. · uses 4, used by 3
 - [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 9, used by 3

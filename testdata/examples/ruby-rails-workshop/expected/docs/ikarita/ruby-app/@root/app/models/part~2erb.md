@@ -35,6 +35,10 @@ Indirect: 5 more parts, through the parts above.
 
 Indirect: 5 more parts, through the parts above.
 
+## Addresses to check
+
+- `/parts`, `/parts/:id`, `/parts/:id/edit`, `/parts/new`, `/repairs`, `/repairs/:id`, `/repairs/:id/edit`, `/repairs/:id/finish`, `/repairs/new`, approximate: `/repairs/:repair_id/invoice`
+
 ## Neighbours
 
 ```mermaid

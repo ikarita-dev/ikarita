@@ -24,7 +24,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:7`](../../../../../crates/core/src/flow/facts.rs#L7)
-- [module `ikarita-core::flow::asks`](asks.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:12`](../../../../../crates/core/src/flow/facts.rs#L12)
+- [module `ikarita-core::flow::asks`](asks.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:12`](../../../../../crates/core/src/flow/facts.rs#L12)
 - [module `ikarita-core::flow::boxes`](boxes.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:13`](../../../../../crates/core/src/flow/facts.rs#L13)
 - [module `ikarita-core::flow::browser`](browser.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:14`](../../../../../crates/core/src/flow/facts.rs#L14)
 - [module `ikarita-core::flow::module`](module.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:15`](../../../../../crates/core/src/flow/facts.rs#L15)
@@ -40,7 +40,7 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-core::flow::apps`](apps.md) · approximate · `use` line · [`crates/core/src/flow/apps.rs:9`](../../../../../crates/core/src/flow/apps.rs#L9)
 
 ## Neighbours
 

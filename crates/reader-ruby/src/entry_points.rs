@@ -217,6 +217,8 @@ pub(crate) fn add<'a>(
                 label: label.clone(),
                 place: route.place,
                 file: path.clone(),
+                at: run.plan[&path].app,
+                action: route.action.clone(),
             });
             let point = EntryPoint {
                 page,

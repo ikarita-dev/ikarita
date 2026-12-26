@@ -32,12 +32,13 @@ None.
 - [module `ikarita::agents`](agents.md) · approximate · 1 relation of a part inside · [`src/hook/agents.rs:11`](../../../../src/hook/agents.rs#L11)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 6 relations of parts inside · [`src/hook.rs:15`](../../../../src/hook.rs#L15)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/hook.rs:16`](../../../../src/hook.rs#L16)
+- [module `ikarita::defects`](defects.md) · approximate · `use` line · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
 - [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:20`](../../../../src/hook/events.rs#L20)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
 - [module `ikarita::errors`](errors.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:22`](../../../../src/hook/events.rs#L22)
 - [module `ikarita::folder`](folder.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
-- [module `ikarita::output`](output.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:18`](../../../../src/hook.rs#L18)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:18`](../../../../src/hook.rs#L18)
+- [module `ikarita::output`](output.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:19`](../../../../src/hook.rs#L19)
 - [module `ikarita::repository`](repository.md) · approximate · 5 relations of parts inside · [`src/hook/agents.rs:14`](../../../../src/hook/agents.rs#L14)
 - [module `ikarita::setup`](setup.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:26`](../../../../src/hook/events.rs#L26)
 - [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:27`](../../../../src/hook/events.rs#L27)
@@ -47,7 +48,7 @@ Indirect: 27 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
+- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
 
 Indirect: 17 more parts, through the parts above.
 

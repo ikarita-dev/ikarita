@@ -14,6 +14,7 @@ test.use({ offline: false, viewport: { width: 1440, height: 900 } });
 
 const RUST = 'rust-request-library';
 const RAILS = 'ruby-rails-workshop';
+const DJANGO = 'python-django-shop';
 const NEXT = 'js-next-workshop';
 const NONE = 'The map found no address that uses this change.';
 const NOT_KNOWN = 'The map does not know the addresses for this framework yet.';
@@ -79,22 +80,53 @@ test('the map follows the App: a change that no address uses says so', async ({ 
     expect(await lines(page)).toEqual([NONE]);
     await expect(section(page).locator('.route')).toHaveCount(0);
     // The picture has the way of the requests, and none goes to this file.
-    await expect(page.locator('.card .why-alone')).toHaveCount(1);
+    await expect(page.locator('.card .where .why-alone')).toHaveText('no line here');
+    await expect(page.locator('#map .box[data-part="module:library-desk::report"] > title')).toHaveText(/: no line here$/);
   });
 });
 
 test('the map does not follow the App yet: the card says that it does not know, and no box says that its line is missing', async ({ page }) => {
-  const [model, view] = [['app/models/bike.rb'], ['app/views/bikes/show.html.erb']];
-  await changes(page, { '.': RAILS }, [model, view], async (choose) => {
+  const [model, view] = [['customers/models.py'], ['docs/views.py']];
+  await changes(page, { '.': DJANGO }, [model, view], async (choose) => {
     const none = await hasNoDifferences(page);
     for (const files of [model, view]) {
       await choose(files);
       expect(await lines(page)).toEqual([NOT_KNOWN]);
-      await expect(page.locator('#map .request').first()).toBeVisible();
       await expect(page.locator('#map .box.marked').first()).toBeVisible();
       await expect(page.locator('.why-alone')).toHaveCount(0);
       expect(await page.locator('#map').textContent()).not.toContain('no line here');
     }
+    await none();
+  });
+});
+
+// The map follows the requests of Rails, and it has no way of one address yet.
+test('a Rails app: the card has the addresses to check, and no part Different now', async ({ page }) => {
+  const [model, view, service, unused] = [['app/models/bike.rb'], ['app/views/bikes/show.html.erb'], ['app/services/take_payment.rb'], ['app/models/unused.rb']];
+  const line = (from, to) => page.locator(`#map .line[data-from="${from}"][data-to="${to}"]`);
+  await changes(page, { '.': RAILS }, [model, view, service, unused], async (choose) => {
+    const none = await hasNoDifferences(page);
+    for (const files of [model, view]) {
+      await choose(files);
+      await expect(section(page).locator('.route').first()).toBeVisible();
+      expect(await lines(page)).toEqual([]);
+      await expect(section(page).locator('.count-chip')).toHaveText(/^\d+ of 27 routes$/);
+      // The way goes to the change, with few addresses and with many.
+      await expect(page.locator('.why-alone')).toHaveCount(0);
+      await expect(line('route-file:config/routes.rb', 'ruby-folder:app/controllers')).toBeVisible();
+    }
+    await expect(line('ruby-folder:app/controllers', 'template-folder:app/views')).toBeVisible();
+    // One line to views/, and not one more to bikes/ in it.
+    await expect(line('ruby-folder:app/controllers', 'template-folder:app/views/bikes')).toBeHidden();
+    await choose(model);
+    await expect(line('ruby-folder:app/controllers', 'ruby-folder:app/models')).toBeVisible();
+    await expect(line('ruby-folder:app/controllers', 'template-folder:app/views')).toBeHidden();
+    await choose(service);
+    await expect(line('ruby-folder:app/controllers', 'ruby-folder:app/services')).toBeVisible();
+    await expect(page.locator('.why-alone')).toHaveCount(0);
+    await choose(unused);
+    expect(await lines(page)).toEqual([NONE]);
+    await expect(page.locator('.card')).not.toContainText('does not know the addresses');
     await none();
   });
 });
@@ -111,12 +143,12 @@ test('a change of only documents, tests, CI or files of the top folder has no ad
 });
 
 test('two Apps, one followed and one not: the App of the changed files decides, and both speak when both changed', async ({ page }) => {
-  const [rust, rails, both, reached] = [['desk/src/report.rs'], ['shop/app/models/bike.rb'], ['desk/src/report.rs', 'shop/app/models/bike.rb'], ['desk/src/loans/mod.rs', 'shop/app/models/bike.rb']];
-  await changes(page, { desk: RUST, shop: RAILS }, [rust, rails, both, reached], async (choose) => {
+  const [rust, django, both, reached] = [['desk/src/report.rs'], ['shop/customers/models.py'], ['desk/src/report.rs', 'shop/customers/models.py'], ['desk/src/loans/mod.rs', 'shop/customers/models.py']];
+  await changes(page, { desk: RUST, shop: DJANGO }, [rust, django, both, reached], async (choose) => {
     await choose(rust);
     expect(await lines(page)).toEqual([NONE]);
     await expect(page.locator('.card .differs')).toHaveCount(1);
-    await choose(rails);
+    await choose(django);
     expect(await lines(page)).toEqual([NOT_KNOWN]);
     await expect(page.locator('.card .differs')).toHaveCount(0);
     await choose(both);

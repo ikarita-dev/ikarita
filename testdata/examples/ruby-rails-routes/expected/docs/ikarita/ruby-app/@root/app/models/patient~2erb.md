@@ -36,6 +36,10 @@ Indirect: 2 more parts, through the parts above.
 
 Indirect: 3 more parts, through the parts above.
 
+## Addresses to check
+
+- `/patients`, `/patients/:id`
+
 ## Neighbours
 
 ```mermaid

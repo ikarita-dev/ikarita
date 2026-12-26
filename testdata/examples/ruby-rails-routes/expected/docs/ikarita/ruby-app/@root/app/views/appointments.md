@@ -28,6 +28,10 @@ None.
 
 - [Rails controllers `app/controllers`](../controllers.md) · exact · 1 relation of a part inside · [`app/controllers/appointments_controller.rb:3`](../../../../../../app/controllers/appointments_controller.rb#L3)
 
+## Addresses to check
+
+- `index.json.jbuilder`: `/patients/:patient_id/appointments`
+
 ## Neighbours
 
 ```mermaid

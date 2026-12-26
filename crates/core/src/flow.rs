@@ -2,6 +2,7 @@
 //! (33c, 33d): the folders of `src/` by what a request reaches in them, with
 //! one shared line for each relation that several of them have.
 
+mod apps;
 mod around;
 mod asks;
 mod boxes;
@@ -29,7 +30,7 @@ use ikarita_model::StableName;
 use crate::request::{LineLook, More, Row};
 use crate::tree::TopFolder;
 
-pub(crate) use facts::flows;
+pub(crate) use apps::flows;
 pub(crate) use level::with_flows;
 pub(crate) use outside::{notes, service_word};
 pub(crate) use places::places;

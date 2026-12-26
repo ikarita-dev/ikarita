@@ -28,6 +28,11 @@ None.
 
 - [Rails controllers `app/controllers`](../controllers.md) · exact · 1 relation of a part inside · [`app/controllers/pages_controller.rb:3`](../../../../../../app/controllers/pages_controller.rb#L3)
 
+## Addresses to check
+
+- `about.html.erb`: `/about`
+- `home.html.erb`: `/`
+
 ## Neighbours
 
 ```mermaid

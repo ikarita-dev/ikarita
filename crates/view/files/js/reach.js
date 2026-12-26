@@ -42,7 +42,8 @@ function eachNumber(runs, act) {
   for (let at = 0; at < runs.length; at += 2) for (let number = runs[at]; number <= runs[at + 1]; number += 1) act(number);
 }
 
-const pathsOf = (routes) => new Set(routes.map(({ item }) => item.label.replace(/^\S+ /, '')));
+const pathOfRoute = ({ item }) => item.label.replace(/^\S+ /, '');
+const pathsOf = (routes) => new Set(routes.map(pathOfRoute));
 
 // The routes of the app of a part, as true for each number: for a library,
 // the ones of the apps that reach its code (33c). Null for an app with
@@ -89,17 +90,20 @@ function routeNumbers(part, world, changed, holds = part && holdsPath(part, worl
   return found;
 }
 
-// { sure, unsure, many, words }: `many` when more than half of the routes
-// are only approximate; the words then count the other ones (D790).
+// The exact routes, the paths of only the other ones, and the words of the
+// number: it counts the exact paths, and the other ones when there is no
+// exact one (D956).
 function checkList(numbers, mine, { routes, totals }) {
-  const [sure, unsure] = [true, false].map((own) => [...numbers.keys()].filter((number) => mine[number] && numbers.get(number) === own)
-    .sort((a, b) => a - b).map((number) => ({ ...routes[number], sure: own })));
+  const [sure, others] = [true, false].map((own) => [...numbers.keys()].filter((number) => mine[number] && numbers.get(number) === own)
+    .sort((a, b) => a - b).map((number) => routes[number]));
   // One time for each app: each box asks for it.
   if (!totals.has(mine)) totals.set(mine, pathsOf(routes.filter((route, number) => mine[number])).size);
-  const many = unsure.length > mine.filter(Boolean).length / 2;
-  const { size } = pathsOf(many ? sure : sure.concat(unsure));
-  return { sure, unsure, many, words: size > 0 ? `${size} of ${plural(totals.get(mine), 'route')}` : null };
+  const paths = pathsOf(sure);
+  const unsure = others.filter((route) => !paths.has(pathOfRoute(route)));
+  return { sure, unsure, words: paths.size > 0 ? `${paths.size} of ${plural(totals.get(mine), 'route')}` : approximate(pathsOf(unsure).size) || null };
 }
+
+const approximate = (size) => size > 0 && `${size} approximate`;
 
 // Null for an app whose requests the map does not follow.
 const isFollowed = (mine, { files }) => files.some(([, runs]) => runs.some((list) => mine[list[0]]));
@@ -126,8 +130,8 @@ function usedWords(part, world, changed, can) {
 function routeCount(node, world) {
   const path = node.title.split(' · ')[0];
   const numbers = routeNumbers(null, world, false, (file) => (node.folder ? file.startsWith(path) : file === path));
-  const { size } = pathsOf([...numbers.keys()].map((number) => world.reach.routes[number]));
-  return size > 0 && plural(size, 'route', 'routes');
+  const [exact, all] = [true, false].map((only) => pathsOf([...numbers.keys()].filter((number) => !only || numbers.get(number)).map((number) => world.reach.routes[number])).size);
+  return exact > 0 ? plural(exact, 'route', 'routes') : approximate(all);
 }
 
 // What the list of a class can miss (D788), in the words of the reader: not
@@ -141,8 +145,7 @@ function missingWords(part, world) {
   return element('p', 'not-in-list', own[2]);
 }
 
-const bySure = (a, b) => Boolean(b.sure) - Boolean(a.sure);
-const byAddress = (a, b) => bySure(a, b) || codeOrder(a.path, b.path);
+const byAddress = (a, b) => codeOrder(a.path, b.path);
 
 // The rows of an app whose folders are its addresses. A long list says one
 // time a folder whose addresses all use the file: `/teams/… · 9 routes`; the
@@ -157,15 +160,12 @@ function foldAddresses(rows, all) {
   const total = count(all);
   if (rows.length < all.length && rows.length <= REACH_ROWS) return rows.sort(byAddress);
   const folded = new Map();
-  for (const sure of [true, false]) {
-    const own = rows.filter((row) => Boolean(row.sure) === sure);
-    const mine = count(own);
-    for (const row of own) {
-      const start = starts(row.path).find((path) => mine.get(path) > 2 && mine.get(path) === total.get(path));
-      const key = start === undefined ? row : `${sure} ${start}`;
-      if (!folded.has(key)) folded.set(key, start === undefined ? row : { path: start && `${start}/…`, sure, rows: [] });
-      if (start !== undefined) folded.get(key).rows.push(row);
-    }
+  const mine = count(rows);
+  for (const row of rows) {
+    const start = starts(row.path).find((path) => mine.get(path) > 2 && mine.get(path) === total.get(path));
+    const key = start === undefined ? row : start;
+    if (!folded.has(key)) folded.set(key, start === undefined ? row : { path: start && `${start}/…`, rows: [] });
+    if (start !== undefined) folded.get(key).rows.push(row);
   }
   return [...folded.values()].sort(byAddress);
 }
@@ -174,14 +174,14 @@ function foldAddresses(rows, all) {
 const pathsIn = (rows) => new Set(rows.flatMap((row) => row.rows || row).map((row) => row.path)).size;
 
 // Each address with what answers it; a folder opens to its addresses.
-function addressList(rows, world, quiet) {
+function addressList(rows, world) {
   return rows.map((row) => {
-    const { path, methods, owner, sure, number, rows: inside } = row;
+    const { path, methods, owner, number, rows: inside } = row;
     const what = inside ? plural(pathsIn(inside), 'route') : owner.pages.some((page) => page.label === path) && !methods ? 'page' : methods.trim() || 'each method';
     const button = actionButton('route', [
       element('span', '', breakable(path || 'Every address', /(?<=[/_])/)),
-      element('span', 'route-page', `${what}${!quiet && !sure ? ' · approximate' : ''}`),
-    ], (event) => (inside ? button.replaceWith(...addressList(inside, world, quiet)) : number === null ? world.go(owner.name) : world.follow(number, event.detail === 0)),
+      element('span', 'route-page', what),
+    ], (event) => (inside ? button.replaceWith(...addressList(inside, world)) : number === null ? world.go(owner.name) : world.follow(number, event.detail === 0)),
     { title: inside ? 'Show each address' : number === null ? `Select ${pathOf(owner)}` : 'Follow this address' });
     return button;
   });
@@ -213,28 +213,29 @@ function reachSection(part, world) {
 
 // The number of the addresses, the words and the rows of the list. Each
 // number counts paths: a path with two rows (GET and POST run other code) is
-// one address, and its rows are together (33a).
+// one address, and its rows are together (33a). The approximate ones are in
+// one closed row at the end, open when there is no exact one (D956).
 function checkRows(numbers, mine, used, can, world, most = REACH_ROWS) {
-  const { sure, unsure, many, words } = checkList(numbers, mine, world.reach);
+  const { sure, unsure, words } = checkList(numbers, mine, world.reach);
   // Where the folder is the address, each address has a file of its own.
   const own = world.reach.routes.some((route) => route.page && mine[route.number]);
-  let rows = routeGroups(sure.concat(unsure), world.ways).sort(bySure);
-  if (own) rows = foldAddresses(rows, routeGroups(world.reach.routes.filter((route) => mine[route.number]), world.ways));
-  const list = own ? addressList : routeList;
-  const mixed = sure.length > 0;
-  const shown = new Set([...new Set((many ? rows.filter((row) => row.sure) : rows).map((row) => row.path))].slice(0, most));
-  const [first, rest] = [true, false].map((own) => rows.filter((row) => shown.has(row.path) === own));
+  const [exact, others] = [sure, unsure].map((routes) => routeGroups(routes, world.ways));
+  const rows = own ? foldAddresses(exact, routeGroups(world.reach.routes.filter((route) => mine[route.number]), world.ways)) : exact;
+  const list = own ? addressList : (found) => routeList(found, world, !can);
+  // The first rows, then the other ones behind a row.
+  const paged = (all) => {
+    const shown = new Set([...new Set(all.map((row) => row.path))].slice(0, most));
+    const [first, rest] = [true, false].map((is) => all.filter((row) => shown.has(row.path) === is));
+    return [list(first, world), rest.length > 0 && moreRows(`+${pathsIn(rest)} more`, list(rest, world))];
+  };
+  const more = others.length > 0 && moreRows(`${rows.length > 0 ? '+' : ''}${approximate(pathsIn(others))}: the code does not say it for sure`, paged(others));
+  if (more && rows.length === 0) more.open = true;
   const hints = [
-    mixed && `${rows[0].path ? 'Each of these routes' : 'Each route of the app'} ${can ? 'can use' : 'uses'} ${used}${unsure.length > 0 && !many ? '; with the word approximate, the code does not say it for sure' : ''}.`,
-    many && `Many ${mixed ? 'other ' : ''}routes can use ${used}; the code does not say which.`,
-    !mixed && !many && `Approximate: the code does not say that each of these routes ${can ? 'can use' : 'uses'} ${used}.`,
+    rows.length > 0 ? `${rows[0].path ? 'Each of these routes' : 'Each route of the app'} ${can ? 'can use' : 'uses'} ${used}.`
+      : `The map found no route that ${can ? 'can use' : 'uses'} ${used} for sure.`,
     can && '"Can" means: the code of the route can reach it. A request does not always do it.',
   ];
-  return [words, [
-    element('p', 'route-hint', hints.filter(Boolean).join(' ')),
-    list(first, world, !mixed, !can),
-    rest.length > 0 && moreRows(`+${pathsIn(rest)} more`, list(rest, world, !mixed, !can)),
-  ]];
+  return [words, [element('p', 'route-hint', hints.filter(Boolean).join(' ')), paged(rows), more]];
 }
 
 // The addresses that use a file of `world.reach.changed`, in each app that has

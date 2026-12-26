@@ -3,7 +3,7 @@ type: Map
 title: "Map of this repository"
 description: "The map of the architecture of this repository, made from its code by ikarita."
 x-ikarita-format: "1"
-x-ikarita-version: "0.1.0-alpha.30"
+x-ikarita-version: "0.1.0-alpha.28"
 ---
 
 # Map of this repository
@@ -38,8 +38,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
   - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
   - [`crates/reader-js/src/lib.rs:145`](../../crates/reader-js/src/lib.rs#L145)
-  - [`crates/reader-ruby/src/child.rs:122`](../../crates/reader-ruby/src/child.rs#L122)
-  - [`crates/reader-ruby/src/child/files.rs:108`](../../crates/reader-ruby/src/child/files.rs#L108)
+  - [`crates/reader-ruby/src/child.rs:125`](../../crates/reader-ruby/src/child.rs#L125)
+  - [`crates/reader-ruby/src/child/files.rs:116`](../../crates/reader-ruby/src/child/files.rs#L116)
   - [`crates/reader-rust/src/child.rs:170`](../../crates/reader-rust/src/child.rs#L170)
   - [`crates/reader-rust/src/lib.rs:92`](../../crates/reader-rust/src/lib.rs#L92)
   - [`crates/reader-wrangler/src/lib.rs:159`](../../crates/reader-wrangler/src/lib.rs#L159)
@@ -96,7 +96,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 828 parts have no description.
+0 of 855 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

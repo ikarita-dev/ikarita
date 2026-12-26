@@ -37,7 +37,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:13`](../../../../crates/reader-ruby/src/facts.rs#L13)
+- [module `ikarita-reader-ruby::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/facts.rs:12`](../../../../crates/reader-ruby/src/facts.rs#L12)
 - [module `ikarita-reader-ruby::tables`](tables.md) · approximate · `use` line · [`crates/reader-ruby/src/tables.rs:10`](../../../../crates/reader-ruby/src/tables.rs#L10)
 
 ## Neighbours

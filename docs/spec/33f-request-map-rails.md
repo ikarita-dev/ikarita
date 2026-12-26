@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:02:00+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -173,9 +173,8 @@ The catalog has the names (21b).
 
 # What the map does not say
 
-- The addresses to check after a change, and the way of one address (I1,
-  I4): the view Impact says `The map does not know the addresses for this
-  framework yet.`
+- The way of one address (I4). The addresses to check are in
+  [33h](/spec/33h-request-map-rails-addresses.md).
 - Which action reads or writes a table: a line goes to the models.
 - A table that the code names only when it runs, and a `render` whose name is
   not a fixed text.

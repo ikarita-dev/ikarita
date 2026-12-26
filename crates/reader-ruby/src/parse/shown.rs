@@ -7,6 +7,10 @@ use tree_sitter::Node;
 
 use super::{line_of, symbol_or_text, text};
 
+mod layout;
+
+use layout::{asked_layout, covered, own_view};
+
 /// What a name says.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) enum ShownKind {
@@ -33,6 +37,54 @@ pub(crate) struct ShownName {
     pub line: u32,
     /// True when no condition of its method is around it.
     pub always: bool,
+    /// `html` of `formats: :html`, or `json` in `format.json { … }`: a format
+    /// that Rails never answers with a view of HTML.
+    pub format: Option<String>,
+    /// The layout that the call names itself; no text for `layout: false`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layout: Option<String>,
+    /// The actions of `layout false, only: :index`, or the ones of `except:`
+    /// with `false`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub actions: Option<(bool, Vec<String>)>,
+}
+
+impl ShownName {
+    /// True when the layout of a class is for this action.
+    pub(crate) fn covers(&self, action: &str) -> bool {
+        let actions = self.actions.as_ref();
+        actions.is_none_or(|(only, names)| names.iter().any(|own| own == action) == *only)
+    }
+}
+
+const DATA: [&str; 7] = ["json", "xml", "csv", "text", "rss", "atom", "ics"];
+
+/// The one format that a call asks for with `formats:`, else the format
+/// around it, when it is one of data.
+fn asked_format(call: Node<'_>, source: &str) -> Option<String> {
+    let arguments = call.child_by_field_name("arguments")?;
+    if let Some(own) = option(arguments, "formats", source) {
+        let is_one = own.kind() == "array" && own.named_child_count() == 1;
+        let own = own.named_child(0).filter(|_| is_one).unwrap_or(own);
+        return symbol_or_text(own, source);
+    }
+    let mut outer = call.parent();
+    while let Some(own) = outer {
+        match own.kind() {
+            "method" | "singleton_method" | "class" => return None,
+            "call" => {
+                let is = |field: &str| own.child_by_field_name(field);
+                let of = is("receiver").map(|own| text(own, source));
+                let name = is("method").map_or("", |own| text(own, source));
+                if is("block").is_some() && matches!(of, Some("format" | "wants" | "respond")) {
+                    return DATA.contains(&name).then(|| name.to_owned());
+                }
+            }
+            _ => {}
+        }
+        outer = own.parent();
+    }
+    None
 }
 
 /// The nodes whose code does not always run.
@@ -86,11 +138,15 @@ pub(super) fn names(
     let inside = own.map_or(&[][..], |at| &above[at..]);
     let always = !inside.iter().any(|kind| CONDITIONS.contains(kind));
     let line = line_of(call);
+    let format = asked_format(call, source);
     let made = |kind, name: String| ShownName {
         kind,
         name,
         line,
         always,
+        format: format.clone(),
+        layout: asked_layout(arguments, source),
+        actions: None,
     };
     let first = arguments.named_child(0);
     if method == "layout" {
@@ -98,10 +154,15 @@ pub(super) fn names(
         let Some(first) = first.filter(|_| own.is_none()) else {
             return Vec::new();
         };
-        let fixed = super::fixed_text(first, source).filter(|_| arguments.named_child_count() == 1);
-        return vec![match fixed {
+        let covered = covered(arguments, source);
+        let fixed = super::fixed_text(first, source).filter(|_| covered.is_some());
+        let own = match fixed {
             Some(name) => made(ShownKind::Layout, name),
             None => made(ShownKind::OpenLayout, String::new()),
+        };
+        return vec![ShownName {
+            actions: covered.flatten(),
+            ..own
         }];
     }
     let options: &[(&str, ShownKind)] = match (method, of_stream) {
@@ -132,6 +193,12 @@ pub(super) fn names(
         Some(made(*kind, name))
     }));
     found.retain(|shown| !shown.name.is_empty());
+    if method == "render"
+        && !of_stream
+        && let Some(name) = own_view(call, arguments, source)
+    {
+        found.push(made(ShownKind::Template, name));
+    }
     found
 }
 
@@ -197,7 +264,7 @@ end
 
     #[test]
     fn a_layout_that_the_code_does_not_say_is_open() {
-        for source in ["layout :own", "layout false", "layout \"a\", only: :show"] {
+        for source in ["layout :own", "layout false", "layout \"a\", if: :own?"] {
             let source = format!("class A < B\n  {source}\nend\n");
             assert_eq!(names(&source)[0].0, ShownKind::OpenLayout, "{source}");
         }

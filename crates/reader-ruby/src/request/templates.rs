@@ -3,6 +3,7 @@
 //! line by line; no code runs.
 
 use super::Views;
+use super::views::{format, in_format};
 use crate::apps::App;
 use crate::parse::ShownKind;
 use crate::paths::{at_or_below, below, folder_of, in_folder};
@@ -81,6 +82,7 @@ impl<'a> Finder<'a, '_> {
 
     /// The names of one view, each with its line, in the order of the text.
     pub(super) fn of(&self, path: &str, text: &str) -> Vec<(u32, Named<'a>)> {
+        let folder = folder_of(self.views.label(path));
         let mut found = Vec::new();
         for (line, number) in text.lines().zip(1..) {
             let start = line.trim_start();
@@ -90,21 +92,50 @@ impl<'a> Finder<'a, '_> {
             {
                 continue;
             }
-            self.partials(path, line, |view| found.push((number, Named::View(view))));
+            self.partials(folder, format(path), line, |view| {
+                if view != path {
+                    found.push((number, Named::View(view)));
+                }
+            });
             self.browser(line, |file| found.push((number, Named::Browser(file))));
         }
         found
     }
 
-    fn partials(&self, path: &str, line: &str, mut add: impl FnMut(&'a str)) {
+    /// The names in the code of a helper, a model or a job: a partial with
+    /// its folder, and a controller of Stimulus.
+    pub(super) fn of_code(&self, folder: &str, text: &str) -> Vec<(u32, Named<'a>)> {
+        let mut found = Vec::new();
+        let words = ["render", "partial", "controller"];
+        if !words.iter().any(|word| text.contains(word)) {
+            return found;
+        }
+        for (line, number) in text.lines().zip(1..) {
+            if line.trim_start().starts_with('#') {
+                continue;
+            }
+            self.partials(folder, "html", line, |view| {
+                found.push((number, Named::View(view)))
+            });
+            self.stimulus(line, true, |file| {
+                found.push((number, Named::Browser(file)));
+            });
+        }
+        found
+    }
+
+    fn partials(&self, folder: &str, format: &str, line: &str, mut add: impl FnMut(&'a str)) {
+        // Most lines name no partial: they need no more searches.
+        if !line.contains("render") && !line.contains("partial") {
+            return;
+        }
         // Rails looks in the folder of the controller, which is the folder
         // of its views, then in the one of `ApplicationController`.
-        let folders = [folder_of(self.views.label(path)), "application"];
+        let folders = [folder, "application"];
         let mut one = |kind, name: &str| {
             let views = self.views.of(kind, name, &folders);
-            if let Some(view) = views.first().filter(|view| **view != path) {
-                add(view);
-            }
+            let views = in_format(views, format);
+            views.first().into_iter().for_each(|view| add(view));
         };
         for word in ["render", "partial!"] {
             for rest in after(line, word) {
@@ -116,7 +147,13 @@ impl<'a> Finder<'a, '_> {
                 }
             }
         }
-        for word in ["partial:", "layout:"] {
+        // `render form` of a form shows `_form` of the same folder.
+        let mut forms = after(line, "render form");
+        let ends = |rest: &str| rest.trim_matches([' ', ')', '%', '>', '-', '=']).is_empty();
+        if forms.any(ends) {
+            one(ShownKind::Partial, "form");
+        }
+        for word in ["partial:", ":partial =>", "layout:"] {
             // `layout:` of `render` is a partial, but not the one of a page.
             if word == "layout:" && !line.contains("render") {
                 continue;
@@ -162,16 +199,8 @@ impl<'a> Finder<'a, '_> {
                 file.into_iter().for_each(&mut add);
             }
         }
-        // `data-controller="menu"` and `data: { controller: "menu" }`.
-        let plain = after(line, "data-controller=").filter_map(quoted);
         let data = line.contains("data:") || line.contains("data =>");
-        let helper = after(line, " controller:")
-            .filter(|_| data)
-            .filter_map(quoted);
-        for name in plain.chain(helper).flat_map(str::split_whitespace) {
-            let name = name.replace("--", "/").replace('-', "_");
-            self.first(&STIMULUS, &name).into_iter().for_each(&mut add);
-        }
+        self.stimulus(line, data, &mut add);
         for word in ["src=", "href="] {
             for name in after(line, word).filter_map(quoted) {
                 let name = name.split(['?', '#']).next().unwrap_or(name);
@@ -183,6 +212,21 @@ impl<'a> Finder<'a, '_> {
                     add(&self.repo[at]);
                 }
             }
+        }
+    }
+
+    /// `data-controller="menu"` and `data: { controller: "menu" }`.
+    fn stimulus(&self, line: &str, data: bool, mut add: impl FnMut(&'a str)) {
+        if !line.contains("controller") {
+            return;
+        }
+        let plain = after(line, "data-controller=").filter_map(quoted);
+        let helper = after(line, "controller:")
+            .filter(|_| data)
+            .filter_map(quoted);
+        for name in plain.chain(helper).flat_map(str::split_whitespace) {
+            let name = name.replace("--", "/").replace('-', "_");
+            self.first(&STIMULUS, &name).into_iter().for_each(&mut add);
         }
     }
 

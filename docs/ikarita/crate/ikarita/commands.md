@@ -57,7 +57,7 @@ None.
 - [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:34`](../../../../src/commands.rs#L34)
 - [module `ikarita::write`](write.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:31`](../../../../src/commands/map.rs#L31)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 

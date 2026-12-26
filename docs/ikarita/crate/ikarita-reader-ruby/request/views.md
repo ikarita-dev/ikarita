@@ -33,6 +33,10 @@ None.
 ## Used by
 
 - [module `ikarita-reader-ruby::request::pages`](pages.md) · approximate · `use` line · [`crates/reader-ruby/src/request/pages.rs:8`](../../../../../crates/reader-ruby/src/request/pages.rs#L8)
+- [module `ikarita-reader-ruby::request::steps`](steps.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/request/steps.rs:10`](../../../../../crates/reader-ruby/src/request/steps.rs#L10)
+- [module `ikarita-reader-ruby::request::templates`](templates.md) · approximate · `use` line · [`crates/reader-ruby/src/request/templates.rs:6`](../../../../../crates/reader-ruby/src/request/templates.rs#L6)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -44,8 +48,12 @@ flowchart TB
   crate__ikarita_reader_ruby__parse["module parse"]:::outside
   crate__ikarita_reader_ruby__paths["module paths"]:::outside
   crate__ikarita_reader_ruby__request__pages["module pages"]
+  crate__ikarita_reader_ruby__request__steps["module steps"]
+  crate__ikarita_reader_ruby__request__templates["module templates"]
   crate__ikarita_reader_ruby__request__views["module views"]:::this
   crate__ikarita_reader_ruby__request__pages -.-> crate__ikarita_reader_ruby__request__views
+  crate__ikarita_reader_ruby__request__steps -.-> crate__ikarita_reader_ruby__request__views
+  crate__ikarita_reader_ruby__request__templates -.-> crate__ikarita_reader_ruby__request__views
   crate__ikarita_reader_ruby__request__views -.-> crate__ikarita_reader_ruby__apps
   crate__ikarita_reader_ruby__request__views -.-> crate__ikarita_reader_ruby__child
   crate__ikarita_reader_ruby__request__views -.-> crate__ikarita_reader_ruby___T69ndex

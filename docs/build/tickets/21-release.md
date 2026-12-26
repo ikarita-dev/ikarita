@@ -872,6 +872,38 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
+The release `0.1.0-alpha.36` is prepared on `release/0.1.0-alpha.36`, on
+2026-12-26; nothing is published. It has the addresses to check for Rails and one closed
+row for the approximate addresses of each framework (`33h`, D950 to D959). It adds no
+crate. The map data keeps format 10 and the snapshot has version 19 (D959).
+
+- **How sure the list of Rails is.** A random sample of five public apps, read by hand: 79
+  of 80 exact pairs of a file and an address are correct, and 25 of 40 approximate ones.
+- **The size.** The style and the script have 215 135 bytes in the mode `local`. The
+  limit is 216 000 bytes (D941). The data of `example-fleet` has 271 871 bytes, with a limit
+  of 285 000.
+- **The time.** The release build of `ikarita open` on mastodon, a Rails app with 754
+  routes, on a quiet computer, five runs each in turn: 0.1.0-alpha.35 takes 1.09 s and
+  0.1.0-alpha.36 takes 1.46 s (the middle values).
+- **A fault found in the last look.** The card of a change in the Rails workshop named 13
+  addresses for a model, and the picture said `no line here`. The picture hides some lines,
+  and the page did not look for them. The same fault was in Go, CakePHP, Laravel and Rust.
+  A comparison of up to 38 files of each of seven examples: 27 more files have their line,
+  and no file lost one.
+- **Texts.** The README and the guide say that Rails has the addresses to check, and that
+  it does not have the way of one address, what is different for it and the place that
+  makes a table.
+- **A repository on `0.1.0-alpha.35`.** The local builds of the two versions, which act as
+  release builds (`IKARITA_TEST_RELEASE_BUILD`), ran on each example that
+  `0.1.0-alpha.35` can read (189 of 195).
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.35` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - In 181 examples only the version changes. The other 8 have a Rails app: their pages get
+    the section "Addresses to check". No page comes and no page goes.
+- **An older share.** The views of `0.1.0-alpha.34` and `0.1.0-alpha.35` open the file
+  `snapshot-18.json`.
+
 The release `0.1.0-alpha.35` is published on 2026-12-26 (run 51886298637, the tag
 on df56933d). It has what an address does now that it did not do
 before and the place that makes a table (`36b`, D960 to D968), and the commit of the map

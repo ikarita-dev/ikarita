@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/`, `/concerts`, `/concerts/:id`
+
 ## Neighbours
 
 ```mermaid

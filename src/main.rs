@@ -17,7 +17,7 @@ fn main() {
     if let Ok(program) = std::env::current_exe() {
         ikarita::parse_child::turn_on(program, version, test);
     }
-    ikarita::quiet_panics();
+    ikarita::defects::quiet_panics();
     ikarita::stop_on_signals();
     let folder = std::env::current_dir().unwrap_or_default();
     let stdout = std::io::stdout();

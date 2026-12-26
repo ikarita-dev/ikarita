@@ -4,14 +4,13 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_jsonc::inflect::Inflections;
 use ikarita_model::{
     Fact, FactKind, FactName, Facts, LeftOutReason, NotLookedFor, Place, ReaderError, UsesFact,
     UsesTarget,
 };
 
 use crate::associations;
-use crate::child::{Kind, RbFiles, Read};
+use crate::child::RbFiles;
 use crate::entries::{self, ANCESTORS, IN_CODE, NOT_HELD, OVER_FILES, UNREADABLE, entry};
 use crate::entry_points;
 use crate::index::{Index, roots};
@@ -59,34 +58,6 @@ fn uses(lowest: Lowest, fact: FactKind) -> Result<Vec<UsesFact>, ReaderError> {
         .collect()
 }
 
-/// The inflection rules of each App: the defaults, and the calls of
-/// `config/initializers/inflections.rb` of a Rails app (27e).
-fn inflections(
-    repo: &[String],
-    run: &Run,
-    files: &mut RbFiles,
-    list: &mut Vec<NotLookedFor>,
-) -> Result<Vec<Inflections>, ReaderError> {
-    let mut all = Vec::with_capacity(run.apps.list.len());
-    for (at, app) in run.apps.list.iter().enumerate() {
-        let path = in_folder(&app.folder, "config/initializers/inflections.rb");
-        let rails = is_rails(run.words[at].word);
-        if !rails || repo.binary_search(&path).is_err() {
-            all.push(Inflections::default());
-            continue;
-        }
-        match files.read(&path, Kind::Dsl)? {
-            Read::Dsl(file) => {
-                let (rules, entries) = inflections::read(&path, file);
-                list.extend(entries);
-                all.push(rules);
-            }
-            _ => all.push(Inflections::default()),
-        }
-    }
-    Ok(all)
-}
-
 /// The facts of a run.
 pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<Facts, ReaderError> {
     let mut list: Vec<NotLookedFor> = Vec::new();
@@ -104,7 +75,10 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         .enumerate()
         .map(|(at, app)| {
             let word = run.words[at].word;
-            roots(&app.folder, is_rails(word), is_gem(word), &by_app[at])
+            let mut found = roots(&app.folder, is_rails(word), is_gem(word), &by_app[at]);
+            let own = app.application.iter().flat_map(|own| &own.autoload);
+            found.extend(own.map(|folder| in_folder(&app.folder, folder)));
+            found
         })
         .collect();
     let mut own: Vec<Index> = Vec::with_capacity(run.apps.list.len());
@@ -122,7 +96,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         }
         own.push(index);
     }
-    let rules = inflections(repo, run, files, &mut list)?;
+    let rules = inflections::of_apps(repo, run, files, &mut list)?;
     let mut constants = Lowest::new();
     let mut bases: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut imports = Lowest::new();
@@ -325,6 +299,15 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
     parts.extend(jobs.parts);
     all.extend(jobs.uses);
     let model_tables = crate::tables::of_apps(repo, run, &by_app, &own, &rules, files)?;
+    let of_steps = request::steps(
+        repo,
+        run,
+        &by_app,
+        &own,
+        &rules,
+        files,
+        (&found.pages, &found.answers),
+    )?;
     let mut facts = Facts {
         model_tables,
         parts,
@@ -340,7 +323,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         folder_words,
         reads,
         shown: of_request.shown,
-        ..Facts::default()
+        ..of_steps
     };
     facts.sort();
     facts.check_unique_names()?;

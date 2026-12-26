@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:59:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:45:00+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -246,6 +246,12 @@ repair (audit of M2, finding 22).
 | `write-failed` | the path of a file is too long for the file system (`ENAMETOOLONG`; for example more than 1 024 bytes on macOS) | `<path> cannot be written: the path is too long for the file system` | `The path of a page comes from the module path of its part: the folders after the crate in this path. Make the names of those modules shorter, or the modules less deep, then run the command again.` |
 | `read-failed` | a file of the tree cannot be read (the core reads it for its hash, or a reader reads it) | `<path> cannot be read (<message of the system>)` | `Check the file and its permissions, then run the command again.` |
 | `internal` | a defect of the tool, or of a reader ([The reader boundary](/spec/03a-reader-boundary.md), "The core checks the facts") | `internal error: <message>` | `Report it at https://github.com/ikarita-dev/ikarita/issues with the output of "ikarita --version".` |
+
+**A stop always has a message** (D951). A defect in any part of the tool gives
+`internal error: the tool stopped at <file>:<line>`, with the repair of the
+last row, and the exit code 2. With `--json` it is the object of an error. A
+hook of git shows it as a warning and never stops the commit. Before
+D951, a defect outside the readers stopped the tool with no text.
 
 ## The errors of the readers
 

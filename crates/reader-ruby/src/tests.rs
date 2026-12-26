@@ -283,6 +283,7 @@ fn a_gem_with_a_command_gives_exact_require_lines() {
     );
 }
 
+mod addresses;
 mod apps;
 mod rails_b;
 mod rails_c;

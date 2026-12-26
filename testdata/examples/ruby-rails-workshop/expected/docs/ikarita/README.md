@@ -20,6 +20,10 @@ In [Rails app `.`](ruby-app/@root.md):
 - The pages: [templates `app/views`](ruby-app/@root/app/views.md)
 - The files for the browser: [browser code `app/javascript`](ruby-app/@root/app/javascript.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. An address that uses it only through a gem, or through an object that the code does not name, is not in this list.
+
 ## What the map did not look for
 
 - SQL tables

@@ -28,6 +28,10 @@ None.
 
 None.
 
+## Addresses to check
+
+- `/repairs`, `/repairs/:id`, `/repairs/:id/edit`, `/repairs/new`
+
 ## Neighbours
 
 None.

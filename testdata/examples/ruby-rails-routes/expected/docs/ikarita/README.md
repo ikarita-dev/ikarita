@@ -25,6 +25,10 @@ In [Rails engine `engines/reports`](ruby-app/engines-reports.md):
 - The code that answers: [Rails controllers `engines/reports/app/controllers`](ruby-app/engines-reports/app/controllers.md)
 - The pages: [templates `engines/reports/app/views`](ruby-app/engines-reports/app/views.md)
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. An address that uses it only through a gem, or through an object that the code does not name, is not in this list.
+
 ## What the map did not look for
 
 - SQL tables

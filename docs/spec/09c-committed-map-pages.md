@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:19:00+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -334,8 +334,10 @@ reaches them:
 - For an app whose folders are its addresses, a page is an address too, and
   a page that is its own address does not count as an address to check
   ([33g](/spec/33g-request-map-nextjs.md), D921).
-- An address is there one time, with no method. With more than 16 addresses
-  the line is `More than 16 routes`. The section has no total.
+- An address is there one time, with no method. The exact ones and the
+  approximate ones have a limit of 16 each (D956): `More than 16 routes`, and
+  `approximate: more than 16 routes`. So many approximate ones never hide the
+  exact ones. The section has no total.
 - A file whose routes are only its own entry points has no section, and the
   file of the routes has none. In a Rust app the files that join the routers
   have one: a route passes each of them (D872).

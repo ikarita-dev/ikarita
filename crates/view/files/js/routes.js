@@ -66,13 +66,12 @@ function routeFinder(text) {
 // code. `number` is the first route of the row that the map can follow.
 function routeGroups(routes, ways) {
   const rows = new Map();
-  for (const { owner, item: { label, page = '—' }, sure, number } of routes) {
+  for (const { owner, item: { label, page = '—' }, number } of routes) {
     // The label of a page is only its address.
     const [method, path] = label.includes(' ') ? label.split(/ (.*)/s) : ['ANY', label];
     const code = ways.code.get(number);
     const key = [owner.name, path, page, code?.path, code?.name].join('\n');
     const row = rows.get(key) || { owner, path, page, methods: '', number: ways.routes.has(number) ? number : null };
-    row.sure ||= sure;
     if (method !== 'ANY') row.methods += ` ${method}`;
     rows.set(key, row);
   }
@@ -86,17 +85,17 @@ function routeTitle(number, { reach, ways }) {
   return row ? `${row.methods} ${row.path}`.trim() : item.label;
 }
 
-// The code, then each of its routes; `quiet` names no approximate row, and
-// `paged` says that the map knows the page of a route, or that it has none.
+// The code, then each of its routes; `paged` says that the map knows the page
+// of a route, or that it has none.
 // Owners with one name (`http.rs` of two folders) have the path of their
 // code too. A click on a route follows it (35a), when the map can.
-function routeList(rows, world, quiet = true, paged = true) {
+function routeList(rows, world, paged = true) {
   const words = (cls, text) => element('span', cls, breakable(text, /(?<=[/_])/));
   const owners = [...new Set(rows.map((row) => row.owner))];
   return owners.map((owner) => element('div', 'route-group', [
     element('div', null, [partLink(owner, 'owner', world.go), owners.some((other) => other !== owner && other.label === owner.label) && words('owner-path', owner.code.path)]),
-    rows.filter((row) => row.owner === owner).map(({ path, page, methods, sure, number }) => actionButton('route', [
-      append(words('', path), element('span', 'route-method', [methods, !quiet && !sure && ' approximate'])),
+    rows.filter((row) => row.owner === owner).map(({ path, page, methods, number }) => actionButton('route', [
+      append(words('', path), element('span', 'route-method', methods)),
       paged && words('route-page', page),
     ], (event) => (number === null ? world.go(owner.name) : world.follow(number, event.detail === 0)), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
   ]));

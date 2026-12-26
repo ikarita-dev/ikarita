@@ -28,6 +28,10 @@ None.
 
 - [Rails controllers `engines/reports/app/controllers`](../../controllers.md) · exact · 1 relation of a part inside · [`engines/reports/app/controllers/reports/summaries_controller.rb:4`](../../../../../../../engines/reports/app/controllers/reports/summaries_controller.rb#L4)
 
+## Addresses to check
+
+- `index.html.erb`: `/summaries`
+
 ## Neighbours
 
 ```mermaid

@@ -41,6 +41,9 @@ pub(crate) struct Def {
     pub name: String,
     pub line: u32,
     pub last: u32,
+    /// True when each way through it ends in a redirect or a head.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub redirects: bool,
 }
 
 /// The association of a call with no receiver, or `None`.
@@ -101,5 +104,6 @@ pub(super) fn def(node: Node<'_>, source: &str) -> Option<Def> {
         name: text(name, source).to_owned(),
         line: line_of(node),
         last: u32::try_from(node.end_position().row).map_or(u32::MAX, |row| row.saturating_add(1)),
+        redirects: super::redirects::always(node, source),
     })
 }

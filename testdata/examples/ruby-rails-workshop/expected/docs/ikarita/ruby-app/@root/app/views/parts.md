@@ -31,6 +31,13 @@ Indirect: 3 more parts, through the parts above.
 
 - [Rails controllers `app/controllers`](../controllers.md) · exact · 1 relation of a part inside · [`app/controllers/parts_controller.rb:5`](../../../../../../app/controllers/parts_controller.rb#L5)
 
+## Addresses to check
+
+- `_form.html.erb`: `/parts`, `/parts/:id`, `/parts/:id/edit`, `/parts/new`
+- `edit.html.erb`: `/parts/:id`, `/parts/:id/edit`
+- `index.html.erb`: `/parts`
+- `new.html.erb`: `/parts`, `/parts/new`
+
 ## Neighbours
 
 ```mermaid

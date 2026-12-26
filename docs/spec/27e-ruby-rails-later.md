@@ -4,7 +4,7 @@ title: "ikarita spec 27e — the Ruby reader after release A: routes, views and 
 description: "The draft of the two later Ruby releases: release B reads config/routes.rb into REST entry points on the controller files, lists the views of a controller as its pages and draws the model associations, with one fixed copy of the English inflection rules of Rails; release C reads the declared schedules (Solid Queue recurring.yml, sidekiq-cron, whenever) as jobs, finds services by address in Ruby code, reads config/importmap.rb for the JavaScript reader, and lets a Rails app serve the calls of its own JavaScript. What stays out of all three releases. The fifth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T08:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:45:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -54,6 +54,8 @@ and each `config/routes/<name>.rb` that a `draw :name` names, as data.
 | `namespace :admin` | the path `/admin` and the controller folder `admin/` |
 | `scope "path"`, `scope path:`, `scope module:`, `controller :x do`, `constraints`, `defaults` | as Rails; a block that adds nothing passes through |
 | `concern :name do … end` and `concerns: [ … ]` | the routes of the concern, where it is used |
+| `with_options only: :index do`, also `with_options … do \|own\|` (D953) | its options go to each call in the block. An option of the call wins, and the one of an inner `with_options` wins over the outer one. `concerns:` is an option too. The options do not go into the routes of a concern or into a file of `draw` |
+| `scope only: …`, `namespace :x, except: …` (D953) | the actions of each resource in the block that names none |
 | `if` / `unless` around routes (for example `Rails.env.development?`) | both branches: the map shows the code |
 | the option `path:` of a verb (`post :trailer_audio, path: "trailer-audio"`), `via: [:get, :head]` | the written path; `HEAD`, `OPTIONS` (D446) |
 | a call with a block that the reader does not know (`authenticate :user do`, `devise_scope`), a loop `%w[a b].each do` | its block passes through (D445) |

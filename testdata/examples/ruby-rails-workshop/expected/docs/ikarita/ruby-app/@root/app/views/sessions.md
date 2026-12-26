@@ -30,6 +30,10 @@ Indirect: 4 more parts, through the parts above.
 
 - [Rails controllers `app/controllers`](../controllers.md) · exact · 1 relation of a part inside · [`app/controllers/sessions_controller.rb:6`](../../../../../../app/controllers/sessions_controller.rb#L6)
 
+## Addresses to check
+
+- `new.html.erb`: `/session`, `/session/new`
+
 ## Neighbours
 
 ```mermaid
