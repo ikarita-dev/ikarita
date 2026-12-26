@@ -26,7 +26,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · 10 relations of parts inside · [`crates/reader-rust/src/request/follow/routers.rs:8`](../../../../../crates/reader-rust/src/request/follow/routers.rs#L8)
-- [module `ikarita-reader-rust::code`](../code.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:146`](../../../../../crates/reader-rust/src/request/follow/index.rs#L146)
+- [module `ikarita-reader-rust::code`](../code.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:150`](../../../../../crates/reader-rust/src/request/follow/index.rs#L150)
 - [module `ikarita-reader-rust::lookup`](../lookup.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:9`](../../../../../crates/reader-rust/src/request/follow/index.rs#L9)
 - [module `ikarita-reader-rust::module_ids`](../module_ids.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/follow/index.rs:10`](../../../../../crates/reader-rust/src/request/follow/index.rs#L10)
 - [module `ikarita-reader-rust::parts`](../parts.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:11`](../../../../../crates/reader-rust/src/request/follow/index.rs#L11)

@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-rust::code`](../../code.md) · approximate · path in the code · [`crates/reader-rust/src/request/follow/index.rs:146`](../../../../../../crates/reader-rust/src/request/follow/index.rs#L146)
+- [module `ikarita-reader-rust::code`](../../code.md) · approximate · path in the code · [`crates/reader-rust/src/request/follow/index.rs:150`](../../../../../../crates/reader-rust/src/request/follow/index.rs#L150)
 - [module `ikarita-reader-rust::lookup`](../../lookup.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/index.rs:9`](../../../../../../crates/reader-rust/src/request/follow/index.rs#L9)
 - [module `ikarita-reader-rust::module_ids`](../../module_ids.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/index.rs:10`](../../../../../../crates/reader-rust/src/request/follow/index.rs#L10)
 - [module `ikarita-reader-rust::parts`](../../parts.md) · approximate · `use` line · [`crates/reader-rust/src/request/follow/index.rs:11`](../../../../../../crates/reader-rust/src/request/follow/index.rs#L11)

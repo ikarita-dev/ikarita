@@ -43,6 +43,9 @@ pub(crate) struct Index<'a> {
     pub modules: Vec<Module<'a>>,
     places: HashMap<(usize, usize, usize), usize>,
     pub functions: Vec<Source<'a, Function>>,
+    /// The other functions with the module and the name of a function: a
+    /// `cfg` condition chooses one of them.
+    pub versions: HashMap<usize, Vec<usize>>,
     /// The number of the first function of the file of each function.
     pub first: Vec<usize>,
     pub types: Vec<Source<'a, TypeItem>>,
@@ -81,6 +84,7 @@ impl<'a> Index<'a> {
             modules: Vec::new(),
             places: HashMap::new(),
             functions: Vec::new(),
+            versions: HashMap::new(),
             first: Vec::new(),
             types: Vec::new(),
             constants: Vec::new(),
@@ -164,7 +168,10 @@ impl<'a> Index<'a> {
             let number = self.functions.len();
             if item.owner.is_none() && !item.closure {
                 let names = &mut self.modules[module].functions;
-                names.entry(&item.name).or_insert(number);
+                let own = *names.entry(&item.name).or_insert(number);
+                if own != number {
+                    self.versions.entry(own).or_default().push(number);
+                }
             }
             self.functions.push(Source { module, file, item });
             self.first.push(first);

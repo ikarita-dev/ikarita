@@ -10,13 +10,19 @@ use crate::request::outline::{At, MethodCall, Step};
 use crate::request::words::is_same_method;
 
 impl Routers<'_, '_> {
-    /// The router that a function of the repository gives.
+    /// The router that a function of the repository gives: the one of each
+    /// version of it, when a `cfg` condition chooses one.
     pub(super) fn call(&mut self, own: usize, args: Args) -> Option<Rc<Router>> {
-        self.used.insert(own);
-        match self.of(own).gives {
-            Some(gives) => Some(Rc::new(Router::Of(own, gives, args))),
-            None => joined(args.routers.into_iter().flatten().collect()),
+        let versions = self.follower.index.versions.get(&own);
+        let versions = versions.into_iter().flatten().copied();
+        let mut all = Vec::new();
+        for own in std::iter::once(own).chain(versions) {
+            self.used.insert(own);
+            if let Some(gives) = self.of(own).gives {
+                all.push(Rc::new(Router::Of(own, gives, args.clone())));
+            }
         }
+        joined(all).or_else(|| joined(args.routers.into_iter().flatten().collect()))
     }
 
     /// The router that a method of a trait gives: the type that the call

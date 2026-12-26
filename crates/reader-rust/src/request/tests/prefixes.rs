@@ -124,6 +124,24 @@ fn files() -> Router { Router::new().route("/style.css", get(h)) }
 }
 
 #[test]
+fn each_version_of_a_function_keeps_the_prefix() {
+    let text = r#"
+#[cfg(feature = "paid")]
+fn config() -> Router { Router::new().route("/token", post(h)) }
+#[cfg(not(feature = "paid"))]
+fn config() -> Router { Router::new().route("/logout", get(h)) }
+fn app() -> Router { Router::new().nest("/config", config()) }
+"#;
+    assert_eq!(
+        find(text),
+        [
+            "GET /config/logout src/lib.rs:5",
+            "POST /config/token src/lib.rs:3",
+        ]
+    );
+}
+
+#[test]
 fn a_type_that_the_code_does_not_say_is_each_one_with_the_trait() {
     let text = r#"
 trait Part { fn routes(&self) -> Router; }
