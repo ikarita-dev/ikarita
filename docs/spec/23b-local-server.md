@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open, its safety, the size and the 
 description: "How ikarita open serves the page from 127.0.0.1 in a terminal, so that a person can edit and commit a description: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:21:27+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
@@ -25,13 +25,12 @@ removed with its route (D350, D397).
 | Command | How the page comes | Save |
 | --- | --- | --- |
 | `ikarita open` in a terminal | the local server | yes |
-| `ikarita open` with no terminal, or with `--json` | one file in the cache folder, as today | no |
+| `ikarita open` with no terminal, or with `--json` | the local server, which continues after the command ([23c](/spec/23c-open-for-an-agent.md), D1021); one file when there is no server or no browser | yes; in a file no |
 | `ikarita open --out <file>` | one file, as today (D61) | no |
 | a shared map | the share service | no |
 
 - "In a terminal" means that stdin and stdout are terminals. Reason: an
-  agent or a script that runs `ikarita open` must not wait forever. The
-  skill says `open` is for a person (it says so today).
+  agent or a script that runs `ikarita open` must not wait forever.
 - **The page plus the edit part** (D391, D526; it changes D347): the
   server sends the same complete page (mode `local`, with the flag
   `served`), with two more tags that load the edit part from the server:
@@ -68,8 +67,9 @@ removed with its route (D350, D397).
   gets the answer 409 (29c). Reason: a lock adds a stale-lock case and
   gives the person nothing.
 - **It stops** with Ctrl+C (SIGINT), SIGTERM, or when the terminal closes
-  (SIGHUP). It prints nothing more and exits 0. No idle stop: the person
-  started it and sees it in the terminal.
+  (SIGHUP). It prints nothing more and exits 0. No idle stop in a terminal:
+  the person started it and sees it there. A server with no terminal stops
+  by itself (`23c`, D1021).
 
 ## The routes
 
@@ -91,6 +91,9 @@ removed with its route (D350, D397).
 | `POST /description` | writes one entry of a description file (29c, "Save") |
 | `POST /commit` | commits one description file (29c, "Commit") |
 | `POST /share` | the Share button through the server (below) |
+| `GET /here.js` | the script of the questions of the page and of its sign of life (`23c`), public |
+| `GET /here` | 204: the page is there (`23c`); it needs the key |
+| `POST /ikarita/stop` | 204, and the server stops (`23c`); it needs the key. A server in a terminal answers 404 |
 | each other | 404, with no body |
 
 ## Safety
@@ -151,7 +154,8 @@ The page in the browser stays complete: the map, the card and the views
 work. Only the calls to the server fail: Save says `The map server
 stopped. Run ikarita open again to save.` and the field keeps the text,
 and Share says `The map server stopped. Run ikarita open again to
-share.` When another server answers on the port, the page says to reload.
+share.` The list of the changes and the card of an address say it in the
+same way ([23c](/spec/23c-open-for-an-agent.md), "When the server stopped"). When another server answers on the port, the page says to reload.
 After a Save, the server puts the new text in the page that it serves, so
 a reload shows it (29c).
 
@@ -175,6 +179,7 @@ HTML of `example-fleet` stay at most 285 000 bytes (D338).
 
 # Related
 
+- [open for an agent](/spec/23c-open-for-an-agent.md)
 - [Read a file in the map](/spec/34a-read-files.md)
 - [Description templates](/spec/23a-description-templates.md)
 - [The commands: open and the skill](/spec/10c-commands-open-skill.md)

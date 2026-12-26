@@ -205,6 +205,39 @@ fn with_no_request_of_a_browser_nothing_continues() {
     assert_eq!(names.count(), 1);
 }
 
+/// A person who stops the command while the browser starts wants no server.
+#[test]
+fn a_command_that_is_stopped_leaves_nothing() {
+    let repo = TestRepo::with_example("rust-one-crate");
+    let path = fake_browser(&repo, "exit 0");
+    let mut command = repo.command(&["open", "--json"]);
+    command
+        .env("PATH", &path)
+        .env("IKARITA_TEST_BROWSER_MS", "2000");
+    let mut child = command.stdout(Stdio::null()).spawn().expect("it starts");
+    let started = Instant::now();
+    let address = loop {
+        if let Some(log) = browser_log(&repo).filter(|log| log.ends_with('\n')) {
+            break log;
+        }
+        assert!(started.elapsed() < Duration::from_secs(20), "no browser");
+        std::thread::sleep(Duration::from_millis(20));
+    };
+    child.kill().expect("it stops");
+    child.wait().expect("it stops");
+    let place = address
+        .trim()
+        .trim_start_matches("http://")
+        .trim_end_matches('/');
+    while TcpListener::bind(place).is_err() {
+        assert!(started.elapsed() < Duration::from_secs(20), "it stays");
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    // It opened no file after that.
+    std::thread::sleep(Duration::from_millis(500));
+    assert_eq!(browser_log(&repo), Some(address));
+}
+
 /// A test with no stand-in fails and opens nothing.
 #[test]
 fn a_test_never_opens_the_browser_of_the_person() {

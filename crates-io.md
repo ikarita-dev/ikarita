@@ -232,16 +232,18 @@ Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
 Run `ikarita --help`
 and `ikarita <command> --help` for each option.
 
-`ikarita open` writes one page that holds everything in the cache folder
-of the user and opens it in the browser. In a terminal, a small server
-on `127.0.0.1` sends the page and waits, so the page can save the
-descriptions that you edit, and commit them; stop it with Ctrl+C. The page contacts nothing else until you click its
+`ikarita open` makes one page that holds everything and opens it in the
+browser. A small server on `127.0.0.1` sends the page, so the page can save the
+descriptions that you edit, and commit them. In a terminal, the command waits:
+stop it with Ctrl+C. When an agent or a script runs it, the command returns,
+and the server stops by itself 30 minutes after the last page closed. With no
+server or no browser, the page is a file in the cache folder of the user. The page contacts nothing else until you click its
 button `Share`. One click locks the map in the browser,
 sends only the locked map to the share service, copies the link and
 shows when the link stops, with a button to delete it. With no network,
 the page shows the command to run instead.
-In a terminal, the view `Change` also lists the commits with the reason from
-their messages. Only this server gives the messages, and only to its own page.
+The view `Change` also lists the commits with the reason from
+their messages. Only this server gives the messages, and only to its own page: a page in a file has no list, and says it.
 `ikarita share` sends the same snapshot to a share service, locked on
 your computer, and prints a link. In both ways the key is only in the
 part of the link after `#`, so the service cannot read the map. Each
@@ -723,7 +725,7 @@ not have an address that uses the file only through:
   library or a template calls, a function in a field or a list, or a job or a
   goroutine that starts outside the request.
 
-The text of a file shows only in `ikarita open` in a terminal. It has no colours,
+The text of a file shows only in the page of the server of `ikarita open`. It has no colours,
 and a file of more than 1 MB does not show.
 
 The page holds the complete map, so a very large app makes a large page: the

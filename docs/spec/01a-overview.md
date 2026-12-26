@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -237,6 +237,7 @@ one of them.
 | [22d](/spec/22d-addresses-view.md) | Addresses and pages | The card, the pictures, the committed pages, the data versions, the size, the speed, what waits |
 | [23a](/spec/23a-description-templates.md) | Description templates (`0.1.0-alpha.10`; mostly removed by D590) | `ikarita.toml`, `ikarita template`, the template view, the proposed part, the words before and after a template, the file comment after the imports |
 | [23b](/spec/23b-local-server.md) | Description templates | The local server of `open`, its safety, Share through it, the size, the tests |
+| [23c](/spec/23c-open-for-an-agent.md) | The local server | `open` with no terminal: the server that continues after the command, when it stops, the page in a file when there is no server, what the page says when the server stopped, and the tests |
 | [24a](/spec/24a-rust-gaps.md) | Rust gaps (`0.1.0-alpha.11`) | The Wrangler file of a Worker by its `main`, binding names in constants, the routes of `worker::Router`, the binary of a crate with a library |
 | [25a](/spec/25a-component-files.md) | Component files (`0.1.0-alpha.12`) | The block scanner of `.vue`, `.svelte` and `.astro` files, the part, the imports, the aliases of frameworks, the description |
 | [25b](/spec/25b-component-pages.md) | Component files | The words Vue app and Svelte app, the Nuxt pages, what stays out, the data, the examples, the tests, the speed |

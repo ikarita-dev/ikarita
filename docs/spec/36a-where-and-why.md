@@ -4,7 +4,7 @@ title: "ikarita spec 36a — where and why the code changed"
 description: "The view Change of the local page lists the commits since the compared point with the reason that their messages give. A person selects one and sees only its places, the way of a request to them and the addresses to check. What the page says when there is no reason, the work that is not committed, the address, the data that never leaves the computer, the rule for agents, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:10:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
 ---
 
 An agent changed the code, and a person wants to understand it. The view
@@ -135,9 +135,11 @@ snapshot ([14a](/spec/14a-sharing.md)):
 
 - **Only the local server gives them**, at `GET /reasons`, with the key of the
   page. git is asked at this request, up to the commit of the map.
-- **A shared map, the page of `open --out` and the page of `open` with no
-  terminal** have no message and no script that can show one. They show the
-  view Change as before, and ignore the key `commit`.
+- **A shared map and a page in a file** (`open --out`, or `open` with no
+  server, [23c](/spec/23c-open-for-an-agent.md)) have no message and no script
+  that can show one. They show the view Change as before, and ignore the key
+  `commit`. The page in a file of `open` says it: `This page has no list of
+  commits. Run ikarita open in a terminal to see it.`
 - **`Share`, `ikarita share` and `open --out` leave out the key `commit`.**
 
 Others wrote the messages, and the repository can be a clone from a stranger:
@@ -166,7 +168,7 @@ its style for the subject.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/why.js` and `/why.css`, as the server sends them | 20 968 | 21 000 (D967) |
+| `/why.js` and `/why.css`, as the server sends them | 20 996 | 21 000 (D967) |
 | the style and the script of the local page | 215 135 | 216 000 (D941) |
 
 **The time.** The page asks for the reasons while it draws, and never waits for
@@ -214,6 +216,7 @@ committed.
 
 # Related
 
+- [open for an agent](/spec/23c-open-for-an-agent.md)
 - [The views](/spec/12c-page-views.md)
 - [What an address does now that it did not do before](/spec/36b-address-before-after.md)
 - [The local server](/spec/23b-local-server.md)

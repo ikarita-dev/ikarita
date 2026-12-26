@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-27
+
+- The map that an agent opens has the list of the commits, with the reason and what is different now (I31, [23c](/spec/23c-open-for-an-agent.md), D1021), on `fix/agent-opens-the-list`; nothing is published. `ikarita open` with no terminal starts the local server and returns; the server stops by itself 30 minutes after the last page closed. The tests cannot open the browser of a person any more.
+
 ## 2026-12-26
 
 - `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018, D1019).

@@ -33,7 +33,7 @@ None.
 - [module `ikarita::parse_child`](../../parse_child.md) · approximate · path in the code · [`src/commands/open/background.rs:47`](../../../../../../src/commands/open/background.rs#L47)
 - [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/open/background.rs:19`](../../../../../../src/commands/open/background.rs#L19)
 - [module `ikarita::setup`](../../setup.md) · approximate · `use` line · [`src/commands/open/background.rs:20`](../../../../../../src/commands/open/background.rs#L20)
-- [module `ikarita::write`](../../write.md) · approximate · path in the code · [`src/commands/open/background.rs:110`](../../../../../../src/commands/open/background.rs#L110)
+- [module `ikarita::write`](../../write.md) · approximate · path in the code · [`src/commands/open/background.rs:101`](../../../../../../src/commands/open/background.rs#L101)
 
 Indirect: 16 more parts, through the parts above.
 

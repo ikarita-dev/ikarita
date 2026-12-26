@@ -2,7 +2,7 @@
 type: Runbook
 title: "Set up {{NAME}} for a person"
 description: "What a coding agent does to install {{NAME}} and open the map, with the approval of the person."
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:12:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
 ---
 
 # Set up {{NAME}} for a person
@@ -90,8 +90,10 @@ Run `curl -fsSL https://{{NAME}}.dev/install.sh | sh`
 
 ## Step 4: open the map
 
-1. In the repository, run `{{NAME}} open --json`. It opens the browser and ends. When `browser` is
-   false, give the person at this computer the path in `page`. In the cloud, offer the link of step 5.
+1. In the repository, run `{{NAME}} open --json`. It opens the browser and ends. The map is at
+   `address`: its server continues, and stops by itself 30 minutes after the last page closed.
+   When `address` is null, the map is the file in `page`, with no list of commits. When `browser` is
+   false, give the person at this computer that path. In the cloud, offer the link of step 5.
 2. Run `{{NAME}} map --dry-run --json` into a temporary file outside the repository. It writes no map.
    In `map.data.parts`, read `label` and `word` of the parts whose `role` is not `inside`: `app`,
    `outside` (a service), `data` or `job`. Then delete the file.
@@ -115,6 +117,8 @@ Leave out an empty heading: **Installed**, **Already here**, **Changed** (each f
 
 - **Windows** is not supported yet. For another system or CPU, the script names a `cargo install`
   command: give it to the person. Stop, and look for no other way.
-- **An old git:** the person updates it. **No network, or a sandbox blocks it:** ask to allow it.
+- **An old git:** the person updates it. **No network:** ask to allow it.
+- **A sandbox:** when `{{NAME}} open` fails or `address` is null, your sandbox perhaps blocks the local
+  server or the browser. Ask the person to allow this command, then run it again.
 - **A wrong checksum:** nothing was installed. Do not download it from another place.
 - **A warning about the skill, or an error of `open`:** say what it says. Do not repair the code.

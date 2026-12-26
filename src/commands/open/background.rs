@@ -96,6 +96,10 @@ pub fn serve_and_leave(
                     .wait_for_page(time("TEST_BROWSER_MS", FIRST_PAGE));
             if !is_open {
                 close(port, &closed);
+                if !waiting.is_there() {
+                    // The command was stopped: open nothing more.
+                    ikarita_exec::kill_children_and(|| crate::write::stop(1));
+                }
                 return;
             }
             running.keep(port, &key);

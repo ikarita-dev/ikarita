@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:29:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -19,7 +19,9 @@ The JSON result of each command and the text of each message are in
 # ikarita open
 
 Writes the interactive page of the working folder, with the changes that
-are not committed, as one file, and opens it in the browser (D61, D89).
+are not committed, and opens it in the browser (D61, D89): from the local
+server ([23b](/spec/23b-local-server.md), [23c](/spec/23c-open-for-an-agent.md)),
+or as one file.
 
 1. Check the arguments. Without `--out`, check the address of the share
    service: `--service`, else the variable `IKARITA_SHARE_SERVICE`, else
@@ -49,7 +51,11 @@ are not committed, as one file, and opens it in the browser (D61, D89).
    in the mode `local` to the page file below, with the share service in
    its content policy and its `<meta>` (12g, D192), or in the mode `file`
    to the file of `--out`, with no share service.
-9. Without `--out`: record the look (`13a`), then open the browser.
+   With no terminal or with `--json`, the local server sends the page
+   first ([23c](/spec/23c-open-for-an-agent.md)); the page file is there too.
+9. Without `--out`: record the look (`13a`), then open the browser. With the
+   server that continues, the browser opens first, and the look is recorded
+   when the browser asked for the page.
 10. Print the result, and the note of `15` when the installed skill is for
     a different version of the tool.
 
@@ -94,7 +100,8 @@ repository:
 - The tool makes the folders with the mode 700, and writes the page with
   the mode 600 to `.<file name>.tmp-<process id>` in the same folder,
   then renames it. The page of a run replaces the page of the run before.
-- After the write, the tool deletes each file `*.html` in that folder
+- After the write, the tool deletes each file `*.html` and `*.server`
+  (`23c`) in that folder
   whose modification time is older than 30 days.
 
 ## The browser
@@ -166,6 +173,15 @@ Compared with 3f2a9c1, your last look on 2026-12-10. The map of now includes cha
    `13a`, "Now") when it applies. In the case
    "the map of the compared point failed", only its first sentence.
 
+These are the lines for a page in a file. With the server that continues
+(D1021):
+
+```text
+Opened the map of example-shop in the browser: http://127.0.0.1:4317/
+Compared with 3f2a9c1, your last look on 2026-12-10.
+Its server continues after this command. It stops by itself 30 minutes after the last page closed. To stop it now: kill 4242
+```
+
 With `--out map.html`:
 
 ```text
@@ -186,13 +202,15 @@ Usage: ikarita open [position] [--since <revision>] [--out <file>]
                     [--service <address>] [--json]
 
 Makes one page that holds everything, also the changes that are not
-committed, and opens it. In a terminal, a server on 127.0.0.1 sends the
-page and waits, so the page can save the descriptions that you edit; stop
-it with Ctrl+C. With --json, or with no terminal, the page is a file in
-the cache folder of the user. The change view compares with your last
-look, or with --since. The page uses the network only after a click on
-Share: then it locks the map and sends only the locked map to the share
-service.
+committed, and opens it. A server on 127.0.0.1 sends the page, so the page
+can list the commits and save the descriptions that you edit. In a
+terminal, the command waits; stop it with Ctrl+C. With --json, or with no
+terminal, the command returns, and the server stops by itself 30 minutes
+after the last page closed. When it cannot start or no browser asks for
+the page in 10 seconds, the page is a file in the cache folder of the
+user. The change view compares with your last look, or with --since. The
+page uses the network only after a click on Share: then it locks the map
+and sends only the locked map to the share service.
 
 Arguments:
   position             Where the page starts: the text after # in the

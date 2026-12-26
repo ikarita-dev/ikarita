@@ -4,7 +4,7 @@ title: "ikarita spec 34a — read a file in the map"
 description: "A click on a file of the list Parts opens its text over the map of ikarita open: a Markdown file as a formatted document, each other text file with line numbers. How the server finds and opens the file, how a hostile file stays text, the links, the files that ikarita does not show, the limits, the history of the browser, the pages with no server, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
 ---
 
 A person looks at the map and wants to read a file: a document that says
@@ -66,8 +66,8 @@ holds the name of a file, so `Share` never sends it.
 
 ## A page with no server
 
-A shared map, the page of `open --out` and the page of `open` with no
-terminal have no server. They never hold the text of a file, and they
+A shared map, the page of `open --out` and the page in a file of `open`
+([23c](/spec/23c-open-for-an-agent.md)) have no server. They never hold the text of a file, and they
 have no button `Read the file`. A click on a file with no part gives it the
 focus, as before, and a quiet line under the list says: `To read a file, run
 "ikarita open" on your own computer.`

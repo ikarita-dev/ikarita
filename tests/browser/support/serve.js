@@ -1,7 +1,9 @@
 // The local server of `open` for the tests of the page
 // (23b): the command in a terminal, its address, and its end.
 
-const { spawn } = require('node:child_process');
+const { execFileSync, spawn } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 const { NAME, BINARY } = require('./repo');
 
 // The servers that run: a test that fails before its `stop` leaves one, so
@@ -34,6 +36,28 @@ const stop = (server) => new Promise((resolve) => {
   server.child.kill('SIGTERM');
 });
 
+// The command as an agent runs it (23c): it returns, and its server
+// continues. A stand-in for the browser asks for the page one time. Gives the
+// result and the end of the server.
+function openForAgent(repo, args) {
+  const bin = path.join(repo.folder, 'stand-in');
+  fs.mkdirSync(bin, { recursive: true });
+  for (const program of ['open', 'xdg-open']) {
+    fs.writeFileSync(path.join(bin, program), '#!/bin/sh\n# A stand-in for the browser.\ncurl -s -o /dev/null "$1"\n', { mode: 0o755 });
+  }
+  const env = { ...repo.env, CI: '', PATH: `${bin}:${repo.env.PATH}`, [`${NAME.toUpperCase()}_TEST_QUIET_MS`]: '60000' };
+  const text = execFileSync(BINARY, ['open', '--json', ...args], { cwd: repo.root, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const result = JSON.parse(text).open;
+  const alive = () => {
+    try { return process.kill(result.server.pid, 0); } catch { return false; }
+  };
+  const end = async () => {
+    if (alive()) process.kill(result.server.pid, 'SIGTERM');
+    while (alive()) await new Promise((next) => { setTimeout(next, 20); });
+  };
+  return { result, end };
+}
+
 // Each error of the script and each violation of the content policy.
 async function watch(page) {
   const problems = [];
@@ -44,4 +68,4 @@ async function watch(page) {
   return async () => problems.concat(await page.evaluate(() => window.__violations || []).catch(() => []));
 }
 
-module.exports = { serve, stop, watch };
+module.exports = { openForAgent, serve, stop, watch };

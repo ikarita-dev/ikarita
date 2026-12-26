@@ -194,13 +194,15 @@ Usage: {NAME} open [position] [--since <revision>] [--out <file>]
                     [--service <address>] [--json]
 
 Makes one page that holds everything, also the changes that are not
-committed, and opens it. In a terminal, a server on 127.0.0.1 sends the
-page and waits, so the page can save the descriptions that you edit; stop
-it with Ctrl+C. With --json, or with no terminal, the page is a file in
-the cache folder of the user. The change view compares with your last
-look, or with --since. The page uses the network only after a click on
-Share: then it locks the map and sends only the locked map to the share
-service.
+committed, and opens it. A server on 127.0.0.1 sends the page, so the page
+can list the commits and save the descriptions that you edit. In a
+terminal, the command waits; stop it with Ctrl+C. With --json, or with no
+terminal, the command returns, and the server stops by itself 30 minutes
+after the last page closed. When it cannot start or no browser asks for
+the page in 10 seconds, the page is a file in the cache folder of the
+user. The change view compares with your last look, or with --since. The
+page uses the network only after a click on Share: then it locks the map
+and sends only the locked map to the share service.
 
 Arguments:
   position             Where the page starts: the text after # in the

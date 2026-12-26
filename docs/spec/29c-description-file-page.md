@@ -4,7 +4,7 @@ title: "ikarita spec 29c — the description file: Edit and Commit in the page, 
 description: "How a person edits a description in the card of ikarita open and commits it: the button Edit, the text field, Save through the local server with a check that the file did not change, the button Commit that commits only the description file, the cases where git refuses; the size of the page, the tests, the order of work, and what is out of scope. The third of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T22:12:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
 ---
 
 This file is the third of three files on the description file.
@@ -15,8 +15,8 @@ done.
 
 # Edit in the card
 
-**Only a served page** (`ikarita open` in a terminal, 23b) has it. A
-shared map, `open --out` and the page of `open` with no terminal have no
+**Only a served page** (the local server of `ikarita open`, 23b and 23c) has it. A
+shared map, `open --out` and the page in a file of `open` have no
 button and no text field. The page must show the working folder:
 a page of a point in the past has no button.
 
