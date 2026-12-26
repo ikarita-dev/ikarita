@@ -168,7 +168,9 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
       notFound.length > 0 && section('differs-lost', 'The map no longer finds', notFound.length, notFound.map(({ label }) => element('div', 'route', breakable(label)))),
       sameWay.length > 0 && section('differs-same', 'Changed, same way', sameWay.length, [element('p', 'route-hint', 'The same tables, services and pages. A rule can be different.'),
         firstRows(groups(sameWay, (item) => item.functions.map(({ name }) => name).join(), functionLine), FIRST, 'more group')]),
-      isSame && section('differs', 'Different now', null, element('p', 'none-here', 'No address uses another table, service or page. A rule can be different.')),
+      // The addresses of an App whose page only asks are not compared (35c):
+      // then nobody may say that no address is different.
+      isSame && world.ways.starts.size === 0 && section('differs', 'Different now', null, element('p', 'none-here', 'No address uses another table, service or page. A rule can be different.')),
     ].filter(Boolean);
     append(said[0], timeLine(all));
     return said;

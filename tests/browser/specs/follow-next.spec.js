@@ -1,8 +1,15 @@
 // Follow one address of a Next.js app (35c): the page, what it asks, the
 // sign-in library and the gaps.
 
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const { pages, watch, open, encode } = require('../support/page');
+const { ScratchRepo } = require('../support/repo');
+const { serve, stop } = require('../support/serve');
+
+const EXAMPLES = path.join(__dirname, '../../../testdata/examples');
 
 const at = (page, name, label) => open(page, pages()[name], `follow=${encode(label)}`);
 // Each step as one text.
@@ -50,4 +57,62 @@ test('a page that only asks who is there never sends an e-mail', async ({ page }
 test('a way with a gap says it and does not look complete', async ({ page }) => {
   await at(page, 'join', 'GET /api/far');
   expect(await steps(page)).toContain('It asks an address that the map cannot tell.');
+});
+
+// A page of the local server with one commit that changes `file`.
+async function changed(page, run, { file, from, to, add = {}, longer = [] }) {
+  const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'follow-next-')));
+  const repo = ScratchRepo.ofExample(scratch, 'cycles', 'js-next-workshop', 'cycles');
+  for (const [name, text] of Object.entries(add)) {
+    fs.mkdirSync(path.dirname(path.join(repo.root, name)), { recursive: true });
+    fs.writeFileSync(path.join(repo.root, name), text);
+  }
+  const commit = (subject) => {
+    repo.git(['add', '-A']);
+    repo.git(['commit', '-q', '--allow-empty', '--no-verify', '-m', subject]);
+  };
+  commit('The app');
+  const at = path.join(repo.root, file);
+  const text = fs.readFileSync(at, 'utf8');
+  expect(text).toContain(from);
+  fs.writeFileSync(at, text.replace(from, () => to));
+  for (const name of longer) fs.appendFileSync(path.join(repo.root, name), '\n// A word.\n');
+  commit('A change');
+  const id = repo.git(['rev-parse', 'HEAD']).trim().slice(0, 10);
+  const server = await serve(repo, ['open', '--since', 'HEAD~1']);
+  try {
+    await page.goto(`${server.url}#view=change&commit=${id}`);
+    await run(server);
+  } finally {
+    if (server.child.exitCode === null && server.child.signalCode === null) await stop(server);
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+test.describe('on the page of the local server', () => {
+  test.use({ offline: false });
+
+  const OTHER_PAGE = { file: 'app/login/actions.ts', from: 'redirect("/");', to: 'redirect("/bikes");' };
+
+  test('the card of a change says nothing about what is different, and the page has Share', async ({ page }) => {
+    await changed(page, async () => {
+      const card = page.locator('.card');
+      await expect(card).toContainText('A change');
+      await page.waitForLoadState('networkidle');
+      await expect(card.locator('.differs, .differs-same')).toHaveCount(0);
+      await expect(card).not.toContainText(/No address uses another|same way/);
+      await expect(page.locator('#share')).toHaveText('Share');
+    }, OTHER_PAGE);
+  });
+
+  test('a commit that also changes a Rust app: the card does not say that no address is different', async ({ page }) => {
+    const desk = path.join(EXAMPLES, 'rust-request-library/repo');
+    const add = Object.fromEntries(fs.readdirSync(desk, { recursive: true }).filter((name) => fs.statSync(path.join(desk, name)).isFile()).map((name) => [`desk/${name}`, fs.readFileSync(path.join(desk, name), 'utf8')]));
+    await changed(page, async () => {
+      const card = page.locator('.card');
+      await expect(card).toContainText('A change');
+      await page.waitForLoadState('networkidle');
+      await expect(card).not.toContainText(/No address uses another|same way/);
+    }, { ...OTHER_PAGE, add, longer: ['desk/src/loans/mod.rs'] });
+  });
 });

@@ -4,7 +4,7 @@ title: "ikarita spec 35c — follow one address in a Next.js app"
 description: "How the way of one address works for a Next.js app: the page and what it asks, the sign-in library, the gaps, the nearest tables, the facts of the JavaScript reader, the data, the comparison with five public apps, and what comes later."
 tags: [ikarita, spec, page, request, javascript, nextjs]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:45:00+09:00" }
 ---
 
 A person selects an address of a Next.js app and sees only its way, as in
@@ -115,6 +115,8 @@ The core and the page name no framework and no library. The words come from the 
 "What an address does now that it did not do before"
 ([36b](/spec/36b-address-before-after.md)) is off for Next.js: it does not compare the asked
 code yet, so it could say "the same tables" when this is not true (D996).
+In a repository with a Next.js app and an app of another framework, the card of a change also
+leaves out the sentence `No address uses another table, service or page.`
 
 # What the map does not follow
 
