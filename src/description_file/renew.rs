@@ -1,14 +1,12 @@
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::Path;
 
-use ikarita_core::{
-    CommentReader, CoreMap, DiskFiles, code_hashes, map_folder, page_paths, says_current,
-};
+use ikarita_core::{CommentReader, CoreMap, code_hashes, map_folder, page_paths, says_current};
 use ikarita_git::Source;
-use ikarita_model::{Part, Tree};
+use ikarita_model::Part;
 
 use super::{EntryFiles, FileEntry, Homes, Moved};
+use crate::code_tree::CodeTree;
 use crate::commands::{Run, code_map_of_tree, readme_path};
 use crate::comment_reader::TreeComments;
 use crate::folder::is_own;
@@ -30,14 +28,14 @@ pub struct Renewed {
 /// 1. `base` has the same entry, and the page of its part says that the
 ///    text is current: the older version compared the hash by its rules;
 /// 2. this version gives the part one hash in `base` and in the tree of
-///    `made` (at `root`): the code did not change after `base`.
+///    `made` (the one of `code`): the code did not change after `base`.
 ///
 /// Without this proof an entry stays. `moved` has the new names since
 /// `base`.
 pub fn find(
     run: &Run,
     repository: &Repository,
-    (all, made, root): (&EntryFiles, &CoreMap, &Path),
+    (all, made, code): (&EntryFiles, &CoreMap, &CodeTree),
     moved: &[Moved],
     base: &str,
 ) -> Vec<Renewed> {
@@ -50,7 +48,7 @@ pub fn find(
             Some((name, (entry, entry.entry.code.as_deref()?)))
         })
         .collect();
-    let hashes = hashes(made, root, |part| entries.contains_key(part));
+    let hashes = hashes(made, code, |part| entries.contains_key(part));
     let differ: Vec<(&str, &FileEntry, &str, &String)> = entries
         .into_iter()
         .filter_map(|(name, (entry, old))| Some((name, entry, old, hashes.get(name)?)))
@@ -97,16 +95,19 @@ pub fn put(all: &mut EntryFiles, renewed: &[Renewed]) {
 
 /// The hashes of the code of some parts, by stable name; none when a file
 /// cannot be read (then `put_into` gives the error).
-fn hashes(made: &CoreMap, root: &Path, wanted: impl Fn(&str) -> bool) -> BTreeMap<String, String> {
+fn hashes(
+    made: &CoreMap,
+    code: &CodeTree,
+    wanted: impl Fn(&str) -> bool,
+) -> BTreeMap<String, String> {
     let parts: Vec<&Part> = made
         .map
         .parts
         .iter()
         .filter(|part| wanted(part.name.as_str()))
         .collect();
-    let comments: &dyn CommentReader = &TreeComments::new(root);
-    let files = DiskFiles::new(root.to_path_buf());
-    let found = code_hashes(&made.map, &parts, &files, comments).unwrap_or_default();
+    let comments: &dyn CommentReader = &TreeComments::new(&code.tree.root);
+    let found = code_hashes(&made.map, &parts, code, comments).unwrap_or_default();
     parts
         .iter()
         .map(|part| part.name.as_str().to_owned())
@@ -129,13 +130,13 @@ impl Before {
     fn read(run: &Run, repository: &Repository, base: &str) -> Option<Before> {
         let (git, top) = (repository.git(), &repository.root);
         let commit = git.commit_of(top, base).ok()??;
-        let export = git.export(top, Source::Commit(&commit)).ok()?;
+        let code = CodeTree::export(git, top, Source::Commit(&commit)).ok()?;
+        let tree = &code.tree;
         let page = |path: &str| {
-            export
-                .files
+            tree.files
                 .binary_search_by(|at| at.as_str().cmp(path))
                 .ok()?;
-            let bytes = fs::read(export.tree.join(path)).ok()?;
+            let bytes = fs::read(tree.root.join(path)).ok()?;
             let name = path.rsplit('/').next()?;
             is_own(name, &bytes).then(|| String::from_utf8(bytes).ok())?
         };
@@ -143,12 +144,8 @@ impl Before {
         if !matches!(rule(version.as_ref(), run.version), Rule::MapOlder { .. }) {
             return None;
         }
-        let (entries, _) = EntryFiles::load(&export.tree, &export.files).ok()?;
-        let tree = Tree {
-            root: export.tree.clone(),
-            files: export.files.clone(),
-        };
-        let made = code_map_of_tree(&tree, run.var("PATH").cloned()).ok()?;
+        let (entries, _) = EntryFiles::load(&tree.root, &tree.files).ok()?;
+        let made = code_map_of_tree(&code, run.var("PATH").cloned()).ok()?;
         let named = entries.names();
         let pages = page_paths(&made.map)
             .into_iter()
@@ -160,7 +157,7 @@ impl Before {
             .collect();
         Some(Before {
             homes: Homes::of(&made.map),
-            hashes: hashes(&made, &export.tree, |part| named.contains(part)),
+            hashes: hashes(&made, &code, |part| named.contains(part)),
             pages,
             entries,
         })

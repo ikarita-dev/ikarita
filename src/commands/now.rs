@@ -8,11 +8,11 @@ use ikarita_core::{CoreMap, PartTree, TreeEntry, TreeInput, tree_rows};
 use ikarita_git::StatusEntry;
 use ikarita_model::Map;
 
-use super::{Run, code_map_of_tree, map_now};
+use super::{Run, code_map_with_contents, map_of_tree_with};
+use crate::code_tree::CodeTree;
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
-use crate::history::{Compared, DescriptionAge};
-use crate::history::{ComparedPoint, History};
+use crate::history::{Compared, ComparedPoint, DescriptionAge, History};
 use crate::json_edits::edits;
 use crate::leaving::{hidden, is_in_no_commit, touches};
 use crate::messages::{compared_map_failed, read_from_files};
@@ -76,14 +76,15 @@ impl<'a> Now<'a> {
         history.remove_old_folders();
         // The map of now (the page does not show the version of the map
         // files, so the version of the tool stands for it).
-        let (mut now, _) = map_now(repository, run, run.version)?;
+        let code = CodeTree::working(repository);
+        let (mut now, _) = map_of_tree_with(&code, run.var("PATH").cloned(), run.version)?;
         if let Some(warning) = read_from_files(&now.from_files) {
             run.output.warning(warning);
         }
         // The page also shows the texts of a file that git ignores: they
         // are only on this computer (29a, D593).
         let (all, _) = EntryFiles::load_all(&repository.root, &repository.paths)?;
-        all.put_into(&mut now, &repository.root)?;
+        all.put_into(&mut now, &code)?;
         let status = history.uncommitted()?;
         let start = if leaves {
             position.leaving()
@@ -212,10 +213,10 @@ impl<'a> Now<'a> {
     /// a reload keeps the compared point. `None` when a file is bad.
     #[must_use]
     pub fn json_again(&self, header: &Header, repository: &Repository) -> Option<String> {
-        let root = &repository.root;
-        let (all, _) = EntryFiles::load_all(root, &repository.paths).ok()?;
+        let (all, _) = EntryFiles::load_all(&repository.root, &repository.paths).ok()?;
+        let code = CodeTree::working(repository);
         let mut now = self.map.clone();
-        all.put_into(&mut now, root).ok()?;
+        all.put_into(&mut now, &code).ok()?;
         let views = Views::of(
             &now,
             self.before.as_ref(),
@@ -224,7 +225,7 @@ impl<'a> Now<'a> {
         let leaving = match &self.leaving {
             Some(leaving) => {
                 let mut map = leaving.map.clone();
-                all.put_into(&mut map, root).ok()?;
+                all.put_into(&mut map, &code).ok()?;
                 Some((leaving, map))
             }
             None => None,
@@ -306,10 +307,10 @@ fn without_hidden(
     if !touches(now, &hidden) {
         return Ok(None);
     }
-    let mut tree = repository.tree();
-    tree.files.retain(|path| !hidden.contains(path));
-    let mut made = code_map_of_tree(&tree, run.var("PATH").cloned())?;
-    texts.put_into(&mut made, &repository.root)?;
+    let mut code = CodeTree::working(repository);
+    code.tree.files.retain(|path| !hidden.contains(path));
+    let mut made = code_map_with_contents(&code, run.var("PATH").cloned())?;
+    texts.put_into(&mut made, &code)?;
     Ok(Some(made))
 }
 

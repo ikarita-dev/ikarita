@@ -27,7 +27,7 @@ fn example_fleet_has_31_top_parts_and_140_relations_of_level_1() {
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let runner = LanguageRunner::new(&tree.root).expect("a runner for example-fleet");
-    let made = map_tree(&tree, &readers, &runner).expect("example-fleet is mapped");
+    let made = map_tree(&tree, &readers, &runner, None).expect("example-fleet is mapped");
     let map = made.map;
     assert_eq!(map.parts.len(), 154);
     let parents: HashMap<String, Option<String>> = map

@@ -10,10 +10,11 @@ use std::path::Path;
 
 use ikarita_core::{MapFile, map_folder};
 use ikarita_git::Source;
-use ikarita_model::{Map, NAME, Tree};
+use ikarita_model::{Map, NAME};
 
 use super::{Run, map_of_tree, prefix, readme_path};
 use crate::agents::{AGENTS, CLAUDE, Merged, merged};
+use crate::code_tree::CodeTree;
 use crate::repository::Repository;
 use crate::setup::ci_job::{go_mod_of, job_path, job_text, raised_text};
 
@@ -209,25 +210,19 @@ fn is_right_alone(run: &Run, repository: &Repository, made: &Made, found: &Waiti
     if found.others.iter().any(of_part) {
         return false;
     }
-    let Ok(export) = repository
-        .git()
-        .export(&repository.root, Source::Commit("HEAD"))
-    else {
+    let head = Source::Commit("HEAD");
+    let Ok(mut code) = CodeTree::export(repository.git(), &repository.root, head) else {
         return false;
     };
-    let mut files = export.files.clone();
+    let files = &mut code.tree.files;
     for path in &found.beside {
         files.retain(|file| file != path);
-        if put(&repository.root, &export.tree, path) {
+        if put(&repository.root, &code.tree.root, path) {
             files.push(path.clone());
         }
     }
     files.sort();
-    let tree = Tree {
-        root: export.tree.clone(),
-        files,
-    };
-    map_of_tree(&tree, run, made.stamp).is_ok_and(|(_, files)| files == made.files)
+    map_of_tree(&code, run, made.stamp).is_ok_and(|(_, files)| files == made.files)
 }
 
 /// The file of the working folder in the exported tree; false when it does

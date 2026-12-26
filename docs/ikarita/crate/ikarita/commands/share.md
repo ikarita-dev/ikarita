@@ -39,7 +39,7 @@ None.
 - [module `ikarita::shown`](../shown.md) · approximate · 2 relations of parts inside · [`src/commands/share/list.rs:15`](../../../../../src/commands/share/list.rs#L15)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/share.rs:28`](../../../../../src/commands/share.rs#L28)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 

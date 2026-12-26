@@ -37,7 +37,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 9 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
-- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, `use` line, path in the code · [`crates/git/Cargo.toml:11`](../../../crates/git/Cargo.toml#L11)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, `use` line, path in the code, and 1 relation of a part inside · [`crates/git/Cargo.toml:11`](../../../crates/git/Cargo.toml#L11)
 
 ## Neighbours
 

@@ -8,6 +8,7 @@
 pub mod agents;
 pub mod change_json;
 pub mod cli;
+pub mod code_tree;
 pub mod commands;
 pub mod comment_reader;
 pub mod compare;

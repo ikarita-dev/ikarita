@@ -28,12 +28,12 @@ None.
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:12`](../../../../../src/history/old_map.rs#L12)
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:13`](../../../../../src/history/old_map.rs#L13)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/old_map.rs:14`](../../../../../src/history/old_map.rs#L14)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/history/old_map.rs:17`](../../../../../src/history/old_map.rs#L17)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/history/old_map.rs:18`](../../../../../src/history/old_map.rs#L18)
+- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:17`](../../../../../src/history/old_map.rs#L17)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/history/old_map.rs:18`](../../../../../src/history/old_map.rs#L18)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/history/old_map.rs:19`](../../../../../src/history/old_map.rs#L19)
 - [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:16`](../../../../../src/history/old_map.rs#L16)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/old_map.rs:19`](../../../../../src/history/old_map.rs#L19)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

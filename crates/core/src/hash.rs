@@ -141,7 +141,11 @@ pub(crate) fn file_hash(bytes: &[u8], spans: Vec<LineRange>) -> String {
 /// of its bytes: the oid of a Git LFS pointer, or else the SHA-256 of all
 /// its bytes. It reads the bytes in pieces, so that a large file is never
 /// all in memory.
-pub(crate) fn file_hash_streamed(mut reader: impl Read) -> io::Result<String> {
+///
+/// # Errors
+///
+/// The error of the reader.
+pub fn file_hash_streamed(mut reader: impl Read) -> io::Result<String> {
     // A pointer has at most 1024 bytes: one more byte says that it is not
     // one.
     let mut head = Vec::with_capacity(1025);

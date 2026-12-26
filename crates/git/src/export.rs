@@ -1,14 +1,18 @@
 //! The export of a tree (13a, "The export"): the regular files of a
 //! commit, or of an index, written to a new temporary folder outside the
 //! repository, with each filter of the git configuration turned off, so
-//! that no program of the user runs and no network is used (D59). The
-//! hook (11a) and the change view (13a) both call it.
+//! that no program of the user runs and no network is used (D59). A file
+//! whose content the caller does not read is there with no content (D971).
+//! The hook (11a) and the change view (13a) both call it.
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsStr;
-use std::fs;
+use std::fs::{self, OpenOptions};
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use super::temp::write_error;
+use super::unwritten::write_list;
 use super::{Git, GitError, TempFolder, failed, succeeded};
 
 /// What the export reads.
@@ -36,6 +40,10 @@ pub struct Export {
     /// in byte order. A path that is not valid UTF-8 is left out, as in the
     /// list of the working folder.
     pub files: Vec<String>,
+    /// The blob of each file that no reader reads.
+    blobs: BTreeMap<String, String>,
+    /// Those that are not empty in the tree.
+    written: BTreeSet<String>,
 }
 
 impl Export {
@@ -43,6 +51,18 @@ impl Export {
     #[must_use]
     pub fn folder(&self) -> &Path {
         self.folder.path()
+    }
+
+    /// True when the file is empty in the tree and has a content in git.
+    #[must_use]
+    pub fn is_unwritten(&self, path: &str) -> bool {
+        self.blobs.contains_key(path) && !self.written.contains(path)
+    }
+
+    /// The blob of a file that no reader reads.
+    #[must_use]
+    pub fn blob(&self, path: &str) -> Option<&str> {
+        self.blobs.get(path).map(String::as_str)
     }
 }
 
@@ -52,13 +72,21 @@ const REGULAR: [&[u8]; 2] = [b"100644", b"100755"];
 impl Git {
     /// Exports the tree of the source, by the steps of 13a. Each call runs
     /// in `top`, the root of the worktree. It sets `GIT_INDEX_FILE` only
-    /// to the index of the export, as an absolute path.
+    /// to the index of the export, as an absolute path. `unread` says of a
+    /// path that no reader of the tree reads its content: the file is in
+    /// the tree and is empty, except when git would not write the bytes of
+    /// the commit as they are.
     ///
     /// # Errors
     ///
     /// `Failed` when a git call fails (for example a required filter that
     /// is not `lfs`), `Write` when the temporary folder cannot be written.
-    pub fn export(&self, top: &Path, source: Source) -> Result<Export, GitError> {
+    pub fn export(
+        &self,
+        top: &Path,
+        source: Source,
+        unread: &dyn Fn(&str) -> bool,
+    ) -> Result<Export, GitError> {
         let folder = self.temp_folder(top)?;
         let index = match source {
             Source::Commit(commit) => {
@@ -68,22 +96,33 @@ impl Git {
             }
             Source::Index(index) => index.to_path_buf(),
         };
-        let files = self.regular_files(top, &index)?;
+        let (files, all) = self.regular_files(top, &index)?;
         let tree = folder.path().join("tree");
         fs::create_dir(&tree).map_err(|error| write_error(&tree, &error))?;
         let list = folder.path().join("paths");
-        let mut bytes = Vec::new();
-        for path in &files {
-            bytes.extend_from_slice(path.as_bytes());
-            bytes.push(0);
-        }
-        fs::write(&list, &bytes).map_err(|error| write_error(&list, &error))?;
+        let blobs: BTreeMap<String, String> = files
+            .iter()
+            .cloned()
+            .zip(all)
+            .filter(|(path, _)| unread(path))
+            .collect();
+        let written = self.converted(top, &index, &blobs, &list)?;
+        let (empty, full): (Vec<&str>, Vec<&str>) = files
+            .iter()
+            .map(String::as_str)
+            .partition(|path| blobs.contains_key(*path) && !written.contains(*path));
+        write_list(&list, full, 0)?;
         self.checkout(top, &index, &tree, &list)?;
+        for path in empty {
+            make_empty(&tree.join(path))?;
+        }
         Ok(Export {
             folder,
             index,
             tree,
             files,
+            blobs,
+            written,
         })
     }
 
@@ -98,13 +137,17 @@ impl Git {
 
     /// The paths of the entries of stage 0 whose mode is a regular file:
     /// `git ls-files -z --stage` on the index (step 3). A symbolic link and
-    /// a submodule are not exported.
-    fn regular_files(&self, top: &Path, index: &Path) -> Result<Vec<String>, GitError> {
+    /// a submodule are not exported. With the blob of each.
+    fn regular_files(
+        &self,
+        top: &Path,
+        index: &Path,
+    ) -> Result<(Vec<String>, Vec<String>), GitError> {
         const COMMAND: &str = "git ls-files";
         let more = [("GIT_INDEX_FILE", index.as_os_str())];
         let args = ["ls-files", "-z", "--stage"];
         let finished = succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
-        let mut files: Vec<String> = finished
+        let mut files: Vec<(String, String)> = finished
             .stdout
             .split(|byte| *byte == 0)
             .filter_map(|entry| {
@@ -112,19 +155,22 @@ impl Git {
                 let tab = entry.iter().position(|byte| *byte == b'\t')?;
                 let mut fields = entry[..tab].split(|byte| *byte == b' ');
                 let mode = fields.next()?;
-                let stage = fields.nth(1)?;
+                let blob = fields.next()?;
+                let stage = fields.next()?;
                 let regular = REGULAR.contains(&mode) && stage == b"0";
-                regular.then(|| String::from_utf8(entry[tab + 1..].to_vec()).ok())?
+                let path = || String::from_utf8(entry[tab + 1..].to_vec()).ok();
+                let path = regular.then(path)??;
+                Some((path, String::from_utf8_lossy(blob).into_owned()))
             })
             .collect();
         files.sort();
         files.dedup();
-        Ok(files)
+        Ok(files.into_iter().unzip())
     }
 
     /// The names of the filters of the git configuration (step 4): the
     /// text between `filter.` and the last `.` of each key.
-    fn filters(&self, top: &Path) -> Result<Vec<String>, GitError> {
+    pub(crate) fn filters(&self, top: &Path) -> Result<Vec<String>, GitError> {
         const COMMAND: &str = "git config";
         let args = [
             "config",
@@ -162,13 +208,10 @@ impl Git {
         const COMMAND: &str = "git checkout-index";
         let mut off: Vec<String> = Vec::new();
         for name in self.filters(top)? {
-            off.push("-c".to_owned());
-            off.push(format!("filter.{name}.smudge="));
-            off.push("-c".to_owned());
-            off.push(format!("filter.{name}.process="));
+            off.extend(["-c".to_owned(), format!("filter.{name}.smudge=")]);
+            off.extend(["-c".to_owned(), format!("filter.{name}.process=")]);
             if name == "lfs" {
-                off.push("-c".to_owned());
-                off.push(format!("filter.{name}.required=false"));
+                off.extend(["-c".to_owned(), format!("filter.{name}.required=false")]);
             }
         }
         let prefix = format!("--prefix={}/", tree.display());
@@ -181,5 +224,18 @@ impl Git {
         let finished = self.call_with(top, &args, COMMAND, &more, Some(list))?;
         succeeded(finished, COMMAND)?;
         Ok(())
+    }
+}
+
+/// Makes an empty file in the exported tree. A disk that ignores the letter
+/// case can have it already, from another path.
+fn make_empty(path: &Path) -> Result<(), GitError> {
+    let failed = |error: std::io::Error| write_error(path, &error);
+    if let Some(folder) = path.parent() {
+        fs::create_dir_all(folder).map_err(failed)?;
+    }
+    match OpenOptions::new().write(true).create_new(true).open(path) {
+        Err(error) if error.kind() != ErrorKind::AlreadyExists => Err(failed(error)),
+        _ => Ok(()),
     }
 }

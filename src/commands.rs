@@ -19,11 +19,12 @@ use std::ffi::OsString;
 use std::fs;
 use std::path::Path;
 
-use ikarita_core::{CoreMap, MapFile, map_files, map_folder, map_tree};
+use ikarita_core::{CoreMap, FileBytes, MapFile, map_files, map_folder, map_tree};
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{Map, Reader, RunError, Tree};
 use serde::Serialize;
 
+use crate::code_tree::CodeTree;
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::folder::{FolderFile, Kind, answerable_by_git, listed, prefix};
@@ -57,33 +58,20 @@ impl Run<'_, '_> {
     }
 }
 
-/// The map of the working folder (10b, "Make the map of the working
-/// folder"), and its map files with the version `stamp` (11c, "The
-/// builds").
-///
-/// # Errors
-///
-/// The error of a reader or of the core.
-pub fn map_now(
-    repository: &Repository,
-    run: &Run,
-    stamp: &str,
-) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    map_of_tree(&repository.tree(), run, stamp)
-}
-
 /// The map of a tree (the working folder, or a tree that the export of
-/// 13a wrote), and its map files with the version `stamp`.
+/// 13a wrote), and its map files with the version `stamp` (11c, "The
+/// builds"). It has no hash of the contents.
 ///
 /// # Errors
 ///
 /// The error of a reader or of the core.
 pub fn map_of_tree(
-    tree: &Tree,
+    code: &CodeTree,
     run: &Run,
     stamp: &str,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    map_of_tree_with(tree, run.var("PATH").cloned(), stamp)
+    let made = code_map_of_tree(code, run.var("PATH").cloned())?;
+    with_texts(code, made, stamp)
 }
 
 /// The error of a version of the map that stops the command (11c):
@@ -96,30 +84,69 @@ pub fn stopped(stop: Stop, tool: &str) -> ErrorMessage {
     }
 }
 
-/// The map of a tree, with the `PATH` of the readers and the version of
-/// the tool (the change view makes the map of a commit with no `Run`).
+/// The map of a tree with the hashes of the contents, that the change
+/// compares; with the `PATH` of the readers and the version of the tool
+/// (the change view makes the map of a commit with no `Run`).
 ///
 /// # Errors
 ///
 /// The error of a reader or of the core.
 pub fn map_of_tree_with(
-    tree: &Tree,
+    code: &CodeTree,
     path: Option<OsString>,
     version: &str,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    let (all, _) = EntryFiles::load(&tree.root, &tree.files)?;
-    let mut made = code_map_of_tree(tree, path)?;
-    all.put_into(&mut made, &tree.root)?;
+    let made = code_map_with_contents(code, path)?;
+    with_texts(code, made, version)
+}
+
+/// The map of a tree with the texts of its description files, and its map
+/// files.
+fn with_texts(
+    code: &CodeTree,
+    mut made: CoreMap,
+    version: &str,
+) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
+    let (all, _) = EntryFiles::load(&code.tree.root, &code.tree.files)?;
+    all.put_into(&mut made, code)?;
     let files = map_files(&made.map, &made.reach, version);
     Ok((made, files))
 }
 
-/// The map of the code of a tree, with no text of a description file.
+/// The map of the code of a tree, with no text of a description file and no
+/// hash of the contents: only the change needs these, and a hash reads each
+/// picture and each document of the repository (D971).
 ///
 /// # Errors
 ///
 /// The error of a reader or of the core.
-pub fn code_map_of_tree(tree: &Tree, path: Option<OsString>) -> Result<CoreMap, ErrorMessage> {
+pub fn code_map_of_tree(code: &CodeTree, path: Option<OsString>) -> Result<CoreMap, ErrorMessage> {
+    let made = code_map(&code.tree, path, None)?;
+    // A reader can skip a file that it cannot read: a map without that file
+    // is wrong, so it stops the command.
+    let files = made.map.parts.iter().flat_map(|part| &part.files);
+    code.can_read(files)
+        .map_err(|error| ErrorMessage::of_core(&error.into()))?;
+    Ok(made)
+}
+
+/// `code_map_of_tree` with the hashes of the contents.
+///
+/// # Errors
+///
+/// The error of a reader or of the core.
+pub fn code_map_with_contents(
+    code: &CodeTree,
+    path: Option<OsString>,
+) -> Result<CoreMap, ErrorMessage> {
+    code_map(&code.tree, path, Some(code))
+}
+
+fn code_map(
+    tree: &Tree,
+    path: Option<OsString>,
+    contents: Option<&dyn FileBytes>,
+) -> Result<CoreMap, ErrorMessage> {
     let runner = LanguageRunner::with_path(&tree.root, path)
         .map(|runner| runner.with_files(&tree.files))
         .map(|runner| match crate::parse_child::program() {
@@ -137,7 +164,7 @@ pub fn code_map_of_tree(tree: &Tree, path: Option<OsString>) -> Result<CoreMap, 
         })?;
     let readers = crate::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    map_tree(tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))
+    map_tree(tree, &readers, &runner, contents).map_err(|error| ErrorMessage::of_core(&error))
 }
 
 /// The warning `map-folder-ignored` (10d) when git ignores a map file:

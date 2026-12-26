@@ -17,8 +17,9 @@ x-ikarita-format: "1"
 > The export of a tree (13a, "The export"): the regular files of a
 > commit, or of an index, written to a new temporary folder outside the
 > repository, with each filter of the git configuration turned off, so
-> that no program of the user runs and no network is used (D59). The
-> hook (11a) and the change view (13a) both call it.
+> that no program of the user runs and no network is used (D59). A file
+> whose content the caller does not read is there with no content (D971).
+> The hook (11a) and the change view (13a) both call it.
 
 ## Entry points and pages
 
@@ -26,11 +27,14 @@ None.
 
 ## Uses
 
-- [module `ikarita-git::temp`](temp.md) · approximate · `use` line · [`crates/git/src/export.rs:11`](../../../../crates/git/src/export.rs#L11)
+- [module `ikarita-git::temp`](temp.md) · approximate · `use` line · [`crates/git/src/export.rs:14`](../../../../crates/git/src/export.rs#L14)
+- [module `ikarita-git::unwritten`](unwritten.md) · approximate · `use` line · [`crates/git/src/export.rs:15`](../../../../crates/git/src/export.rs#L15)
 
 ## Used by
 
-None.
+- [module `ikarita-git::unwritten`](unwritten.md) · approximate · `use` line · [`crates/git/src/unwritten.rs:12`](../../../../crates/git/src/unwritten.rs#L12)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -38,6 +42,9 @@ None.
 flowchart TB
   crate__ikarita_git__export["module export"]:::this
   crate__ikarita_git__temp["module temp"]
+  crate__ikarita_git__unwritten["module unwritten"]
   crate__ikarita_git__export -.-> crate__ikarita_git__temp
+  crate__ikarita_git__export -.-> crate__ikarita_git__unwritten
+  crate__ikarita_git__unwritten -.-> crate__ikarita_git__export
   classDef this stroke-width:3px
 ```

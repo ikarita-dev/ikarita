@@ -25,4 +25,5 @@ mod history {
     pub mod point;
     pub mod point_many;
     pub mod support;
+    pub mod unread;
 }

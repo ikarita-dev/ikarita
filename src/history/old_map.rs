@@ -11,12 +11,12 @@ use std::time::{Duration, SystemTime};
 
 use ikarita_core::{PartContent, TreeFacts};
 use ikarita_git::{Git, Source};
-use ikarita_model::{FORMAT, Map, NAME, Tree};
+use ikarita_model::{FORMAT, Map, NAME};
 
 use super::map_cache;
+use crate::code_tree::CodeTree;
 use crate::commands::map_of_tree_with;
 use crate::errors::ErrorMessage;
-use crate::messages::of_git;
 
 /// A temporary folder older than this was left by a stopped process.
 const LEFT: Duration = Duration::from_secs(24 * 3600);
@@ -65,16 +65,10 @@ pub(super) fn old_map(
     if let Some(cached) = map_cache::read(common, version, commit) {
         return Ok(cached);
     }
-    let export = git
-        .export(top, Source::Commit(commit))
-        .map_err(|error| of_git(&error))?;
-    let tree = Tree {
-        root: export.tree.clone(),
-        files: export.files.clone(),
-    };
-    let made = map_of_tree_with(&tree, path, version);
+    let code = CodeTree::export(git, top, Source::Commit(commit))?;
+    let made = map_of_tree_with(&code, path, version);
     // The temporary folder goes now, also after an error.
-    drop(export);
+    drop(code);
     match made {
         Ok((made, _)) => {
             let old = OldMap {
