@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:23:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:10:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -871,6 +871,18 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1018 | 2026-12-26 | **Each router of a Rust app keeps its own prefix** (33d, I30). In the public repository windmill, 44 addresses of the map did not exist: a method of a trait gave the routes of the first type for all types, the two places of a tuple mixed, `nest_service` and a second version of a function with `cfg` lost the prefix, and the fallback of one route was shown as the one of the app. A type that the code does not say is each type with the trait. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 | D1019 | 2026-12-26 | **An address says when the map does not know its start** (33d, 35a, I30). A function with routes that no code calls, and that a call gives to another function, can get a prefix there. Before, the map showed `GET /` as sure; now it is `GET /…`, the list of what is not read names the function, and the card says it in one sentence. In 28 repositories only 2 addresses change, and both were wrong. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 | D1020 | 2026-12-26 | **`/differs.js` and `/differs.css` have at most 21 500 bytes together** (36b; it amends D973, which had 20 500). The sentences that say what the map did not compare (D1015) or could not read made them larger: 21 144 bytes. These sentences are not made shorter, because without them the card says less than the map knows. Only the page of the local server loads the two files. |
+| D1040 | 2026-12-27 | **The comment in a pull request has only facts of the map, in a fixed order** (37a). The first sentence with two numbers, the changed parts, new and lost addresses, what an address does now, the addresses to check, one small line. No language model writes it. Proposed by the worker; the owner has not confirmed it. |
+| D1041 | 2026-12-27 | **`can break` counts the addresses that run a changed function; `Up to … can break` counts the ones that use a changed file** (37a). The second number is too high, and the reader must know it. Proposed by the worker; the owner has not confirmed it. |
+| D1042 | 2026-12-27 | **The addresses to check start with the ones that run a changed function, then the ones that use the most changed files** (37a). With 151 addresses, a list by name helps nobody. Proposed by the worker; the owner has not confirmed it. |
+| D1043 | 2026-12-27 | **A file that only lists the addresses does not make each address changed** (37a). In lobsters this file alone gave 177 of 178. A part with no changed file, a test and a document do not count. Proposed by the worker; the owner has not confirmed it. |
+| D1044 | 2026-12-27 | **The comment says when ikarita does not know the addresses** (37a). It never says that nothing can break. Proposed by the worker; the owner has not confirmed it. |
+| D1045 | 2026-12-27 | **At most 25 lines are open: 6 parts, 4 differences, 6 addresses** (37a). The other rows are closed; the text has at most 60 000 characters. Proposed by the worker; the owner has not confirmed it. |
+| D1046 | 2026-12-27 | **The comment has no picture and no Mermaid graph** (37a). With 2 addresses the graph repeats the lists; with 6 its lines cross. The number beside each part is faster to read. Proposed by the worker; the owner has not confirmed it. |
+| D1047 | 2026-12-27 | **The comment is off, and `ikarita comment --on` turns it on** (37a). It writes one workflow file and asks no question. The rights are `contents: read` and `pull-requests: write`. Proposed by the worker; the owner has not confirmed it. |
+| D1048 | 2026-12-27 | **`ikarita comment` only prints, and a small action sends the text** (37a). The program that reads the code of a stranger never has the token, and D84 stays. Proposed by the worker; the owner has not confirmed it. |
+| D1049 | 2026-12-27 | **One comment for each pull request, updated in place** (37a). The action edits only a comment with its mark and of its own account, and it checks the head just before it writes. Proposed by the worker; the owner has not confirmed it. |
+| D1050 | 2026-12-27 | **The link to the shared map has its own yes and is not in the first release** (37a). Each reader of the pull request could open the map, and the runner forgets the key that deletes it. Proposed by the worker; the owner has not confirmed it. |
+| D1051 | 2026-12-27 | **A pull request from a fork gets the text in the job summary, and `pull_request_target` is never used** (37a). The token of a fork can only read. Proposed by the worker; the owner has not confirmed it. |
 
 # Notes
 

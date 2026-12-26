@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-27
+
+- A draft of the comment in a pull request ([37a](/spec/37a-pull-request-comment.md), D1040 to D1051), on `docs/pull-request-comment`; nothing is built. The five examples showed that the map does not read `route_with_tsr` of axum-extra: this must be repaired first.
+
 ## 2026-12-26
 
 - `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018, D1019).
