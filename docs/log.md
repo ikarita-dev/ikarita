@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- `0.1.0-alpha.46` is prepared on `release/0.1.0-alpha.46`; nothing is published. It has the comment in a pull request (D1040 to D1057) and the routes of axum-extra (D1052). No comment was written on GitHub yet.
 - `ikarita comment --on` writes the CI job file that keeps one comment in each pull request on GitHub ([37b](/spec/37b-comment-command.md), D1056, D1057), on `feat/pull-request-comment`. The tests use a stand-in; no comment was written on GitHub yet.
 - `ikarita comment` prints what a pull request changes and the URLs to check ([37a](/spec/37a-pull-request-comment.md), [37b](/spec/37b-comment-command.md), D1041 to D1055), on `feat/pull-request-comment`; nothing is published. It sends nothing. The action that posts the text is the next step.
 - On the card of a change, a sentence about an App shows one time, also when a folder box holds the App; a change of only its manifest has the sentence too ([36a](/spec/36a-where-and-why.md)), on `feat/pull-request-comment`; nothing is published.

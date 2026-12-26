@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.45
+cargo install ikarita --locked --version 0.1.0-alpha.46
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.45
+cargo binstall ikarita@0.1.0-alpha.46
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -153,20 +153,26 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.44`
+## New since `0.1.0-alpha.45`
 
-**The first picture starts at the right place.** In a CakePHP or Laravel app, a request now
-starts at the main file of the routes. Before, it could start at a plugin with more routes.
-A second arrow goes to a large folder of plugins, because these routes do not pass the main file.
+**A comment in each pull request, for a person who does not have ikarita.** It says what
+changed and which URLs to check, for example `3 parts changed. 2 of 181 URLs use them.` No
+LLM writes it: each word comes from the code or from your descriptions.
 
-**You can believe the number of the URLs.** Each box says only the URLs of its own files.
-In a Rust or Go app, `more are not read` says that ikarita does not read all the routes. In
-[crates.io](https://github.com/rust-lang/crates.io), the map said `5 URLs` before, with no
-warning.
+The comment is **off**. On GitHub, one line turns it on:
+
+```sh
+ikarita comment --on
+```
+
+Commit the file that it writes, `.github/workflows/ikarita-comment.yml`. To turn the comment
+off, delete this file. On another host, `ikarita comment` prints the text, and your own CI
+job can post it.
+[See the comment](https://ikarita.dev/guide/keep-it-current#pull-request).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.45`. Your descriptions stay.
+of the team needs `0.1.0-alpha.46`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in

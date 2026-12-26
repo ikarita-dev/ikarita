@@ -4,7 +4,7 @@ title: "ikarita spec 37a — a comment in the pull request"
 description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map with its own yes, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
 tags: [ikarita, spec, change, pull-request, ci]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:05:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:37:04+09:00" }
 ---
 
 An engineer who never installed ikarita opens a pull request that an agent
@@ -98,7 +98,7 @@ These are real changes of public repositories. `ikarita comment` made the text.
 | --- | --- | --- | --- |
 | Small, Rails | lobsters `5da42d7` | 3 parts changed. 2 of 181 URLs use them. | 9 |
 | Usual, Go | miniflux `24a9a31` | 4 parts changed. 50 of 158 URLs use them. | 16 |
-| Large, Rails | lobsters `4db13e6` | 18 parts changed. 151 of 178 URLs use them. | 19 |
+| Large, Rails | lobsters `4db13e6` | 18 parts changed. 154 of 178 URLs use them. | 19 |
 | Functions, Rust | docs.rs `120306b` | 1 part changed. 6 of 80 URLs run the changed code. | 12 |
 | Not known, Rust | crates.io `3965bae` | 1 part changed. ikarita does not know which URLs use it. | 5 |
 

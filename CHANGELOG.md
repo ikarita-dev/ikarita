@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:16:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:37:04+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,80 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.46`
+
+New since `0.1.0-alpha.45`: **a comment in each pull request says what changed and which URLs to
+check.** It is for the person who reads the pull request and does not have ikarita.
+
+**What the comment says**, for a real change of [lobsters](https://github.com/lobsters/lobsters)
+(`5da42d7`):
+
+```text
+3 parts changed. 2 of 181 URLs use them.
+
+Changed part                       URLs that use it
+app/models/search.rb                              2
+app/models/search_parser.rb                       2
+app/views/search/index.html.erb                   2
+
+Check these URLs.
+- /search
+- /search/:q
+```
+
+- It also names new URLs, URLs that ikarita no longer finds, and, for Axum, CakePHP and Laravel, what
+  a URL does now, for example `It can now write notices`.
+- For Axum, CakePHP and Laravel, the first sentence counts the URLs that run the changed code. For the
+  other frameworks it counts each URL that uses a changed file, so the number can be high.
+- When ikarita does not know the URLs, the comment says so. It never says that a change is safe.
+- No LLM writes it. Each word comes from the code or from your descriptions.
+
+**How to turn it on and off:**
+
+- The comment is off. `ikarita comment --on` writes `.github/workflows/ikarita-comment.yml`; commit it.
+  To turn the comment off, delete this file.
+- Each pull request gets one comment, and each push updates it. When a push leaves nothing to say, the
+  comment says `No part of the app changed.`
+- For a pull request from a fork, the text is in the summary of the job, not in a comment.
+- The job that reads the code cannot write. The job that writes the comment never has the code. [What a
+  hostile pull request can still do](https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/37b-comment-command.md).
+
+**Which hosts:** the file is only for GitHub. On GitLab, Forgejo, Gitea, Bitbucket and each other
+host, `ikarita comment --since <branch>` prints the text as Markdown, and your own job can post it.
+`--short` leaves out the closed lists, and `--json` gives the same facts.
+
+**Not tested yet:** no comment was written on the real GitHub before this version. The tests run the two
+jobs with a stand-in for GitHub on the same computer. GitHub Enterprise Server is not tested.
+
+**Two repairs of the map:**
+
+- In a Rust app with Axum, the map did not have the routes of `.route_with_tsr` of `axum-extra`, and
+  did not say it. In [docs.rs](https://github.com/rust-lang/docs.rs), the map had 44 URLs and now has 80.
+  When the app has a route call that ikarita does not know, for example `.typed_get`, the number of
+  the URLs has `more are not read` beside it.
+- In Change, the card of an app could say two times that no address uses it. Now it says it one time.
+
+### When you update from `0.1.0-alpha.45`
+
+In most maps only the version changes. In an app with Axum and `axum-extra`, the new routes are on
+their pages: in docs.rs, 44 of 268 pages change. You get no comment and no new file before you run
+`ikarita comment --on`.
+
+- CI installs the version that the CI job file names. So CI stays on
+  `0.1.0-alpha.45` until you commit the new map.
+- With `0.1.0-alpha.46`, `ikarita check` fails until you run
+  `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
+  and the CI job file together.
+- After you turn the comment on, each later update changes the version in the two CI job files.
+- Your descriptions stay as they are.
+- Then each person of the team needs `0.1.0-alpha.46`: an older ikarita
+  never writes over the map of a newer one, and its `ikarita check` says
+  which version to install.
+- A link that an older ikarita shared still opens, with the view of its
+  own version. The map data keeps format 10 (`ikarita map --json`).
+
+An update from an older version also brings what each version below changed.
 
 ## `0.1.0-alpha.45`
 
