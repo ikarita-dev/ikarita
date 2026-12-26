@@ -3,7 +3,6 @@
 // the hooks of the tool.
 
 const fs = require('node:fs');
-const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
 const { test, expect } = require('../support/test');
@@ -186,13 +185,12 @@ test('when the server stopped, Save says so and the field keeps the text', async
   await card(page).locator('.edit-open').click();
   await card(page).locator('.edit-field').fill('Pays.');
   await stop(server);
-  const hold = net.createServer((socket) => socket.destroy());
-  await new Promise((resolve) => hold.listen(Number(new URL(server.url).port), '127.0.0.1', resolve));
+  // Another program can take the free port at once: no request may reach it.
+  await page.route(`${new URL(server.url).origin}/**`, (route) => route.abort('connectionrefused'));
   await card(page).locator('.edit-save').click();
   await expect(card(page).locator('.edit-note.failed')).toHaveText(`The map server stopped. Run ${NAME} open again to save.`);
   await expect(card(page).locator('.edit-field')).toHaveValue('Pays.');
   await expect(card(page).locator('.edit-save')).toBeEnabled();
-  hold.close();
 });
 
 test('a page in a file shows the texts and has no Edit', async ({ page }) => {
