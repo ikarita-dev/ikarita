@@ -1,0 +1,198 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Marks and words of the map: the reference of {{NAME}}</title>
+<meta name="description" content="Each box, line, mark and word of the map and of its cards, with what it means.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>Marks and words of the map</h1>
+<p class="g-lede">What each box, line, mark and word means. <code>Legend</code>, at the bottom of the map, says the same for the view that is open.</p>
+<section aria-labelledby="boxes">
+<h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
+<p>The first picture shows the top of the repository. When the repository has only one app, the page opens this app. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript, JavaScript, Ruby, PHP and Python apps, the databases, buckets and queues of Cloudflare that the code uses, the outside services, databases and jobs, and the folders of content that the code reads.</p>
+<p>A folder of the repository that holds two or more apps is one box on the first picture, for example <code>crates/</code>. It lists the names of its parts and has the button <code>6 inside ›</code>. Open it to see its parts and the lines between them.</p>
+<ul class="g-list">
+<li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript, Ruby, PHP or Python, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
+<li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. {{NAME}} never writes a description itself: with none, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
+<li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Only the first picture of an app that <a href="/guide/languages-and-frameworks#request">follows a request</a> goes from the left to the right.</li>
+</ul>
+<p><code>Legend</code>, at the bottom, explains each sign of the view.</p>
+</section>
+<section aria-labelledby="deeper">
+<h2 id="deeper"><a href="#deeper">Go deeper, and back</a></h2>
+<ul class="g-list">
+<li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it. These words are green on the dark ground.</li>
+<li>When a part has only one folder inside, the click goes through it, to the first folder with more to see.</li>
+<li>The boxes at the top of each picture show where you are, for example <code>bike-workshop</code>, <code>app/</code> and <code>repairs/</code>, and the path in the bar shows the same. Click one of them to go back to that picture. Click the name of the repository to go back to the top. The head of the frame names the picture and counts its parts, for example <code>db/ · 6 inside</code>.</li>
+<li>Press Escape to go back to the box that you opened.</li>
+<li>Each folder at the top of an app has a box in its first picture. A small quiet box is a folder with no part on the map, for example <code>tests/</code>, or a folder that has its parts deeper. It says why, or how much is inside. Click it to see its files.</li>
+<li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> hides the list.</li>
+<li>Click a file of the list to <a href="#file">read it</a>.</li>
+<li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete picture again.</li>
+</ul>
+</section>
+<section aria-labelledby="card">
+<h2 id="card"><a href="#card">Read what a part does</a></h2>
+<p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, and where its code is.</p>
+<figure class="shot g-shot g-card"><img src="/site/img/next-card.webp" width="380" height="624" loading="lazy" alt="The card of the folder lib/ of a bike workshop: what it does, who wrote it, and the parts that it uses and that use it."></figure>
+<ul class="g-list">
+<li><strong>What it does</strong>: the description from the description file, with who wrote it, when and for which commit, and the doc comment in the code when there is one. When you run <code>{{NAME}} open</code> in a terminal, the card also has <code>Edit</code> or <code>Add a description</code>: see <a href="/guide/agents-and-json#describe">how to write a description</a>.</li>
+<li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
+<li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript, JavaScript or Python, a <code>require</code> in Ruby, a class name in PHP, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby, or a model that Django names in a string.</li>
+</ul>
+</section>
+<section aria-labelledby="file">
+<h2 id="file"><a href="#file">Read a file in the map</a></h2>
+<p>Run <code>{{NAME}} open</code> in a terminal, then click a file in the list. Its text opens over the picture. The list stays, so you can click the next file.</p>
+<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/read.webp" width="1100" height="640" loading="lazy" alt="The file README.md of a CakePHP app, open as a formatted document beside the list Parts."></figure>
+<ul class="g-list">
+<li>A Markdown file shows as a document. Each other text file shows with line numbers. A link to another file of the repository opens that file.</li>
+<li>A file that is a part of the map shows its card first. Click <code>Read the file</code> on the card.</li>
+<li>Press Escape or click <code>Close</code> to go back to the map. The Back button of the browser goes to the file before.</li>
+<li>A shared map and the page of <code>{{NAME}} open --out</code> never hold the text of a file. There a click on a file opens nothing.</li>
+<li>A file that usually holds a password or a key does not show, for example <code>.env</code> or <code>*.pem</code>. {{NAME}} knows it only by its name.</li>
+<li>Not yet: images, a file of more than 1 MB, and the colours of the code.</li>
+</ul>
+</section>
+<section aria-labelledby="impact">
+<h2 id="impact"><a href="#impact">See what uses what</a></h2>
+<p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. In a folder with many parts, only the lines of the selected part show. A strong mark is a direct relation, a light mark an indirect one. Point at a part with a light mark to see its way to the part that you selected.</p>
+<h3 id="to-check">Addresses to check</h3>
+<p>For an app that <a href="/guide/languages-and-frameworks#request">follows a request</a>, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
+<figure class="shot g-shot g-card"><img src="/site/img/addresses.webp" width="380" height="373" loading="lazy" alt="The card of the folder templates/element: Addresses to check, 5 of 9 routes. Each address has the controller that answers it and the page that it shows."></figure>
+<ul class="g-list">
+<li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page. In a CakePHP, a Laravel or an Axum app, click an address to <a href="#follow">follow it</a>.</li>
+<li>In a Next.js app the folder is the address, so a row has only the address. When each address in a folder uses the file, the folder is one row: click it to see them.</li>
+<li><code>+12 approximate</code>: a closed row at the end. These addresses can use the file, but the code does not say it for sure. The numbers do not count them.</li>
+<li>“7 of 59 routes” counts each address one time. The list has one row for each method of an address, for example one for <code>GET</code> and one for <code>POST</code>, so it can have more rows than the number says.</li>
+<li>One to three short sentences at the end say what the list can miss, for example an event, a queue or a job.</li>
+<li>The pages in <code>docs/{{NAME}}/</code> have the same section, so an agent can read it before a change.</li>
+<li>In a Rust or a Go app the card says that a route <em>can</em> use the file: its code can reach it, and a request does not always do it. The card does not name the page. In a Go app a click on an address selects its code.</li>
+<li>Not yet for another framework.</li>
+</ul>
+</section>
+<section aria-labelledby="follow">
+<h2 id="follow"><a href="#follow">Follow one address</a></h2>
+<p>In a CakePHP, a Laravel or a Next.js app, and in a Rust app with Axum, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The addresses on the card of the app and of a controller do the same. The boxes that are not on the way become quiet.</p>
+<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/follow.webp" width="1440" height="820" loading="lazy" alt="The address /repairs/{id}/close of a small CakePHP app. The picture shows its way from routes.php to RepairsController::close, to the tables that it reads and writes in MySQL, and to the page. The card at the right says the same way in steps."></figure>
+<ul class="g-list">
+<li>The number on a box is the number of the step in the card. Each step has the file and the line in the code. When you run <code>{{NAME}} open</code> in a terminal, a click opens the file at this line.</li>
+<li><code>can read</code> and <code>can write</code>: the code of this address can reach the table. A request does not always do it. <code>Perhaps</code> says that the code does not prove it.</li>
+<li>When a query has a table that {{NAME}} cannot name, a step says it with the number of these queries.</li>
+<li><code>What the map does not follow</code> is always there: the code before the address (sign-in, permissions, middleware), events and jobs, and code that the app chooses only when it runs.</li>
+<li>Press Escape or click <code>Close</code> to go back to the complete picture. <code>Share position</code> gives a link that opens at the address.</li>
+<li>In a Rust app, {{NAME}} reads the tables in the text of SQL (sqlx, rusqlite, tokio-postgres). When the app uses Diesel, SeaORM or a similar library, the card names the library and says that tables can be missing.</li>
+<li>In a Next.js app, click the box of the folder with the pages, for example <code>app/</code>: its card lists the addresses. Each server action and each API route that the page asks is a step of its own. With NextAuth or Better Auth, a step says <code>Perhaps</code> for what the library runs: the e-mail that it sends and its tables. {{NAME}} names the tables of Prisma and Drizzle.</li>
+<li>A line in the picture is dashed when each step that uses it says <code>Perhaps</code>.</li>
+<li>The last line of the way, <code>It also uses packages</code>, names packages that the way does not follow and that get a key, an address or a value of the environment, for example for logs or a cache. Look in the code for what they do.</li>
+<li>Not yet for Rails, Go or another framework: there a click on an address selects its code.</li>
+</ul>
+</section>
+<section aria-labelledby="last-look">
+<h2 id="last-look"><a href="#last-look">Since your last look</a></h2>
+<p>Open the map at the change view:</p>
+<div class="command"><code>{{NAME}} open 'view=change'</code><button type="button" class="copy" data-copy="{{NAME}} open &#x27;view=change&#x27;" hidden>Copy</button></div>
+<p>The map of now has your changes that are not committed too. It is compared with the commit of your last look: the last time that you opened the map at an older commit of this branch. With no earlier look, it is compared with the commit before the last one.</p>
+</section>
+<section aria-labelledby="since">
+<h2 id="since"><a href="#since">Since a commit</a></h2>
+<p>Give a branch, a tag or a commit to <code>--since</code>:</p>
+<div class="command"><code>{{NAME}} open 'view=change' <span class="nw">--since</span> main</code><button type="button" class="copy" data-copy="{{NAME}} open &#x27;view=change&#x27; --since main" hidden>Copy</button></div>
+<p class="g-see"><code>{{NAME}} open --since HEAD</code> shows only the changes that are not committed.</p>
+</section>
+<section aria-labelledby="marks">
+<h2 id="marks"><a href="#marks">Read the marks</a></h2>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="537" loading="lazy" alt="A part of the change view of a bike workshop, after a commit that adds the payments: the folders app/ and lib/ changed inside, and the pages that use lib/ may be affected."></figure>
+<p>The line at the top of the page counts the marks and names the commit that the map is compared with.</p>
+<ul class="g-list">
+<li><span class="g-key g-key-new"></span><strong>new</strong>: the part was not there.</li>
+<li><span class="g-key g-key-changed"></span><strong>changed</strong>: its code changed. <strong>changed inside</strong>: a part inside it changed. A folder box, for example <code>crates/</code>, gets this mark when a part in the folder has a mark.</li>
+<li><span class="g-key g-key-removed"></span><strong>removed</strong>: the part is gone. The map still shows it, with a dashed border.</li>
+<li><span class="g-key g-key-affected"></span><strong>may be affected</strong>: it did not change, but it uses a part that changed, or it is a data store that a changed part uses. Check it. A change of the code that only reads or serves a folder does not mark the folder.</li>
+<li><strong>description not updated</strong>: the code of the part changed, and its description did not. Read whether the text is still true.</li>
+</ul>
+<p>A <a href="#folders">content folder or a static folder</a> is changed when a file in it changed. Its card lists the changed files: the first 5, then for example <code>+2 more</code>. The parts that read the folder may be affected.</p>
+<p>For a CakePHP, a Laravel, a Rails, a Next.js, a Rust or a Go app, the card of a changed file also lists the <a href="#to-check">addresses to check</a>.</p>
+<p>A line can be new or removed too. Open a part that changed to see which part inside it changed.</p>
+</section>
+<section aria-labelledby="why">
+<h2 id="why"><a href="#why">Where and why</a></h2>
+<p>When you run <code>{{NAME}} open</code> in a terminal, the change view also lists the changes: one row for each commit since the compared commit, the newest first. Each row has the reason and the places that it changed. The work that is not committed yet is the first row.</p>
+<figure class="shot pan g-shot" data-pan-start="1"><img src="/site/img/why.webp" width="1440" height="820" loading="lazy" alt="The change view of a bike workshop in Next.js. At the right, the list of five changes, each with its reason and its places, for example: pay an invoice online, customers had to come back to the shop only to pay. The first row is the work that is not committed yet."></figure>
+<ul class="g-list">
+<li>Click a change. The picture marks only its places. The card has the reason, the addresses to check and the files.</li>
+<li>For a CakePHP, a Laravel, a Next.js, an Axum or a Go app, the picture also shows the way of a request to these places. <strong>no line here</strong>: the map has no way to this place.</li>
+<li>The buttons <code>Newer</code> and <code>Older</code> go through the changes. <code>All changes</code>, or Escape, goes back to the list.</li>
+</ul>
+<p>The words come from the commit messages: {{NAME}} writes none of them. When a message has no reason, the card says <code>The commit gives no reason.</code> The <a href="/guide/agents-and-json#skill">rules for your agent</a> ask it to write the reason in each commit.</p>
+<p>The messages never leave your computer. A shared map and the page of <code>{{NAME}} open --out</code> have no message, and show the change view without this list.</p>
+<h3>Different now</h3>
+<p>For a CakePHP, a Laravel or an Axum app, the card also says what each address does now that it did not do before, for example <strong>+ It can now write loans.</strong> The sign <strong>+</strong> is new, and <strong>−</strong> is no longer there. <strong>Changed, same way</strong> lists the addresses whose code changed, but that use the same tables, services and pages: a rule in this code can be different.</p>
+<h3>What a table is</h3>
+<p>Click the name of a table. For a CakePHP, a Laravel or an Axum app, its card shows the comment of its author first, then the file and the line that make it, and the addresses that write it and read it.</p>
+<p>For an Axum app whose code has SQL, the card also has:</p>
+<ul class="g-list">
+<li>the tables that a foreign key joins with it, for example <code>Points to releases</code>. Click a name to see that table.</li>
+<li>its columns with their types, as the migrations make them.</li>
+<li>the button <code>Copy query</code>. It copies a <code>SELECT</code> with these columns, for your own database program. {{NAME}} never connects to a database.</li>
+</ul>
+<p>When the map cannot read a migration for sure, the card says that the list can be incomplete. All of this stays on your computer too.</p>
+</section>
+<section aria-labelledby="services">
+<h2 id="services"><a href="#services">Outside services, databases and jobs</a></h2>
+<p>The map shows the outside services, the databases and the jobs that your code proves. It shows them on the first picture, in the frame.</p>
+<ul class="g-list">
+<li>An outside service, for example <code>Stripe</code>, has its own box when a package of the catalog of {{NAME}} names it: a dependency, an import, a crate or a gem. A package that is not in the catalog never makes a service.</li>
+<li>A database, for example <code>PostgreSQL</code>, has one box for each engine that a package of the catalog names. The data and the outside services are in the last rows of the frame.</li>
+<li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, a schedule of Solid Queue, sidekiq-cron, sidekiq-scheduler, whenever, Laravel, Symfony, Celery beat, APScheduler or Airflow, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
+<li>The card of each of these parts gives its facts, for example the package, the names of the variables that the code reads, or the schedule. The map reads the names of variables, never their values.</li>
+<li>The card also has the section <strong>Not known from the code</strong>. It lists what the code cannot prove, for example whether a key is set in production, or what the app does when the service fails.</li>
+<li>The card of a service, a web address and a database starts with <strong>Used for</strong>: each part of your code that uses it, with the description of that part and how it reaches it. The parts are grouped by their folder. The parts with no description show as one line.</li>
+</ul>
+<figure class="shot g-shot g-card"><img src="/site/img/service.webp" width="380" height="399" loading="lazy" alt="The card of the service Stripe: Used for lists the module billing and the files main.ts and pay.ts, each with its description and the package that it uses."></figure>
+<p>To add a package to the catalog, change the two text files in <a href="https://github.com/{{NAME}}-dev/{{NAME}}/tree/main/crates/model/catalog"><code>crates/model/catalog/</code></a>:</p>
+<ol class="g-list">
+<li>Find the exact name of the package on its registry.</li>
+<li>Add one line to <code>packages.txt</code>, in its place in the order. When the service is new, add one line to <code>targets.txt</code>.</li>
+<li>Run <code>cargo xtask ci</code>. The test of the catalog says what is wrong.</li>
+<li>In the pull request, give the address of the package and one sentence: what the package talks to.</li>
+</ol>
+</section>
+<section aria-labelledby="addresses">
+<h2 id="addresses"><a href="#addresses">Addresses and pages</a></h2>
+<ul class="g-list">
+<li>An address in the code, for example <code class="g-long">"https://api.stripe.com/v1/charges"</code>, gives a line to its service when its host is in the catalog of {{NAME}}. Then a package and an address of one service give one box.</li>
+<li>Another host gives a <strong>web address</strong> box, for example <code>nasa.gov</code>, only when the same file sends a request to the address. A link that a person opens gives no box. The card of a web address shows its hosts, never a variable.</li>
+<li>The map reads the host, never the path or the query. A host that is made at run time, for example from a variable, is not on the map. The first page of the map names the file.</li>
+<li>For Next.js, Astro, SvelteKit and Nuxt, the card of a website lists its pages and its routes, with the route path, for example <code>/blog/[slug]</code> or <code>POST /api/orders</code>. A long list shows the first 30 items, and <code>and N more</code> opens the rest.</li>
+<li>When a file of a website calls a path of its own site, for example <code>fetch('/api/orders')</code>, a dashed line goes to the part that serves that path.</li>
+</ul>
+</section>
+<section aria-labelledby="folders">
+<h2 id="folders"><a href="#folders">Content and static folders</a></h2>
+<p>An app is more than its code. The map also shows two kinds of folder: content folders and static folders, for TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust. Each folder is one box, never one box for each file.</p>
+<ul class="g-list">
+<li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code class="g-long">path.join(process.cwd(), "content")</code>, <code>Rails.root.join("content")</code>, <code>base_path('content')</code>, <code class="g-long">Path(__file__).parent / "prompts"</code>, <code>os.ReadFile("content/faq.md")</code> or <code class="g-long">include_str!("../data/terms.json")</code>.</li>
+<li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte, Rails, Laravel and Symfony, <code>static/</code> of SvelteKit, <code>webroot/</code> of CakePHP, <code>STATICFILES_DIRS</code> and the <code>static/</code> folders of Django, the folder that Flask or FastAPI serves, and the assets folder of a Cloudflare Worker. For Go and Rust it is the folder that the code serves or embeds, for example <code>http.Dir("static")</code>, <code>//go:embed</code>, <code>ServeDir::new("assets")</code> or rust-embed.</li>
+<li>The box counts the files, for example <code>files 92 .mdx, 15 .md</code>. The card also gives the folders inside, and <strong>served at</strong> for a static folder.</li>
+<li><strong>shown at</strong>, on the card of a content folder, lists the pages and the routes that show the content, for example <code>/learn/[slug]</code> or <code>GET /api/search</code>. It is approximate: it follows the lines of the map from the file that reads the folder. It lists at most 5.</li>
+<li>These folders need no description, and the map never asks for one.</li>
+</ul>
+<p>Not covered yet: the static folders of a Go library other than net/http, Gin, Echo and Fiber, and of a Rust library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir. A path of Go or Rust code that fits two places of the repository gives no box: the map names the call. A folder that only a test or a script reads is no content folder.</p>
+</section>
+<section aria-labelledby="pages">
+<h2 id="pages"><a href="#pages">Read it without the browser</a></h2>
+<p><code>docs/{{NAME}}/README.md</code> is the same map as pages with pictures, in the repository. GitHub shows them. Each part has a page with its description, its files, what it uses and what uses it.</p>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

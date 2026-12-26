@@ -1,0 +1,49 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>The architecture now: the guide of {{NAME}}</title>
+<meta name="description" content="Read the map of an app: the path of a request, the folders, the data and the outside services, and the way of one address.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>The architecture now</h1>
+<p class="g-lede">What does your app have, and how does a request go through it?</p>
+<section aria-labelledby="read">
+<h2 id="read"><a href="#read">Read the first picture</a></h2>
+<p>Ask your agent:</p>
+<div class="command ask"><code>Open the {{NAME}} map of this repository.</code><button type="button" class="copy" data-copy="Open the {{NAME}} map of this repository." hidden>Copy</button></div>
+<p>Or in your terminal:</p>
+<div class="command"><code>{{NAME}} open</code><button type="button" class="copy" data-copy="{{NAME}} open" hidden>Copy</button></div>
+<figure class="shot pan g-shot g-pic g-pic-far"><a href="/site/img/app-map-full.webp" title="Open the complete window"><img src="/site/img/app-map.webp" width="760" height="660" loading="lazy" alt="A part of the map of laravel.io. A request goes to routes/, which has 59 URLs and runs the controllers in app/Http/. The controllers ask the models, which have 7 tables."></a></figure>
+<p>This is a part of <a href="https://github.com/laravelio/laravel.io">laravel.io</a>, a forum in Laravel. Read it from the left to the right:</p>
+<ul class="g-list">
+<li>A <strong>request</strong> goes to <code>routes/</code>. The app has 59 addresses (URLs).</li>
+<li>A route runs a controller in <code>app/Http/</code>.</li>
+<li>The controllers ask the models, which have 7 tables.</li>
+<li>Below, outside this picture: a cylinder holds data, and a slanted box is a service outside your app.</li>
+</ul>
+<p>The boxes are your own folders. A line says that one part uses another. Click <code>15 inside ›</code> to see the parts inside a box, and press Escape to go back. <code>Legend</code> explains each sign.</p>
+</section>
+<section aria-labelledby="follow">
+<h2 id="follow"><a href="#follow">Follow one address</a></h2>
+<p>Click <code>59 URLs ›</code> on the box of the routes. Then click an address, or paste a URL. This is a page of the forum:</p>
+<figure class="shot pan g-shot g-pic" data-pan-start="1"><a href="/site/img/app-way-full.webp" title="Open the complete window"><img src="/site/img/app-way.webp" width="760" height="690" loading="lazy" alt="The way of GET /forum/{thread} in laravel.io, in four steps: web.php sends it to the code, ThreadsController::show answers it, it can read threads and users, and it can show forum/threads/show.blade.php."></a></figure>
+<p>Each number is a step, with its file and its line. Click a line to read the code. “It can read” means that the code can reach the table. A request does not always do it.</p>
+<p>The end of the card says what the map does not follow, for example sign-in and jobs.</p>
+<p>In a Next.js app, click the folder of the pages, for example <code>app/</code>: its card lists the addresses. Rails and Go do not have this way yet: see <a href="/guide/languages-and-frameworks">what each framework has</a>.</p>
+</section>
+<section aria-labelledby="missing">
+<h2 id="missing"><a href="#missing">What the picture does not show</a></h2>
+<p>Two parts with no line between them can still be related, for example through an address that the code makes when it runs. <a href="/guide/limits">All limits</a>. <a href="/guide/marks-and-words">All marks and words</a>.</p>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

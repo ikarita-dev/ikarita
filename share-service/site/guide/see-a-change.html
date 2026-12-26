@@ -2,8 +2,8 @@
 {{LICENCE}}
 <html lang="en">
 <head>
-<title>See a change: the guide of {{NAME}}</title>
-<meta name="description" content="The change view of {{NAME}}: what is new, changed or removed since your last look or since a commit, and what the change may affect.">
+<title>What changed: the guide of {{NAME}}</title>
+<meta name="description" content="See the changes of an app on its map, with the reason of each commit, before a review or after an agent worked.">
 {{HEAD}}
 </head>
 <body>
@@ -11,64 +11,43 @@
 <div class="in g-layout">
 {{GUIDE_MENU}}
 <main id="main" class="g-text">
-<h1>See a change</h1>
-<p class="g-lede">The change view compares the code of now with an older commit, and marks each part that changed.</p>
-<section aria-labelledby="last-look">
-<h2 id="last-look"><a href="#last-look">Since your last look</a></h2>
-<p>Open the map at the change view:</p>
-<div class="command"><code>{{NAME}} open 'view=change'</code><button type="button" class="copy" data-copy="{{NAME}} open &#x27;view=change&#x27;" hidden>Copy</button></div>
-<p>The map of now has your changes that are not committed too. It is compared with the commit of your last look: the last time that you opened the map at an older commit of this branch. With no earlier look, it is compared with the commit before the last one.</p>
-</section>
+<h1>What changed</h1>
+<p class="g-lede">What did your team or your agent change, and why?</p>
 <section aria-labelledby="since">
-<h2 id="since"><a href="#since">Since a commit</a></h2>
-<p>Give a branch, a tag or a commit to <code>--since</code>:</p>
-<div class="command"><code>{{NAME}} open 'view=change' <span class="nw">--since</span> main</code><button type="button" class="copy" data-copy="{{NAME}} open &#x27;view=change&#x27; --since main" hidden>Copy</button></div>
-<p class="g-see"><code>{{NAME}} open --since HEAD</code> shows only the changes that are not committed.</p>
-</section>
-<section aria-labelledby="marks">
-<h2 id="marks"><a href="#marks">Read the marks</a></h2>
-<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="537" loading="lazy" alt="A part of the change view of a bike workshop, after a commit that adds the payments: the folders app/ and lib/ changed inside, and the pages that use lib/ may be affected."></figure>
-<p>The line at the top of the page counts the marks and names the commit that the map is compared with.</p>
+<h2 id="since"><a href="#since">See the changes</a></h2>
+<p>Ask your agent:</p>
+<div class="command ask"><code>What did the last 20 commits change, and which URLs must I check? Show me the map.</code><button type="button" class="copy" data-copy="What did the last 20 commits change, and which URLs must I check? Show me the map." hidden>Copy</button></div>
+<p>Or in your terminal:</p>
+<div class="command"><code>{{NAME}} open view=change <span class="nw">--since HEAD~20</span></code><button type="button" class="copy" data-copy="{{NAME}} open view=change --since HEAD~20" hidden>Copy</button></div>
+<figure class="shot pan g-shot g-pic" data-pan-start="1"><a href="/site/img/app-changes-full.webp" title="Open the complete window"><img src="/site/img/app-changes.webp" width="760" height="690" loading="lazy" alt="The last 20 commits of laravel.io. The changed boxes are orange. The list at the right has each commit with its reason and its place, the newest first."></a></figure>
+<p>The list of the commits is only in the map that you open in the terminal.</p>
+<p>The colours say what happened to each part since that commit:</p>
 <ul class="g-list">
-<li><span class="g-key g-key-new"></span><strong>new</strong>: the part was not there.</li>
-<li><span class="g-key g-key-changed"></span><strong>changed</strong>: its code changed. <strong>changed inside</strong>: a part inside it changed. A folder box, for example <code>crates/</code>, gets this mark when a part in the folder has a mark.</li>
-<li><span class="g-key g-key-removed"></span><strong>removed</strong>: the part is gone. The map still shows it, with a dashed border.</li>
-<li><span class="g-key g-key-affected"></span><strong>may be affected</strong>: it did not change, but it uses a part that changed, or it is a data store that a changed part uses. Check it. A change of the code that only reads or serves a folder does not mark the folder.</li>
-<li><strong>description not updated</strong>: the code of the part changed, and its description did not. Read whether the text is still true.</li>
+<li><span class="g-key g-key-new"></span><strong>new</strong>: it was not there.</li>
+<li><span class="g-key g-key-changed"></span><strong>changed</strong>, or changed inside.</li>
+<li><span class="g-key g-key-removed"></span><strong>removed</strong>: it is gone.</li>
+<li><span class="g-key g-key-affected"></span><strong>may be affected</strong>: it did not change, but it uses a part that changed. Check it.</li>
 </ul>
-<p>A <a href="/guide/read-the-map#folders">content folder or a static folder</a> is changed when a file in it changed. Its card lists the changed files: the first 5, then for example <code>+2 more</code>. The parts that read the folder may be affected.</p>
-<p>For a CakePHP, a Laravel, a Rails, a Next.js, a Rust or a Go app, the card of a changed file also lists the <a href="/guide/read-the-map#to-check">addresses to check</a>.</p>
-<p>A line can be new or removed too. Open a part that changed to see which part inside it changed.</p>
 </section>
 <section aria-labelledby="why">
-<h2 id="why"><a href="#why">Where and why</a></h2>
-<p>When you run <code>{{NAME}} open</code> in a terminal, the change view also lists the changes: one row for each commit since the compared commit, the newest first. Each row has the reason and the places that it changed. The work that is not committed yet is the first row.</p>
-<figure class="shot pan g-shot" data-pan-start="1"><img src="/site/img/why.webp" width="1440" height="820" loading="lazy" alt="The change view of a bike workshop in Next.js. At the right, the list of five changes, each with its reason and its places, for example: pay an invoice online, customers had to come back to the shop only to pay. The first row is the work that is not committed yet."></figure>
+<h2 id="why"><a href="#why">Read one change</a></h2>
+<p>The list has one row for each commit. Select one. The picture marks only its places, and the card has:</p>
 <ul class="g-list">
-<li>Click a change. The picture marks only its places. The card has the reason, the addresses to check and the files.</li>
-<li>For a CakePHP, a Laravel, a Next.js, an Axum or a Go app, the picture also shows the way of a request to these places. <strong>no line here</strong>: the map has no way to this place.</li>
-<li>The buttons <code>Newer</code> and <code>Older</code> go through the changes. <code>All changes</code>, or Escape, goes back to the list.</li>
+<li><strong>Why</strong>: the reason from the commit message. {{NAME}} writes none of these words. When a commit has no reason, the card says so.</li>
+<li><strong>Addresses to check</strong>: the addresses of your app that use the changed files.</li>
+<li><strong>Where</strong>: the changed files.</li>
 </ul>
-<p>The words come from the commit messages: {{NAME}} writes none of them. When a message has no reason, the card says <code>The commit gives no reason.</code> The <a href="/guide/use-it-with-your-agent#skill">rules for your agent</a> ask it to write the reason in each commit.</p>
-<p>The messages never leave your computer. A shared map and the page of <code>{{NAME}} open --out</code> have no message, and show the change view without this list.</p>
-<h3>Different now</h3>
-<p>For a CakePHP, a Laravel or an Axum app, the card also says what each address does now that it did not do before, for example <strong>+ It can now write loans.</strong> The sign <strong>+</strong> is new, and <strong>−</strong> is no longer there. <strong>Changed, same way</strong> lists the addresses whose code changed, but that use the same tables, services and pages: a rule in this code can be different.</p>
-<h3>What a table is</h3>
-<p>Click the name of a table. For a CakePHP, a Laravel or an Axum app, its card shows the comment of its author first, then the file and the line that make it, and the addresses that write it and read it.</p>
-<p>For an Axum app whose code has SQL, the card also has:</p>
-<ul class="g-list">
-<li>the tables that a foreign key joins with it, for example <code>Points to releases</code>. Click a name to see that table.</li>
-<li>its columns with their types, as the migrations make them.</li>
-<li>the button <code>Copy query</code>. It copies a <code>SELECT</code> with these columns, for your own database program. {{NAME}} never connects to a database.</li>
-</ul>
-<p>When the map cannot read a migration for sure, the card says that the list can be incomplete. All of this stays on your computer too.</p>
+<p><code>Newer</code> and <code>Older</code> go through the changes. For CakePHP, Laravel and Axum, the card also says what an address does now that it did not do before.</p>
 </section>
 <section aria-labelledby="review">
-<h2 id="review"><a href="#review">Use it in a review</a></h2>
-<p>Go to the branch of the pull request, and compare it with the branch that will get it:</p>
-<div class="command"><code>{{NAME}} open 'view=change' <span class="nw">--since</span> origin/main</code><button type="button" class="copy" data-copy="{{NAME}} open &#x27;view=change&#x27; --since origin/main" hidden>Copy</button></div>
-<p>When that branch has newer commits, merge them into yours first. Else they also show as changes.</p>
-<p>Start with the marks, then read the diff of the parts that matter. The pages in <code>docs/{{NAME}}/</code> change with the code, so the diff of the pull request also shows each new relation.</p>
+<h2 id="review"><a href="#review">Before you review a pull request</a></h2>
+<p>Go to its branch. Ask your agent:</p>
+<div class="command ask"><code>Compare this branch with origin/main. What changed, and which URLs must I check? Show me the map.</code><button type="button" class="copy" data-copy="Compare this branch with origin/main. What changed, and which URLs must I check? Show me the map." hidden>Copy</button></div>
+<p>Or in your terminal:</p>
+<div class="command"><code>{{NAME}} open view=change <span class="nw">--since origin/main</span></code><button type="button" class="copy" data-copy="{{NAME}} open view=change --since origin/main" hidden>Copy</button></div>
+<p>When that branch has newer commits, merge them into yours first. If you do not, they also show as changes.</p>
+<p>Look at the marks first. Then read the diff of the parts that matter. The pages in <code>docs/{{NAME}}/</code> change with the code, so the diff also shows each new relation.</p>
+<p id="last-look">With no <code>--since</code>, {{NAME}} compares with your last look at the map. <span id="marks"></span><a href="/guide/marks-and-words#marks">All marks of a change</a></p>
 </section>
 {{GUIDE_NEXT}}
 </main>

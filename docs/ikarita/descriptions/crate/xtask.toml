@@ -1,0 +1,8 @@
+# The descriptions of the parts of xtask. Write them with: ikarita describe
+
+["module:xtask::site::guide"]
+text = "Keeps the order of the pages of the guide and of the reference, and makes their menu and the link to the next page."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T00:14:57+09:00
+commit = "e6f0ee3037341eff5ebcc18a32ecc59040fc23ba"
+code = "sha256:ee0a79d3f75739c7"

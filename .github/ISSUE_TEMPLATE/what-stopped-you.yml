@@ -1,0 +1,43 @@
+name: What stopped you?
+description: Something did not work, was not clear, or was wrong on your map.
+title: "Stopped: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Short answers are enough.
+        This issue is public: put no private code, no secret and no complete link of a shared map here.
+        For a vulnerability, follow [SECURITY.md](https://github.com/ikarita-dev/ikarita/blob/main/SECURITY.md).
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you stop?
+      options:
+        - Install
+        - Open the map
+        - Read the picture
+        - Understand a change
+        - Addresses (URLs) to check
+        - Share a map
+        - Use it with an agent
+        - Another place
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you want to know or do, and what did you see?
+      description: Copy the command and its output when there is one.
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: The language and the framework of your app
+      placeholder: For example PHP with Laravel 11
+  - type: input
+    id: version
+    attributes:
+      label: The version of ikarita and your system
+      description: "`ikarita --version` prints the version."
+      placeholder: For example 0.1.0-alpha.41 on macOS, arm64

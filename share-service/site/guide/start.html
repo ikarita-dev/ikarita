@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Start: the guide of {{NAME}}</title>
-<meta name="description" content="Install {{NAME}} and open the map, with your coding agent or in your terminal: install, make the first map, commit it and open it.">
+<meta name="description" content="Install {{NAME}} with your agent or in your terminal, open the map of your app, and understand one change in five minutes.">
 {{HEAD}}
 </head>
 <body>
@@ -12,115 +12,66 @@
 {{GUIDE_MENU}}
 <main id="main" class="g-text">
 <h1>Start</h1>
-<p class="g-lede">There are two ways to install {{NAME}} and open the map of a repository: with your coding agent, or in your terminal. It takes a few minutes.</p>
+<p class="g-lede">{{NAME}} draws a map of your app from its code, and shows for each change which addresses (URLs) you must check.</p>
 <p class="no-llm"><strong>{{NAME}} itself uses no LLM.</strong> It reads your code and draws the map.</p>
-<section aria-labelledby="agent">
-<h2 id="agent"><a href="#agent">With your agent</a></h2>
+<section aria-labelledby="install">
+<h2 id="install"><a href="#install">Install</a></h2>
+<div class="tabs ways" role="tablist" aria-label="How to install">
+<button type="button" role="tab" id="tab-agent" aria-controls="agent" aria-selected="true">With your agent</button>
+<button type="button" role="tab" id="tab-terminal" aria-controls="terminal" aria-selected="false" tabindex="-1">In your terminal</button>
+</div>
+<div class="way" id="agent" role="tabpanel" aria-labelledby="tab-agent">
+<h3>With your agent</h3>
 <p>Open Claude Code, Codex or another coding agent in your repository, and paste this line:</p>
 {{PROMPT}}
-<p>Here is what happens next:</p>
-<ol class="g-steps">
-<li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code>, and if {{NAME}} and its skill are there already. It looks at the languages of the repository.</li>
-<li><strong>It shows a list and stops.</strong> Nothing is installed or changed until you say yes. You can also tell it what to leave out.</li>
-<li><strong>It installs after your yes.</strong> It uses the official install script, checks the version, and adds the <code>PATH</code> line when it was in the list.</li>
-<li><strong>It opens the map.</strong> It says in a few sentences which apps, services and databases are on it.</li>
-<li><strong>It offers two things.</strong> A link for a colleague, which stops after 7 days, and the map in your repository. It does each one only after a yes.</li>
-<li><strong>It reports.</strong> What it installed and changed, and what it did not do.</li>
-</ol>
-<h3 id="agent-list">The list looks like this</h3>
-<pre class="g-out"><code>ALREADY HERE
-  git 2.50.1
-
-I INSTALL WHEN YOU SAY YES
-  {{NAME}} {{VERSION}}, in ~/.local/bin
-  its skill for agents, in ~/.claude/skills
-  and ~/.agents/skills
-
-I CHANGE
-  ~/.zshrc: one line, to add it to your PATH
-
-THEN I OPEN THE MAP
-  of bike-workshop (TypeScript),
-  in your browser
-
-I DO NOT
-  use sudo or ask for a password
-  change a file or make a commit
-  send the map, unless you ask for a link
-
-Say yes to start, or say what to leave out.</code></pre>
-<h3>You can read what you are pasting</h3>
-<p>The line points to a text file, <a href="/setup.md">setup.md</a>. It has all the instructions for your agent, and it uses one script, <a href="/install.sh">install.sh</a>. The rules that matter most:</p>
-<ul class="g-list">
-<li>No <code>sudo</code>, and no question about a password.</li>
-<li>Only the official script. It checks the <span class="nw">SHA-256</span> of the download.</li>
-<li>The <code>PATH</code> line is the only setting that it changes, and only when you approved it.</li>
-<li>No change and no commit in your repository, unless you ask for it.</li>
-<li>No link unless you say yes, because a link sends a locked map to {{NAME}}.dev.</li>
-<li>It reports a step that fails, and does not go around it.</li>
-</ul>
-</section>
-<section aria-labelledby="by-hand">
-<h2 id="by-hand"><a href="#by-hand">In your terminal</a></h2>
-<p>Install {{NAME}}, make the first map, commit it, and open it.</p>
-<section class="g-part" aria-labelledby="install">
-<h3 id="install"><a href="#install">Install</a></h3>
-<p>{{NAME}} needs git 2.31 or later. To read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. Rust, TypeScript, JavaScript, Ruby, PHP and Python need nothing more: no <code>cargo</code>, no toolchain and no Node.js.</p>
-<h4>macOS and Linux</h4>
+<p class="agent-promise">Nothing is installed or changed until you say yes.</p>
+<div id="agent-list">
+{{AGENT_STEPS}}
+</div>
+</div>
+<div class="way" id="terminal" role="tabpanel" aria-labelledby="tab-terminal">
+<h3 id="by-hand">In your terminal</h3>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://{{NAME}}.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://{{NAME}}.dev/install.sh | sh" hidden>Copy</button></div>
-<p>The <a href="/install.sh">install script</a> downloads <span class="nw">{{NAME}} {{VERSION}}</span> from GitHub, checks its SHA-256, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
+<pre class="g-out"><code>Installed {{NAME}} {{VERSION}} in ~/.local/bin
+Installed the {{NAME}} skill for your coding agents:
+  ~/.claude/skills/{{NAME}}/   (Claude Code)
+  ~/.agents/skills/{{NAME}}/   (Codex and other agents)</code></pre>
 {{PLATFORMS}}
-<p class="g-see">You see: <code>Installed {{NAME}} {{VERSION}}</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>{{NAME}} --version</code> prints <code>{{NAME}} {{VERSION}}</code>.</p>
-<p><code>{{NAME_UPPER}}_VERSION=&lt;version&gt;</code> installs another version, <code>{{NAME_UPPER}}_INSTALL_DIR=&lt;folder&gt;</code> another folder, and <code>{{NAME_UPPER}}_NO_SKILL=1</code> no skill. Put the variable before <code>sh</code>, for example <code>| {{NAME_UPPER}}_NO_SKILL=1 sh</code>.</p>
-<h4>With Rust</h4>
-<p><code>cargo install</code> builds {{NAME}} in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
-<div class="command"><code><span class="nw">cargo install {{NAME}}</span> <span class="nw">--locked</span> <span class="nw">--version {{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo install {{NAME}} --locked --version {{VERSION}}" hidden>Copy</button></div>
-<p>With <a href="https://github.com/cargo-bins/cargo-binstall#installation">cargo-binstall</a>, an extra tool of cargo, there is no build:</p>
-<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">{{NAME}}@{{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo binstall {{NAME}}@{{VERSION}}" hidden>Copy</button></div>
-<h4>Check the download yourself</h4>
-<p>The <a href="https://github.com/{{NAME}}-dev/{{NAME}}/releases/tag/v{{VERSION}}">release v{{VERSION}}</a> has an archive for each system, <code>SHA256SUMS</code>, and a signed record of the build. With the <a href="https://cli.github.com/">GitHub CLI</a>, check that GitHub Actions built an archive from the source of {{NAME}}:</p>
-<div class="command"><code><span class="nw">gh attestation verify</span> <span class="nw">{{NAME}}-{{VERSION}}-&lt;target&gt;.tar.gz</span> <span class="nw">--repo {{NAME}}-dev/{{NAME}}</span></code></div>
-</section>
-<section class="g-part" aria-labelledby="map">
-<h3 id="map"><a href="#map">Make the first map</a></h3>
-<p>Go to the folder of a git repository, and run:</p>
-<div class="command"><code>{{NAME}} map</code><button type="button" class="copy" data-copy="{{NAME}} map" hidden>Copy</button></div>
-<p class="g-see">You see, for the example app, a bike workshop (the list of new pages is shortened):</p>
-<pre class="g-out"><code>{{NAME}}: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.
-{{NAME}}: set the merge driver "{{NAME}}" in the git setting of this clone.
-{{NAME}}: wrote .github/workflows/{{NAME}}.yml; CI checks the map at each push and pull request.
-{{NAME}}: wrote the block of {{NAME}} in AGENTS.md: the rules for agents.
-new       docs/{{NAME}}/.gitattributes
-new       docs/{{NAME}}/README.md
-new       docs/{{NAME}}/data-store/database-postgresql.md
-…
-Wrote the map in docs/{{NAME}}/: 55 new, 0 changed, 0 deleted, 0 unchanged.
-To commit the map, you can run:
-  git add docs/{{NAME}} .github/workflows/{{NAME}}.yml AGENTS.md
-  git commit -m "Add the {{NAME}} map"</code></pre>
-<p>When parts have no description, one more line says how many, and how to write one.</p>
-<p>The first map does five things:</p>
-<ul class="g-list">
-<li><code>docs/{{NAME}}/</code>: one page for each part of the code.</li>
-<li>Four git hooks. They write the map again at each commit and merge.</li>
-<li>The merge driver <code>{{NAME}}</code>. At a merge, the hook makes the map of the merge.</li>
-<li><code>.github/workflows/{{NAME}}.yml</code>: a CI job that runs <code>{{NAME}} check</code>.</li>
-<li>A block of rules for agents in <code>AGENTS.md</code>: read the map before a change, and write the missing descriptions. It makes <code>AGENTS.md</code> when there is none, and changes no line outside its block. <code>{{NAME}} map <span class="nw">--no-agents</span></code> or <code>{{NAME_UPPER}}_NO_AGENTS=1</code> stops it.</li>
-</ul>
-</section>
-<section class="g-part" aria-labelledby="commit">
-<h3 id="commit"><a href="#commit">Commit it</a></h3>
-<p>Commit the map, the CI job and <code>AGENTS.md</code> with the code. Do not edit <code>docs/{{NAME}}/</code> by hand.</p>
-<div class="command"><code>git add docs/{{NAME}} .github/workflows/{{NAME}}.yml AGENTS.md &amp;&amp; git commit -m "Add the {{NAME}} map"</code><button type="button" class="copy" data-copy="git add docs/{{NAME}} .github/workflows/{{NAME}}.yml AGENTS.md &amp;&amp; git commit -m &quot;Add the {{NAME}} map&quot;" hidden>Copy</button></div>
-<p class="g-see">From now on, the hooks keep the map current. You do not run <code>{{NAME}} map</code> before a commit.</p>
-</section>
-<section class="g-part" aria-labelledby="open">
-<h3 id="open"><a href="#open">Open it</a></h3>
-<p>Open the interactive map in the browser. It is one page on your computer. It uses no network until you click <code>Share</code>. The date of a description can come a moment after the rest of its card.</p>
+<p class="needs">{{NAME}} needs git 2.31 or later. Go code also uses <code>go</code> when you have it. Rust, TypeScript, JavaScript, Ruby, PHP and Python need nothing more.</p>
+<p>When the script prints a <code>PATH</code> line, add it. Then open the map, in the folder of your repository:</p>
 <div class="command"><code>{{NAME}} open</code><button type="button" class="copy" data-copy="{{NAME}} open" hidden>Copy</button></div>
-<p class="g-see">You see “Opened the map of bike-workshop in the browser.” and the map. This is the left part of the page:</p>
-<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of a bike workshop in Next.js: the bar, the list with the folders and files of the repository, and the start of the picture: proxy.ts, which runs before the routes, and the folder app/ with a row for each page."></figure>
+<p>You can also <a href="/guide/install-and-set-up#rust">install with Rust</a>, or <a href="/guide/install-and-set-up#binaries">check and install a binary yourself</a>.</p>
+</div>
 </section>
+<section aria-labelledby="map">
+<h2 id="map"><a href="#map">Your map</a></h2>
+<p id="open">The map opens in your browser. This is a part of the map of <a href="https://github.com/laravelio/laravel.io">laravel.io</a>, a public forum:</p>
+<figure class="shot pan g-shot g-pic g-pic-far"><a href="/site/img/app-map-full.webp" title="Open the complete window"><img src="/site/img/app-map.webp" width="760" height="660" loading="lazy" alt="A part of the map of laravel.io. A request goes to routes/, which has 59 URLs and runs the controllers in app/Http/. The controllers ask the models, which have 7 tables."></a></figure>
+<p>Start at <strong>request</strong> and follow the arrows. Each box is a folder of your code. Click a box to see what it does, what it uses and what uses it.</p>
+</section>
+<section aria-labelledby="change">
+<h2 id="change"><a href="#change">Understand one change</a></h2>
+<p>In the map of <code>{{NAME}} open</code>, click <strong>Change</strong>, then click a commit in the list. Did your agent open the map? Then run <code>{{NAME}} open</code> in a terminal first: only that map has the list.</p>
+<figure class="shot pan g-shot g-pic" data-pan-start="1"><a href="/site/img/app-change-full.webp" title="Open the complete window"><img src="/site/img/app-change.webp" width="760" height="690" loading="lazy" alt="One commit of laravel.io, Enforce thread locks on direct reply submissions. The card has the reason from the commit message, and one address to check: POST /replies. The changed folder Requests/ is orange."></a></figure>
+<p>An agent wrote this commit. The card says <strong>why</strong>, in the words of the commit message. It also says what to check: of 59 addresses, only <code>POST /replies</code> uses the changed code.</p>
+<p>Or ask your agent:</p>
+<div class="command ask"><code>What did the last 20 commits change, and which URLs must I check? Show me the map.</code><button type="button" class="copy" data-copy="What did the last 20 commits change, and which URLs must I check? Show me the map." hidden>Copy</button></div>
+<p id="commit">Next, you can <a href="/guide/install-and-set-up#map">keep the map in your repository</a>, current at each commit.</p>
+</section>
+<section aria-labelledby="frameworks">
+<h2 id="frameworks"><a href="#frameworks">What works for your framework</a></h2>
+<table class="g-table">
+<thead><tr><th scope="col">Framework</th><th scope="col">Path of a request</th><th scope="col">URLs to check</th><th scope="col">Follow one URL</th></tr></thead>
+<tbody>
+<tr><th scope="row">Next.js</th><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><th scope="row">CakePHP, Laravel</th><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><th scope="row">Rust: Axum</th><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><th scope="row">Ruby on Rails</th><td>yes</td><td>yes</td><td class="no">not yet</td></tr>
+<tr><th scope="row">Go: net/http, chi, Gin, Echo, gorilla/mux</th><td>yes</td><td>yes</td><td class="no">not yet</td></tr>
+<tr><th scope="row">Another framework</th><td class="no">no</td><td class="no">no</td><td class="no">no</td></tr>
+</tbody>
+</table>
+<p>With another framework, for example Django, Express or Nuxt, you get the folders, the services, the databases, and the reason of each change. You do not get the URLs. See <a href="/guide/languages-and-frameworks">what each framework has</a> and <a href="/guide/limits">the limits of the map</a>.</p>
 </section>
 {{GUIDE_NEXT}}
 </main>

@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.41 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>What a change impacts: the guide of ikarita</title>
+<meta name="description" content="Before you change a part, see the parts that use it and the addresses of your app to check.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.41">
+<script src="/site/site.js?v=0.1.0-alpha.41"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="What a change impacts: the guide of ikarita">
+<meta property="og:description" content="Before you change a part, see the parts that use it and the addresses of your app to check.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/" aria-current="page">Guide</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Guide <span>5. What a change impacts</span></summary>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts" aria-current="page">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</details>
+<nav class="g-menu" aria-label="Guide">
+<p class="g-menu-title">Guide</p>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts" aria-current="page">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>What a change impacts</h1>
+<p class="g-lede">You want to change one part. What can break?</p>
+<section aria-labelledby="impact">
+<h2 id="impact"><a href="#impact">Ask the map</a></h2>
+<p>Click <code>Impact</code>, then click the part that you want to change:</p>
+<figure class="shot pan g-shot g-pic" data-pan-start="1"><a href="/site/img/app-impact-full.webp" title="Open the complete window"><img src="/site/img/app-impact.webp" width="760" height="690" loading="lazy" alt="The impact of Tag.php in laravel.io. Blue lines come from the parts that use it, pink lines go to the parts that it needs. The card lists 7 of 59 addresses to check."></a></figure>
+<p>Here it is <code>app/Models/Tag.php</code> of <a href="https://github.com/laravelio/laravel.io">laravel.io</a>, the tags of the forum. The line at the top of the page gives the answer: “If you change Tag.php, 3 parts that use it may break, and 22 more through them.”</p>
+<ul class="g-list">
+<li><span class="g-key g-key-usedby"></span><strong>▲ used by</strong>: these parts can break. A strong mark is a direct relation, a light one goes through another part.</li>
+<li><span class="g-key g-key-uses"></span><strong>▼ uses</strong>: the part needs these. Your change does not break them.</li>
+</ul>
+</section>
+<section aria-labelledby="to-check">
+<h2 id="to-check"><a href="#to-check">Addresses to check</a></h2>
+<p>The card lists the addresses (URLs) of your app that use the part: here 7 of 59, for example <code>/forum/tags/{tag}</code>, with the page that each one shows. Open these after your change.</p>
+<p><code>+27 approximate</code> are addresses that can use the part, but the code does not say it for sure. The end of the list says what it can miss: here an event, a queue or a relation of another model. It is a list of where to look first, not a proof.</p>
+<p>You get this list for Next.js, CakePHP, Laravel, Rails, Axum and Go. For <a href="/guide/languages-and-frameworks">another framework</a> you get only the parts.</p>
+</section>
+<section aria-labelledby="agent">
+<h2 id="agent"><a href="#agent">Let your agent look too</a></h2>
+<p>With the map in your repository, each page in <code>docs/ikarita/</code> has the same two lists. Ask your agent:</p>
+<div class="command ask"><code>I want to change app/Models/Tag.php. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change app/Models/Tag.php. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+</section>
+<a class="g-next" href="/guide/share-with-your-team"><span class="g-next-label">Next</span><span class="g-next-name">Share with your team <span class="arrow" aria-hidden="true">&rarr;</span></span></a>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

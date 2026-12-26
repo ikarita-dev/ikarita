@@ -100,12 +100,7 @@
 {{PROMPT}}
 <p class="agent-promise">Nothing is installed or changed until you say yes.</p>
 <h4 id="agent-steps">What your agent will do</h4>
-<ol class="agent-steps" aria-labelledby="agent-steps">
-<li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
-<li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/#agent-list">See an example</a></li>
-<li><strong>It installs after your yes.</strong> <span class="nw">{{NAME}} {{VERSION}}</span> and its skill for agents, with the official script.</li>
-<li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
-</ol>
+{{AGENT_STEPS}}
 <p class="agent-never">No <code>sudo</code>, no password, no change in your code. {{NAME}} sends nothing unless you ask for a link.</p>
 <p class="agent-read">You can read all of it before you paste: <a href="/setup.md">setup.md</a>, the instructions, and <a href="/install.sh">install.sh</a>, the script.</p>
 </div>
@@ -121,7 +116,7 @@
 <div class="option">
 <h4>With Rust</h4>
 <div class="command"><code><span class="nw">cargo install {{NAME}}</span> <span class="nw">--locked</span> <span class="nw">--version {{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo install {{NAME}} --locked --version {{VERSION}}" hidden>Copy</button></div>
-<p class="option-note">It builds {{NAME}} in one to two minutes. It needs Rust 1.89 or later and a <span class="nw">C compiler.</span> <a class="nw" href="/guide/#install">The way with no build</a></p>
+<p class="option-note">It builds {{NAME}} in one to two minutes. It needs Rust 1.89 or later and a <span class="nw">C compiler.</span> <a class="nw" href="/guide/install-and-set-up#rust">The way with no build</a></p>
 </div>
 </div>
 <div class="then">
@@ -138,8 +133,8 @@
 
 <section class="limits" aria-label="Limits">
 <div class="in">
-<p><strong>On the map:</strong> the code, the outside services, databases and jobs that it proves, the <a href="/guide/read-the-map#folders">static files that a website serves</a> and the content that the code reads.</p>
-<p><strong>Not on the map yet:</strong> the routes that a PHP or a Python package adds, the cron jobs of a server, and the routes of Express, Hono, Fastify, Remix and React Router. <a href="/guide/read-the-map#not-there">All the limits</a></p>
+<p><strong>On the map:</strong> the code, the outside services, databases and jobs that it proves, the <a href="/guide/marks-and-words#folders">static files that a website serves</a> and the content that the code reads.</p>
+<p><strong>Not on the map yet:</strong> the routes that a PHP or a Python package adds, the cron jobs of a server, and the routes of Express, Hono, Fastify, Remix and React Router. <a href="/guide/limits#not-there">All the limits</a></p>
 <p><strong>PHP and Python are complete as planned:</strong> Laravel, Symfony, CakePHP and plain PHP; Django, FastAPI, Flask, packages, scripts and notebooks. The map does not follow the hooks of WordPress, and this is not planned.</p>
 </div>
 </section>

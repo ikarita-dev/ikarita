@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "static folder share-service/assets"
-description: "Static folder: files `81 .js, 55 .html, 41 .css, 29 other`."
+description: "Static folder: files `81 .js, 65 .html, 41 .css, 41 other`."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- Files: `81 .js, 55 .html, 41 .css, 29 other`
+- Files: `81 .js, 65 .html, 41 .css, 41 other`
 - Folders: `site, v`
 - Served at: `/`
 

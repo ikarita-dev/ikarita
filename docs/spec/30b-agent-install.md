@@ -4,7 +4,7 @@ title: "ikarita spec 30b — the install by an agent: setup.md and its place on 
 description: "The first way to install and to use ikarita: the person pastes one line into a coding agent, and the agent reads https://ikarita.dev/setup.md. The rules and the steps of that runbook, the line, its places on the home page, in the guide and in the README, how a robot finds the pages for agents, the routes and the tests."
 tags: [ikarita, spec, install, agent, site]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:03:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:30:08+09:00" }
 ---
 
 This file specifies the install by an agent. Most software engineers work
@@ -96,14 +96,24 @@ address never breaks.
 
 ## The guide
 
-- **Start** has two ways in this order: `With your agent` (the line, what
-  happens next, the example of the list, `You can read what you are
-  pasting`) and `In your terminal` (the ways of 30a, the first map, the commit, the
-  page). The example is exactly the list of `setup.md`, for the bike workshop.
-- **Use it with your agent** starts after the install: what to ask next, with
-  what the agent does for each request, then the skill and the descriptions.
-  Its old anchor `#prompt` stays, because published pages link to it; it
-  links to Start.
+The guide is for an engineer who has never seen ikarita. The seven short pages
+come first: `Start`, one page for each of the four questions of the brief, `Share with
+your team` and `Use it with your agent`. The details are in the reference, below them in
+the menu. All short pages use the same public app.
+
+- **Start** has at most 500 visible words. `Install` has the switch `With your agent` |
+  `In your terminal`; the agent part is open, and has the words of the home page
+  (`parts/agent-steps.html`). An address such as `/guide/#terminal` opens its part, and
+  the arrow keys move between the two. With no JavaScript, both parts show, the agent
+  first. Then `Your map`, `Understand one change` (a click first), and the table of the
+  frameworks.
+- Each other short page has at most 400 words and a picture. A click on a picture opens
+  the complete window.
+- **Agents and JSON** (reference) has the example of the list, exactly the list of
+  `setup.md`, and what the agent does at each step.
+- **Use it with your agent** says what to ask. Its old anchor `#prompt` stays.
+- Each old address of the guide, with the part after `#`, still finds its text.
+  `read-the-map` is a page of links, because a browser never sends the part after `#`.
 
 ## The words about an LLM
 
@@ -147,7 +157,7 @@ Step 7 of the release checks both (16b).
 
 1. `tests/agent_setup.rs`: each command and option of `setup.md` is in the
    help of the program; each variable is in the install script; the list of
-   the guide is the list of `setup.md`; the agent comes first on the home
+   `Agents and JSON` is the list of `setup.md`; the agent comes first on the home
    page, on `Start` and in the README.
 2. `xtask/src/site/tests.rs`: the version, no token and at most 120 lines in
    `setup.md`; the sitemap has each page; `robots.txt` names it; each page
