@@ -74,36 +74,38 @@ fn a_rich_text_has_its_layout() {
     );
 }
 
-/// `show` always redirects; `edit` can show its view.
+/// `show` always redirects or gives data; `edit` can show its view.
 #[test]
-fn an_action_that_always_redirects_has_no_view() {
-    let facts = app(&[
-        (
-            "config/routes.rb",
-            "Rails.application.routes.draw do\n  resources :rooms, only: %i[show edit]\nend\n",
-        ),
-        (
-            "app/controllers/rooms_controller.rb",
-            "class RoomsController < ApplicationController\n  def show\n    redirect_to \"/\"\n  end\n\n  def edit\n    redirect_to \"/\" if closed?\n  end\nend\n",
-        ),
-        ("app/views/rooms/show.html.erb", "<p>Room</p>\n"),
-        ("app/views/rooms/edit.html.erb", "<p>Room</p>\n"),
-        ("app/views/layouts/application.html.erb", "<%= yield %>\n"),
-    ]);
-    let layout = "app/views/layouts/application.html.erb";
-    check(
-        &facts,
-        &[
-            ("GET /rooms/:id", "app/views/rooms/show.html.erb", "none"),
-            ("GET /rooms/:id", layout, "none"),
+fn an_action_that_always_redirects_or_gives_data_has_no_view() {
+    for answer in ["redirect_to \"/\"", "render json: Room.new"] {
+        let code = format!(
+            "class RoomsController < ApplicationController\n  def show\n    {answer}\n  end\n\n  def edit\n    redirect_to \"/\" if closed?\n  end\nend\n"
+        );
+        let facts = app(&[
             (
-                "GET /rooms/:id/edit",
-                "app/views/rooms/edit.html.erb",
-                "exact",
+                "config/routes.rb",
+                "Rails.application.routes.draw do\n  resources :rooms, only: %i[show edit]\nend\n",
             ),
-            ("GET /rooms/:id/edit", layout, "exact"),
-        ],
-    );
+            ("app/controllers/rooms_controller.rb", &code),
+            ("app/views/rooms/show.html.erb", "<p>Room</p>\n"),
+            ("app/views/rooms/edit.html.erb", "<p>Room</p>\n"),
+            ("app/views/layouts/application.html.erb", "<%= yield %>\n"),
+        ]);
+        let layout = "app/views/layouts/application.html.erb";
+        check(
+            &facts,
+            &[
+                ("GET /rooms/:id", "app/views/rooms/show.html.erb", "none"),
+                ("GET /rooms/:id", layout, "none"),
+                (
+                    "GET /rooms/:id/edit",
+                    "app/views/rooms/edit.html.erb",
+                    "exact",
+                ),
+                ("GET /rooms/:id/edit", layout, "exact"),
+            ],
+        );
+    }
 }
 
 /// Two actions show one view, and only one of them has the layout.

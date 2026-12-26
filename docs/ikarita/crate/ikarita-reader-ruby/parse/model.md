@@ -25,7 +25,9 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-ruby::parse::redirects`](redirects.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/model.rs:107`](../../../../../crates/reader-ruby/src/parse/model.rs#L107)
+- [module `ikarita-reader-ruby::parse::redirects`](redirects.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/model.rs:108`](../../../../../crates/reader-ruby/src/parse/model.rs#L108)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 

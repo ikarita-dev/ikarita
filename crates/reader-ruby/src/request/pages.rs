@@ -81,7 +81,7 @@ impl<'a> Pages<'a> {
         );
         let mut found = Vec::new();
         let always = |shown: &&&ShownName| shown.kind == ShownKind::Template && shown.always;
-        // An action that always redirects never shows the view of its name.
+        // An action that always redirects or gives data never shows the view of its name.
         if !def.redirects && !named.iter().any(|shown| always(&shown)) {
             found.extend(by_name.iter().map(|view| Found {
                 rank: Rank::ByName,

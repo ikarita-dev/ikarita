@@ -1,12 +1,15 @@
-//! Whether an action always answers with a redirect or a head (33h): Rails
-//! then never shows the view with its name. One way without it is enough to
-//! keep the view.
+//! Whether an action always answers with a redirect, a head, data or another
+//! view that it names (33h): Rails then never shows the view with its name.
+//! One way without it is enough to keep the view.
 
 use tree_sitter::Node;
 
+use super::shown::names_own_view;
 use super::text;
 
-const ANSWERS: [&str; 4] = [
+const ANSWERS: [&str; 6] = [
+    "send_data",
+    "send_file",
     "redirect_to",
     "redirect_back",
     "redirect_back_or_to",
@@ -19,7 +22,7 @@ fn children(node: Node<'_>) -> Vec<Node<'_>> {
     all.filter(|own| own.kind() != "comment").collect()
 }
 
-/// True when each way through a method ends in a redirect or a head.
+/// True when each way through a method ends in such an answer.
 pub(super) fn always(method: Node<'_>, source: &str) -> bool {
     let body = method.child_by_field_name("body");
     body.is_some_and(|body| ends(body, source) && !leaves(body, source))
@@ -61,6 +64,10 @@ fn ends(node: Node<'_>, source: &str) -> bool {
         "call" => {
             let name = field("method").map_or("", |own| text(own, source));
             match (field("receiver"), field("block")) {
+                (None, None) if name == "render" => {
+                    let arguments = field("arguments").filter(|own| own.named_child_count() > 0);
+                    arguments.is_some_and(|own| !names_own_view(node, own, source))
+                }
                 (None, None) => ANSWERS.contains(&name),
                 (None, Some(block)) if name == "respond_to" => each_format(block, source),
                 _ => false,
@@ -123,6 +130,11 @@ mod tests {
             "case a\n when 1\n redirect_to x\n else\n head :ok\n end",
             "respond_to do |format|\n format.html { redirect_to x }\n format.json { head :ok }\n end",
             "save!\n redirect_to x\n rescue Failed\n head :bad",
+            "render json: @room",
+            "render(plain: \"ok\", status: :ok)",
+            "if a\n redirect_to x\n else\n render json: errors, status: 422\n end",
+            "render :edit",
+            "send_data text, filename: \"a.csv\"",
         ] {
             assert!(is_redirect(body), "{body}");
         }
@@ -143,6 +155,13 @@ mod tests {
             "items.each { redirect_to x }",
             "other.redirect_to x",
             "a && redirect_to(x)",
+            "render",
+            "render layout: false",
+            "render status: :created",
+            "render locals: { a: 1 }",
+            "render json: x if a",
+            "respond_to do |format|\n format.html\n format.json { render json: x }\n end",
+            "text = render_to_string(:a)",
         ] {
             assert!(!is_redirect(body), "{body}");
         }

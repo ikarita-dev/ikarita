@@ -87,6 +87,12 @@ fn asked_format(call: Node<'_>, source: &str) -> Option<String> {
     None
 }
 
+/// True for a call of `render` that says only how to show the view of its
+/// action.
+pub(super) fn names_own_view(call: Node<'_>, arguments: Node<'_>, source: &str) -> bool {
+    own_view(call, arguments, source).is_some()
+}
+
 /// The nodes whose code does not always run.
 const CONDITIONS: [&str; 13] = [
     "if",
