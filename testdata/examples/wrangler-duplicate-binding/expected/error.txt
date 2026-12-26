@@ -1,1 +1,0 @@
-ikarita: wrangler.toml:9: the binding name DB is two times in d1_databases. Repair the file, then run the command again.

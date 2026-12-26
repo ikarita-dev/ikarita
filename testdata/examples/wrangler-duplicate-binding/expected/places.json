@@ -1,0 +1,38 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 474,
+      "height": 206,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 413.2,
+        "height": 82,
+        "heightNow": 82
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 279.2,
+        "height": 28,
+        "text": "wrangler-duplicate-binding · 0 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-duplicate-binding",
+          "x": 123.2,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        }
+      ],
+      "contains": "M236.6 64C236.6 95 183.6 95 183.6 126L183.6 142L183.6 148",
+      "boxes": [],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-wrangler::files`](files.md) · approximate · `use` line · [`crates/reader-wrangler/src/jobs.rs:15`](../../../../crates/reader-wrangler/src/jobs.rs#L15)
 - [module `ikarita-reader-wrangler::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-wrangler/src/jobs.rs:16`](../../../../crates/reader-wrangler/src/jobs.rs#L16)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

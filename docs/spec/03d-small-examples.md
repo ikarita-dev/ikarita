@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:23:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:25:34+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -70,7 +70,7 @@ pattern of v0 has one (D106).
 | `go-nested-modules` | A Go module inside the folder of a different Go module; the ownership of the files. |
 | `go-test-only-package` | A folder with only `_test.go` files, and an external test package (`package x_test`): no parts, their files in `notOwned`, their imports no relation. |
 | `go-descriptions` | A package doc comment, a missing one, a Go module with and with no root package (D112); doc comments in two files, a `//go:build` line with and with no blank line after it, a `//go:generate` line inside the comment, a `/* */` comment, a `// Package x` line. |
-| `go-broken-manifest` | An invalid `go.mod`, the only one: a map with no part, and the entry with the file and the line (D987). |
+| `go-broken-manifest` | An invalid `go.mod`, the only one: a map with no part, and the entry with the file and the line (D991). |
 | `go-build-constraints` | `x_darwin.go` (an own file of its package, no relation from it), a folder with only `x_darwin.go` (no part, the entry `Go code that build constraints exclude for linux/amd64` with its place), a cgo file (a built file, in `CgoFiles`), a folder with only a cgo file (a part), a `//go:build ignore` file, `x_darwin_test.go` (not owned), a folder `sp ace/` that `go` refuses as a package (the entry `Go folders that go refuses as packages` with its place, and not the entry of build constraints). |
 | `go-skipped-folders` | `vendor/`, `testdata/`, `node_modules/`, `target/`, `.hidden/` and `_examples/`, each with a `go.mod` or a Go file: no parts; no part owns the files of the five first folders, and the files of `_examples/` belong to a part by the folder rule. |
 | `go-imports` | An import inside the Go module, an import of a second Go module of the repository with a `go.work` and no `require` (the runner sets `GOWORK=off`, so the tool ignores the `go.work`: `go` does not resolve the import, and the reader gives the relation by the module path, as [The Go reader: descriptions, relations and tags](/spec/05b-go-content.md) says), the standard library, a third-party module that is not in the module cache, blank, dot and alias imports, `import "C"`, test imports, an external test package, one file with two imports of one package (one fact), two `go.mod` with the same module path (ambiguous: the entry `Go imports of a path that two Go modules of the repository give`). |
@@ -97,11 +97,11 @@ pattern of v0 has one (D106).
 | `wrangler-all-kinds` | One TOML file with one entry of each kind: a D1 database, an R2 bucket, a KV namespace, a queue with a producer and a consumer, and a Durable Object. |
 | `wrangler-same-resource` | Two Wrangler files (one TOML, one JSONC) that bind the same D1 database with two binding names: one part. |
 | `wrangler-environments` | A different database name in an environment; a resource declared only in environments; an environment with no entries of a kind (no inheritance). |
-| `wrangler-broken-file` | A TOML file that does not parse: the error, no map. |
+| `wrangler-broken-file` | A TOML file that does not parse, the only one: a map with no part, and the entry with the file and the line (D992). |
 | `wrangler-file-preference` | `wrangler.json`, `wrangler.jsonc` and `wrangler.toml` in one folder: only `wrangler.json` is read, and one entry for each of the two others; a `wrangler.json` with comments and a trailing comma; a byte order mark; CR LF lines. |
 | `wrangler-skipped-folders` | Wrangler files in `examples/`, `node_modules/`, `.wrangler/` and `tests/`: no parts. `workers/main/wrangler.toml` is there so that a map exists (else `nothing-to-map`). |
-| `wrangler-wrong-type` | A `binding` that is a number: `BrokenManifest`, no map. |
-| `wrangler-duplicate-binding` | Two D1 entries with the binding `DB` in one scope: `BrokenManifest`, no map. |
+| `wrangler-wrong-type` | A `binding` that is a number: the same. |
+| `wrangler-duplicate-binding` | Two D1 entries with the binding `DB` in one scope: the same. |
 | `wrangler-env-cross` | The environment of Worker A uses the top-level database of Worker B; a queue consumer of the name of an environment. |
 | `wrangler-kv-identity` | The same KV `id` with two binding names (one part); two `id`s with one binding name in two Workers (`@<folder>`); a KV entry with no `id`. |
 | `wrangler-durable-objects` | A `script_name` that a Wrangler file of the tree has (also the name of an environment), one that no file has, and the same `class_name` in two Workers. |

@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/stores.rs:7`](../../../../crates/reader-wrangler/src/stores.rs#L7)
 - [module `ikarita-reader-wrangler::entry`](entry.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/stores.rs:9`](../../../../crates/reader-wrangler/src/stores.rs#L9)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

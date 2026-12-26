@@ -4,7 +4,9 @@
 //! top level, as Wrangler does.
 
 use ikarita_jsonc::{Member, Node, Value};
-use ikarita_model::{Place, ReaderError, ServedFact, WorkerMainFact};
+use ikarita_model::{Place, ServedFact, WorkerMainFact};
+
+use crate::broken::Broken;
 
 /// The keys of the served folder, in the order of the reader.
 const FOLDER_KEYS: [(&str, Option<&str>); 3] = [
@@ -22,13 +24,13 @@ type Found = Option<(String, u32)>;
 ///
 /// `BrokenManifest` when one of these keys has a value of the wrong type
 /// (D134).
-pub(crate) fn served(path: &str, top: &Node) -> Result<Vec<ServedFact>, ReaderError> {
-    let (top_main, top_folder) = scope(path, top, "")?;
+pub(crate) fn served(path: &str, top: &Node) -> Result<Vec<ServedFact>, Broken> {
+    let (top_main, top_folder) = scope(top, "")?;
     let mut pairs = vec![(top_main.clone(), top_folder.clone())];
     if let Some(members) = top.member("env").and_then(|env| env.node.members()) {
         for environment in members {
             let prefix = format!("env.{}.", environment.key);
-            let (main, folder) = scope(path, &environment.node, &prefix)?;
+            let (main, folder) = scope(&environment.node, &prefix)?;
             pairs.push((
                 main.or_else(|| top_main.clone()),
                 folder.or_else(|| top_folder.clone()),
@@ -64,14 +66,14 @@ pub(crate) fn served(path: &str, top: &Node) -> Result<Vec<ServedFact>, ReaderEr
 /// # Errors
 ///
 /// `BrokenManifest` for a key of a scope with a value of the wrong type.
-pub(crate) fn worker_mains(path: &str, top: &Node) -> Result<Vec<WorkerMainFact>, ReaderError> {
+pub(crate) fn worker_mains(path: &str, top: &Node) -> Result<Vec<WorkerMainFact>, Broken> {
     let base = path.rsplit_once('/').map_or(".", |(folder, _)| folder);
-    let (top_main, _) = scope(path, top, "")?;
+    let (top_main, _) = scope(top, "")?;
     let mut found = vec![top_main];
     if let Some(members) = top.member("env").and_then(|env| env.node.members()) {
         for environment in members {
             let prefix = format!("env.{}.", environment.key);
-            found.push(scope(path, &environment.node, &prefix)?.0);
+            found.push(scope(&environment.node, &prefix)?.0);
         }
     }
     let mut facts: Vec<WorkerMainFact> = found
@@ -97,14 +99,14 @@ pub(crate) fn worker_mains(path: &str, top: &Node) -> Result<Vec<WorkerMainFact>
 /// # Errors
 ///
 /// `BrokenManifest` for a key of a scope with a value of the wrong type.
-pub(crate) fn mains(path: &str, top: &Node) -> Result<Vec<(Option<String>, String)>, ReaderError> {
+pub(crate) fn mains(path: &str, top: &Node) -> Result<Vec<(Option<String>, String)>, Broken> {
     let base = path.rsplit_once('/').map_or(".", |(folder, _)| folder);
-    let (top_main, _) = scope(path, top, "")?;
+    let (top_main, _) = scope(top, "")?;
     let mut mains = vec![(None, top_main.clone())];
     if let Some(members) = top.member("env").and_then(|env| env.node.members()) {
         for environment in members {
             let prefix = format!("env.{}.", environment.key);
-            let (main, _) = scope(path, &environment.node, &prefix)?;
+            let (main, _) = scope(&environment.node, &prefix)?;
             mains.push((
                 Some(environment.key.clone()),
                 main.or_else(|| top_main.clone()),
@@ -118,10 +120,10 @@ pub(crate) fn mains(path: &str, top: &Node) -> Result<Vec<(Option<String>, Strin
 }
 
 /// `main` and the served folder of one scope.
-fn scope(path: &str, table: &Node, prefix: &str) -> Result<(Found, Found), ReaderError> {
+fn scope(table: &Node, prefix: &str) -> Result<(Found, Found), Broken> {
     let main = table
         .member("main")
-        .map(|member| text(path, member, &format!("{prefix}main")))
+        .map(|member| text(member, &format!("{prefix}main")))
         .transpose()?;
     let mut folder = None;
     for (key, inner) in FOLDER_KEYS {
@@ -129,11 +131,10 @@ fn scope(path: &str, table: &Node, prefix: &str) -> Result<(Found, Found), Reade
             continue;
         };
         let found = match inner {
-            None => Some(text(path, member, &format!("{prefix}{key}"))?),
+            None => Some(text(member, &format!("{prefix}{key}"))?),
             Some(inner) => {
                 if member.node.members().is_none() {
                     return Err(broken(
-                        path,
                         member.line,
                         format!("{prefix}{key} must be a table"),
                     ));
@@ -141,7 +142,7 @@ fn scope(path: &str, table: &Node, prefix: &str) -> Result<(Found, Found), Reade
                 member
                     .node
                     .member(inner)
-                    .map(|value| text(path, value, &format!("{prefix}{key}.{inner}")))
+                    .map(|value| text(value, &format!("{prefix}{key}.{inner}")))
                     .transpose()?
             }
         };
@@ -153,23 +154,18 @@ fn scope(path: &str, table: &Node, prefix: &str) -> Result<(Found, Found), Reade
 }
 
 /// A text with the line of its key.
-fn text(path: &str, member: &Member, key: &str) -> Result<(String, u32), ReaderError> {
+fn text(member: &Member, key: &str) -> Result<(String, u32), Broken> {
     match &member.node.value {
         Value::Text(text) if !text.is_empty() => Ok((text.clone(), member.line)),
-        Value::Text(_) => Err(broken(
-            path,
-            member.line,
-            format!("{key} must not be empty"),
-        )),
-        _ => Err(broken(path, member.line, format!("{key} must be a string"))),
+        Value::Text(_) => Err(broken(member.line, format!("{key} must not be empty"))),
+        _ => Err(broken(member.line, format!("{key} must be a string"))),
     }
 }
 
-fn broken(path: &str, line: u32, message: String) -> ReaderError {
-    ReaderError::BrokenManifest {
-        path: path.to_owned(),
+fn broken(line: u32, message: String) -> Broken {
+    Broken {
         line: Some(line),
-        message,
+        reason: message,
     }
 }
 

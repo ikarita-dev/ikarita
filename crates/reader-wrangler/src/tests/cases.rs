@@ -1,4 +1,4 @@
-use ikarita_model::{NotLookedFor, Place, ReaderError, StableName};
+use ikarita_model::{NotLookedFor, Place, ReaderError, StableName, Unread};
 
 use super::{lines, read};
 
@@ -201,32 +201,28 @@ fn the_preferred_file_of_a_folder_with_a_byte_order_mark_and_cr_lf() {
 }
 
 #[test]
-fn a_file_that_cannot_be_parsed_stops_the_reader() {
-    let broken = |path: &str, line, message: &str| {
-        Err(ReaderError::BrokenManifest {
-            path: path.to_owned(),
-            line,
-            message: message.to_owned(),
-        })
-    };
+fn a_file_that_cannot_be_parsed_takes_only_itself_from_the_map() {
     assert_eq!(
         read(&[(WA, "name = \"a\"\n[[d1_databases]\n")]),
-        broken(WA, Some(2), "it is not valid TOML")
+        broken_manifest(WA, Some(2), "it is not valid TOML")
     );
     assert_eq!(
         read(&[("w/wrangler.json", "{\n\"a\": [1,\n2,,]}")]),
-        broken("w/wrangler.json", Some(3), "it is not valid JSON")
+        broken_manifest("w/wrangler.json", Some(3), "it is not valid JSON")
     );
-    let latin = read_bytes("w/wrangler.toml", b"name = \"caf\xe9\"\n");
     assert_eq!(
-        latin,
-        broken("w/wrangler.toml", None, "it is not UTF-8 text")
+        read_bytes("w/wrangler.toml", b"name = \"caf\xe9\"\n"),
+        broken_manifest("w/wrangler.toml", None, "it is not UTF-8 text")
     );
-    // The first file in byte order that is broken stops the reader.
+    // The other file keeps its data store, with its own lines.
+    let good = "name = \"b\"\n[[d1_databases]]\nbinding = \"DB\"\ndatabase_name = \"shop\"\n";
+    let facts = read(&[(WA, "y ="), (WB, good)]).expect("facts");
     assert_eq!(
-        read(&[(WB, "x ="), (WA, "y =")]),
-        broken(WA, Some(1), "it is not valid TOML")
+        facts.unread,
+        [Unread::because(WA, Some(1), "it is not valid TOML")]
     );
+    let alone = read(&[(WB, good)]).expect("facts");
+    assert_eq!(facts.parts, alone.parts);
 }
 
 fn read_bytes(path: &str, bytes: &[u8]) -> Result<ikarita_model::Facts, ReaderError> {
@@ -234,20 +230,27 @@ fn read_bytes(path: &str, bytes: &[u8]) -> Result<ikarita_model::Facts, ReaderEr
     crate::read_files(&[path.to_owned()], &|_| Ok(owned.clone()))
 }
 
+/// The facts of one file that cannot be read.
 fn broken_manifest(
     path: &str,
     line: Option<u32>,
     message: &str,
 ) -> Result<ikarita_model::Facts, ReaderError> {
-    Err(ReaderError::BrokenManifest {
-        path: path.to_owned(),
-        line,
-        message: message.to_owned(),
+    Ok(ikarita_model::Facts {
+        not_looked_for: vec![NotLookedFor {
+            text: "Wrangler files that cannot be read".to_owned(),
+            place: Some(Place {
+                path: path.to_owned(),
+                line,
+            }),
+        }],
+        unread: vec![Unread::because(path, line, message)],
+        ..Default::default()
     })
 }
 
 #[test]
-fn a_key_with_no_value_in_a_json_file_stops_the_reader() {
+fn a_key_with_no_value_in_a_json_file_is_a_broken_file() {
     let json =
         "{\n  \"d1_databases\": [\n    { \"binding\": \"DB\", \"database_name\": }\n  ]\n}\n";
     assert_eq!(
@@ -257,7 +260,7 @@ fn a_key_with_no_value_in_a_json_file_stops_the_reader() {
 }
 
 #[test]
-fn a_script_name_that_is_not_a_worker_name_stops_the_reader() {
+fn a_script_name_that_is_not_a_worker_name_is_a_broken_file() {
     for script in ["a/b", "a:b", "a@b", "a~b", "a b", "a\\tb", "a\\u0001b"] {
         let text = format!(
             "[[durable_objects.bindings]]\nname = \"C\"\nclass_name = \"Cart\"\nscript_name = \"{script}\"\n"
@@ -275,7 +278,7 @@ fn a_script_name_that_is_not_a_worker_name_stops_the_reader() {
 }
 
 #[test]
-fn a_file_over_10_mb_stops_the_reader() {
+fn a_file_over_10_mb_is_a_broken_file() {
     let limit = crate::LIMIT;
     let mut text = String::from("name = \"big\"\n");
     text.push_str(&"#".repeat(limit - text.len()));

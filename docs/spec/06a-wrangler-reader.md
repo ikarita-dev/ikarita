@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:25:34+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -70,10 +70,10 @@ key and each value has a byte range. It changes the byte range of a key
 into a line.
 
 1. **Size and encoding.** A file of more than 10000000 bytes (10 MB)
-   gives `BrokenManifest`; the reader never reads more of it. A real
+   is broken; the reader never reads more of it. A real
    Wrangler file has a few KB. The file must be UTF-8. The reader removes
    one byte order mark (EF BB BF) at the start. A file that is not valid
-   UTF-8 gives `BrokenManifest`. A file that the system cannot read gives
+   UTF-8 is broken. A file that the system cannot read gives
    the error `ReadFailed` (03a): the file is in the list of the tree.
 2. **TOML** (`wrangler.toml`). The reader parses TOML 1.0 with the crate
    `toml_edit` (`MIT OR Apache-2.0`), in its form that keeps the span of
@@ -96,8 +96,7 @@ into a line.
 4. In an object with two equal keys, the last key wins, as in Wrangler.
    (TOML refuses two equal keys: that is a parse error.)
 5. The top of the file must be a table (TOML) or an object (JSON).
-6. A file that the parser refuses gives `BrokenManifest`. The tool stops
-   and writes no map (D59; see "Errors" below).
+6. A file that the parser refuses is broken (see "Errors" below).
 
 The reader evaluates nothing. It does not replace `${…}` or any other
 text in a value.
@@ -155,24 +154,27 @@ its environments set.
 
 # Errors
 
-A Wrangler file that the reader cannot parse or use gives
-`BrokenManifest`, and the tool stops with no map (D59; see
-[The reader boundary](/spec/03a-reader-boundary.md)). The same is true for
-a file that parses but has a key that the reader reads with a value of the
-wrong type, or with a required field missing (D134).
+(D992) A Wrangler file that the reader cannot parse or use is **broken**. The
+same is true for a file that parses but has a key that the reader reads with
+a value of the wrong type, or with a required field missing (D134).
 
-Reason for the second rule: Wrangler itself refuses such a file, so it is
-a mistake that the developer must correct. A map that skips the entry is a
-partial map, and it would show a data store as removed in the change view.
-The hook still lets the commit pass (D73), so the stop does not block
-work.
+One broken file never stops the map. It takes only its own data stores, jobs,
+routes and folders from the map; the other Wrangler files and the other
+languages stay. The reader takes nothing from the file, also not the keys
+that are correct: Wrangler itself refuses such a file, and a part of it would
+show the other data stores as removed.
 
-`BrokenManifest { path, line, message }` has the path of the file, the line
-of the key or value (null when no line applies), and one of these exact
-messages. `<key>` is the key path with list indexes from 0, for example
-`env.staging.d1_databases[1].binding`.
+- **On the map:** the entry `Wrangler files that cannot be read`, with the
+  file and the line of the key or value (null when no line applies).
+- **To the person:** the warning `manifest-unread` or `descriptions-kept`
+  ([10d](/spec/10d-commands-output.md)), with the line and the reason below.
+- **The descriptions** of its parts stay (29a, "A file that ikarita cannot
+  read").
 
-| When | `message` |
+These are the exact reasons. `<key>` is the key path with list indexes from
+0, for example `env.staging.d1_databases[1].binding`.
+
+| When | The reason |
 | --- | --- |
 | The file is not UTF-8 | `it is not UTF-8 text` |
 | The TOML parser refuses it | `it is not valid TOML` |
@@ -188,14 +190,7 @@ messages. `<key>` is the key path with list indexes from 0, for example
 | Two entries of one kind in one scope have the same binding name | `the binding name <name> is two times in <list key>`, for example `env.staging.d1_databases`; the line of the second entry |
 
 The line of a parse error is the line that the parser reports. For a
-missing field, it is the line of the start of the entry. The tool prints
-the line of
-[The commands: output and messages](/spec/10d-commands-output.md) (code
-`broken-manifest`), for example:
-
-```text
-ikarita: crates/shop-api/wrangler.toml:9: d1_databases[0].binding must be a string. Repair the file, then run the command again.
-```
+missing field, it is the line of the start of the entry.
 
 # What the reader does not read
 

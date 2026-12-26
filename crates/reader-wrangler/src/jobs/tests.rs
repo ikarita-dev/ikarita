@@ -1,6 +1,6 @@
 //! The jobs of a Wrangler file (21c, "The tests").
 
-use ikarita_model::{Facts, ReaderError};
+use ikarita_model::{Facts, Unread};
 
 use crate::tests::{line, read};
 
@@ -147,7 +147,7 @@ fn two_files_with_one_label_get_the_qualifier_and_no_main_gives_no_runs() {
 }
 
 #[test]
-fn a_wrong_type_of_triggers_or_crons_stops_the_tool() {
+fn a_wrong_type_of_triggers_or_crons_is_a_broken_file() {
     for (text, message, at) in [
         ("triggers = 1\n", "triggers must be a table", 1),
         (
@@ -161,14 +161,10 @@ fn a_wrong_type_of_triggers_or_crons_stops_the_tool() {
             2,
         ),
     ] {
-        let error = read(&[("wrangler.toml", text)]).expect_err("a broken file");
+        let facts = read(&[("wrangler.toml", text)]).expect("facts");
         assert_eq!(
-            error,
-            ReaderError::BrokenManifest {
-                path: "wrangler.toml".to_owned(),
-                line: Some(at),
-                message: message.to_owned(),
-            },
+            facts.unread,
+            [Unread::because("wrangler.toml", Some(at), message)],
             "{text}"
         );
     }

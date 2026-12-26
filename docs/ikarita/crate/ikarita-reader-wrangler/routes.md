@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-wrangler::entry`](entry.md) · approximate · path in the code · [`crates/reader-wrangler/src/entry.rs:176`](../../../../crates/reader-wrangler/src/entry.rs#L176)
+- [module `ikarita-reader-wrangler::entry`](entry.md) · approximate · path in the code · [`crates/reader-wrangler/src/entry.rs:180`](../../../../crates/reader-wrangler/src/entry.rs#L180)
 
 Indirect: 4 more parts, through the parts above.
 

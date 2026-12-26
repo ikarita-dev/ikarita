@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:23:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:25:34+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -221,7 +221,7 @@ computer would make `ikarita check` fail on the next one. The commands
 
 ## A go.mod that go refuses
 
-(D987) One broken `go.mod` never stops the map of the repository. It takes
+(D991) One broken `go.mod` never stops the map of the repository. It takes
 only its own module, with its packages: the other modules, and the parts of
 the other languages, stay. The same is true for a `go.mod` that can be
 broken when there is no `go`, or a `go` that is too old.

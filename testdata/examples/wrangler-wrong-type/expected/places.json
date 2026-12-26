@@ -1,0 +1,38 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 423,
+      "height": 206,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 362.8,
+        "height": 82,
+        "heightNow": 82
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "wrangler-wrong-type · 0 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-wrong-type",
+          "x": 125.3,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

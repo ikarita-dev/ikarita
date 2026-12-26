@@ -173,7 +173,13 @@ pub fn not_looked_for_texts() -> Vec<String> {
     let mut texts: Vec<String> = NOT_READ
         .iter()
         .map(|(_, text)| *text)
-        .chain([OTHER, DEAD_LETTER, REPLACED, crate::routes::ROUTES])
+        .chain([
+            OTHER,
+            DEAD_LETTER,
+            REPLACED,
+            crate::routes::ROUTES,
+            crate::broken::UNREADABLE,
+        ])
         .map(str::to_owned)
         .collect();
     texts.sort();

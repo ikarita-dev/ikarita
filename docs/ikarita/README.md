@@ -44,7 +44,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/reader-rust/src/child.rs:170`](../../crates/reader-rust/src/child.rs#L170)
   - [`crates/reader-rust/src/lib.rs:92`](../../crates/reader-rust/src/lib.rs#L92)
   - [`crates/reader-rust/src/workspaces/paths.rs:94`](../../crates/reader-rust/src/workspaces/paths.rs#L94)
-  - [`crates/reader-wrangler/src/lib.rs:159`](../../crates/reader-wrangler/src/lib.rs#L159)
+  - [`crates/reader-wrangler/src/lib.rs:196`](../../crates/reader-wrangler/src/lib.rs#L196)
   - [`src/agents.rs:79`](../../src/agents.rs#L79)
   - [`src/code_tree.rs:123`](../../src/code_tree.rs#L123)
   - [`src/commands.rs:248`](../../src/commands.rs#L248)
@@ -100,7 +100,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 871 parts have no description.
+0 of 872 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

@@ -4,8 +4,9 @@
 
 use std::collections::HashSet;
 
-use ikarita_model::{NotLookedFor, Place, ReaderError};
+use ikarita_model::{NotLookedFor, Place};
 
+use crate::broken::Broken;
 use crate::entry::{DEAD_LETTER, Entry, LISTS, List, NOT_READ, Role, Slot};
 use ikarita_jsonc::{Member, Node, Value};
 
@@ -41,9 +42,9 @@ pub(crate) struct Crons {
 ///
 /// # Errors
 ///
-/// `BrokenManifest` for a key with a value of the wrong type, a missing
+/// `Broken` for a key with a value of the wrong type, a missing
 /// required field, an empty text, or two equal binding names (06a).
-pub(crate) fn fields(path: &str, file: usize, top: &Node) -> Result<FileFields, ReaderError> {
+pub(crate) fn fields(path: &str, file: usize, top: &Node) -> Result<FileFields, Broken> {
     let mut reader = Fields {
         path,
         file,
@@ -94,11 +95,10 @@ struct Fields<'a> {
 }
 
 impl Fields<'_> {
-    fn broken(&self, line: Option<u32>, message: String) -> ReaderError {
-        ReaderError::BrokenManifest {
-            path: self.path.to_owned(),
+    fn broken(&self, line: Option<u32>, message: String) -> Broken {
+        Broken {
             line,
-            message,
+            reason: message,
         }
     }
 
@@ -110,7 +110,7 @@ impl Fields<'_> {
     }
 
     /// A text that a key must hold: a string that is not empty.
-    fn text(&self, member: &Member, key: &str) -> Result<String, ReaderError> {
+    fn text(&self, member: &Member, key: &str) -> Result<String, Broken> {
         match &member.node.value {
             Value::Text(text) if text.is_empty() => {
                 Err(self.broken(Some(member.line), format!("{key} must not be empty")))
@@ -121,7 +121,7 @@ impl Fields<'_> {
     }
 
     /// Reads one scope, and gives its `name`.
-    fn scope(&mut self, table: &Node, env: Option<&str>) -> Result<Option<String>, ReaderError> {
+    fn scope(&mut self, table: &Node, env: Option<&str>) -> Result<Option<String>, Broken> {
         let prefix = env.map_or_else(String::new, |env| format!("env.{env}."));
         let name = match table.member("name") {
             Some(member) => Some(self.text(member, &format!("{prefix}name"))?),
@@ -144,7 +144,7 @@ impl Fields<'_> {
     }
 
     /// `triggers.crons` of a scope (21c): a table with a list of strings.
-    fn crons(&mut self, table: &Node, env: Option<&str>, prefix: &str) -> Result<(), ReaderError> {
+    fn crons(&mut self, table: &Node, env: Option<&str>, prefix: &str) -> Result<(), Broken> {
         let Some(triggers) = table.member("triggers") else {
             return Ok(());
         };
@@ -180,7 +180,7 @@ impl Fields<'_> {
         table: &'n Node,
         prefix: &str,
         list: &List,
-    ) -> Result<Option<&'n Member>, ReaderError> {
+    ) -> Result<Option<&'n Member>, Broken> {
         let mut node = table;
         let (last, containers) = list.path.split_last().unwrap_or((&"", &[]));
         for container in containers {
@@ -202,7 +202,7 @@ impl Fields<'_> {
         env: Option<&str>,
         prefix: &str,
         list: &List,
-    ) -> Result<(), ReaderError> {
+    ) -> Result<(), Broken> {
         let Some(member) = self.list_node(table, prefix, list)? else {
             return Ok(());
         };
@@ -239,7 +239,7 @@ impl Fields<'_> {
         env: Option<&str>,
         key: &str,
         list: &List,
-    ) -> Result<Entry, ReaderError> {
+    ) -> Result<Entry, Broken> {
         let mut entry = Entry {
             file: self.file,
             scope: env.map(str::to_owned),

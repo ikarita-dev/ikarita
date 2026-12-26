@@ -1,24 +1,21 @@
-use ikarita_model::{NotLookedFor, Place, ReaderError, StoreKind};
+use ikarita_model::{NotLookedFor, Place, StoreKind};
 
 use super::{FileFields, fields};
+use crate::broken::Broken;
 use crate::entry::{Entry, Role};
 
 const PATH: &str = "w/wrangler.toml";
 
-fn read_toml(text: &str) -> Result<FileFields, ReaderError> {
+fn read_toml(text: &str) -> Result<FileFields, Broken> {
     fields(PATH, 0, &crate::toml::parse(text).expect("valid TOML"))
 }
 
-fn read_json(text: &str) -> Result<FileFields, ReaderError> {
+fn read_json(text: &str) -> Result<FileFields, Broken> {
     fields(PATH, 0, &ikarita_jsonc::parse(text).expect("valid JSON"))
 }
 
-fn broken(line: Option<u32>, message: &str) -> Result<FileFields, ReaderError> {
-    Err(ReaderError::BrokenManifest {
-        path: PATH.to_owned(),
-        line,
-        message: message.to_owned(),
-    })
+fn broken(line: Option<u32>, message: &str) -> Result<FileFields, Broken> {
+    Err(Broken::new(line, message))
 }
 
 fn summary(entry: &Entry) -> String {

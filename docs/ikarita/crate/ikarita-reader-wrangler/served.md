@@ -27,6 +27,7 @@ None.
 
 - [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/served.rs:6`](../../../../crates/reader-wrangler/src/served.rs#L6)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/served.rs:7`](../../../../crates/reader-wrangler/src/served.rs#L7)
+- [module `ikarita-reader-wrangler::broken`](broken.md) · approximate · `use` line · [`crates/reader-wrangler/src/served.rs:9`](../../../../crates/reader-wrangler/src/served.rs#L9)
 
 ## Used by
 
@@ -38,9 +39,11 @@ None.
 flowchart TB
   crate__ikarita_jsonc("crate ikarita-jsonc · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_reader_wrangler__broken["module broken"]
   crate__ikarita_reader_wrangler__served["module served"]:::this
   crate__ikarita_reader_wrangler__served -.-> crate__ikarita_jsonc
   crate__ikarita_reader_wrangler__served -.-> crate__ikarita_model
+  crate__ikarita_reader_wrangler__served -.-> crate__ikarita_reader_wrangler__broken
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -1,0 +1,38 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 430,
+      "height": 206,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 370,
+        "height": 82,
+        "heightNow": 82
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "wrangler-broken-file · 0 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-broken-file",
+          "x": 125,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M215 64C215 95 162 95 162 126L162 142L162 148",
+      "boxes": [],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

@@ -10,6 +10,7 @@
 
 #![forbid(unsafe_code)]
 
+mod broken;
 mod entry;
 mod fields;
 mod files;
@@ -24,9 +25,11 @@ mod toml;
 pub use entry::not_looked_for_texts;
 
 use ikarita_model::{
-    CommandRunner, Facts, NotLookedFor, PartKind, Place, Reader, ReaderError, ReaderId, Tree,
+    CommandRunner, Facts, NotLookedFor, PartKind, Place, Reader, ReaderError, ReaderId, RouteFact,
+    ServedFact, Tree, WorkerMainFact,
 };
 
+use crate::broken::Broken;
 use crate::entry::REPLACED;
 use crate::stores::WranglerFile;
 use ikarita_jsonc::Node;
@@ -93,16 +96,23 @@ fn read_files(
             place: Some(Place::file(path)),
         })
         .collect();
-    for (index, path) in chosen.files.iter().enumerate() {
-        let top = parse_file(path, &bytes(path)?)?;
-        let read = fields::fields(path, index, &top)?;
-        served.extend(served::served(path, &top)?);
-        worker_mains.extend(served::worker_mains(path, &top)?);
-        let mains = served::mains(path, &top)?;
-        let (found, route_entries) = routes::routes(path, &top, &mains);
-        routes.extend(found);
-        not_looked_for.extend(route_entries);
-        job_files.push((read.crons, read.environments, mains));
+    let mut unread = Vec::new();
+    for path in &chosen.files {
+        let own = match one_file(path, wrangler_files.len(), &bytes(path)?) {
+            Ok(own) => own,
+            Err(broken) => {
+                let (entry, file) = broken.of(path);
+                not_looked_for.push(entry);
+                unread.push(file);
+                continue;
+            }
+        };
+        let read = own.fields;
+        served.extend(own.served);
+        worker_mains.extend(own.worker_mains);
+        routes.extend(own.routes);
+        not_looked_for.extend(own.route_entries);
+        job_files.push((read.crons, read.environments, own.mains));
         entries.extend(read.entries);
         not_looked_for.extend(read.not_looked_for);
         wrangler_files.push(WranglerFile {
@@ -144,11 +154,38 @@ fn read_files(
         runs: jobs.runs,
         mains: worker_mains,
         routes,
+        unread,
         ..Facts::default()
     };
     facts.sort();
     facts.check_unique_names()?;
     Ok(facts)
+}
+
+/// What one Wrangler file gives.
+struct OneFile {
+    fields: fields::FileFields,
+    served: Vec<ServedFact>,
+    worker_mains: Vec<WorkerMainFact>,
+    mains: Vec<(Option<String>, String)>,
+    routes: Vec<RouteFact>,
+    route_entries: Vec<NotLookedFor>,
+}
+
+/// Reads one Wrangler file, with its index in the files that can be read.
+fn one_file(path: &str, index: usize, bytes: &[u8]) -> Result<OneFile, Broken> {
+    let top = parse_file(path, bytes)?;
+    let fields = fields::fields(path, index, &top)?;
+    let mains = served::mains(path, &top)?;
+    let (routes, route_entries) = routes::routes(path, &top, &mains);
+    Ok(OneFile {
+        fields,
+        served: served::served(path, &top)?,
+        worker_mains: served::worker_mains(path, &top)?,
+        mains,
+        routes,
+        route_entries,
+    })
 }
 
 /// The bytes of a file, but at most one byte over the limit, so that a
@@ -163,12 +200,8 @@ fn read_at_most(path: &std::path::Path) -> std::io::Result<Vec<u8>> {
 }
 
 /// The tree of one Wrangler file (06a, "The parse").
-fn parse_file(path: &str, bytes: &[u8]) -> Result<Node, ReaderError> {
-    let broken = |line, message: &str| ReaderError::BrokenManifest {
-        path: path.to_owned(),
-        line,
-        message: message.to_owned(),
-    };
+fn parse_file(path: &str, bytes: &[u8]) -> Result<Node, Broken> {
+    let broken = Broken::new;
     if bytes.len() > LIMIT {
         return Err(broken(None, "it is larger than 10000000 bytes (10 MB)"));
     }
