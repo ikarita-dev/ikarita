@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T23:21:27+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:35:00+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,31 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`, on
+2026-12-27; nothing is published. It has only repairs: the right checks of a Rails app (D1030,
+D1031, in `33h`), and clippy for Linux in `cargo xtask ci` on a Mac (`16a`). The release adds no
+crate. The map data keeps format 10 and the snapshot keeps version 20.
+
+- **The public repositories.** Of 8 Rails apps, 7 have other addresses to check. The callbacks of
+  D1030 were compared before (`33h`, "The check of the callbacks"). For D1031, 18 addresses of
+  forem, discourse and fizzy change, and the reason of each was read in the code. Ten other
+  addresses, chosen before the comparison, show the right view.
+- **A repository on `0.1.0-alpha.41`.** Local builds of the two versions, with the mark of a
+  release, ran on each of the 195 examples. `0.1.0-alpha.41` can make the map of 194. `check` on
+  the old map gives exit 1, and `check` of `0.1.0-alpha.41` on the new map gives exit 2. After
+  `map`, `check` gives exit 0 for 193; `committed-map-safety` fails, as it must. In all 194 only
+  the version changes.
+- **The page.** Its style and script are the ones of `0.1.0-alpha.41`, with another version. The
+  tests of the size (224 000 bytes) and of the first picture (300 ms) pass.
+- **The work of `open --out`** is more for a Rails app, in instructions of the processor: 4 % for
+  discourse, 6 % for once-campfire, 10 % for mastodon and fizzy, 15 % for gumroad. The largest
+  difference in processor time is 0.5 s, for gumroad (10.6 and 11.1 s).
+- **An older share.** A share of `0.1.0-alpha.41` has the same keys as one of `0.1.0-alpha.39`, so
+  its test uses `snapshot-20.json` too.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 470 pass and 13 are
+  skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as
+  the last step, on the last commit itself.
 
 The release `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`, on
 2026-12-26; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018,
