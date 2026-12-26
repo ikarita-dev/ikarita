@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.43
+cargo install ikarita --locked --version 0.1.0-alpha.44
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.43
+cargo binstall ikarita@0.1.0-alpha.44
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -153,24 +153,22 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.42`
+## New since `0.1.0-alpha.43`
 
-**The map that your agent opens says why the code changed.** When your agent opens the map,
-you now see the list of commits, the reasons and what is different, as in your terminal.
-Before, that map had only the colours of the change.
+**A Livewire component of a Laravel app has its addresses to check.** Before, the map said
+that no route uses the component, also when each page shows it. In the public forum
+[laravel.io](https://github.com/laravelio/laravel.io), 0 of 9 components had addresses. Now
+all 9 have them, with the page of each address.
 
-For this, a small server stays on your computer after the command. It listens only on
-`127.0.0.1`, and it stops by itself 30 minutes after you close the last page. The command
-prints how to stop it now. When a sandbox blocks the server, the map is a file, and it says
-that the list is missing.
+**A route of a component shows its page.** In the public app
+[larapaper](https://github.com/usetrmnl/larapaper), 1 of 63 routes had a page. Now 24 have one.
 
-**A repair for a computer with more than one account.** While `ikarita open` ran, another
-account of the same computer could read the map and the files. Now only the address that
-your command prints opens the map.
+**What the map still does not know:** the PHP code in a Blade file, a component name that the
+code makes, and the layout of a component. The list of addresses says so.
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.43`. Your descriptions stay.
+of the team needs `0.1.0-alpha.44`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in

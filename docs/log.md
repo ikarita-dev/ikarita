@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- `0.1.0-alpha.44` is prepared on `release/0.1.0-alpha.44`; nothing is published. It has the addresses of the Livewire components of a Laravel app (D1060 to D1063).
 - The components of Livewire ([33b](/spec/33b-request-map-work.md), D1060 to D1063), on `fix/livewire-views`; nothing is published. In laravel.io the 9 components now have their addresses to check, and no file lost an address; in larapaper 24 of 63 routes have a page, before 1.
 - `0.1.0-alpha.43` is prepared on `release/0.1.0-alpha.43`; nothing is published. It has the list of the commits in the map that an agent opens (I33, D1021) and the secret address of the local server (D1022).
 - The local server of `open` gives the map only at an address with a secret (D1022, [23c](/spec/23c-open-for-an-agent.md)), on `fix/agent-opens-the-list`; nothing is published. Before, also in the published versions, another account of the same computer could read the map and the files while `open` ran in a terminal.

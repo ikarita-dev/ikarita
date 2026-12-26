@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:50:00+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,62 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.44`
+
+New since `0.1.0-alpha.43`: **a Livewire component of a Laravel app has its addresses to check.**
+
+**What was wrong:** a page of a Laravel app can hold a component of Livewire, for example a like
+button. The map did not know the tag of the component. So its card said "The map found no route that
+uses it", and you could believe that no page shows it.
+
+**What it does now:** the map follows the name of a component to its class and its view.
+
+- In a page: `<livewire:like-article />` and `@livewire('like-article')`.
+- In a route: `Route::livewire`, `Volt::route`, and a route that names the class.
+- Also a name that your code registers with `Livewire::component`.
+
+**Two public apps, before and now:**
+
+- [laravel.io](https://github.com/laravelio/laravel.io), a forum: 0 of 9 components had addresses to
+  check. Now all 9 have them. For example, `LikeArticle.php` has `GET /articles/{article}`.
+- [larapaper](https://github.com/usetrmnl/larapaper), an app for screens: 1 of 63 routes had a page.
+  Now 24 have one.
+
+**What a click starts is `approximate`.** A page always runs `render` and `mount` of its component.
+It runs a method such as `like` only when a person clicks. So the way of the address does not say
+that the page writes a like.
+
+**What the map still does not know:**
+
+- The PHP code of a component in a Blade file. When a model that only this code uses changes, the
+  address is missing.
+- A component with a class and a Blade file that both have the code. The map does not guess which one
+  runs. In larapaper this is `/dashboard`: it still has no page, and `DeviceDashboard.php` has no
+  address.
+- The layout of a component, and a component name that the code makes.
+
+In an app with Livewire, the end of `Addresses to check` says that the list can miss an address.
+We compared two public apps with Livewire 4. For Livewire 2 and 3 we have only test examples.
+
+### When you update from `0.1.0-alpha.43`
+
+In the committed map of a Laravel app with Livewire, the pages of the components and of the parts
+that they use change. In each other repository, only the version changes.
+
+- CI installs the version that the CI job file names. So CI stays on
+  `0.1.0-alpha.43` until you commit the new map.
+- With `0.1.0-alpha.44`, `ikarita check` fails until you run
+  `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
+  and the CI job file together.
+- Your descriptions stay as they are.
+- Then each person of the team needs `0.1.0-alpha.44`: an older ikarita
+  never writes over the map of a newer one, and its `ikarita check` says
+  which version to install.
+- A link that an older ikarita shared still opens, with the view of its
+  own version. The map data keeps format 10 (`ikarita map --json`).
+
+An update from an older version also brings what each version below changed.
 
 ## `0.1.0-alpha.43`
 
