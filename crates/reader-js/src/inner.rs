@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
 
-use crate::blocks::{Shape, walk};
+use crate::blocks::Shape;
 use crate::loads::Load;
 use crate::parse::{fixed_text, line_of, text};
 
@@ -120,12 +120,13 @@ pub(crate) fn inner(
     while is_in {
         let node = cursor.node();
         let name = key(node, source);
-        let in_class = node.parent().is_some_and(|own| own.kind() == "class_body");
+        let up = name.and_then(|_| node.parent());
+        let in_class = up.is_some_and(|own| own.kind() == "class_body");
         if let Some(name) = name.filter(|_| !in_class) {
             let (uses, loads) = uses(node);
             found.push(Inner {
                 name: name.to_owned(),
-                direct: node.parent() == object,
+                direct: up == object,
                 uses,
                 loads,
                 first: line_of(node),
@@ -183,28 +184,21 @@ pub(crate) fn base<'s>(node: Node<'_>, source: &'s str) -> Option<(&'s str, bool
     Some((text(name, source), is_fixed))
 }
 
-/// The calls of a statement that can start a sign-in or a sign-up: the
-/// library decides it with the name, and the reader with what the first name
-/// is.
-pub(crate) fn starts(statement: Node<'_>, source: &str) -> Vec<Start> {
-    let mut found = Vec::new();
-    walk(statement, &mut |node| {
-        if node.kind() != "call_expression" {
-            return;
-        }
-        let function = node.child_by_field_name("function");
-        let Some(names) = function.and_then(|own| names(own, source)) else {
-            return;
-        };
-        if names.iter().any(|own| crate::sign_in::can_start(own)) {
-            let arguments = node.child_by_field_name("arguments");
-            let first = arguments.and_then(|own| own.named_child(0));
-            found.push(Start {
-                names,
-                first: first.and_then(|own| fixed_text(own, source)),
-                line: line_of(node),
-            });
-        }
-    });
-    found
+/// A call that can start a sign-in or a sign-up: the library decides it with
+/// the name, and the reader with what the first name is.
+pub(crate) fn start(node: Node<'_>, source: &str) -> Option<Start> {
+    if node.kind() != "call_expression" {
+        return None;
+    }
+    let names = names(node.child_by_field_name("function")?, source)?;
+    if !names.iter().any(|own| crate::sign_in::can_start(own)) {
+        return None;
+    }
+    let arguments = node.child_by_field_name("arguments");
+    let first = arguments.and_then(|own| own.named_child(0));
+    Some(Start {
+        names,
+        first: first.and_then(|own| fixed_text(own, source)),
+        line: line_of(node),
+    })
 }
