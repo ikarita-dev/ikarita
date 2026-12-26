@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.41 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Install and set up: the reference of ikarita</title>
+<meta name="description" content="All the ways to install ikarita, what the first map writes, an update, and how to remove it.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.41">
+<script src="/site/site.js?v=0.1.0-alpha.41"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Install and set up: the reference of ikarita">
+<meta property="og:description" content="All the ways to install ikarita, what the first map writes, an update, and how to remove it.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/" aria-current="page">Guide</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Reference <span>Install and set up</span></summary>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up" aria-current="page">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</details>
+<nav class="g-menu" aria-label="Guide">
+<p class="g-menu-title">Guide</p>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up" aria-current="page">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>Install and set up</h1>
+<p class="g-lede">All the ways to install, what the first map writes into your repository, how to update, and how to remove it.</p>
+<section aria-labelledby="install">
+<h2 id="install"><a href="#install">Install</a></h2>
+<p>ikarita needs git 2.31 or later. To read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. Rust, TypeScript, JavaScript, Ruby, PHP and Python need nothing more: no <code>cargo</code>, no toolchain and no Node.js.</p>
+<h3>macOS and Linux</h3>
+<div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
+<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.41</span> from GitHub, checks its SHA-256 against <code>SHA256SUMS</code>, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. A wrong checksum stops it, and it installs nothing. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
+<p>ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not supported yet.</p>
+<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.41</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.41</code>.</p>
+<p><code class="g-long">IKARITA_VERSION=&lt;version&gt;</code> installs another version, <code class="g-long">IKARITA_INSTALL_DIR=&lt;folder&gt;</code> another folder, and <code>IKARITA_NO_SKILL=1</code> no skill. Put the variable before <code>sh</code>, for example <code>| IKARITA_NO_SKILL=1 sh</code>.</p>
+<h3 id="rust"><a href="#rust">With Rust</a></h3>
+<p><code>cargo install</code> builds ikarita in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
+<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.41</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.41" hidden>Copy</button></div>
+<p>With <a href="https://github.com/cargo-bins/cargo-binstall#installation">cargo-binstall</a>, an extra tool of cargo, there is no build:</p>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.41</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.41" hidden>Copy</button></div>
+<p>Each version is a pre-release for now, so both cargo commands name it.</p>
+</section>
+<section aria-labelledby="binaries">
+<h2 id="binaries"><a href="#binaries">Binaries</a></h2>
+<p>Each release on <a href="https://github.com/ikarita-dev/ikarita/releases">GitHub Releases</a> also has a binary for macOS and Linux, on arm64 and on x86-64: <code class="g-long">ikarita-&lt;version&gt;-&lt;target&gt;.tar.gz</code> for the targets <code>aarch64-apple-darwin</code>, <code>x86_64-apple-darwin</code>, <code>aarch64-unknown-linux-musl</code> and <code>x86_64-unknown-linux-musl</code>. The Linux binaries are static, so they run on each distribution. Each archive holds the binary <code>ikarita</code>, the two licences and the README. Check an archive before you use it, then put <code>ikarita</code> in a folder on your <code>PATH</code>:</p>
+<pre class="g-out"><code>sha256sum -c SHA256SUMS --ignore-missing
+gh attestation verify ikarita-&lt;version&gt;-&lt;target&gt;.tar.gz --repo ikarita-dev/ikarita
+tar -xzf ikarita-&lt;version&gt;-&lt;target&gt;.tar.gz ikarita</code></pre>
+<p>On macOS, use <code class="g-long">shasum -a 256 -c SHA256SUMS --ignore-missing</code>. A binary of a release and a <code>cargo install</code> from crates.io are release builds; a build from a clone is not (see <a href="#source">Build from source</a>).</p>
+</section>
+<section aria-labelledby="map">
+<h2 id="map"><a href="#map">Make the first map</a></h2>
+<p>Go to the folder of a git repository, and run:</p>
+<div class="command"><code>ikarita map</code><button type="button" class="copy" data-copy="ikarita map" hidden>Copy</button></div>
+<p class="g-see">You see, for the example app, a bike workshop (the list of new pages is shortened):</p>
+<pre class="g-out"><code>ikarita: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.
+ikarita: set the merge driver "ikarita" in the git setting of this clone.
+ikarita: wrote .github/workflows/ikarita.yml; CI checks the map at each push and pull request.
+ikarita: wrote the block of ikarita in AGENTS.md: the rules for agents.
+new       docs/ikarita/.gitattributes
+new       docs/ikarita/README.md
+new       docs/ikarita/data-store/database-postgresql.md
+…
+Wrote the map in docs/ikarita/: 55 new, 0 changed, 0 deleted, 0 unchanged.
+To commit the map, you can run:
+  git add docs/ikarita .github/workflows/ikarita.yml AGENTS.md
+  git commit -m "Add the ikarita map"</code></pre>
+<p>When parts have no description, one more line says how many, and how to write one.</p>
+<p>The first map writes <code>docs/ikarita/</code>, with one page for each part of the code. It also does these steps:</p>
+<ul class="g-list">
+<li>It installs four git hooks in <code>.git/hooks</code>: <code>pre-commit</code>, <code>pre-merge-commit</code>, <code>post-commit</code> and <code>post-merge</code>. They write the map again at each commit and merge, so run no <code>ikarita map</code> before a commit. A hook never stops a commit. A hook that was there moves to <code>.git/hooks/before-ikarita/</code> and still runs. Each other clone gets the hooks at its first <code>map</code>, <code>check</code> or <code>open</code>. With <code>core.hooksPath</code>, or with the script of a hook manager (husky, lefthook, the pre-commit framework), ikarita writes no hook by itself: <code>map</code> and <code>check</code> print one line, <code class="g-long">ikarita: the map does not update at each commit: …</code>, which names <code>ikarita hooks</code>. Run it one time. For a folder of hooks outside the repository, such as <code>~/.githooks</code> for all your repositories, it adds the four hooks of ikarita there. A hook that was there moves to <code>before-ikarita/</code> in that folder and still runs, and in a repository with no map the hooks do nothing. For a hook manager or a folder inside the repository, it prints the line to add to each hook (for the pre-commit framework, an item of <code>repos:</code> in <code>.pre-commit-config.yaml</code>).</li>
+<li>It sets the merge driver <code>ikarita</code> in the git setting of the clone. At a merge, a map page keeps the version of the current branch, and the hook makes the map of the merge.</li>
+<li>It writes <code>.github/workflows/ikarita.yml</code>, a CI job that runs <code>ikarita check</code> at each push and pull request, with the base commit of the change. Commit it. At a new version of ikarita, a file that you did not change is written again; in a file that you changed, only the line <code>IKARITA_VERSION</code> changes. A file of <code>0.1.0-alpha.8</code> or older that you changed gives no base commit, so the check of the descriptions does not run. To add it, give the step that runs <code>ikarita check</code> the variable <code>IKARITA_BASE</code> with the value <code class="g-long">$&#123;&#123; github.event_name == 'pull_request' &amp;&amp; 'HEAD^1' || github.event.before }}</code>, and give the checkout <code>fetch-depth: 0</code>.</li>
+<li>It installs the skill for agents in <code>~/.claude/skills/ikarita/</code> and <code>~/.agents/skills/ikarita/</code>, each only when <code>~/.claude</code> or <code>~/.agents</code> is there, and prints where. It never writes over a skill that ikarita did not write. After an update of ikarita, the next <code>map</code> updates the skill. It does nothing in CI, with <code>ikarita map --no-skill</code>, or when <code>IKARITA_NO_SKILL=1</code> is set.</li>
+<li>Each <code>ikarita map</code> writes a short block of rules for any agent into <code>AGENTS.md</code> at the root, between <code>&lt;!-- ikarita:start … --&gt;</code> and <code>&lt;!-- ikarita:end --&gt;</code>, and keeps it current: read <code>docs/ikarita/</code> before you change code, write the description of each part that you change and that has none, and write the reason in the body of each commit. It makes <code>AGENTS.md</code> when there is none, and never changes a line outside the block. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code> (<code>@AGENTS.md</code>). The hook puts the block into the commit only when the file has no other change that is not staged. It does nothing in CI, with <code>ikarita map --no-agents</code>, or when <code>IKARITA_NO_AGENTS=1</code> is set.</li>
+</ul>
+</section>
+<section aria-labelledby="commit">
+<h2 id="commit"><a href="#commit">Commit it</a></h2>
+<p>Commit the map, the CI job and <code>AGENTS.md</code> with the code. Do not edit <code>docs/ikarita/</code> by hand.</p>
+<div class="command"><code>git add docs/ikarita .github/workflows/ikarita.yml AGENTS.md &amp;&amp; git commit -m "Add the ikarita map"</code><button type="button" class="copy" data-copy="git add docs/ikarita .github/workflows/ikarita.yml AGENTS.md &amp;&amp; git commit -m &quot;Add the ikarita map&quot;" hidden>Copy</button></div>
+<p class="g-see">From now on, the hooks keep the map current. You do not run <code>ikarita map</code> before a commit.</p>
+</section>
+<section aria-labelledby="open">
+<h2 id="open"><a href="#open">Open it</a></h2>
+<p>Open the interactive map in the browser. It is one page on your computer. It uses no network until you click <code>Share</code>. The date of a description can come a moment after the rest of its card.</p>
+<div class="command"><code>ikarita open</code><button type="button" class="copy" data-copy="ikarita open" hidden>Copy</button></div>
+<p class="g-see">You see “Opened the map of bike-workshop in the browser.” and the map. This is the left part of the page:</p>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of a bike workshop in Next.js: the bar, the list with the folders and files of the repository, and the start of the picture: proxy.ts, which runs before the routes, and the folder app/ with a row for each page."></figure>
+</section>
+<section aria-labelledby="update">
+<h2 id="update"><a href="#update">Update</a></h2>
+<p>Install the new version in the same way. The committed map changes one time:</p>
+<ul class="g-list">
+<li>CI installs the version that the CI job file names. So CI stays on the old version until you commit the new map.</li>
+<li>With the new version, <code>ikarita check</code> fails until you run <code>ikarita map</code>, or commit, one time. Commit <code>docs/ikarita/</code>, <code>AGENTS.md</code> and the CI job file together.</li>
+<li>Your descriptions stay as they are.</li>
+<li>Then each person of the team needs the new version: an older ikarita never writes over the map of a newer one, and its <code>ikarita check</code> says which version to install.</li>
+<li>A link that an older ikarita shared still opens, with the view of its own version.</li>
+</ul>
+<p>What each version changed is in <a href="https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+</section>
+<section aria-labelledby="remove">
+<h2 id="remove"><a href="#remove">Remove</a></h2>
+<p>ikarita has no command that removes the hooks. In each clone:</p>
+<ol class="g-list">
+<li>Delete the four scripts that ikarita wrote: <code>.git/hooks/pre-commit</code>, <code>pre-merge-commit</code>, <code>post-commit</code> and <code>post-merge</code>, each only when its second line starts with <code># Written by ikarita</code>.</li>
+<li>Move each <code class="g-long">.git/hooks/before-ikarita/&lt;event&gt;</code> back to <code>.git/hooks/&lt;event&gt;</code>.</li>
+<li>Remove the merge driver: <code class="g-long">git config --local --remove-section merge.ikarita</code>.</li>
+</ol>
+<p>The next <code>ikarita map</code>, <code>check</code>, <code>open</code> or <code>share</code> installs the hooks and the merge driver again while the repository has <code>docs/ikarita/</code>. No option of ikarita stops this.</p>
+<p>The hooks that <code>ikarita hooks</code> added to a shared folder, such as <code>~/.githooks</code>, go in the same way: in that folder, delete each of the four files whose second line starts with <code># Written by ikarita</code>, and move each <code>before-ikarita/&lt;event&gt;</code> back. Only <code>ikarita hooks</code> writes there, so they do not come back. To stop using ikarita in a repository, also remove <code>docs/ikarita/</code>, <code>.github/workflows/ikarita.yml</code> and the block of ikarita in <code>AGENTS.md</code> in a commit.</p>
+</section>
+<section aria-labelledby="source">
+<h2 id="source"><a href="#source">Build from source</a></h2>
+<p>A build from source (a clone, <code>cargo install --path</code> or <code>--git</code>) is not a release: crates.io can lack its version. So it writes no CI job file and never raises the version of a map, and a new map gets its version with <code>+source</code> (for example <code>0.1.0-alpha.41+source</code>). The first release build (from crates.io, or a binary of a release) that runs on that map gives it its own version and writes the CI job file. A map that a build from source made with a newer version than this alpha still needs that build until the version is published, because this alpha does not write over it.</p>
+</section>
+
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

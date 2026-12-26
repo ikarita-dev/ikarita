@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Use it with your agent: the guide of {{NAME}}</title>
-<meta name="description" content="What to ask your coding agent when {{NAME}} is installed: open the map, share it, and say what a change can break before it writes code.">
+<meta name="description" content="Let your coding agent install the map, read it before it changes your code, and write the missing descriptions.">
 {{HEAD}}
 </head>
 <body>
@@ -12,61 +12,36 @@
 {{GUIDE_MENU}}
 <main id="main" class="g-text">
 <h1>Use it with your agent</h1>
-<p class="g-lede">With {{NAME}} installed, your agent can open the map for you, and read it before it changes the code.</p>
-<p id="prompt">Not installed yet? Your agent can do that too: <a href="/guide/#agent">paste one line</a>.</p>
-<section aria-labelledby="next">
-<h2 id="next"><a href="#next">What to ask next</a></h2>
-<p>Start a new session of your agent in the repository, so that it finds the skill. Then ask in your own words, for example:</p>
-<div class="command ask"><code>Open the {{NAME}} map of this repository.</code><button type="button" class="copy" data-copy="Open the {{NAME}} map of this repository." hidden>Copy</button></div>
-<p class="g-does">The agent runs <code>{{NAME}} open</code>, and the map opens in your browser. It is the map of the code as it is now, also with no map in the repository. No file of your working folder changes.</p>
-<div class="command ask"><code>Give me a link to the map that I can send to a colleague.</code><button type="button" class="copy" data-copy="Give me a link to the map that I can send to a colleague." hidden>Copy</button></div>
-<p class="g-does">The agent runs <code>{{NAME}} share <span class="nw">--days 7</span> <span class="nw">--json</span></code> and gives you the link. It stops after 7 days, and each person with the complete link can open the map. This also works when your agent runs in the cloud.</p>
-<div class="command ask"><code>I want to change lib/payments.ts. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change lib/payments.ts. Which parts use it, and what can my change break?" hidden>Copy</button></div>
-<p class="g-does">The agent reads the page of the part, with “Used by” and “Uses”, then checks the code. Use the names of your own parts.</p>
-<div class="command ask"><code>Keep the map in this repository.</code><button type="button" class="copy" data-copy="Keep the map in this repository." hidden>Copy</button></div>
-<p class="g-does">The agent runs <code>{{NAME}} map</code>. This one writes files into the repository, and git hooks then keep the map current at each commit. <a href="/guide/#map">What it writes</a></p>
-<p>In a repository that already has <code>docs/{{NAME}}/</code>, <code>open</code> and <code>share</code> also install the git hooks and the merge driver, inside <code>.git</code>, when they are missing.</p>
+<p class="g-lede">Your agent can install {{NAME}}, open the map for you, and read it before it changes your code.</p>
+<section aria-labelledby="install">
+<h2 id="install"><a href="#install">Let your agent install it</a></h2>
+<p id="prompt">Open Claude Code, Codex or another agent in your repository, and paste:</p>
+{{PROMPT}}
+<p>The agent looks at your computer, shows a list and stops. Nothing is installed or changed until you say yes. <a href="/guide/agents-and-json#list">See the list</a>, or read <a href="/setup.md">setup.md</a> before you paste.</p>
 </section>
-<section aria-labelledby="skill">
-<h2 id="skill"><a href="#skill">The skill</a></h2>
-<p>The skill tells an agent how to show you the map, how to read it, how to keep it, and how to write a missing description. The <a href="/guide/#install">install script</a> installs it. The first <code>{{NAME}} map</code> in a repository also installs it for you, as it installs the git hooks:</p>
-<div class="command"><code>{{NAME}} map</code><button type="button" class="copy" data-copy="{{NAME}} map" hidden>Copy</button></div>
-<p>It writes <code>~/.claude/skills/{{NAME}}/SKILL.md</code> when you have <code>~/.claude</code>, and <code>~/.agents/skills/{{NAME}}/SKILL.md</code> when you have <code>~/.agents</code>, which other agent tools read. It never writes over a skill that {{NAME}} did not write, and it prints where it wrote. After an update of {{NAME}}, the next <code>{{NAME}} map</code> updates the skill. It does nothing in CI, with <code>{{NAME}} map --no-skill</code>, or when <code>{{NAME_UPPER}}_NO_SKILL=1</code> is set.</p>
-<p>To install it again, or in the folder of another agent tool, run <code>{{NAME}} skill</code> or <code>{{NAME}} skill --dir &lt;folder&gt;</code>.</p>
-<p>An agent with no skill can still read the map: tell it to start at <code>docs/{{NAME}}/README.md</code>.</p>
-<p>Each <code>{{NAME}} map</code> also writes a short block of rules into <code>AGENTS.md</code> in the repository, which most agent tools read: read the map before a change, write the description of each changed part that has none, add no description comment to a code file, and say in the body of each commit what was wrong or missing for the user. The page shows this reason in <a href="/guide/see-a-change#why">the change view</a>. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. It never changes a line outside the block. It does nothing in CI, with <code>{{NAME}} map <span class="nw">--no-agents</span></code>, or when <code>{{NAME_UPPER}}_NO_AGENTS=1</code> is set.</p>
+<section aria-labelledby="next">
+<h2 id="next"><a href="#next">Ask for the map</a></h2>
+<p>Start a new session, so that the agent finds the skill of {{NAME}}. Then ask in your own words:</p>
+<div class="command ask"><code>Open the {{NAME}} map of this repository.</code><button type="button" class="copy" data-copy="Open the {{NAME}} map of this repository." hidden>Copy</button></div>
+<div class="command ask"><code>Give me a link to the map that I can send to a colleague.</code><button type="button" class="copy" data-copy="Give me a link to the map that I can send to a colleague." hidden>Copy</button></div>
+</section>
+<section aria-labelledby="keep">
+<h2 id="keep"><a href="#keep">Give the map to each agent</a></h2>
+<p>This puts the map into your repository, so that an agent reads it before it changes the code:</p>
+<div class="command ask"><code>Keep the map in this repository.</code><button type="button" class="copy" data-copy="Keep the map in this repository." hidden>Copy</button></div>
+<p>The agent runs <code>{{NAME}} map</code>. It writes the pages in <code>docs/{{NAME}}/</code>, git hooks that keep them current at each commit, a CI job, and a short block of rules in <code>AGENTS.md</code>. <a href="/guide/install-and-set-up#map">All that it writes</a></p>
+<p>The rules ask each agent for three things: read the map before a change, describe each part that it changes, and write the reason in each commit. You see this reason in <a href="/guide/see-a-change#why">What changed</a>.</p>
 </section>
 <section aria-labelledby="before">
-<h2 id="before"><a href="#before">Ask before a change</a></h2>
-<p>These use the map in the repository, <code>docs/{{NAME}}/</code>.</p>
-<div class="command ask"><code>Read the map in docs/{{NAME}}/ and explain the architecture of this repository in ten lines.</code><button type="button" class="copy" data-copy="Read the map in docs/{{NAME}}/ and explain the architecture of this repository in ten lines." hidden>Copy</button></div>
-<div class="command ask"><code>I want to add a discount code to an order. Which parts must change? Use the map, then check the code.</code><button type="button" class="copy" data-copy="I want to add a discount code to an order. Which parts must change? Use the map, then check the code." hidden>Copy</button></div>
-<div class="command ask"><code>Which parts use the table invoices, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the table invoices, and where in the code?" hidden>Copy</button></div>
-</section>
-<section aria-labelledby="after">
-<h2 id="after"><a href="#after">Ask after a change</a></h2>
+<h2 id="before"><a href="#before">Ask before and after a change</a></h2>
+<div class="command ask"><code>I want to change app/Models/Tag.php. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change app/Models/Tag.php. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+<div id="after"></div>
 <div class="command ask"><code>Check each part that uses the parts you changed. Tell me which ones you read and what you found.</code><button type="button" class="copy" data-copy="Check each part that uses the parts you changed. Tell me which ones you read and what you found." hidden>Copy</button></div>
-<div class="command ask"><code>Look at the diff of docs/{{NAME}}/. Which relations between parts are new, and do we want them?</code><button type="button" class="copy" data-copy="Look at the diff of docs/{{NAME}}/. Which relations between parts are new, and do we want them?" hidden>Copy</button></div>
-</section>
-<section aria-labelledby="describe">
-<h2 id="describe"><a href="#describe">Ask for the missing descriptions</a></h2>
-<p>A description says what a part does. A person or an agent writes it. It goes into a description file in <code>docs/{{NAME}}/descriptions/</code>, one file for each app, for each language. No code file changes. There is nothing to set up. An agent describes each part that it changes, and you review it as a normal change. The agent runs:</p>
-<div class="command"><code>{{NAME}} describe src/pay.ts 'Pays an order.' <span class="nw">--by claude-code/claude-opus-5-5</span></code><button type="button" class="copy" data-copy="{{NAME}} describe src/pay.ts 'Pays an order.' --by claude-code/claude-opus-5-5" hidden>Copy</button></div>
-<p>Each text keeps who wrote it, when, and for which commit. The card shows it, and one quiet line says when the code changed after the text. A change of only comments or empty lines does not count. In a link that you share, the name of a person is shown as "a person".</p>
-<p>You can also write one yourself: run <code>{{NAME}} open</code> in a terminal, select a part, and click <code>Edit</code> or <code>Add a description</code> on its card. <code>Save</code> writes the description file, and <code>Commit</code> commits only that file and the pages of the map.</p>
-<p>A doc comment that a part has at the top of its file is also its description. When a part has both, the box shows the text of the description file, and the card shows both. To copy the comments that you have into the description files, run <code>{{NAME}} describe <span class="nw">--import</span></code>; it changes no code file. You can delete the old comments after it.</p>
-<p>To keep the texts only on your computer, add <code>docs/{{NAME}}/descriptions/</code> to <code>.gitignore</code>. Then <code>{{NAME}} open</code> and <code>{{NAME}} share</code> show them, the committed map does not hold them, and no check asks for one.</p>
-<p>To write the missing ones now, ask:</p>
-<div class="command ask"><code>Find the parts with no description in docs/{{NAME}}/README.md. Read their code, and describe each one with {{NAME}} describe.</code><button type="button" class="copy" data-copy="Find the parts with no description in docs/{{NAME}}/README.md. Read their code, and describe each one with {{NAME}} describe." hidden>Copy</button></div>
-</section>
-<section aria-labelledby="json">
-<h2 id="json"><a href="#json">Give it data</a></h2>
-<p>This prints the parts and the relations as JSON, also for changes that are not committed. It writes no file:</p>
-<div class="command"><code>{{NAME}} map <span class="nw">--json</span> <span class="nw">--dry-run</span></code><button type="button" class="copy" data-copy="{{NAME}} map --json --dry-run" hidden>Copy</button></div>
 </section>
 <section aria-labelledby="limits">
 <h2 id="limits"><a href="#limits">What to tell your agent</a></h2>
-<p>The map shows only the relations that it looks for. A call over the network, for example, is not on it. So the map says where to look first, and the code has the last word.</p>
+<p>The map says where to look first. The code has the last word: the map does not have <a href="/guide/limits">each relation</a>.</p>
+<p>More: <a id="skill" href="/guide/agents-and-json#skill">the skill</a>, <a id="describe" href="/guide/agents-and-json#describe">the descriptions</a>, <a id="json" href="/guide/agents-and-json#json">the map as JSON</a>.</p>
 </section>
 {{GUIDE_NEXT}}
 </main>

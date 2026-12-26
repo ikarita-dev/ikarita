@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-27
+
+- The guide for new engineers ([30b](/spec/30b-agent-install.md)), on `docs/guide-for-new-engineers`; nothing is published. Seven short pages, a reference of nine pages, a README of less than 250 lines, `CHANGELOG.md`, `CONTRIBUTING.md` and the form `What stopped you?`.
+
 ## 2026-12-26
 
 - The release `0.1.0-alpha.39` is published (run 51959299232, the tag on 8687e544f): in a Next.js app a person can follow one address, and a click on Change opens in each app.
