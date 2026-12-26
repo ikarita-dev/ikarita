@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:47:27+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:32:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,26 +14,24 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.39` (2026-12-26, run 51959299232), tag
-  `v0.1.0-alpha.39` on `8687e544f`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.42` (2026-12-27, run 52014688796), tag
+  `v0.1.0-alpha.42` on `a1a6876b8`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-  The new home page is live; the owner confirmed it on 2026-12-26 (D943).
-- **Prepared, not published:** `0.1.0-alpha.40` on `release/0.1.0-alpha.40`: a file
-  that ikarita cannot read never stops the map, Rust code needs no `cargo`, and the order of
-  the members of a workspace does not change the map.
-- **Prepared after it, not published:** `0.1.0-alpha.41` on `release/0.1.0-alpha.41`: the right
-  addresses of a Rust app with Axum (I30).
-- **Prepared after that, not published:** `0.1.0-alpha.42` on `release/0.1.0-alpha.42`: the right
-  checks of a Rails app, only repairs.
-- **Prepared after that, not published:** `0.1.0-alpha.43` on `release/0.1.0-alpha.43`: the list of the
+  The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
+  since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
+- **Prepared, not published:** `0.1.0-alpha.43` on `release/0.1.0-alpha.43`: the list of the
   commits in the map that an agent opens, with `fix/agent-opens-the-list`.
 - **Prepared after that, not published:** `0.1.0-alpha.44` on `release/0.1.0-alpha.44`: the addresses of
   the Livewire components of a Laravel app, with `fix/livewire-views`.
 - **Prepared after that, not published:** `0.1.0-alpha.45` on `release/0.1.0-alpha.45`: the first picture
   starts at the main file of the routes, and its numbers are true, with `fix/true-first-picture`.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
-  pull request. Then come a shorter guide and README, and the feedback of other engineers.
-- **In work:** the comment in a pull request, on `docs/pull-request-comment`.
+  pull request. Then comes the feedback of other engineers.
+- **Accepted by the lead, for the next versions:** Livewire (`fix/livewire-views`), the right
+  first picture (`fix/true-first-picture`), and the comment in a pull request
+  (`feat/pull-request-comment`). The first real comment waits for the owner.
+- **Waits for the owner:** the page Examples with maps of public projects, on
+  `docs/examples-of-known-projects`.
 - **Paused:** follow one address for Rails (I29), on `feat/rails-follow`. Its state is in
   `docs/TASKS.md` of that branch. Keep the branch.
 - **The second part of the audit** (a reader answers questions with only the map) waits: the
@@ -47,12 +45,10 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.40` (with
-  `fix/one-manifest-stops-the-map` and `fix/order-of-members`), `release/0.1.0-alpha.41` (with
-  `fix/addresses-with-no-prefix`), `release/0.1.0-alpha.42` (with
-  `fix/rails-callbacks-and-redirects` and `fix/linux-dead-helper`), the paused branch (above),
+- **Branches with work on them:** `release/0.1.0-alpha.43` (with
+  `fix/agent-opens-the-list`), the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.39`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.42`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -83,17 +79,17 @@ and the newest entries of the [log](/log.md).
   (I33, D1021, [23c](/spec/23c-open-for-an-agent.md)): the local server continues after the command and
   stops by itself. The local server gives the map only at an address with a secret (D1022). Snapshot 20,
   map data format 10. The owner has not confirmed the decisions of the lead.
-- **`0.1.0-alpha.42`** (prepared, not published): repairs for Rails
+- **`0.1.0-alpha.42`** (run 52014688796): repairs for Rails
   ([33h](/spec/33h-request-map-rails-addresses.md)). A callback that a controller skips is not on its
   addresses (D1030): older versions could show a sign-in check on an open address. An action that
   always gives data shows no page (D1031). Snapshot 20, map data format 10. The owner has not
   confirmed the decisions of the lead.
-- **`0.1.0-alpha.41`** (prepared, not published): each router of a Rust app keeps its own prefix
+- **`0.1.0-alpha.41`** (run 51986524706): each router of a Rust app keeps its own prefix
   (I30, D1018, [33d](/spec/33d-request-map-rust-work.md)), and an address says when the map does not
   know its start (D1019, [35a](/spec/35a-follow-one-address.md)). A route behind `if T::CONSTANT`
   still shows for each type. Snapshot 20, map data format 10. The owner has not confirmed the
   decisions of the lead.
-- **`0.1.0-alpha.40`** (prepared, not published): the Rust reader reads each `Cargo.toml`
+- **`0.1.0-alpha.40`** (run 51971298279): the Rust reader reads each `Cargo.toml`
   itself and runs no `cargo` (I26, D986, [04a](/spec/04a-rust-reader.md)). One broken `Cargo.toml`,
   `go.mod` or Wrangler file takes only its own parts from the map, and the terminal and the page
   name it (D1010 to D1013). The order of the members of a workspace changes nothing (I27, D1014).

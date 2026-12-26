@@ -27,6 +27,9 @@ pub(crate) use running::running_groups;
 
 /// The longest wait between two looks at a running program.
 const LONGEST_WAIT: Duration = Duration::from_millis(20);
+/// The first wait for the end of a program that closed its output. The
+/// system closes the files of a program just before it says that it ended.
+const FIRST_WAIT: Duration = Duration::from_micros(100);
 
 /// One call of an outside program.
 #[derive(Clone, Debug)]
@@ -207,6 +210,7 @@ fn watch(
     deadline: Instant,
 ) -> Result<ExitStatus, CallError> {
     let mut status = None;
+    let mut wait = FIRST_WAIT;
     loop {
         if status.is_none() {
             status = child.try_wait().map_err(CallError::Running)?;
@@ -230,9 +234,20 @@ fn watch(
         if now >= deadline {
             return Err(CallError::TimedOut);
         }
-        wait_for_output(stdout, stderr, (deadline - now).min(LONGEST_WAIT))
-            .map_err(CallError::Running)?;
+        let left = deadline - now;
+        if stdout.is_closed() && stderr.is_closed() {
+            // No pipe can wake us: short looks first, then longer ones.
+            std::thread::sleep(left.min(wait));
+            wait = longer(wait);
+        } else {
+            wait_for_output(stdout, stderr, left.min(LONGEST_WAIT)).map_err(CallError::Running)?;
+        }
     }
+}
+
+/// The next wait: a program that lives on with no output costs few looks.
+fn longer(wait: Duration) -> Duration {
+    (wait * 2).min(LONGEST_WAIT)
 }
 
 /// Waits until a pipe has bytes or is closed, at most for the time, and

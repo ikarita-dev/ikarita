@@ -18,8 +18,7 @@ const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\
 
 function makeWhy(page) {
   const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move } = page;
-  let commits = [];
-  let [unread, lost] = [];
+  let [commits, unread, lost] = [[]];
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
   const differs = globalThis.{{NAME}}Differs(page);
   const keyOf = (item) => item.commit.slice(0, 10);
@@ -27,13 +26,14 @@ function makeWhy(page) {
   globalThis.{{NAME}}Ask('/reasons').then((all) => {
     ({ commits, unread } = all);
     if (all.notCommitted.length > 0) commits.unshift({ commit: NOW, day: 'Now', subject: 'Not committed yet', body: '', files: all.notCommitted });
-    // A short hash that a person wrote is enough.
-    const same = world.commit && commits.find((item) => item.commit.startsWith(world.commit));
-    const notices = world.commit && !same ? [`The position names a commit that is not in this list of changes: ${world.commit}.`] : [];
-    if (world.view === 'change' || world.commit) move({ commit: same ? keyOf(same) : null }, { replace: true, redraw: true, notices });
+    return globalThis.{{NAME}}Redraw(() => {
+      // A short hash that a person wrote is enough.
+      const same = world.commit && commits.find((item) => item.commit.startsWith(world.commit));
+      if (world.view === 'change' || world.commit) move({ commit: same ? keyOf(same) : null }, { replace: true, redraw: true, notices: !world.commit || same ? [] : [`The position names a commit that is not in this list of changes: ${world.commit}.`] });
+    });
   }).catch(() => {
     lost = globalThis.{{NAME}}Gone('see the changes');
-    if (lost) move({}, { replace: true, redraw: true });
+    if (lost) globalThis.{{NAME}}Redraw(() => move({}, { replace: true, redraw: true }));
   });
 
   // The name of a box as the picture has it: `telephony/`, `public_assets.rs`.
