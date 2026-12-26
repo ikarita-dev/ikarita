@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:09:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:24:00+09:00" }
 ---
 
 ## Question
@@ -894,12 +894,11 @@ crate. The map data keeps format 10 and the snapshot keeps version 20.
 - **An older share.** A share of `0.1.0-alpha.43` has the same keys as one of `0.1.0-alpha.39`, so
   its test uses `snapshot-20.json` too.
 - **Not tested:** a public app with Livewire 2 or 3; only test examples have them.
-- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 524 pass and 13 are
+- **After the merge of `0.1.0-alpha.43`** with its two last repairs, on `merge/43-into-44`: the view and
+  the site are made again, and all the tests ran again.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 533 pass and 13 are
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
-- **After the merge of `0.1.0-alpha.43`** with its two last repairs, on `merge/43-into-44`: the view and
-  the site are made again. The numbers of the tests above are from before this merge. The complete
-  browser tests, the tests of the share and `cargo xtask ci` must run again before the release.
 
 The release `0.1.0-alpha.43` is prepared on `release/0.1.0-alpha.43`, on
 2026-12-27; nothing is published. The map that an agent opens has the list of the commits (I33,
