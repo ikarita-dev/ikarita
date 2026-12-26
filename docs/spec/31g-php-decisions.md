@@ -4,7 +4,7 @@ title: "ikarita spec 31g — the PHP reader: the decisions, out of scope and the
 description: "The decision rows D552 to D586 of the PHP reader, each with its mark (confirmed by the owner on 2026-12-23, or a proposal of the lead), what stays out of all three releases and which platforms are not covered, the pages of the official documentation that each rule comes from with their versions, and what the author did not verify. The last of seven files on the PHP reader."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:06:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:27:19+09:00" }
 ---
 
 This file is the last of seven files on the PHP reader (issue 9).
@@ -102,7 +102,9 @@ on the map. The release text says that WordPress is not covered.
   CakePHP 2. They get the rules of a package or of plain PHP: box, files,
   class lines, services. No routes and no words of their own. The release
   text names them.
-- The content of Blade, Twig and PHP templates; Livewire and Blade tags.
+- The content of Blade, Twig and PHP templates, but for the names that
+  [33b](/spec/33b-request-map-work.md) follows: other templates, files for the browser and
+  the components of Livewire.
 - The class that the container gives for an interface; the type of a
   variable; magic methods; `class_alias`; a class name in a string or in
   a PHPDoc block.

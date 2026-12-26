@@ -12,7 +12,7 @@ use super::layouts::{Around, HOOKS, bases};
 use super::settings::Settings;
 use super::shown::{of_pages, of_templates};
 use super::stations::is_model;
-use super::{Folders, Passes};
+use super::{Folders, Livewire, Passes};
 use crate::apps::Source;
 use crate::child::PhpFiles;
 use crate::classes::Classes;
@@ -28,6 +28,7 @@ pub(crate) struct Context<'r> {
     pub files: &'r PhpFiles,
     pub classes: &'r Classes<'r>,
     pub folders: &'r [Folders],
+    pub livewire: &'r Livewire<'r>,
 }
 
 impl Context<'_> {

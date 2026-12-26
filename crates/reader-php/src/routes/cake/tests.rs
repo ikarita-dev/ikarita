@@ -42,7 +42,7 @@ fn lines(drawn: &Drawn) -> Vec<String> {
                 Target::Class(class, method) => {
                     format!("{class}::{}", method.as_deref().unwrap_or(""))
                 }
-                Target::App | Target::Unknown => "?".to_owned(),
+                Target::App | Target::Component(_) | Target::Unknown => "?".to_owned(),
             };
             format!("{} {} {target}", route.method, route.path)
         })

@@ -30,14 +30,14 @@ None.
 - [module `ikarita-reader-php::parse`](parse.md) · approximate · `use` line · [`crates/reader-php/src/classes.rs:6`](../../../../crates/reader-php/src/classes.rs#L6)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/classes.rs:7`](../../../../crates/reader-php/src/classes.rs#L7)
 
-Indirect: 19 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:11`](../../../../crates/reader-php/src/entry_points.rs#L11)
 - [module `ikarita-reader-php::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/facts.rs:10`](../../../../crates/reader-php/src/facts.rs#L10)
 - [module `ikarita-reader-php::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-php/src/jobs.rs:8`](../../../../crates/reader-php/src/jobs.rs#L8)
-- [module `ikarita-reader-php::request`](request.md) · approximate · 3 relations of parts inside · [`crates/reader-php/src/request/layouts.rs:9`](../../../../crates/reader-php/src/request/layouts.rs#L9)
+- [module `ikarita-reader-php::request`](request.md) · approximate · 4 relations of parts inside · [`crates/reader-php/src/request/layouts.rs:9`](../../../../crates/reader-php/src/request/layouts.rs#L9)
 
 Indirect: 22 more parts, through the parts above.
 

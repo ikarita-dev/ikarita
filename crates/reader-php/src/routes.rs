@@ -16,6 +16,8 @@ pub(crate) enum Target {
     Class(String, Option<String>),
     /// Code of the route file, or a template with no controller (D577).
     App,
+    /// A component of Livewire, by its name.
+    Component(String),
     /// A controller that the text of the code does not name.
     Unknown,
 }
@@ -52,6 +54,8 @@ pub(crate) enum ViewName {
     Blade(String),
     Inertia(String),
     Twig(String),
+    /// The path of a template, from the root of the repository.
+    File(String),
 }
 
 impl Drawn {

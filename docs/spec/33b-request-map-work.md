@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:27:19+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -200,6 +200,42 @@ addresses that the list did not have come from the ways of "What the map does
 not follow" (33a). In passbolt_api and monica many files have also
 approximate addresses, and some of these are false. A repository of plugins of
 CakePHP with no app (croogo) has no path of a request and no list.
+
+# The components of Livewire
+
+A page of a Laravel app can hold a component of Livewire. Before, the reader did not know
+the tag, so a changed component gave no address, and the card said that the map found no
+route (D1060 to D1063). The reader follows a component only in an app that names
+`livewire/livewire`, `livewire/volt` or `livewire/flux` in its `composer.json`.
+
+| The code | What it gives |
+| --- | --- |
+| `<livewire:orders.table-row />`, `@livewire('orders.table-row')` | the component of the name |
+| `@livewire(\App\Livewire\Row::class)` | the class; a short name with no `\` gives nothing |
+| `Route::livewire`, `Volt::route`, `Route::get('/x', Row::class)` | the component answers the route |
+
+A name is, in this order:
+
+1. the class that a provider registers with `Livewire::component('name', X::class)`;
+2. the class `Orders\TableRow`, `Orders\TableRow\Index` or `Orders\TableRow\TableRow` in
+   `App\Livewire` (3 and 4) or `App\Http\Livewire` (2);
+3. the Blade file with the code of the component, in `components`, `livewire` or `pages`
+   of `resources/views`, also with the sign `⚡` of Livewire 4. It starts with `<?php`, or
+   it has its code in a file beside it. `pages::x` and `layouts::x` are in these folders.
+
+When 2 and 3 both exist, the code does not say which one runs: the two are `approximate`
+in a page, and a route gets none of them.
+
+**The view** of a class is the one that `render` names. With no `render`, it is the usual
+one: `LikeArticle` has `livewire/like-article`.
+
+**What runs:** `render`, `mount`, `boot`, `booted`, `rendering`, `rendered` and `dehydrate`
+run when the page shows, so their data is on the way of the address. Another method runs
+when a person uses the page: its files are `approximate`, and it is not on the way.
+
+**Not followed:** the PHP code in a Blade file, a name that the code makes, the layout of a
+component, and other folders in `config/livewire.php`. One sentence at the end of
+`Addresses to check` says it, only in an app with Livewire.
 
 # Out of scope
 

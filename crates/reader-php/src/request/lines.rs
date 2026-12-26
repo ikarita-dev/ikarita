@@ -7,9 +7,10 @@ use ikarita_model::{
 
 use super::folders::is_template;
 use super::layouts::Around;
+use super::livewire::{Called, Component, Livewire};
 use super::settings::Settings;
 use super::stations::way_in;
-use super::templates::{self, Named};
+use super::templates::{self, Named, component};
 use super::{Folders, Passes, Shows};
 use crate::apps::Source;
 use crate::child::PhpFiles;
@@ -53,7 +54,7 @@ pub(crate) fn uses(
     run: &Run,
     kept: &[Vec<&str>],
     files: &PhpFiles,
-    folders: &[Folders],
+    (folders, livewire): (&[Folders], &Livewire<'_>),
     (passes, around): (&Passes, &[Around]),
     parts: &[PartFact],
 ) -> Result<Vec<UsesFact>, ReaderError> {
@@ -122,8 +123,28 @@ pub(crate) fn uses(
             let text = files.bytes(path, LIMIT)?;
             for (line, named) in templates::of(app, path, &String::from_utf8_lossy(&text)) {
                 let place = || Place::line(path, line);
+                if let Some(called) = component(&named) {
+                    for found in livewire.find(at, called)? {
+                        let to = match &found {
+                            Component::Class(_, path) => Some(name(&PHP_FILE, path)?),
+                            Component::Template(path) => {
+                                own.templates.get(folder_of(path)).cloned()
+                            }
+                        };
+                        if let Some(to) = to {
+                            let fact = FactKind::IncludesTemplate;
+                            let label = match called {
+                                Called::Name(name) => name,
+                                Called::Class(_) => short(app, found.path()),
+                            };
+                            add(&mut lowest, (from, &to), fact, place(), label);
+                        }
+                    }
+                    continue;
+                }
                 for named in named {
                     match named {
+                        Named::Component(_) => {}
                         Named::Template(to) if holds(&to) => {
                             if let Some(part) = own.templates.get(folder_of(&to)) {
                                 let fact = FactKind::IncludesTemplate;

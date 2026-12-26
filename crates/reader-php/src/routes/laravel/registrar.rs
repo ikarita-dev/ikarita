@@ -110,7 +110,8 @@ impl Laravel<'_> {
                 let last = if name == "fallback" { 0 } else { shift + 1 };
                 let action = link.arg(last, "action");
                 let target = match name {
-                    "view" | "inertia" | "livewire" => Target::App,
+                    "livewire" => component(action),
+                    "view" | "inertia" => Target::App,
                     _ => {
                         let uses = after.iter().find(|link| link.is("uses"));
                         inner.target(uses.and_then(|link| link.arg(0, "action")).or(action))
@@ -193,5 +194,16 @@ impl Laravel<'_> {
     pub(super) fn add(&mut self, list: &[String], path: &str, target: &Target, place: &Place) {
         let path = plain_parameters(&slashed(path));
         self.out.route(list, &path, target, place);
+    }
+}
+
+/// The target of `Route::livewire` and of `Volt::route`.
+pub(super) fn component(action: Option<&Value>) -> Target {
+    match action {
+        Some(Value::Class(class)) => Target::Class(class.clone(), None),
+        Some(action) => action
+            .text()
+            .map_or(Target::App, |name| Target::Component(name.to_owned())),
+        None => Target::App,
     }
 }

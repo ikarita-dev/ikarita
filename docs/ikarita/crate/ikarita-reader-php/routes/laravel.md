@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Finds the routes of a Laravel app: it follows the route files that the bootstrap file and the providers load.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 41f3510. The code changed after this text.
 
 ## Entry points and pages
 
@@ -35,7 +35,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:19`](../../../../../crates/reader-php/src/entry_points.rs#L19)
+- [module `ikarita-reader-php::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:21`](../../../../../crates/reader-php/src/entry_points.rs#L21)
 
 ## Neighbours
 

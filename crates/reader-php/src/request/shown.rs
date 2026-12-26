@@ -5,7 +5,7 @@ use ikarita_model::{ReaderError, Stop};
 use super::Passes;
 use super::folders::is_template;
 use super::steps::{Context, Steps};
-use super::templates::{self, Named};
+use super::templates::{self, Named, component};
 use crate::engine::LIMIT;
 use crate::paths::in_folder;
 
@@ -46,10 +46,22 @@ pub(super) fn of_templates(
     steps: &mut Steps,
 ) -> Result<(), ReaderError> {
     let app = &context.run.apps.list[at];
+    for path in &context.kept[at] {
+        context.livewire.steps(at, path, steps);
+    }
     for path in context.repo.iter().filter(|path| is_template(app, path)) {
         let text = context.files.bytes(path, LIMIT)?;
         for (_, named) in templates::of(app, path, &String::from_utf8_lossy(&text)) {
+            if let Some(called) = component(&named) {
+                let found = context.livewire.find(at, called)?;
+                for own in &found {
+                    let to = context.livewire.stop(own);
+                    steps.add(Stop::file(path), to, found.len() == 1);
+                }
+                continue;
+            }
             let found = named.into_iter().find_map(|named| match named {
+                Named::Component(_) => None,
                 Named::Template(to) => context.holds(&to).then_some(to),
                 Named::Browser(to) => {
                     let to = in_folder(app.web.as_deref()?, &to);

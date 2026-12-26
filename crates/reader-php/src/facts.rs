@@ -57,11 +57,19 @@ pub(crate) fn facts(
         entries,
         jobs,
         passes,
+        registered,
     } = entry_points::add(repo, run, &kept, files, &folders, &mut parts)?;
     list.extend(entries);
     let classes = Classes::new(repo, run, &kept, files);
     request::add_stations(run, &kept, files, &classes, &folders, &passes, &mut parts);
     let around = request::layouts(repo, run, files, &classes, &passes);
+    let livewire = request::Livewire {
+        repo,
+        run,
+        files,
+        classes: &classes,
+        registered: &registered,
+    };
     let context = request::Context {
         repo,
         run,
@@ -69,6 +77,7 @@ pub(crate) fn facts(
         files,
         classes: &classes,
         folders: &folders,
+        livewire: &livewire,
     };
     let asked = request::steps(&context, &passes, &around)?;
     let open = asked.open.iter();
@@ -79,7 +88,7 @@ pub(crate) fn facts(
         run,
         &kept,
         files,
-        &folders,
+        (&folders, &livewire),
         (&passes, &around),
         &parts,
     )?;
