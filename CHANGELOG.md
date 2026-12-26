@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:47:27+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:16:00+09:00" }
 ---
 
 # Changelog
@@ -66,9 +66,9 @@ In cakephp-sandbox, one of the 377 was no address: it was a page of a JavaScript
 
 ### When you update from `0.1.0-alpha.44`
 
-The list of what the map does not know has one more line in each committed map. In a CakePHP or
-Laravel app, the number of the URLs of the way in can change too. In cakephp-sandbox, 4 of 373 pages
-change.
+The list of what the map does not know has one more line in each committed map. In an app
+with the picture of a request, for example CakePHP, Laravel or Next.js, the number of the URLs of the
+way in can change too. In cakephp-sandbox, 4 of 373 pages change.
 
 - CI installs the version that the CI job file names. So CI stays on
   `0.1.0-alpha.44` until you commit the new map.
