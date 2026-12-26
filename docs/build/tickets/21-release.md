@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:46:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:44:18+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,24 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.38` is in preparation on `release/0.1.0-alpha.38`, on
+2026-12-26; nothing is published. Its first part is in: the page of `ikarita open` in a
+terminal shows before the ages of the descriptions are ready, and a new commit asks git only
+for the ages that it can change (I18, D974), in `13b`. This part adds no crate, and it
+changes neither the format of the map data nor the version of the snapshot.
+
+- **The time.** On a generated repository with 5 000 PHP files, each with a comment, the
+  first `open` takes 2.0 s; it took 29.7 s. With 500 files it takes 0.5 to 0.9 s; it took
+  2.7 to 3.3 s. The other ages are ready 24 s and 3 s after that. A click on `Share` before
+  then waits for them.
+- **The ages are the same.** At 320 commits of five repositories, one of them also as a
+  shallow clone, the ages with the kept ones of an older commit are the ages with no cache.
+- **The size.** `/age.js` and `/age.css` have 1 566 bytes, with a limit of 3 000.
+- **Texts.** The README and the guide say that the date comes after the rest of the card and
+  that `Share` waits for all dates.
+- **Not done yet:** the two other parts, the view and the site of this version, the complete
+  browser tests, and the update of each example from `0.1.0-alpha.37`.
 
 The release `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`, on
 2026-12-26; nothing is published. It has the card of a table with what the table is for

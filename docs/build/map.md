@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:46:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:44:18+09:00" }
 ---
 
 ## Destination
@@ -183,6 +183,8 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   tables that point to it (`36b`, D969, D972, D973), for Rust with SQL, and a map of a
   commit that does not copy the media of the repository (`13a`, D971): it is prepared,
   with no new crate.
+  `0.1.0-alpha.38` is a page that opens before the dates of the descriptions are ready
+  (`13b`, D974): it is in preparation, and two more parts come.
 
 ## Decisions so far
 
