@@ -12,14 +12,16 @@ const HASH = 'open=dir:crates';
 // The drawing as attributes: each box, each line, the frame and the fit.
 function drawing() {
   const svg = document.getElementById('map');
+  // WebKit can leave an empty style after the motion: the same as none.
+  const styleOf = (node) => node.getAttribute('style') || null;
   const attributes = (node, names) => names.map((name) => node.getAttribute(name));
   return {
     view: svg.getAttribute('viewBox'),
     frame: attributes(svg.querySelector('.frame'), ['x', 'y', 'width', 'height']),
-    boxes: [...svg.querySelectorAll('.boxes > .box')].map((box) => [box.dataset.part, box.getAttribute('transform'), box.getAttribute('style')]),
+    boxes: [...svg.querySelectorAll('.boxes > .box')].map((box) => [box.dataset.part, box.getAttribute('transform'), styleOf(box)]),
     lines: [...svg.querySelectorAll('.lines > .line')].map((line) => [
       line.dataset.from, line.dataset.to,
-      ...[...line.querySelectorAll('.path, .head, .sign')].map((node) => [node.getAttribute('d'), node.getAttribute('transform'), node.getAttribute('style')]),
+      ...[...line.querySelectorAll('.path, .head, .sign')].map((node) => [node.getAttribute('d'), node.getAttribute('transform'), styleOf(node)]),
     ]),
   };
 }
