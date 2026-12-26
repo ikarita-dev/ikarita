@@ -50,7 +50,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/commands.rs:248`](../../src/commands.rs#L248)
   - [`src/commands/open/browser.rs:76`](../../src/commands/open/browser.rs#L76)
   - [`src/commands/open/page_file.rs:107`](../../src/commands/open/page_file.rs#L107)
-  - [`src/commands/open/running.rs:39`](../../src/commands/open/running.rs#L39)
+  - [`src/commands/open/running.rs:45`](../../src/commands/open/running.rs#L45)
   - [`src/commands/to_commit.rs:202`](../../src/commands/to_commit.rs#L202)
   - [`src/comment_reader.rs:100`](../../src/comment_reader.rs#L100)
   - [`src/compare.rs:83`](../../src/compare.rs#L83)

@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:06:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:55:00+09:00" }
 ---
 
 ## Question
@@ -887,6 +887,15 @@ The release adds no crate. The map data keeps format 10 and the snapshot keeps v
 - **Two repairs after the CI of `0.1.0-alpha.42`.** A call of git does not wait 20 ms after its end any
   more (`03e`). A late list of the changes loses no click and no key in the card (`36a`): the tests of
   Edit, Save, Commit and of the list ran 10 times in three browsers on a busy computer, 810 pass.
+- **Two repairs after the CI of `0.1.0-alpha.43`** (run 52016664775). The job `msrv` failed: one line of
+  `open` needed a Rust newer than 1.89. `cargo xtask ci` now checks this too (`16a`). In the job `test`
+  on Linux x86-64, a new `open` got another port than the old server. For this failure at GitHub no
+  cause is proved. **Probable:** the server of another test took the port between the old server and the
+  new one. This is proved on a Mac: 7 of 40 runs with such servers, and another process had the port.
+  **Not probable:** a slow old server. With 20 busy processes it closed its port before the second
+  try, 20 ms later. But one slow case is real, and repaired (`23c`): with an open connection that
+  asks for nothing, as browsers make, the old server closed after 1 second, about the longest wait of
+  the new one.
 - **An older share.** A share of `0.1.0-alpha.42` has the same keys as one of `0.1.0-alpha.39`, so
   its test uses `snapshot-20.json` too.
 - **Not tested:** a real session of Codex, whose default sandbox refused a local server and the cache
