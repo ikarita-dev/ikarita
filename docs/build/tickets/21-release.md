@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:52:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:38:05+09:00" }
 ---
 
 ## Question
@@ -884,8 +884,8 @@ The release adds no crate. The map data keeps format 10 and the snapshot keeps v
 - **The snapshot.** The new facts of the sign-in are only for the places of the picture. For
   the example `js-next-workshop` and for `boxyhq/saas-starter-kit`, the snapshots of
   `0.1.0-alpha.37` and of this version have the same keys with the same types. The view of each version
-  opened the data of the other one in Chromium: each of the three views and each card is the
-  same as in its own view, with no error. An older view shows the open folder too.
+  opened the data of the other one in Chromium: each of the three pictures is the same as in
+  its own view, with no error. In the cards only the number of `Indirect` is different (D987). An older view shows the open folder too.
 - **The committed map.** Its 55 and 309 files are the same for these two apps, but for the
   version.
 - **The time.** On a generated repository with 5 000 PHP files, each with a comment, the
@@ -900,6 +900,23 @@ The release adds no crate. The map data keeps format 10 and the snapshot keeps v
 - **The site.** The home page keeps its look. The live map of the Next.js example is at 85 % at
   1440 × 900; it was at 82 % in `0.1.0-alpha.37`. The pictures of the site and the guide are
   new.
+- **The marks of an open folder.** In Impact its inside is not dim (D987), and in Change one new
+  relation has one line (D988). In 86 examples with two commits, 16 of 724 marked lines do not
+  show, and no relation is without its line.
+- **The size of the page.** The style and the script have 215 969 bytes in the mode `local`, with
+  a limit of 216 000. The next change of the page must first make room.
+- **The hook.** With the rules of the third part, a commit takes the same time as with
+  `0.1.0-alpha.37`: 3.4 s of processor time in the repository with 5 000 files, and 2.8 s in
+  this repository, for each of the two versions.
+- **A repository on `0.1.0-alpha.37`.** The local builds of the two versions, which act as
+  release builds (`IKARITA_TEST_RELEASE_BUILD`), ran on each example that `0.1.0-alpha.37` can
+  read (189 of 195).
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.37` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - Only the version changes. No page comes and no page goes.
+- **The tests.** `cargo xtask ci` passes. The complete browser tests in Chromium, Firefox and
+  WebKit pass: 1 382, with 13 skipped. The tests of the share service and of `share` pass.
 
 The release `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`, on
 2026-12-26; nothing is published. It has the card of a table with what the table is for
