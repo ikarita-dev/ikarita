@@ -69,8 +69,8 @@
 <p>Change the code and commit it as always. The hook writes the map and adds it to the same commit. It never stops a commit.</p>
 <p>When the commit changes a part that has no description, the hook names it, with the command that describes it. The commit passes:</p>
 <pre class="g-out"><code>ikarita: no description: src/pay.ts. Run: ikarita describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
-<p>When you remove a part, the hook removes its description too. When ikarita cannot read a file, for example a <code>package.json</code> with a conflict mark of git, its parts are not on the map until you repair it. The hook says so and keeps their descriptions:</p>
-<pre class="g-out"><code>ikarita: cannot read web/package.json, so ikarita keeps 2 descriptions. Their parts are not on the map now. Repair the file, and they show again.</code></pre>
+<p>When you remove a part, the hook removes its description too. When ikarita cannot read a file, for example a <code>package.json</code> with a conflict mark of git, its parts are not on the map until you repair it. All other parts stay on the map, and in Change the parts of this file are not "removed". The hook says so and keeps their descriptions:</p>
+<pre class="g-out"><code>ikarita: cannot read web/package.json:4 (a conflict of git), so ikarita keeps 2 descriptions. Their parts are not on the map now. Repair the file, and they show again.</code></pre>
 <p>Versions before 0.1.0-alpha.38 removed them. To get them back, find the commit and the file:</p>
 <div class="command"><code>git log --stat -- docs/ikarita/descriptions</code><button type="button" class="copy" data-copy="git log --stat -- docs/ikarita/descriptions" hidden>Copy</button></div>
 <p>Take that file from the commit before it, then run <code>ikarita map</code>:</p>

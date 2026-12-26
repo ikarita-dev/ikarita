@@ -1,5 +1,5 @@
 //! The limits of `example-fleet`: `ikarita map --dry-run` on it does not
-//! hang, the time of `cargo metadata` included (16b), and the data and
+//! hang, the read of each manifest included (16b), and the data and
 //! the HTML of its page are at most 285 KB (12g, "The size and the speed";
 //! D338).
 

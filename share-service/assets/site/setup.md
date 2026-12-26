@@ -33,7 +33,7 @@ uname -sm; git --version
 grep ikarita-version ~/.claude/skills/ikarita/SKILL.md ~/.agents/skills/ikarita/SKILL.md
 git rev-parse --show-toplevel && ls docs/ikarita/README.md
 git ls-files | grep -E '(Cargo.toml|go.mod|package.json|composer.json|Gemfile|pyproject.toml|setup.py|requirements.txt|manage.py)$' | head -20
-command -v cargo go
+command -v go
 ```
 
 - **System:** macOS or Linux, on arm64 or x86-64, with git 2.31 or later. If not, see the end.
@@ -41,8 +41,8 @@ command -v cargo go
 - **`PATH`:** the second line shows what a new terminal finds. Your own shell can differ. The file
   to change: `~/.zshrc`; for bash `~/.bashrc`, or `~/.bash_profile` on macOS; fish needs no file.
 - **Repository:** the current folder. If it is in no git repository, ask which one.
-- **Languages:** ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python. Rust code
-  needs `cargo`, and Go code needs `go`. Name it in the list, or say there that it is missing. Do not install it.
+- **Languages:** ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python. Only Go
+  code uses a tool: `go`. With no `go`, the map comes from the files alone. Say it in the list, and do not install it.
 
 ## Step 2: show the list and stop
 

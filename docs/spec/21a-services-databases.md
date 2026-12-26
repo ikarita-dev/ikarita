@@ -4,7 +4,7 @@ title: "ikarita spec — outside services and databases from known packages"
 description: "How 0.1.0-alpha.7 finds the outside services and the databases outside Cloudflare of a repository: the facts that each reader gives (the packages that a manifest declares and the code uses, the names of the environment variables that the code reads), the catalog join of the core, the parts, the relations, the facts, the entries of what the map did not look for, and the tests. The first of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T20:14:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:21:21+09:00" }
 ---
 
 This file is the first of four files on `0.1.0-alpha.7` (D213): the roles
@@ -87,7 +87,7 @@ then `ecosystem`, `name`, `declared` (false first), path, line.
 - **The extern name** of a Rust dependency is its `rename` when the
   manifest renames it; else the `lib` of its row in the catalog when the
   row has one (`async-stripe` has `stripe`); else the package name with
-  each `-` changed to `_`. `cargo metadata --no-deps` (04a) does not give
+  each `-` changed to `_`. A `Cargo.toml` (04a) does not give
   the name of the library of a dependency, so the catalog holds it.
 - **Development lists do not count** for a declared fact: `devDependencies`
   and `peerDependencies` of npm, the `dev` and `build` dependencies of

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:21:21+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -394,6 +394,7 @@ happens; this table owns the codes and the texts, and `14c` copies them.
 | --- | --- |
 | D57 | The JSON results |
 | D59 | The errors of the readers |
+| D993 | The messages of map and check (`manifest-unread`) |
 | D68 | check |
 | D70 | map (`setup`) |
 | D57, D73 | hook |

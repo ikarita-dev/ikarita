@@ -207,11 +207,10 @@ cargo binstall ikarita@0.1.0-alpha.38
 
 Each version is a pre-release for now, so both cargo commands name it.
 
-ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
-and to read Go code it uses `go` when the computer has it: with no `go`,
-or an old one, it reads the files alone and says so. TypeScript,
-JavaScript, Ruby, PHP and Python need nothing more, not even Node.js,
-Ruby, PHP, Composer or Python.
+ikarita needs git 2.31 or later. To read Go code it uses `go` when
+the computer has it: with no `go`, or an old one, it reads the files alone
+and says so. Rust, TypeScript, JavaScript, Ruby, PHP and Python need
+nothing more: no `cargo`, no toolchain and no Node.js.
 
 The reference of the commands for an agent is
 [llms.txt](https://ikarita.dev/llms.txt).
@@ -448,8 +447,8 @@ packages of PyPI, the variables, the addresses and the default database
 engine. The
 TypeScript and JavaScript reader also reads the import map of a Rails or a
 Symfony app. The core finds in them the packages and the hosts of the
-catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
-the Go reader `go list`. No reader builds or runs your code. The TypeScript and
+catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Go reader also
+runs `go list`. No reader builds or runs your code. The TypeScript and
 JavaScript reader and the readers of Ruby, PHP, Python, Go and Rust also give the static
 folder of a website or a program and the paths of the files that the code reads; the core finds
 the content folders from these paths. The core

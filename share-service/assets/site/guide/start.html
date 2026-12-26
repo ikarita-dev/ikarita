@@ -116,7 +116,7 @@ Say yes to start, or say what to leave out.</code></pre>
 <p>Install ikarita, make the first map, commit it, and open it.</p>
 <section class="g-part" aria-labelledby="install">
 <h3 id="install"><a href="#install">Install</a></h3>
-<p>ikarita needs git 2.31 or later. To read Rust code it also needs <code>cargo</code>, and to read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. TypeScript, JavaScript, Ruby, PHP and Python need nothing more, not even Node.js, Ruby, PHP or Python.</p>
+<p>ikarita needs git 2.31 or later. To read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. Rust, TypeScript, JavaScript, Ruby, PHP and Python need nothing more: no <code>cargo</code>, no toolchain and no Node.js.</p>
 <h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
 <p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.38</span> from GitHub, checks its SHA-256, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
