@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Keeps a description current when only the version of ikarita changed. A newer version can find more in a part, so the part gets another hash with no change of its code. This module gives such an entry its new hash, with the page and the code of HEAD as the proof (29a, D760).
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit aa2b1c7.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit aa2b1c7. The code changed after this text.
 
 ## Entry points and pages
 
@@ -24,20 +24,21 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:6`](../../../../../src/description_file/renew.rs#L6)
-- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:8`](../../../../../src/description_file/renew.rs#L8)
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/renew.rs:9`](../../../../../src/description_file/renew.rs#L9)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/renew.rs:12`](../../../../../src/description_file/renew.rs#L12)
-- [module `ikarita::comment_reader`](../comment_reader.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:13`](../../../../../src/description_file/renew.rs#L13)
-- [module `ikarita::folder`](../folder.md) · approximate · `use` line · [`src/description_file/renew.rs:14`](../../../../../src/description_file/renew.rs#L14)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/renew.rs:15`](../../../../../src/description_file/renew.rs#L15)
-- [module `ikarita::version`](../version.md) · approximate · `use` line · [`src/description_file/renew.rs:16`](../../../../../src/description_file/renew.rs#L16)
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/description_file/renew.rs:4`](../../../../../src/description_file/renew.rs#L4)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:5`](../../../../../src/description_file/renew.rs#L5)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/renew.rs:6`](../../../../../src/description_file/renew.rs#L6)
+- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:9`](../../../../../src/description_file/renew.rs#L9)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/renew.rs:10`](../../../../../src/description_file/renew.rs#L10)
+- [module `ikarita::comment_reader`](../comment_reader.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:11`](../../../../../src/description_file/renew.rs#L11)
+- [module `ikarita::folder`](../folder.md) · approximate · `use` line · [`src/description_file/renew.rs:12`](../../../../../src/description_file/renew.rs#L12)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/renew.rs:13`](../../../../../src/description_file/renew.rs#L13)
+- [module `ikarita::version`](../version.md) · approximate · `use` line · [`src/description_file/renew.rs:14`](../../../../../src/description_file/renew.rs#L14)
 
 Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::description_file::keep`](keep.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:10`](../../../../../src/description_file/keep.rs#L10)
+- [module `ikarita::description_file::keep`](keep.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:9`](../../../../../src/description_file/keep.rs#L9)
 
 Indirect: 3 more parts, through the parts above.
 

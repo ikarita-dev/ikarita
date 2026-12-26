@@ -9,7 +9,7 @@ use std::path::PathBuf;
 
 use ikarita::history::Compared;
 use ikarita::snapshot::{CodeLinks, Header, Mode, Views, snapshot_json};
-use ikarita_core::{Band, CoreMap, PartTree, levels, map_files, map_tree};
+use ikarita_core::{Band, CoreMap, DiskFiles, PartTree, levels, map_files, map_tree};
 use ikarita_model::{
     CommandRunner, Folder, Map, Program, Role, RunError, RunOutput, StableName, Tree,
 };
@@ -42,7 +42,13 @@ fn made(test: &str) -> CoreMap {
         root: root.clone(),
         files,
     };
-    let made = map_tree(&tree, &[&LaterReader], &NoCommands).expect("a map");
+    let made = map_tree(
+        &tree,
+        &[&LaterReader],
+        &NoCommands,
+        Some(&DiskFiles::new(tree.root.clone())),
+    )
+    .expect("a map");
     let _ = fs::remove_dir_all(root);
     made
 }

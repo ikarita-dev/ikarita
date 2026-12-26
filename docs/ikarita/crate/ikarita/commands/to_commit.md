@@ -18,7 +18,7 @@ The description file:
 
 > Suggests the git commands that commit the files of ikarita after a map, and never takes a file of the person. When the map shows code that is not in a commit, it says to commit them together.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 6db8009.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 6db8009. The code changed after this text.
 
 The doc comment:
 
@@ -39,9 +39,10 @@ None.
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/commands/to_commit.rs:12`](../../../../../src/commands/to_commit.rs#L12)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/commands/to_commit.rs:13`](../../../../../src/commands/to_commit.rs#L13)
 - [module `ikarita::agents`](../agents.md) · approximate · `use` line, path in the code · [`src/commands/to_commit.rs:16`](../../../../../src/commands/to_commit.rs#L16)
-- [module `ikarita::description_file`](../description_file.md) · approximate · path in the code · [`src/commands/to_commit.rs:126`](../../../../../src/commands/to_commit.rs#L126)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/to_commit.rs:17`](../../../../../src/commands/to_commit.rs#L17)
-- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/commands/to_commit.rs:18`](../../../../../src/commands/to_commit.rs#L18)
+- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/commands/to_commit.rs:17`](../../../../../src/commands/to_commit.rs#L17)
+- [module `ikarita::description_file`](../description_file.md) · approximate · path in the code · [`src/commands/to_commit.rs:127`](../../../../../src/commands/to_commit.rs#L127)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/to_commit.rs:18`](../../../../../src/commands/to_commit.rs#L18)
+- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/commands/to_commit.rs:19`](../../../../../src/commands/to_commit.rs#L19)
 
 ## Used by
 

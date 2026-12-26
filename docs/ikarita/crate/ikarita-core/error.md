@@ -25,6 +25,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/error.rs:7`](../../../../crates/core/src/error.rs#L7)
+- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/error.rs:9`](../../../../crates/core/src/error.rs#L9)
 
 ## Used by
 

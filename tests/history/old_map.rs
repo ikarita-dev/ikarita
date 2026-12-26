@@ -8,6 +8,7 @@ use std::time::{Duration, SystemTime};
 use ikarita_model::Map;
 
 use crate::harness::example;
+use ikarita::code_tree::CodeTree;
 use ikarita::commands::map_of_tree_with;
 
 use crate::history::support::{Hist, VERSION, history};
@@ -92,9 +93,13 @@ fn the_export_keeps_the_pointer_file_of_git_lfs() {
         .expect("the old map");
     // The pointer file is in the tree, with the same hash as the file of
     // the working folder (the `oid` of the pointer, 07a).
-    let now = map_of_tree_with(&repository.tree(), std::env::var_os("PATH"), VERSION)
-        .expect("the map of now")
-        .0;
+    let now = map_of_tree_with(
+        &CodeTree::working(&repository),
+        std::env::var_os("PATH"),
+        VERSION,
+    )
+    .expect("the map of now")
+    .0;
     let krate = old
         .map
         .parts

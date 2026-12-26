@@ -27,7 +27,7 @@ None.
 - [module `ikarita::defects`](defects.md) · approximate · path in the code · [`src/main.rs:20`](../../../../src/main.rs#L20)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/main.rs:14`](../../../../src/main.rs#L14)
 
-Indirect: 41 more parts, through the parts above.
+Indirect: 42 more parts, through the parts above.
 
 ## Used by
 

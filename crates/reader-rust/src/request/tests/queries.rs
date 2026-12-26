@@ -186,3 +186,17 @@ fn the_place_of_a_table_is_in_a_migration_or_in_the_code() {
     let words = request.tables_made[2].words.as_ref().expect("words");
     assert_eq!(words.text, "Each member.");
 }
+
+#[test]
+fn the_tables_that_a_foreign_key_joins_with_a_used_one_have_a_place_too() {
+    let code = "fn r() { Router::new().route(\"/\", get(h)); }
+async fn h() { sqlx::query(\"SELECT 1 FROM books\").execute(&pool); }";
+    let sql = "CREATE TABLE books (id INT PRIMARY KEY);
+CREATE TABLE loans (book_id INT REFERENCES books);
+CREATE TABLE notes (loan INT REFERENCES loans);
+CREATE TABLE visits (id INT);";
+    let files = [("src/lib.rs", code), ("migrations/1.sql", sql)];
+    let (_, request) = facts_with(&["axum", "sqlx"], &files);
+    let made = request.tables_made.iter().map(|own| own.table.as_str());
+    assert_eq!(made.collect::<Vec<_>>(), ["books", "loans", "notes"]);
+}

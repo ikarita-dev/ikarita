@@ -5,12 +5,11 @@ use std::path::Path;
 
 use ikarita_core::{Addresses, CoreMap, DiskFiles, addresses};
 use ikarita_git::{Git, Source};
-use ikarita_model::Tree;
 
+use crate::code_tree::CodeTree;
 use crate::commands::code_map_of_tree;
 use crate::comment_reader::TreeComments;
 use crate::errors::ErrorMessage;
-use crate::messages::of_git;
 
 /// The ways of the addresses of a map, with the code under `root`.
 ///
@@ -38,15 +37,9 @@ pub(super) fn of_commit(
     path: Option<OsString>,
     commit: &str,
 ) -> Result<Addresses, ErrorMessage> {
-    let export = git
-        .export(top, Source::Commit(commit))
-        .map_err(|error| of_git(&error))?;
-    let tree = Tree {
-        root: export.tree.clone(),
-        files: export.files.clone(),
-    };
-    match code_map_of_tree(&tree, path) {
-        Ok(map) => of_map(&map, &tree.root),
+    let code = CodeTree::export(git, top, Source::Commit(commit))?;
+    match code_map_of_tree(&code, path) {
+        Ok(map) => of_map(&map, &code.tree.root),
         Err(error) if error.code == "nothing-to-map" => Ok(Addresses::default()),
         Err(error) => Err(error),
     }

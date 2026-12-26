@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: from the facts to the map data"
 description: "Specifies how the core runs the readers and makes the map data from their facts: the run, the check, the join by a shared name, the merge of the relations, the descriptions, the files and their hashes, what the map did not look for, the final sort, and what the core adds around the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T21:05:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:14:22+09:00" }
 ---
 
 This file specifies how the core makes the map data from the facts of the
@@ -138,7 +138,11 @@ part"), in this order:
 ## The hash of a file
 
 The change view needs to see that the content of a part itself changed
-(D34, D44). The core computes the hashes from the bytes of the files of the
+(D34, D44). Only the change needs these hashes, so only the map of now for
+the page and the map of the compared point have them. The maps of `map`,
+`check` and the hooks, and the addresses of a commit (`36b`), have none
+(D971). They still open each file of the parts: a file that cannot be
+opened gives `read-failed` (`10d`). The core computes the hashes from the bytes of the files of the
 tree that it read. It needs no git. The rule of "changed" that uses them is
 in [The core: the change](/spec/07c-core-change.md).
 
@@ -174,6 +178,24 @@ So a change inside a module written inside a file does not change the
 hash of the file that holds it. With no span, the hash is the SHA-256 of
 all bytes of the file.
 
+**The files that no reader reads** (pictures, fonts, sound, video, documents
+and archives: the list of
+[The change view: the compared point](/spec/13a-compared-point.md), D971).
+In place of a hash of its bytes, such a file has the text `blob:<id>`, with
+the id of its blob in git. Two files with the same blob have the same bytes,
+so a picture that changed is changed, and the tool reads no picture.
+
+- In a commit, the id is the one of the index of the export.
+- In the working folder, the id is the one of the index of the worktree when
+  git says that the file did not change after it (`git diff-files`, with each
+  filter turned off). A file with the mark `assume-unchanged` or
+  `skip-worktree` does not count as unchanged. Else the id comes from the
+  bytes of the file (`git hash-object --no-filters`, which writes nothing).
+- Git LFS: when the blob of the index is a pointer and the `oid` is the
+  SHA-256 of the file, the file has the blob of the pointer.
+- A commit that moves pictures into Git LFS changes their blobs: they show as
+  changed, as in git.
+
 **The hash of a span** of a module M written inside a file:
 
 1. Take the lines `span.firstLine` to `span.lastLine` of `span.path`.
@@ -192,6 +214,7 @@ PartContent { part: StableName, files: [FileHash], span: string | null }
 FileHash    { path, sha256 }
 ```
 
+- `sha256` is the hash of the file, or its `blob:<id>`.
 - `files` has one item for each path of `files` of the part, in the same
   order. `span` is the hash of the span, or null when the part has no
   span. A data store has `files: []` and `span: null`; its facts are its

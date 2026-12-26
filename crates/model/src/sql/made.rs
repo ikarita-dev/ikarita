@@ -1,7 +1,8 @@
 //! Where a statement makes a table and what its author wrote about it (36b).
 
 use super::Schema;
-use crate::{Place, TableMade, TableWords};
+use super::keys::Keys;
+use crate::{Place, TableColumns, TableMade, TableWords};
 
 /// One statement that makes a table.
 #[derive(Clone, Debug)]
@@ -19,6 +20,9 @@ pub(super) struct Own {
     pub name: String,
     pub makings: Vec<Making>,
     pub comment: Option<(String, Place)>,
+    /// None for a table that no SQL text makes.
+    pub columns: Option<TableColumns>,
+    pub keys: Keys,
 }
 
 impl Own {
@@ -33,6 +37,8 @@ impl Own {
         });
         TableMade {
             table: self.name.clone(),
+            columns: self.columns.clone(),
+            relations: None,
             places: self.makings.iter().map(|own| own.place.clone()).collect(),
             was: self
                 .makings
@@ -56,15 +62,15 @@ impl Own {
 impl Schema {
     /// A statement makes the table; `above` is the comment above it.
     pub fn make(&mut self, name: &str, place: Place, above: Option<String>) {
-        self.add(
-            Some(name),
-            vec![Making {
+        let own = Own {
+            makings: vec![Making {
                 name: name.to_owned(),
                 place,
                 above,
             }],
-            None,
-        );
+            ..Own::default()
+        };
+        self.add(Some(name), own);
     }
 
     pub fn drop(&mut self, name: &str) {
@@ -74,7 +80,7 @@ impl Schema {
     /// The statement that made it stays.
     pub fn rename(&mut self, name: &str, to: &str) {
         let own = self.remove(Some(name)).unwrap_or_default();
-        self.add(Some(to), own.makings, own.comment);
+        self.add(Some(to), own);
     }
 
     /// The comment of the table in the database.
@@ -88,14 +94,19 @@ impl Schema {
     #[must_use]
     pub fn made(&self, name: &str) -> Option<TableMade> {
         let own = self.tables.get(&name.to_ascii_lowercase())?;
-        (!own.makings.is_empty()).then(|| own.made())
+        (!own.makings.is_empty()).then(|| TableMade {
+            relations: self.relations(own),
+            ..own.made()
+        })
     }
 
     /// The same for each table.
     #[must_use]
     pub fn all_made(&self) -> Vec<TableMade> {
-        let all = self.tables.values().filter(|own| !own.makings.is_empty());
-        all.map(Own::made).collect()
+        self.tables
+            .keys()
+            .filter_map(|name| self.made(name))
+            .collect()
     }
 }
 

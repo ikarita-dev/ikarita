@@ -55,7 +55,8 @@ pub struct CoreMap {
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
-/// gives the bytes of the files of the tree.
+/// gives the bytes of the files of the tree for the hashes of the contents;
+/// with none, there is no hash.
 ///
 /// # Errors
 ///
@@ -64,7 +65,7 @@ pub struct CoreMap {
 pub fn build_map(
     tree: &Tree,
     mut all: Vec<ReaderFacts>,
-    files: &dyn FileBytes,
+    files: Option<&dyn FileBytes>,
 ) -> Result<CoreMap, CoreError> {
     // Each step sorts what it uses, so the order in which the readers
     // finish does not count.
@@ -129,7 +130,7 @@ pub fn build_map(
         .map(|part| (part.name.clone(), part.parent.clone()))
         .collect();
     let relations = merge(uses, &parents);
-    let contents = contents(&parts, &owned, files)?;
+    let contents = files.map_or(Ok(Vec::new()), |files| contents(&parts, &owned, files))?;
     let listed = tree::facts(tree, &all, &parts, &owned);
     let mut map = Map {
         format: FORMAT,
@@ -174,6 +175,19 @@ fn tables_made(all: &[ReaderFacts]) -> Vec<TableMade> {
             places: Vec::new(),
             ..own.clone()
         });
+        if made.columns != own.columns {
+            // The code does not say which one runs.
+            made.columns = made.columns.take().or_else(|| own.columns.clone());
+            if let Some(columns) = &mut made.columns {
+                columns.is_open = true;
+            }
+        }
+        if made.relations != own.relations {
+            made.relations = made.relations.take().or_else(|| own.relations.clone());
+            if let Some(relations) = &mut made.relations {
+                relations.is_open = true;
+            }
+        }
         for place in &own.places {
             if !made.places.contains(place) {
                 made.places.push(place.clone());

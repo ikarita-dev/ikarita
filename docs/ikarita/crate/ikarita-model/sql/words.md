@@ -27,14 +27,25 @@ None.
 
 ## Used by
 
-- [module `ikarita-model::sql::schema`](schema.md) · approximate · `use` line · [`crates/model/src/sql/schema.rs:7`](../../../../../crates/model/src/sql/schema.rs#L7)
+- [module `ikarita-model::sql::columns`](columns.md) · approximate · `use` line, path in the code · [`crates/model/src/sql/columns.rs:7`](../../../../../crates/model/src/sql/columns.rs#L7)
+- [module `ikarita-model::sql::in_text`](in_text.md) · approximate · `use` line · [`crates/model/src/sql/in_text.rs:6`](../../../../../crates/model/src/sql/in_text.rs#L6)
+- [module `ikarita-model::sql::keys`](keys.md) · approximate · `use` line, path in the code · [`crates/model/src/sql/keys.rs:6`](../../../../../crates/model/src/sql/keys.rs#L6)
+- [module `ikarita-model::sql::schema`](schema.md) · approximate · `use` line, path in the code · [`crates/model/src/sql/schema.rs:9`](../../../../../crates/model/src/sql/schema.rs#L9)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model__sql__columns["module columns"]
+  crate__ikarita_model__sql__in_Utext["module in_text"]
+  crate__ikarita_model__sql__keys["module keys"]
   crate__ikarita_model__sql__schema["module schema"]
   crate__ikarita_model__sql__words["module words"]:::this
+  crate__ikarita_model__sql__columns -.-> crate__ikarita_model__sql__words
+  crate__ikarita_model__sql__in_Utext -.-> crate__ikarita_model__sql__words
+  crate__ikarita_model__sql__keys -.-> crate__ikarita_model__sql__words
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__words
   classDef this stroke-width:3px
 ```

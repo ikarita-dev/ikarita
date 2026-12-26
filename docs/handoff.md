@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:14:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:21:17+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -27,6 +27,8 @@ and the newest entries of the [log](/log.md).
   `feat/work-in-folder`; the owner accepted its form on 2026-12-26. A manifest that ikarita
   cannot read must delete no description, on `fix/keep-descriptions`. The dates of the
   descriptions (I18), on `fix/description-dates`.
+- **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
+  (I14, I17).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -55,6 +57,14 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.37`** (prepared, not published): the card of a table says first what the
+  table is for (D972), and has its columns with the button `Copy query` (D969) and the
+  tables that a foreign key joins with it (D973,
+  [36b](/spec/36b-address-before-after.md)). The columns and the foreign keys are for Rust
+  with SQL only. A map of a commit does not copy pictures, fonts and other media (I16, D971,
+  [13a](/spec/13a-compared-point.md)). ikarita never connects to a database. Map data format 10, snapshot 19. No
+  new crate. The owner asked for the columns and has not confirmed the decisions of the
+  lead.
 - **`0.1.0-alpha.36`** (prepared, not published): the addresses to check for Rails
   ([33h](/spec/33h-request-map-rails-addresses.md), D950 to D955, D957, D958), and one
   closed row for the approximate addresses, for each framework (D956). It repairs the

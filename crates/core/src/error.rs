@@ -6,6 +6,8 @@ use std::fmt;
 
 use ikarita_model::{ReaderError, ReaderId};
 
+use crate::source::NotRead;
+
 /// Why the core made no map data.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum CoreError {
@@ -22,6 +24,15 @@ pub enum CoreError {
     Internal { message: String },
     /// A file of the tree cannot be read to compute its hash.
     ReadFailed { path: String, message: String },
+}
+
+impl From<NotRead> for CoreError {
+    fn from(file: NotRead) -> Self {
+        CoreError::ReadFailed {
+            path: file.path,
+            message: file.message,
+        }
+    }
 }
 
 impl fmt::Display for CoreError {

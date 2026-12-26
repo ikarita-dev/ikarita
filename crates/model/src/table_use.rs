@@ -63,6 +63,64 @@ pub struct TableMade {
     /// name of now.
     pub was: Option<String>,
     pub words: Option<TableWords>,
+    /// None when the reader does not read them: code of a framework makes
+    /// the table.
+    pub columns: Option<TableColumns>,
+    /// None when no SQL text makes the table.
+    pub relations: Option<TableRelations>,
+}
+
+/// The tables that a foreign key joins with this one (36c).
+#[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TableRelations {
+    /// The tables that this one points to; its own name when it points to
+    /// itself.
+    pub to: Vec<String>,
+    /// The other tables that point to this one.
+    pub from: Vec<String>,
+    /// True when a key cannot be read with certainty: no list has it.
+    pub is_open: bool,
+}
+
+/// The columns that a table has now, after each migration (36b).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TableColumns {
+    /// The table as the code writes it, with its schema and its quotes.
+    pub table: String,
+    pub list: Vec<TableColumn>,
+    /// True when a statement cannot be read: the list can be incomplete.
+    pub is_open: bool,
+}
+
+/// One column.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TableColumn {
+    pub name: String,
+    /// The name with its quotes, as the code writes it.
+    pub written: String,
+    /// The type, empty when the code writes none.
+    pub kind: String,
+}
+
+impl TableColumns {
+    /// The query that a person copies: one `SELECT`, with each name as the
+    /// migration writes it. A name with no quotes there needs none here, and
+    /// quotes would make another name of `userId` in PostgreSQL. None when no
+    /// column is known, or when a name has a sign that can end the query.
+    #[must_use]
+    pub fn query(&self) -> Option<String> {
+        let is_plain = |name: &str| {
+            let is_plain = |c: char| c.is_alphanumeric() || " _$.-\"`[]".contains(c);
+            name.chars().all(is_plain) && !name.contains("--")
+        };
+        let written = self.list.iter().map(|own| own.written.as_str());
+        if !written.clone().chain([self.table.as_str()]).all(is_plain) {
+            return None;
+        }
+        let names: Vec<String> = written.map(quoted_for_sqlite).collect();
+        let (names, table) = (names.join(", "), &self.table);
+        (!names.is_empty()).then(|| format!("SELECT {names}\nFROM {table}\nLIMIT 20;"))
+    }
 }
 
 /// What the author wrote about a table.
@@ -73,4 +131,15 @@ pub struct TableWords {
     /// True for `COMMENT ON TABLE`, false for a comment directly above the
     /// statement.
     pub in_database: bool,
+}
+
+/// SQLite lets a table have these names with no quotes, and gives them
+/// another meaning in a query: the date of today, not the column.
+fn quoted_for_sqlite(name: &str) -> String {
+    let own = ["cast", "current_date", "current_time", "current_timestamp"];
+    if own.iter().any(|own| name.eq_ignore_ascii_case(own)) {
+        format!("\"{name}\"")
+    } else {
+        name.to_owned()
+    }
 }

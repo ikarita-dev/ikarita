@@ -15,8 +15,18 @@ div.route:hover { background: none; }
 .table-card { margin: 8px 0 10px; padding: 9px 11px; border: 1px solid var(--line-bright); background: var(--panel-3); text-indent: 0; }
 .table-card p { margin: 3px 0 0; }
 .table-made { font-size: 12px; color: var(--soft); }
-.table-words { margin-top: 8px; padding-left: 8px; border-left: 2px solid var(--line-bright); }
+.table-keys { margin: 6px 0; }
+.table-card:focus { outline: none; }
+.table-words { margin: 8px 0; padding-left: 8px; border-left: 2px solid var(--line-bright); }
 .table-title { display: flex; align-items: center; gap: 6px; margin: 10px 0 2px; font: 500 11px var(--mono); color: var(--quiet); }
+/* The columns of a table: the names in one column, the types in the other. */
+.table-column { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 10px; padding: 1px 0; font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }
+.table-column b { font-weight: 500; color: var(--text); }
+.table-column span { color: var(--quiet); }
+.table-copy { margin-left: auto; padding: 1px 7px; border: 1px solid var(--line-bright); background: none; font: inherit; color: var(--text); cursor: pointer; }
+.table-copy:hover { border-color: var(--text); }
+.table-query { flex-basis: 100%; margin: 4px 0; white-space: pre-wrap; user-select: all; color: var(--text); }
+.table-columns .table-title { flex-wrap: wrap; }
 /* The signs in the picture. */
 .differs-row, .item-text.differs-row, .on-way .item-text.differs-row { font-weight: 700; color: var(--mk); }
 .l1 .differs-row { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

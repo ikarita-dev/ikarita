@@ -3,12 +3,13 @@
 use std::ffi::OsString;
 use std::path::Path;
 
-use ikarita_core::{CoreMap, DiskFiles, Entry, code_hashes};
+use ikarita_core::{CoreMap, Entry, code_hashes};
 use ikarita_git::Git;
 use ikarita_model::Part;
 
 use super::format::by_rule;
 use super::{EntryFiles, FileEntry, Homes, write_changes};
+use crate::code_tree::CodeTree;
 use crate::commands::code_map_of_tree;
 use crate::comment_reader::TreeComments;
 use crate::errors::ErrorMessage;
@@ -25,6 +26,8 @@ pub struct Working<'r> {
     /// The notes of the keys that this version does not know.
     pub notes: Vec<Notice>,
     old: EntryFiles,
+    /// The working folder when the map was made.
+    pub code: CodeTree<'r>,
 }
 
 impl<'r> Working<'r> {
@@ -37,11 +40,12 @@ impl<'r> Working<'r> {
         repository: &'r Repository,
         path: Option<OsString>,
     ) -> Result<Working<'r>, ErrorMessage> {
-        let tree = repository.tree();
-        let (all, notes) = EntryFiles::load_all(&tree.root, &repository.paths)?;
+        let code = CodeTree::working(repository);
+        let (all, notes) = EntryFiles::load_all(&repository.root, &repository.paths)?;
         Ok(Working {
             repository,
-            made: code_map_of_tree(&tree, path)?,
+            made: code_map_of_tree(&code, path)?,
+            code,
             old: all.clone(),
             all,
             notes,
@@ -54,9 +58,8 @@ impl<'r> Working<'r> {
     ///
     /// `read-failed`.
     pub fn hashes(&self, parts: &[&Part]) -> Result<Vec<String>, ErrorMessage> {
-        let root = &self.repository.root;
-        let files = DiskFiles::new(root.clone());
-        code_hashes(&self.made.map, parts, &files, &TreeComments::new(root))
+        let comments = TreeComments::new(&self.repository.root);
+        code_hashes(&self.made.map, parts, &self.code, &comments)
             .map_err(|error| ErrorMessage::of_core(&error))
     }
 

@@ -1,6 +1,8 @@
 //! The words of an SQL text: the names with no quotes and no schema, and
 //! the signs. The texts in quotes and the comments give nothing.
 
+use std::ops::Range;
+
 use crate::HOLE;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -34,10 +36,10 @@ pub(super) fn words(text: &str) -> Vec<Word> {
     placed(text).0
 }
 
-/// The words and, for each one, the byte where it starts.
-pub(super) fn placed(text: &str) -> (Vec<Word>, Vec<usize>) {
+/// The words and, for each one, its bytes in the text.
+pub(super) fn placed(text: &str) -> (Vec<Word>, Vec<Range<usize>>) {
     let mut words: Vec<Word> = Vec::new();
-    let mut starts: Vec<usize> = Vec::new();
+    let mut places: Vec<Range<usize>> = Vec::new();
     let mut rest = text;
     while let Some(first) = rest.chars().next() {
         let start = text.len() - rest.len();
@@ -53,7 +55,7 @@ pub(super) fn placed(text: &str) -> (Vec<Word>, Vec<usize>) {
             '"' | '`' | '[' => {
                 let close = if first == '[' { ']' } else { first };
                 let Some((name, after)) = after.split_once(close) else {
-                    return (words, starts);
+                    return (words, places);
                 };
                 push(&mut words, name, true);
                 after
@@ -78,12 +80,15 @@ pub(super) fn placed(text: &str) -> (Vec<Word>, Vec<usize>) {
             }
         };
         // `shop.books` is one word.
-        starts.truncate(words.len());
-        if starts.len() < words.len() {
-            starts.push(start);
+        let end = text.len() - rest.len();
+        if places.len() > words.len() {
+            places.truncate(words.len());
+            places[words.len() - 1].end = end;
+        } else if places.len() < words.len() {
+            places.push(start..end);
         }
     }
-    (words, starts)
+    (words, places)
 }
 
 /// The text after the next `close`.

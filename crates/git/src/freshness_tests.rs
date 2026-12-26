@@ -53,7 +53,7 @@ fn exports_the_regular_files_of_a_commit_and_deletes_the_folder() {
     fs::write(repo.join("a.txt"), "changed\n").expect("a file");
     let git = git(&folder.0);
     let export = git
-        .export(&repo, Source::Commit("HEAD"))
+        .export(&repo, Source::Commit("HEAD"), &|_| false)
         .expect("an export");
     assert_eq!(export.files, ["a.txt", "run.sh", "src/b.rs"]);
     assert_eq!(
@@ -93,7 +93,7 @@ fn exports_an_index_with_no_read_tree() {
     fs::write(repo.join("new.txt"), "not staged\n").expect("a file");
     let index = repo.join(".git/index");
     let export = git(&folder.0)
-        .export(&repo, Source::Index(&index))
+        .export(&repo, Source::Index(&index), &|_| false)
         .expect("an export");
     assert_eq!(export.index, index);
     assert_eq!(export.files, ["a.txt", "new.txt", "run.sh", "src/b.rs"]);
@@ -113,7 +113,7 @@ fn turns_off_each_filter_of_the_configuration() {
     // A smudge filter that would change the bytes, and that is required.
     setup(&repo, &["config", "filter.loud.smudge", "tr a-z A-Z"]);
     let export = git(&folder.0)
-        .export(&repo, Source::Commit("HEAD"))
+        .export(&repo, Source::Commit("HEAD"), &|_| false)
         .expect("an export");
     assert_eq!(
         fs::read_to_string(export.tree.join("a.txt")).expect("a file"),
@@ -125,7 +125,7 @@ fn turns_off_each_filter_of_the_configuration() {
     setup(&repo, &["config", "filter.loud.required", "true"]);
     assert!(
         git(&folder.0)
-            .export(&repo, Source::Commit("HEAD"))
+            .export(&repo, Source::Commit("HEAD"), &|_| false)
             .is_err()
     );
     assert!(temporary(&folder).is_empty());
