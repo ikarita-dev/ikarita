@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:16:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:30:00+09:00" }
 ---
 
 ## Question
@@ -896,7 +896,12 @@ no crate. The map data keeps format 10 and the snapshot keeps version 20, with o
   `snapshot-20.json` too.
 - **What stays.** A folder of plugins that is a small box at the side has its number and no arrow: so
   in foodcoopshop and passbolt_api.
-- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 536 pass and 13 are
+- **After the merge of `0.1.0-alpha.44`** with its repairs, on `merge/44-into-45`: the view, the site and
+  the pictures are made again, and all the tests ran again. The update of the 195 examples and the
+  public apps did not run again: no reader changed.
+- **The page.** The style and the script of the local page have 223 703 bytes (224 000), and `/why.js` with
+  its style 21 479 (21 500, D1023).
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 545 pass and 13 are
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
