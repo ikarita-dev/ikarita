@@ -2,21 +2,16 @@
 //! "Safety", the limits, an unknown stable name, the write by rename, and
 //! the steps of the port.
 
-use std::io::{Read, Write};
-use std::net::{Ipv4Addr, TcpStream};
 use std::path::PathBuf;
-use std::sync::Arc;
-use std::time::Duration;
 
 use super::http::{Request, answer_bytes};
 use super::routes::{Call, Site};
-use super::{bind, handle};
 use crate::sharing::client;
 
 const KEY: &str = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff";
 
 /// A folder of the test with one file `lib/a.ts`.
-fn folder(name: &str) -> PathBuf {
+pub(super) fn folder(name: &str) -> PathBuf {
     let root = std::env::temp_dir().join(format!("ikarita-serve-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(root.join("lib")).expect("folder");
@@ -43,7 +38,7 @@ fn only_a_known_change_has_a_difference() {
 }
 
 /// The site of a map with no part and no repository.
-fn site(root: PathBuf) -> Site<'static> {
+pub(super) fn site(root: PathBuf) -> Site<'static> {
     Site {
         port: 4400,
         key: KEY.to_owned(),
@@ -280,43 +275,6 @@ fn share_goes_through_the_server() {
     );
     let missing = site.answer(&request("POST", "/share", &[HOST, WITH_KEY], b"x"));
     assert_eq!(missing.status, 400);
-}
-
-#[test]
-fn a_slow_request_is_closed_and_a_real_one_is_answered() {
-    let (listener, port) = bind(4500..=4500).expect("bind");
-    let mut site = site(folder("socket"));
-    site.port = port;
-    let page = site.door.path();
-    let site = Arc::new(site);
-    let served = Arc::clone(&site);
-    let thread = std::thread::spawn(move || {
-        for _ in 0..2 {
-            let (stream, _) = listener.accept().expect("accept");
-            handle(stream, &served);
-        }
-    });
-    let mut stream = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).expect("connect");
-    write!(
-        stream,
-        "GET {page} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"
-    )
-    .expect("write");
-    let mut text = String::new();
-    stream.read_to_string(&mut text).expect("read");
-    assert!(text.starts_with("HTTP/1.1 200 OK\r\n"), "{text}");
-    assert!(text.contains("\r\n\r\n<!doctype html>"));
-    // A head that never ends: the server closes it after its time.
-    let mut slow = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).expect("connect");
-    slow.set_read_timeout(Some(Duration::from_secs(20)))
-        .expect("time");
-    write!(slow, "GET / HTTP/1.1\r\n").expect("write");
-    let start = std::time::Instant::now();
-    let mut rest = Vec::new();
-    let _ = slow.read_to_end(&mut rest);
-    assert!(rest.is_empty());
-    assert!(start.elapsed() < Duration::from_secs(15));
-    thread.join().expect("the server");
 }
 
 /// 29c, "Save": each load of the page asks if git ignores a description

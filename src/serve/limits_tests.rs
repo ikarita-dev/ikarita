@@ -1,10 +1,14 @@
 //! The tests of the limits of a request and of the steps of the port of
 //! the local server (23b, "Safety", rule 4; "The server").
 
-use std::net::{Ipv4Addr, TcpListener};
+use std::io::{Read, Write};
+use std::net::{Ipv4Addr, TcpListener, TcpStream};
+use std::sync::Arc;
+use std::time::Duration;
 
 use super::http::read_request;
-use super::{bind, new_key};
+use super::tests::{folder, site};
+use super::{bind, handle, new_key};
 
 #[test]
 fn the_limits_of_a_request() {
@@ -61,4 +65,41 @@ fn the_state_is_serving_before_the_lines() {
     let mut seen = None;
     super::start(|| seen = Some(super::serving()));
     assert_eq!(seen, Some(true));
+}
+
+#[test]
+fn a_slow_request_is_closed_and_a_real_one_is_answered() {
+    let (listener, port) = bind(4500..=4500).expect("bind");
+    let mut site = site(folder("socket"));
+    site.port = port;
+    let page = site.door.path();
+    let site = Arc::new(site);
+    let served = Arc::clone(&site);
+    let thread = std::thread::spawn(move || {
+        for _ in 0..2 {
+            let (stream, _) = listener.accept().expect("accept");
+            handle(stream, &served);
+        }
+    });
+    let mut stream = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).expect("connect");
+    write!(
+        stream,
+        "GET {page} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"
+    )
+    .expect("write");
+    let mut text = String::new();
+    stream.read_to_string(&mut text).expect("read");
+    assert!(text.starts_with("HTTP/1.1 200 OK\r\n"), "{text}");
+    assert!(text.contains("\r\n\r\n<!doctype html>"));
+    // A head that never ends: the server closes it after its time.
+    let mut slow = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).expect("connect");
+    slow.set_read_timeout(Some(Duration::from_secs(20)))
+        .expect("time");
+    write!(slow, "GET / HTTP/1.1\r\n").expect("write");
+    let start = std::time::Instant::now();
+    let mut rest = Vec::new();
+    let _ = slow.read_to_end(&mut rest);
+    assert!(rest.is_empty());
+    assert!(start.elapsed() < Duration::from_secs(15));
+    thread.join().expect("the server");
 }
