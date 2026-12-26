@@ -39,6 +39,7 @@ None.
 - [crate `ikarita-git`](../../../ikarita-git.md) · approximate · `use` line · [`src/commands/open/reasons.rs:9`](../../../../../../src/commands/open/reasons.rs#L9)
 - [module `ikarita::commands::now`](../now.md) · approximate · `use` line · [`src/commands/open/reasons.rs:12`](../../../../../../src/commands/open/reasons.rs#L12)
 - [module `ikarita::history`](../../history.md) · approximate · 1 relation of a part inside · [`src/commands/open/reasons.rs:13`](../../../../../../src/commands/open/reasons.rs#L13)
+- [module `ikarita::unread_json`](../../unread_json.md) · approximate · `use` line · [`src/commands/open/reasons.rs:14`](../../../../../../src/commands/open/reasons.rs#L14)
 
 ## Used by
 
@@ -54,10 +55,12 @@ flowchart TB
   crate__ikarita__commands__open__reasons["module reasons"]:::this
   crate__ikarita__commands__open__served["module served"]
   crate__ikarita__history["module history"]:::outside
+  crate__ikarita__unread_Ujson["module unread_json"]:::outside
   crate__ikarita__commands__open__reasons -.-> crate__ikarita_core
   crate__ikarita__commands__open__reasons -.-> crate__ikarita_git
   crate__ikarita__commands__open__reasons -.-> crate__ikarita__commands__now
   crate__ikarita__commands__open__reasons -.-> crate__ikarita__history
+  crate__ikarita__commands__open__reasons -.-> crate__ikarita__unread_Ujson
   crate__ikarita__commands__open__served -.-> crate__ikarita__commands__open__reasons
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

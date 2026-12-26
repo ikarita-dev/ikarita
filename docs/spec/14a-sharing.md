@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:20:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:47:16+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -131,7 +131,7 @@ Snapshot {
   notFollowed: [[string, string, string]]  // optional
   canReach: [string]                       // optional
   compared:    Compared         // the compared point, or why there is none
-  unread:      { now: [File], before: [File] }  // optional (D994); File is [path, line | null]
+  unread:      Unread           // optional (D994)
   change:      Change | null    // the change data
   levels:      [SnapshotLevel]  // the places and the data of each level
   ages:        [DescriptionAge] // the age of each description, as it was
@@ -140,6 +140,7 @@ Snapshot {
 Commit        { id: string }
 Compared      { case: string, commit: string | null, time: string | null,
                 since: string | null, message: string | null }
+Unread        { structure: [string], change: [string], impact: [string] }
 SnapshotLevel { open: string | null, places: LevelPlaces, data: Level,
                 changed?: { places: LevelPlaces, data: Level } }
 ```
@@ -161,7 +162,7 @@ place of the relations: see "The lines of a level in the snapshot".
 | `tree` | the rows of the list "Parts": see "The list Parts" | this file; the rules: [The list](/spec/12d-page-tree-path.md) |
 | `now` | the map data of the working folder, without the keys that the page never reads: see "The map data in the snapshot" | [The map data](/spec/02c-map-data.md); the keys left out: this file |
 | `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
-| `unread` | the files that hide parts, with the line of the fault (D994): `now` of the map of now, `before` of the compared map without the ones of `now`. Not there when each file was read. The reason of the fault stays in the terminal, because it can have words of the file. The version of the snapshot stays: a view that does not know the key shows a correct picture with one sentence less | [The page](/spec/12a-interactive-page.md), "The note" |
+| `unread` | what the note says in each view about the files that a map could not read, with their path and line (D994). The tool makes the words, because the script of the page has a limit. Not there when each file was read. The reason of the fault stays in the terminal, because it can have words of the file. The version of the snapshot stays: a view that does not know the key shows a correct picture with one sentence less | [The page](/spec/12a-interactive-page.md), "The note" |
 | `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part (in the form of a part of `now`), and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
 | `levels` | one item for level 1, for each part that has parts inside and for each folder, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces` without `open`, `rowCount` and the `row` of each box, and with each path box as `{ name, x, y, width }` (D260), and `now` (D271) in a short form `{ height, frame, head, contains, y, lines }`: `y` gives the y of each box of now that moves, by part, and `lines` the route `{ path, arrow }` of each line of now that changes, by its position in `lines`; the page takes each other value from the places; `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
 | `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89); the page of the local server has only the ones that are known when it opens, and its button Share adds the others (D974) | [The age of a description](/spec/13b-description-age.md) |

@@ -18,13 +18,14 @@ The description file:
 
 > Gives the page the files that a map could not read, with their line, so the person knows what is missing and why.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 9625c8f.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 9625c8f. The code changed after this text.
 
 The doc comment:
 
-> The files that a map could not read, in the page (14a, D994): the path and
-> the line. The reason can have words of the file, so it stays in the
-> terminal.
+> What the page says about the files that a map could not read (12a, "The
+> note"; D994). The words are made here, because the script of the page has a
+> limit. They have the path and the line. The reason can have words of the
+> file, so it stays in the terminal.
 
 ## Entry points and pages
 
@@ -32,11 +33,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/unread_json.rs:5`](../../../../src/unread_json.rs#L5)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/unread_json.rs:6`](../../../../src/unread_json.rs#L6)
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:25`](../../../../src/snapshot.rs#L25)
 
 Indirect: 17 more parts, through the parts above.

@@ -28,7 +28,7 @@ fn the_map_of_a_commit_is_kept_and_read_again() {
     let made = history.old_map(&first).expect("the old map");
     let path = cache_file(&hist, &first);
     let mut json = read_json(&path);
-    assert_eq!(json["cache"], 4);
+    assert_eq!(json["cache"], 5);
     assert_eq!(json["tool"], VERSION);
     assert_eq!(json["commit"], first.as_str());
     let keys: Vec<&String> = json.as_object().expect("an object").keys().collect();

@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 
 use crate::commands::now::Now;
 use crate::history::addresses_of_map;
-use crate::unread_json::unread_files;
+use crate::unread_json::unread_words;
 
 /// The name of the work that is not committed, as in the position (D934).
 const NOW: &str = "now";
@@ -152,8 +152,8 @@ fn differs_json(found: &Differs) -> Value {
         "new": names(&found.new),
         "notFound": names(&found.not_found),
         "unread": {
-            "before": unread_files(&found.unread_before),
-            "after": unread_files(&found.unread_after),
+            "before": unread_words(&found.unread_before),
+            "after": unread_words(&found.unread_after),
         },
     })
 }

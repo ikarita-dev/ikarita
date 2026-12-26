@@ -160,7 +160,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   // A file that one of the two maps could not read hides addresses and
   // tables: the map says so, and never that they are gone or new.
   function unreadLine({ unread: { before, after } }) {
-    const words = [before.length > 0 && `${world.unreadFiles(before)} before this change`, after.length > 0 && `${world.unreadFiles(after)} after this change`].filter(Boolean);
+    const words = [before && `${before} before this change`, after && `${after} after this change`].filter(Boolean);
     return words.length > 0 && element('p', 'none-here differs-unread', `{{NAME}} could not read ${words.join(', and ')}. So it does not know all differences here.`);
   }
   function sections(all) {

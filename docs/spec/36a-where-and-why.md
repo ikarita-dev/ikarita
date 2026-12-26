@@ -4,7 +4,7 @@ title: "ikarita spec 36a — where and why the code changed"
 description: "The view Change of the local page lists the commits since the compared point with the reason that their messages give. A person selects one and sees only its places, the way of a request to them and the addresses to check. What the page says when there is no reason, the work that is not committed, the address, the data that never leaves the computer, the rule for agents, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:57:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:47:16+09:00" }
 ---
 
 An agent changed the code, and a person wants to understand it. The view
@@ -84,6 +84,7 @@ A click on a row, or Enter:
 | Case | The words under "Addresses to check" |
 | --- | --- |
 | the map follows the App, and no address uses the change | `The map found no address that uses this change.` |
+| the same, and the map of now could not read a file that says which parts there are (D994) | `ikarita cannot read <file>:<line>, so it does not know all addresses.` |
 | the map does not follow the App yet (Django, Symfony, Sinatra and each other website) | `The map does not know the addresses for this framework yet.` |
 | only documents, tests, CI or files of the top folder | no such part |
 | a program or a library that answers no request | no such part |

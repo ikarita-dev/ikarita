@@ -55,7 +55,7 @@ None.
 - [module `ikarita::skill`](skill.md) · approximate · 8 relations of parts inside · [`src/commands/first_map.rs:20`](../../../../src/commands/first_map.rs#L20)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 7 relations of parts inside · [`src/commands/now.rs:22`](../../../../src/commands/now.rs#L22)
 - [module `ikarita::tree_json`](tree_json.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:23`](../../../../src/commands/now.rs#L23)
-- [module `ikarita::unread_json`](unread_json.md) · approximate · 1 relation of a part inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
+- [module `ikarita::unread_json`](unread_json.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
 - [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:35`](../../../../src/commands.rs#L35)
 - [module `ikarita::write`](write.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:32`](../../../../src/commands/map.rs#L32)
 

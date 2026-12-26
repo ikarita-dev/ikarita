@@ -20,13 +20,14 @@ const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\
 function makeWhy(page) {
   const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move } = page;
   let commits = [];
+  let unread = null;
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
   const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
   const differs = globalThis.{{NAME}}Differs({ ...page, key });
   const keyOf = (item) => item.commit.slice(0, 10);
   const chosen = () => commits.find((item) => keyOf(item) === world.commit) || null;
   fetch('/reasons', { headers: { 'X-{{NAME}}-Key': key } }).then((answer) => answer.json()).then((all) => {
-    commits = all.commits;
+    ({ commits, unread } = all);
     if (all.notCommitted.length > 0) commits.unshift({ commit: NOW, day: 'Now', subject: 'Not committed yet', body: '', files: all.notCommitted });
     // A short hash that a person wrote is enough.
     const same = world.commit && commits.find((item) => item.commit.startsWith(world.commit));
@@ -272,7 +273,7 @@ function makeWhy(page) {
     const list = checkSection(only(commit), CARD_ADDRESSES);
     const apps = [...new Set(code.map(appOf))].filter((app) => follows(app) !== null);
     const lines = apps.filter((app) => !list || !follows(app)).map((app) => element('p', 'none-here',
-      `${apps.length > 1 ? `${app.label}: ` : ''}${follows(app) ? world.unread?.now.length > 0 ? `{{NAME}} cannot read ${world.unreadFiles(world.unread.now)}, so it does not know all addresses.` : 'The map found no address that uses this change.' : NO_ADDRESSES}`));
+      `${apps.length > 1 ? `${app.label}: ` : ''}${follows(app) ? unread ? `{{NAME}} cannot read ${unread}, so it does not know all addresses.` : 'The map found no address that uses this change.' : NO_ADDRESSES}`));
     return list ? append(list, lines) : (lines.length > 0 && section('to-check', 'Addresses to check', null, lines));
   }
 

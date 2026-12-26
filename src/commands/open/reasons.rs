@@ -11,6 +11,7 @@ use serde_json::{Value, json};
 
 use crate::commands::now::Now;
 use crate::history::time;
+use crate::unread_json::unread_words;
 
 /// The answer to `GET /reasons`.
 #[must_use]
@@ -29,6 +30,7 @@ pub fn reasons(now: &Now) -> Value {
     json!({
         "commits": commits.iter().map(commit_json).collect::<Vec<_>>(),
         "notCommitted": open,
+        "unread": unread_words(&now.map.unread),
     })
 }
 

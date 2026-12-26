@@ -197,7 +197,7 @@ struct Snapshot<'a> {
     /// The files that hide parts (07c, D994); not there when each file was
     /// read.
     #[serde(skip_serializing_if = "Option::is_none")]
-    unread: Option<UnreadData<'a>>,
+    unread: Option<UnreadData>,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
     ages: &'a [DescriptionAge],
@@ -222,7 +222,11 @@ pub fn snapshot_json(
     leaving: &[Value],
 ) -> String {
     let placed = Placed::of(now, views, header.repository, tree);
-    let unread = UnreadData::of(&now.unread, &views.unread_before);
+    let unread = UnreadData::of(
+        &now.unread,
+        &views.unread_before,
+        header.compared.commit.as_deref(),
+    );
     let (now, reach) = (&now.map, &now.reach);
     // A share and a page in a file leave the computer (D596).
     let people = match header.mode {
