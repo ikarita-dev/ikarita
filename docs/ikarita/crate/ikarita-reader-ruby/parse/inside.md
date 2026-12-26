@@ -24,8 +24,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-ruby::parse::chain`](chain.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:8`](../../../../../crates/reader-ruby/src/parse/inside.rs#L8)
-- [module `ikarita-reader-ruby::parse::constant`](constant.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:9`](../../../../../crates/reader-ruby/src/parse/inside.rs#L9)
+- [module `ikarita-reader-ruby::parse::chain`](chain.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:10`](../../../../../crates/reader-ruby/src/parse/inside.rs#L10)
+- [module `ikarita-reader-ruby::parse::constant`](constant.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:11`](../../../../../crates/reader-ruby/src/parse/inside.rs#L11)
 
 ## Used by
 

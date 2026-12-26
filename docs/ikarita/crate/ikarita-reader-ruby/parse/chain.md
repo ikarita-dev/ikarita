@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::parse::inside`](inside.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:8`](../../../../../crates/reader-ruby/src/parse/inside.rs#L8)
+- [module `ikarita-reader-ruby::parse::inside`](inside.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:10`](../../../../../crates/reader-ruby/src/parse/inside.rs#L10)
 
 ## Neighbours
 

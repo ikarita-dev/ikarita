@@ -83,7 +83,8 @@ impl<'f> Classes<'f> {
                 };
                 let mut above = file.decls.iter().filter_map(|own| own.superclass.as_ref());
                 let starts_app = above.any(|above| starts_app(above));
-                let mut bases = Vec::new();
+                // Ruby looks in the module of the last `include` first.
+                let mut modules = Vec::new();
                 for own in &file.inside.macros {
                     // The blocks of an engine change the classes of a gem.
                     if starts_app {
@@ -98,16 +99,21 @@ impl<'f> Classes<'f> {
                             .args
                             .iter()
                             .filter_map(|name| index.resolve(name, nesting));
-                        bases.extend(found.filter_map(|path| paths.get(path)));
+                        modules.push(found.filter_map(|path| paths.get(path).copied()).collect());
                     }
                 }
+                let modules = modules.into_iter().rev();
+                let mut bases: Vec<&str> = modules.flat_map(|own: Vec<&str>| own).collect();
+                let main = file.main(path);
                 let mut of_gem = false;
                 let mut classes = Vec::new();
                 for decl in &file.decls {
                     let above = decl.superclass.as_ref();
                     let found = index.above(file, decl);
                     let is_rails = |name: &String| name.contains("ActionController::");
-                    of_gem |= found.is_none() && above.is_some_and(|own| !is_rails(own));
+                    // `class LoginError < StandardError` beside the controller.
+                    let is_main = main.is_some_and(|main| std::ptr::eq(main, decl));
+                    of_gem |= is_main && found.is_none() && above.is_some_and(|own| !is_rails(own));
                     classes.extend(found.and_then(|path| paths.get(path)));
                 }
                 bases.extend(&classes);
@@ -211,17 +217,24 @@ impl<'f> Classes<'f> {
         if let Some(known) = self.lines.borrow().get(path) {
             return known.clone();
         }
-        let mut found = Vec::new();
-        let mut seen = HashSet::new();
-        let mut open = vec![*path];
-        while let Some(path) = open.pop() {
-            if !seen.insert(path) {
-                continue;
-            }
-            found.push(path);
-            let bases = self.all.get(path).map_or(&[][..], |class| &class.bases);
-            open.extend(bases.iter().rev());
+        // Two classes can name each other: then the line ends.
+        let mut found = vec![*path];
+        self.lines.borrow_mut().insert(path, found.clone().into());
+        let Some(class) = self.all.get(path) else {
+            return found.into();
+        };
+        // A class above has its modules already: they do not run again.
+        let mut above = Vec::new();
+        for base in &class.above {
+            above.extend(self.line(base).iter().copied());
         }
+        let mut seen: HashSet<&str> = above.iter().copied().chain([*path]).collect();
+        for base in class.bases.iter().filter(|own| !class.above.contains(own)) {
+            let own = self.line(base);
+            found.extend(own.iter().filter(|path| seen.insert(path)).copied());
+        }
+        let mut seen: HashSet<&str> = found.iter().copied().collect();
+        found.extend(above.into_iter().filter(|path| seen.insert(path)));
         let found = std::rc::Rc::new(found);
         self.lines.borrow_mut().insert(path, found.clone());
         found
