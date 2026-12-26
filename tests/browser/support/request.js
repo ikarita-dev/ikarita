@@ -55,6 +55,34 @@ const LOGIN = {
   'app/notes/page.tsx': `${[...Array(10).keys()].map((at) => `import "@/lib/notes/n${at}";\n`).join('')}export default function Page() { return null; }\n`,
 };
 
+// Two ways to sign in on one page: only a call that starts a sign-in reaches
+// the options of the library, and each table has the action that uses it.
+const JOIN = {
+  'lib/auth.ts': `import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { magicLink } from "better-auth/plugins";
+import { db } from "@/db/client";
+import { mechanics, sessions } from "@/db/schema";
+import { sendLetter } from "./letter";
+export const auth = betterAuth({
+  database: drizzleAdapter(db, { schema: { user: mechanics, session: sessions } }),
+  plugins: [magicLink({ sendMagicLink: async ({ email, url }) => { await sendLetter(email, url); } })],
+});
+`,
+  'lib/letter.ts': 'import nodemailer from "nodemailer";\nexport const sendLetter = (to: string, text: string) => nodemailer.createTransport("").sendMail({ to, text });\n',
+  'app/join/actions.ts': `"use server";
+import { db } from "@/db/client";
+import { bikes, customers } from "@/db/schema";
+import { auth } from "@/lib/auth";
+export async function askLink(form: FormData) { await db.select().from(customers); await auth.api.signInMagicLink({ body: form }); }
+export async function join() { await db.insert(customers).values({}); await db.insert(bikes).values({}); }
+`,
+  'app/join/page.tsx': 'import { askLink, join } from "./actions";\nexport default function Join() { return <><form action={askLink} /><form action={join} /></>; }\n',
+  'app/me/page.tsx': 'import { auth } from "@/lib/auth";\nexport default async function Me() { return <p>{(await auth.api.getSession({}))?.user.name}</p>; }\n',
+  'app/api/far/route.ts': 'import { addresses } from "@/lib/far";\nexport async function GET() { return fetch(addresses.stock); }\n',
+  'lib/far.ts': 'export const addresses = { stock: process.env.STOCK ?? "" };\n',
+};
+
 function requestPages(scratch, out) {
   const orders = ScratchRepo.ofExample(scratch, 'orders', 'php-laravel-shop', 'orders');
   write(orders.root, ORDERS);
@@ -101,6 +129,11 @@ function requestPages(scratch, out) {
   login.commitAll();
   pages.login = out(scratch, 'login.html');
   login.run(['open', '--out', pages.login, '--since', 'HEAD~1']);
+  const join = ScratchRepo.ofExample(scratch, 'join', 'js-next-workshop', 'join');
+  write(join.root, JOIN);
+  join.commitAll();
+  pages.join = out(scratch, 'join.html');
+  join.run(['open', '--out', pages.join]);
   return pages;
 }
 
