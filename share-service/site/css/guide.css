@@ -10,6 +10,7 @@
   padding-block: clamp(40px, 5vw, 72px) var(--s-section);
 }
 .g-menu { position: sticky; top: 24px; }
+.g-pages + .g-menu-title { margin-top: 28px; }
 .g-menu-title { margin-bottom: 12px; color: var(--muted); font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
 .g-pages { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; counter-reset: page; }
 .g-pages li { counter-increment: page; }
@@ -24,14 +25,16 @@
   line-height: 1.35;
   text-decoration: none;
 }
-.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--muted); font-family: var(--mono); font-size: 13px; }
 .g-pages a:hover { color: var(--strong); border-left-color: var(--muted); }
 .g-pages a[aria-current="page"] { border-left-color: var(--accent); background: var(--accent-wash); color: var(--strong); font-weight: 600; }
 .g-pages a[aria-current="page"]::before { color: var(--accent-strong); }
 
 .g-menu-small { display: none; }
 
-.g-text { max-width: 70ch; min-width: 0; }
+.g-text { min-width: 0; }
+/* The text, the commands and the pictures have one right edge. */
+.g-text { max-width: 760px; }
 .g-text h1 { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
 .g-lede { margin-top: var(--s-2); color: var(--soft); font-size: 19px; }
 .g-text section { margin-top: 64px; }
@@ -52,6 +55,14 @@
    none that is wider than the text at 360 px. */
 .g-text p code, .g-list code { white-space: nowrap; }
 .g-see { color: var(--muted); }
+/* A table: the columns share the width, also on a phone. */
+.g-table { width: 100%; margin-top: var(--s-3); border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.g-table :is(th, td) { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.g-table thead th { color: var(--muted); font-size: 13px; font-weight: 600; }
+.g-table tbody th { color: var(--strong); font-weight: 600; }
+.g-table td { color: var(--soft); }
+.g-table .no { color: var(--muted); }
+.g-shot figcaption { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
 .g-out {
   margin: var(--s-2) 0 0;
   padding: 16px 18px;
@@ -118,8 +129,32 @@
   .g-lede { font-size: 17.5px; }
   .g-text .command:not(.ask) code { font-size: 14px; }
   .g-out { padding: 14px; font-size: 12.5px; }
+  .g-table { font-size: 13.5px; }
+  .g-table :is(th, td) { padding-right: 8px; }
+  .g-table thead th { font-size: 12px; }
 }
 /* The first part of the command cargo install keeps one line at 360 px. */
 @media (max-width: 389px) {
   .command:not(.ask) code { padding-inline: 10px; }
+}
+
+/* The switch of Start between the two ways to install. Without the script
+   the page has no switch: it shows the two ways with their titles. */
+.ways { display: none; }
+.js .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-3); }
+.js .way > h3 { display: none; }
+.way { margin-top: var(--s-3); scroll-margin-top: 24px; }
+.way .agent-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-3); }
+.way .agent-promise { color: var(--strong); }
+
+/* A picture of the guide has its own size or less. On a phone it moves
+   sideways, and a click opens the complete window. */
+.g-pic a { display: block; border-radius: 10px; }
+.g-pic img { max-width: 760px; }
+@media (max-width: 640px) {
+  .g-pic img { width: 620px; }
+  .g-pic-far img { width: 540px; }
+}
+@media (max-width: 560px) {
+  .way .agent-steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }

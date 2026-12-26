@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Share with your team: the guide of {{NAME}}</title>
-<meta name="description" content="Share an {{NAME}} map with a locked link: one click in the map or one command, how long a link lives, and how to delete one early.">
+<meta name="description" content="Send your team a link to the map of your app. The map is locked, and the service cannot read it.">
 {{HEAD}}
 </head>
 <body>
@@ -12,52 +12,39 @@
 {{GUIDE_MENU}}
 <main id="main" class="g-text">
 <h1>Share with your team</h1>
-<p class="g-lede">One click in the map, or one command, makes a link. Your teammate opens the same map in the browser, with nothing to install.</p>
-<section aria-labelledby="click">
-<h2 id="click"><a href="#click">Make a link with one click</a></h2>
-<p>In the map of <code>{{NAME}} open</code>, click <code>Share</code>. The page locks the map in your browser, sends only the locked map to the share service, and copies the link. The message says when the link stops, and its button <code>Delete link</code> deletes the link at once.</p>
-<p>A shared map says when each description last changed. Directly after the first <code>{{NAME}} open</code> of a very large repository, <code>Share</code> can wait for these dates, and the message says so.</p>
-<p>The page contacts the share service only after this click, and no other address. With no network, the message gives the command below.</p>
-</section>
+<p class="g-lede">Send one link. Your teammate opens the same map in the browser and installs nothing.</p>
 <section aria-labelledby="share">
-<h2 id="share"><a href="#share">Make a link from the terminal</a></h2>
+<h2 id="share"><a href="#share">Make a link</a></h2>
+<p id="click">In the map, click <code>Share</code>: the link is copied. Or use the terminal:</p>
 <div class="command"><code>{{NAME}} share</code><button type="button" class="copy" data-copy="{{NAME}} share" hidden>Copy</button></div>
-<p class="g-see">You see (the line with the size is left out):</p>
-<pre class="g-out"><code>Shared the map of bike-workshop at commit 944ec9b.
+<pre class="g-out"><code>Shared the map of saas-starter at commit 6e33e58.
 https://{{NAME}}.dev/s/&lt;id&gt;#k=&lt;key&gt;
 The link stops on &lt;date&gt; (UTC). To delete it before: {{NAME}} unshare &lt;id&gt;
 Each person who has the complete link can open the map and read the names of the files.</code></pre>
 <p>Send the complete link. The part after <code>#</code> is the key: without it, the map does not open.</p>
-</section>
-<section aria-labelledby="position">
-<h2 id="position"><a href="#position">Share what you look at</a></h2>
-<p>A link can open at a view and a part. In the map, choose both, then click <code>Share</code>: the link opens there. The command takes the same position, the text after <code>#</code> in the address of the map:</p>
-<div class="command"><code>{{NAME}} share 'view=impact&amp;sel=js-folder:lib'</code><button type="button" class="copy" data-copy="{{NAME}} share &#x27;view=impact&amp;sel=js-folder:lib&#x27;" hidden>Copy</button></div>
-<p>In a map that somebody shared with you, the button <code>Share position</code> copies a complete link to the place that you see.</p>
-<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/link.webp" width="1240" height="760" loading="lazy" alt="A shared map of a bike workshop, opened with the folder lib/ selected and its card open. The line under the bar shows the commit, the date of the snapshot and the date when the link stops."></figure>
-</section>
-<section aria-labelledby="snapshot">
-<h2 id="snapshot"><a href="#snapshot">What your teammate sees</a></h2>
-<p>The map as it was when you ran the command, also with your changes that are not committed. The map names the files of your commits, new code that has its own box, and a new manifest such as <code>package.json</code>. It names no other file that is in no commit. A link that <code>0.1.0-alpha.18</code> to <code>0.1.0-alpha.26</code> made can name such files of a content folder or a static folder. Delete such a link when that is a problem, and share again. A line at the top gives the commit and the dates. The link does not follow the code: share again to show a newer map.</p>
-<p>The page needs Chrome or Edge 103, Firefox 113, Safari 16.4, or a newer version.</p>
-</section>
-<section aria-labelledby="time">
-<h2 id="time"><a href="#time">How long a link lives</a></h2>
-<p>A link stops after 30 days. With the command, choose 1 to 90 days:</p>
-<div class="command"><code>{{NAME}} share <span class="nw">--days</span> 7</code><button type="button" class="copy" data-copy="{{NAME}} share --days 7" hidden>Copy</button></div>
-<p>See the links that the command made on this computer:</p>
-<div class="command"><code>{{NAME}} share <span class="nw">--list</span></code><button type="button" class="copy" data-copy="{{NAME}} share --list" hidden>Copy</button></div>
-<p>Delete one now with <code>{{NAME}} unshare &lt;id&gt;</code>, or with its complete link in quotes. Only the computer that made a link can delete it early. A link of the button <code>Share</code> is not in this list: delete it with <code>Delete link</code> in its message.</p>
+<p id="position">The button gives a link to the view and the part that you see. So you can send one question, for example the impact of <code>lib/payments/</code>:</p>
+<figure class="shot pan g-shot g-wide"><img src="/site/img/app-shared.webp" width="1080" height="720" loading="lazy" alt="A shared map of saas-starter in the browser of a teammate, with the impact of lib/payments. The line under the bar shows the commit and the date when the link stops."></figure>
 </section>
 <section aria-labelledby="private">
-<h2 id="private"><a href="#private">Who can read it</a></h2>
-<p>{{NAME}} locks the map on your computer, in the command or in your browser. The key is only in the link, and a browser never sends that part to a server. So the share service cannot read the map. Each person who has the complete link can. A shared map also hides the name of a person who wrote a description: it says "a person". <a href="/privacy">Read more on the privacy page</a>.</p>
-<p>A company can host its own service: see the <a href="https://github.com/{{NAME}}-dev/{{NAME}}#host-your-own-service">README</a>.</p>
+<h2 id="private"><a href="#private">What leaves your computer</a></h2>
+<ul class="g-list">
+<li>The map, locked on your computer. The key is only in the link, so the service cannot read the map. <a href="/privacy">Privacy</a></li>
+<li>The names of your files and parts. Each person with the complete link can read them.</li>
+<li>Never the text of a file, and never a commit message.</li>
+</ul>
+<p id="snapshot">The link shows the map of now. It does not follow the code: share again for a newer map.</p>
+</section>
+<section aria-labelledby="time">
+<h2 id="time"><a href="#time">Stop a link</a></h2>
+<p>A link stops after 30 days. Choose 1 to 90 days with <code>--days</code>:</p>
+<div class="command"><code>{{NAME}} share --days 7</code><button type="button" class="copy" data-copy="{{NAME}} share --days 7" hidden>Copy</button></div>
+<p>To stop it now, click <code>Delete link</code> in the message of the button, or run <code>{{NAME}} unshare &lt;id&gt;</code>.</p>
 </section>
 <section aria-labelledby="file">
-<h2 id="file"><a href="#file">Send a file in place of a link</a></h2>
-<p>This writes the map as one page, with no network. The page is not locked: each person who has the file can read it. It also says "a person" in place of a name.</p>
-<div class="command"><code>{{NAME}} open <span class="nw">--out</span> map.html</code><button type="button" class="copy" data-copy="{{NAME}} open --out map.html" hidden>Copy</button></div>
+<h2 id="file"><a href="#file">Without the service</a></h2>
+<p>Write the map as one page, and send the file. It is not locked:</p>
+<div class="command"><code>{{NAME}} open --out map.html</code><button type="button" class="copy" data-copy="{{NAME}} open --out map.html" hidden>Copy</button></div>
+<p>Your company can also <a href="/guide/shared-links#host">host its own service</a>. <a href="/guide/shared-links">All details of shared links</a></p>
 </section>
 {{GUIDE_NEXT}}
 </main>

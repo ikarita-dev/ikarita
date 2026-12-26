@@ -1,0 +1,42 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>What a change impacts: the guide of {{NAME}}</title>
+<meta name="description" content="Before you change a part, see the parts that use it and the addresses of your app to check.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>What a change impacts</h1>
+<p class="g-lede">You want to change one part. What can break?</p>
+<section aria-labelledby="impact">
+<h2 id="impact"><a href="#impact">Ask the map</a></h2>
+<p>Click <code>Impact</code>, then click the part that you want to change:</p>
+<figure class="shot pan g-shot g-wide"><img src="/site/img/app-impact.webp" width="1080" height="720" loading="lazy" alt="The impact of the folder lib/payments of saas-starter. The parts that use it are blue, the parts that it needs are pink. The card at the right lists 6 of 12 addresses to check."></figure>
+<p>Here it is <code>lib/payments/</code>. The line at the top gives the answer: 6 parts that use it may break, and 6 more through them.</p>
+<ul class="g-list">
+<li><span class="g-key g-key-usedby"></span><strong>▲ used by</strong>: these parts can break. A strong mark is a direct relation, a light one goes through another part.</li>
+<li><span class="g-key g-key-uses"></span><strong>▼ uses</strong>: the part needs these. Your change does not break them.</li>
+</ul>
+</section>
+<section aria-labelledby="to-check">
+<h2 id="to-check"><a href="#to-check">Addresses to check</a></h2>
+<p>The card lists the addresses of your app that use the part: here 6 of 12, for example <code>/pricing</code>. Open these after your change. The other six do not use it.</p>
+<p>The list has limits. In a Next.js app it does not have an address that uses the part only through a URL made from a variable, a rewrite or a job. The end of each list says what it can miss. It is a list of where to look first, not a proof.</p>
+<p>You get this list for Next.js, CakePHP, Laravel, Rails, Axum and Go. For <a href="/guide/languages-and-frameworks">another framework</a> you get only the parts.</p>
+</section>
+<section aria-labelledby="agent">
+<h2 id="agent"><a href="#agent">Let your agent look too</a></h2>
+<p>With the map in your repository, each page in <code>docs/{{NAME}}/</code> has the same two lists. Ask your agent:</p>
+<div class="command ask"><code>I want to change lib/payments. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change lib/payments. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

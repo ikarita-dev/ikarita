@@ -1,0 +1,46 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>The architecture now: the guide of {{NAME}}</title>
+<meta name="description" content="Read the map of an app: the path of a request, the folders, the data and the outside services, and the way of one address.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>The architecture now</h1>
+<p class="g-lede">What does your app have, and how does a request go through it?</p>
+<section aria-labelledby="read">
+<h2 id="read"><a href="#read">Read the first picture</a></h2>
+<div class="command"><code>{{NAME}} open</code><button type="button" class="copy" data-copy="{{NAME}} open" hidden>Copy</button></div>
+<figure class="shot pan g-shot g-wide"><img src="/site/img/app-map.webp" width="1080" height="720" loading="lazy" alt="The map of saas-starter: a request goes through middleware.ts to the pages in app/. The pages ask lib/db/, show components/, and take payments with Stripe. The data is in PostgreSQL."></figure>
+<p>This is <a href="https://github.com/nextjs/saas-starter">nextjs/saas-starter</a>, a Next.js app. Read it from the left to the right:</p>
+<ul class="g-list">
+<li>A <strong>request</strong> goes through <code>middleware.ts</code> to the pages in <code>app/</code>.</li>
+<li>The pages show <code>components/</code> and ask the folder <code>lib/db/</code>.</li>
+<li>A cylinder holds data: PostgreSQL, with 5 tables.</li>
+<li>A slanted box is outside your app: Stripe.</li>
+</ul>
+<p>The boxes are your own folders. A line says that one part uses another. Click <code>5 inside ›</code> to see the parts inside a box, and press Escape to go back. <code>Legend</code> explains each sign.</p>
+</section>
+<section aria-labelledby="follow">
+<h2 id="follow"><a href="#follow">Follow one address</a></h2>
+<p>Click the box <code>app/</code>. Its card lists the addresses. Click <code>/pricing</code>:</p>
+<figure class="shot pan g-shot g-wide" data-pan-start="1"><img src="/site/img/app-way.webp" width="1080" height="720" loading="lazy" alt="The way of /pricing in saas-starter. The page in pricing/ asks payments/, which calls Stripe, and db/, which reads three tables of PostgreSQL. The card at the right has the same way in four steps, each with its file and line."></figure>
+<p>Each number is a step, with its file and its line. Click a line to read the code. “It can read” means that the code can reach the table. A request does not always do it.</p>
+<p>The end of the card says what the map does not follow, for example the layouts and the jobs.</p>
+<p>In another app, click the green mark on the box of the routes, for example <code>155 URLs ›</code>. Rails and Go do not have this way yet: see <a href="/guide/languages-and-frameworks">what each framework has</a>.</p>
+</section>
+<section aria-labelledby="missing">
+<h2 id="missing"><a href="#missing">What the picture does not show</a></h2>
+<p>Two parts with no line between them can still be related, for example through an address that the code makes when it runs. <a href="/guide/limits">All limits</a>. <a href="/guide/marks-and-words">All marks and words</a>.</p>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

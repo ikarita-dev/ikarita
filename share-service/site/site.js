@@ -64,9 +64,48 @@ function loadMap(frame, address) {
 // The example apps: the address of the live map of each one.
 const APPS = { next: ['/example', 'Next.js'], rails: ['/example/rails', 'Rails'] };
 
+// The arrow keys, Home and End move between the tabs of one list.
+function arrowKeys(tabs, choose) {
+  tabs.forEach((own, at) => own.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    const to = { Home: 0, End: tabs.length - 1 }[event.key];
+    if (step === undefined && to === undefined) return;
+    event.preventDefault();
+    const next = tabs[to === undefined ? (at + step + tabs.length) % tabs.length : to];
+    choose(next);
+    next.focus();
+  }));
+}
+
+// The page Start: the two ways to install, one open at a time. A link to a
+// place inside a way, for example #terminal, opens it. Without the script
+// the page shows both.
+function wireWays() {
+  const tabs = [...document.querySelectorAll('.ways [role="tab"]')];
+  if (!tabs.length) return;
+  const way = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+  const show = (tab) => tabs.forEach((other) => {
+    other.setAttribute('aria-selected', String(other === tab));
+    other.tabIndex = other === tab ? 0 : -1;
+    way(other).hidden = other !== tab;
+  });
+  const follow = () => {
+    const place = document.getElementById(location.hash.slice(1));
+    const tab = place && tabs.find((one) => way(one).contains(place));
+    if (!tab) return;
+    show(tab);
+    place.scrollIntoView();
+  };
+  tabs.forEach((tab) => tab.addEventListener('click', () => show(tab)));
+  arrowKeys(tabs, show);
+  addEventListener('hashchange', follow);
+  show(tabs[0]);
+  follow();
+}
+
 // The home page: the tabs say what the map shows, and the switch says in
 // which app. One live map is loaded at a time, and none in a narrow window,
-// which shows a picture of the same view. The arrow keys move between the tabs.
+// which shows a picture of the same view.
 function wireMap() {
   const tabs = [...document.querySelectorAll('[role="tab"][data-next]')];
   const frame = document.querySelector('.frame iframe');
@@ -105,18 +144,9 @@ function wireMap() {
     // the frame, so each tab names its view.
     frame.contentWindow.location.replace(`${address}#${position}`);
   };
-  tabs.forEach((own, at) => {
-    own.addEventListener('click', () => { tab = own; show(); });
-    own.addEventListener('keydown', (event) => {
-      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-      const to = { Home: 0, End: tabs.length - 1 }[event.key];
-      if (step === undefined && to === undefined) return;
-      event.preventDefault();
-      tab = tabs[to === undefined ? (at + step + tabs.length) % tabs.length : to];
-      show();
-      tab.focus();
-    });
-  });
+  const choose = (own) => { tab = own; show(); };
+  tabs.forEach((own) => own.addEventListener('click', () => choose(own)));
+  arrowKeys(tabs, choose);
   for (const choice of document.querySelectorAll('.same-app input')) {
     // Firefox keeps a choice after a reload.
     if (choice.checked) app = choice.value;
@@ -133,5 +163,6 @@ function wireMap() {
 document.addEventListener('DOMContentLoaded', () => {
   wireCopy();
   wireMap();
+  wireWays();
   panStart(document);
 });
