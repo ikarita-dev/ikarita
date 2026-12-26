@@ -57,9 +57,6 @@
 .sign rect { fill: var(--box); stroke: var(--lc); stroke-width: 1; }
 .sign text { font: 700 12px var(--mono); fill: var(--lc); text-anchor: middle; }
 
-/* The lines of the rows of an open folder show the same relations. */
-.by-rows:not(.lit, .chosen) { display: none; }
-
 /* The impact view with a selected part (12c, "The impact view"): what can
    break is strong, what the part needs is quieter. */
 .box.dim, .box.i-uses.indirect { opacity: 0.4; }
@@ -77,7 +74,7 @@
    an answer of the impact view and a change stand alone. */
 .many-lines .line:not(.lit, .chosen, .marked) { opacity: 0.13; }
 .many-lines:is(.view-change, .has-focus, .one-part) .line:not(.lit, .chosen, .direct, .m-new, .m-removed),
-.many-marks .line:not(.lit, .chosen) { display: none; }
+.many-marks .line:not(.lit, .chosen), .by-rows:not(.lit, .chosen) { display: none; }
 /* The picture of a request keeps its columns, and only the pairs of the
    selected part stand out (33a, 33c). */
 .many-pairs.has-focus .quiet-line:not(.lit, .chosen, .direct) { display: none; }

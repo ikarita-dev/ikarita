@@ -31,10 +31,9 @@ function neighboursOf(part, { levels, relations, parts }) {
     if (!place.removed) lines.push({ from: place.from, to: place.to, line: level.data.lines[at] });
   });
   const items = (mine, other) => lines.filter((item) => item[mine] === part.name)
-    .map((item) => ({ part: item[other], line: item.line, direct: directOf(item.line, relations), reads: folderReads(item.from, item.to, parts, relations) }))
+    .map((item) => ({ part: item[other], line: item.line, direct: directOf(item.line, relations), reads: folderReads(item, parts, relations) }))
     .sort((a, b) => codeOrder(a.part, b.part));
-  const own = namesInside(part.name, parts);
-  const indirect = (forward) => [...walkFrom([part.name], lines, forward)].filter(([name, depth]) => depth > 1 && !own.has(name)).length;
+  const indirect = (forward) => [...walkFrom([part.name], lines, forward)].filter(([name, depth]) => depth > 1 && !isIn(parts, name, part.name)).length;
   return { uses: items('from', 'to'), usedBy: items('to', 'from'), indirectUses: indirect(true), indirectUsedBy: indirect(false) };
 }
 
@@ -62,15 +61,7 @@ function neighbourSection(cls, title, items, indirect, world) {
   ]);
 }
 
-// The names of the parts inside a part, at each depth.
-const namesInside = (name, all) => new Set(insideParts(name, all).map((part) => part.name));
-
-function insideParts(name, all) {
-  return [...all.values()].filter((part) => {
-    for (let up = part.parent; up !== null; up = all.has(up) ? all.get(up).parent : null) if (up === name) return true;
-    return false;
-  });
-}
+const insideParts = (name, all) => [...all.values()].filter((part) => part.name !== name && isIn(all, part.name, name));
 
 // The entry points by interface type, label and place, then the pages by
 // label and place (02b).

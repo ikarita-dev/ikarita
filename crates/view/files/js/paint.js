@@ -2,7 +2,7 @@
 // of a box, the sign of a new or removed line. The style has the colours.
 
 const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
-  'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'seed', 'stale', 'by-rows'];
+  'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'stale', 'by-rows'];
 
 function clearMarks(svg) {
   svg.classList.remove('has-focus', 'many-marks', 'shows-way', 'shows-commit');
@@ -91,13 +91,10 @@ function addSign(line, text, frame) {
   ]));
 }
 
-// True when other lines, to or from the rows of an open folder, show each
-// relation of this quiet line.
-function isShownByRows({ dataset: { from, to } }, lines, parts, relations) {
-  const within = (a, b, line) => isIn(parts, a, line.from) && isIn(parts, b, line.to);
-  const inner = lines.map((line) => line.dataset).filter((line) => (line.from !== from || line.to !== to) && within(line.from, line.to, { from, to }));
-  const own = inner.length > 0 ? relations.filter((item) => within(item.from, item.to, { from, to })) : [];
-  return own.length > 0 && own.every((item) => inner.some((line) => within(item.from, item.to, line)));
+// True when the lines of the rows of an open folder show each relation.
+function isShownByRows({ dataset: own }, lines, parts, relations) {
+  const inner = lines.map((line) => line.dataset).filter((line) => line !== own && isWithin(parts, line, own));
+  return inner.length > 0 && relations.every((item) => !isWithin(parts, item, own) || inner.some((line) => isWithin(parts, item, line)));
 }
 
 // `frame` is the frame that the view draws, or null.
@@ -115,7 +112,7 @@ function paintChange(svg, marks, frame, parts, relations) {
     addSign(line, change === 'new' ? '+' : '−', frame);
     marked.push(line);
   }
-  const twice = marked.filter((line) => line.matches('.quiet-line') && isShownByRows(line, marked, parts, relations));
+  const twice = marked.filter((line) => line.matches('.quiet-line.m-new') && isShownByRows(line, marked, parts, relations));
   for (const line of twice) line.classList.add('by-rows');
   svg.classList.toggle('many-marks', marked.length - twice.length > FULL_LINES);
   raiseLines(marked);
@@ -139,9 +136,7 @@ function paintImpact(svg, impact) {
         way: !mark.direct && wayWords(impact, name, (part) => labels.get(part)),
         stale: false,
       });
-    } else if (impact.seeds.has(name) || box.classList.contains('open-part')) {
-      box.classList.add('seed');
-    } else if (!impact.inside.has(name)) {
+    } else if (!impact.inside(name) && !box.classList.contains('open-part')) {
       box.classList.add('dim');
     }
   }

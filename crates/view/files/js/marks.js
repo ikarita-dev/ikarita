@@ -101,7 +101,7 @@ function walkFrom(seeds, lines, forward) {
 }
 
 // The marks of the impact view on one level (07d), or null; a mark is
-// { uses, direct } (12c). What is inside the selected part has none.
+// { uses, direct } (12c). None inside the part.
 function impactMarks(level, selected, parts) {
   const places = level.places;
   const now = places.boxes.filter((place) => !place.changeOnly);
@@ -127,8 +127,8 @@ function impactMarks(level, selected, parts) {
   // The boxes in the open folder `src/` have the marks, not the folder (33c).
   const folder = places.flow && now.find((place) => place.look === 'frame' && place.text);
   for (const all of folder ? [boxes, uses, usedBy] : []) all.delete(folder.part);
-  const inside = namesInside(selected, selected === level.data.open ? new Map() : parts);
-  for (const name of inside) boxes.delete(name);
+  const inside = (name) => isIn(parts, name, selected);
+  for (const name of boxes.keys()) if (inside(name)) boxes.delete(name);
   const own = new Set(seeds);
   const marks = new Map();
   for (const line of lines) {

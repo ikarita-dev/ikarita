@@ -57,11 +57,7 @@ function startMap(data) {
       return found.find((item) => item.open === open) || found[0];
     },
     removedPlace,
-    inFolder: (open, name) => {
-      if (!held.has(name)) return false;
-      for (let up = drawn.get(name).parent; up !== null; up = parts.get(up).parent) if (up === open) return true;
-      return open === null;
-    },
+    inFolder: (open, name) => held.has(name) && name !== open && isIn(drawn, name, open),
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
       || quietPlaces(levelOf(open).places, models.plain).some((place) => place.part === name)
       || pictures.of(open, view).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),

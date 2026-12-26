@@ -36,7 +36,7 @@ function impactLine(label, { usedBy, uses, inside }, routes) {
   const sign = (cls, text) => element('span', `impact-sign ${cls}`, text, { 'aria-hidden': 'true' });
   const name = element('strong', null, label);
   const [users, needs] = [usedBy, uses].map((walk) => {
-    const depths = [...walk].filter(([name]) => !inside.has(name)).map(([, depth]) => depth);
+    const depths = [...walk].filter(([name]) => !inside(name)).map(([, depth]) => depth);
     const direct = depths.filter((depth) => depth === 1).length;
     return { direct, more: depths.length - direct };
   });
