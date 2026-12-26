@@ -88,3 +88,14 @@ impl Body<'_, '_> {
         }
     }
 }
+
+/// True for a block, an `if` or a `match` with a `cfg` condition.
+pub(super) fn is_chosen(expr: &Expr) -> bool {
+    let attributes = match expr {
+        Expr::Block(own) => &own.attrs,
+        Expr::If(own) => &own.attrs,
+        Expr::Match(own) => &own.attrs,
+        _ => return false,
+    };
+    attributes.iter().any(|own| own.path().is_ident("cfg"))
+}

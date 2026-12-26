@@ -29,7 +29,9 @@ Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:11`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L11)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -38,6 +40,7 @@ flowchart TB
   crate__ikarita_reader_rust__request__outline__body["module body"]
   crate__ikarita_reader_rust__request__outline__flow["module flow"]:::this
   crate__ikarita_reader_rust__source["module source"]:::outside
+  crate__ikarita_reader_rust__request__outline__body -.-> crate__ikarita_reader_rust__request__outline__flow
   crate__ikarita_reader_rust__request__outline__flow -.-> crate__ikarita_reader_rust__request__outline__body
   crate__ikarita_reader_rust__request__outline__flow -.-> crate__ikarita_reader_rust__source
   classDef this stroke-width:3px

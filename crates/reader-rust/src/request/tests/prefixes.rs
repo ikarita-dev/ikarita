@@ -44,6 +44,35 @@ fn app() -> Router {
 }
 
 #[test]
+fn each_place_of_a_tuple_has_its_own_router() {
+    let text = r#"
+fn two() -> Result<(Router, Router, u32)> {
+    let open = Router::new().route("/open", get(h));
+    let closed = Router::new().route("/closed", get(h));
+    Ok((open, closed, 1))
+}
+async fn app(on: bool) -> Result<Router> {
+    let (open, closed) = {
+        #[cfg(feature = "two")]
+        if on {
+            let (open, closed, _) = two().await?;
+            (open.layer(l), closed)
+        } else {
+            (Router::new(), Router::new())
+        }
+        #[cfg(not(feature = "two"))]
+        (Router::new(), Router::new())
+    };
+    Ok(Router::new().nest("/a", open).nest("/b", closed))
+}
+"#;
+    assert_eq!(
+        find(text),
+        ["GET /a/open src/lib.rs:3", "GET /b/closed src/lib.rs:4",]
+    );
+}
+
+#[test]
 fn the_fallback_of_a_method_router_answers_its_own_path() {
     let text = r#"
 fn hooks() -> Router {

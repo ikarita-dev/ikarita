@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use syn::{Block, Pat, Stmt};
 
 use super::around::{Around, names_of};
+use super::flow::is_chosen;
 use super::items::Items;
 use super::{At, Function, Names, Step, TypeText};
 use crate::patterns::line_of;
@@ -217,8 +218,7 @@ impl<'i, 'a> Body<'i, 'a> {
                 Stmt::Item(item) => self.items.item(item),
                 Stmt::Expr(expr, end) => {
                     let at = self.value(expr);
-                    let is_choice = matches!(expr, syn::Expr::Block(own)
-                        if own.attrs.iter().any(|own| own.path().is_ident("cfg")));
+                    let is_choice = is_chosen(expr);
                     if end.is_none() && is_choice {
                         chosen.extend(at);
                     } else if end.is_none() {

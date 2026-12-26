@@ -102,6 +102,10 @@ impl Routers<'_, '_> {
                 let mut all = all.iter();
                 all.all(|own| self.list(own, prefix, around, budget, listed))
             }
+            Router::Tuple(all) => {
+                let mut all = all.iter().flatten();
+                all.all(|own| self.list(own, prefix, around, budget, listed))
+            }
             Router::Nest(own, inner) => {
                 let own = own.strip_suffix('/').unwrap_or(own);
                 let prefix = format!("{prefix}{own}");

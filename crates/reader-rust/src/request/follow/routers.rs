@@ -17,7 +17,7 @@ mod tree;
 
 pub(crate) use answers::Answer;
 use list::{Around, Listed};
-use tree::{Args, Router, joined};
+use tree::{Args, Router, in_place, joined};
 
 /// The entry of a path or a prefix that is not a fixed text.
 pub(crate) const NOT_LITERAL: &str =
@@ -230,8 +230,18 @@ impl<'f, 'a> Routers<'f, 'a> {
                 is_router.then(|| Rc::new(Router::Given(place)))
             }
             Step::Either(all) => joined(all.iter().filter_map(|at| router(Some(*at))).collect()),
-            Step::Tuple(all) => joined(all.iter().filter_map(|at| router(*at)).collect()),
-            Step::Field(on, _) => router(Some(*on)),
+            Step::Tuple(all) => {
+                let all: Vec<_> = all.iter().map(|at| router(*at)).collect();
+                let some = all.iter().any(Option::is_some);
+                some.then(|| Rc::new(Router::Tuple(all)))
+            }
+            Step::Field(on, name) => {
+                let own = router(Some(*on))?;
+                match name.parse() {
+                    Ok(place) => in_place(&own, place),
+                    Err(_) => Some(own),
+                }
+            }
             Step::Call(to, args, _) => {
                 let routers: Vec<_> = args.iter().map(|at| router(*at)).collect();
                 match values.get(*to as usize) {

@@ -28,8 +28,8 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/outline/macros.rs:11`](../../../../../crates/reader-rust/src/request/outline/macros.rs#L11)
-- [module `ikarita-reader-rust::patterns`](../patterns.md) · approximate · 4 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:13`](../../../../../crates/reader-rust/src/request/outline/body.rs#L13)
-- [module `ikarita-reader-rust::request::words`](words.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:14`](../../../../../crates/reader-rust/src/request/outline/body.rs#L14)
+- [module `ikarita-reader-rust::patterns`](../patterns.md) · approximate · 4 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:14`](../../../../../crates/reader-rust/src/request/outline/body.rs#L14)
+- [module `ikarita-reader-rust::request::words`](words.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/outline/body.rs:15`](../../../../../crates/reader-rust/src/request/outline/body.rs#L15)
 - [module `ikarita-reader-rust::source`](../source.md) · approximate · 6 relations of parts inside · [`crates/reader-rust/src/request/outline/around.rs:8`](../../../../../crates/reader-rust/src/request/outline/around.rs#L8)
 
 ## Used by
@@ -65,7 +65,7 @@ flowchart TB
 
 ## Inside
 
-This part has 7 parts inside, 4 related parts outside and 27 relations.
+This part has 7 parts inside, 4 related parts outside and 28 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,19 +73,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-rust::request::outline::flow`](outline/flow.md) · The expressions of a function that choose, repeat or end (33d). · uses 2, used by 0
+- [module `ikarita-reader-rust::request::outline::body`](outline/body.md) · The body of one function in the outline (33d, "How a call is followed"): its steps, its variables and the patterns that give a variable its value. · uses 6, used by 3
 
 ### Row 2
-
-- [module `ikarita-reader-rust::request::outline::body`](outline/body.md) · The body of one function in the outline (33d, "How a call is followed"): its steps, its variables and the patterns that give a variable its value. · uses 5, used by 3
-
-### Row 3
 
 - [module `ikarita-reader-rust::request::outline::expr`](outline/expr.md) · The steps of the expressions of a function (33d, "How a call is followed"). · uses 7, used by 1
 - [module `ikarita-reader-rust::request::outline::items`](outline/items.md) · The items of the outline (33d): the functions, the types, the constants and the macros of a file, also of the modules written inside it. · uses 7, used by 1
 
-### Row 4
+### Row 3
 
 - [module `ikarita-reader-rust::request::outline::around`](outline/around.md) · The type, the trait and the type parameters around a function of the outline, and the types as the code writes them (33d). · uses 1, used by 4
+- [module `ikarita-reader-rust::request::outline::flow`](outline/flow.md) · The expressions of a function that choose, repeat or end (33d). · uses 2, used by 1
 - [module `ikarita-reader-rust::request::outline::macros`](outline/macros.md) · The macros of the outline (33d, "How a call is followed"): what a `macro_rules!` item holds, and the calls inside a macro call whose tokens are no Rust expressions. · uses 3, used by 2
 - [module `ikarita-reader-rust::request::outline::text`](outline/text.md) · The fixed texts of the code (33d, "The tables"): a string, `concat!`, `format!` and a sum of strings, with a hole for each part that the reader does not know, and with the names of the constants in it. · uses 2, used by 2
