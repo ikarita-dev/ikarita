@@ -26,8 +26,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:68`](../../../../crates/view/src/served.rs#L68)
-- [static folder `crates/view/files`](static-folder-files.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:23`](../../../../crates/view/src/served.rs#L23)
+- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:72`](../../../../crates/view/src/served.rs#L72)
+- [static folder `crates/view/files`](static-folder-files.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:27`](../../../../crates/view/src/served.rs#L27)
 
 ## Used by
 

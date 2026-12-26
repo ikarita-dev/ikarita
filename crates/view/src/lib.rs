@@ -269,11 +269,7 @@ fn page(
     } else {
         Mode::File
     };
-    // The local server sends the button `Share` next to its page.
-    let sent: &[&str] = match key {
-        Some(_) => &["js/lock.js", "js/sendshare.js"],
-        None => &[],
-    };
+    let sent = key.map_or(&[][..], |_| served::NEXT_TO_PAGE);
     let script = script_without(version, &[mode.left_out(), sent]);
     let script = policy::inline_text(&format!("\n{script}"));
     let connect = if key.is_some() {

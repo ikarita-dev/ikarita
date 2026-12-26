@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-view::served`](served.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:23`](../../../../crates/view/src/served.rs#L23)
+- [module `ikarita-view::served`](served.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:27`](../../../../crates/view/src/served.rs#L27)
 
 Indirect: 1 more part, through the parts above.
 
