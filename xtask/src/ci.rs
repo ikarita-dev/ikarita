@@ -1,8 +1,10 @@
 //! The task `ci`: runs on this computer the steps of the jobs `lint` and
 //! `test` of `.github/workflows/ci.yml` (16b), in their order, and stops at
-//! the first step that fails. On a Mac it also runs clippy for Linux.
+//! the first step that fails. On a Mac it also runs clippy for Linux. It also
+//! checks the program with the oldest Rust, as the job `msrv`.
 
 mod linux;
+mod oldest;
 #[cfg(test)]
 mod tests;
 
@@ -35,11 +37,13 @@ fn package_target() -> String {
     format!("{PACKAGE_TARGET}/{nanos}")
 }
 
-/// One step of the job: a cargo command, clippy for Linux, the removal of a folder of the
-/// root, or a task of this program.
+/// One step of the job: a cargo command, clippy for Linux, the check with the oldest
+/// Rust, the removal of a folder of the root, or a task of this program.
 enum Step {
     Cargo(Vec<String>),
     Linux(Vec<String>),
+    /// The version of the oldest Rust.
+    Oldest(String),
     Remove(&'static str),
     Task(
         &'static str,
@@ -47,8 +51,8 @@ enum Step {
     ),
 }
 
-/// The steps, with the target folder of `cargo package`.
-fn steps(package_target: &str) -> Vec<Step> {
+/// The steps, with the target folder of `cargo package` and the oldest Rust.
+fn steps(package_target: &str, oldest: &str) -> Vec<Step> {
     let cargo = |args: &[&str]| Step::Cargo(args.iter().map(|arg| (*arg).to_owned()).collect());
     let service = format!("{NAME}-share-service");
     let clippy = "clippy --workspace --all-targets --locked -- -D warnings";
@@ -56,6 +60,7 @@ fn steps(package_target: &str) -> Vec<Step> {
     let mut steps = vec![
         cargo(&["fmt", "--check"]),
         Step::Cargo(clippy.clone()),
+        Step::Oldest(oldest.to_owned()),
         Step::Task("lines", lines::check),
         Step::Task("name", name::check),
         Step::Task("readme", readme::check),
@@ -83,7 +88,7 @@ fn steps(package_target: &str) -> Vec<Step> {
 
 /// Runs each step. Gives `false` when a step fails.
 pub fn run(root: &Path) -> Result<bool, Error> {
-    for step in steps(&package_target()) {
+    for step in steps(&package_target(), &oldest::version(root)?) {
         let passed = match step {
             Step::Cargo(args) => passes(root, "cargo", &args)?,
             Step::Linux(args) => {
@@ -92,6 +97,13 @@ pub fn run(root: &Path) -> Result<bool, Error> {
                     continue;
                 }
                 passes(root, "cargo-zigbuild", &args)?
+            }
+            Step::Oldest(version) => {
+                if let Some(line) = oldest::skipped(&version, &oldest::toolchains()) {
+                    eprintln!("{line}");
+                    continue;
+                }
+                passes(root, "cargo", &oldest::args(&version))?
             }
             Step::Remove(folder) => {
                 eprintln!("xtask ci: remove {folder}");

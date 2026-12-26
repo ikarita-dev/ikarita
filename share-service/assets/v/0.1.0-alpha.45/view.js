@@ -3823,7 +3823,7 @@ function startMap(data) {
     Object.assign(state, next, { commit, follow });
     other ||= !level && !view && levelOf(state.open).places !== drawnPlaces;
     if (level) clicked = how.clicked || null;
-    world.read?.(null);
+    if (!how.redraw) world.read?.(null);
     if (level || view || other) drawMap(level && !how.first);
     showTabs(state.view);
     const reasons = follow === null && inChange() && why?.ready();

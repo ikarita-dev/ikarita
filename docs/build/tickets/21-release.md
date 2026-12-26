@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:02:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:38:56+09:00" }
 ---
 
 ## Question
@@ -925,7 +925,12 @@ no crate. The map data keeps format 10 and the snapshot keeps version 20, with o
   `snapshot-20.json` too.
 - **What stays.** A folder of plugins that is a small box at the side has its number and no arrow: so
   in foodcoopshop and passbolt_api.
-- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 536 pass and 13 are
+- **After the merge of `0.1.0-alpha.44`** with its repairs, on `merge/44-into-45`: the view, the site and
+  the pictures are made again, and all the tests ran again. The update of the 195 examples and the
+  public apps did not run again: no reader changed.
+- **The page.** The style and the script of the local page have 223 703 bytes (224 000), and `/why.js` with
+  its style 21 479 (21 500, D1023).
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 545 pass and 13 are
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
@@ -951,7 +956,11 @@ crate. The map data keeps format 10 and the snapshot keeps version 20.
 - **An older share.** A share of `0.1.0-alpha.43` has the same keys as one of `0.1.0-alpha.39`, so
   its test uses `snapshot-20.json` too.
 - **Not tested:** a public app with Livewire 2 or 3; only test examples have them.
-- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 524 pass and 13 are
+- **After the merge of `0.1.0-alpha.43`** with its two last repairs, on `merge/43-into-44`: the view and
+  the site are made again, and all the tests ran again.
+- **The two repairs after the CI of `0.1.0-alpha.43`** came in after these tests. They change no file of
+  the page. `cargo xtask ci` ran again; the complete browser tests and the tests of the share did not.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 533 pass and 13 are
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
@@ -965,18 +974,30 @@ The release adds no crate. The map data keeps format 10 and the snapshot keeps v
   This was before the secret address; the tests of the commands have both.
 - **A repository on `0.1.0-alpha.42`.** No reader and no code of the map changed, so an update changes
   only the version of the map. It was not run on the examples again.
-- **The page.** `/differs.js` has 21 073 bytes with its style (21 500) and `/why.js` 20 996 (21 500, D1023).
-  A shared page has no change but its version and one line of code that it never uses.
+- **The page.** `/differs.js` has 21 073 bytes with its style (21 500) and `/why.js` 21 055 (21 500, D1023).
+  A shared page has no change but its version and two lines of code that it never uses.
+- **Two repairs after the CI of `0.1.0-alpha.42`.** A call of git does not wait 20 ms after its end any
+  more (`03e`). A late list of the changes loses no click and no key in the card (`36a`): the tests of
+  Edit, Save, Commit and of the list ran 10 times in three browsers on a busy computer, 810 pass.
+- **Two repairs after the CI of `0.1.0-alpha.43`** (run 52016664775). The job `msrv` failed: one line of
+  `open` needed a Rust newer than 1.89. `cargo xtask ci` now checks this too (`16a`). In the job `test`
+  on Linux x86-64, a new `open` got another port than the old server. For this failure at GitHub no
+  cause is proved. **Probable:** the server of another test took the port between the old server and the
+  new one. This is proved on a Mac: 7 of 40 runs with such servers, and another process had the port.
+  **Not probable:** a slow old server. With 20 busy processes it closed its port before the second
+  try, 20 ms later. But one slow case is real, and repaired (`23c`): with an open connection that
+  asks for nothing, as browsers make, the old server closed after 1 second, about the longest wait of
+  the new one.
 - **An older share.** A share of `0.1.0-alpha.42` has the same keys as one of `0.1.0-alpha.39`, so
   its test uses `snapshot-20.json` too.
 - **Not tested:** a real session of Codex, whose default sandbox refused a local server and the cache
   folder in a study; and the server that continues, on Linux. CI runs its tests on Linux.
-- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 521 pass and 13 are
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 530 pass and 13 are
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
-The release `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`, on
-2026-12-27; nothing is published. It has only repairs: the right checks of a Rails app (D1030,
+The release `0.1.0-alpha.42` is published on 2026-12-27 (run 52014688796, the tag
+on a1a6876b8). It has only repairs: the right checks of a Rails app (D1030,
 D1031, in `33h`), and clippy for Linux in `cargo xtask ci` on a Mac (`16a`). The release adds no
 crate. The map data keeps format 10 and the snapshot keeps version 20.
 
@@ -1003,8 +1024,8 @@ crate. The map data keeps format 10 and the snapshot keeps version 20.
   tool. The tests of the site, the guide, the view and a shared page ran again after it.
   `cargo xtask ci` runs as the last step, on the last commit itself.
 
-The release `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`, on
-2026-12-26; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018,
+The release `0.1.0-alpha.41` is published on 2026-12-27 (run 51986524706, the tag
+on 5158fbe7d). It has the right addresses of a Rust app with Axum (I30, D1018,
 D1019, in `33d` and `35a`). The release adds no crate. The map data keeps format 10 and the
 snapshot keeps version 20.
 
@@ -1030,8 +1051,8 @@ snapshot keeps version 20.
   of each language: 1 467 pass and 13 are skipped. The tests of the share service (34) and of
   `share` (29) pass. `cargo xtask ci` runs as the last step, on the last commit itself.
 
-The release `0.1.0-alpha.40` is prepared on `release/0.1.0-alpha.40`, on
-2026-12-26; nothing is published. Each repository with Rust has a map (I26, D986, in `04a`), one
+The release `0.1.0-alpha.40` is published on 2026-12-27 (run 51971298279, the tag
+on e24e97a9d). Each repository with Rust has a map (I26, D986, in `04a`), one
 broken manifest takes only its own parts from the map (D1010 to D1013), and the order of the
 members of a workspace changes nothing (I27, D1014). The release adds no crate. The map data
 keeps format 10 and the snapshot keeps version 20.

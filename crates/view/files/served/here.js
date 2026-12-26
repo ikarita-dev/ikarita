@@ -23,6 +23,22 @@ globalThis.{{NAME}}Ask = async (path) => {
 // The sentence for a place that needs the server: null while it answers.
 globalThis.{{NAME}}Gone = (what) => gone && `${gone} to ${what}.`;
 
+// Draws the page again for an answer that nobody waited for (36a). A new card
+// has new buttons, so a press that is not released yet would be lost: the
+// drawing waits for its click. The focus stays on the field or the button.
+globalThis.{{NAME}}Redraw = async (draw) => {
+  if (document.querySelector(':active')) {
+    await new Promise((next) => {
+      for (const end of ['pointerup', 'pointercancel', 'keyup']) window.addEventListener(end, () => setTimeout(next), { once: true });
+    });
+  }
+  const held = document.activeElement;
+  draw();
+  if (held === document.activeElement || held === document.body) return;
+  const isSame = (node) => node === held || (node.className === held.className && node.textContent === held.textContent);
+  [...document.querySelectorAll('.card :is(button, a, textarea)')].find(isSame)?.focus({ preventScroll: true });
+};
+
 const sign = () => gone || globalThis.{{NAME}}Ask('/here').catch(() => {});
 setInterval(sign, EACH);
 // A hidden page can sleep: it asks when the person comes back.

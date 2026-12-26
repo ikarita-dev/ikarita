@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments; and the parse child, in which the Rust and Go readers parse their files."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:37:00+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -55,6 +55,11 @@ enforces these rules (D59):
 - Each run is in a process group of its own. When the command stops, and
   at the time limit, the runner kills the whole group, so that no program
   that the command started stays and keeps its output open.
+- A program closes its output a moment before the system says that it
+  ended. Then no output can wake the runner, so it looks again after 0.1
+  milliseconds, and each next wait is two times longer, up to 20. A fixed
+  wait of 20 milliseconds made some calls of git that much slower, by
+  chance.
 - The runner records the group of each run while it runs. On `SIGINT`,
   `SIGTERM` and `SIGHUP`, the tool kills each recorded group before it
   exits, and starts no new run, so that no child runs on
