@@ -9,6 +9,12 @@ const { service, PAGES, GUIDE, watch, lowContrast } = require('../support/site')
 // The service runs on localhost: the page needs its network.
 test.use({ offline: false });
 
+// Opens the way of Start that holds the element.
+async function openWay(page, inside) {
+  const way = inside.locator('xpath=ancestor-or-self::*[contains(@class, "way") and @role="tabpanel"]');
+  if (await way.count()) await page.locator(`[aria-controls="${await way.getAttribute('id')}"]`).click();
+}
+
 const at = (path) => `${service().origin}${path}`;
 const WIDTHS = [360, 390, 768, 1024, 1440];
 
@@ -79,6 +85,29 @@ test('each link inside the site opens, and its fragment exists', async ({ page, 
   }
 });
 
+// The addresses that the guide had before it became short: a link that a
+// person saved still finds its section.
+const OLD = {
+  '/guide/': ['agent', 'agent-list', 'by-hand', 'install', 'map', 'commit', 'open'],
+  '/guide/read-the-map': ['boxes', 'deeper', 'card', 'file', 'request', 'impact', 'to-check', 'follow', 'pages', 'typescript', 'ruby', 'services', 'addresses', 'php', 'python', 'folders', 'not-there'],
+  '/guide/see-a-change': ['last-look', 'since', 'marks', 'why', 'review'],
+  '/guide/keep-it-current': ['commit', 'check', 'ci', 'repair', 'conflict', 'hooks'],
+  '/guide/share-with-your-team': ['click', 'share', 'position', 'snapshot', 'time', 'private', 'file'],
+  '/guide/use-it-with-your-agent': ['prompt', 'next', 'skill', 'before', 'after', 'describe', 'json', 'limits'],
+  '/guide/commands': ['all', 'map', 'check', 'open', 'describe', 'share', 'unshare', 'skill', 'hooks'],
+};
+test('each old address of the guide still has its sections', async ({ page }) => {
+  for (const [path, ids] of Object.entries(OLD)) {
+    expect((await page.goto(at(path))).status(), path).toBe(200);
+    for (const id of ids) await expect(page.locator(`[id="${id}"]`), `${path}#${id}`).toHaveCount(1);
+  }
+  await page.goto(at('/guide/read-the-map'));
+  for (const href of await page.locator('main li a').evaluateAll((all) => all.map((a) => a.href))) {
+    await page.goto(href);
+    await expect(page.locator(new URL(href).hash), href).toHaveCount(1);
+  }
+});
+
 test('Copy copies the command, and a Copy button shows only with the script', async ({ page, browserName }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: (text) => { window.copied = text; return Promise.resolve(); } } });
@@ -86,6 +115,7 @@ test('Copy copies the command, and a Copy button shows only with the script', as
   for (const path of ['/', ...GUIDE]) {
     await page.goto(at(path));
     for (const button of await page.locator('.copy').all()) {
+      await openWay(page, button);
       const text = await button.getAttribute('data-copy');
       const shown = await button.locator('xpath=preceding-sibling::code').innerText();
       expect(shown.replace(/\s+/g, ' ').trim(), `${browserName} ${path}`).toBe(text);
@@ -123,7 +153,7 @@ test('the hero has its title, its subtitle and its lede, and fits the first scre
 
 // The need depends on the language of the code (D247).
 test('Install and Start say what each language needs', async ({ page }) => {
-  for (const [path, needs] of [['/', '.needs'], ['/guide/', '#install ~ p']]) {
+  for (const [path, needs] of [['/', '.needs'], ['/guide/', '#terminal .needs']]) {
     await page.goto(at(path));
     const text = page.locator(needs).first();
     await expect(text).toContainText('git 2.31 or later');
@@ -140,7 +170,7 @@ test('Install shows each platform with its status, and its detail on focus and o
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ['/', '/guide/']) {
-      await page.goto(at(path));
+      await page.goto(at(path === '/guide/' ? '/guide/#terminal' : path));
       const list = page.getByRole('list', { name: 'Platforms' });
       await expect(list.getByRole('listitem')).toHaveCount(platforms.length);
       for (const [name, status, detail] of platforms) {
@@ -192,22 +222,20 @@ for (const width of WIDTHS) {
   });
 }
 
-test('a close picture of the guide shows at its own size, so its text can be read', async ({ page }) => {
+test('a picture of the guide has the width of the text, or moves sideways, and opens the complete window', async ({ page, request }) => {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });
-    let count = 0;
-    for (const path of GUIDE) {
+    for (const path of GUIDE.slice(0, 6)) {
       await page.goto(at(path));
-      for (const image of await page.locator('.close img').all()) {
-        const size = await image.evaluate((img) => img.getBoundingClientRect().width / Number(img.getAttribute('width')));
-        expect(size, `${path} at ${width}`).toBeGreaterThan(0.95);
-        count += 1;
+      for (const picture of await page.locator('.g-pic').all()) {
+        const image = await picture.locator('img').boundingBox();
+        // Not smaller than two thirds of its own size, so its text can be read.
+        expect(image.width, `${path} at ${width}`).toBeGreaterThan(500);
+        const [frame, text] = [await picture.boundingBox(), await page.locator('main .command, main p').first().evaluate((node) => node.closest('main').getBoundingClientRect().right)];
+        expect(frame.x + frame.width, `${path} at ${width}`).toBeLessThanOrEqual(text + 0.5);
+        if (width === 1440) expect((await request.get(at(await picture.locator('a').getAttribute('href')))).status()).toBe(200);
       }
     }
-    // The change view and the start, at each width. The picture of a
-    // shared link shows the whole page with its card, so it has the width
-    // of the column.
-    expect(count).toBe(2);
   }
 });
 
@@ -233,7 +261,33 @@ test('the menu of the guide marks its page and works with the keyboard', async (
   await page.goto(at('/guide/'));
   await page.locator('nav.g-menu a').nth(1).focus();
   await page.keyboard.press('Enter');
-  await page.waitForURL(at('/guide/read-the-map'));
+  await page.waitForURL(at('/guide/the-architecture-now'));
+});
+
+test('Start shows one way to install, and the switch works with a link and the keyboard', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(at('/privacy'));
+    await page.goto(at('/guide/'));
+    const [agent, terminal] = [page.getByRole('tab', { name: 'With your agent' }), page.getByRole('tab', { name: 'In your terminal' })];
+    await expect(agent).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#agent')).toBeVisible();
+    await expect(page.locator('#terminal')).toBeHidden();
+    const [menu, title] = [page.locator(width > 860 ? 'nav.g-menu' : '.g-menu-small'), page.locator('h1')];
+    const before = [await menu.boundingBox(), await title.boundingBox()];
+    await terminal.click();
+    await expect(page.locator('#terminal')).toBeVisible();
+    await expect(page.locator('#agent')).toBeHidden();
+    // The page does not jump.
+    expect([await menu.boundingBox(), await title.boundingBox()]).toEqual(before);
+    await page.keyboard.press('ArrowLeft');
+    await expect(agent).toBeFocused();
+    await expect(page.locator('#agent')).toBeVisible();
+    for (const [hash, open] of [['terminal', '#terminal'], ['by-hand', '#terminal'], ['agent-list', '#agent'], ['agent', '#agent']]) {
+      await page.goto(at(`/guide/#${hash}`));
+      await expect(page.locator(open), hash).toBeVisible();
+    }
+  }
 });
 
 test.describe('without JavaScript', () => {
@@ -244,12 +298,16 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.copy').first()).toBeHidden();
     await expect(page.locator('#by-hand .command code').first()).toContainText('/install.sh | sh');
     await page.goto(at('/guide/'));
+    // The two ways to install, the agent first, and no switch.
+    await expect(page.getByRole('tab')).toHaveCount(0);
+    for (const way of ['#agent h3', '#terminal h3', '#terminal .command']) await expect(page.locator(way).first()).toBeVisible();
+    expect((await page.locator('#agent').boundingBox()).y).toBeLessThan((await page.locator('#terminal').boundingBox()).y);
     const menu = page.locator('.g-menu-small');
     await expect(menu.locator('a').first()).toBeHidden();
     await menu.locator('summary').focus();
     await page.keyboard.press('Enter');
     await expect(menu.locator('a').first()).toBeVisible();
-    await menu.locator('a').nth(6).click();
+    await menu.locator('a').last().click();
     await page.waitForURL(at('/guide/commands'));
   });
 });

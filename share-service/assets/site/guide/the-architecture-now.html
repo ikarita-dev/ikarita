@@ -56,6 +56,7 @@
 <li><a href="/guide/keep-it-current">Keep it current</a></li>
 <li><a href="/guide/shared-links">Shared links</a></li>
 <li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
 <li><a href="/guide/limits">Limits</a></li>
 <li><a href="/guide/commands">Commands</a></li>
 </ul>
@@ -79,6 +80,7 @@
 <li><a href="/guide/keep-it-current">Keep it current</a></li>
 <li><a href="/guide/shared-links">Shared links</a></li>
 <li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
 <li><a href="/guide/limits">Limits</a></li>
 <li><a href="/guide/commands">Commands</a></li>
 </ul>
@@ -89,23 +91,23 @@
 <section aria-labelledby="read">
 <h2 id="read"><a href="#read">Read the first picture</a></h2>
 <div class="command"><code>ikarita open</code><button type="button" class="copy" data-copy="ikarita open" hidden>Copy</button></div>
-<figure class="shot pan g-shot g-wide"><img src="/site/img/app-map.webp" width="1080" height="720" loading="lazy" alt="The map of saas-starter: a request goes through middleware.ts to the pages in app/. The pages ask lib/db/, show components/, and take payments with Stripe. The data is in PostgreSQL."></figure>
-<p>This is <a href="https://github.com/nextjs/saas-starter">nextjs/saas-starter</a>, a Next.js app. Read it from the left to the right:</p>
+<figure class="shot pan g-shot g-pic g-pic-far"><a href="/site/img/app-map-full.webp" title="Open the complete window"><img src="/site/img/app-map.webp" width="760" height="660" loading="lazy" alt="A part of the map of laravel.io. A request goes to routes/, which has 59 URLs and runs the controllers in app/Http/. The controllers ask the models, which have 7 tables."></a></figure>
+<p>This is a part of <a href="https://github.com/laravelio/laravel.io">laravel.io</a>, a forum in Laravel. Read it from the left to the right:</p>
 <ul class="g-list">
-<li>A <strong>request</strong> goes through <code>middleware.ts</code> to the pages in <code>app/</code>.</li>
-<li>The pages show <code>components/</code> and ask the folder <code>lib/db/</code>.</li>
-<li>A cylinder holds data: PostgreSQL, with 5 tables.</li>
-<li>A slanted box is outside your app: Stripe.</li>
+<li>A <strong>request</strong> goes to <code>routes/</code>. The app has 59 addresses (URLs).</li>
+<li>A route runs a controller in <code>app/Http/</code>.</li>
+<li>The controllers ask the models, which have 7 tables.</li>
+<li>Below, outside this picture: a cylinder holds data, and a slanted box is a service outside your app.</li>
 </ul>
-<p>The boxes are your own folders. A line says that one part uses another. Click <code>5 inside ›</code> to see the parts inside a box, and press Escape to go back. <code>Legend</code> explains each sign.</p>
+<p>The boxes are your own folders. A line says that one part uses another. Click <code>15 inside ›</code> to see the parts inside a box, and press Escape to go back. <code>Legend</code> explains each sign.</p>
 </section>
 <section aria-labelledby="follow">
 <h2 id="follow"><a href="#follow">Follow one address</a></h2>
-<p>Click the box <code>app/</code>. Its card lists the addresses. Click <code>/pricing</code>:</p>
-<figure class="shot pan g-shot g-wide" data-pan-start="1"><img src="/site/img/app-way.webp" width="1080" height="720" loading="lazy" alt="The way of /pricing in saas-starter. The page in pricing/ asks payments/, which calls Stripe, and db/, which reads three tables of PostgreSQL. The card at the right has the same way in four steps, each with its file and line."></figure>
+<p>Click <code>59 URLs ›</code> on the box of the routes. Then click an address, or paste a URL. This is a page of the forum:</p>
+<figure class="shot pan g-shot g-pic" data-pan-start="1"><a href="/site/img/app-way-full.webp" title="Open the complete window"><img src="/site/img/app-way.webp" width="760" height="690" loading="lazy" alt="The way of GET /forum/{thread} in laravel.io, in four steps: web.php sends it to the code, ThreadsController::show answers it, it can read threads and users, and it can show forum/threads/show.blade.php."></a></figure>
 <p>Each number is a step, with its file and its line. Click a line to read the code. “It can read” means that the code can reach the table. A request does not always do it.</p>
-<p>The end of the card says what the map does not follow, for example the layouts and the jobs.</p>
-<p>In another app, click the green mark on the box of the routes, for example <code>155 URLs ›</code>. Rails and Go do not have this way yet: see <a href="/guide/languages-and-frameworks">what each framework has</a>.</p>
+<p>The end of the card says what the map does not follow, for example sign-in and jobs.</p>
+<p>In a Next.js app, click the folder of the pages, for example <code>app/</code>: its card lists the addresses. Rails and Go do not have this way yet: see <a href="/guide/languages-and-frameworks">what each framework has</a>.</p>
 </section>
 <section aria-labelledby="missing">
 <h2 id="missing"><a href="#missing">What the picture does not show</a></h2>

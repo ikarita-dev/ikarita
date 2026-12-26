@@ -95,7 +95,7 @@ function wireWays() {
     const tab = place && tabs.find((one) => way(one).contains(place));
     if (!tab) return;
     show(tab);
-    place.scrollIntoView();
+    (place.offsetParent ? place : way(tab)).scrollIntoView();
   };
   tabs.forEach((tab) => tab.addEventListener('click', () => show(tab)));
   arrowKeys(tabs, show);

@@ -63,20 +63,20 @@ fn assert_shown(page: &str, help: &str, command: &str) {
     );
 }
 
-/// The page "Read the map" of the guide lists each general limit of the
-/// map (D186): the interactive page no longer lists them, so the guide is
+/// The page "Limits" of the reference lists each general limit of the
+/// map (D186): the interactive page no longer lists them, so this page is
 /// where a reader finds them.
 #[test]
-fn the_page_read_the_map_lists_each_general_limit() {
+fn the_page_limits_lists_each_general_limit() {
     let source =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("share-service/site/guide/read-the-map.html");
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("share-service/site/guide/limits.html");
     let page = std::fs::read_to_string(source).expect("the page");
     let start = page.find("id=\"not-there\"").expect("the section");
     let section = &page[start..start + page[start..].find("</section>").expect("its end")];
     for text in ikarita_core::GENERAL_NOT_LOOKED_FOR {
         assert!(
             section.contains(&format!("<li>{}</li>", escaped(text))),
-            "the guide does not list: {text}"
+            "the page does not list: {text}"
         );
     }
 }
@@ -120,7 +120,7 @@ fn each_place_to_install_says_that_windows_is_not_supported() {
     );
 }
 
-/// The README and the page `Start` show the ways to install in their
+/// The README and the reference show the ways to install in their
 /// order (D530, D711): the install script, cargo install with its needs,
 /// then cargo binstall.
 #[test]
@@ -129,11 +129,11 @@ fn the_ways_to_install_come_in_their_order() {
     let source = |file: &str| std::fs::read_to_string(root.join(file)).expect(file);
     let readme = source("README.md");
     let (_, install) = readme.split_once("## Install").expect("Install");
-    let (install, _) = install.split_once("### Binaries").expect("Binaries");
-    let start = source("share-service/site/guide/start.html").replace("{{NAME}}", NAME);
-    let (_, start) = start.split_once("id=\"install\"").expect("Install");
-    let (start, _) = start.split_once("</section>").expect("its end");
-    for (place, text) in [("README.md", words(install)), ("start", words(start))] {
+    let (install, _) = install.split_once("\n## ").expect("its end");
+    let page = source("share-service/site/guide/install-and-set-up.html").replace("{{NAME}}", NAME);
+    let (_, page) = page.split_once("id=\"install\"").expect("Install");
+    let (page, _) = page.split_once("</section>").expect("its end");
+    for (place, text) in [("README.md", words(install)), ("reference", words(page))] {
         let at = |needle: &str| {
             text.find(needle)
                 .unwrap_or_else(|| panic!("{place} has no {needle}"))
@@ -163,7 +163,7 @@ fn each_place_with_cargo_binstall_says_that_it_is_an_extra_tool() {
     let home = source("share-service/site/home.html");
     assert!(!home.contains("binstall"), "home.html");
     for file in [
-        "share-service/site/guide/start.html",
+        "share-service/site/guide/install-and-set-up.html",
         "share-service/site/llms.txt",
         "README.md",
     ] {

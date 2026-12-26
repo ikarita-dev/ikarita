@@ -15,13 +15,14 @@ pub const GUIDE: [(&str, &str); 7] = [
 ];
 
 /// The pages of the reference, in the second part of the menu.
-pub const REFERENCE: [(&str, &str); 8] = [
+pub const REFERENCE: [(&str, &str); 9] = [
     ("install-and-set-up", "Install and set up"),
     ("marks-and-words", "Marks and words of the map"),
     ("languages-and-frameworks", "Languages and frameworks"),
     ("keep-it-current", "Keep it current"),
     ("shared-links", "Shared links"),
     ("agents-and-json", "Agents and JSON"),
+    ("how-it-works", "How it works"),
     ("limits", "Limits"),
     ("commands", "Commands"),
 ];

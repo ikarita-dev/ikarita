@@ -833,7 +833,7 @@ ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--mute
 }
 .g-out code { padding: 0; background: none; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .g-help code { white-space: pre; overflow-wrap: normal; }
-.g-list { display: grid; gap: 8px; padding-left: 1.2em; }
+.g-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-left: 1.2em; }
 .g-list li::marker { color: var(--muted); }
 .g-shot { margin-top: var(--s-3); }
 /* A close picture has the width of the text. In a narrower column it keeps
@@ -914,6 +914,13 @@ ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--mute
 @media (max-width: 560px) {
   .way .agent-steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+
+/* A wide table of the reference moves sideways in its own frame. */
+.g-grid { overflow-x: auto; overscroll-behavior-x: contain; }
+.g-grid .g-table { min-width: 720px; font-size: 14px; }
+/* A long piece of code in a text of the reference: one line that moves
+   sideways when the column is narrower. */
+.g-long { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: bottom; }
 /* Where the program runs (D202): a quiet row at Install and, a little
    smaller, in the guide. Each platform is its icon, its name and its
    status; the detail shows on hover and on focus. */

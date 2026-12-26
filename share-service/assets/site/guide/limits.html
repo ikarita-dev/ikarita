@@ -2,7 +2,8 @@
 <!-- ikarita 0.1.0-alpha.41 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
-<title>Limits</title>
+<title>Limits: the reference of ikarita</title>
+<meta name="description" content="What the map does not show, for each language and each framework, and the limits of this alpha.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -18,7 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Limits">
+<meta property="og:title" content="Limits: the reference of ikarita">
+<meta property="og:description" content="What the map does not show, for each language and each framework, and the limits of this alpha.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -54,6 +56,7 @@
 <li><a href="/guide/keep-it-current">Keep it current</a></li>
 <li><a href="/guide/shared-links">Shared links</a></li>
 <li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
 <li><a href="/guide/limits" aria-current="page">Limits</a></li>
 <li><a href="/guide/commands">Commands</a></li>
 </ul>
@@ -77,14 +80,166 @@
 <li><a href="/guide/keep-it-current">Keep it current</a></li>
 <li><a href="/guide/shared-links">Shared links</a></li>
 <li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
 <li><a href="/guide/limits" aria-current="page">Limits</a></li>
 <li><a href="/guide/commands">Commands</a></li>
 </ul>
 </nav>
 <main id="main" class="g-text">
 <h1>Limits</h1>
+<p class="g-lede">What the map does not show. The first page of your own map, <code>docs/ikarita/README.md</code>, lists the limits that it has for your code.</p>
+<section aria-labelledby="not-there">
+<h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
+<p>The map shows only what it looks for. So two parts with no line between them can still be related. The map does not look for:</p>
+<ul class="g-list">
+<li>calls over the network with no fixed address or path in the code</li>
+<li>SQL tables</li>
+<li>the difference between a read and a write</li>
+<li>UTCP entry points</li>
+<li>entry points of frameworks with no pattern</li>
+<li>outside services and databases that no package of the catalog names</li>
+<li>services that the code reaches by an address from configuration or a variable</li>
+<li>tests, examples, benchmarks and build scripts</li>
+<li>content folders that the code names by a path that is not a fixed text</li>
+<li>a static folder that a configuration of the framework moves</li>
+<li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
+<li>the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux</li>
+</ul>
+<p>For Rust, it also does not look for calls through a trait, code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
+<p>The line at the bottom of the first picture names the languages that ikarita cannot read, for example <code>not read: Shell 10 files</code>.</p>
+<p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/ikarita/README.md</code>, lists each limit of your map.</p>
+</section>
+<section aria-labelledby="requests">
+<h2 id="requests"><a href="#requests">The path of a request</a></h2>
+<p>The path of a request is on the map for CakePHP, Laravel, Rails, Next.js, Axum, and Go with net/http, chi, Gin, Echo or gorilla/mux. An app of another framework has the boxes of its top folders. These limits stay:</p>
+<ul class="g-list">
+<li>in a Laravel app with its models directly in <code>app/</code>, the picture shows no box for the data. A CakePHP plugin with its own routes is a quiet box;</li>
+<li>in Rails, a table counts only when the model names it with a fixed text, or when a schema in <code>db/</code> has it. An engine with its own routes has its own picture;</li>
+<li>in Next.js, a sign-in that the app writes by hand, or with a library other than the ones in <a href="/guide/languages-and-frameworks#request">this list</a>, has no row that says <code>signs in</code>;</li>
+<li>in Next.js, the tables come from Prisma and Drizzle, not from another library and not from SQL text. The address of a call that the code makes from a variable, a property or a function is not on the map, and a route of <code>rewrites</code>, <code>redirects</code> or a custom server is not read;</li>
+<li>in Rust, the tables come from SQL text (sqlx, rusqlite, tokio-postgres and others), not from Diesel and SeaORM, and the pages only from Askama;</li>
+<li>in Go, the tables come from SQL text and GORM, not from ent, Bun, XORM and Squirrel, and the pages from <code>html/template</code> and templ;</li>
+<li>in Go, a database that only a build tag adds is not on the map;</li>
+<li>in Rust and Go, a table counts only when a <code>CREATE TABLE</code> of the repository or a model of GORM names it. Else the map says <code>approximate</code>, or shows no table;</li>
+<li>in an app with many packages that answer, the picture is high, so it opens small.</li>
+</ul>
+</section>
+<section aria-labelledby="way">
+<h2 id="way"><a href="#way">The way of one address</a></h2>
+<p>The way of one address is only for CakePHP, Laravel, Next.js and Axum. It does not have:</p>
+<ul class="g-list">
+<li>the code before the address: the sign-in, the permissions and the middleware;</li>
+<li>the events and the jobs that its code starts;</li>
+<li>a table that only a facade, an interface of a service container or a package reaches;</li>
+<li>the queries that the page itself starts.</li>
+</ul>
+<p>For Next.js, see <a href="/guide/languages-and-frameworks#next-way">what is complete</a>.</p>
+<p>"Different now" is for CakePHP, Laravel and Axum. It compares the tables, the services and the pages that an address uses, so it does not see a new condition or a new text. An address that the map finds no more can still be there: the card says <code>The map no longer finds</code>.</p>
+</section>
+<section aria-labelledby="to-check">
+<h2 id="to-check"><a href="#to-check">Addresses to check</a></h2>
+<p>"Addresses to check" is for the same apps as the path of a request. The list does not have an address that uses the file only through:</p>
+<ul class="g-list">
+<li>in CakePHP and Laravel, an association or a relation of another table or model, a facade, an event, a queue, or a name that the code makes when it runs;</li>
+<li>in Rails, a gem, an object that the code does not name, or the code that starts the app or an engine;</li>
+<li>in Next.js, a URL that the code makes from a variable, a rewrite or a job;</li>
+<li>in Rust, a layer, a job, a function that a template calls or a trait of a library;</li>
+<li>in Go, the middleware of a router, an interface of a library, a function that a library or a template calls, a function in a field or a list, or a job or a goroutine that starts outside the request.</li>
+</ul>
+<p>In Laravel, the view of a Livewire component that a page names only with a tag gives no address.</p>
+</section>
+<section aria-labelledby="typescript">
+<h2 id="typescript"><a href="#typescript">TypeScript and JavaScript</a></h2>
+<p>For TypeScript and JavaScript, the map shows the apps, their folders and code files, and the imports between them. It does not find yet:</p>
+<ul class="g-list">
+<li>the routes of Express, Hono, Fastify, Remix and React Router, and the server routes of Nuxt (the pages and routes of Next.js, Astro and SvelteKit, and the pages of Nuxt, are on the map);</li>
+<li>the code that uses a database of a Wrangler file of Cloudflare;</li>
+<li>a call by path through <code>useSWR</code>;</li>
+<li>the template of a Vue, Svelte or Astro component: a component that a template uses with no import line (global registration, the auto-imports of Nuxt) has no line to it. The first page of the map says so.</li>
+</ul>
+</section>
+<section aria-labelledby="ruby">
+<h2 id="ruby"><a href="#ruby">Ruby</a></h2>
+<p>For Ruby, the map shows the apps, their folders and <code>.rb</code> files, the lines of <code>require</code>, of constant names and of the associations, the routes of <code>config/routes.rb</code> and the views of Rails, the jobs of the schedule files, the services of the gems and of the addresses, and the import map. It does not find yet:</p>
+<ul class="g-list">
+<li>the routes that a gem adds with a method (<code>devise_for</code>), and an inflection rule with a complex regular expression. The first page of the map names each one at its line. A part of a route that the code gives only when it runs shows as <code>…</code>;</li>
+<li>a <code>render</code> whose name is not a fixed text, and the links of a view (<code>link_to</code>);</li>
+<li>the queries of Active Record: the map names the table of a model, not which action reads or writes it;</li>
+<li>a constant that Ruby finds through an ancestor of a class, or by a name in a string (<code>constantize</code>, <code>const_get</code>). The lines of constant names are approximate, and the first page of the map says so;</li>
+<li>Rake tasks, Action Cable channels and mailer previews.</li>
+<li>the content of a template, and a schedule in code.</li>
+</ul>
+</section>
+<section aria-labelledby="php">
+<h2 id="php"><a href="#php">PHP</a></h2>
+<p>For PHP, the map shows the apps of Laravel, Symfony, CakePHP and other PHP programs with a <code>composer.json</code>, the Composer packages and the plain PHP websites. It shows their folders and <code>.php</code> files, a line for each class name that Composer can load, the names that CakePHP finds by its convention, <code>require</code> of a fixed path, the services of the packages, and the static folder. The first picture of a Laravel or a CakePHP app follows a request: the routes, the code that answers, the data, the templates and the files for the browser, each in its folder. The JavaScript that the app builds is inside its box. The card of a controller of Laravel, Symfony or CakePHP lists its routes and its views, and the card of a command its name. A part of a route that the code gives only when it runs shows as <code>…</code>. The declared schedules of Laravel and Symfony are jobs. The map also shows the services that PHP code reaches by an address, the content folders that it reads, and a line from the JavaScript of an app to the route that answers its call. ikarita runs no PHP code and never opens <code>.env</code>. When only <code>.env.example</code> or the configuration names the database engine, the card says that it is a default. It does not find yet:</p>
+<ul class="g-list">
+<li>the routes that a package adds (<code>Auth::routes()</code>, Filament, API Platform, a Symfony bundle) and the routes of another framework, for example Slim. The first page of the map names each place that it found;</li>
+<li>in CakePHP, an action that comes from a base class or a trait, and the routes that a function of the project adds. The first page of the map names each controller that no route reaches;</li>
+<li>a schedule whose time or command the code makes when it runs, and the schedules of CakePHP, which has none in its code;</li>
+<li>the content of a Blade, Twig or CakePHP template;</li>
+<li>a class that a service container, a facade, a hook or a name in a string gives, so the hooks of WordPress and Drupal and the XML configuration of Magento give no line;</li>
+<li>SQL tables: an Eloquent model or a Doctrine entity is a file of the map.</li>
+</ul>
+</section>
+<section aria-labelledby="python">
+<h2 id="python"><a href="#python">Python</a></h2>
+<p>For Python, the map shows Django projects, FastAPI and Flask apps, Streamlit and Gradio apps, MCP servers, packages, command-line programs and folders of scripts with no manifest. It shows their folders and <code>.py</code> files, a line for each import (also one in a function or for types only), the models and modules that Django and SQLAlchemy name in a string, the services of the packages (also the AI services and the vector databases), the database engine and the static folders. An import of a name that an <code>__init__.py</code> repeats goes to the file that defines the name. ikarita runs no Python code and never opens <code>.env</code>. The card of a file lists the routes that it answers in Django, Django REST framework, FastAPI and Flask, with the prefix of each router, the templates that it shows, the pages of Streamlit, the commands of the manifest, Django, Click, Typer and Flask, and the tools of an MCP server. A part of a route that the code gives only when it runs shows as <code>…</code>. The schedules of Celery beat, APScheduler and Airflow are job boxes, with a line to their code. A request to a fixed address gives a line to the service of its host. A folder that the code reads (data, prompts, a trained model) is a box that says where it is shown. Each notebook is a box with its title and its imports; ikarita never reads an output. A call such as <code>fetch("/api/items")</code> of a website beside the app gives a dashed line to the route that answers. It does not find yet:</p>
+<ul class="g-list">
+<li>a schedule whose time comes from a name or the environment, or that a database holds;</li>
+<li>the routes that a package or a function adds, for example Flask-RESTful and <code>include("allauth.urls")</code>: the map shows the address or names the place;</li>
+<li>the commands of <code>argparse</code>, the resources and prompts of an MCP server, and the tools of the older class <code>Server</code>;</li>
+<li>a function that a signal, a plugin or a name in another string gives;</li>
+<li>other web frameworks, for example Tornado, Sanic, Litestar and Django Ninja: their apps have a box, files and lines, with no word of their own;</li>
+<li>SQL tables: a Django or SQLAlchemy model is a class of a file of the map.</li>
+</ul>
+</section>
+<section aria-labelledby="services">
+<h2 id="services"><a href="#services">Services, databases and jobs</a></h2>
+<p>The map shows the outside services and the databases that a package of its catalog names, on npm, crates.io, Go modules, RubyGems, Packagist and PyPI, and the databases, queues and buckets of a Wrangler file of Cloudflare. It does not show yet:</p>
+<ul class="g-list">
+<li>an outside service or a database that no package or host of the catalog names, when the code reaches it with no request call;</li>
+<li>a service that the code reaches by an address from configuration or a variable;</li>
+<li>the engine of a database that only a configuration file names, for example <code>drizzle.config.ts</code>, <code>sqlc.yaml</code> or a Compose file.</li>
+</ul>
+<p>The jobs come only from declared schedules: the crons and the queue consumers of a Wrangler file, the crons of <code>vercel.json</code>, and the schedule files of Solid Queue, sidekiq-cron, sidekiq-scheduler and whenever, the schedules that the code of a Laravel or a Symfony app declares, and the schedules of Celery beat, APScheduler and Airflow. A cron of a server, a timer in code, another scheduler package and the jobs of other hosts are not on the map. A schedule of GitHub Actions is CI, not a job of the app. The first page of the map lists what the map did not look for.</p>
+</section>
+<section aria-labelledby="folders">
+<h2 id="folders"><a href="#folders">Content and static folders</a></h2>
+<p>The map shows the content folders that TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust code reads, and the static folders of their websites and programs, also the assets folder of a Cloudflare Worker. It does not show yet:</p>
+<ul class="g-list">
+<li>in Go, a static folder of a library other than net/http, Gin, Echo and Fiber; in Rust, of a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir;</li>
+<li>in Rust, a folder that the code names inside another macro, for example <code>lazy_static!</code>;</li>
+<li>in Go and Rust, <code>shown at</code> for the routes of Fiber, Actix, Rocket and Warp: the map does not have these routes yet;</li>
+<li>a folder of Go or Rust code whose path fits two places of the repository. The first page of the map names the call;</li>
+<li>a content folder whose path is not a fixed text in the code. The first page of the map names the call;</li>
+<li>a static folder that a configuration moves, for example <code>publicDir</code> of Vite;</li>
+<li>in <code>shown at</code>, a page that is more than 6 steps from the file that reads the folder.</li>
+</ul>
+</section>
+<section aria-labelledby="page">
+<h2 id="page"><a href="#page">The page of the map</a></h2>
+<p>A folder with many layers of imports opens small. In <code>example-fleet</code>, <code>crates/</code> (24 parts in six layers) opens at 63 % in a window of 1440 × 900, and a large folder inside an app, for example one with 18 files, at about 51 % with the card open. Make it larger with Ctrl or Cmd and the wheel. In a window of 1024 × 768 the text is small: the first picture of a small CakePHP app opens at about 66 %. The page needs a window at least 1024 px wide; a narrower window scrolls it sideways.</p>
+<p>The text of a file shows only in <code>ikarita open</code> in a terminal. It has no colours, and a file of more than 1 MB does not show.</p>
+<p>The page holds the complete map, so a very large app makes a large page: the largest that we measured has 11.8 MB. The list "Parts" shows at most 5 000 files that have no part; above it, the deepest folders show only the number of their files.</p>
+</section>
+<section aria-labelledby="program">
+<h2 id="program"><a href="#program">The program</a></h2>
+<p>This alpha has these known limits. The commands and the format of the map can still change before 0.1.0.</p>
+<ul class="g-list">
+<li>There is no version for Windows and no Homebrew formula yet.</li>
+<li>The readers of code parse in a child process. On macOS this child has no memory limit, because macOS does not enforce one: a hostile file can make it use some hundreds of megabytes. The child gives its memory back when it ends.</li>
+<li>The Rust reader keeps at most 10 000 different paths of one file. Over this budget, the map does not show all the relations of that file and says so. The largest real file that we measured has about 3 000.</li>
+<li>The Rust reader does not read a file when one function has a very long list of some forms: about 20 000 <code>match</code> arms such as <code>1 | 7 =&gt; { x }</code>, or about 6 600 arms with an <code>if</code> or branches <code>else if</code>. A long list of plain arms (<code>1 =&gt; "one",</code>) is read. The map says that it did not read the file, and maps the other files. People do not write such code, but generated code can reach it. The <a href="https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/04a-rust-reader.md">spec of the reader</a> has the measured numbers.</li>
+</ul>
+<p>Each limit has an issue in <a href="https://github.com/ikarita-dev/ikarita/tree/main/docs/issues">docs/issues</a>.</p>
+<p>Tests, scripts, configuration files and helpers that only a script uses are left out. The card of the app gives their numbers. The map names each language that it cannot read, for example <code>not read: Shell 10 files</code>.</p>
+<p>The hooks do not update the map at a rebase, at a cherry-pick or a revert of several commits, at <code>git commit --no-verify</code>, or at a merge on GitHub. The CI job then fails; run <code>ikarita map</code> and commit.</p>
+</section>
 
-</main></div><footer class="foot">
+</main>
+</div>
+<footer class="foot">
 <div class="in">
 <div class="foot-brand">
 <a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
@@ -97,4 +252,6 @@
 <nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
 </div>
 </div>
-</footer></body></html>
+</footer>
+</body>
+</html>

@@ -16,8 +16,8 @@
 <section aria-labelledby="impact">
 <h2 id="impact"><a href="#impact">Ask the map</a></h2>
 <p>Click <code>Impact</code>, then click the part that you want to change:</p>
-<figure class="shot pan g-shot g-wide"><img src="/site/img/app-impact.webp" width="1080" height="720" loading="lazy" alt="The impact of the folder lib/payments of saas-starter. The parts that use it are blue, the parts that it needs are pink. The card at the right lists 6 of 12 addresses to check."></figure>
-<p>Here it is <code>lib/payments/</code>. The line at the top gives the answer: 6 parts that use it may break, and 6 more through them.</p>
+<figure class="shot pan g-shot g-pic" data-pan-start="1"><a href="/site/img/app-impact-full.webp" title="Open the complete window"><img src="/site/img/app-impact.webp" width="760" height="690" loading="lazy" alt="The impact of Tag.php in laravel.io. Blue lines come from the parts that use it, pink lines go to the parts that it needs. The card lists 7 of 59 addresses to check."></a></figure>
+<p>Here it is <code>app/Models/Tag.php</code> of <a href="https://github.com/laravelio/laravel.io">laravel.io</a>, the tags of the forum. The line at the top of the page gives the answer: “If you change Tag.php, 3 parts that use it may break, and 22 more through them.”</p>
 <ul class="g-list">
 <li><span class="g-key g-key-usedby"></span><strong>▲ used by</strong>: these parts can break. A strong mark is a direct relation, a light one goes through another part.</li>
 <li><span class="g-key g-key-uses"></span><strong>▼ uses</strong>: the part needs these. Your change does not break them.</li>
@@ -25,14 +25,14 @@
 </section>
 <section aria-labelledby="to-check">
 <h2 id="to-check"><a href="#to-check">Addresses to check</a></h2>
-<p>The card lists the addresses of your app that use the part: here 6 of 12, for example <code>/pricing</code>. Open these after your change. The other six do not use it.</p>
-<p>The list has limits. In a Next.js app it does not have an address that uses the part only through a URL made from a variable, a rewrite or a job. The end of each list says what it can miss. It is a list of where to look first, not a proof.</p>
+<p>The card lists the addresses (URLs) of your app that use the part: here 7 of 59, for example <code>/forum/tags/{tag}</code>, with the page that each one shows. Open these after your change.</p>
+<p><code>+27 approximate</code> are addresses that can use the part, but the code does not say it for sure. The end of the list says what it can miss: here an event, a queue or a relation of another model. It is a list of where to look first, not a proof.</p>
 <p>You get this list for Next.js, CakePHP, Laravel, Rails, Axum and Go. For <a href="/guide/languages-and-frameworks">another framework</a> you get only the parts.</p>
 </section>
 <section aria-labelledby="agent">
 <h2 id="agent"><a href="#agent">Let your agent look too</a></h2>
 <p>With the map in your repository, each page in <code>docs/{{NAME}}/</code> has the same two lists. Ask your agent:</p>
-<div class="command ask"><code>I want to change lib/payments. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change lib/payments. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+<div class="command ask"><code>I want to change app/Models/Tag.php. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change app/Models/Tag.php. Which parts use it, and what can my change break?" hidden>Copy</button></div>
 </section>
 {{GUIDE_NEXT}}
 </main>

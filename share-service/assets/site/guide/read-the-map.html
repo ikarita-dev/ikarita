@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Read the map: the guide of ikarita</title>
-<meta name="description" content="Boxes, lines, the path, the card and the impact view of an ikarita map, the outside services, databases and jobs, the content and static folders, and the same map as pages in the repository.">
+<meta name="description" content="The page Read the map has moved: here is the new place of each section.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Read the map: the guide of ikarita">
-<meta property="og:description" content="Boxes, lines, the path, the card and the impact view of an ikarita map, the outside services, databases and jobs, the content and static folders, and the same map as pages in the repository.">
+<meta property="og:description" content="The page Read the map has moved: here is the new place of each section.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -56,6 +56,7 @@
 <li><a href="/guide/keep-it-current">Keep it current</a></li>
 <li><a href="/guide/shared-links">Shared links</a></li>
 <li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
 <li><a href="/guide/limits">Limits</a></li>
 <li><a href="/guide/commands">Commands</a></li>
 </ul>
@@ -79,244 +80,33 @@
 <li><a href="/guide/keep-it-current">Keep it current</a></li>
 <li><a href="/guide/shared-links">Shared links</a></li>
 <li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
 <li><a href="/guide/limits">Limits</a></li>
 <li><a href="/guide/commands">Commands</a></li>
 </ul>
 </nav>
 <main id="main" class="g-text">
 <h1>Read the map</h1>
-<p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to see the parts inside it.</p>
-<section aria-labelledby="boxes">
-<h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
-<p>The first picture shows the top of the repository. When the repository has only one app, the page opens this app. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript, JavaScript, Ruby, PHP and Python apps, the databases, buckets and queues of Cloudflare that the code uses, the outside services, databases and jobs, and the folders of content that the code reads.</p>
-<p>A folder of the repository that holds two or more apps is one box on the first picture, for example <code>crates/</code>. It lists the names of its parts and has the button <code>6 inside ›</code>. Open it to see its parts and the lines between them.</p>
+<p class="g-lede">This page is now in several shorter pages. Start with <a href="/guide/the-architecture-now">The architecture now</a>, or find your section here.</p>
 <ul class="g-list">
-<li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript, Ruby, PHP or Python, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
-<li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. ikarita never writes a description itself: with none, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
-<li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Only the first picture of an app that <a href="#request">follows a request</a> goes from the left to the right.</li>
+<li id="boxes"><a href="/guide/marks-and-words#boxes">Boxes and lines</a></li>
+<li id="deeper"><a href="/guide/marks-and-words#deeper">Go deeper, and back</a></li>
+<li id="card"><a href="/guide/marks-and-words#card">Read what a part does</a></li>
+<li id="file"><a href="/guide/marks-and-words#file">Read a file in the map</a></li>
+<li id="request"><a href="/guide/languages-and-frameworks#request">Follow a request through an app</a></li>
+<li id="impact"><a href="/guide/marks-and-words#impact">See what uses what</a></li>
+<li id="to-check"><a href="/guide/marks-and-words#to-check">Addresses to check</a></li>
+<li id="follow"><a href="/guide/marks-and-words#follow">Follow one address</a></li>
+<li id="pages"><a href="/guide/marks-and-words#pages">Read it without the browser</a></li>
+<li id="typescript"><a href="/guide/languages-and-frameworks#typescript">TypeScript and JavaScript</a></li>
+<li id="ruby"><a href="/guide/languages-and-frameworks#ruby">Ruby</a></li>
+<li id="services"><a href="/guide/marks-and-words#services">Outside services, databases and jobs</a></li>
+<li id="addresses"><a href="/guide/marks-and-words#addresses">Addresses and pages</a></li>
+<li id="php"><a href="/guide/languages-and-frameworks#php">PHP</a></li>
+<li id="python"><a href="/guide/languages-and-frameworks#python">Python</a></li>
+<li id="folders"><a href="/guide/marks-and-words#folders">Content and static folders</a></li>
+<li id="not-there"><a href="/guide/limits#not-there">What is not on the map</a></li>
 </ul>
-<p><code>Legend</code>, at the bottom, explains each sign of the view.</p>
-</section>
-<section aria-labelledby="deeper">
-<h2 id="deeper"><a href="#deeper">Go deeper, and back</a></h2>
-<ul class="g-list">
-<li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it. These words are green on the dark ground.</li>
-<li>When a part has only one folder inside, the click goes through it, to the first folder with more to see.</li>
-<li>The boxes at the top of each picture show where you are, for example <code>bike-workshop</code>, <code>app/</code> and <code>repairs/</code>, and the path in the bar shows the same. Click one of them to go back to that picture. Click the name of the repository to go back to the top. The head of the frame names the picture and counts its parts, for example <code>db/ · 6 inside</code>.</li>
-<li>Press Escape to go back to the box that you opened.</li>
-<li>Each folder at the top of an app has a box in its first picture. A small quiet box is a folder with no part on the map, for example <code>tests/</code>, or a folder that has its parts deeper. It says why, or how much is inside. Click it to see its files.</li>
-<li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> hides the list.</li>
-<li>Click a file of the list to <a href="#file">read it</a>.</li>
-<li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete picture again.</li>
-</ul>
-</section>
-<section aria-labelledby="card">
-<h2 id="card"><a href="#card">Read what a part does</a></h2>
-<p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, and where its code is.</p>
-<figure class="shot g-shot g-card"><img src="/site/img/next-card.webp" width="380" height="624" loading="lazy" alt="The card of the folder lib/ of a bike workshop: what it does, who wrote it, and the parts that it uses and that use it."></figure>
-<ul class="g-list">
-<li><strong>What it does</strong>: the description from the description file, with who wrote it, when and for which commit, and the doc comment in the code when there is one. When you run <code>ikarita open</code> in a terminal, the card also has <code>Edit</code> or <code>Add a description</code>: see <a href="/guide/use-it-with-your-agent#describe">how to write a description</a>.</li>
-<li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
-<li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript, JavaScript or Python, a <code>require</code> in Ruby, a class name in PHP, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby, or a model that Django names in a string.</li>
-</ul>
-</section>
-<section aria-labelledby="file">
-<h2 id="file"><a href="#file">Read a file in the map</a></h2>
-<p>Run <code>ikarita open</code> in a terminal, then click a file in the list. Its text opens over the picture. The list stays, so you can click the next file.</p>
-<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/read.webp" width="1100" height="640" loading="lazy" alt="The file README.md of a CakePHP app, open as a formatted document beside the list Parts."></figure>
-<ul class="g-list">
-<li>A Markdown file shows as a document. Each other text file shows with line numbers. A link to another file of the repository opens that file.</li>
-<li>A file that is a part of the map shows its card first. Click <code>Read the file</code> on the card.</li>
-<li>Press Escape or click <code>Close</code> to go back to the map. The Back button of the browser goes to the file before.</li>
-<li>A shared map and the page of <code>ikarita open --out</code> never hold the text of a file. There a click on a file opens nothing.</li>
-<li>A file that usually holds a password or a key does not show, for example <code>.env</code> or <code>*.pem</code>. ikarita knows it only by its name.</li>
-<li>Not yet: images, a file of more than 1 MB, and the colours of the code.</li>
-</ul>
-</section>
-<section aria-labelledby="request">
-<h2 id="request"><a href="#request">Follow a request through an app</a></h2>
-<p>The first picture of some apps goes from the left to the right, as a request does: the way in, the code that answers, the code that asks the database, and the pages. The boxes are your own folders. The map has this picture for:</p>
-<ul class="g-list">
-<li><strong>CakePHP and Laravel.</strong> See <a href="#php">an example</a>.</li>
-<li><strong>Ruby on Rails.</strong> The tables come from the models and from the schema in <code>db/</code>. The way of one address is not there yet.</li>
-<li><strong>Next.js.</strong> The folder <code>app/</code> or <code>pages/</code> is one frame, and each row has its address. The map on the <a href="/#map">home page</a> is an example. A folder such as <code>lib/</code> is open when it hides a way: you see the file that <code>signs in</code>, the file that <code>sends e-mails</code> and the file that <code>takes payments</code>. The map finds the sign-in of Better Auth, NextAuth, Clerk, AuthKit, Auth0 and Lucia, not one that you wrote by hand. The way of one address is not there yet.</li>
-<li><strong>Rust with Axum.</strong> The tables come from the SQL in your code, the pages from Askama. A click on the name of a table shows <a href="/guide/see-a-change">its columns and the tables that point to it</a>.</li>
-<li><strong>Go with net/http, chi, Gin, Echo or gorilla/mux.</strong> The tables come from the SQL in your code and from GORM, the pages from <code>html/template</code> and templ.</li>
-</ul>
-<p>In a CakePHP, a Laravel or a Rails app, the box of the models names its tables, the most used first. A line to an outside service says what the app does with it, for example <code>takes payments</code> or <code>sends e-mails</code>. The card of the database names the file and the line that choose it.</p>
-<p>In a Rust or a Go app, a box says how many URLs its code answers and which tables it can read and write. <code>can</code> means that the code of an address can reach the table. A request does not always do it. Click <code>+N more</code> to see each of the smaller boxes.</p>
-<p>An app of another framework, for example Symfony, Django, FastAPI or Express, does not have this picture yet: it has a box for each top folder.</p>
-</section>
-<section aria-labelledby="impact">
-<h2 id="impact"><a href="#impact">See what uses what</a></h2>
-<p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. In a folder with many parts, only the lines of the selected part show. A strong mark is a direct relation, a light mark an indirect one. Point at a part with a light mark to see its way to the part that you selected.</p>
-<h3 id="to-check">Addresses to check</h3>
-<p>For an app that <a href="#request">follows a request</a>, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
-<figure class="shot g-shot g-card"><img src="/site/img/addresses.webp" width="380" height="373" loading="lazy" alt="The card of the folder templates/element: Addresses to check, 5 of 9 routes. Each address has the controller that answers it and the page that it shows."></figure>
-<ul class="g-list">
-<li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page. In a CakePHP, a Laravel or an Axum app, click an address to <a href="#follow">follow it</a>.</li>
-<li>In a Next.js app the folder is the address, so a row has only the address. When each address in a folder uses the file, the folder is one row: click it to see them.</li>
-<li><code>+12 approximate</code>: a closed row at the end. These addresses can use the file, but the code does not say it for sure. The numbers do not count them.</li>
-<li>One to three short sentences at the end say what the list can miss, for example an event, a queue or a job.</li>
-<li>The pages in <code>docs/ikarita/</code> have the same section, so an agent can read it before a change.</li>
-<li>In a Rust or a Go app the card says that a route <em>can</em> use the file: its code can reach it, and a request does not always do it. The card does not name the page. In a Go app a click on an address selects its code.</li>
-<li>Not yet for another framework.</li>
-</ul>
-</section>
-<section aria-labelledby="follow">
-<h2 id="follow"><a href="#follow">Follow one address</a></h2>
-<p>In a CakePHP, a Laravel or a Next.js app, and in a Rust app with Axum, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The addresses on the card of the app and of a controller do the same. The boxes that are not on the way become quiet.</p>
-<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/follow.webp" width="1440" height="820" loading="lazy" alt="The address /repairs/{id}/close of a small CakePHP app. The picture shows its way from routes.php to RepairsController::close, to the tables that it reads and writes in MySQL, and to the page. The card at the right says the same way in steps."></figure>
-<ul class="g-list">
-<li>The number on a box is the number of the step in the card. Each step has the file and the line in the code. When you run <code>ikarita open</code> in a terminal, a click opens the file at this line.</li>
-<li><code>can read</code> and <code>can write</code>: the code of this address can reach the table. A request does not always do it. <code>Perhaps</code> says that the code does not prove it.</li>
-<li>When a query has a table that ikarita cannot name, a step says it with the number of these queries.</li>
-<li><code>What the map does not follow</code> is always there: the code before the address (sign-in, permissions, middleware), events and jobs, and code that the app chooses only when it runs.</li>
-<li>Press Escape or click <code>Close</code> to go back to the complete picture. <code>Share position</code> gives a link that opens at the address.</li>
-<li>In a Rust app, ikarita reads the tables in the text of SQL (sqlx, rusqlite, tokio-postgres). When the app uses Diesel, SeaORM or a similar library, the card names the library and says that tables can be missing.</li>
-<li>In a Next.js app, click the box of the folder with the pages, for example <code>app/</code>: its card lists the addresses. Each server action and each API route that the page asks is a step of its own. With NextAuth or Better Auth, a step says <code>Perhaps</code> for what the library runs: the e-mail that it sends and its tables. ikarita names the tables of Prisma and Drizzle.</li>
-<li>A line in the picture is dashed when each step that uses it says <code>Perhaps</code>.</li>
-<li>The last line of the way, <code>It also uses packages</code>, names packages that the way does not follow and that get a key, an address or a value of the environment, for example for logs or a cache. Look in the code for what they do.</li>
-<li>Not yet for Rails, Go or another framework: there a click on an address selects its code.</li>
-</ul>
-</section>
-<section aria-labelledby="pages">
-<h2 id="pages"><a href="#pages">Read it without the browser</a></h2>
-<p><code>docs/ikarita/README.md</code> is the same map as pages with pictures, in the repository. GitHub shows them. Each part has a page with its description, its files, what it uses and what uses it.</p>
-</section>
-<section aria-labelledby="typescript">
-<h2 id="typescript"><a href="#typescript">TypeScript and JavaScript</a></h2>
-<ul class="g-list">
-<li>Each package that runs or is built, and each website, is an app with its own box. A <code>package.json</code> that only holds tools, such as a linter, gives no box.</li>
-<li>Open an app to see a box for each folder and each code file. A line between two files is an import.</li>
-<li>Each <code>.vue</code>, <code>.svelte</code> and <code>.astro</code> file is a box too, for example <code>Vue component</code>. The map reads its script blocks, not its template. So a component that a template uses with no import line has no line to it.</li>
-<li>When a part has no text in the description file, the map reads the code. The description of an app comes from its <code>package.json</code> or from the comment at the start of its first file. The description of a file is the comment at its start. In a component file, it is the comment at the start of its first script block (Astro: the <code>---</code> block).</li>
-<li>Tests, scripts, configuration files and one-time helpers that only a script uses are no parts. The card of the app gives their numbers, for example <code>Not on the map: 50 tests, 4 helpers.</code></li>
-<li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
-</ul>
-</section>
-<section aria-labelledby="ruby">
-<h2 id="ruby"><a href="#ruby">Ruby</a></h2>
-<ul class="g-list">
-<li>A gem, a Rails app or engine, a Sinatra, Hanami or Rack app and a Ruby program are apps with their own box. ikarita runs no Ruby code and needs no <code>ruby</code>.</li>
-<li>A Rails app is one box: its browser code in <code>app/javascript</code> and a <code>package.json</code> that only builds it are inside. A program with its own <code>package.json</code> in the folder of the Rails app is a part inside it. A website in its own subfolder, outside the folders of Rails, is its own box.</li>
-<li>The first picture of a Rails app <a href="#request">follows a request</a> from the left to the right: <code>config/routes.rb</code>, the controllers, the views, and below them the models, the database and the files for the browser. Click the green mark on the box of the routes to see all routes, each with the page that it shows.</li>
-<li>The folders of Rails have their own words, for example <code>Rails models</code>, <code>Rails controllers</code> and <code>browser code</code>.</li>
-<li><code>require</code> and <code>require_relative</code> give a line. A constant name, for example <code>Order</code>, gives a dashed line to the file that owns it by the naming rule of Zeitwerk, for example <code>app/models/order.rb</code>. A base class of the app, such as <code>ApplicationRecord</code>, gives no line.</li>
-<li>When a file has no text in the description file, its description is the block of <code>#</code> lines directly above its class or module. A gem uses the <code>summary</code> of its gemspec.</li>
-<li>A gem of the catalog gives the box of its service or database, for example <code>stripe</code> or <code>sidekiq</code> to Redis. Active Record gives the database of <code>config/database.yml</code>. The card shows the names of the variables of <code>ENV</code>, never their values.</li>
-<li>A local address such as <code>http://127.0.0.1:4100</code> in Ruby code gives a dashed line to the program of the repository that listens on that port.</li>
-<li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it. A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
-<li>Each view in <code>app/views/orders/</code>, for example <code>orders/show.html.erb</code>, is a page of <code>orders_controller.rb</code>. A partial and a layout are no page.</li>
-<li>An association of a model, such as <code>has_many :line_items</code>, gives a dashed line to the model of that name. The line says its call. The names follow the inflection rules of Rails and of <code>config/initializers/inflections.rb</code>.</li>
-<li>Each task of <code>config/recurring.yml</code> (Solid Queue), each job of sidekiq-cron or sidekiq-scheduler, and each time of the <code>every</code> blocks of whenever is a job box, with a line to the file of its class. Its card shows the schedule as written, the environments and the class or the command. The schedule has no <code>(UTC)</code>: it runs in the time zone of the app.</li>
-<li>A call of <code>Net::HTTP</code>, <code>URI.open</code>, Faraday or HTTParty to a fixed address gives a line to the service of its host.</li>
-<li>The pins of <code>config/importmap.rb</code> are imports between the browser files, for example from <code>application.js</code> to each Stimulus controller. A <code>fetch("/orders")</code> in the browser code gives a dashed line to the controller file of that route.</li>
-</ul>
-</section>
-<section aria-labelledby="services">
-<h2 id="services"><a href="#services">Outside services, databases and jobs</a></h2>
-<p>The map shows the outside services, the databases and the jobs that your code proves. It shows them on the first picture, in the frame.</p>
-<ul class="g-list">
-<li>An outside service, for example <code>Stripe</code>, has its own box when a package of the catalog of ikarita names it: a dependency, an import, a crate or a gem. A package that is not in the catalog never makes a service.</li>
-<li>A database, for example <code>PostgreSQL</code>, has one box for each engine that a package of the catalog names. The data and the outside services are in the last rows of the frame.</li>
-<li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, a schedule of Solid Queue, sidekiq-cron, sidekiq-scheduler, whenever, Laravel, Symfony, Celery beat, APScheduler or Airflow, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
-<li>The card of each of these parts gives its facts, for example the package, the names of the variables that the code reads, or the schedule. The map reads the names of variables, never their values.</li>
-<li>The card also has the section <strong>Not known from the code</strong>. It lists what the code cannot prove, for example whether a key is set in production, or what the app does when the service fails.</li>
-<li>The card of a service, a web address and a database starts with <strong>Used for</strong>: each part of your code that uses it, with the description of that part and how it reaches it. The parts are grouped by their folder. The parts with no description show as one line.</li>
-</ul>
-<figure class="shot g-shot g-card"><img src="/site/img/service.webp" width="380" height="399" loading="lazy" alt="The card of the service Stripe: Used for lists the module billing and the files main.ts and pay.ts, each with its description and the package that it uses."></figure>
-<p>To add a package to the catalog, change the two text files in <a href="https://github.com/ikarita-dev/ikarita/tree/main/crates/model/catalog"><code>crates/model/catalog/</code></a>:</p>
-<ol class="g-list">
-<li>Find the exact name of the package on its registry.</li>
-<li>Add one line to <code>packages.txt</code>, in its place in the order. When the service is new, add one line to <code>targets.txt</code>.</li>
-<li>Run <code>cargo xtask ci</code>. The test of the catalog says what is wrong.</li>
-<li>In the pull request, give the address of the package and one sentence: what the package talks to.</li>
-</ol>
-</section>
-<section aria-labelledby="addresses">
-<h2 id="addresses"><a href="#addresses">Addresses and pages</a></h2>
-<ul class="g-list">
-<li>An address in the code, for example <code>"https://api.stripe.com/v1/charges"</code>, gives a line to its service when its host is in the catalog of ikarita. Then a package and an address of one service give one box.</li>
-<li>Another host gives a <strong>web address</strong> box, for example <code>nasa.gov</code>, only when the same file sends a request to the address. A link that a person opens gives no box. The card of a web address shows its hosts, never a variable.</li>
-<li>The map reads the host, never the path or the query. A host that is made at run time, for example from a variable, is not on the map. The first page of the map names the file.</li>
-<li>For Next.js, Astro, SvelteKit and Nuxt, the card of a website lists its pages and its routes, with the route path, for example <code>/blog/[slug]</code> or <code>POST /api/orders</code>. A long list shows the first 30 items, and <code>and N more</code> opens the rest.</li>
-<li>When a file of a website calls a path of its own site, for example <code>fetch('/api/orders')</code>, a dashed line goes to the part that serves that path.</li>
-</ul>
-</section>
-<section aria-labelledby="php">
-<h2 id="php"><a href="#php">PHP</a></h2>
-<ul class="g-list">
-<li>A Laravel, Symfony or CakePHP app, another PHP program with a <code>composer.json</code>, a Composer package and a plain PHP website are apps with their own box. ikarita runs no PHP code and needs no <code>php</code> and no <code>composer</code>.</li>
-<li>The app is one box: the JavaScript that it builds, for example <code>resources/js</code> or <code>assets/</code>, is inside. A program or a website with its own <code>package.json</code> in the folder of the app is a part of its own.</li>
-<li>The first picture of a Laravel or a CakePHP app <a href="#request">follows a request</a> from the left to the right: the routes, the code that answers, the pages, and below them the data and the files for the browser. Each one is in the frame of its folder. Select the routes and paste a URL to <a href="#follow">follow it</a>. The picture below this list is an example. An app of Symfony or of another PHP framework does not have this picture yet: it has a box for each top folder.</li>
-<li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. The migrations, the tests and <code>vendor/</code> are no parts: a small quiet box says why. In a Laravel or a CakePHP app, each folder of templates and the folder of the settings are parts.</li>
-<li>A class name gives a line to the file of the class, by the rules of PHP and of Composer. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
-<li>Each route is an entry point of the file of its controller, for example <code>GET /orders/{order}</code> on <code>OrderController.php</code>, at the line of its method. It comes from the route files of Laravel, the <code>Route</code> attributes and the route files of Symfony, and <code>config/routes.php</code> of CakePHP with its fallbacks. A route with its code in the route file is on the card of the app. A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
-<li>Each view that a file shows, for example <code>orders/show.blade.php</code>, is on its card under <strong>Entry points and pages</strong>; so is a page of Inertia. A command shows its name, for example <code>orders:close</code>.</li>
-<li>When a file has no text in the description file, its description is the <code>/** … */</code> block of its class. A block that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
-<li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>. The database engine comes from the configuration. When only a default names it, the card says so: the server can use another engine. ikarita reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
-<li>A request to a fixed address, for example with <code>Http::get</code>, Guzzle or curl, gives a line to the service of its host.</li>
-<li>Each schedule of Laravel (<code>Schedule::command(…)-&gt;daily()</code>) and of the Scheduler of Symfony (<code>#[AsCronTask]</code>) is a job box, with a line to the code that it runs. Its card shows the time as the code writes it.</li>
-<li>A <code>fetch('/api/orders')</code> in the browser code gives a dashed line to the controller of that route.</li>
-<li>Not found yet: the routes that a package adds, for example the ones of Filament or API Platform. <a href="#not-there">All the limits of PHP</a></li>
-</ul>
-<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/request.webp" width="1170" height="780" loading="lazy" alt="The first picture of a small CakePHP app: a request goes to routes.php in config/, which runs the controllers in src/. They ask the models, which read and write MySQL, and show the templates. The static folder webroot/ and two quiet boxes, bin/ and plugins/Fines/, are at the right."></figure>
-</section>
-<section aria-labelledby="python">
-<h2 id="python"><a href="#python">Python</a></h2>
-<ul class="g-list">
-<li>A Django project, a FastAPI or Flask app, a Streamlit app, an MCP server, a package and a folder of scripts are apps with their own box. ikarita finds them from <code>pyproject.toml</code>, <code>setup.py</code>, <code>requirements.txt</code> or <code>manage.py</code>. It runs no Python code and needs no <code>python</code>.</li>
-<li>The known files of Django have their own words, for example <code>Django models</code> and <code>Django views</code>, and so have a <code>FastAPI router</code>, a <code>Flask blueprint</code> and the files with <code>database models</code>. The tests, the migrations and a virtual environment are no parts.</li>
-<li>Each import gives a line, also one inside a function or only for types. An <code>__init__.py</code> that only repeats names has no box: the line goes to the file that defines the name.</li>
-<li>A model or a module that Django names in a string, for example <code>ForeignKey("customers.Customer")</code> or <code>include("orders.urls")</code>, gives a dashed line.</li>
-<li>Each route is an entry point of the file that answers, for example <code>GET /api/v1/items/{id}</code>, at the line of its function. ikarita follows the prefix of each router of FastAPI, each blueprint of Flask, and each <code>include</code> and router of Django. <code>ANY</code> says that the code names no method, <code>ANY /accounts/*</code> that a package answers there, and <code>…</code> that the code gives a part only when it runs.</li>
-<li>The templates that a view shows and the pages of Streamlit are on the card of the file, and so are the commands, as a person types them (<code>manage.py close_orders</code>, <code>parcel send</code>), and the tools of an MCP server (<code>tool find</code>).</li>
-<li>Each schedule of Celery beat, APScheduler or Airflow is a job box, with a line to its code. A request to a fixed address, for example <code>httpx.get("https://api.acme.dev")</code>, gives a line to the service of its host.</li>
-<li>Each notebook is a box with its title and its imports. ikarita never reads an output of a notebook.</li>
-<li>When a website and its API are two apps of one repository, a call such as <code>fetch("/api/v1/items")</code> gives a dashed line to the file that answers, in each language of the API. When two apps can answer, there is no line.</li>
-<li>When a file has no text in the description file, its description is its docstring, or the docstring of its one class. A docstring that only repeats the name counts as no description.</li>
-<li>A package of the catalog gives the box of its service, for example <code>anthropic</code>, <code>stripe</code> or <code>qdrant-client</code>. The database engine comes from the settings. When only a default names it, the card says so. ikarita never opens <code>.env</code>.</li>
-<li>Not found yet: the routes that a package adds, for example the ones of <code>allauth</code>. <a href="#not-there">All the limits of Python</a></li>
-</ul>
-</section>
-<section aria-labelledby="folders">
-<h2 id="folders"><a href="#folders">Content and static folders</a></h2>
-<p>An app is more than its code. The map also shows two kinds of folder: content folders and static folders, for TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust. Each folder is one box, never one box for each file.</p>
-<ul class="g-list">
-<li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code>path.join(process.cwd(), "content")</code>, <code>Rails.root.join("content")</code>, <code>base_path('content')</code>, <code>Path(__file__).parent / "prompts"</code>, <code>os.ReadFile("content/faq.md")</code> or <code>include_str!("../data/terms.json")</code>.</li>
-<li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte, Rails, Laravel and Symfony, <code>static/</code> of SvelteKit, <code>webroot/</code> of CakePHP, <code>STATICFILES_DIRS</code> and the <code>static/</code> folders of Django, the folder that Flask or FastAPI serves, and the assets folder of a Cloudflare Worker. For Go and Rust it is the folder that the code serves or embeds, for example <code>http.Dir("static")</code>, <code>//go:embed</code>, <code>ServeDir::new("assets")</code> or rust-embed.</li>
-<li>The box counts the files, for example <code>files 92 .mdx, 15 .md</code>. The card also gives the folders inside, and <strong>served at</strong> for a static folder.</li>
-<li><strong>shown at</strong>, on the card of a content folder, lists the pages and the routes that show the content, for example <code>/learn/[slug]</code> or <code>GET /api/search</code>. It is approximate: it follows the lines of the map from the file that reads the folder. It lists at most 5.</li>
-<li>These folders need no description, and the map never asks for one.</li>
-</ul>
-<p>Not covered yet: the static folders of a Go library other than net/http, Gin, Echo and Fiber, and of a Rust library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir. A path of Go or Rust code that fits two places of the repository gives no box: the map names the call. A folder that only a test or a script reads is no content folder.</p>
-</section>
-<section aria-labelledby="not-there">
-<h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
-<p>The map shows only what it looks for. So two parts with no line between them can still be related. The map does not look for:</p>
-<ul class="g-list">
-<li>calls over the network with no fixed address or path in the code</li>
-<li>SQL tables</li>
-<li>the difference between a read and a write</li>
-<li>UTCP entry points</li>
-<li>entry points of frameworks with no pattern</li>
-<li>outside services and databases that no package of the catalog names</li>
-<li>services that the code reaches by an address from configuration or a variable</li>
-<li>tests, examples, benchmarks and build scripts</li>
-<li>content folders that the code names by a path that is not a fixed text</li>
-<li>a static folder that a configuration of the framework moves</li>
-<li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
-<li>the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux</li>
-</ul>
-<p>For Rust, it also does not look for calls through a trait, code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
-<p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Remix and React Router, the server routes of Nuxt, the code that uses a database of Cloudflare, and the template of a Vue, Svelte or Astro component.</p>
-<p>For Ruby, it does not find yet the routes that a gem adds with a method, the content of a template, the tables and the queries of Active Record, a schedule in code, and a constant that Ruby finds through an ancestor or by a name in a string.</p>
-<p>For PHP, it does not find yet the routes that a package adds, the routes of a framework other than Laravel, Symfony and CakePHP, a schedule whose time or command the code makes when it runs, the content of a template, and a class that a service container, a facade, a hook of WordPress or a name in a string gives.</p>
-<p>For Python, it does not find yet a schedule whose time comes from a name or the environment, the routes that a package or a function adds, the commands of <code>argparse</code>, the resources and prompts of an MCP server, and a function that a signal or a plugin gives.</p>
-<p>The line at the bottom of the first picture names the languages that ikarita cannot read, for example <code>not read: Shell 10 files</code>.</p>
-<p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/ikarita/README.md</code>, lists each limit of your map.</p>
-</section>
 
 </main>
 </div>

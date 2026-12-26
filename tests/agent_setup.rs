@@ -104,14 +104,14 @@ fn each_variable_of_the_runbook_is_in_the_install_script() {
     }
 }
 
-/// The guide shows the list exactly as the runbook gives it.
+/// The reference shows the list exactly as the runbook gives it.
 #[test]
 fn the_guide_shows_the_list_of_the_runbook() {
     let setup = setup();
     let (_, list) = setup.split_once("```text\n").expect("the list");
     let (list, _) = list.split_once("\n```").expect("its end");
-    let start = source("share-service/site/guide/start.html");
-    assert!(start.contains(&format!("<pre class=\"g-out\"><code>{list}</code></pre>")));
+    let page = source("share-service/site/guide/agents-and-json.html");
+    assert!(page.contains(&format!("<pre class=\"g-out\"><code>{list}</code></pre>")));
 }
 
 /// The way with the agent comes before the way in the terminal, with the one line

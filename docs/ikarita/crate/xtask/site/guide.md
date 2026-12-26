@@ -18,7 +18,7 @@ The description file:
 
 > Keeps the order of the pages of the guide and of the reference, and makes their menu and the link to the next page.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit e6f0ee3.
+Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit e6f0ee3. The code changed after this text.
 
 The doc comment:
 
