@@ -223,7 +223,7 @@ function keptSnapshot(file) {
 // snapshot 13 in 0.1.0-alpha.28, a snapshot 14 in 0.1.0-alpha.29, a
 // snapshot 15 in 0.1.0-alpha.30, a snapshot 16 in 0.1.0-alpha.31, a snapshot 17 in
 // 0.1.0-alpha.32 and 0.1.0-alpha.33, a snapshot 18 in 0.1.0-alpha.34 and
-// 0.1.0-alpha.35, and a snapshot 19 in 0.1.0-alpha.36 and 0.1.0-alpha.37. A release that adds
+// 0.1.0-alpha.35, and a snapshot 19 in 0.1.0-alpha.36 to 0.1.0-alpha.38. A release that adds
 // a view to share-service/assets/v/ adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
@@ -262,6 +262,7 @@ const OLDER_FORMS = {
   '0.1.0-alpha.35': 'older-eighteen',
   '0.1.0-alpha.36': 'older-nineteen',
   '0.1.0-alpha.37': 'older-nineteen',
+  '0.1.0-alpha.38': 'older-nineteen',
 };
 
 function olderForm(version) {

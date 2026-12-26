@@ -6,6 +6,8 @@ const LARGEST = 3;
 const LARGEST_FIT = 1.5;
 // The numbers of a way must be readable; a small window shows its way.
 const READABLE = 0.5;
+// The scale that a way gets when it has the room.
+const CLEAR = 0.75;
 
 // The dot grid of the stage moves with the picture: one dot each 20
 // points, a step of 12 to 48 px on the screen, so that the dots never
@@ -33,8 +35,8 @@ function makeCamera(stage, svg, percent, room) {
   let automatic = false;
   // The room of the card at the last fit (D326).
   let fitRoom = 0;
-  // While the page follows an address (35a): the boxes of its way, the width
-  // of the list that closed, and the height over the card.
+  // While the page follows an address (35a): the boxes of its way, its
+  // lines with their words, and the height over the card.
   let way = null;
   // While a list stands beside the picture: the picture is left of it.
   let beside = false;
@@ -84,26 +86,29 @@ function makeCamera(stage, svg, percent, room) {
     automatic = true;
   }
 
-  // The way of an address left of the card: at the scale of the wide stage
-  // when it fits, else smaller, but never below 75 % of the scale with the
-  // list and never too small to read; then the most of its boxes show (35a).
+  // The way of an address left of the card (35a): each lit part shows, at the
+  // scale of the complete picture or at 75 %, and what is not on the way can
+  // leave the window. A wider way gets smaller, but never too small to read;
+  // then the most of its boxes show.
   function fitWay(width, height, scale) {
     // The stage has a new width: first the picture at its scale.
     apply();
     const s = stage.getBoundingClientRect();
-    const boxes = way.nodes.map((node) => {
-      const r = (node.querySelector('.shape') || node).getBoundingClientRect();
+    const [boxes, all] = [way.boxes, [...way.boxes, ...way.lines]].map((nodes) => nodes.map((node) => {
+      const r = (node.querySelector('.shape, .path') || node).getBoundingClientRect();
       return [[(r.left - s.left) / camera.k + camera.x, r.width / camera.k], [(r.top - s.top) / camera.k + camera.y, r.height / camera.k]];
-    });
+    }));
     const sides = [[width, camera.width, 0.5], [height, camera.height, 0.35]].map(([room, whole, part], at) => {
       const own = boxes.map((box) => box[at]).sort((a, b) => a[0] - b[0]);
-      return { room: room - 24, whole, part, own, length: Math.max(...own.map(([from, size]) => from + size)) - own[0][0] };
+      const first = Math.min(...all.map((item) => item[at][0]));
+      return { room: room - 24, whole, part, own, first, length: Math.max(...all.map(({ [at]: [from, size] }) => from + size)) - first };
     });
-    const k = Math.max(window.innerWidth > 760 ? READABLE : 0, Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length)))));
+    const k = Math.max(window.innerWidth > 760 ? READABLE : 0, Math.min(Math.max(scale(stage.clientWidth, height), CLEAR), ...sides.map(({ room, length }) => room / length)));
     camera.k = k;
-    [camera.x, camera.y] = sides.map(({ room, whole, part, own, length }) => {
+    [camera.x, camera.y] = sides.map(({ room, whole, part, own, first, length }) => {
       if (whole * k <= room) return (whole - (room + 24) / k) * part;
-      if (length * k <= room) return Math.min(own[0][0], Math.max(0, own[0][0] + length - room / k)) - 12 / k;
+      // k can be exactly room / length: one pixel for the rounding.
+      if (length * k <= room + 1) return Math.min(first, Math.max(0, first + length - room / k)) - 12 / k;
       const shown = ([at]) => own.filter(([from, size]) => from >= at && (from + size - at) * k <= room).length;
       return own.reduce((best, box) => (shown(box) > shown(best) ? box : best))[0] - 12 / k;
     });
@@ -190,7 +195,7 @@ function makeCamera(stage, svg, percent, room) {
     isActive: () => framed && active,
     release: () => activate(false),
     scaleAtCentre,
-    // { nodes, list, height }, or null for no address.
+    // { boxes, lines, height }, or null for no address.
     setWay(next) {
       way = next;
     },

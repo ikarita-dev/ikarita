@@ -41,6 +41,8 @@ pub(super) fn way_limits(crates: &[Crate]) -> WayLimits {
     WayLimits {
         left_out: [queries].into_iter().chain(limits).collect(),
         builders: used.into_iter().map(str::to_owned).collect(),
+        start: None,
+        nearest: false,
     }
 }
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:01:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:49:53+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -393,7 +393,11 @@ How it is built (step 17):
   the Worker, makes the assets with `cargo xtask view --out`, stores the
   shares of the tests with the time offset 0, removes the view of one
   version, and starts the service again two days later, so that the page
-  `stopped` and the page `service-error` come from the real service. It
+  `stopped` and the page `service-error` come from the real service. As in
+  `tests/share.rs`, wrangler takes each port itself (`--port 0
+  --inspector-port 0`); only the second start asks for a port, the one of
+  the first start. A start fails at once with its log when wrangler stops or
+  a socket is in use (`specs/service-start.spec.js`). It
   stops the service in its teardown. These specs use the network of
   `localhost` (`offline: false`), and each page reads with its own
   `CF-Connecting-IP`. One more kind of console line is allowed there: the

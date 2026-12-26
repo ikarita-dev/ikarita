@@ -4,7 +4,7 @@ title: "ikarita spec 33g — the path of a request in a Next.js app"
 description: "The first picture of a Next.js app: the folder that is its own addresses, the code that runs before it, the folders that it asks, the pieces of its pages and the way back from the browser; the facts of the JavaScript reader behind it, which apps it covers, what the map does not follow, the addresses to check after a change, the example js-next-workshop and the comparison with three public apps."
 tags: [ikarita, spec, reader, javascript, nextjs, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:19:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:35:00+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -314,4 +314,7 @@ About the calls:
 
 # The decisions
 
-D910 to D924, D977 and D978, in [the decisions](/decisions.md).
+D910 to D924, D977, D978 and D995, in [the decisions](/decisions.md).
+
+The way of one address of such an app is in
+[35c](/spec/35c-follow-one-address-nextjs.md).

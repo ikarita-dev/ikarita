@@ -3,8 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{
-    Fact, FactKind, FactName, Facts, ModelTable, PackageFact, Place, ReaderError, StableName,
-    Station, Stop, TableAccess, TableFact, UsesFact, UsesTarget,
+    Fact, FactKind, FactName, Facts, Place, ReaderError, StableName, Station, UsesFact, UsesTarget,
 };
 
 use crate::apps::Owner;
@@ -23,6 +22,7 @@ mod actions;
 mod calls;
 mod matcher;
 mod steps;
+mod tables;
 
 /// The words of a file whose side its first line proves.
 const BROWSER: &str = "browser";
@@ -62,9 +62,11 @@ pub(crate) fn add(
     repo: &Repo<'_>,
     run: &Run,
     kept: &BTreeSet<String>,
+    set_ups: &crate::sign_in::SetUps<'_>,
     apps: &[AppFacts<'_>],
     facts: &mut Facts,
 ) -> Result<(), ReaderError> {
+    let mut code = None;
     for (at, app) in run.apps.list.iter().enumerate() {
         if apps[at].words.word != "Next.js app" {
             continue;
@@ -105,7 +107,7 @@ pub(crate) fn add(
             }
         }
         before(&app.folder, &files, &roots, facts)?;
-        let asks = tables(repo, run, &app.folder, &files, facts)?;
+        let asks = tables::add(repo, run, &app.folder, &files, facts)?;
         // The folder with the most files that ask the database.
         let mut folders: BTreeMap<&str, usize> = BTreeMap::new();
         for path in asks.iter().filter(|path| !in_routes(path)) {
@@ -119,10 +121,19 @@ pub(crate) fn add(
         }
         facts.not_looked_for.push(entry(NEXT_CALLS, None));
         pieces(run, &app.folder, &files, &in_routes, facts)?;
-        let asked = calls::add(&files, facts)?;
+        let (asked, missed) = calls::add(&files, facts)?;
         actions::add(run, &files, facts)?;
         let own = part(&crate::kinds::JS_APP, &app.folder)?;
-        steps::add(run, kept, &own, &app.folder, &roots, &asked, facts);
+        let code = code.get_or_insert_with(|| steps::Code::new(repo, run, kept, set_ups));
+        let place = steps::App {
+            name: &own,
+            folder: &app.folder,
+            roots: &roots,
+        };
+        steps::add(code, &place, &asked, &missed, facts);
+    }
+    if let Some(code) = &code {
+        steps::files(code, facts);
     }
     Ok(())
 }
@@ -162,106 +173,6 @@ fn before(
         }
     }
     Ok(())
-}
-
-/// The tables of the schemas, and the files that ask them.
-fn tables(
-    repo: &Repo<'_>,
-    run: &Run,
-    folder: &str,
-    files: &BTreeMap<&str, &JsFile>,
-    facts: &mut Facts,
-) -> Result<BTreeSet<String>, ReaderError> {
-    let mut names: BTreeMap<String, String> = BTreeMap::new();
-    let mut found = Vec::new();
-    let mut fact = |path: &str, table: &str, access: TableAccess, line: u32| {
-        found.push(TableFact {
-            from: Stop::file(path),
-            table: table.to_owned(),
-            access,
-            sure: true,
-            place: Place::line(path, line),
-        });
-    };
-    let schemas = crate::prisma::schemas(&repo.prisma, folder);
-    for (path, _) in &schemas {
-        for model in repo.models.get(path).into_iter().flatten() {
-            let mut letters = model.name.chars();
-            let first = letters.next().map(|own| own.to_ascii_lowercase());
-            let name: String = first.into_iter().chain(letters).collect();
-            fact(path, &model.table, TableAccess::Read, model.line);
-            names.insert(name, model.table.clone());
-        }
-    }
-    for (path, file) in files {
-        for table in &file.tables {
-            fact(path, &table.table, TableAccess::Read, table.line);
-            names.insert(table.name.clone(), table.table.clone());
-        }
-    }
-    let driver = facts
-        .packages
-        .iter()
-        .filter(|own| DRIVERS.contains(&own.package.as_str()))
-        .filter(|own| {
-            let path = own.place.path.as_str();
-            files.contains_key(path) || (own.declared && folder_of(path) == folder)
-        })
-        .min_by_key(|own| own.declared)
-        .cloned();
-    let mut asks = BTreeSet::new();
-    for (path, file) in files {
-        let mut first = None;
-        for query in &file.queries {
-            let Some(table) = names.get(&query.name) else {
-                continue;
-            };
-            let access = if query.writes {
-                TableAccess::Write
-            } else {
-                TableAccess::Read
-            };
-            fact(path, table, access, query.line);
-            first = Some(first.map_or(query.line, |line: u32| line.min(query.line)));
-        }
-        let Some(line) = first else { continue };
-        asks.insert((*path).to_owned());
-        if let Some(driver) = &driver {
-            facts.packages.push(PackageFact {
-                from: part(&JS_FILE, path)?,
-                place: Place::line(path, line),
-                declared: false,
-                ..driver.clone()
-            });
-        }
-    }
-    // The files with the schema and the ones that ask it, for the words of
-    // their folder.
-    let own = found.iter().map(|own| ModelTable {
-        path: own.from.path.clone(),
-        table: own.table.clone(),
-    });
-    facts.model_tables.extend(own);
-    facts.tables.extend(found);
-    // A file that takes only a type of the client asks nothing: the client
-    // stays with the files that ask, and with the file that they import.
-    let clients: BTreeSet<&str> = asks
-        .iter()
-        .flat_map(|path| run.resolved.get(path).into_iter().flatten())
-        .filter_map(|(target, _)| match target {
-            Target::File(to) => Some(to.as_str()),
-            _ => None,
-        })
-        .collect();
-    facts.packages.retain(|own| {
-        let path = own.place.path.as_str();
-        own.declared
-            || own.package != DRIVERS[0]
-            || !files.contains_key(path)
-            || asks.contains(path)
-            || clients.contains(path)
-    });
-    Ok(asks)
 }
 
 /// The folder at the top with the pieces of the pages: most of its files are

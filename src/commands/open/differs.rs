@@ -180,6 +180,10 @@ fn use_json(own: &Used) -> Value {
         WayUse::Open => ("open", ""),
         WayUse::Calls(name) => ("calls", name.as_str()),
         WayUse::Shows(name) => ("shows", name.as_str()),
+        // The core gives none of them here.
+        WayUse::Asks(_) => ("asks", ""),
+        WayUse::Through(_, name) => ("through", name.as_str()),
+        WayUse::Gap(_, text) => ("gap", text.as_str()),
     };
     json!({ "kind": kind, "name": name, "sure": own.sure, "label": own.label, "paths": own.paths })
 }

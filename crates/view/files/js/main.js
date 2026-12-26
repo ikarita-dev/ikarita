@@ -64,7 +64,7 @@ function startMap(data) {
   };
 
   function showLegendFor() {
-    if (!legend.hidden) showLegend(legend, data, state.view, levelOf(state.open).places);
+    if (!legend.hidden) showLegend(legend, data, state.view, levelOf(state.open).places, state.follow !== null);
   }
 
   const treeMark = (name) => markInTree(name, state.view, change, removed, impact);
@@ -129,21 +129,10 @@ function startMap(data) {
     close: () => select(null),
     follow: (number, keyboard) => go({ ...(inChange() && state.commit ? state : { view: 'structure' }), open: appOf(number), sel: null }, { follow: number, keyboard }),
   };
-  // The new description of a part after a Save (29c), also on its box.
-  function describe(name, description) {
-    keepDescription(data, parts.get(name), description);
-    drawMap(false);
-    showSelection(svg, state.sel, state.view !== 'impact');
-  }
-  // Only the local server gives the edit of a description (29c, D526).
-  const editor = globalThis.{{NAME}}Editor;
-  world.edit = editor && data.served
-    ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
-  // And the text of a file (`read.js`, 34a).
-  world.read = data.served ? globalThis.{{NAME}}Reader?.({ element, paths: models.plain.paths }) : null;
-  // And the reasons of the changes (`why.js`).
-  const why = data.served ? globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths: models.plain.paths,
-    move: (next, how) => go({ ...state, ...next }, how) }) : null;
+  // The edit of a description, the text of a file and the reasons of the
+  // changes come only from the local server (`server.js`).
+  world.edit = (part, texts) => texts;
+  const why = atServer?.({ data, svg, world, models, parts, state, go, drawMap });
   const tree = makeTree(byId('aside'), {
     models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
@@ -255,9 +244,9 @@ function startMap(data) {
   function showWay(keyboard) {
     const way = wayOf(state.follow, world);
     const title = routeTitle(state.follow, world);
-    const nodes = paintWay(svg, way, title, placesOf(levelOf(state.open), false), world);
+    const lit = paintWay(svg, way, title, placesOf(levelOf(state.open), false), world);
     list.hold(true);
-    camera.setWay({ nodes, list: list.held(), height: card.height });
+    camera.setWay({ ...lit, height: card.height });
     card.showWay(way, title, world, keyboard);
     why?.follow(state.follow, way);
     byId('live').textContent = `Follows ${title}: ${plural(way.steps.length, 'step')}`;
@@ -333,7 +322,8 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode); // sendshare.js or copy.js (D335)
+  // sendshare.js, server.js or copy.js (D335).
+  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);

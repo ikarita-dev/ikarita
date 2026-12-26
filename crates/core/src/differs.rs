@@ -12,7 +12,7 @@ use crate::change::only_unread;
 use crate::code_text::CommentReader;
 use crate::entries::Code;
 use crate::error::CoreError;
-use crate::reach::{Reached, WayUse, routes};
+use crate::reach::{WayUse, routes};
 use crate::request::app_of;
 use crate::source::FileBytes;
 
@@ -147,6 +147,12 @@ pub fn addresses(
     let all: Vec<Option<(Key, &str)>> = routes(map)
         .map(|(owner, label)| {
             let app = app_of(map, owner)?.name.clone();
+            // The address of such an App only shows a page: its tables are
+            // in the code that it asks, which is not compared yet (35c).
+            let limits = reach.way_limits.get(&app);
+            if limits.is_some_and(|own| own.start.is_some()) {
+                return None;
+            }
             Some(((app, plain(label)), label))
         })
         .collect();
@@ -182,7 +188,16 @@ pub fn addresses(
                 },
             });
             let mut numbers: BTreeSet<u32> = own.answers.iter().copied().collect();
-            for ((_, what), Reached { sure, approximate }) in &own.uses {
+            // The number of an asked code can be another one before.
+            let uses = own.uses.iter();
+            let uses = uses.filter(|((_, what), _)| {
+                !matches!(
+                    what,
+                    WayUse::Asks(_) | WayUse::Gap(..) | WayUse::Through(..)
+                )
+            });
+            for ((_, what), reached) in uses {
+                let (sure, approximate) = (&reached.sure, &reached.approximate);
                 for (list, is_sure) in [(sure, true), (approximate, false)] {
                     numbers.extend(list);
                     for number in list {

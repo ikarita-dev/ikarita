@@ -21,13 +21,25 @@ pub(crate) struct TableOfCode {
     pub line: u32,
 }
 
+/// Which library writes a query in this form.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub(crate) enum Form {
+    /// `prisma.bike.create(…)`.
+    Prisma,
+    /// `db.select().from(bikes)`, `db.query.bikes.findMany()`.
+    Drizzle,
+}
+
 /// A call that can be a query: the name of the model or of the table as the
 /// code writes it. It counts only when a schema of the App has the name.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct Query {
     pub name: String,
+    pub form: Form,
     pub writes: bool,
     pub line: u32,
+    /// The relations that it also reads.
+    pub with: Vec<crate::relations::With>,
 }
 
 const TABLES: [&str; 3] = ["pgTable", "mysqlTable", "sqliteTable"];
@@ -130,6 +142,98 @@ fn value_of<'t>(object: Node<'t>, name: &str, source: &str) -> Option<Node<'t>> 
         .and_then(|own| own.child_by_field_name("value"))
 }
 
+/// The methods that take a text of SQL.
+const RAW: [&str; 6] = [
+    "$queryRaw",
+    "$queryRawUnsafe",
+    "$executeRaw",
+    "$executeRawUnsafe",
+    "execute",
+    "query",
+];
+const SQL: [&str; 5] = ["select ", "insert ", "update ", "delete ", "with "];
+
+/// A query whose table the reader does not read: a text of SQL, and the table
+/// that Supabase gets as a text.
+pub(crate) fn open(node: Node<'_>, source: &str, file: &mut JsFile) {
+    let Some(function) = node.child_by_field_name("function") else {
+        return;
+    };
+    let argument = node.child_by_field_name("arguments");
+    let first = argument.filter(|own| own.kind() != "template_string");
+    let first = first.and_then(|own| own.named_child(0));
+    let method = function.child_by_field_name("property");
+    let method = method.map_or("", |own| text(own, source));
+    let is_text = |own: Node<'_>| {
+        let own = text(own, source).trim_start_matches(['`', '"', '\'']);
+        let own = own.trim_start().to_ascii_lowercase();
+        // `select 1` asks no table.
+        let mut words = own.split_whitespace();
+        let is_open = !own.starts_with("select ") || words.any(|word| word == "from");
+        is_open && SQL.iter().any(|word| own.starts_with(word))
+    };
+    let is_raw = RAW.contains(&method)
+        && (method.starts_with('$') || first.or(argument).is_some_and(is_text));
+    let object = function.child_by_field_name("object");
+    let is_supabase = method == "from"
+        && first.is_some_and(|own| fixed_text(own, source).is_some())
+        && object.is_some_and(|own| text(own, source).to_ascii_lowercase().contains("supabase"));
+    let is_tag = function.kind() == "identifier"
+        && text(function, source) == "sql"
+        && argument.is_some_and(|own| own.kind() == "template_string" && is_text(own));
+    if is_raw || is_supabase || is_tag {
+        file.open.push(line_of(node));
+    }
+}
+
+/// A request to an address in a variable of the code: `fetch(endpoint.url)`.
+/// A parameter is no gap: the code that calls the function gives it.
+pub(crate) fn blind(node: Node<'_>, source: &str, file: &mut JsFile) {
+    let function = node.child_by_field_name("function");
+    let arguments = node.child_by_field_name("arguments");
+    let first = arguments.and_then(|own| own.named_child(0));
+    let (Some(function), Some(first)) = (function, first) else {
+        return;
+    };
+    if function.kind() != "identifier" || text(function, source) != "fetch" {
+        return;
+    }
+    let mut root = first;
+    while root.kind() == "member_expression" {
+        let Some(object) = root.child_by_field_name("object") else {
+            return;
+        };
+        root = object;
+    }
+    if !matches!(root.kind(), "identifier" | "this") {
+        return;
+    }
+    let name = text(root, source);
+    let mut up = node.parent();
+    while let Some(own) = up {
+        let given = ["parameters", "parameter"];
+        let mut given = given.iter().filter_map(|key| own.child_by_field_name(key));
+        if given.any(|own| names(own, name, source)) {
+            return;
+        }
+        up = own.parent();
+    }
+    file.blind.push((line_of(node), name.to_owned()));
+}
+
+/// True when the parameters give this name.
+fn names(node: Node<'_>, name: &str, source: &str) -> bool {
+    let mut found = false;
+    crate::blocks::walk(node, &mut |own| {
+        let is_name = matches!(
+            own.kind(),
+            "identifier" | "shorthand_property_identifier_pattern"
+        );
+        found |= is_name && text(own, source) == name;
+    });
+    found
+}
+
 /// The table or the query of one call.
 pub(crate) fn node(node: Node<'_>, source: &str, file: &mut JsFile) {
     let Some(function) = node.child_by_field_name("function") else {
@@ -157,22 +261,32 @@ pub(crate) fn node(node: Node<'_>, source: &str, file: &mut JsFile) {
     let (Some(method), Some(object)) = (method.map(|own| text(own, source)), object) else {
         return;
     };
-    let mut push = |name: Node<'_>, writes: bool| {
+    let mut push = |name: Node<'_>, form: Form, writes: bool, with: Vec<crate::relations::With>| {
         file.queries.push(Query {
             name: text(name, source).to_owned(),
+            form,
             writes,
             line: line_of(node),
+            with,
         });
     };
     if (READS.contains(&method) || WRITES.contains(&method))
         && let Some(model) = object.child_by_field_name("property")
     {
-        push(model, WRITES.contains(&method));
+        let with = first.map_or_else(Vec::new, |own| crate::relations::with(own, source));
+        // Another library has such calls too: `stripe.checkout.sessions.create`.
+        let above = object.child_by_field_name("object");
+        let above = above.and_then(|own| own.child_by_field_name("property"));
+        let form = match above.is_some_and(|own| text(own, source) == "query") {
+            true => Form::Drizzle,
+            false => Form::Prisma,
+        };
+        push(model, form, WRITES.contains(&method), with);
     }
     let table = first.filter(|arg| arg.kind() == "identifier");
     if let Some(table) = table
         && (FROM.contains(&method) || INTO.contains(&method))
     {
-        push(table, INTO.contains(&method));
+        push(table, Form::Drizzle, INTO.contains(&method), Vec::new());
     }
 }

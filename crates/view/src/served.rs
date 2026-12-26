@@ -1,18 +1,26 @@
 //! The parts of the page that need the local server: the edit of a
 //! description (29c; D526) and the text of a file (34a). Only the server
 //! sends their scripts and styles, next to the page. No delivery of the page
-//! holds them, so the limit of 216 000 bytes of each delivery stays (D336);
+//! holds them, so the limit of 224 000 bytes of each delivery stays (D336);
 //! each part has its own limit, with no minification.
+
+/// The script files that the local server sends next to its page, in
+/// `/share.js`: the button `Share`.
+pub(crate) const NEXT_TO_PAGE: &[&str] = &["js/lock.js", "js/sendshare.js"];
+
+/// The script file that only the page of the local server holds.
+pub(crate) const ONLY_SERVED: &str = "js/server.js";
 
 /// The most bytes of the style and the script of each part, in the order of
 /// `FILES`: the edit, the text of a file, what is different for an address,
-/// the reasons of the changes, the ages of the descriptions.
-pub const LIMITS: [usize; 5] = [24_000, 16_000, 20_500, 21_000, 3_000];
+/// the reasons of the changes, the ages of the descriptions,
+/// the button `Share`.
+pub const LIMITS: [usize; 6] = [24_000, 16_000, 20_500, 21_000, 3_000, 16_000];
 
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";
 
-const FILES: [(&str, &str, &str); 10] = [
+const FILES: [(&str, &str, &str); 11] = [
     ("/edit.css", CSS, include_str!("../files/served/edit.css")),
     ("/edit.js", JS, include_str!("../files/served/edit.js")),
     ("/read.css", CSS, include_str!("../files/served/read.css")),
@@ -38,6 +46,15 @@ const FILES: [(&str, &str, &str); 10] = [
     ),
     ("/age.css", CSS, include_str!("../files/served/age.css")),
     ("/age.js", JS, include_str!("../files/served/age.js")),
+    (
+        "/share.js",
+        JS,
+        concat!(
+            include_str!("../files/served/share.js"),
+            include_str!("../files/js/lock.js"),
+            include_str!("../files/js/sendshare.js")
+        ),
+    ),
 ];
 
 /// One file that only the local server sends.
@@ -99,11 +116,12 @@ mod tests {
     #[test]
     fn the_served_parts_are_in_no_delivery_and_have_their_limits() {
         let files = files("0.1.0");
-        assert_eq!(files.len(), 2 * LIMITS.len());
+        assert_eq!(files.len(), 2 * LIMITS.len() - 1);
         for (pair, limit) in files.chunks(2).zip(LIMITS) {
             let bytes: usize = pair.iter().map(|file| file.text.len()).sum();
-            println!("{} and {}: {bytes} bytes", pair[0].path, pair[1].path);
-            assert!(bytes <= limit, "{} has {bytes} bytes", pair[1].path);
+            let names: Vec<&str> = pair.iter().map(|file| file.path).collect();
+            println!("{names:?}: {bytes} bytes");
+            assert!(bytes <= limit, "{names:?} has {bytes} bytes");
         }
         let pages = [
             local_page("0.1.0", "{}", Some("https://share.example"), None),
@@ -142,14 +160,16 @@ mod tests {
         );
         assert!(page.contains("<link rel=\"stylesheet\" href=\"/edit.css\"><link rel=\"stylesheet\" href=\"/read.css\"><link rel=\"stylesheet\" href=\"/differs.css\"><link rel=\"stylesheet\" href=\"/why.css\"><link rel=\"stylesheet\" href=\"/age.css\">"));
         assert!(page.contains(
-            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script src=\"/differs.js\"></script>\n<script src=\"/why.js\"></script>\n<script src=\"/age.js\"></script>\n<script>"
+            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script src=\"/differs.js\"></script>\n<script src=\"/why.js\"></script>\n<script src=\"/age.js\"></script>\n<script src=\"/share.js\"></script>\n<script>"
         ));
         assert!(policy.contains("script-src 'self' 'sha256-"));
         assert!(policy.contains("style-src 'self' 'sha256-"));
         assert!(policy.contains("connect-src 'self';"));
         assert!(policy.starts_with("default-src 'none'; img-src data:;"));
         assert!(page.contains("<link rel=\"icon\" href=\"data:,\">"));
+        // The button `Share` comes from the server; a page in a file has it.
         let local = local_page("0.1.0", "{}", Some("https://share.example"), None);
+        assert!(!page.contains("function startShare(") && local.contains("function startShare("));
         assert!(
             !local.contains("/edit.js") && !local.contains("/read.js") && !local.contains("'self'")
         );

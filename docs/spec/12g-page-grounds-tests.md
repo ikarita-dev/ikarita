@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:54:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:05:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -179,8 +179,8 @@ page of `open --out` has neither: it sends nothing.
   without its style and its script (D338). The accepted prototype was
   293 KB with its code.
 - The style and the script together, without the data, must be at most
-  216 KB (216000 bytes; D941; before it D262, D286, D336, D748, D880, D893,
-  D906, D937), with no minification. The bytes are
+  224 KB (224000 bytes; D997; before it D262, D286, D336, D748, D880, D893,
+  D906, D937, D941), with no minification. The bytes are
   the ones of the delivery, which has no comment lines (D785). The script has no outside
   library (D91). The limit applies to each of the three deliveries of the
   view, and the largest counts (D336): the local page of `open` (mode
@@ -188,7 +188,9 @@ page of `open --out` has neither: it sends nothing.
   share service (mode `shared`). Each delivery holds only the script files
   that it can run (D335), so the three have different sizes. A local page
   counts its inline blocks (the script of the ground, the style and the
-  script); the view of the service counts its files `ground.js`,
+  script). The page of the local server is a local page without the button
+  `Share`, which the server sends in its own file (D997). The view of the
+  service counts its files `ground.js`,
   `view.css` and `view.js`.
 - Style rules with the same body are one rule, where the joined rule
   stays clear (D337).

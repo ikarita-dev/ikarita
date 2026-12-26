@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:06:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:40:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,21 +14,18 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.35` (2026-12-26, run 51886298637), tag
-  `v0.1.0-alpha.35` on `df56933d`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.37` (2026-12-26, run 51903586168), tag
+  `v0.1.0-alpha.37` on `20b38bcf`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943).
-- **Prepared, not published:** `0.1.0-alpha.36` on `release/0.1.0-alpha.36`:
-  the addresses to check for Rails (I9), and one closed row for the approximate addresses
-  of each framework (D956).
-- **Prepared after it, not published:** `0.1.0-alpha.37` on `release/0.1.0-alpha.37`:
-  the card of a table with its columns, a query to copy (I14) and the tables that point to
-  it (I17), for Rust with SQL; and a map of a commit that does not copy the pictures and
-  other media of the repository (I16).
-- **Prepared after it, not published:** `0.1.0-alpha.38` on `release/0.1.0-alpha.38`: the page opens before
-  the ages of the descriptions are ready (I18), and the folder of the helpers of a
-  Next.js app is open when it hides a way (I19, I20). A file that ikarita
-  cannot read removes no description (I25).
+- **Prepared, not published:** `0.1.0-alpha.38` on `release/0.1.0-alpha.38`: the open
+  folder of the helpers in a Next.js app (I20, the owner accepted its form on 2026-12-26), a
+  broken file never removes a description (I25), and the first `open` does not wait for the
+  dates of the descriptions (I18).
+- **Prepared after it, not published:** `0.1.0-alpha.39` on `release/0.1.0-alpha.39`: follow one address for
+  Next.js (I21).
+- **In work:** a manifest that
+  ikarita cannot read never stops the map, on `fix/one-manifest-stops-the-map`.
 - **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
   (I14, I17).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
@@ -38,12 +35,10 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.36`
-  (with `feat/rails-addresses`), `release/0.1.0-alpha.37` (with `feat/table-columns`,
-  `feat/table-relations` and `fix/export-only-what-is-read`), `release/0.1.0-alpha.38`
-  (with `fix/description-dates`, `feat/work-in-folder`, `fix/words-and-lines-outside` and
-  `fix/keep-descriptions`), and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.35`, for example
+- **Branches with work on them:** `release/0.1.0-alpha.38` (with `feat/work-in-folder`,
+  `fix/words-and-lines-outside`, `fix/keep-descriptions` and `fix/description-dates`),
+  `feat/next-follow`, `fix/one-manifest-stops-the-map`, and the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.37`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -54,12 +49,18 @@ and the newest entries of the [log](/log.md).
   Keep these branches.
 - **CI:** the speed tests have their own test binary and run alone
   (D495); they compare work on one machine and have no limit in seconds but
-  a guard against a hang (D800, D801). The browser setup has a
-  flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
-  is on `fix/browser-service-ports`.
+  a guard against a hang (D800, D801). The flaky start of
+  `wrangler dev` in the browser setup (see the log of 2026-12-21) is repaired on
+  `fix/service-ports-of-the-tests` (I28), in a shorter form than on
+  `fix/browser-service-ports`.
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.39`** (prepared, not published): follow one address for
+  Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D1000), with the
+  actions, the sign-in library and the gaps. Snapshot 20, map data format 10. Tables in SQL
+  text, Supabase, tRPC and the packages of the repository come later. The owner has not
+  confirmed the decisions of the lead.
 - **`0.1.0-alpha.38`** (prepared, not published): the page of `ikarita open` in a
   terminal shows before the ages of the descriptions are ready (I18, D974,
   [13b](/spec/13b-description-age.md)). `Share` waits for all of them.
@@ -68,7 +69,7 @@ and the newest entries of the [log](/log.md).
   picture (D975, D976) and two of the marks (D987, D988). A file that ikarita cannot read removes no description (I25, D985,
   [29a](/spec/29a-description-file.md)). The owner accepted the form of D977 and has not confirmed the other
   decisions. Map data format 10, snapshot 19.
-- **`0.1.0-alpha.37`** (prepared, not published): the card of a table says first what the
+- **`0.1.0-alpha.37`** (run 51903586168): the card of a table says first what the
   table is for (D972), and has its columns with the button `Copy query` (D969) and the
   tables that a foreign key joins with it (D973,
   [36b](/spec/36b-address-before-after.md)). The columns and the foreign keys are for Rust
@@ -76,7 +77,7 @@ and the newest entries of the [log](/log.md).
   [13a](/spec/13a-compared-point.md)). ikarita never connects to a database. Map data format 10, snapshot 19. No
   new crate. The owner asked for the columns and has not confirmed the decisions of the
   lead.
-- **`0.1.0-alpha.36`** (prepared, not published): the addresses to check for Rails
+- **`0.1.0-alpha.36`** (run 51898786515): the addresses to check for Rails
   ([33h](/spec/33h-request-map-rails-addresses.md), D950 to D955, D957, D958), and one
   closed row for the approximate addresses, for each framework (D956). It repairs the
   routes in `with_options` (D953), the files `test_<x>.rb` in `app/` (D954) and a stop with
