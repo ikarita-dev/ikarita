@@ -1,7 +1,7 @@
 //! The two calls of `go` for one Go module (05a, "The calls of go"), and
 //! the fields of their output that the reader uses.
 
-use ikarita_model::{CommandRunner, Folder, Program, ReaderError};
+use ikarita_model::{CommandRunner, Folder, Program, ReaderError, RunError};
 use serde_json::Value;
 
 /// The arguments of the call for the Go module.
@@ -35,32 +35,50 @@ pub(crate) struct ListedPackage {
     pub x_test_go_files: Vec<String>,
 }
 
+/// Why `go` gave nothing for a Go module.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) enum NoAnswer {
+    /// There is no `go` on the `PATH`.
+    Missing,
+    /// `go` refuses the `go.mod`: its standard error.
+    Refused(String),
+    /// The call failed for another reason.
+    Failed(ReaderError),
+}
+
+impl From<RunError> for NoAnswer {
+    fn from(error: RunError) -> Self {
+        match error {
+            RunError::MissingCommand { .. } => NoAnswer::Missing,
+            RunError::CommandFailed {
+                command,
+                folder,
+                message,
+            } => NoAnswer::Failed(ReaderError::CommandFailed {
+                command,
+                folder,
+                message,
+            }),
+            RunError::Internal { message } => NoAnswer::Failed(ReaderError::Internal { message }),
+        }
+    }
+}
+
 /// The module path of the Go module: `Path` of `go list -m -json`.
 ///
 /// # Errors
 ///
-/// `BrokenManifest` (the `go.mod`, line null, the standard error of `go`)
-/// when the call ends with a code that is not 0 or `Path` is missing or
+/// `Refused` when the call ends with a code that is not 0 or `Path` is missing or
 /// empty; the errors of the runner.
-pub(crate) fn module_path(
-    run: &dyn CommandRunner,
-    folder: &Folder,
-    go_mod: &str,
-) -> Result<String, ReaderError> {
-    let output = run
-        .run(Program::Go, MODULE, folder)
-        .map_err(|error| ReaderError::from_run(error, go_mod))?;
+pub(crate) fn module_path(run: &dyn CommandRunner, folder: &Folder) -> Result<String, NoAnswer> {
+    let output = run.run(Program::Go, MODULE, folder)?;
     let path = output
         .success
         .then(|| serde_json::from_slice::<Value>(&output.stdout).ok())
         .flatten()
         .and_then(|value| text(&value, "Path"))
         .filter(|path| !path.is_empty());
-    path.ok_or_else(|| ReaderError::BrokenManifest {
-        path: go_mod.to_owned(),
-        line: None,
-        message: String::from_utf8_lossy(&output.stderr).into_owned(),
-    })
+    path.ok_or_else(|| NoAnswer::Refused(String::from_utf8_lossy(&output.stderr).into_owned()))
 }
 
 /// The packages of the Go module, read one JSON object after the other
@@ -75,15 +93,14 @@ pub(crate) fn module_path(
 pub(crate) fn packages(
     run: &dyn CommandRunner,
     folder: &Folder,
-    go_mod: &str,
-) -> Result<Vec<ListedPackage>, ReaderError> {
-    let output = run
-        .run(Program::Go, PACKAGES, folder)
-        .map_err(|error| ReaderError::from_run(error, go_mod))?;
-    let failed = |message: String| ReaderError::CommandFailed {
-        command: PACKAGES_COMMAND.to_owned(),
-        folder: folder.clone(),
-        message,
+) -> Result<Vec<ListedPackage>, NoAnswer> {
+    let output = run.run(Program::Go, PACKAGES, folder)?;
+    let failed = |message: String| {
+        NoAnswer::Failed(ReaderError::CommandFailed {
+            command: PACKAGES_COMMAND.to_owned(),
+            folder: folder.clone(),
+            message,
+        })
     };
     if !output.success {
         return Err(failed(String::from_utf8_lossy(&output.stderr).into_owned()));
@@ -135,19 +152,40 @@ fn texts(value: &Value, field: &str) -> Vec<String> {
 /// there is no `go`, or it is older than the Go of the `go.mod` or of a
 /// module that it needs (05a, "When go cannot answer"). A `go` before 1.21
 /// does not know a version such as `1.21.0` or a newer word of a `go.mod`.
-pub(crate) fn cannot_answer(error: &ReaderError) -> bool {
-    match error {
-        ReaderError::MissingCommand { .. } => true,
-        ReaderError::BrokenManifest { message, .. }
-        | ReaderError::CommandFailed { message, .. } => {
-            message.contains("requires go >= ")
-                || message.contains("invalid go version '")
-                || ["toolchain", "godebug", "tool", "ignore"]
-                    .iter()
-                    .any(|word| message.contains(&format!("unknown directive: {word}\n")))
-        }
-        _ => false,
+pub(crate) fn cannot_answer(answer: &NoAnswer) -> bool {
+    match answer {
+        NoAnswer::Missing => true,
+        NoAnswer::Refused(message) => says_too_old(message),
+        NoAnswer::Failed(error) => is_too_old(error),
     }
+}
+
+/// `cannot_answer` for a failure of `go list`.
+pub(crate) fn is_too_old(error: &ReaderError) -> bool {
+    matches!(error, ReaderError::CommandFailed { message, .. } if says_too_old(message))
+}
+
+fn says_too_old(message: &str) -> bool {
+    message.contains("requires go >= ")
+        || message.contains("invalid go version '")
+        || ["toolchain", "godebug", "tool", "ignore"]
+            .iter()
+            .any(|word| message.contains(&format!("unknown directive: {word}\n")))
+}
+
+/// The line and the reason in the message of `go` about a `go.mod`:
+/// `go.mod:5: unknown directive: requirez`, or its first line.
+pub(crate) fn fault(message: &str) -> Option<(Option<u32>, String)> {
+    let with_line = message.lines().find_map(|line| {
+        let (number, reason) = line.trim().split_once("go.mod:")?.1.split_once(": ")?;
+        let number = number.split(':').next()?.parse().ok()?;
+        Some((Some(number), reason.to_owned()))
+    });
+    with_line.or_else(|| {
+        let first = message.lines().next()?.trim();
+        let first = first.strip_prefix("go: ").unwrap_or(first);
+        (!first.is_empty()).then(|| (None, first.to_owned()))
+    })
 }
 
 #[cfg(test)]

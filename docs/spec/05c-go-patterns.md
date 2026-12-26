@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: entry-point patterns and what it did 
 description: "The entry-point patterns of the Go reader of ikarita (the routes of five libraries, cobra), the entries of what the Go reader did not look for, and the example repositories that the Go reader needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T08:00:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:23:16+09:00" }
 ---
 
 This file is the third of three files on the Go reader. It specifies the
@@ -173,6 +173,7 @@ give them. The order is that of the model: by text, then by place.
 | a function that a request reaches | `SQL with a table name that is not a fixed text` | the call |
 | a function that a request reaches | `Go templates whose name is not a fixed text` | the call |
 | a Go package imports cobra | `cobra command trees across Go packages` | null |
+| each `go.mod` that cannot be read (05a) | `go.mod files that cannot be read` | the file, with the line that the reader found, else null |
 | each case | `files with a syntax error` | the file, line null |
 | each file that a limit refuses (05a) | `files too large or too deeply nested to read` | the file, line null |
 | each folder of a Go module with a non-test Go file of the list and no Go package | `Go code that build constraints exclude for linux/amd64` | its first such file in byte order, line null |

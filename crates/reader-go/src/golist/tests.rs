@@ -1,6 +1,6 @@
 use ikarita_model::{Folder, Program, ReaderError, RunError};
 
-use super::{ListedPackage, module_path, packages};
+use super::{ListedPackage, NoAnswer, fault, module_path, packages};
 use crate::support::{FakeRunner, failure, success};
 
 fn folder(text: &str) -> Folder {
@@ -14,7 +14,7 @@ fn the_module_path_is_the_field_path() {
         "-m",
         success("{\n\t\"Path\": \"example.com/sync\",\n\t\"Dir\": \"/abs\"\n}\n"),
     );
-    let path = module_path(&runner, &folder("tools/sync"), "tools/sync/go.mod");
+    let path = module_path(&runner, &folder("tools/sync"));
     assert_eq!(path, Ok("example.com/sync".to_owned()));
     let calls = runner.calls.lock().expect("calls").clone();
     assert_eq!(
@@ -28,27 +28,21 @@ fn the_module_path_is_the_field_path() {
 }
 
 #[test]
-fn a_refused_go_mod_or_a_missing_path_is_a_broken_manifest() {
-    let broken = |message: &str| {
-        Err(ReaderError::BrokenManifest {
-            path: "go.mod".to_owned(),
-            line: None,
-            message: message.to_owned(),
-        })
-    };
+fn a_refused_go_mod_or_a_missing_path_is_a_refusal() {
+    let broken = |message: &str| Err(NoAnswer::Refused(message.to_owned()));
     let runner = FakeRunner::default().answer(".", "-m", failure("go: errors parsing go.mod:\n"));
     assert_eq!(
-        module_path(&runner, &Folder::root(), "go.mod"),
+        module_path(&runner, &Folder::root()),
         broken("go: errors parsing go.mod:\n")
     );
     for stdout in ["{}", "{\"Path\": \"\"}", "{\"Path\": 3}", "not json"] {
         let runner = FakeRunner::default().answer(".", "-m", success(stdout));
-        assert_eq!(module_path(&runner, &Folder::root(), "go.mod"), broken(""));
+        assert_eq!(module_path(&runner, &Folder::root()), broken(""));
     }
 }
 
 #[test]
-fn a_missing_go_names_the_go_mod_that_needs_it() {
+fn a_missing_go_is_no_answer() {
     let runner = FakeRunner::default().answer(
         "tools/sync",
         "-m",
@@ -57,11 +51,8 @@ fn a_missing_go_names_the_go_mod_that_needs_it() {
         }),
     );
     assert_eq!(
-        module_path(&runner, &folder("tools/sync"), "tools/sync/go.mod"),
-        Err(ReaderError::MissingCommand {
-            command: Program::Go,
-            needed_for: "tools/sync/go.mod".to_owned(),
-        })
+        module_path(&runner, &folder("tools/sync")),
+        Err(NoAnswer::Missing)
     );
 }
 
@@ -69,7 +60,7 @@ fn a_missing_go_names_the_go_mod_that_needs_it() {
 fn the_packages_are_a_stream_of_objects_with_seven_fields() {
     let stdout = "{\n\"ImportPath\": \"example.com/a\",\n\"Name\": \"a\",\n\"GoFiles\": [\"a.go\"],\n\"CgoFiles\": [\"c.go\"],\n\"IgnoredGoFiles\": [\"x_darwin.go\"],\n\"TestGoFiles\": [\"a_test.go\"],\n\"XTestGoFiles\": [\"x_test.go\"]\n}\n{\"ImportPath\": \"example.com/a/b\"}\n";
     let runner = FakeRunner::default().answer(".", "list", success(stdout));
-    let listed = packages(&runner, &Folder::root(), "go.mod").expect("packages");
+    let listed = packages(&runner, &Folder::root()).expect("packages");
     let calls = runner.calls.lock().expect("calls").clone();
     assert_eq!(
         calls[0].1,
@@ -101,26 +92,22 @@ fn the_packages_are_a_stream_of_objects_with_seven_fields() {
         ]
     );
     let runner = FakeRunner::default().answer(".", "list", success(""));
-    assert_eq!(packages(&runner, &Folder::root(), "go.mod"), Ok(Vec::new()));
+    assert_eq!(packages(&runner, &Folder::root()), Ok(Vec::new()));
 }
 
 #[test]
 fn a_failed_call_or_bad_json_is_a_failed_command() {
-    let failed = |result: Result<Vec<ListedPackage>, ReaderError>| match result {
-        Err(ReaderError::CommandFailed {
+    let failed = |result: Result<Vec<ListedPackage>, NoAnswer>| match result {
+        Err(NoAnswer::Failed(ReaderError::CommandFailed {
             command,
             folder,
             message,
-        }) => (command, folder.to_string(), message),
+        })) => (command, folder.to_string(), message),
         other => panic!("not CommandFailed: {other:?}"),
     };
     let runner = FakeRunner::default().answer("tools/sync", "list", failure("go: boom\n"));
     assert_eq!(
-        failed(packages(
-            &runner,
-            &folder("tools/sync"),
-            "tools/sync/go.mod"
-        )),
+        failed(packages(&runner, &folder("tools/sync"))),
         (
             "go list".to_owned(),
             "tools/sync".to_owned(),
@@ -129,7 +116,25 @@ fn a_failed_call_or_bad_json_is_a_failed_command() {
     );
     for stdout in ["{\"ImportPath\": \"a\"} {", "[1]"] {
         let runner = FakeRunner::default().answer(".", "list", success(stdout));
-        let (command, _, _) = failed(packages(&runner, &Folder::root(), "go.mod"));
+        let (command, _, _) = failed(packages(&runner, &Folder::root()));
         assert_eq!(command, "go list");
     }
+}
+
+#[test]
+fn the_message_of_go_gives_the_line_and_the_reason() {
+    let of = |text: &str| fault(text);
+    assert_eq!(
+        of("go: errors parsing go.mod:\ngo.mod:5: unknown directive: requirez\n"),
+        Some((Some(5), "unknown directive: requirez".to_owned()))
+    );
+    assert_eq!(
+        of("go: errors parsing go.mod:\ntools/go.mod:4:2: invalid module version\n"),
+        Some((Some(4), "invalid module version".to_owned()))
+    );
+    assert_eq!(
+        of("go: no module line\n"),
+        Some((None, "no module line".to_owned()))
+    );
+    assert_eq!(of("\n"), None);
 }

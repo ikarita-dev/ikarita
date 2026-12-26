@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 29 parts inside, 8 related parts outside and 85 relations.
+This part has 30 parts inside, 8 related parts outside and 85 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -75,6 +75,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::route`](ikarita-model/route.md) · The match of a path with a route (22c, "The match of a path"): segment by segment, with the dynamic and the catch-all segments of the frameworks, and an open path whose end is not known. · uses 0, used by 0
 - [module `ikarita-model::sql`](ikarita-model/sql.md) · The tables of an SQL text (33d, "The tables"): the names that a statement reads and writes, and the tables that `CREATE TABLE` makes. · uses 1, used by 3
 - [module `ikarita-model::stack`](ikarita-model/stack.md) · The thread with a large stack on which a reader parses and walks its files (04b, 05a). · uses 1, used by 0
+- [module `ikarita-model::unread`](ikarita-model/unread.md) · A file that says which parts there are, and that a reader could not read (29a, D985, D986). · uses 0, used by 0
 
 ### Row 3
 

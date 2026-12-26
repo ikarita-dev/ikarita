@@ -2,10 +2,10 @@
 //! (29a, D985): the ones of the readers, and each manifest with nothing in
 //! it.
 
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 use std::fs;
 
-use ikarita_model::Tree;
+use ikarita_model::{Tree, Unread};
 
 use crate::run::ReaderFacts;
 
@@ -36,9 +36,8 @@ const SKIPPED: [&str; 4] = ["testdata", "node_modules", "target", "vendor"];
 const MOST_EMPTY: u64 = 64;
 
 /// The files that a reader could not read and the empty manifests, in byte
-/// order.
-pub(crate) fn unread(tree: &Tree, all: &[ReaderFacts]) -> Vec<String> {
-    let of_readers = all.iter().flat_map(|own| &own.facts.unread);
+/// order, each one time.
+pub(crate) fn unread(tree: &Tree, all: &[ReaderFacts]) -> Vec<Unread> {
     let empty = tree.files.iter().filter(|path| {
         is_manifest(path) && {
             let file = tree.root.join(path);
@@ -46,8 +45,13 @@ pub(crate) fn unread(tree: &Tree, all: &[ReaderFacts]) -> Vec<String> {
                 && fs::read(&file).is_ok_and(|bytes| is_empty(&bytes))
         }
     });
-    let files: BTreeSet<&String> = of_readers.chain(empty).collect();
-    files.into_iter().cloned().collect()
+    let mut files: BTreeMap<&str, Unread> = empty
+        .map(|path| (path.as_str(), Unread::because(path, None, "it is empty")))
+        .collect();
+    for file in all.iter().flat_map(|own| &own.facts.unread) {
+        files.entry(&file.path).or_insert_with(|| file.clone());
+    }
+    files.into_values().collect()
 }
 
 fn is_manifest(path: &str) -> bool {

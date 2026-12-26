@@ -11,7 +11,7 @@ use std::time::{Duration, SystemTime};
 
 use ikarita_core::{CoreMap, PartContent, TreeFacts};
 use ikarita_git::{Git, Source};
-use ikarita_model::{FORMAT, Map, NAME};
+use ikarita_model::{FORMAT, Map, NAME, Unread};
 
 use super::map_cache;
 use crate::code_tree::CodeTree;
@@ -29,7 +29,7 @@ pub struct OldMap {
     /// The folders of its parts, for the removed rows of the list (12d).
     pub tree: TreeFacts,
     /// The files that a reader could not read at this commit (29a).
-    pub unread: Vec<String>,
+    pub unread: Vec<Unread>,
 }
 
 impl OldMap {

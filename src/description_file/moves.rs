@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{Map, Part};
+use ikarita_model::{Map, Part, Unread};
 
 use super::{EntryFiles, Homes};
 
@@ -30,7 +30,7 @@ pub enum Moved {
 pub struct Now<'a> {
     pub map: &'a Map,
     /// The files that say which parts there are and that cannot be read.
-    pub unread: &'a [String],
+    pub unread: &'a [Unread],
     /// The files of the tree.
     pub files: &'a [String],
 }

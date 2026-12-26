@@ -26,13 +26,20 @@ const WORDS: [&str; 10] = [
     "ignore",
 ];
 
-/// The `go.mod`, or `None` when it has no module path or a line that this
-/// reader does not know: then the file can be broken, and the message of
-/// `go` stays.
-pub(crate) fn read(text: &str) -> Option<GoMod> {
+/// The first fault of a `go.mod`: its line and its reason.
+pub(crate) type Fault = (Option<u32>, &'static str);
+
+/// The `go.mod`.
+///
+/// # Errors
+///
+/// Its fault, when it has no module path or a line that this reader does
+/// not know: then the file can be broken.
+pub(crate) fn read(text: &str) -> Result<GoMod, Fault> {
     let mut found = GoMod::default();
     let mut block: Option<&str> = None;
-    for line in text.lines() {
+    for (number, line) in (1..).zip(text.lines()) {
+        let fault = |reason| (Some(number), reason);
         let line = line.split("//").next().unwrap_or_default().trim();
         if line.is_empty() {
             continue;
@@ -46,7 +53,8 @@ pub(crate) fn read(text: &str) -> Option<GoMod> {
             None => {
                 let end = line.find([' ', '\t', '(']).unwrap_or(line.len());
                 let (word, rest) = line.split_at(end);
-                let word = WORDS.into_iter().find(|known| *known == word)?;
+                let word = WORDS.into_iter().find(|known| *known == word);
+                let word = word.ok_or(fault("a line starts with a word that go does not know"))?;
                 let rest = rest.trim();
                 if rest == "(" {
                     block = Some(word);
@@ -57,7 +65,9 @@ pub(crate) fn read(text: &str) -> Option<GoMod> {
         };
         let value = || {
             let value = rest.trim_matches(['"', '`']);
-            (!value.is_empty() && !value.contains([' ', '\t'])).then(|| value.to_owned())
+            (!value.is_empty() && !value.contains([' ', '\t']))
+                .then(|| value.to_owned())
+                .ok_or(fault("the value of the line is not valid"))
         };
         match word {
             "module" => found.path = value()?,
@@ -66,7 +76,13 @@ pub(crate) fn read(text: &str) -> Option<GoMod> {
             _ => {}
         }
     }
-    (block.is_none() && !found.path.is_empty()).then_some(found)
+    if block.is_some() {
+        return Err((None, "a block has no end"));
+    }
+    if found.path.is_empty() {
+        return Err((None, "it has no line module"));
+    }
+    Ok(found)
 }
 
 impl GoMod {

@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/core/src/build.rs:8`](../../../../crates/core/src/build.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:8`](../../../../crates/core/src/build.rs#L8)
 - [module `ikarita-core::addresses`](addresses.md) · approximate · `use` line · [`crates/core/src/build.rs:10`](../../../../crates/core/src/build.rs#L10)
 - [module `ikarita-core::calls`](calls.md) · approximate · `use` line · [`crates/core/src/build.rs:11`](../../../../crates/core/src/build.rs#L11)
 - [module `ikarita-core::check`](check.md) · approximate · `use` line · [`crates/core/src/build.rs:12`](../../../../crates/core/src/build.rs#L12)

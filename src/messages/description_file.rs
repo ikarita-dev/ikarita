@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::NAME;
+use ikarita_model::{NAME, Unread};
 
 use super::Notice;
 use crate::errors::ErrorMessage;
@@ -67,13 +67,13 @@ fn kept_words(kept: usize) -> String {
 /// `descriptions-kept`: a manifest cannot be read, so the entries of no part
 /// stay (D985). None when each file was read, or no entry is of no part.
 #[must_use]
-pub fn descriptions_kept(unread: &[String], kept: usize) -> Option<Notice> {
+pub fn descriptions_kept(unread: &[Unread], kept: usize) -> Option<Notice> {
     let first = unread.first().filter(|_| kept > 0)?;
     Some(Notice {
         code: "descriptions-kept",
         message: format!(
             "cannot read {}, so {NAME} keeps {} not on the map now. Repair the file, and the text shows again.",
-            files(first, unread.len()),
+            files(&first.path, unread.len()),
             kept_words(kept)
         ),
     })
@@ -96,9 +96,9 @@ pub fn descriptions_kept_partly(partly: &BTreeSet<&str>, kept: usize) -> Option<
 
 /// `describe-prune-unread`: `--prune` while a reader could not read a file.
 #[must_use]
-pub fn describe_prune_unread(unread: &[String], kept: Vec<String>) -> Option<ErrorMessage> {
+pub fn describe_prune_unread(unread: &[Unread], kept: Vec<String>) -> Option<ErrorMessage> {
     let first = unread.first().filter(|_| !kept.is_empty())?;
-    let files = files(first, unread.len());
+    let files = files(&first.path, unread.len());
     Some(ErrorMessage::new(
         "describe-prune-unread",
         &format!("removed nothing: {NAME} cannot read {files}, so these parts can come back"),

@@ -25,6 +25,12 @@ fn a_broken_go_mod_gives_nothing() {
         "module a b\n",
         "module example.com/a\n)\n",
     ] {
-        assert_eq!(read(text), None, "{text:?}");
+        assert!(read(text).is_err(), "{text:?}");
     }
+}
+
+#[test]
+fn a_fault_has_its_line() {
+    let text = "module example.com/a\n\n<<<<<<< HEAD\n";
+    assert_eq!(read(text).map_err(|(line, _)| line), Err(Some(3)));
 }

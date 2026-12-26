@@ -43,6 +43,7 @@ use ikarita_model::{
 };
 
 use crate::child::GoPackages;
+use crate::modules::Modules;
 use crate::package::{module_part, read_package};
 use crate::request::request_facts;
 use crate::stack::STACK;
@@ -79,9 +80,17 @@ impl Reader for GoReader {
     }
 
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
-        let modules = modules::modules(tree, run)?;
+        let Modules {
+            list: modules,
+            entries: refused,
+            unread,
+        } = modules::modules(tree, run)?;
         if modules.is_empty() {
-            return Ok(Facts::default());
+            return Ok(Facts {
+                not_looked_for: refused,
+                unread,
+                ..Facts::default()
+            });
         }
         let mut not_owned = Vec::new();
         for module in &modules {
@@ -117,6 +126,7 @@ impl Reader for GoReader {
         let (uses, ambiguous) = relations::relations(&packages);
         let folders_served = std::mem::take(&mut folders.served);
         let mut not_looked_for = entries::entries(&tree.files, &modules, &packages);
+        not_looked_for.extend(refused);
         not_looked_for.extend(ambiguous);
         not_looked_for.extend(env_entries);
         not_looked_for.extend(address_entries);
@@ -164,6 +174,7 @@ impl Reader for GoReader {
             tables: request.tables,
             not_followed,
             can_reach: true,
+            unread,
             from_files: modules
                 .iter()
                 .filter_map(|module| module.from_files.clone())

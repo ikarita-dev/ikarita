@@ -28,13 +28,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls through a trait
 - content folders that the code names by a path that is not a fixed text
   - [`crates/core/src/source.rs:83`](../../crates/core/src/source.rs#L83)
-  - [`crates/core/src/unread.rs:46`](../../crates/core/src/unread.rs#L46)
+  - [`crates/core/src/unread.rs:45`](../../crates/core/src/unread.rs#L45)
   - [`crates/exec/src/call.rs:162`](../../crates/exec/src/call.rs#L162)
   - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
   - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
   - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)
-  - [`crates/reader-go/src/lib.rs:110`](../../crates/reader-go/src/lib.rs#L110)
-  - [`crates/reader-go/src/modules.rs:73`](../../crates/reader-go/src/modules.rs#L73)
+  - [`crates/reader-go/src/lib.rs:119`](../../crates/reader-go/src/lib.rs#L119)
+  - [`crates/reader-go/src/modules.rs:89`](../../crates/reader-go/src/modules.rs#L89)
   - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
   - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
@@ -100,7 +100,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 870 parts have no description.
+0 of 871 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use ikarita_core::{FileHash, PartContent, TreeFacts};
-use ikarita_model::{FORMAT, Map, StableName};
+use ikarita_model::{FORMAT, Map, StableName, Unread};
 use serde::{Deserialize, Serialize};
 
 use super::looks::{is_full_commit, tool_folder};
@@ -17,7 +17,7 @@ use super::old_map::OldMap;
 /// The version of the form of a cache file: 2 since the folders of the
 /// parts (12d), 3 since the blob of the files that no reader reads (D971),
 /// 4 since the files that a reader could not read (D985).
-const CACHE: u32 = 4;
+const CACHE: u32 = 5;
 
 /// At most this many maps of commits, in all version folders.
 const MOST: usize = 50;
@@ -31,7 +31,7 @@ struct CacheFile {
     map: Map,
     content: Vec<ContentJson>,
     folders: BTreeMap<StableName, String>,
-    unread: Vec<String>,
+    unread: Vec<Unread>,
 }
 
 #[derive(Serialize, Deserialize)]

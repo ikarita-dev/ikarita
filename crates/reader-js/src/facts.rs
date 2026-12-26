@@ -214,7 +214,7 @@ pub(crate) fn facts(
         .filter(|package| !package.readable)
         .map(|package| &package.path)
         .chain(broken)
-        .cloned()
+        .map(|path| ikarita_model::Unread::file(path))
         .collect();
     let mut facts = Facts {
         unread,

@@ -18,7 +18,7 @@ The description file:
 
 > Reads the module path, the Go version and the ignored folders of a go.mod when the go command cannot answer. It gives nothing for a file that can be broken, so the error of go stays.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 3382b22.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 3382b22. The code changed after this text.
 
 The doc comment:
 
@@ -36,7 +36,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-go::from_files`](from_files.md) · approximate · `use` line · [`crates/reader-go/src/from_files.rs:13`](../../../../crates/reader-go/src/from_files.rs#L13)
-- [module `ikarita-reader-go::modules`](modules.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:12`](../../../../crates/reader-go/src/modules.rs#L12)
+- [module `ikarita-reader-go::modules`](modules.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:14`](../../../../crates/reader-go/src/modules.rs#L14)
 
 Indirect: 11 more parts, through the parts above.
 

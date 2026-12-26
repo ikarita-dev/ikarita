@@ -31,6 +31,7 @@ mod stable_name;
 mod stack;
 mod table_use;
 pub mod tokens;
+mod unread;
 mod values;
 
 pub use address::{
@@ -79,6 +80,7 @@ pub use table_use::{
     FunctionLines, ModelTable, OpenQuery, TableAccess, TableColumn, TableColumns, TableFact,
     TableMade, TableRelations, TableWords,
 };
+pub use unread::Unread;
 pub use values::{
     Ecosystem, FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
     SharedNameType, Station, StoreKind,

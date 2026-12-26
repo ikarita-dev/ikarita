@@ -313,7 +313,7 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         .unreadable
         .iter()
         .chain(&jobs.unread)
-        .cloned()
+        .map(|path| ikarita_model::Unread::file(path))
         .collect();
     let mut facts = Facts {
         unread,

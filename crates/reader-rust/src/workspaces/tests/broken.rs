@@ -21,7 +21,8 @@ fn made(files: &[(&str, &str)]) -> Made {
         let place = entry.place.expect("a place");
         (entry.text, place.path, place.line)
     });
-    (names, entries.collect(), found.unread)
+    let unread = found.unread.into_iter().map(|file| file.path).collect();
+    (names, entries.collect(), unread)
 }
 
 fn entry(text: &str, path: &str, line: Option<u32>) -> Entry {

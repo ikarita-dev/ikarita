@@ -5,11 +5,17 @@
 
 use std::collections::HashSet;
 
-use ikarita_model::{CommandRunner, Folder, FromFiles, Program, ReaderError, StableName, Tree};
+use ikarita_model::{
+    CommandRunner, Folder, FromFiles, NotLookedFor, Place, Program, ReaderError, StableName, Tree,
+    Unread,
+};
 
-use crate::golist::{self, ListedPackage};
+use crate::golist::{self, ListedPackage, NoAnswer};
+use crate::gomod::Fault;
 use crate::paths::{candidates, folder_of, is_skipped_folder, join};
 use crate::{from_files, gomod};
+
+pub(crate) const UNREADABLE: &str = "go.mod files that cannot be read";
 
 /// One Go module, with the packages of the output of `go` that the
 /// reader keeps.
@@ -48,49 +54,65 @@ pub(crate) struct Package {
     pub refused: bool,
 }
 
+/// The Go modules of the tree, and the `go.mod` files that cannot be read.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub(crate) struct Modules {
+    pub list: Vec<Module>,
+    pub entries: Vec<NotLookedFor>,
+    pub unread: Vec<Unread>,
+}
+
 /// Each Go module of the tree, with its packages. No candidate gives no
-/// module, and runs no `go`.
+/// module, and runs no `go`. A `go.mod` that `go` refuses gives an entry
+/// and no module (05a).
 ///
 /// # Errors
 ///
-/// The errors of the calls of `go`, for the first Go module that gives
-/// one, except when `go` is missing or too old and the `go.mod` can be
-/// read: then the packages come from the files (05a).
-pub(crate) fn modules(tree: &Tree, run: &dyn CommandRunner) -> Result<Vec<Module>, ReaderError> {
+/// The error of a call of `go` that has another reason than the `go.mod`,
+/// for the first Go module that gives one. When `go` is missing or too old,
+/// the packages come from the files (05a).
+pub(crate) fn modules(tree: &Tree, run: &dyn CommandRunner) -> Result<Modules, ReaderError> {
     let listed: HashSet<&str> = tree.files.iter().map(String::as_str).collect();
-    let mut modules = Vec::new();
+    let mut modules = Modules::default();
     let found = candidates(&tree.files);
     let folders: Vec<&str> = found.iter().map(|go_mod| folder_of(go_mod)).collect();
     for go_mod in found {
         let folder = Folder::new(folder_of(go_mod)).map_err(|error| ReaderError::Internal {
             message: format!("the folder of {go_mod} is not valid: {error}"),
         })?;
-        let answer = golist::module_path(run, &folder, go_mod)
-            .and_then(|path| Ok((path, golist::packages(run, &folder, go_mod)?)));
+        let answer = golist::module_path(run, &folder)
+            .and_then(|path| Ok((path, golist::packages(run, &folder)?)));
         let (path, listed_packages, from_files) = match answer {
             Ok((path, packages)) => (path, packages, None),
-            Err(error) if golist::cannot_answer(&error) => {
-                let text = std::fs::read_to_string(tree.root.join(go_mod)).unwrap_or_default();
-                let Some(module) = gomod::read(&text) else {
-                    return Err(error);
+            Err(NoAnswer::Failed(error)) if !golist::is_too_old(&error) => return Err(error),
+            Err(answer) => {
+                let bytes = std::fs::read(tree.root.join(go_mod)).unwrap_or_default();
+                let read = match String::from_utf8(bytes) {
+                    Ok(text) => gomod::read(&text),
+                    Err(_) => Err((None, "it is not UTF-8 text")),
+                };
+                let module = match read {
+                    Ok(module) if golist::cannot_answer(&answer) => module,
+                    read => {
+                        modules.refused(go_mod, read.err(), &answer);
+                        continue;
+                    }
                 };
                 let packages = from_files::packages(tree, folder.as_str(), &module, &folders);
-                let missing = matches!(error, ReaderError::MissingCommand { .. });
                 let from_files = FromFiles {
                     manifest: go_mod.to_owned(),
                     command: Program::Go,
-                    missing,
+                    missing: answer == NoAnswer::Missing,
                     version: module.version,
                 };
                 (module.path, packages, Some(from_files))
             }
-            Err(error) => return Err(error),
         };
         let packages = listed_packages
             .into_iter()
             .filter_map(|package| keep(package, &folder, &path, &listed))
             .collect();
-        modules.push(Module {
+        modules.list.push(Module {
             go_mod: go_mod.to_owned(),
             name: StableName::of_go_module(&folder),
             folder,
@@ -100,6 +122,31 @@ pub(crate) fn modules(tree: &Tree, run: &dyn CommandRunner) -> Result<Vec<Module
         });
     }
     Ok(modules)
+}
+
+impl Modules {
+    /// A `go.mod` that gives no module. The map gets only the line that
+    /// this reader finds itself, so that it is the same with each `go`; the
+    /// message to the person has the words of `go`.
+    fn refused(&mut self, go_mod: &str, fault: Option<Fault>, answer: &NoAnswer) {
+        let line = fault.and_then(|(line, _)| line);
+        self.entries.push(NotLookedFor {
+            text: UNREADABLE.to_owned(),
+            place: Some(Place {
+                path: go_mod.to_owned(),
+                line,
+            }),
+        });
+        let words = match answer {
+            NoAnswer::Refused(message) => golist::fault(message),
+            _ => None,
+        };
+        self.unread.push(match (words, fault) {
+            (Some((own, reason)), _) => Unread::because(go_mod, own.or(line), &reason),
+            (None, Some((line, reason))) => Unread::because(go_mod, line, reason),
+            (None, None) => Unread::file(go_mod),
+        });
+    }
 }
 
 /// A package of the output, or `None` when its `ImportPath` does not

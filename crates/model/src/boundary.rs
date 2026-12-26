@@ -161,7 +161,7 @@ pub struct Facts {
     pub from_files: Vec<FromFiles>,
     /// The files that say which parts there are, and that the reader could
     /// not read: parts can be missing (29a, D985); never in the map data.
-    pub unread: Vec<String>,
+    pub unread: Vec<crate::Unread>,
 }
 
 /// A manifest whose parts come from the files alone: the command is

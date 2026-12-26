@@ -41,7 +41,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-go::modules`](modules.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:12`](../../../../crates/reader-go/src/modules.rs#L12)
+- [module `ikarita-reader-go::modules`](modules.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/modules.rs:16`](../../../../crates/reader-go/src/modules.rs#L16)
 
 Indirect: 11 more parts, through the parts above.
 

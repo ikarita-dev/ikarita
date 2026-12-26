@@ -1,9 +1,9 @@
 use std::path::PathBuf;
 
-use ikarita_model::{Folder, Tree};
+use ikarita_model::{Folder, NotLookedFor, Place, Tree, Unread};
 
-use super::modules;
-use crate::support::{FakeRunner, success};
+use super::{Modules, UNREADABLE, modules};
+use crate::support::{FakeRunner, failure, success};
 
 fn tree(files: &[&str]) -> Tree {
     Tree {
@@ -20,8 +20,40 @@ fn texts(items: &[&str]) -> Vec<String> {
 fn no_candidate_runs_no_go() {
     let runner = FakeRunner::default();
     let found = modules(&tree(&["vendor/go.mod", "_x/go.mod", "main.go"]), &runner);
-    assert_eq!(found, Ok(Vec::new()));
+    assert_eq!(found, Ok(Modules::default()));
     assert!(runner.calls.lock().expect("calls").is_empty());
+}
+
+#[test]
+fn a_refused_go_mod_takes_only_its_own_module() {
+    let runner = FakeRunner::default()
+        .answer(
+            "a",
+            "-m",
+            failure("go: errors parsing go.mod:\ngo.mod:5: unknown directive: requirez\n"),
+        )
+        .answer("b", "-m", success(r#"{"Path": "example.com/b"}"#))
+        .answer("b", "list", success(""));
+    let found = modules(&tree(&["a/go.mod", "b/go.mod"]), &runner).expect("modules");
+    let names: Vec<&str> = found.list.iter().map(|own| own.path.as_str()).collect();
+    assert_eq!(names, ["example.com/b"]);
+    assert_eq!(
+        found.unread,
+        [Unread::because(
+            "a/go.mod",
+            Some(5),
+            "unknown directive: requirez"
+        )]
+    );
+    // The line on the map does not come from `go`, which can be missing on
+    // another computer; here this reader has no text of the file.
+    assert_eq!(
+        found.entries,
+        [NotLookedFor {
+            text: UNREADABLE.to_owned(),
+            place: Some(Place::file("a/go.mod")),
+        }]
+    );
 }
 
 #[test]
@@ -53,8 +85,8 @@ fn each_package_gets_its_short_path_its_folder_and_its_files_of_the_list() {
         &runner,
     )
     .expect("modules");
-    assert_eq!(found.len(), 1);
-    let module = &found[0];
+    assert_eq!(found.list.len(), 1);
+    let module = &found.list[0];
     assert_eq!(module.name.as_str(), "go-module:tools/sync");
     assert_eq!(module.path, "example.com/sync");
     assert_eq!(module.packages.len(), 2);

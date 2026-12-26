@@ -139,6 +139,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         OVER_A_LIMIT,
         SECOND_NAME,
         REFUSED,
+        crate::modules::UNREADABLE,
         crate::relations::AMBIGUOUS,
         crate::packages::ENV_DYNAMIC,
         ikarita_model::HOST_NOT_FIXED,

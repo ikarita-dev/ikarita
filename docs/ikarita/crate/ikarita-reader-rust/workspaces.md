@@ -18,7 +18,7 @@ The description file:
 
 > Finds which crates and workspaces the repository has, from its Cargo.toml files alone and with no cargo. A file that cannot be read takes only its own package from the map.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 6165454.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 6165454. The code changed after this text.
 
 The doc comment:
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:24:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:23:16+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -122,8 +122,8 @@ go list -e -find -json=ImportPath,Name,GoFiles,CgoFiles,IgnoredGoFiles,TestGoFil
 
 1. The first call gives one JSON object. The reader uses only `Path`, the
    **module path**. When the call ends with a code that is not 0, or
-   `Path` is missing or empty, the reader fails with `BrokenManifest`
-   (`path`: the `go.mod`, `line`: null).
+   `Path` is missing or empty, `go` refuses the `go.mod` (see "A go.mod
+   that go refuses").
 2. The second call gives a **stream of JSON objects**, one for each
    package, one after the other, not one JSON array. The reader reads them
    one by one until the end of the output. An empty output is a Go module
@@ -187,13 +187,13 @@ older.
 `go` is too old when a call fails and its message has one of these texts:
 `requires go >= `; `invalid go version '` (a `go` before 1.21 and a version
 with three numbers); `unknown directive: ` with a word that a newer Go
-added (`toolchain`, `godebug`, `tool`, `ignore`). Each other failure stops
-the tool as before (next section).
+added (`toolchain`, `godebug`, `tool`, `ignore`). The next two sections
+say what each other failure does.
 
 The reader reads the `go.mod`: the path of `module`, the version of `go`,
 the folders of `ignore`. When the file has a line with an unknown first
-word, a block with no end, or no module path, it can be broken: the reader
-gives the error of `go`. Else it makes the list that `go list` gives:
+word, a block with no end, or no module path, it can be broken: see the
+next section. Else it makes the list that `go list` gives:
 
 - Each folder of the module with a `.go` file of the list is a package. A
   skipped path, a folder of an inner Go module and a folder of `ignore`
@@ -219,34 +219,39 @@ computer would make `ikarita check` fail on the next one. The commands
 `map`, `check`, `open` and `share` print the warning `read-from-files`
 ([The commands: output and messages](/spec/10d-commands-output.md)).
 
-When there is no `go` and the `go.mod` can be broken, the reader fails
-with `MissingCommand { command: "go", neededFor: <the go.mod> }`, and the
-tool writes no partial map (D59). The tool prints the line of
-[The commands: output and messages](/spec/10d-commands-output.md) (code
-`missing-command`), for example:
+## A go.mod that go refuses
 
-```text
-ikarita: the command "go" is needed for tools/sync/go.mod and was not found. Install Go from https://go.dev/dl, then run the command again.
-```
+(D987) One broken `go.mod` never stops the map of the repository. It takes
+only its own module, with its packages: the other modules, and the parts of
+the other languages, stay. The same is true for a `go.mod` that can be
+broken when there is no `go`, or a `go` that is too old.
+
+- **On the map:** the entry `go.mod files that cannot be read` with the
+  file. Its line is the first line that the reader of this file finds wrong,
+  else null. It is never a line of `go`: the map must be the same on a
+  computer with no `go`.
+- **To the person:** the warning `manifest-unread` or `descriptions-kept`
+  ([10d](/spec/10d-commands-output.md)), with the line and the reason of
+  `go` (`go.mod:5: unknown directive: requirez`), else the ones of this
+  reader.
+- **The descriptions** of its parts stay (29a, "A file that ikarita cannot
+  read").
+
+One difference stays possible: `go` can refuse a value that this reader does
+not check (a version of a dependency). A computer with no `go` then gives
+the module, and a computer with `go` gives the entry.
 
 ## When a call of go fails
 
-`message` of `BrokenManifest` or `CommandFailed` is the standard error of
-`go`, as the runner returns it: the runner already removed the absolute
-root of the tree, also in its resolved form (on macOS `go` can write
-`/private/var/…` for `/var/…`), so the reader does not do it again (see
-[The command runner](/spec/03e-command-runner.md)). In `CommandFailed`,
-`command` is `go list` and `folder` is the module folder, relative to the
-root. The tool writes no partial map
-(D59). It prints the line of
-[The commands: output and messages](/spec/10d-commands-output.md) (code
-`broken-manifest` for `go list -m`, `command-failed` for `go list`), with
-the lines of `message` as detail lines, each indented by two spaces:
-
-```text
-ikarita: tools/sync/go.mod: "go list -m" refused it. Repair the file, then run the command again.
-  go: errors parsing go.mod:
-```
+When `go list` fails for another reason than the `go.mod`, the tool stops
+with `CommandFailed` and writes no partial map (D59). `message` is the
+standard error of `go`, as the runner returns it: the runner already removed
+the absolute root of the tree, also in its resolved form (on macOS `go` can
+write `/private/var/…` for `/var/…`), so the reader does not do it again (see
+[The command runner](/spec/03e-command-runner.md)). `command` is `go list`
+and `folder` is the module folder, relative to the root. The tool prints the
+line of [The commands: output and messages](/spec/10d-commands-output.md)
+(code `command-failed`), with the lines of `message` as detail lines.
 
 # Go modules
 

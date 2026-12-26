@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use ikarita_model::{NotLookedFor, Place};
+use ikarita_model::{NotLookedFor, Place, Unread};
 
 use manifests::{Manifests, Refused};
 use package::At;
@@ -101,7 +101,7 @@ pub(crate) struct Found {
     pub workspaces: Vec<Workspace>,
     pub entries: Vec<NotLookedFor>,
     /// The manifests that cannot be read (29a).
-    pub unread: Vec<String>,
+    pub unread: Vec<Unread>,
 }
 
 /// The workspaces of the candidates.
@@ -185,12 +185,12 @@ impl Found {
     }
 
     fn refuse(&mut self, candidate: &str, refused: Refused) {
-        let line = match refused {
+        let (line, reason) = match &refused {
             Refused::Template => return self.entry(TEMPLATE, Place::file(candidate)),
-            Refused::NoText => None,
-            Refused::Broken(line, _) => line,
+            Refused::NoText => (None, "it is not UTF-8 text"),
+            Refused::Broken(line, reason) => (*line, reason.as_str()),
         };
-        self.unread.push(candidate.to_owned());
+        self.unread.push(Unread::because(candidate, line, reason));
         self.entry(
             UNREADABLE,
             Place {

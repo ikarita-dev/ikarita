@@ -1,6 +1,6 @@
 //! The tests of the moves of the entries (29a, "Moves and removals").
 
-use ikarita_model::Map;
+use ikarita_model::{Map, Unread};
 
 use super::super::tests::{entry, map};
 use super::super::{DescriptionFile, EntryFiles, Gone, Head, Homes, Moved, Now, settle};
@@ -154,7 +154,7 @@ fn an_unread_part_keeps_its_text_and_gives_it_to_no_other_part() {
     assert_eq!(moved.len(), 1);
     assert_eq!(names, ["module:shop-api::login"]);
     // A manifest cannot be read, now or at `HEAD`: the text stays.
-    let unread = ["Cargo.toml".to_owned()];
+    let unread = [Unread::file("Cargo.toml")];
     for (now, head) in [(tree(&unread), head(false)), (tree(&[]), head(true))] {
         let (moved, names) = settled(now, head);
         assert_eq!(moved, []);
@@ -177,7 +177,7 @@ fn a_rename_of_git_moves_the_text_also_while_a_manifest_is_unread() {
         renames: vec![("crates/shop-api/src/auth.rs".to_owned(), login.to_owned())],
         unread: false,
     };
-    let unread = ["web/package.json".to_owned()];
+    let unread = [Unread::file("web/package.json")];
     let files = [login.to_owned()];
     let now = Now {
         map: &now,

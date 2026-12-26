@@ -159,7 +159,12 @@ pub(crate) fn facts(
         .filter(|path| !own_files.contains(path) && !request::is_template(run, path))
         .filter_map(|path| Some((path.clone(), left_out(run, path)?)))
         .collect();
-    let unread = run.apps.unreadable.clone();
+    let unread = run
+        .apps
+        .unreadable
+        .iter()
+        .map(|path| ikarita_model::Unread::file(path))
+        .collect();
     let mut facts = Facts {
         unread,
         parts,

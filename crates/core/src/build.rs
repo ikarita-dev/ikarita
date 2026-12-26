@@ -48,7 +48,7 @@ pub struct CoreMap {
     /// The files that say which parts there are and that a reader could not
     /// read, or that are empty (29a, D985), in byte order; never in the map
     /// data.
-    pub unread: Vec<String>,
+    pub unread: Vec<ikarita_model::Unread>,
     /// The Apps whose picture has the columns of 33c; never in the map data.
     pub flows: Vec<Flow>,
     /// The tables of the models of each App (33f); never in the map data.

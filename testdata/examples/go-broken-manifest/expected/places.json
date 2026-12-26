@@ -1,0 +1,38 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 416,
+      "height": 206,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 82,
+        "heightNow": 82
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "go-broken-manifest · 0 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-broken-manifest",
+          "x": 125.6,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M207.8 64C207.8 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [],
+      "lines": []
+    }
+  ],
+  "compared": null
+}
