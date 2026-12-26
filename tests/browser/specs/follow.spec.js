@@ -1,7 +1,7 @@
 // Follow one address (35a): a click on an address shows only its way in
 // the first picture, and the card says it in words.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, encode } = require('../support/page');
 const { ScratchRepo } = require('../support/repo');
 const { serve, stop } = require('../support/serve');

@@ -5,7 +5,7 @@
 // headers and the requests of each page, and Share position.
 
 const fs = require('node:fs');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { shown } = require('../support/page');
 const { IMAGE, SCRIPT } = require('../support/hostile');
 const { olderVersions, VERSION } = require('../support/service');

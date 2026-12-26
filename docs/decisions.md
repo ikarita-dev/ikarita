@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:21:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:08:48+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -866,6 +866,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1013 | 2026-12-26 | **A file that only one of two maps could not read makes no change, and the page says which file it is** (07c, 12a, 14a, 36b; it completes D1012). A commit with a broken `Cargo.toml` showed all parts of the crate as removed, and its repair showed them as new; "Different now" listed its addresses as no longer found. Now these parts, addresses and tables are neither gone nor new, and the change, the impact and the card of the change name the file and its line. A real change in another folder still shows. The way in between, to hide the complete change view, was refused: one broken file would hide all other changes. The snapshot gets no new version. Asked for by the lead on 2026-12-26; the owner has not confirmed it. |
 | D1014 | 2026-12-26 | **The order of the members of a workspace changes nothing in the map** (04a, 33d, I27). For each crate with axum, the reader decided which routers another function uses before it read the crates that come later in `members`. When the crate with a router came before the crate that mounts it, its routes also got an address without the prefix: in the public repository windmill, a reversed list gave 1 372 addresses in place of 1 038, for example `/global/{key}` beside `/api/settings/global/{key}`. In tabby, the routes went to another App. Now all routers are read first, and the crates have the byte order of their folders. Asked for by the lead on 2026-12-26; the owner has not confirmed it. |
 | D1015 | 2026-12-26 | **When no compared address is different, the card of a change names the Apps that the map compared and the ones that it does not compare** (36b, 35c). With a Rust app and a Next.js app, `No address uses another table, service or page` said too much, and a card with no sentence said too little: a person could not know if the map had looked. Asked by the lead on 2026-12-26; the owner has not confirmed it. |
+| D1016 | 2026-12-26 | **A line with no route is never measured, and the view Change shows both ends of a new or removed line** (33c, 08a, 12b; it amends D848). A helper that `+N more` hides has no box, so its lines have an empty path in the snapshot. A mark or a motion on such a line stopped the page, and Change did not open. The page does not draw these lines, and in Change such a helper has its box. Each browser test fails now when a page throws an error. Decided by the worker; the owner has not confirmed it. |
+| D1017 | 2026-12-26 | **The box of a database has the words `description not updated` too** (12c; it amends D53). Its description can be older than its code, but its box had no place for the words. The page stopped with an error there, and the view Change did not open. Decided by the worker; the owner has not confirmed it. |
 
 # Notes
 

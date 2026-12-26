@@ -2,7 +2,7 @@
 // changed file and of a selected one names the routes that use it, and the
 // boxes of the path say how many.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, open } = require('../support/page');
 
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);

@@ -3,7 +3,7 @@
 // and the words of the relations `package`, `consumes` and `runs`; the
 // automatic check passes on each picture with each box selected.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { inPage } = require('../support/checks');
 const { pages, snapshot, canonical, watch, open, goTo, selectBox } = require('../support/page');
 

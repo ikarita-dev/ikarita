@@ -891,11 +891,12 @@ function levelText(part, ending, width, readers) {
     element('div', wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
     element('div', words || facts ? 'summary' : 'summary none',
       words ? withCode(words) : urls ? null : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
-    isCode(part) && [markWord('stale-word'), element('div', 'l4', [
+    markWord('stale-word'),
+    isCode(part) && element('div', 'l4', [
       element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
       urls && element('span', 'inside', [plural(Number(urls), 'URL'), element('span', 'sign', '›')]),
       ending,
-    ])],
+    ]),
   ];
 }
 
@@ -1277,7 +1278,7 @@ function drawLevel(svg, view, entering) {
   const places = placesOf(level, all);
   const lines = svgElement('g', { class: 'lines' });
   places.lines.forEach((place, at) => {
-    if (place.removed && !all) return;
+    if (!place.path || (place.removed && !all)) return;
     lines.appendChild(lineGroup(place, data.lines[at], parts, relations));
   });
   const shown = places.boxes.filter((place) => all || !place.changeOnly);

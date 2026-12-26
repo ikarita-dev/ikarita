@@ -4,7 +4,7 @@
 // audit of M3). Each case opens the page anew, so the page reads the text
 // at its start.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, shown, selectBox } = require('../support/page');
 
 const REMOVED = 'crate:shop-legacy-export';

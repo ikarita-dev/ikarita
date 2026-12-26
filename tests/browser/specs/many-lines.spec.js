@@ -3,7 +3,7 @@
 // rest, at the pointer, with the focus and with a selection. The folder of
 // the crates of example-fleet has 140 lines.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open } = require('../support/page');
 
 const FOLDER = 'open=dir:crates';

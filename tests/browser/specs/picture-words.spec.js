@@ -3,7 +3,7 @@
 // badge never repeats a word of line 1, and the line of facts counts the
 // parts as the head does.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, snapshot } = require('../support/page');
 
 // The open part of each level of a page, '' for the first picture.

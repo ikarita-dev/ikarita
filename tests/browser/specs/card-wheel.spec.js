@@ -4,7 +4,7 @@
 // map takes the wheel only when the pointer is over the map. In the top
 // window and in a frame.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, snapshot, watch, open, selectBox } = require('../support/page');
 const { openFramed, outerScroll } = require('../support/frame');
 

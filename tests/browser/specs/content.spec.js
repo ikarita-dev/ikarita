@@ -3,7 +3,7 @@
 // the pages and the changed files on lines, the folder in `Code`, and the
 // word of a line.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open } = require('../support/page');
 
 const CONTENT = 'content-folder:content';

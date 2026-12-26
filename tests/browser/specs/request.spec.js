@@ -2,7 +2,7 @@
 // quiet boxes and the rows of the list say the same, the lines that show
 // only with their box, and the field of the routes.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, shown } = require('../support/page');
 
 const row = (page, key) => page.locator(`#aside .row[data-key="${key}"]`);

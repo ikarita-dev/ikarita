@@ -162,7 +162,8 @@ fn a_changed_file_beside_the_manifest_keeps_its_box_in_a_long_list() {
     }));
     let hides = |changes: &[PartChange]| {
         let changed = Changed::of(changes);
-        let (hidden, _) = super::super::more::hidden(&flow, &flow.boxes, Some(&changed));
+        let (hidden, _) =
+            super::super::more::hidden(&flow, &flow.boxes, Some(&changed), &BTreeSet::new());
         hidden.contains(&name("go-package:."))
     };
     assert!(hides(&[]));

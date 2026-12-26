@@ -5,7 +5,7 @@
 // change. The space left is the 8 px of the fit and the margin of the
 // picture itself (about 40 px here; the band was 153 px).
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, goTo } = require('../support/page');
 
 // The space in px between the lowest box that shows and the top of the

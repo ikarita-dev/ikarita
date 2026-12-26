@@ -1,7 +1,7 @@
 // The folder map (20a, 20b; D250 to D256): the folder box on the first
 // picture, its picture, its card, its row in the tree and its marks.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, shown, selectBox } = require('../support/page');
 
 const CRATES = 'dir:crates';

@@ -2,7 +2,7 @@
 // 12g, "Other tests of the page"): Escape in each of its steps, the keys
 // of the tree, and the order of Tab.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, shown } = require('../support/page');
 
 test('Escape takes one step at a time: the legend, the large card, the selection, the level', async ({ page }) => {

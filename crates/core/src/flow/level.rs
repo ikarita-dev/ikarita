@@ -109,6 +109,13 @@ impl<'a> Maker<'a> {
                 .and_modify(|line| line.removed = false)
                 .or_default();
         }
+        // A new or removed line shows only when both its ends have a box.
+        let is_new = |pair: &Pair| self.before.is_some() && !old.contains(pair);
+        let ends: BTreeSet<StableName> = lines
+            .iter()
+            .filter(|(pair, line)| line.known && (line.removed || is_new(pair)))
+            .flat_map(|((from, to), _)| [from.clone(), to.clone()])
+            .collect();
         let pages = flow.pages.as_ref().map(|pages| folder_box(&pages.path));
         self.shown(&mut lines, &boxes, &source, pages.as_ref());
         old.extend(
@@ -177,7 +184,7 @@ impl<'a> Maker<'a> {
             }));
             made.push(level_line(from, to, &line));
         }
-        let (hidden, more_helpers) = super::more::hidden(flow, &boxes, changed);
+        let (hidden, more_helpers) = super::more::hidden(flow, &boxes, changed, &ends);
         let mut pages = flow.pages.clone();
         let more = pages
             .as_mut()

@@ -10,6 +10,7 @@
 // - `workshop` and `theatre`: the CakePHP and the Laravel app whose addresses
 //   a person can follow (35a); the ways are compared by hand.
 // - `bikes`: the Rails app of a bike workshop (33f).
+// - `base`: the same app, whose database changes and not its description.
 // - `cycles`: the same workshop in Next.js (33g), with its committed map.
 // - `payments`: this workshop when the payments are new, as on the site.
 // - `nested`: a repository whose only App is in the folder `site/`.
@@ -116,6 +117,15 @@ function requestPages(scratch, out) {
     pages[name] = out(scratch, `${name}.html`);
     ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
   }
+  // The database changes, and its description says the same as before.
+  const base = ScratchRepo.ofExample(scratch, 'base', 'ruby-rails-workshop', 'base');
+  const settings = path.join(base.root, 'config/database.yml');
+  fs.writeFileSync(settings, `# The database of the workshop.\n${fs.readFileSync(settings, 'utf8')}`);
+  const gems = path.join(base.root, 'Gemfile');
+  fs.writeFileSync(gems, fs.readFileSync(gems, 'utf8').replace('~> 1.5', '~> 1.6'));
+  base.commitAll();
+  pages.base = out(scratch, 'base.html');
+  base.run(['open', '--out', pages.base, '--since', 'HEAD~1']);
   // The payments change after the first commit: a file that the folder of
   // another route comes before, and the page that uses it.
   const paid = ScratchRepo.ofExample(scratch, 'paid', 'js-next-workshop', 'paid');

@@ -5,7 +5,7 @@
 // 30 items of `Entry points and pages` (D314); the zoom when the card opens
 // (D326, D331); and the grammar of the line of facts.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { inPage } = require('../support/checks');
 const { pages, snapshot, canonical, watch, open, goTo, selectBox } = require('../support/page');
 const { NEXT_PAGES } = require('../support/addresses');
