@@ -105,16 +105,16 @@ impl ikarita_model::Reader for RustReader {
             facts.sort();
             return Ok(facts);
         }
-        let paths = Paths::new(&tree.root).listing(&set);
-        let (kept, entries) = workspaces(tree, run, &paths, &candidates, &read)?;
-        let (found, skipped) = crates::crates(&kept, &candidates, &paths, &set);
+        let manifests = workspaces(&Paths::new(&tree.root, &set), &candidates, &read);
+        let (found, skipped) = crates::crates(&manifests.workspaces, &set);
         let keys = crates::keys(&found).map_err(internal)?;
         let files = TreeFiles {
             set: &set,
             read: &read,
         };
         let mut facts = Facts {
-            not_looked_for: entries,
+            not_looked_for: manifests.entries,
+            unread: manifests.unread,
             ..Facts::default()
         };
         facts.not_looked_for.extend(split.entries());

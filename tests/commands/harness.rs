@@ -24,6 +24,19 @@ pub const BINARY: &str = env!("CARGO_BIN_EXE_ikarita");
 /// "The builds").
 pub const RELEASE_VARIABLE: &str = "IKARITA_TEST_RELEASE_BUILD";
 
+/// Two Wrangler files that give one stable name to two parts (02d): the map
+/// always stops for them.
+pub const ONE_NAME: [(&str, &str); 2] = [
+    (
+        "x/wrangler.toml",
+        "[[durable_objects.bindings]]\nname = \"C\"\nclass_name = \"Cart\"\n",
+    ),
+    (
+        "y/wrangler.toml",
+        "[[durable_objects.bindings]]\nname = \"C\"\nclass_name = \"Cart\"\nscript_name = \"x\"\n",
+    ),
+];
+
 /// The folder of an example repository.
 pub fn example(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))

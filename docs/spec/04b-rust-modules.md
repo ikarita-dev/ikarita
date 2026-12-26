@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T02:33:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:59:53+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -408,7 +408,7 @@ on its `mod` item. Else no description.
 
 **A crate:** two texts, both given by the reader (D117):
 
-- the **Cargo description**: `packages[].description`, with the place
+- the **Cargo description**: `package.description` ([the first file](/spec/04a-rust-reader.md)), with the place
   `{ path: <Cargo.toml>, line: <line of the key description> }`. When the
   crate has `description.workspace = true` (or `description = { workspace
   = true }`), `place` is the line of the key `description`
@@ -490,6 +490,6 @@ in byte order.
 - [The content of a part](/spec/02b-part-content.md)
 - [The stable names](/spec/02d-stable-names.md)
 - [The reader boundary](/spec/03a-reader-boundary.md)
-- [The Rust reader: files, cargo, crates](/spec/04a-rust-reader.md)
+- [The Rust reader: files, manifests, crates](/spec/04a-rust-reader.md)
 - [The Rust reader: relations](/spec/04c-rust-relations.md)
 - [The change view: the compared point](/spec/13a-compared-point.md)

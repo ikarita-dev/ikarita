@@ -35,14 +35,6 @@ fn both(repo: &TestRepo, env: &[(&str, &OsString)], code: &str, message: &str) {
 
 #[test]
 fn missing_command() {
-    let repo = TestRepo::with_example("rust-one-crate");
-    let path = only_git(&repo);
-    both(
-        &repo,
-        &[("PATH", &path)],
-        "missing-command",
-        "the command \"cargo\" is needed for Cargo.toml and was not found. Install Rust from https://rustup.rs, then run the command again.",
-    );
     let repo = TestRepo::with_example("go-broken-manifest");
     let path = only_git(&repo);
     both(
@@ -51,6 +43,21 @@ fn missing_command() {
         "missing-command",
         "the command \"go\" is needed for go.mod and was not found. Install Go from https://go.dev/dl, then run the command again.",
     );
+}
+
+/// A map of Rust code needs no `cargo`, also not one that answers (04a).
+#[test]
+fn rust_code_needs_no_cargo() {
+    let repo = TestRepo::with_example("rust-one-crate");
+    let bin = only_git(&repo);
+    assert_eq!(repo.run_with(&["map"], &[("PATH", &bin)]).code, Some(0));
+    let pages = repo.map_folder();
+    write_executable(
+        &repo.folder().join("tmp/only-git/cargo"),
+        "#!/bin/sh\nexit 1\n",
+    );
+    assert_eq!(repo.run_with(&["check"], &[("PATH", &bin)]).code, Some(0));
+    assert!(repo.map_folder() == pages);
 }
 
 /// The commands map a repository whose `go.mod` asks for a newer Go, and
@@ -69,11 +76,7 @@ fn a_newer_go_is_a_warning() {
 
 #[test]
 fn broken_manifest() {
-    for name in [
-        "rust-broken-manifest",
-        "go-broken-manifest",
-        "wrangler-broken-file",
-    ] {
+    for name in ["go-broken-manifest", "wrangler-broken-file"] {
         let repo = TestRepo::with_example(name);
         let expected =
             fs::read_to_string(example(name).join("expected/error.txt")).expect("error.txt");
@@ -85,17 +88,17 @@ fn broken_manifest() {
 
 #[test]
 fn command_failed() {
-    let repo = TestRepo::with_example("rust-one-crate");
+    let repo = TestRepo::with_example("go-root-module");
     let bin = only_git(&repo);
     write_executable(
-        &repo.folder().join("tmp/only-git/cargo"),
-        "#!/bin/sh\necho 'this is not JSON'\n",
+        &repo.folder().join("tmp/only-git/go"),
+        "#!/bin/sh\n[ \"$2\" = -m ] && echo '{\"Path\":\"example.com/inventory\"}' || echo 'not JSON'\n",
     );
     both(
         &repo,
         &[("PATH", &bin)],
         "command-failed",
-        "\"cargo metadata\" failed in the root of the repository: its output is not valid JSON. Run the command again; if it fails again, run \"cargo metadata\" in that folder to see why.",
+        "\"go list\" failed in the root of the repository: its output is not valid JSON. Run the command again; if it fails again, run \"go list\" in that folder to see why.",
     );
 }
 
@@ -137,14 +140,9 @@ fn a_gemfile_of_tools_only_is_nothing_to_map() {
 #[test]
 fn same_stable_name() {
     let repo = TestRepo::new();
-    repo.write(
-        "x/wrangler.toml",
-        "[[durable_objects.bindings]]\nname = \"C\"\nclass_name = \"Cart\"\n",
-    );
-    repo.write(
-        "y/wrangler.toml",
-        "[[durable_objects.bindings]]\nname = \"C\"\nclass_name = \"Cart\"\nscript_name = \"x\"\n",
-    );
+    for (path, text) in super::harness::ONE_NAME {
+        repo.write(path, text);
+    }
     repo.commit_all();
     both(
         &repo,

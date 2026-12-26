@@ -136,9 +136,10 @@ fn dependency(
 ) -> crate::workspaces::Dependency {
     crate::workspaces::Dependency {
         name: name.to_owned(),
-        kind: kind.map(str::to_owned),
+        normal: kind.is_none(),
         rename: rename.map(str::to_owned),
-        path: None,
+        folder: None,
+        missing: None,
         req: "*".to_owned(),
         features: vec!["sqlite".to_owned(), "postgres".to_owned()],
     }

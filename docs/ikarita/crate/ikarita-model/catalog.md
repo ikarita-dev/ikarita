@@ -37,7 +37,7 @@ None.
 - [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/services.rs:6`](../../../../crates/reader-php/src/services.rs#L6)
 - [crate `ikarita-reader-python`](../ikarita-reader-python.md) · approximate · 2 relations of parts inside · [`crates/reader-python/src/databases.rs:3`](../../../../crates/reader-python/src/databases.rs#L3)
 - [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/named.rs:4`](../../../../crates/reader-ruby/src/named.rs#L4)
-- [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/crates.rs:230`](../../../../crates/reader-rust/src/crates.rs#L230)
+- [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/crates.rs:197`](../../../../crates/reader-rust/src/crates.rs#L197)
 
 ## Neighbours
 

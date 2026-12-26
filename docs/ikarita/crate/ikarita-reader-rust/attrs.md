@@ -34,7 +34,7 @@ None.
 - [module `ikarita-reader-rust::scan`](scan.md) · approximate · `use` line · [`crates/reader-rust/src/scan.rs:13`](../../../../crates/reader-rust/src/scan.rs#L13)
 - [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/source.rs:12`](../../../../crates/reader-rust/src/source.rs#L12)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

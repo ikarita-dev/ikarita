@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: relations"
 description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, binding names, and the budget of paths of one file."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:59:53+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -35,8 +35,8 @@ Exact, `fact: "cargo-dependency"` (D45).
    then A uses B. An entry with no `path` (a registry or a git source) is
    never a crate of this repository, also when its name is the same. A
    copy of a published crate is not a crate
-   ([the first file](/spec/04a-rust-reader.md)), also when `cargo` gives
-   it as a member: a path dependency on a copy gives no `UsesFact`, and
+   ([the first file](/spec/04a-rust-reader.md)), also when it is a
+   member: a path dependency on a copy gives no `UsesFact`, and
    its name is not a crate name in the code (next section).
 3. Optional dependencies and dependencies under
    `[target.'cfg(...)'.dependencies]` count. `cfg` and features are not
@@ -167,8 +167,8 @@ target T of crate A:
 5. Give no fact when `to` is `from` (a path to an item of the same
    module), or when one of them contains the other (see below).
 
-The edition is the `edition` of the target in the result of `cargo`. A
-target with no `edition` counts as edition 2018 or later.
+The edition is the one of the target, else the one of the package. A
+package with no `edition` has the edition 2015.
 
 **Containment gives no relation.** A part and a part inside it are never on
 the same level of the map, and the change view already marks a part when a
@@ -304,7 +304,7 @@ calls, the start of each path and what is no content are in
 
 - [The content of a part](/spec/02b-part-content.md)
 - [The reader boundary](/spec/03a-reader-boundary.md)
-- [The Rust reader: files, cargo, crates](/spec/04a-rust-reader.md)
+- [The Rust reader: files, manifests, crates](/spec/04a-rust-reader.md)
 - [The Rust reader: modules](/spec/04b-rust-modules.md)
 - [The Wrangler reader: data stores](/spec/06b-wrangler-stores.md)
 - [The core](/spec/07a-core-map.md)

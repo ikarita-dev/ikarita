@@ -1,0 +1,48 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 599,
+      "height": 278,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 539,
+        "height": 114,
+        "heightNow": 114
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "rust-broken-manifest · 0 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-broken-manifest",
+          "x": 125,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M215 64C215 95 162 95 162 126L162 142L162 148",
+      "boxes": [],
+      "lines": [],
+      "quiet": {
+        "width": 145,
+        "boxes": [
+          [
+            "src",
+            400,
+            182
+          ]
+        ]
+      }
+    }
+  ],
+  "compared": null
+}

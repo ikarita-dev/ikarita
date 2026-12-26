@@ -32,7 +32,7 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::entries`](../../entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:97`](../../../../../../crates/reader-rust/src/entries.rs#L97)
+- [module `ikarita-reader-rust::entries`](../../entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:103`](../../../../../../crates/reader-rust/src/entries.rs#L103)
 
 ## Neighbours
 

@@ -10,7 +10,7 @@ use std::time::SystemTime;
 
 use serde_json::Value;
 
-use super::harness::{SETUP_LINES, TestRepo, example, files};
+use super::harness::{ONE_NAME, SETUP_LINES, TestRepo, example, files};
 use super::help::binary_has;
 
 /// The expected committed map of the example, with the version of the
@@ -246,12 +246,14 @@ fn a_reader_error_writes_nothing() {
     assert_eq!(repo.run(&["map"]).code, Some(0));
     let before = repo.map_folder();
     repo.write("crates/shop-core/src/stock.rs", "//! Changed.\n");
-    repo.write("crates/shop-notify/Cargo.toml", "[package\n");
+    for (path, text) in ONE_NAME {
+        repo.write(path, text);
+    }
     let ran = repo.run(&["map"]);
     assert_eq!(ran.code, Some(2));
     assert!(
         ran.stderr
-            .starts_with("ikarita: Cargo.toml: \"cargo metadata\" refused it."),
+            .starts_with("ikarita: two parts have the stable name"),
         "{}",
         ran.stderr
     );

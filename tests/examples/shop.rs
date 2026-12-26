@@ -6,7 +6,6 @@ use std::collections::BTreeSet;
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
-use ikarita::errors::ErrorMessage;
 use ikarita::messages::read_from_files;
 use ikarita_core::map_tree;
 use ikarita_exec::LanguageRunner;
@@ -139,61 +138,13 @@ fn the_rust_reader_gives_the_relations_of_example_shop() {
     assert_eq!(level, expected);
 }
 
-/// The test with no `cargo`: a `PATH` with no `cargo` stops the run with
-/// the message of `missing-command`, and no map is made.
+/// A `PATH` with no `cargo` and no `go` (04a; 05a, "When go cannot
+/// answer"): the map is the expected one, and the run says why the packages come from the files.
 #[test]
-fn a_path_with_no_cargo_stops_with_no_map() {
+fn a_path_with_no_cargo_and_no_go_gives_the_same_map_and_says_it() {
     let copy = tree();
     let tree = copy.tree.clone();
     let runner = LanguageRunner::with_path(&tree.root, Some(OsString::new()))
-        .expect("a runner for the example");
-    let readers = ikarita::readers::readers();
-    let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    let Err(error) = map_tree(&tree, &readers, &runner, None) else {
-        panic!("the run made a map with no cargo");
-    };
-    let message = ErrorMessage::of_core(&error);
-    assert_eq!(message.code, "missing-command");
-    assert_eq!(
-        message.standard_error(),
-        format!(
-            "{NAME}: the command \"cargo\" is needed for Cargo.toml and was not found. Install Rust from https://rustup.rs, then run the command again.\n"
-        )
-    );
-}
-
-/// A temporary folder that holds only a link `cargo` to the `cargo` of the
-/// test, so that a `PATH` with only this folder has `cargo` and no `go`.
-struct CargoOnly(PathBuf);
-
-impl CargoOnly {
-    fn new() -> Self {
-        let cargo = std::env::var_os("CARGO").expect("cargo test sets CARGO");
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map_or(0, |time| time.as_nanos());
-        let folder =
-            std::env::temp_dir().join(format!("cargo-only-{}-{nanos}", std::process::id()));
-        std::fs::create_dir_all(&folder).expect("a temporary folder");
-        std::os::unix::fs::symlink(&cargo, folder.join("cargo")).expect("a link to cargo");
-        CargoOnly(folder)
-    }
-}
-
-impl Drop for CargoOnly {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
-}
-
-/// The test with no `go` (05a, "When go cannot answer"): the map is the
-/// expected one, and the run says why the packages come from the files.
-#[test]
-fn a_path_with_no_go_gives_the_same_map_and_says_it() {
-    let copy = tree();
-    let tree = copy.tree.clone();
-    let folder = CargoOnly::new();
-    let runner = LanguageRunner::with_path(&tree.root, Some(folder.0.clone().into_os_string()))
         .expect("a runner for the example");
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();

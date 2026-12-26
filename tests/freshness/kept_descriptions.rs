@@ -5,6 +5,7 @@ use std::fs;
 
 use super::describe::describe;
 use super::support::{Fresh, line_with};
+use crate::harness::ONE_NAME;
 
 /// One app of the tests: its files, the file that breaks, and the parts with
 /// a text.
@@ -275,17 +276,13 @@ fn a_conflict_that_the_parser_accepts_keeps_the_descriptions() {
 }
 
 #[test]
-fn a_manifest_that_stops_the_map_changes_no_description() {
+fn a_run_that_stops_changes_no_description() {
     let fresh = described(&RUST);
     let first = map_of(&fresh);
-    let good = fresh.repo.read("Cargo.toml");
-    for text in broken("Cargo.toml", &good) {
-        fresh.repo.write("Cargo.toml", &text);
-        assert_eq!(fresh.tool(&["map"]).code, Some(2), "{text}");
-        fresh.commit("broken");
-        assert!(first == map_of(&fresh), "{text}");
-        fresh.repo.write("Cargo.toml", &good);
-        fresh.commit("repaired");
-        assert!(first == map_of(&fresh), "{text}");
+    for (path, text) in ONE_NAME {
+        fresh.repo.write(path, text);
     }
+    assert_eq!(fresh.tool(&["map"]).code, Some(2));
+    fresh.commit("stops");
+    assert!(first == map_of(&fresh));
 }

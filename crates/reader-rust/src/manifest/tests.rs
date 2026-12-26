@@ -68,14 +68,3 @@ fn an_inline_package_table_keeps_its_description() {
         Some(("crates/a/Cargo.toml".to_owned(), Some(1), 1))
     );
 }
-
-#[test]
-fn a_workspace_table_is_found() {
-    assert!(has_workspace_table(
-        "[package]\nname = \"a\"\n[workspace]\n"
-    ));
-    assert!(has_workspace_table(
-        "[workspace.package]\nversion = \"1\"\n"
-    ));
-    assert!(!has_workspace_table("[package]\nname = \"a\"\n"));
-}

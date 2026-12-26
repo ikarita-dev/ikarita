@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T16:24:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:59:53+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -46,7 +46,7 @@ pattern of v0 has one (D106).
 | `rust-uses` | `use` lines and paths: `crate`, `self`, `super`, crate names with `-` and `_` and a rename, groups, globs, `as`, `pub use`, paths in types and expressions, a path in a macro call, edition 2015 with `extern crate`; the deepest part, an item that stops at its module, several facts for one pair, no relation to a containing part. |
 | `rust-descriptions` | The first sentence: an abbreviation, a code span, a heading, an empty first line, a link, no end sign; each doc comment form, also block comments; `///` on a `mod` item; `include_str!`; a missing description; a crate with and with no `description` in `Cargo.toml`. |
 | `rust-syntax-error` | A file with a syntax error that declares modules: the token scan finds them, the entry `files with a syntax error`, the other facts stay. A file with a bracket that is not closed: no module from it. |
-| `rust-broken-manifest` | A `Cargo.toml` that `cargo metadata` refuses: the error, no map. |
+| `rust-broken-manifest` | A `Cargo.toml` with a syntax error, the only one: a map with no part, and the entry with the file and the line (D986). |
 
 # The Rust patterns
 

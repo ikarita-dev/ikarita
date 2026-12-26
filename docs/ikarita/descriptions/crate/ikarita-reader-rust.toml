@@ -1,0 +1,57 @@
+# The descriptions of the parts of ikarita-reader-rust. Write them with: ikarita describe
+
+["module:ikarita-reader-rust::workspaces"]
+text = "Finds which crates and workspaces the repository has, from its Cargo.toml files alone and with no cargo. A file that cannot be read takes only its own package from the map."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T14:01:20+09:00
+commit = "6165454b981ecd994e2204d3002dd51b2a54aa3d"
+code = "sha256:b922b5d419638cbc"
+
+["module:ikarita-reader-rust::workspaces::glob"]
+text = "Tells which folders a pattern of the workspace members names, for example crates/*."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T14:01:21+09:00
+commit = "6165454b981ecd994e2204d3002dd51b2a54aa3d"
+code = "sha256:b165e9339db06cb8"
+
+["module:ikarita-reader-rust::workspaces::manifests"]
+text = "Reads each Cargo.toml one time, and says why one cannot be read: broken, a template, or no text."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T14:01:23+09:00
+commit = "6165454b981ecd994e2204d3002dd51b2a54aa3d"
+code = "sha256:d0fe877bd2213e9d"
+
+["module:ikarita-reader-rust::workspaces::members"]
+text = "Finds the workspace of a package and the members of a workspace, in the order of cargo."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T14:01:25+09:00
+commit = "6165454b981ecd994e2204d3002dd51b2a54aa3d"
+code = "sha256:f017aaffcf747cc4"
+
+["module:ikarita-reader-rust::workspaces::package"]
+text = "Makes a package with its description and its dependencies, also the values that it takes from its workspace."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T14:01:27+09:00
+commit = "6165454b981ecd994e2204d3002dd51b2a54aa3d"
+code = "sha256:d42e8b45429cbd21"
+
+["module:ikarita-reader-rust::workspaces::paths"]
+text = "Turns a path that a Cargo.toml writes into a path of the repository, through symbolic links and the spelling of macOS."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T14:01:29+09:00
+commit = "6165454b981ecd994e2204d3002dd51b2a54aa3d"
+code = "sha256:d748d04654cc931d"
+
+["module:ikarita-reader-rust::workspaces::require"]
+text = "Writes the version of a dependency in the one form of cargo, so that 1.2 and ^1.2 look the same on the map."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T14:01:31+09:00
+commit = "6165454b981ecd994e2204d3002dd51b2a54aa3d"
+code = "sha256:82b0d979f9527bc4"
+
+["module:ikarita-reader-rust::workspaces::targets"]
+text = "Finds the library, the programs and the other targets of a crate from its Cargo.toml and its files, with the rules of cargo."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T14:01:33+09:00
+commit = "6165454b981ecd994e2204d3002dd51b2a54aa3d"
+code = "sha256:8ca979f23fc4ea3b"

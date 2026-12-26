@@ -10,6 +10,8 @@ use super::messages::assert_error;
 
 const PACKAGE: &str = "[package]\nname = \"victim\"\nversion = \"0.1.0\"\nedition = \"2021\"\n";
 
+const ROOT_FILE: &str = "Cargo targets whose root file is not in the tree";
+
 /// The README of the map after a run of `map` that must succeed.
 fn mapped(repo: &TestRepo) -> String {
     let ran = repo.run(&["map"]);
@@ -17,8 +19,10 @@ fn mapped(repo: &TestRepo) -> String {
     repo.read("docs/ikarita/README.md")
 }
 
+/// A file that git ignores is not on another computer, so the map does not
+/// say it: `check` gives the same map in each clone (04a).
 #[test]
-fn a_root_file_that_git_ignores_is_a_target_that_does_not_count() {
+fn a_root_file_that_git_ignores_is_no_target() {
     let repo = TestRepo::new();
     repo.write("Cargo.toml", PACKAGE);
     repo.write("src/lib.rs", "pub fn f() {}\n");
@@ -26,14 +30,14 @@ fn a_root_file_that_git_ignores_is_a_target_that_does_not_count() {
     repo.write(".gitignore", "src/lib.rs\n");
     repo.commit_all();
     let readme = mapped(&repo);
-    assert!(
-        readme.contains(
-            "- Cargo targets whose root file is not in the tree\n  - [`Cargo.toml`](../../Cargo.toml)"
-        ),
-        "{readme}"
-    );
+    assert!(!readme.contains(ROOT_FILE), "{readme}");
     // The `bin` target still counts.
     assert!(readme.contains("crate/victim.md"), "{readme}");
+    // A `[lib]` in the manifest says that the file is necessary.
+    repo.write("Cargo.toml", &format!("{PACKAGE}[lib]\n"));
+    let readme = mapped(&repo);
+    let entry = format!("- {ROOT_FILE}\n  - [`Cargo.toml`](../../Cargo.toml)");
+    assert!(readme.contains(&entry), "{readme}");
 }
 
 #[test]
@@ -53,16 +57,13 @@ fn a_root_file_outside_the_tree_gives_the_entry_and_no_crate() {
         }
         repo.commit_all();
         let readme = mapped(&repo);
-        assert!(
-            readme.contains("- Cargo targets whose root file is not in the tree"),
-            "{readme}"
-        );
+        assert!(readme.contains(ROOT_FILE), "{readme}");
         assert!(!readme.contains("crate/victim.md"), "{readme}");
     }
 }
 
 #[test]
-fn a_broken_manifest_under_a_workspace_is_a_broken_manifest() {
+fn a_broken_manifest_under_a_workspace_keeps_the_others() {
     let repo = TestRepo::new();
     repo.write(
         "Cargo.toml",
@@ -71,16 +72,13 @@ fn a_broken_manifest_under_a_workspace_is_a_broken_manifest() {
     repo.write("src/lib.rs", "");
     repo.write("b/Cargo.toml", "[package\nname = \"b\"\n");
     repo.commit_all();
-    for command in ["map", "check"] {
-        let text = repo.run(&[command]);
-        let json = repo.run(&[command, "--json"]);
-        assert_error(
-            &text,
-            &json,
-            "broken-manifest",
-            "b/Cargo.toml: \"cargo metadata\" refused it. Repair the file, then run the command again.",
-        );
-    }
+    let readme = mapped(&repo);
+    let entry =
+        "- Cargo.toml files that cannot be read\n  - [`b/Cargo.toml:1`](../../b/Cargo.toml#L1)";
+    assert!(readme.contains(entry), "{readme}");
+    assert!(readme.contains("crate/victim.md"), "{readme}");
+    repo.commit_all();
+    assert_eq!(repo.run(&["check"]).code, Some(0));
 }
 
 #[test]
@@ -215,30 +213,24 @@ fn a_page_path_longer_than_the_system_allows_names_the_cause() {
     assert_path_too_long(&names);
 }
 
+/// The map does not depend on what this computer has (04a, D986).
 #[test]
-fn a_toolchain_that_is_not_installed_is_named() {
+fn a_toolchain_that_is_not_installed_changes_nothing() {
     let repo = TestRepo::new();
+    repo.write("Cargo.toml", PACKAGE);
+    repo.write("src/lib.rs", "");
+    mapped(&repo);
+    let pages = repo.map_folder();
     repo.write(
         "Cargo.toml",
-        &format!("cargo-features = [\"edition2024\"]\n\n{PACKAGE}"),
+        &format!("cargo-features = [\"panic-immediate-abort\"]\n{PACKAGE}"),
     );
-    repo.write("src/lib.rs", "");
     repo.write(
         "rust-toolchain.toml",
         "[toolchain]\nchannel = \"nightly-2001-01-01\"\n",
     );
-    repo.commit_all();
-    let text = repo.run(&["map"]);
-    let json = repo.run(&["map", "--json"]);
-    assert_error(
-        &text,
-        &json,
-        "toolchain-missing",
-        "\"cargo metadata\" needs the Rust toolchain nightly-2001-01-01 in the root of the \
-         repository, and it is not installed. Install it with \"rustup toolchain install \
-         nightly-2001-01-01\", then run the command again.",
-    );
-    assert_eq!(text.stderr.matches("rustup toolchain install").count(), 1);
+    mapped(&repo);
+    assert!(repo.map_folder().keys().eq(pages.keys()));
 }
 
 #[test]

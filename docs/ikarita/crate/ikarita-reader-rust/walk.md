@@ -38,12 +38,12 @@ Indirect: 17 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:87`](../../../../crates/reader-rust/src/entries.rs#L87)
+- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:93`](../../../../crates/reader-rust/src/entries.rs#L93)
 - [module `ikarita-reader-rust::merge`](merge.md) · approximate · `use` line · [`crates/reader-rust/src/merge.rs:12`](../../../../crates/reader-rust/src/merge.rs#L12)
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/parts.rs:18`](../../../../crates/reader-rust/src/parts.rs#L18)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:19`](../../../../crates/reader-rust/src/uses.rs#L19)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 

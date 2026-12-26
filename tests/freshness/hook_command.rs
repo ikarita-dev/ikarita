@@ -5,51 +5,32 @@
 use serde_json::Value;
 
 use super::support::{Fresh, line_with};
-
-/// The `PATH` of the tests without the folders that have `cargo`.
-fn path_without_cargo(fresh: &Fresh) -> Option<String> {
-    let path = fresh.path().to_string_lossy().into_owned();
-    let kept: Vec<&str> = path
-        .split(':')
-        .filter(|folder| !std::path::Path::new(folder).join("cargo").exists())
-        .collect();
-    let kept = kept.join(":");
-    let has = |name: &str| {
-        kept.split(':')
-            .any(|folder| std::path::Path::new(folder).join(name).exists())
-    };
-    (has("git") && has("sh")).then_some(kept)
-}
+use crate::harness::ONE_NAME;
 
 #[test]
 fn hook_failed_the_commit_passes_with_one_line() {
     let fresh = Fresh::new();
-    let Some(path) = path_without_cargo(&fresh) else {
-        crate::harness::note("git and cargo are in one folder of the PATH");
-        return;
-    };
     fresh.add_module("alpha");
+    for (path, text) in ONE_NAME {
+        fresh.repo.write(path, text);
+    }
     fresh.git(&["add", "-A"]);
     let head = fresh.rev("HEAD");
     let output = fresh
         .git_command(fresh.root(), &["commit", "-q", "-m", "alpha"])
-        .env("PATH", &path)
         .output()
         .expect("git runs");
     assert!(output.status.success());
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert_eq!(
         stderr,
-        "ikarita: the map was not updated: the command \"cargo\" is needed for Cargo.toml and was not found. Run \"ikarita map\" for the details, then commit.\n"
+        "ikarita: the map was not updated: two parts have the stable name durable-object:Cart@x: x/wrangler.toml:2 and y/wrangler.toml:2. Run \"ikarita map\" for the details, then commit.\n"
     );
     assert_ne!(fresh.rev("HEAD"), head);
-    assert!(!fresh.right("HEAD"));
+    let files = fresh.git(&["show", "--name-only", "--format=", "HEAD"]);
+    assert!(!files.contains("docs/ikarita/"), "{files}");
     // With --json: one document, the line as an item of warnings, exit 0.
-    let ran = fresh.tool_in(
-        fresh.root(),
-        &["hook", "pre-commit", "--json"],
-        &[("PATH", &path)],
-    );
+    let ran = fresh.tool_in(fresh.root(), &["hook", "pre-commit", "--json"], &[]);
     assert_eq!(ran.code, Some(0));
     let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
     assert_eq!(document["hook"]["event"], "pre-commit");

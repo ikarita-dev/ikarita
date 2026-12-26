@@ -35,7 +35,7 @@ None.
 
 - [module `ikarita-reader-rust::child`](child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:17`](../../../../crates/reader-rust/src/child.rs#L17)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 

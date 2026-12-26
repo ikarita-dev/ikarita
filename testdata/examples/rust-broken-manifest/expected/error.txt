@@ -1,6 +1,0 @@
-ikarita: Cargo.toml: "cargo metadata" refused it. Repair the file, then run the command again.
-  error: invalid basic string, expected `"`
-   --> Cargo.toml:5:42
-    |
-  5 | description = "A value that is not closed
-    |                                          ^

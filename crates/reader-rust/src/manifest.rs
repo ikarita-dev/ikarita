@@ -62,11 +62,6 @@ pub(crate) fn manifest_description(
     }
 }
 
-/// True when the text of a `Cargo.toml` has a table `[workspace]`.
-pub(crate) fn has_workspace_table(text: &str) -> bool {
-    Document::parse(text).is_ok_and(|document| document.as_table().contains_key("workspace"))
-}
-
 /// The key `description` in the table at the path of table names.
 fn find(text: &str, tables: &[&str]) -> Option<Found> {
     let document = Document::parse(text).ok()?;
@@ -95,7 +90,7 @@ fn find(text: &str, tables: &[&str]) -> Option<Found> {
 }
 
 /// The line of the start of the range, or of its last byte.
-fn line_of(text: &str, range: &Range<usize>, end: bool) -> u32 {
+pub(crate) fn line_of(text: &str, range: &Range<usize>, end: bool) -> u32 {
     let at = if end {
         range.end.saturating_sub(1)
     } else {

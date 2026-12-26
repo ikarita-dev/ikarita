@@ -6,7 +6,7 @@ use std::fs;
 
 use serde_json::Value;
 
-use super::harness::TestRepo;
+use super::harness::{ONE_NAME, TestRepo};
 use super::map::expected_map;
 use super::messages::assert_error;
 
@@ -116,7 +116,9 @@ fn a_repository_with_no_map_yet() {
 #[test]
 fn a_reader_error_and_a_newer_map_stop_the_check() {
     let repo = mapped();
-    repo.write("crates/shop-notify/Cargo.toml", "[package\n");
+    for (path, text) in ONE_NAME {
+        repo.write(path, text);
+    }
     assert_eq!(repo.run(&["check"]).code, Some(2));
     let repo = mapped();
     let readme = repo.read("docs/ikarita/README.md").replace(

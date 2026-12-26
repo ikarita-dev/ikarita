@@ -182,12 +182,12 @@ fn a_signal_at_any_moment_leaves_the_old_or_the_new_map() {
 
 #[test]
 fn a_signal_stops_each_child_of_the_tool() {
-    let repo = TestRepo::with_example("rust-one-crate");
+    let repo = TestRepo::with_example("go-root-module");
     let bin = repo.folder().join("tmp/slow-bin");
     fs::create_dir_all(&bin).expect("a folder");
-    let pid_file = repo.folder().join("tmp/cargo.pid");
+    let pid_file = repo.folder().join("tmp/go.pid");
     write_executable(
-        &bin.join("cargo"),
+        &bin.join("go"),
         format!(
             "#!/bin/sh\necho $$ > '{}'\nexec /bin/sleep 30\n",
             pid_file.display()
@@ -212,7 +212,7 @@ fn a_signal_stops_each_child_of_the_tool() {
         }
         assert!(
             start.elapsed() < Duration::from_secs(30),
-            "cargo did not start"
+            "go did not start"
         );
         std::thread::sleep(Duration::from_millis(10));
     };

@@ -34,9 +34,8 @@ Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::crates`](crates.md) · approximate · path in the code · [`crates/reader-rust/src/crates.rs:326`](../../../../crates/reader-rust/src/crates.rs#L326)
+- [module `ikarita-reader-rust::crates`](crates.md) · approximate · path in the code · [`crates/reader-rust/src/crates.rs:293`](../../../../crates/reader-rust/src/crates.rs#L293)
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:15`](../../../../crates/reader-rust/src/parts.rs#L15)
-- [module `ikarita-reader-rust::workspaces`](workspaces.md) · approximate · `use` line · [`crates/reader-rust/src/workspaces.rs:15`](../../../../crates/reader-rust/src/workspaces.rs#L15)
 
 Indirect: 13 more parts, through the parts above.
 
@@ -51,14 +50,12 @@ flowchart TB
   crate__ikarita_reader_rust__module_Uids["module module_ids"]
   crate__ikarita_reader_rust__parts["module parts"]
   crate__ikarita_reader_rust__walk["module walk"]
-  crate__ikarita_reader_rust__workspaces["module workspaces"]
   crate__ikarita_reader_rust__crates -.-> crate__ikarita_reader_rust__merge
   crate__ikarita_reader_rust__merge -.-> crate__ikarita_model
   crate__ikarita_reader_rust__merge -.-> crate__ikarita_reader_rust__kinds
   crate__ikarita_reader_rust__merge -.-> crate__ikarita_reader_rust__module_Uids
   crate__ikarita_reader_rust__merge -.-> crate__ikarita_reader_rust__walk
   crate__ikarita_reader_rust__parts -.-> crate__ikarita_reader_rust__merge
-  crate__ikarita_reader_rust__workspaces -.-> crate__ikarita_reader_rust__merge
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

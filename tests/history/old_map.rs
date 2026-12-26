@@ -7,7 +7,7 @@ use std::time::{Duration, SystemTime};
 
 use ikarita_model::Map;
 
-use crate::harness::example;
+use crate::harness::{ONE_NAME, example};
 use ikarita::code_tree::CodeTree;
 use ikarita::commands::map_of_tree_with;
 
@@ -134,7 +134,11 @@ fn a_commit_with_nothing_to_map_gives_an_empty_map() {
 
 #[test]
 fn an_old_tree_that_cannot_be_read_gives_the_message_and_no_cache() {
-    let hist = Hist::with_example("rust-broken-manifest", "2026-11-01T00:00:00Z");
+    let hist = Hist::with_example("rust-one-crate", "2026-11-01T00:00:00Z");
+    for (path, text) in ONE_NAME {
+        hist.repo.write(path, text);
+    }
+    hist.commit("2026-11-01T01:00:00Z");
     let broken = hist.rev("HEAD");
     for path in hist.repo.all_files().keys() {
         if !path.starts_with(".git/") {
@@ -146,7 +150,7 @@ fn an_old_tree_that_cannot_be_read_gives_the_message_and_no_cache() {
     let repository = hist.repository();
     let history = history(&hist, &repository);
     let error = history.old_map(&broken).expect_err("no map");
-    assert_eq!(error.code, "broken-manifest");
+    assert_eq!(error.code, "same-stable-name");
     let point = history.compared_point(None).expect("a compared point");
     let words = point.failed_words(&error.message);
     assert!(

@@ -7,13 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{CrateKey, Ecosystem, NotLookedFor, Output, Place};
 
 use crate::resolve::parent;
-use crate::workspaces::{Dependency, Package, Paths, Workspace};
-
-/// The kinds of a library target (04a).
-const LIBRARY_KINDS: [&str; 6] = ["lib", "rlib", "dylib", "cdylib", "staticlib", "proc-macro"];
-
-/// The kinds of the targets that do not count (04a).
-const OTHER_KINDS: [&str; 4] = ["test", "example", "bench", "custom-build"];
+use crate::workspaces::{Dependency, Kind, Package, Workspace};
 
 /// The crates that say what a part is (04a, D125): the one list.
 const TAGS: [&str; 14] = [
@@ -103,30 +97,17 @@ pub(crate) const ROOT_NOT_IN_TREE: &str = "Cargo targets whose root file is not 
 /// Such a target does not count.
 pub(crate) fn crates(
     workspaces: &[Workspace],
-    candidates: &[String],
-    paths: &Paths,
     files: &BTreeSet<String>,
 ) -> (Vec<Crate>, Vec<NotLookedFor>) {
-    let candidates: BTreeSet<&str> = candidates.iter().map(String::as_str).collect();
     let mut found = Vec::new();
     let mut entries = Vec::new();
     for workspace in workspaces {
         for package in &workspace.packages {
-            let Some(manifest) = paths.relative(&package.manifest_path) else {
-                continue;
-            };
-            // A package that is not a candidate is in a skipped folder or
-            // not in the file list. A candidate that `cargo` names at
-            // another path already has its entry (`workspaces`).
-            if !candidates.contains(manifest.as_str()) {
-                continue;
-            }
-            let place = Place::file(&manifest);
-            let (made, skipped) = crate_of(package, manifest, &workspace.root, paths, files);
+            let (made, skipped) = crate_of(package, &workspace.root, files);
             if skipped {
                 entries.push(NotLookedFor {
                     text: ROOT_NOT_IN_TREE.to_owned(),
-                    place: Some(place),
+                    place: Some(Place::file(&package.manifest)),
                 });
             }
             found.extend(made);
@@ -137,48 +118,35 @@ pub(crate) fn crates(
 
 fn crate_of(
     package: &Package,
-    manifest: String,
     workspace_root: &str,
-    paths: &Paths,
     files: &BTreeSet<String>,
 ) -> (Option<Crate>, bool) {
     let mut library = None;
     let mut bins = Vec::new();
     let mut other_files = Vec::new();
-    let mut skipped = false;
+    // `cargo` refuses a package with no target.
+    let mut skipped = package.targets.is_empty();
     for target in &package.targets {
-        let has = |kinds: &[&str]| {
-            target
-                .kind
-                .iter()
-                .any(|kind| kinds.contains(&kind.as_str()))
-        };
-        let counts = has(&LIBRARY_KINDS) || has(&["bin"]);
-        let root = paths
-            .relative(&target.src_path)
+        let counts = target.kind != Kind::Other;
+        let root = target
+            .root
+            .clone()
             .filter(|root| !counts || files.contains(root));
         let Some(root) = root else {
             skipped |= counts;
             continue;
         };
-        if has(&LIBRARY_KINDS) {
-            library.get_or_insert(CrateTarget {
-                name: target.name.clone(),
-                root,
-                library: true,
-                cdylib: target.crate_types.iter().any(|kind| kind == "cdylib"),
-                edition_2015: target.edition == "2015",
-            });
-        } else if has(&["bin"]) {
-            bins.push(CrateTarget {
-                name: target.name.clone(),
-                root,
-                library: false,
-                cdylib: false,
-                edition_2015: target.edition == "2015",
-            });
-        } else if has(&OTHER_KINDS) {
-            other_files.push(root);
+        let made = |library: bool, cdylib: bool, root: String| CrateTarget {
+            name: target.name.clone(),
+            root,
+            library,
+            cdylib,
+            edition_2015: target.edition_2015,
+        };
+        match target.kind {
+            Kind::Library { cdylib } => library = Some(made(true, cdylib, root)),
+            Kind::Binary => bins.push(made(false, false, root)),
+            Kind::Other => other_files.push(root),
         }
     }
     if library.is_none() && bins.is_empty() {
@@ -188,27 +156,26 @@ fn crate_of(
     let normal = package
         .dependencies
         .iter()
-        .filter(|dependency| dependency.kind.is_none())
+        .filter(|dependency| dependency.normal)
         .map(|dependency| dependency.name.clone())
         .collect();
     let path_dependencies = package
         .dependencies
         .iter()
-        .filter(|dependency| dependency.kind.is_none())
+        .filter(|dependency| dependency.normal)
         .filter_map(|dependency| {
-            let folder = paths.relative(dependency.path.as_deref()?)?;
             Some(PathDependency {
                 name: dependency.name.clone(),
                 rename: dependency.rename.clone(),
-                folder,
+                folder: dependency.folder.clone()?,
             })
         })
         .collect();
     let catalog = catalog_dependencies(&package.dependencies);
     let made = Crate {
         package: package.name.clone(),
-        folder: parent(&manifest),
-        manifest,
+        folder: parent(&package.manifest),
+        manifest: package.manifest.clone(),
         workspace_root: workspace_root.to_owned(),
         description: package.description.clone(),
         targets: library.into_iter().chain(bins).collect(),
@@ -226,7 +193,7 @@ fn crate_of(
 pub(crate) fn catalog_dependencies(dependencies: &[Dependency]) -> Vec<CatalogDependency> {
     dependencies
         .iter()
-        .filter(|dependency| dependency.kind.is_none())
+        .filter(|dependency| dependency.normal)
         .filter(|dependency| ikarita_model::catalog().names(Ecosystem::Crates, &dependency.name))
         .map(|dependency| {
             let mut features = dependency.features.clone();
