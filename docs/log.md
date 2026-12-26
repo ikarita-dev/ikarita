@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+- The release `0.1.0-alpha.39` is published (run 51959299232, the tag on 8687e544f): in a Next.js app a person can follow one address, and a click on Change opens in each app.
+- The owner stopped new features: the last one is a comment of ikarita in a pull request. Then come a shorter guide and README, and the feedback of other engineers. Follow one address for Rails (I29) is paused on `feat/rails-follow`.
 - `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018, D1019).
 - Right addresses for Rust (I30, [33d](/spec/33d-request-map-rust-work.md), D1018, D1019), on `fix/addresses-with-no-prefix`, for `0.1.0-alpha.41`; nothing is published. In windmill 44 addresses that do not exist go and 23 real ones come. An address whose start the map does not know has `…`, and its card says it.
 - `0.1.0-alpha.40` is prepared on `release/0.1.0-alpha.40`; nothing is published. It has a map for each repository with Rust, with no `cargo` (I26, D986), one broken manifest that takes only its own parts from the map (D1010 to D1013), and the order of the members that changes nothing (I27, D1014).
