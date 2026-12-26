@@ -2,6 +2,8 @@
 "use strict";
 (function () {
 
+let atServer = null;
+
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 
 function append(node, content) {
@@ -427,17 +429,6 @@ function knownSnapshot(data) {
 let savedData = null;
 function dataText() {
   return savedData || byId('ikarita-data').textContent;
-}
-
-function keepDescription(data, part, description) {
-  const sent = JSON.parse(dataText());
-  const first = !part.description && isCode(part) && !hasFacts(part);
-  for (const { now, levels } of [data, sent]) {
-    now.parts.find((item) => item.name === part.name).description = description;
-    for (const { data: level } of levels.flatMap(picturesOf)) if (first && level.parts.includes(part.name)) level.facts.noDescription -= 1;
-  }
-  part.description = description;
-  savedData = JSON.stringify(sent);
 }
 
 function readData() {
@@ -1624,6 +1615,7 @@ const SMALLEST = 0.25;
 const LARGEST = 3;
 const LARGEST_FIT = 1.5;
 const READABLE = 0.5;
+const CLEAR = 0.75;
 
 function placeDots(stage, x, y, k) {
   let step = 20 * k;
@@ -1687,19 +1679,20 @@ function makeCamera(stage, svg, percent, room) {
   function fitWay(width, height, scale) {
     apply();
     const s = stage.getBoundingClientRect();
-    const boxes = way.nodes.map((node) => {
-      const r = (node.querySelector('.shape') || node).getBoundingClientRect();
+    const [boxes, all] = [way.boxes, [...way.boxes, ...way.lines]].map((nodes) => nodes.map((node) => {
+      const r = (node.querySelector('.shape, .path') || node).getBoundingClientRect();
       return [[(r.left - s.left) / camera.k + camera.x, r.width / camera.k], [(r.top - s.top) / camera.k + camera.y, r.height / camera.k]];
-    });
+    }));
     const sides = [[width, camera.width, 0.5], [height, camera.height, 0.35]].map(([room, whole, part], at) => {
       const own = boxes.map((box) => box[at]).sort((a, b) => a[0] - b[0]);
-      return { room: room - 24, whole, part, own, length: Math.max(...own.map(([from, size]) => from + size)) - own[0][0] };
+      const first = Math.min(...all.map((item) => item[at][0]));
+      return { room: room - 24, whole, part, own, first, length: Math.max(...all.map(({ [at]: [from, size] }) => from + size)) - first };
     });
-    const k = Math.max(window.innerWidth > 760 ? READABLE : 0, Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length)))));
+    const k = Math.max(window.innerWidth > 760 ? READABLE : 0, Math.min(Math.max(scale(stage.clientWidth, height), CLEAR), ...sides.map(({ room, length }) => room / length)));
     camera.k = k;
-    [camera.x, camera.y] = sides.map(({ room, whole, part, own, length }) => {
+    [camera.x, camera.y] = sides.map(({ room, whole, part, own, first, length }) => {
       if (whole * k <= room) return (whole - (room + 24) / k) * part;
-      if (length * k <= room) return Math.min(own[0][0], Math.max(0, own[0][0] + length - room / k)) - 12 / k;
+      if (length * k <= room + 1) return Math.min(first, Math.max(0, first + length - room / k)) - 12 / k;
       const shown = ([at]) => own.filter(([from, size]) => from >= at && (from + size - at) * k <= room).length;
       return own.reduce((best, box) => (shown(box) > shown(best) ? box : best))[0] - 12 / k;
     });
@@ -2069,7 +2062,6 @@ function showPath(node, data, parts, open, actions, flash) {
 function startPartsButton(button, main, aside, changed) {
   let shown = kept(TREE_KEY) !== 'hidden';
   let held = false;
-  let width = 0;
   const apply = () => {
     const on = shown && !held;
     aside.hidden = !on;
@@ -2085,9 +2077,7 @@ function startPartsButton(button, main, aside, changed) {
   });
   apply();
   return {
-    held: () => (held ? width : 0),
     hold(on) {
-      if (on && !held) width = aside.offsetWidth;
       held = on;
       apply();
     },
@@ -3275,11 +3265,13 @@ function paintWay(svg, way, title, places, world) {
   const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
   const sends = on.find(({ kinds }) => kinds.has('routes') && kinds.size === 1)?.part.name;
   const target = way.items.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
+  const asksFrom = (from, to) => world.parts.get(to).role !== 'data' || says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path));
+  const lines = [...svg.querySelectorAll('.line:not(.quiet-line)')];
   for (const node of svg.querySelectorAll('.line, .line-word[data-to]')) {
     const { from, to } = node.dataset;
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
     if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), world)(target.uses[0].path)))) continue;
-    if (frames.has(from) && world.parts.get(to).role === 'data' && !says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path))) continue;
+    if (frames.has(from) && asksFrom(from, to) === false && lines.some(({ dataset: other }) => other.to === to && names.has(other.from) && asksFrom(other.from, to))) continue;
     node.classList.add('on-way');
     const isSure = node.matches('.line') ? isSureLine(from, to, says, world) : null;
     if (isSure !== null) {
@@ -3294,7 +3286,10 @@ function paintWay(svg, way, title, places, world) {
     node.textContent = use;
     if (x + width <= line.getBBox().x + 2) node.setAttribute('x', x + width - node.getBBox().width);
   }
-  return [...svg.querySelectorAll('.box.on-way, .more-row.on-way, .request:not(.off-way)')];
+  const first = places.request && [...svg.querySelectorAll('.box:not(.path-box, .on-way)')].some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === places.request.arrow.x && places.request.arrow.y >= y && places.request.arrow.y <= y + height));
+  if (first) svg.querySelector('.request:not(.shared)').classList.add('off-way');
+  const all = (own) => [...svg.querySelectorAll(own)];
+  return { boxes: all('.box.on-way:not(.open-folder), .more-row.on-way'), lines: all('.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }
 
 function partsAbove(part, all) {
@@ -3747,17 +3742,8 @@ function startMap(data) {
     close: () => select(null),
     follow: (number, keyboard) => go({ ...(inChange() && state.commit ? state : { view: 'structure' }), open: appOf(number), sel: null }, { follow: number, keyboard }),
   };
-  function describe(name, description) {
-    keepDescription(data, parts.get(name), description);
-    drawMap(false);
-    showSelection(svg, state.sel, state.view !== 'impact');
-  }
-  const editor = globalThis.ikaritaEditor;
-  world.edit = editor && data.served
-    ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
-  world.read = data.served ? globalThis.ikaritaReader?.({ element, paths: models.plain.paths }) : null;
-  const why = data.served ? globalThis.ikaritaWhy?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths: models.plain.paths,
-    move: (next, how) => go({ ...state, ...next }, how) }) : null;
+  world.edit = (part, texts) => texts;
+  const why = atServer?.({ data, svg, world, models, parts, state, go, drawMap });
   const tree = makeTree(byId('aside'), {
     models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
@@ -3859,9 +3845,9 @@ function startMap(data) {
   function showWay(keyboard) {
     const way = wayOf(state.follow, world);
     const title = routeTitle(state.follow, world);
-    const nodes = paintWay(svg, way, title, placesOf(levelOf(state.open), false), world);
+    const lit = paintWay(svg, way, title, placesOf(levelOf(state.open), false), world);
     list.hold(true);
-    camera.setWay({ nodes, list: list.held(), height: card.height });
+    camera.setWay({ ...lit, height: card.height });
     card.showWay(way, title, world, keyboard);
     why?.follow(state.follow, way);
     byId('live').textContent = `Follows ${title}: ${plural(way.steps.length, 'step')}`;
@@ -3930,7 +3916,7 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  (data.served ? globalThis.ikaritaShare({ element, actionButton, keep, dataText }) : startShare)(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
+  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
