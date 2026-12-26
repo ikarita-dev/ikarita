@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:23:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:00+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,26 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.43` is prepared on `release/0.1.0-alpha.43`, on
+2026-12-27; nothing is published. The map that an agent opens has the list of the commits (I33,
+D1021), and the local server gives the map only at an address with a secret (D1022), both in `23c`.
+The release adds no crate. The map data keeps format 10 and the snapshot keeps version 20.
+
+- **A coding agent.** Claude Code, with the skill and a stand-in for the browser, opened the map of a
+  clone of laravel.io: the list had 11 rows, and the server continued after the end of the session.
+  This was before the secret address; the tests of the commands have both.
+- **A repository on `0.1.0-alpha.42`.** No reader and no code of the map changed, so an update changes
+  only the version of the map. It was not run on the examples again.
+- **The page.** `/differs.js` has 21 073 bytes with its style (21 500) and `/why.js` 20 996 (21 500, D1023).
+  A shared page has no change but its version and one line of code that it never uses.
+- **An older share.** A share of `0.1.0-alpha.42` has the same keys as one of `0.1.0-alpha.39`, so
+  its test uses `snapshot-20.json` too.
+- **Not tested:** a real session of Codex, whose default sandbox refused a local server and the cache
+  folder in a study; and the server that continues, on Linux. CI runs its tests on Linux.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 521 pass and 13 are
+  skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
+  last step, on the last commit itself.
 
 The release `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`, on
 2026-12-27; nothing is published. It has only repairs: the right checks of a Rails app (D1030,

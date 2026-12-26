@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25

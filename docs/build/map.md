@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:00+09:00" }
 ---
 
 ## Destination

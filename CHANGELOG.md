@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:00+09:00" }
 ---
 
 # Changelog
