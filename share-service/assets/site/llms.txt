@@ -3,7 +3,7 @@
 > ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
 > Ruby, PHP and Python code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.40, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.41, for
 > macOS and Linux. Windows is not supported yet.
 
 ikarita itself uses no LLM. It reads your code and draws the map.
@@ -16,7 +16,7 @@ to wait for a yes. This page is the reference of the commands.
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.40 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.41 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -24,10 +24,10 @@ to wait for a yes. This page is the reference of the commands.
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.40` builds
+- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.41` builds
   ikarita in one to two minutes. It needs Rust 1.89 or later and a C
   compiler. With cargo-binstall, an extra tool of cargo, there is no build:
-  `cargo binstall ikarita@0.1.0-alpha.40`.
+  `cargo binstall ikarita@0.1.0-alpha.41`.
 
 ## What the map shows
 

@@ -71,7 +71,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-share-service::cloudflare`](ikarita-share-service/cloudflare.md) · The real platform: the bindings of `wrangler.toml` in the Workers runtime (14b, "The parts of the service"), and the request and the answer of the runtime. · uses 3, used by 0
 - [module `ikarita-share-service::route`](ikarita-share-service/route.md) · The routes of the service (14b, "The API, version 1"), with no other route: each request goes through `answer`, which gives each header of the answer in one place (14e). · uses 7, used by 0
 - [module `ikarita-share-service::sweep`](ikarita-share-service/sweep.md) · The scheduled handler (14b, "Expiry", guard 2): it lists `shares/` page by page and deletes each share whose `expires` is not after the time of the run, with at most 40 calls to the bucket in one run. · uses 2, used by 0
-- [static folder `share-service/assets`](ikarita-share-service/static-folder-assets.md) · Static folder: files `79 .js, 54 .html, 40 .css, 29 other`. · uses 0, used by 0
+- [static folder `share-service/assets`](ikarita-share-service/static-folder-assets.md) · Static folder: files `81 .js, 55 .html, 41 .css, 29 other`. · uses 0, used by 0
 
 ### Row 2
 
