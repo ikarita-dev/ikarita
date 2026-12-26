@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:47:27+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,77 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.45`
+
+New since `0.1.0-alpha.44`: **the first picture of an app starts at the right place, and its numbers of
+URLs are true.**
+
+**What was wrong:**
+
+- In a CakePHP or Laravel app, the place with the most routes was the start of a request. This could
+  be a plugin, and the box had the number of the URLs of the whole app.
+- In a Rust or Go app that uses a router that ikarita does not read, the picture said a small number
+  of URLs with no warning. You could believe that the app has no more.
+
+**What the picture does now:**
+
+- A request starts at the main file of the routes: `config/routes.php`, `routes/` or
+  `config/routes.rb`.
+- Each box says only the number of the URLs that its own files declare. The card of the routes still
+  lists all, and says how many are in other files.
+- A second arrow `request` goes to a large folder of plugins. The app loads a plugin, and the plugin
+  adds its own routes. When you follow one address, or select one commit, only the right arrow stays
+  bright.
+- `more are not read` is beside the number when the app also uses a router that ikarita does not read.
+
+**Public apps, before and now:**
+
+| App | Before | Now |
+| --- | --- | --- |
+| [cakephp-sandbox](https://github.com/dereuromark/cakephp-sandbox) | `377 URLs` on the class of a plugin | `32 URLs` on `config/routes.php`, `344 URLs` on `plugins/` |
+| [foodcoopshop](https://github.com/foodcoopshop/foodcoopshop) | `146 URLs` on `routes.php` | `76 URLs` on `routes.php`, `70 URLs` on `plugins/` |
+| [passbolt_api](https://github.com/passbolt/passbolt_api) | `217 URLs` on `routes.php` | `47 URLs` on `routes.php`, `170 URLs` on `plugins/` |
+| [crates.io](https://github.com/rust-lang/crates.io) | `5 URLs in 1 file` | `5 URLs · more are not read` |
+| [memos](https://github.com/usememos/memos) | `10 URLs in 5 files` | `10 URLs · more are not read` |
+
+In cakephp-sandbox, one of the 377 was no address: it was a page of a JavaScript library.
+
+**Two more repairs:**
+
+- A long reason in a small box at the side ended with `…`. Now you can read all of it.
+- In a Laravel app with Livewire, the end of `Addresses to check` also names a component whose class
+  and Blade file both have code. Before, only the guide said it.
+
+**What the map still does not know:**
+
+- The routes of a router that it does not read, for example `utoipa-axum` in crates.io. It says only
+  that there are more.
+- An address that your code gives to a function of its own, which sends the request. In
+  [miniflux](https://github.com/miniflux/v2), Notion and Raindrop have no box for this reason. Each
+  map now says this limit.
+- A folder of plugins that is a small box at the side has its number of URLs, and no arrow. This is so
+  in foodcoopshop and passbolt_api.
+
+### When you update from `0.1.0-alpha.44`
+
+The list of what the map does not know has one more line in each committed map. In a CakePHP or
+Laravel app, the number of the URLs of the way in can change too. In cakephp-sandbox, 4 of 373 pages
+change.
+
+- CI installs the version that the CI job file names. So CI stays on
+  `0.1.0-alpha.44` until you commit the new map.
+- With `0.1.0-alpha.45`, `ikarita check` fails until you run
+  `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
+  and the CI job file together.
+- Your descriptions stay as they are.
+- Then each person of the team needs `0.1.0-alpha.45`: an older ikarita
+  never writes over the map of a newer one, and its `ikarita check` says
+  which version to install.
+- A link that an older ikarita shared still opens, with the view of its
+  own version. The map data keeps format 10 (`ikarita map --json`).
+
+An update from an older version also brings what each version below changed.
 
 ## `0.1.0-alpha.44`
 

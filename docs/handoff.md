@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:47:27+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -29,6 +29,8 @@ and the newest entries of the [log](/log.md).
   commits in the map that an agent opens, with `fix/agent-opens-the-list`.
 - **Prepared after that, not published:** `0.1.0-alpha.44` on `release/0.1.0-alpha.44`: the addresses of
   the Livewire components of a Laravel app, with `fix/livewire-views`.
+- **Prepared after that, not published:** `0.1.0-alpha.45` on `release/0.1.0-alpha.45`: the first picture
+  starts at the main file of the routes, and its numbers are true, with `fix/true-first-picture`.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
   pull request. Then come a shorter guide and README, and the feedback of other engineers.
 - **In work:** the comment in a pull request, on `docs/pull-request-comment`.
@@ -68,6 +70,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.45`** (prepared, not published): a request starts at the main file of the routes, each
+  place has the number of its own URLs, the plugins have an arrow of their own, and a number says
+  when more routes are not read (D1070 to D1074, [33b](/spec/33b-request-map-work.md)). Snapshot 20,
+  map data format 10; the picture of a request has a new optional key `others`. The owner has not
+  confirmed the decisions of the lead.
 - **`0.1.0-alpha.44`** (prepared, not published): a Livewire component of a Laravel app has its
   addresses to check, and a route of a component has its page (D1060 to D1063,
   [33b](/spec/33b-request-map-work.md)). The PHP code in a Blade file is not read. Snapshot 20, map

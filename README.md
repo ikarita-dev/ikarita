@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.44
+cargo install ikarita --locked --version 0.1.0-alpha.45
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.44
+cargo binstall ikarita@0.1.0-alpha.45
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -153,22 +153,20 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.43`
+## New since `0.1.0-alpha.44`
 
-**A Livewire component of a Laravel app has its addresses to check.** Before, the map said
-that no route uses the component, also when each page shows it. In the public forum
-[laravel.io](https://github.com/laravelio/laravel.io), 0 of 9 components had addresses. Now
-all 9 have them, with the page of each address.
+**The first picture starts at the right place.** In a CakePHP or Laravel app, a request now
+starts at the main file of the routes. Before, it could start at a plugin with more routes.
+A second arrow goes to a large folder of plugins, because these routes do not pass the main file.
 
-**A route of a component shows its page.** In the public app
-[larapaper](https://github.com/usetrmnl/larapaper), 1 of 63 routes had a page. Now 24 have one.
-
-**What the map still does not know:** the PHP code in a Blade file, a component name that the
-code makes, and the layout of a component. The list of addresses says so.
+**You can believe the number of the URLs.** Each box says only the URLs of its own files.
+In a Rust or Go app, `more are not read` says that ikarita does not read all the routes. In
+[crates.io](https://github.com/rust-lang/crates.io), the map said `5 URLs` before, with no
+warning.
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.44`. Your descriptions stay.
+of the team needs `0.1.0-alpha.45`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in
