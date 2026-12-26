@@ -29,7 +29,7 @@ None.
 - [module `ikarita-core::request::numbers`](numbers.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:9`](../../../../../crates/core/src/request/folders.rs#L9)
 - [module `ikarita-core::request::urls`](urls.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:10`](../../../../../crates/core/src/request/folders.rs#L10)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 

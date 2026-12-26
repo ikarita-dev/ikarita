@@ -23,6 +23,8 @@ pub struct RowPlace {
 /// The line of the request with its word.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RequestPlace {
+    /// The box at the end of one of the `others`.
+    pub part: Option<StableName>,
     pub path: String,
     pub arrow: Arrow,
     pub word: WordPlace,

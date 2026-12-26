@@ -385,7 +385,7 @@ These keys are there only with a value (33b, D770):
 ```text
 LevelPlaces { rows: [{ part, text, note?, more?, x, y, width }],
               request: { path, arrow, word: { text, x, y },
-                         others?: [{ path, arrow, word }] },
+                         others?: [{ part, path, arrow, word }] },
               quiet: { width, boxes: [[path, x, y, inside?]] } }
 BoxPlace    { look: "frame" | "large" | "small", name, text }
 LinePlace   { word: { text, x, y }, quiet: true }

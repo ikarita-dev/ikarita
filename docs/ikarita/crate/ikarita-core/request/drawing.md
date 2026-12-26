@@ -24,13 +24,14 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:6`](../../../../../crates/core/src/request/drawing.rs#L6)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
-- [module `ikarita-core::request::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:8`](../../../../../crates/core/src/request/drawing.rs#L8)
-- [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:9`](../../../../../crates/core/src/request/drawing.rs#L9)
-- [module `ikarita-core::request::router`](router.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:10`](../../../../../crates/core/src/request/drawing.rs#L10)
-- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:11`](../../../../../crates/core/src/request/drawing.rs#L11)
-- [module `ikarita-core::request::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:12`](../../../../../crates/core/src/request/drawing.rs#L12)
-- [module `ikarita-core::request::work`](work.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:13`](../../../../../crates/core/src/request/drawing.rs#L13)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:16`](../../../../../crates/core/src/request/drawing.rs#L16)
+- [module `ikarita-core::request::arrivals`](arrivals.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:8`](../../../../../crates/core/src/request/drawing.rs#L8)
+- [module `ikarita-core::request::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:9`](../../../../../crates/core/src/request/drawing.rs#L9)
+- [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:10`](../../../../../crates/core/src/request/drawing.rs#L10)
+- [module `ikarita-core::request::router`](router.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:11`](../../../../../crates/core/src/request/drawing.rs#L11)
+- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:12`](../../../../../crates/core/src/request/drawing.rs#L12)
+- [module `ikarita-core::request::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:13`](../../../../../crates/core/src/request/drawing.rs#L13)
+- [module `ikarita-core::request::work`](work.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:14`](../../../../../crates/core/src/request/drawing.rs#L14)
 
 Indirect: 18 more parts, through the parts above.
 

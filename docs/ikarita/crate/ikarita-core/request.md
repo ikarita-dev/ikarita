@@ -58,7 +58,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 22 parts inside, 11 related parts outside and 106 relations.
+This part has 22 parts inside, 11 related parts outside and 107 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,7 +67,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::request::alone`](request/alone.md) · Finds the services, databases and stores that an app uses with no call in the code, so that the picture of a request still shows each one. · uses 3, used by 4
-- [module `ikarita-core::request::arrivals`](request/arrivals.md) · The lines of the request to the boxes beside the way in whose files declare URLs too, for example the plugins of an App (33a, D1074). · uses 4, used by 0
 - [module `ikarita-core::request::deeper`](request/deeper.md) · The pictures below an App with a request (33a, "One level deeper"): a folder outside the picture shows its complete path, and the lines to the settings show only with their box. · uses 4, used by 0
 - [module `ikarita-core::request::head`](request/head.md) · The top folders of a picture (33a, D759): each folder at the top of the App, or of the repository, has a box; one with no part gets a quiet box. · uses 6, used by 0
 - [module `ikarita-core::request::join`](request/join.md) · The parts of a request that two readers know together (33b): the folder of the templates goes into the folder that another reader made, and a page of another reader gets its line and its station. · uses 3, used by 0
@@ -76,16 +75,20 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita-core::request::data`](request/data.md) · The tables of the models and the words outside an App in the picture of a request (33f): the names on the box of the models, their number on the database, and what the App does with each service. · uses 9, used by 5
-- [module `ikarita-core::request::level`](request/level.md) · The level of an App with a request (33b, "The core"): the boxes of the open folders in place of the parts directly in the App, and the lines between them. · uses 13, used by 1
 
 ### Row 3
 
-- [module `ikarita-core::request::drawing`](request/drawing.md) · One picture of a request in the work: the boxes with their places, the routes of the lines around them, and the places of the words. · uses 8, used by 3
-- [module `ikarita-core::request::folders`](request/folders.md) · The frame of a folder that is its own routes: each folder and file in it as in the tree, with the URL that it answers beside its name. · uses 6, used by 2
-- [module `ikarita-core::request::items`](request/items.md) · The frames and the boxes of the picture of an App (33a, "Which folders are open"): the folder of each station is open, and each part stays in its folder. · uses 6, used by 3
+- [module `ikarita-core::request::level`](request/level.md) · The level of an App with a request (33b, "The core"): the boxes of the open folders in place of the parts directly in the App, and the lines between them. · uses 13, used by 1
 - [module `ikarita-core::request::work`](request/work.md) · The open folder of the helpers in an App whose folders are its routes: when a closed folder such as `lib/` hides the way from the sign-in to a service, its frame shows the files of that way, then the files that ask a service. · uses 13, used by 4
 
 ### Row 4
+
+- [module `ikarita-core::request::arrivals`](request/arrivals.md) · The lines of the request to the boxes beside the way in whose files declare URLs too, for example the plugins of an App (33a, D1074). · uses 4, used by 1
+- [module `ikarita-core::request::drawing`](request/drawing.md) · One picture of a request in the work: the boxes with their places, the routes of the lines around them, and the places of the words. · uses 9, used by 3
+- [module `ikarita-core::request::folders`](request/folders.md) · The frame of a folder that is its own routes: each folder and file in it as in the tree, with the URL that it answers beside its name. · uses 6, used by 2
+- [module `ikarita-core::request::items`](request/items.md) · The frames and the boxes of the picture of an App (33a, "Which folders are open"): the folder of each station is open, and each part stays in its folder. · uses 6, used by 3
+
+### Row 5
 
 - [module `ikarita-core::request::layout`](request/layout.md) · The places of the frames and the boxes of an App (33b, "The core"): the columns from the way in to the pages, the rows of each column, and what is inside each frame. · uses 4, used by 4
 - [module `ikarita-core::request::libraries`](request/libraries.md) · The lines from a library of the repository to a service or a store that the App names and that no box of the App calls (33a, D975): the box had no line, and the library beside it did the work. · uses 5, used by 1
@@ -94,7 +97,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::request::router`](request/router.md) · The route of each line of the picture of a request (33b, "The lines"): on the grid, from the side of one box to the side of another, never through a box, a head or a row. · uses 1, used by 2
 - [module `ikarita-core::request::words`](request/words.md) · The place of the word of each line (33b, "The lines"): beside its line, on no box, no other line and no other word. · uses 1, used by 1
 
-### Row 5
+### Row 6
 
 - [module `ikarita-core::request::changed`](request/changed.md) · Shows a changed folder or file in the view Change when its frame is too full: it takes the place of one with no change, so a person sees each change and no other box moves. · uses 2, used by 4
 - [module `ikarita-core::request::lines`](request/lines.md) · The lines of the picture of a request: each relation shows between the two boxes that hold its ends, and the look of each line (33a, "The words on the lines"). · uses 3, used by 3

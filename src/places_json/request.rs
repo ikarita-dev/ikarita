@@ -108,9 +108,11 @@ impl<'a> RowData<'a> {
 }
 
 /// `{ path, arrow, word, others? }`: `others` has the lines to the other
-/// boxes whose files declare URLs.
+/// boxes whose files declare URLs, each with its `part`.
 #[derive(Serialize)]
 struct ArrowLine<'a> {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    part: Option<&'a StableName>,
     path: &'a str,
     arrow: ArrowData,
     word: WordData<'a>,
@@ -121,6 +123,7 @@ struct ArrowLine<'a> {
 impl<'a> ArrowLine<'a> {
     fn of(request: &'a RequestPlace) -> Self {
         ArrowLine {
+            part: request.part.as_ref(),
             path: &request.path,
             arrow: ArrowData::of(&request.arrow),
             word: WordData::of(&request.word),

@@ -125,6 +125,7 @@ fn a_request_also_comes_to_a_box_with_routes_of_its_own() {
             .iter()
             .find(|item| item.part.as_str() == "php-folder:src/Model");
         assert_eq!(own.arrow.x, model.expect("the box").x);
+        assert_eq!(own.part.as_ref(), Some(&name("php-folder:src/Model")));
         assert_eq!(own.word.text, "request");
         assert!(own.word.y.value() > request.word.y.value());
     }

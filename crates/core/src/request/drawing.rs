@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 use ikarita_model::{StableName, Station};
 
+use super::arrivals::Arrival;
 use super::layout::Layout;
 use super::outside::{self, LEFT, MARGIN, TOP};
 use super::router::{End, Router};
@@ -35,7 +36,7 @@ pub(super) struct Routed {
     pub words: BTreeMap<usize, Rect>,
     /// The lines of the request with their words: to the way in, then to each
     /// other box whose files declare URLs.
-    pub requests: Vec<(Vec<(i32, i32)>, Rect)>,
+    pub requests: Vec<Arrival>,
 }
 
 impl<'a> Drawing<'a> {
@@ -202,18 +203,18 @@ impl<'a> Drawing<'a> {
             requests: self.request_line().into_iter().collect(),
         };
         let mut lines: Vec<Vec<(i32, i32)>> = Vec::new();
-        for (route, word) in &found.requests {
+        for Arrival { route, word, .. } in &found.requests {
             router.take(route);
             router.block(word);
             taken.push(*word);
             lines.push(route.clone());
         }
         let ends = self.ends();
-        for (route, word) in self.other_requests(&mut router, &ends, &taken) {
-            router.block(&word);
-            taken.push(word);
-            lines.push(route.clone());
-            found.requests.push((route, word));
+        for own in self.other_requests(&mut router, &ends, &taken) {
+            router.block(&own.word);
+            taken.push(own.word);
+            lines.push(own.route.clone());
+            found.requests.push(own);
         }
         let look = |at: usize| self.request.lines.get(at);
         // The lines back to the folder of the routes are first: between two
@@ -276,7 +277,7 @@ impl<'a> Drawing<'a> {
 
     /// The line from the left into the way in, with its word outside the
     /// frame of the App.
-    fn request_line(&self) -> Option<(Vec<(i32, i32)>, Rect)> {
+    fn request_line(&self) -> Option<Arrival> {
         let mut boxes = self.layout.boxes.iter();
         let large = boxes.find(|placed| {
             placed.item.look == Look::Large && placed.item.stations.contains(&Station::WayIn)
@@ -288,7 +289,11 @@ impl<'a> Drawing<'a> {
             Look::Frame => way_in.rect.y + HEAD / 3 * 2,
             _ => way_in.rect.y + way_in.rect.height / 2,
         };
-        Some((vec![(GRID, y), (way_in.rect.x, y)], request_word(y)))
+        Some(Arrival {
+            part: None,
+            route: vec![(GRID, y), (way_in.rect.x, y)],
+            word: request_word(y),
+        })
     }
 }
 

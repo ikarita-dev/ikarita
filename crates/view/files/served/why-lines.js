@@ -21,15 +21,12 @@ const startsAt = (box, [x, y]) => Math.abs(box.x - x) < 4 && isAt(box, y);
 const endsAt = (box, [x, y]) => Math.abs(box.right - x) < 4 && isAt(box, y);
 const tipOf = (head) => head.getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number);
 
-// The lines of the request that go to the code at these paths, each with its
-// box. The plugins of an App have a line of their own: the line into the
-// file of the routes is not the way to them.
-function arrivalsOf(svg, boxes, folders, paths) {
-  const lines = [...svg.querySelectorAll('.request:not(.shared)')].map((line, index) => {
-    const tip = tipOf(line.querySelector('.head'));
-    return { line, place: [...boxes, ...(index > 0 ? folders : [])].find(({ box }) => startsAt(placeOf(box), tip)) };
-  }).filter(({ place }) => place);
-  const others = lines.slice(1).filter(({ place }) => paths.some(place.holds));
-  const isOther = (path) => others.some(({ place }) => place.holds(path));
-  return paths.every(isOther) ? others : [...lines.slice(0, 1), ...others];
+// Lights the lines of the request to these files: a plugin has its own line.
+// False when no file needs the line to the main routes.
+function lightRequest(main, lines, paths) {
+  const own = lines.filter(({ holds }) => paths.some(holds));
+  const isMain = paths.some((path) => !own.some(({ holds }) => holds(path)));
+  for (const { box } of own) box.classList.add('why-way');
+  main.classList.toggle('why-way', isMain);
+  return isMain;
 }

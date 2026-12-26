@@ -9,8 +9,14 @@ use super::drawing::{Drawing, request_word};
 use super::router::{End, Router};
 use super::shapes::{GRID, Rect};
 
-/// The points of a line, and the place of its word.
-type Arrival = (Vec<(i32, i32)>, Rect);
+/// One line of the request.
+pub(super) struct Arrival {
+    /// The box at its end, when it is not the way in.
+    pub part: Option<StableName>,
+    pub route: Vec<(i32, i32)>,
+    /// The place of its word.
+    pub word: Rect,
+}
 
 impl Drawing<'_> {
     /// One line from the left into each of these boxes. The word of each one
@@ -29,7 +35,7 @@ impl Drawing<'_> {
             let is_free = |y: &i32| {
                 let word = request_word(*y);
                 !taken.iter().any(|other| word.meets(other))
-                    && !found.iter().any(|(_, other)| word.meets(other))
+                    && !found.iter().any(|other| word.meets(&other.word))
             };
             let mut heights = (0..).map(|step| middle + step * GRID).take(LANES);
             let Some(y) = heights.find(is_free) else {
@@ -47,7 +53,11 @@ impl Drawing<'_> {
             };
             let end = ends.get(&placed.item.part);
             if let Some(route) = end.and_then(|end| router.route(&start, end)) {
-                found.push((route, request_word(y)));
+                found.push(Arrival {
+                    part: Some(placed.item.part.clone()),
+                    route,
+                    word: request_word(y),
+                });
             }
         }
         found

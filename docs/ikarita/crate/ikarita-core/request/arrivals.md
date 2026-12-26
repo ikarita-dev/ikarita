@@ -32,7 +32,9 @@ Indirect: 23 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:8`](../../../../../crates/core/src/request/drawing.rs#L8)
+
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 
@@ -47,6 +49,7 @@ flowchart TB
   crate__ikarita_core__request__arrivals -.-> crate__ikarita_core__request__drawing
   crate__ikarita_core__request__arrivals -.-> crate__ikarita_core__request__router
   crate__ikarita_core__request__arrivals -.-> crate__ikarita_core__request__shapes
+  crate__ikarita_core__request__drawing -.-> crate__ikarita_core__request__arrivals
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
