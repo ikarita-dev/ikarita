@@ -4,7 +4,7 @@ title: "ikarita spec — open for an agent: the server that continues after the 
 description: "How ikarita open with no terminal, or with --json, shows the page from the local server and returns: the start, when the page is a file, when the server stops, one server for each repository, what the page says when the server stopped, the output, what a sandbox can refuse and the tests."
 tags: [ikarita, spec, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:46:00+09:00" }
 ---
 
 A person asks a coding agent to show the map. Before `0.1.0-alpha.43` this
@@ -71,7 +71,12 @@ the repository. A worktree has its own page file, so it has its own server.
 - The new run sends `POST /ikarita/stop` with the key. It never stops a
   process by its number, because another program can have that number now.
 - Another program can have the port now. It gets one request that it does not
-  know, and the new run takes the next free port.
+  know, and the new run takes the first free port.
+- The old server first ends its answers, for at most 1 second. A connection
+  with no request does not count: a browser opens some that it never uses. The
+  new run waits at most 2 seconds for the port and tries each 2 milliseconds.
+  When another program takes the port in this moment, the new run takes the
+  first free one, and an old page does not learn that a new map is there.
 - The server deletes its file when it stops by itself. After a `kill` the file
   stays until the next `open`, or 30 days. A file of a server that is dead does
   no harm: no answer comes, and the new run replaces the file.
@@ -152,7 +157,8 @@ and `server` are in [10d](/spec/10d-commands-output.md).
   stop after the last sign; the words and `kill`; two repositories at one time;
   a new `open` that replaces the old server and keeps its port, not its secret; a server in a
   terminal that stays; no request of a browser, so no process; a command that is
-  stopped.
+  stopped. With `IKARITA_TEST_OWN_PORT` the first port is one of the system: no
+  other test looks for it, so a test can say that the port stays the same.
 - **`tests/commands/open_secret.rs`** and **`src/serve/door.rs`**: no data with no
   secret, for both servers; a reload; the ticket works one time and the address of
   the page is not in the arguments of a program.

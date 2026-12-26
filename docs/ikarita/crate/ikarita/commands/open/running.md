@@ -26,8 +26,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`src/commands/open/running.rs:13`](../../../../../../src/commands/open/running.rs#L13)
-- [module `ikarita::commands::open::page_file`](page_file.md) · approximate · `use` line · [`src/commands/open/running.rs:15`](../../../../../../src/commands/open/running.rs#L15)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`src/commands/open/running.rs:14`](../../../../../../src/commands/open/running.rs#L14)
+- [module `ikarita::commands::open::page_file`](page_file.md) · approximate · `use` line · [`src/commands/open/running.rs:16`](../../../../../../src/commands/open/running.rs#L16)
 - [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/open/running.rs:17`](../../../../../../src/commands/open/running.rs#L17)
 
 Indirect: 5 more parts, through the parts above.

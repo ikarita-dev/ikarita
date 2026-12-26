@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T23:41:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:46:00+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -358,6 +358,11 @@ Rules:
   `x86_64-unknown-linux-musl`, with `zig` and `cargo-zigbuild`. It installs
   nothing: when the target or a tool is not there, one line says that the step
   is skipped, and which one is missing.
+  The other steps use the newest Rust, which accepts code that the oldest one
+  refuses. So the task also runs the command of the job `msrv` with `check` in
+  the place of `build`, with the `rust-version` of `Cargo.toml`. A test compares
+  the two commands. It needs about 20 seconds the first time, then less than one,
+  in the same target folder. When this toolchain is not there, one line says so.
 - **Rust.** Edition 2024. `rust-version = "1.89"`, the first version with
   `std::fs::File::lock` ([Sharing: the commands](/spec/14c-share-commands.md)).
   The minimum applies to the published crates; the service builds with the

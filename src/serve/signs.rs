@@ -72,7 +72,7 @@ impl Signs {
         self.changed.notify_all();
     }
 
-    /// One request, from its start to the end of its answer.
+    /// One complete request, until the end of its answer.
     pub fn during(&self, request: impl FnOnce()) {
         self.state().asked += 1;
         request();
@@ -90,8 +90,9 @@ impl Signs {
     }
 
     /// Waits until there was no sign for `quiet`, or until `end`. A request
-    /// that waits for its answer is a sign.
-    pub fn wait_for_end(&self, quiet: Duration) {
+    /// that waits for its answer is a sign. True when no answer waits any
+    /// more at the end.
+    pub fn wait_for_end(&self, quiet: Duration) -> bool {
         let step = STEP.min(quiet / 4);
         let mut clock = Clock::default();
         loop {
@@ -106,15 +107,16 @@ impl Signs {
             let sign = std::mem::take(&mut state.sign) || state.asked > 0;
             drop(state);
             if clock.count(step, started.elapsed(), sign) >= quiet {
-                return;
+                return true;
             }
         }
         // The answer to the request that ended the server goes out first.
-        let _ = self
-            .changed
-            .wait_timeout_while(self.state(), Duration::from_secs(1), |state| {
-                state.asked > 0
-            });
+        let waited =
+            self.changed
+                .wait_timeout_while(self.state(), Duration::from_secs(1), |state| {
+                    state.asked > 0
+                });
+        !waited.unwrap_or_else(PoisonError::into_inner).1.timed_out()
     }
 }
 

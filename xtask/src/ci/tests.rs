@@ -1,11 +1,11 @@
 use std::fs;
 
-use super::{PACKAGE_TARGET, Step, linux, package_target, remove_folder, steps};
+use super::{PACKAGE_TARGET, Step, linux, oldest, package_target, remove_folder, steps};
 use crate::test_repo::TestRepo;
 
 #[test]
 fn the_package_step_builds_in_the_given_target_folder_after_the_removal() {
-    let steps = steps("target/package-check/7");
+    let steps = steps("target/package-check/7", "1.70");
     let package = steps
         .iter()
         .position(|step| matches!(step, Step::Cargo(args) if args[0] == "package"))
@@ -55,7 +55,7 @@ fn the_removal_removes_the_folder_and_accepts_a_missing_folder() {
 
 #[test]
 fn a_mac_runs_the_clippy_of_the_ci_for_linux_too() {
-    let steps = steps("target/package-check/7");
+    let steps = steps("target/package-check/7", "1.70");
     let Step::Cargo(clippy) = &steps[1] else {
         panic!("the second step is clippy");
     };
@@ -74,4 +74,31 @@ fn one_line_names_each_missing_tool_of_the_clippy_for_linux() {
         "{line}"
     );
     assert_eq!(line.lines().count(), 1);
+}
+
+/// The two commands stay the same: only `check` is another word.
+#[test]
+fn the_oldest_rust_is_the_one_of_the_job_msrv_with_its_command() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let version = oldest::version(&root).expect("a rust-version");
+    let jobs = fs::read_to_string(root.join(".github/workflows/ci.yml")).expect("the jobs");
+    let command = format!("cargo {}", oldest::args(&version).join(" "));
+    let job = command.replace(" check ", " build ");
+    assert_ne!(job, command);
+    assert!(jobs.contains(&format!("- run: {job}\n")), "{job}");
+    let steps = steps("target/package-check/7", &version);
+    let there = |step: &Step| matches!(step, Step::Oldest(own) if *own == version);
+    assert_eq!(steps.iter().filter(|step| there(step)).count(), 1);
+}
+
+#[test]
+fn one_line_says_that_the_oldest_rust_is_not_there() {
+    let listed = "stable-aarch64-apple-darwin (active, default)\n1.89-aarch64-apple-darwin\n";
+    assert_eq!(oldest::skipped("1.89", listed), None);
+    // `cargo +1.89` does not use the toolchain 1.89.0.
+    for other in ["", "stable-x\n", "1.89.0-x\n", "1.8-x\n"] {
+        let line = oldest::skipped("1.89", other).expect("a line");
+        assert!(line.contains("SKIPPED") && line.contains("1.89"), "{line}");
+        assert_eq!(line.lines().count(), 1);
+    }
 }

@@ -99,8 +99,8 @@ pub fn print(run: &mut Run, done: &Done, json: bool) {
     }
     let repository = shown(header.repository);
     let mut text = String::new();
-    match (header.mode, done.given) {
-        (Mode::File, Some(given)) => {
+    match (header.mode, done.given, done.server) {
+        (Mode::File, Some(given), _) => {
             text.push_str(&format!(
                 "Wrote the map of {repository} to {} ({} bytes).\n",
                 shown(given),
@@ -111,7 +111,7 @@ pub fn print(run: &mut Run, done: &Done, json: bool) {
                 "The page is not locked: each person who has this file can read the map.\n",
             );
         }
-        _ if let Some(server) = done.server => text.push_str(&left_lines(
+        (_, _, Some(server)) => text.push_str(&left_lines(
             &repository,
             &server.address,
             &done.words,

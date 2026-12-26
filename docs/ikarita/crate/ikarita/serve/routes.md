@@ -40,7 +40,7 @@ Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 2 relations of parts inside · [`src/commands/open/running.rs:16`](../../../../../src/commands/open/running.rs#L16)
+- [module `ikarita::commands`](../commands.md) · approximate · 2 relations of parts inside · [`src/commands/open/running.rs:18`](../../../../../src/commands/open/running.rs#L18)
 - [module `ikarita::serve::describe`](describe.md) · approximate · `use` line · [`src/serve/describe.rs:15`](../../../../../src/serve/describe.rs#L15)
 - [module `ikarita::serve::door`](door.md) · approximate · `use` line · [`src/serve/door.rs:14`](../../../../../src/serve/door.rs#L14)
 - [module `ikarita::serve::read`](read.md) · approximate · `use` line · [`src/serve/read.rs:26`](../../../../../src/serve/read.rs#L26)
