@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- A late list of the changes loses no click any more ([36a](/spec/36a-where-and-why.md)), on `fix/commit-test-waits-for-the-answer`; nothing is published. In the view Change, the answer of `/reasons` drew the card again. When it came between the press and the release of the mouse, `Commit` did nothing; when a person wrote a description, the next keys went nowhere; and an open text of a file closed. The tests of Save and Commit now wait for the answer of the server. The failure of `browser (webkit)` on `main` had another cause, not proved: in its view, this answer draws nothing. Probably the computer was too slow for the 5 seconds.
 - The release `0.1.0-alpha.41` is published (run 51986524706, the tag on 5158fbe7d): the right addresses of a Rust app, and the new guide.
 - The release `0.1.0-alpha.40` is published (run 51971298279, the tag on e24e97a9d): a map for each repository with Rust, and one broken file does not stop it.
 - Each call of git can end up to 20 ms earlier ([03e](/spec/03e-command-runner.md)), on `fix/first-byte-of-the-server`; nothing is published. A program closes its output a moment before it ends; when the runner looked between the two, it slept 20 ms with nothing to wake it. The fault is also in the published versions. The browser test of the first byte found it in the CI of `0.1.0-alpha.42`: 5 of 9 loads took 23 ms and not 3. In that run only the loads 1, 3, 5, 7 and 9 were slow, and we do not know why. The limit of the test is the same.
