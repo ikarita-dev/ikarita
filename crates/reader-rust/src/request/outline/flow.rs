@@ -3,19 +3,35 @@
 use syn::Expr;
 
 use super::At;
+use super::around::names_of;
 use super::body::Body;
+use super::text::is_constant;
 use crate::source::unraw;
 
 impl Body<'_, '_> {
+    /// `T::HAS_TEST`, `Self::HAS_TEST`, and the same with `!`.
+    fn is_switch(&self, cond: &Expr) -> bool {
+        match cond {
+            Expr::Unary(own) => self.is_switch(&own.expr),
+            Expr::Path(own) => matches!(names_of(&own.path).as_slice(), [ty, name]
+                if is_constant(name) && (ty == "Self" || self.around.bounds.contains_key(ty))),
+            _ => false,
+        }
+    }
+
     /// The expressions that choose, repeat or end.
     pub(super) fn flow(&mut self, expr: &Expr) -> Option<At> {
         match expr {
             Expr::If(own) => {
                 let mark = self.mark();
                 self.value(&own.cond);
+                let first = self.steps.len();
                 let then = self.block(&own.then_branch);
                 self.back_to(mark);
                 let other = own.else_branch.as_ref().and_then(|own| self.value(&own.1));
+                if self.is_switch(&own.cond) {
+                    self.switched.push((first, self.steps.len()));
+                }
                 self.either(then.into_iter().chain(other).collect())
             }
             Expr::Let(own) => {

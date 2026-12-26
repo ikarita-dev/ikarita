@@ -236,6 +236,7 @@ impl Items {
             }
         }
         body.whole(block);
+        made.switched = std::mem::take(&mut body.switched);
         (made.steps, made.gives) = body.done();
         let last = block.brace_token.span.close();
         made.lines = Some((line_of(sig.fn_token.span), line_of(last)));

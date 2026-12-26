@@ -32,9 +32,10 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-rust::request::outline::expr`](expr.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/expr.rs:9`](../../../../../../crates/reader-rust/src/request/outline/expr.rs#L9)
+- [module `ikarita-reader-rust::request::outline::flow`](flow.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/flow.rs:8`](../../../../../../crates/reader-rust/src/request/outline/flow.rs#L8)
 - [module `ikarita-reader-rust::request::outline::items`](items.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/items.rs:11`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L11)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -43,9 +44,11 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_rust__request__outline__around["module around"]
   crate__ikarita_reader_rust__request__outline__expr["module expr"]
+  crate__ikarita_reader_rust__request__outline__flow["module flow"]
   crate__ikarita_reader_rust__request__outline__items["module items"]
   crate__ikarita_reader_rust__request__outline__text["module text"]:::this
   crate__ikarita_reader_rust__request__outline__expr -.-> crate__ikarita_reader_rust__request__outline__text
+  crate__ikarita_reader_rust__request__outline__flow -.-> crate__ikarita_reader_rust__request__outline__text
   crate__ikarita_reader_rust__request__outline__items -.-> crate__ikarita_reader_rust__request__outline__text
   crate__ikarita_reader_rust__request__outline__text -.-> crate__ikarita_model
   crate__ikarita_reader_rust__request__outline__text -.-> crate__ikarita_reader_rust__request__outline__around

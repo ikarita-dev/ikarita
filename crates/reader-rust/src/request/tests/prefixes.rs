@@ -182,3 +182,24 @@ fn a_router_of_a_function_that_is_a_value_has_an_open_start() {
         ["GET / src/lib.rs:1", "GET /{*path} src/lib.rs:1"]
     );
 }
+
+#[test]
+fn a_route_behind_a_constant_of_a_type_is_in_the_list_of_what_is_not_read() {
+    let text = r#"
+trait Source { const HAS_TEST: bool; }
+fn all<T: Source>(source: T, config: Config) -> Router {
+    let mut router = Router::new().route("/new", post(h));
+    if config.lists { router = router.route("/list", get(h)); }
+    if !T::HAS_TEST { router } else { router.route("/test", post(h)) }
+}
+"#;
+    assert_eq!(
+        find(text),
+        [
+            "GET /list src/lib.rs:5",
+            "POST /new src/lib.rs:4",
+            "POST /test src/lib.rs:6",
+            "! Axum routes behind a condition on a type: the map shows them for each type, also when the app does not have them src/lib.rs:6",
+        ]
+    );
+}

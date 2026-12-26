@@ -41,7 +41,7 @@ pub(super) fn has_sql(text: &Text) -> bool {
 }
 
 /// True for a name that Rust code gives to a constant.
-fn is_constant(name: &str) -> bool {
+pub(super) fn is_constant(name: &str) -> bool {
     !name.contains(|c: char| c.is_lowercase()) && name.contains(|c: char| c.is_uppercase())
 }
 

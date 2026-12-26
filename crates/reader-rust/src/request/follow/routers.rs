@@ -29,6 +29,9 @@ pub(crate) const UNREADABLE: &str = "Axum routes with a method router that the m
 /// The entry of a router whose place in the app is not known.
 pub(crate) const PASSED: &str = "Axum routes of a function that the code passes as a value: the map cannot read the start of their address, and shows it as `…`";
 
+/// The entry of a route that a constant of a type can switch off.
+pub(crate) const SWITCHED: &str = "Axum routes behind a condition on a type: the map shows them for each type, also when the app does not have them";
+
 /// One route.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) struct AxumRoute {

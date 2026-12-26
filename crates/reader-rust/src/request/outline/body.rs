@@ -19,12 +19,13 @@ use crate::source::unraw;
 pub(super) struct Body<'i, 'a> {
     pub items: &'i mut Items,
     pub around: &'a Around,
-    steps: Vec<Step>,
+    pub steps: Vec<Step>,
     /// The variables, the last one first in a search.
     locals: Vec<(String, Option<At>)>,
     /// The step of each path that is not a variable.
     paths: HashMap<Names, At>,
     pub gives: Vec<At>,
+    pub switched: Vec<(usize, usize)>,
     /// True inside a text that a person reads: no SQL.
     pub quiet: bool,
     /// True for the next call when it makes the method router of a route.
@@ -42,6 +43,7 @@ impl<'i, 'a> Body<'i, 'a> {
             locals: Vec::new(),
             paths: HashMap::new(),
             gives: Vec::new(),
+            switched: Vec::new(),
             quiet: false,
             wraps: false,
             closures: 0,

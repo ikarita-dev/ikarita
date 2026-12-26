@@ -37,7 +37,7 @@ Indirect: 4 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-rust::request::outline::expr`](expr.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/expr.rs:7`](../../../../../../crates/reader-rust/src/request/outline/expr.rs#L7)
-- [module `ikarita-reader-rust::request::outline::flow`](flow.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/flow.rs:6`](../../../../../../crates/reader-rust/src/request/outline/flow.rs#L6)
+- [module `ikarita-reader-rust::request::outline::flow`](flow.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/flow.rs:7`](../../../../../../crates/reader-rust/src/request/outline/flow.rs#L7)
 - [module `ikarita-reader-rust::request::outline::items`](items.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/outline/items.rs:9`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L9)
 
 ## Neighbours

@@ -7,7 +7,7 @@ use std::rc::Rc;
 use ikarita_model::{Budget, HOLE, Place};
 
 use super::tree::{Args, Typed};
-use super::{AxumRoute, NOT_LITERAL, Router, Routers, UNREADABLE};
+use super::{AxumRoute, NOT_LITERAL, Router, Routers, SWITCHED, UNREADABLE};
 use crate::request::outline::{At, MethodCall, Step};
 
 /// The calls around a route as the routes are listed.
@@ -170,6 +170,10 @@ impl Routers<'_, '_> {
             return true;
         };
         let line = Place::line(source.file, call.line);
+        let mut switched = source.item.switched.iter();
+        if switched.any(|(first, end)| (*first..*end).contains(&(at as usize))) {
+            self.entries.insert((SWITCHED, line.clone()));
+        }
         let (path, place, answers) = if call.name == "fallback" {
             let answer = self.answer(function, call.args.first().copied().flatten());
             ("/*".to_owned(), line, vec![("ANY", answer)])

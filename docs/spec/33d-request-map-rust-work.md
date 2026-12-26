@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:42:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:48:48+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -78,6 +78,8 @@ of the entry points. It now follows the routers between functions (D836):
   the map cannot read the start of their address, and shows it as …` names the function.
 - **A route in an `if`** shows as each other route. A constant of a type that switches it off
   (`if T::HAS_TEST`) is not read, so the map can show an address that one type does not have.
+  The entry `Axum routes behind a condition on a type: the map shows them for each type, also when
+  the app does not have them` names the call.
 - A router that no other function uses is a root. A route in a router that
   reaches no root keeps its own path. The reader decides both only after it read
   the routers of all crates (D1014): a function of another crate can use the

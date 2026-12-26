@@ -104,6 +104,10 @@ pub(crate) struct Function {
     /// The steps whose value the function gives.
     #[serde(rename = "g", default, skip_serializing_if = "Vec::is_empty")]
     pub gives: Vec<At>,
+    /// The steps in the branches of `if T::HAS_TEST { … }`: from one step
+    /// to another one.
+    #[serde(rename = "w", default, skip_serializing_if = "Vec::is_empty")]
+    pub switched: Vec<(usize, usize)>,
     /// False for a function of a trait with no body.
     #[serde(rename = "b", default, skip_serializing_if = "is_false")]
     pub has_body: bool,

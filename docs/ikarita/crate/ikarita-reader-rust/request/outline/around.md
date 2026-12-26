@@ -28,10 +28,9 @@ None.
 
 - [module `ikarita-reader-rust::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:10`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L10)
 - [module `ikarita-reader-rust::request::outline::expr`](expr.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/expr.rs:6`](../../../../../../crates/reader-rust/src/request/outline/expr.rs#L6)
+- [module `ikarita-reader-rust::request::outline::flow`](flow.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/flow.rs:6`](../../../../../../crates/reader-rust/src/request/outline/flow.rs#L6)
 - [module `ikarita-reader-rust::request::outline::items`](items.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/outline/items.rs:8`](../../../../../../crates/reader-rust/src/request/outline/items.rs#L8)
 - [module `ikarita-reader-rust::request::outline::text`](text.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/text.rs:12`](../../../../../../crates/reader-rust/src/request/outline/text.rs#L12)
-
-Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -40,12 +39,14 @@ flowchart TB
   crate__ikarita_reader_rust__request__outline__around["module around"]:::this
   crate__ikarita_reader_rust__request__outline__body["module body"]
   crate__ikarita_reader_rust__request__outline__expr["module expr"]
+  crate__ikarita_reader_rust__request__outline__flow["module flow"]
   crate__ikarita_reader_rust__request__outline__items["module items"]
   crate__ikarita_reader_rust__request__outline__text["module text"]
   crate__ikarita_reader_rust__source["module source"]:::outside
   crate__ikarita_reader_rust__request__outline__around -.-> crate__ikarita_reader_rust__source
   crate__ikarita_reader_rust__request__outline__body -.-> crate__ikarita_reader_rust__request__outline__around
   crate__ikarita_reader_rust__request__outline__expr -.-> crate__ikarita_reader_rust__request__outline__around
+  crate__ikarita_reader_rust__request__outline__flow -.-> crate__ikarita_reader_rust__request__outline__around
   crate__ikarita_reader_rust__request__outline__items -.-> crate__ikarita_reader_rust__request__outline__around
   crate__ikarita_reader_rust__request__outline__text -.-> crate__ikarita_reader_rust__request__outline__around
   classDef this stroke-width:3px
