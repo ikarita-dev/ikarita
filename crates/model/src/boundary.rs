@@ -164,6 +164,9 @@ pub struct Facts {
     /// The manifests that the reader read with no answer of the command of
     /// the language (05a); never in the map data.
     pub from_files: Vec<FromFiles>,
+    /// The files that say which parts there are, and that the reader could
+    /// not read: parts can be missing (29a, D985); never in the map data.
+    pub unread: Vec<String>,
 }
 
 /// A manifest whose parts come from the files alone: the command is

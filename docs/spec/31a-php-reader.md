@@ -276,7 +276,7 @@ is linear: one parse for each file, and one lookup for each class name.
 | Text | One entry for |
 | --- | --- |
 | `PHP files outside a composer.json and a website` | each folder of the root with loose files: the first file |
-| `PHP files that the map reads only in part` | each file |
+| `PHP files that the map reads only in part` | each file, also a configuration file of an App |
 | `PHP files with references over the limit of the map` | each file |
 | `composer.json files that cannot be read` | each file |
 

@@ -94,12 +94,13 @@ pub fn check(
         run.output.note(map_older(map, run.version));
         different.push(readme.clone());
     }
-    let (made, files) = map_of_tree(&CodeTree::working(&repository), run, &stamp.version)?;
+    let code = CodeTree::working(&repository);
+    let (made, files) = map_of_tree(&code, run, &stamp.version)?;
     let (all, notes) = EntryFiles::load(root, &repository.paths)?;
     for note in notes {
         run.output.note(note);
     }
-    warn_orphans(&all, &made, run.output);
+    warn_orphans(&all, &made, &code, run.output);
     warn_when_ignored(&repository, &files, run.output);
     if let Some(warning) = read_from_files(&made.from_files) {
         run.output.warning(warning);

@@ -308,7 +308,15 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
         files,
         (&found.pages, &found.answers),
     )?;
+    let unread = run
+        .apps
+        .unreadable
+        .iter()
+        .chain(&jobs.unread)
+        .cloned()
+        .collect();
     let mut facts = Facts {
+        unread,
         model_tables,
         parts,
         uses: all,

@@ -41,7 +41,7 @@ Indirect: 15 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::facts`](../facts.md) · approximate · path in the code · [`crates/reader-php/src/facts.rs:172`](../../../../../crates/reader-php/src/facts.rs#L172)
+- [module `ikarita-reader-php::facts`](../facts.md) · approximate · path in the code · [`crates/reader-php/src/facts.rs:174`](../../../../../crates/reader-php/src/facts.rs#L174)
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-php/src/request/steps.rs:13`](../../../../../crates/reader-php/src/request/steps.rs#L13)
 
 Indirect: 2 more parts, through the parts above.

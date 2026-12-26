@@ -31,7 +31,7 @@ pub(crate) const FILES: usize = 20_000;
 pub(crate) fn facts(
     repo: &Repo<'_>,
     run: &Run,
-    unreadable: &BTreeSet<String>,
+    (unreadable, broken): (&BTreeSet<String>, &BTreeSet<String>),
 ) -> Result<Facts, ReaderError> {
     let mut entries: Vec<NotLookedFor> = Vec::new();
     let (kept, over) = within(run.status.kept.iter().cloned().collect(), FILES);
@@ -208,7 +208,16 @@ pub(crate) fn facts(
             .iter()
             .map(|path| entry(UNREADABLE, Some(Place::file(path)))),
     );
+    let unread = repo
+        .packages
+        .values()
+        .filter(|package| !package.readable)
+        .map(|package| &package.path)
+        .chain(broken)
+        .cloned()
+        .collect();
     let mut facts = Facts {
+        unread,
         parts,
         uses,
         not_owned: crate::loose::not_owned(repo, run),

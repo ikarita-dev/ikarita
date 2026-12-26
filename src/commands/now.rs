@@ -101,7 +101,7 @@ impl<'a> Now<'a> {
             history.old_map_and_ages(point.commit.as_deref(), &now.map, &status, later);
         let ages = all_ages.known();
         let (before, failure) = match old {
-            Some(Ok(old)) => (Some(CoreMap::stored(old.map, old.contents, old.tree)), None),
+            Some(Ok(old)) => (Some(old.into_core()), None),
             Some(Err(error)) => (None, Some(error.message)),
             None => (None, None),
         };

@@ -1,0 +1,96 @@
+//! The files that say which parts there are and that nobody can read now
+//! (29a, D985): the ones of the readers, and each manifest with nothing in
+//! it.
+
+use std::collections::BTreeSet;
+use std::fs;
+
+use ikarita_model::Tree;
+
+use crate::run::ReaderFacts;
+
+/// The names of the manifests. An empty one can be valid for its language,
+/// but a person who empties it is in the middle of an edit.
+const MANIFESTS: [&str; 15] = [
+    "Cargo.toml",
+    "Gemfile",
+    "Pipfile",
+    "composer.json",
+    "go.mod",
+    "go.work",
+    "jsconfig.json",
+    "package.json",
+    "pyproject.toml",
+    "recurring.yml",
+    "tsconfig.json",
+    "vercel.json",
+    "wrangler.json",
+    "wrangler.jsonc",
+    "wrangler.toml",
+];
+
+/// The folders that no reader opens (03a).
+const SKIPPED: [&str; 4] = ["testdata", "node_modules", "target", "vendor"];
+
+/// An empty file can have a byte order mark and some lines with nothing.
+const MOST_EMPTY: u64 = 64;
+
+/// The files that a reader could not read and the empty manifests, in byte
+/// order.
+pub(crate) fn unread(tree: &Tree, all: &[ReaderFacts]) -> Vec<String> {
+    let of_readers = all.iter().flat_map(|own| &own.facts.unread);
+    let empty = tree.files.iter().filter(|path| {
+        is_manifest(path) && {
+            let file = tree.root.join(path);
+            fs::metadata(&file).is_ok_and(|meta| meta.len() <= MOST_EMPTY)
+                && fs::read(&file).is_ok_and(|bytes| is_empty(&bytes))
+        }
+    });
+    let files: BTreeSet<&String> = of_readers.chain(empty).collect();
+    files.into_iter().cloned().collect()
+}
+
+fn is_manifest(path: &str) -> bool {
+    let mut names: Vec<&str> = path.split('/').collect();
+    let name = names.pop().unwrap_or_default();
+    (MANIFESTS.contains(&name) || name.ends_with(".gemspec"))
+        && names
+            .iter()
+            .all(|name| !name.starts_with('.') && !SKIPPED.contains(name))
+}
+
+fn is_empty(bytes: &[u8]) -> bool {
+    bytes
+        .strip_prefix(b"\xEF\xBB\xBF")
+        .unwrap_or(bytes)
+        .trim_ascii()
+        .is_empty()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_manifest_counts_by_its_name_outside_the_skipped_folders() {
+        for path in ["Gemfile", "pay/pay.gemspec", "a/b/pyproject.toml"] {
+            assert!(is_manifest(path), "{path}");
+        }
+        for path in [
+            "a/requirements.txt",
+            "node_modules/a/package.json",
+            ".cache/package.json",
+            "src/main.rs",
+        ] {
+            assert!(!is_manifest(path), "{path}");
+        }
+    }
+
+    #[test]
+    fn spaces_and_a_byte_order_mark_are_nothing() {
+        for bytes in [&b""[..], b"\n \t\r\n", b"\xEF\xBB\xBF\n"] {
+            assert!(is_empty(bytes));
+        }
+        assert!(!is_empty(b"{}"));
+    }
+}

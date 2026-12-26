@@ -1,5 +1,7 @@
 //! The messages of the description files and of the command `describe` (29a, 29b, 10d).
 
+use std::collections::BTreeSet;
+
 use ikarita_model::NAME;
 
 use super::Notice;
@@ -43,6 +45,68 @@ pub fn description_orphan(name: &str, file: &str) -> Notice {
             "{file} describes {name}, which is no part of the map. Run: {NAME} describe --prune"
         ),
     }
+}
+
+/// `web/package.json`, or `web/package.json (and 2 more)`.
+fn files(first: &str, count: usize) -> String {
+    match count {
+        0 | 1 => first.to_owned(),
+        count => format!("{first} (and {} more)", count - 1),
+    }
+}
+
+/// `1 description. Its part is`, `2 descriptions. Their parts are`.
+fn kept_words(kept: usize) -> String {
+    if kept == 1 {
+        "1 description. Its part is".to_owned()
+    } else {
+        format!("{kept} descriptions. Their parts are")
+    }
+}
+
+/// `descriptions-kept`: a manifest cannot be read, so the entries of no part
+/// stay (D985). None when each file was read, or no entry is of no part.
+#[must_use]
+pub fn descriptions_kept(unread: &[String], kept: usize) -> Option<Notice> {
+    let first = unread.first().filter(|_| kept > 0)?;
+    Some(Notice {
+        code: "descriptions-kept",
+        message: format!(
+            "cannot read {}, so {NAME} keeps {} not on the map now. Repair the file, and the text shows again.",
+            files(first, unread.len()),
+            kept_words(kept)
+        ),
+    })
+}
+
+/// `descriptions-kept` for a code file that the map reads only in part. Such
+/// a file can stay so for ever, so the line says how to remove the entries.
+#[must_use]
+pub fn descriptions_kept_partly(partly: &BTreeSet<&str>, kept: usize) -> Option<Notice> {
+    let first = partly.first().filter(|_| kept > 0)?;
+    Some(Notice {
+        code: "descriptions-kept",
+        message: format!(
+            "cannot read all of {}, so {NAME} keeps {} not on the map now. Repair the file, and the text shows again. If a part is really gone, run: {NAME} describe --prune",
+            files(first, partly.len()),
+            kept_words(kept)
+        ),
+    })
+}
+
+/// `describe-prune-unread`: `--prune` while a reader could not read a file.
+#[must_use]
+pub fn describe_prune_unread(unread: &[String], kept: Vec<String>) -> Option<ErrorMessage> {
+    let first = unread.first().filter(|_| !kept.is_empty())?;
+    let files = files(first, unread.len());
+    Some(ErrorMessage::new(
+        "describe-prune-unread",
+        &format!("removed nothing: {NAME} cannot read {files}, so these parts can come back"),
+        &format!(
+            "Repair the file first. To remove one text now, run \"{NAME} describe <name> --remove\" with its name:"
+        ),
+        kept,
+    ))
 }
 
 /// `description-moved`: the entry of a renamed part has its new name.

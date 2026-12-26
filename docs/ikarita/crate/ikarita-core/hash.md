@@ -32,7 +32,7 @@ None.
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:11`](../../../../crates/core/src/entries.rs#L11)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/names.rs:10`](../../../../crates/core/src/pages/names.rs#L10)
 
-Indirect: 25 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Neighbours
 

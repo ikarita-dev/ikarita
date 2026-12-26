@@ -75,3 +75,24 @@ fn the_check_finds_a_text_that_is_not_safe() {
     assert!(is_safe("ok: a, b"));
     assert!(is_safe("net/http routes on a mux"));
 }
+
+/// The texts of a code file that the map reads only in part (29a, D985):
+/// such a file can hide parts, so the core of the tool must know each one.
+#[test]
+fn the_texts_of_a_file_read_in_part_are_known() {
+    let partly: Vec<String> = all_texts()
+        .into_iter()
+        .filter(|text| ikarita::description_file::is_partly(text))
+        .collect();
+    assert_eq!(
+        partly,
+        [
+            "JavaScript and TypeScript files that the map reads only in part",
+            "PHP files that the map reads only in part",
+            "Python files that the map reads only in part",
+            "Ruby files that the map reads only in part",
+            "files too large or too deeply nested to read",
+            "files with a syntax error",
+        ]
+    );
+}

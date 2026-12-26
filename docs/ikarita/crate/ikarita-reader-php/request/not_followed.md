@@ -36,7 +36,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-php::facts`](../facts.md) · approximate · path in the code · [`crates/reader-php/src/facts.rs:184`](../../../../../crates/reader-php/src/facts.rs#L184)
+- [module `ikarita-reader-php::facts`](../facts.md) · approximate · path in the code · [`crates/reader-php/src/facts.rs:186`](../../../../../crates/reader-php/src/facts.rs#L186)
 
 ## Neighbours
 
