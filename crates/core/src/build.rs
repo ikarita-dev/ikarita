@@ -52,6 +52,8 @@ pub struct CoreMap {
     /// Where the code makes each table of a request, by name (36b); never in
     /// the map data.
     pub tables_made: Vec<TableMade>,
+    /// What the files of an App do (33g); never in the map data.
+    pub work: crate::request::Work,
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -151,6 +153,7 @@ pub fn build_map(
     let flows = flows(&map, &all, &listed);
     let tables = crate::request::tables(&map, &all);
     let tables_made = tables_made(&all);
+    let work = crate::request::work(&all);
     Ok(CoreMap {
         map,
         contents,
@@ -163,6 +166,7 @@ pub fn build_map(
         flows,
         tables,
         tables_made,
+        work,
     })
 }
 

@@ -11,7 +11,8 @@ use super::items::{Builder, Cut};
 use super::layout::{Layout, has_two_columns};
 use super::lines::{Boxes, Pairs};
 use super::outside;
-use super::{Item, LineLook, Request, all_items, alone, data, folders, libraries};
+use super::work::{Below, Work};
+use super::{Item, LineLook, Request, all_items, alone, data, folders, libraries, work};
 use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
@@ -34,6 +35,7 @@ pub(crate) fn with_request(
     now: &MapLevels,
     before: Option<&MapLevels>,
     changed: Option<&Changed>,
+    work: &Work,
     level: Level,
 ) -> Level {
     let Some(app) = level.open.clone() else {
@@ -57,6 +59,7 @@ pub(crate) fn with_request(
     }
     let mut all = builder.items(at);
     folders::show_callers(&mut all, index);
+    work::open(&mut all, index, work);
     let old = before.map(|before| &before.index);
     let uses = alone::uses(index.map, &app);
     let old = old.map(|old| (old, alone::uses(old.map, &app)));
@@ -91,9 +94,12 @@ pub(crate) fn with_request(
         let Some(request) = &best.request else {
             break;
         };
-        let frame = Layout::new(&app, &request.items, more, 0, 0).frame;
+        let layout = Layout::new(&app, &request.items, more, 0, 0);
+        let frame = layout.frame;
         let notes = data::notes_of(index.map, index.part(at), &best.boxes, 0);
-        let below = outside::height(&best.boxes, frame.width, &notes);
+        let lines = best.lines.iter().map(|line| (&line.from, &line.to));
+        let below = Below::of(&layout, &lines.collect::<Vec<_>>(), &best.boxes);
+        let below = work::height(below.as_ref(), &best.boxes, &frame, &notes);
         let height = if has_whole { HEIGHT_OF_TREE } else { HEIGHT };
         if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= height
         {
@@ -175,6 +181,7 @@ fn make(
         pairs.extend(needed.clone());
         let mut looks = boxes.looks(index.map, &pairs);
         libraries::show_one(&pairs, &needed, &mut looks);
+        work::show_lines(&boxes, index.map, &pairs, &mut looks);
         (pairs, looks)
     };
     let own = boxes.pairs(index, uses);

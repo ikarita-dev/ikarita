@@ -33,8 +33,9 @@ None.
 - [module `ikarita-core::request::places`](places.md) · approximate · `use` line · [`crates/core/src/request/places.rs:5`](../../../../../crates/core/src/request/places.rs#L5)
 - [module `ikarita-core::request::router`](router.md) · approximate · `use` line · [`crates/core/src/request/router.rs:9`](../../../../../crates/core/src/request/router.rs#L9)
 - [module `ikarita-core::request::words`](words.md) · approximate · `use` line · [`crates/core/src/request/words.rs:4`](../../../../../crates/core/src/request/words.rs#L4)
+- [module `ikarita-core::request::work`](work.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/work/below.rs:10`](../../../../../crates/core/src/request/work/below.rs#L10)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

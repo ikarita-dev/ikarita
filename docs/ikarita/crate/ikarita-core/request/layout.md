@@ -29,15 +29,16 @@ None.
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, path in the code · [`crates/core/src/request/layout.rs:7`](../../../../../crates/core/src/request/layout.rs#L7)
 - [module `ikarita-core::tree`](../tree.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/layout.rs:9`](../../../../../crates/core/src/request/layout.rs#L9)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:8`](../../../../../crates/core/src/request/drawing.rs#L8)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/items.rs:10`](../../../../../crates/core/src/request/items.rs#L10)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:11`](../../../../../crates/core/src/request/level.rs#L11)
+- [module `ikarita-core::request::work`](work.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/below.rs:8`](../../../../../crates/core/src/request/work/below.rs#L8)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 
@@ -50,6 +51,7 @@ flowchart TB
   crate__ikarita_core__request__layout["module layout"]:::this
   crate__ikarita_core__request__level["module level"]
   crate__ikarita_core__request__shapes["module shapes"]
+  crate__ikarita_core__request__work["module work"]
   crate__ikarita_core__tree["module tree"]:::outside
   crate__ikarita_core__request__drawing -.-> crate__ikarita_core__request__layout
   crate__ikarita_core__request__items -.-> crate__ikarita_core__request__layout
@@ -58,6 +60,7 @@ flowchart TB
   crate__ikarita_core__request__layout -.-> crate__ikarita_core__request__shapes
   crate__ikarita_core__request__layout -.-> crate__ikarita_core__tree
   crate__ikarita_core__request__level -.-> crate__ikarita_core__request__layout
+  crate__ikarita_core__request__work -.-> crate__ikarita_core__request__layout
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

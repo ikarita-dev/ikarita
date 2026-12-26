@@ -60,7 +60,7 @@ impl<'a> Boxes<'a> {
         let drawn: Vec<&StableName> = chain[app + 1..]
             .iter()
             .map(|&at| index.name(at))
-            .take_while(|name| self.items.contains_key(name))
+            .filter(|name| self.items.contains_key(name))
             .collect();
         let Some(last) = drawn.last().copied() else {
             return Vec::new();
@@ -69,7 +69,7 @@ impl<'a> Boxes<'a> {
         // folder of the pages; no other frame has a line for it.
         let whole = |name: &&StableName| {
             let item = self.items[*name];
-            item.look == Look::Frame && is_pages(index.map, name)
+            item.opened.is_some() || item.look == Look::Frame && is_pages(index.map, name)
         };
         let pages = drawn.iter().copied().find(whole);
         let deepest = chain.last().map(|&at| index.name(at));
@@ -251,7 +251,7 @@ impl<'a> Boxes<'a> {
         }
         let outside = |name: &StableName| !self.items.contains_key(name);
         let big = |name: &StableName, station: Option<Station>| {
-            let is_large = |item: &&Item| item.look == Look::Large;
+            let is_large = |item: &&Item| item.look == Look::Large || item.opened.is_some();
             outside(name)
                 || station.is_some()
                 || self

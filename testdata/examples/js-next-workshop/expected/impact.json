@@ -97,6 +97,18 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-file:proxy.ts",
             "mark": "used-by-indirect"
           },
@@ -169,6 +181,26 @@
             "mark": "used-by-indirect"
           },
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "used-by-indirect"
@@ -190,6 +222,21 @@
           },
           {
             "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "used-by-indirect"
           },
@@ -201,6 +248,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "used-by-indirect"
           },
           {
@@ -245,6 +297,11 @@
           },
           {
             "from": "js-folder:app/invoices/[id]",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
             "to": "js-folder:components",
             "mark": "used-by-indirect"
           },
@@ -260,6 +317,11 @@
           },
           {
             "from": "js-folder:app/login",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
             "to": "js-folder:lib",
             "mark": "used-by-indirect"
           },
@@ -271,6 +333,11 @@
           {
             "from": "js-folder:app/repairs",
             "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-file:lib/mail.ts",
             "mark": "used-by-indirect"
           },
           {
@@ -342,6 +409,18 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:app/api",
             "mark": "used-by-direct"
           },
@@ -406,6 +485,36 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app/bikes",
             "mark": "uses-direct"
@@ -424,6 +533,26 @@
             "from": "js-file:proxy.ts",
             "to": "js-folder:app/repairs",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
           },
           {
             "from": "js-folder:app/api",
@@ -482,6 +611,11 @@
           },
           {
             "from": "js-folder:app/login",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
             "to": "js-folder:lib",
             "mark": "used-by-direct"
           },
@@ -494,6 +628,11 @@
             "from": "js-folder:app/repairs",
             "to": "js-folder:db",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-indirect"
           },
           {
             "from": "js-folder:app/repairs/[id]",
@@ -565,6 +704,18 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-folder:app",
             "mark": "uses-indirect"
           },
@@ -609,6 +760,51 @@
             "mark": "uses-direct"
           },
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "uses-indirect"
@@ -621,6 +817,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "uses-indirect"
           },
           {
@@ -686,10 +887,474 @@
         ]
       },
       {
+        "part": "js-file:lib/mail.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:smtp",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/payments.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/session.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:proxy.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/invoices/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/login",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/[id]",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:proxy.ts",
+            "to": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "js-file:proxy.ts",
         "boxes": [
           {
             "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/session.ts",
             "mark": "uses-indirect"
           },
           {
@@ -743,6 +1408,36 @@
         ],
         "lines": [
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "uses-direct"
@@ -769,6 +1464,21 @@
           },
           {
             "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "uses-indirect"
           },
@@ -780,6 +1490,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "uses-indirect"
           },
           {
@@ -881,6 +1596,18 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-direct"
+          },
+          {
             "part": "js-file:proxy.ts",
             "mark": "used-by-direct"
           },
@@ -940,6 +1667,36 @@
             "mark": "used-by-indirect"
           },
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "used-by-direct"
@@ -956,6 +1713,21 @@
           },
           {
             "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "uses-direct"
           },
@@ -968,6 +1740,11 @@
             "from": "js-folder:app",
             "to": "js-folder:lib",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
           },
           {
             "from": "js-folder:app/api",
@@ -1068,6 +1845,10 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
+          },
+          {
             "part": "js-file:proxy.ts",
             "mark": "used-by-indirect"
           },
@@ -1127,6 +1908,16 @@
             "mark": "used-by-indirect"
           },
           {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "used-by-indirect"
@@ -1145,6 +1936,11 @@
             "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
           },
           {
             "from": "js-folder:app/api",
@@ -1236,6 +2032,18 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-file:proxy.ts",
             "mark": "used-by-direct"
           },
@@ -1274,9 +2082,54 @@
         ],
         "lines": [
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app/bikes",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
           },
           {
             "from": "js-folder:app",
@@ -1291,6 +2144,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "uses-indirect"
           },
           {
@@ -1373,6 +2231,18 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-folder:app",
             "mark": "uses-indirect"
           },
@@ -1407,6 +2277,51 @@
         ],
         "lines": [
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "uses-indirect"
@@ -1419,6 +2334,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "uses-indirect"
           },
           {
@@ -1576,6 +2496,18 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-folder:app",
             "mark": "uses-indirect"
           },
@@ -1610,6 +2542,51 @@
         ],
         "lines": [
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "uses-indirect"
@@ -1626,6 +2603,11 @@
           },
           {
             "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
             "to": "js-folder:db",
             "mark": "uses-indirect"
           },
@@ -1633,6 +2615,11 @@
             "from": "js-folder:app/api",
             "to": "js-folder:lib",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-direct"
           },
           {
             "from": "js-folder:app/invoices/[id]",
@@ -1709,6 +2696,10 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-direct"
+          },
+          {
             "part": "js-folder:db",
             "mark": "uses-indirect"
           },
@@ -1726,6 +2717,21 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-folder:app/login",
             "to": "js-folder:lib",
@@ -1763,6 +2769,18 @@
         "boxes": [
           {
             "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/session.ts",
             "mark": "uses-indirect"
           },
           {
@@ -1804,9 +2822,54 @@
         ],
         "lines": [
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app/repairs",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
           },
           {
             "from": "js-folder:app",
@@ -1821,6 +2884,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "uses-indirect"
           },
           {
@@ -1903,6 +2971,18 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-folder:app",
             "mark": "uses-indirect"
           },
@@ -1937,6 +3017,51 @@
         ],
         "lines": [
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "uses-indirect"
@@ -1953,6 +3078,11 @@
           },
           {
             "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
             "to": "js-folder:db",
             "mark": "uses-indirect"
           },
@@ -1960,6 +3090,11 @@
             "from": "js-folder:app/api",
             "to": "js-folder:lib",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
           },
           {
             "from": "js-folder:app/repairs/[id]",
@@ -2040,6 +3175,18 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-file:proxy.ts",
             "mark": "used-by-indirect"
           },
@@ -2099,6 +3246,36 @@
             "mark": "used-by-indirect"
           },
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "used-by-indirect"
@@ -2115,6 +3292,21 @@
           },
           {
             "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "used-by-indirect"
           },
@@ -2126,6 +3318,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "uses-indirect"
           },
           {
@@ -2227,6 +3424,18 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-file:proxy.ts",
             "mark": "used-by-indirect"
           },
@@ -2286,6 +3495,36 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "used-by-indirect"
@@ -2302,6 +3541,21 @@
           },
           {
             "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "used-by-direct"
           },
@@ -2313,6 +3567,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "uses-indirect"
           },
           {
@@ -2414,6 +3673,14 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:lib/session.ts",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-file:proxy.ts",
             "mark": "used-by-indirect"
           },
@@ -2482,6 +3749,16 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:lib/session.ts",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "used-by-indirect"
@@ -2499,6 +3776,16 @@
           {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/session.ts",
             "mark": "used-by-indirect"
           },
           {
@@ -2573,6 +3860,11 @@
           },
           {
             "from": "js-folder:app/login",
+            "to": "js-file:lib/session.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/login",
             "to": "js-folder:lib",
             "mark": "used-by-indirect"
           },
@@ -2585,6 +3877,11 @@
             "from": "js-folder:app/repairs",
             "to": "js-folder:db",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-indirect"
           },
           {
             "from": "js-folder:app/repairs/[id]",
@@ -2837,6 +4134,10 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-file:proxy.ts",
             "mark": "used-by-indirect"
           },
@@ -2892,6 +4193,11 @@
             "mark": "used-by-indirect"
           },
           {
+            "from": "js-file:lib/mail.ts",
+            "to": "service:smtp",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "used-by-indirect"
@@ -2904,6 +4210,11 @@
           {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app/repairs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:lib/mail.ts",
             "mark": "used-by-indirect"
           },
           {
@@ -2953,6 +4264,11 @@
           },
           {
             "from": "js-folder:app/repairs/[id]",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/[id]",
             "to": "js-folder:components",
             "mark": "used-by-indirect"
           },
@@ -2994,6 +4310,10 @@
           {
             "part": "js-file:app/page.tsx",
             "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:lib/payments.ts",
+            "mark": "used-by-direct"
           },
           {
             "part": "js-file:proxy.ts",
@@ -3051,6 +4371,11 @@
             "mark": "used-by-indirect"
           },
           {
+            "from": "js-file:lib/payments.ts",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-file:proxy.ts",
             "to": "js-folder:app",
             "mark": "used-by-indirect"
@@ -3067,12 +4392,22 @@
           },
           {
             "from": "js-folder:app",
+            "to": "js-file:lib/payments.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "used-by-indirect"
           },
           {
             "from": "js-folder:app",
             "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/payments.ts",
             "mark": "used-by-indirect"
           },
           {
@@ -3088,6 +4423,11 @@
           {
             "from": "js-folder:app/bikes/[id]",
             "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/invoices/[id]",
+            "to": "js-file:lib/payments.ts",
             "mark": "used-by-indirect"
           },
           {

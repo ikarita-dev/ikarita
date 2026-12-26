@@ -24,6 +24,7 @@ mod shapes;
 #[cfg(test)]
 mod tests;
 mod words;
+mod work;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -39,6 +40,8 @@ pub(crate) use level::with_request;
 pub(crate) use numbers::{add_urls, files as kinds_of_files, paths_by_app};
 pub(crate) use places::{decimal, path_of as drawn, places};
 pub(crate) use shapes::{Rect, on_grid, text_width};
+pub use work::Work;
+pub(crate) use work::work;
 
 /// What the picture of an App with a request has, besides the boxes and
 /// the lines of its level.
@@ -103,6 +106,8 @@ pub struct Item {
     pub whole: bool,
     /// The words of a row of such a frame.
     pub leaf: Option<folders::Leaf>,
+    /// For the open folder of the helpers: the lines between its rows.
+    pub opened: Option<work::Opened>,
 }
 
 /// One file or folder of a frame that needs no box of its own.
