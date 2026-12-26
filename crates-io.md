@@ -24,7 +24,8 @@ The commands and the format of the map can still change before `0.1.0`.
 
 New since `0.1.0-alpha.37`: in a Next.js app, the first picture shows which file signs people
 in, which one sends the e-mails and which one takes payments. And `ikarita open` in a terminal
-shows the page before the dates of the descriptions are ready.
+shows the page before the dates of the descriptions are ready. A broken file no longer removes
+your descriptions: see "Fixed".
 
 **The folder of the helpers of a Next.js app is open when it hides a way.** Before, `lib/` was
 one closed box. In [boxyhq/saas-starter-kit](https://github.com/boxyhq/saas-starter-kit) you
@@ -46,13 +47,6 @@ Only one folder opens, with at most 8 rows. It stays one box when the picture wo
 small to read. **A sign-in that you wrote by hand, or with another library, is not found:** no
 row says `signs in`. The files that call a service still have their rows.
 
-Fixed, for each framework whose path of a request is on the map:
-
-- A line to a service at the edge of the picture could have no word. Now it has it, for
-  example `sends e-mails`.
-- A service that only a library of the repository calls, for example the e-mail server behind
-  `packages/mail`, had a box with no line. Now the library has the line.
-
 **`ikarita open` is faster at the first time:**
 
 - **The page does not wait.** The card of a part says when the comment that describes it last
@@ -70,6 +64,25 @@ Fixed, for each framework whose path of a request is on the map:
 
 This is for comments in the code, in each language. A description that `ikarita describe`
 wrote has its own date and never waited.
+
+**Fixed:**
+
+- **A broken file no longer removes your descriptions.** When you committed, for example, a
+  `package.json` with a conflict mark of git, ikarita removed the texts that `ikarita describe`
+  had written for its parts. After the repair, the parts came back with no text. Now the texts
+  stay, and the terminal names the file to repair.
+  - **To get a lost text back,** take the description file from the commit before the loss: the
+    guide has the two commands, in
+    [Keep it current](https://ikarita.dev/guide/keep-it-current).
+  - **What still goes:** when you delete an ordinary code file, or leave it empty, its
+    description goes too, as before.
+- **Each line to a service has its word,** for example `sends e-mails`. At the edge of the
+  picture the word could be missing. This is for each framework whose path of a request is on
+  the map.
+- **A service that only a library of the repository calls has its line,** for example the
+  e-mail server behind `packages/mail`. Before, its box had no line.
+- **When you select an open folder in `Impact`,** the parts inside it have their normal look.
+  Before, they were dim, as if they had no relation with it.
 
 What each app has now:
 

@@ -154,11 +154,13 @@ async function scaleTo(page, percent) {
 async function besideCard(page, name) {
   await fitPicture(page);
   const card = await page.locator('section.card').boundingBox();
-  const sides = () => page.locator('#map .box, #map .frame, #map .line-word').evaluateAll((all) => {
-    const boxes = all.map((e) => e.getBoundingClientRect());
+  const sides = () => page.locator('#map .box, #map .frame, #map .line-word, #map .lines path').evaluateAll((all) => {
+    // A hidden line has no size.
+    const boxes = all.map((e) => e.getBoundingClientRect()).filter((at) => at.width);
     return { left: Math.min(...boxes.map((at) => at.left)), right: Math.max(...boxes.map((at) => at.right)) };
   });
-  const room = card.x - 40;
+  // The percent of the page is rounded, so the picture can be some pixels wider.
+  const room = card.x - 52;
   const at = await sides();
   if (at.right - at.left > room) {
     const now = Number.parseInt(await page.locator('#percent').innerText(), 10);
@@ -185,7 +187,8 @@ async function pictures(browser, origin, link) {
   // that it uses, and their marks. No bar and no cut box.
   const change = await mapPage(browser, origin, { width: 1440, height: 1000 }, false);
   await openMap(change, `${origin}/example#view=change`);
-  await scaleTo(change, 100);
+  // The open lib/ is wider than its box: with 94 % the two fit in the column.
+  await scaleTo(change, 94);
   await moveTo(change, 'js-folder:app', 100, 250);
   const box = (part) => change.locator(`#map .box[data-part="${part}"]`).boundingBox();
   const [app, lib] = [await box('js-folder:app'), await box(SERVICES)];
