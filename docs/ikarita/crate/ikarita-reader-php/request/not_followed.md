@@ -18,7 +18,7 @@ The description file:
 
 > Says in one sentence which addresses the list of a CakePHP or Laravel class can miss, for example the ones that use a table only through an association.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 2ea6a64.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 2ea6a64. The code changed after this text.
 
 The doc comment:
 

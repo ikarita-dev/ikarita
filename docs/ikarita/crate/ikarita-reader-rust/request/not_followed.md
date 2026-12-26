@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-rust/src/request/not_followed.rs:5`](../../../../../crates/reader-rust/src/request/not_followed.rs#L5)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/not_followed.rs:5`](../../../../../crates/reader-rust/src/request/not_followed.rs#L5)
 - [module `ikarita-reader-rust::crates`](../crates.md) · approximate · `use` line · [`crates/reader-rust/src/request/not_followed.rs:8`](../../../../../crates/reader-rust/src/request/not_followed.rs#L8)
 - [module `ikarita-reader-rust::parts`](../parts.md) · approximate · `use` line · [`crates/reader-rust/src/request/not_followed.rs:9`](../../../../../crates/reader-rust/src/request/not_followed.rs#L9)
 

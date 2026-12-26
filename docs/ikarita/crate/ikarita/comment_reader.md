@@ -31,7 +31,7 @@ None.
 ## Used by
 
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/description_file.rs:22`](../../../../src/description_file.rs#L22)
-- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/addresses.rs:11`](../../../../src/history/addresses.rs#L11)
+- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/addresses.rs:12`](../../../../src/history/addresses.rs#L12)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · `use` line · [`src/parse_child.rs:16`](../../../../src/parse_child.rs#L16)
 
 Indirect: 17 more parts, through the parts above.

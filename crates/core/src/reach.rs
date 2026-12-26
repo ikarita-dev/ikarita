@@ -2,7 +2,9 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use ikarita_model::{Interface, Map, NotFollowed, RouteStart, StableName, Stop, WayLimits};
+use ikarita_model::{
+    Interface, Map, NotFollowed, RouteGap, RouteStart, StableName, Stop, WayLimits,
+};
 
 use crate::request::app_of;
 use crate::run::ReaderFacts;
@@ -27,7 +29,14 @@ pub struct Reached {
     /// The ones that have this name among their nearest ones, when a list of
     /// names is long (35c).
     pub nearest: Vec<u32>,
+    /// The ones of `sure` that only have their route in the file: no request
+    /// runs its code (37a).
+    pub listed: Vec<u32>,
 }
+
+/// By path, each function with its first line and its name: its last line
+/// and the routes that run it for sure.
+pub type Runs = BTreeMap<String, BTreeMap<(u32, String), (u32, Vec<u32>)>>;
 
 impl Reached {
     fn add(&mut self, number: u32, sure: bool) {
@@ -57,6 +66,11 @@ pub struct Reach {
     pub pieces: Vec<Option<String>>,
     /// What the ways of an App leave out.
     pub way_limits: BTreeMap<StableName, WayLimits>,
+    /// The routes of each App that its reader does not read.
+    pub route_gaps: BTreeMap<StableName, BTreeSet<RouteGap>>,
+    /// Each function that a request runs, also one that the way of the
+    /// address does not name because it uses nothing (37a).
+    pub runs: Runs,
 }
 
 impl Reach {
@@ -141,6 +155,8 @@ impl Graph<'_> {
 struct Seen {
     walk: usize,
     last: Vec<usize>,
+    /// The routes that pass each stop for sure on their way.
+    runs: Vec<Vec<u32>>,
 }
 
 /// The routes of a map, in the order of their numbers: the entry points
@@ -191,6 +207,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     let mut seen = Seen {
         walk: 0,
         last: vec![0; graph.stops.len()],
+        runs: vec![Vec::new(); graph.stops.len()],
     };
     let mut reach: BTreeMap<&str, Reached> = BTreeMap::new();
     let mut ways = Ways::new();
@@ -227,14 +244,20 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         let routers = [&start.place.path, &start.way_in];
         let routers = routers.into_iter().chain(&start.through);
         let mut files: BTreeMap<&str, bool> = routers.map(|path| (path.as_str(), true)).collect();
+        let listed: Vec<&str> = files.keys().copied().collect();
+        let mut run: BTreeSet<&str> = BTreeSet::new();
         let to = start.to.as_ref().map(|to| (to, graph.at[to]));
         for (at, sure) in to.iter().flat_map(|(_, at)| [(*at, true), (*at, false)]) {
             for at in graph.walk(at, sure, false, &mut seen) {
                 files.entry(&graph.stops[at].path).or_insert(sure);
+                run.insert(&graph.stops[at].path);
             }
         }
         for (path, sure) in files {
             reach.entry(path).or_default().add(number, sure);
+        }
+        for path in listed.into_iter().filter(|path| !run.contains(path)) {
+            reach.entry(path).or_default().listed.push(number);
         }
         if let (Some(to), Some(limits)) = (to, limits) {
             let one = One {
@@ -260,7 +283,21 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         };
         uses[reader].follow(&graph, &mut seen, &one, &mut asked, &mut ways);
     }
+    let mut runs = Runs::new();
+    for (stop, routes) in graph.stops.iter().zip(seen.runs) {
+        let mut own = uses.iter();
+        let own = own.find_map(|own| own.lines(stop));
+        if let (Some(own), false) = (own, routes.is_empty()) {
+            let file = runs.entry(own.at.path.clone()).or_default();
+            file.insert((own.first, own.name.clone()), (own.last, routes));
+        }
+    }
     let limits = all.iter().flat_map(|reader| &reader.facts.not_followed);
+    let mut route_gaps: BTreeMap<StableName, BTreeSet<RouteGap>> = BTreeMap::new();
+    for own in limits.clone().filter(|own| !own.gaps.is_empty()) {
+        let gaps = route_gaps.entry(own.app.clone()).or_default();
+        gaps.extend(own.gaps.iter().cloned());
+    }
     let can = all.iter().filter(|reader| reader.facts.can_reach);
     let can = can.flat_map(|reader| &reader.facts.starts);
     let can = can.filter_map(|start| app_of(map, &start.owner));
@@ -274,6 +311,8 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         ways,
         pieces: asked.words(),
         way_limits,
+        route_gaps,
+        runs,
     }
 }
 

@@ -29,7 +29,7 @@ None.
 - [module `ikarita-core::differs`](differs.md) · approximate · `use` line · [`crates/core/src/differs.rs:12`](../../../../crates/core/src/differs.rs#L12)
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:8`](../../../../crates/core/src/entries.rs#L8)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

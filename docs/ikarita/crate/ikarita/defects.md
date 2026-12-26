@@ -39,7 +39,7 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:20`](../../../../src/main.rs#L20)
-- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
+- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
 
 Indirect: 16 more parts, through the parts above.

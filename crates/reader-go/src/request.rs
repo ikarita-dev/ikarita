@@ -77,6 +77,7 @@ impl RequestFacts {
                 app,
                 ending: ".go".to_owned(),
                 text: text.clone(),
+                gaps: Vec::new(),
             })
             .collect()
     }

@@ -33,7 +33,7 @@ Indirect: 29 more parts, through the parts above.
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:16`](../../../../crates/core/src/build.rs#L16)
 
-Indirect: 26 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Neighbours
 

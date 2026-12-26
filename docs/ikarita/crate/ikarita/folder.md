@@ -28,11 +28,11 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
 - [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/folder.rs:141`](../../../../src/folder.rs#L141)
 
-Indirect: 44 more parts, through the parts above.
+Indirect: 45 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:30`](../../../../src/commands.rs#L30)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:31`](../../../../src/commands.rs#L31)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:11`](../../../../src/compare.rs#L11)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/description_file.rs:24`](../../../../src/description_file.rs#L24)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)

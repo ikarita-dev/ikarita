@@ -47,6 +47,7 @@ pub(crate) fn not_followed(context: &Context<'_>, apps: &[StableName]) -> Vec<No
             app: apps[at].clone(),
             ending: ".php".to_owned(),
             text: format!("An address that uses it only through {ways} is not in this list."),
+            gaps: Vec::new(),
         });
     }
     found

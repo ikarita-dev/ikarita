@@ -298,7 +298,7 @@ impl<'a> Now<'a> {
 /// main worktree, with a `.git` at its end removed. The main worktree of
 /// a clone is the folder of its common git folder `.git`; a bare clone
 /// has no such folder, and its own name names it.
-fn repository_name(common: &std::path::Path) -> String {
+pub(super) fn repository_name(common: &std::path::Path) -> String {
     let folder = if common.file_name().is_some_and(|name| name == ".git") {
         common.parent().unwrap_or(common)
     } else {

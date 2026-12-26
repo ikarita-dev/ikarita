@@ -45,7 +45,7 @@ impl OldMap {
 }
 
 /// The map of a commit with no part: a commit with nothing to map.
-fn empty() -> OldMap {
+pub(super) fn empty() -> OldMap {
     OldMap {
         map: Map {
             format: FORMAT,

@@ -61,6 +61,7 @@ Indirect: 5 more parts, through the parts above.
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:7`](../../../../crates/core/src/entries.rs#L7)
 - [module `ikarita-core::flow`](flow.md) · approximate · 1 relation of a part inside · [`crates/core/src/flow/level.rs:12`](../../../../crates/core/src/flow/level.rs#L12)
 - [module `ikarita-core::levels`](levels.md) · approximate · 1 relation of a part inside · [`crates/core/src/levels/home.rs:7`](../../../../crates/core/src/levels/home.rs#L7)
+- [module `ikarita-core::touched`](touched.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/touched.rs:10`](../../../../crates/core/src/touched.rs#L10)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/rows.rs:14`](../../../../crates/core/src/tree/rows.rs#L14)
 
 Indirect: 21 more parts, through the parts above.

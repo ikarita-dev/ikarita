@@ -11,6 +11,7 @@ pub(super) fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
         Topic::Map => &["--dry-run", "--no-skill", "--no-agents", "--json"],
         Topic::Check | Topic::Open | Topic::Unshare | Topic::Hooks => &["--json"],
+        Topic::Comment => &["--short", "--json"],
         Topic::Describe => &[
             "--remove",
             "--stale",
@@ -41,6 +42,7 @@ pub(super) fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
             ("--service", "https://{name}.dev"),
             ("--since", "HEAD~1"),
         ],
+        Topic::Comment => &[("--since", "origin/main")],
         Topic::Check => &[("--base", "HEAD~1"), ("--descriptions", "warn")],
         Topic::Describe => &[("--by", "claude-code/claude-opus-5-5")],
         Topic::Map | Topic::Tool | Topic::Hook | Topic::Hooks | Topic::Unshare => &[],

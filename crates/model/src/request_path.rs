@@ -124,6 +124,18 @@ pub struct NotFollowed {
     pub ending: String,
     /// One sentence for the page and the committed map.
     pub text: String,
+    /// The routes of the App that the reader knows it does not read.
+    pub gaps: Vec<RouteGap>,
+}
+
+/// Routes that a reader does not read, so that a person never reads "no URL
+/// uses it" for them (37a).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum RouteGap {
+    /// The router libraries of the App whose form the reader does not read.
+    Libraries(Vec<String>),
+    /// A route call that the reader does not know.
+    Call,
 }
 
 /// One route with the first place of its path.

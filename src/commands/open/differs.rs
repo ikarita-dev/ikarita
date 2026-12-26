@@ -2,7 +2,7 @@
 //!
 //! No snapshot has it, as the reasons (36a).
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::path::Path;
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
@@ -36,7 +36,11 @@ impl Made {
     /// from this moment too: an agent can change a file while the page is
     /// open, and the lines of the map would then be the ones of other code.
     pub fn read_now(&self, now: &Now, root: &Path) -> Option<Arc<Addresses>> {
-        let read = || addresses_of_map(&now.map, root).ok().map(Arc::new);
+        let read = || {
+            addresses_of_map(&now.map, root, &BTreeSet::new())
+                .ok()
+                .map(Arc::new)
+        };
         self.here.get_or_init(read).clone()
     }
 }

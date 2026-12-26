@@ -16,6 +16,8 @@ use crate::reach::{WayUse, routes};
 use crate::request::app_of;
 use crate::source::FileBytes;
 
+pub(crate) use plain::plain;
+
 /// The App and the address with no names of its parameters: `/books/{id}`
 /// and `/books/{book}` are one address.
 type Key = (StableName, String);
@@ -102,38 +104,10 @@ pub struct Differs {
     pub unread_after: Vec<Unread>,
 }
 
-/// The address with no names of its parameters: the names of `{id}`, of
-/// `{id:[0-9]+}` and of `:id` change nothing for a person.
-fn plain(label: &str) -> String {
-    let mut out = String::with_capacity(label.len());
-    let mut rest = label;
-    while let Some(first) = rest.chars().next() {
-        let after = &rest[first.len_utf8()..];
-        let starts_step = out.ends_with('/');
-        rest = match first {
-            '{' if after.contains('}') => {
-                let (name, after) = after.split_once('}').unwrap_or((after, ""));
-                out.push_str(if name.starts_with('*') { "{*}" } else { "{}" });
-                if name.ends_with('?') {
-                    out.push('?');
-                }
-                after
-            }
-            ':' if starts_step => {
-                out.push_str("{}");
-                after.trim_start_matches(|c: char| c.is_alphanumeric() || c == '_')
-            }
-            first => {
-                out.push(first);
-                after
-            }
-        };
-    }
-    out
-}
-
 /// The ways of the addresses of a map. `files` and `comments` read the code
-/// of the same point.
+/// of the same point. For the files `whole`, also the functions that use
+/// nothing count: the text of a pull request says which URLs run the changed
+/// code (37a), and the page names only the ones of the way.
 ///
 /// # Errors
 ///
@@ -142,6 +116,7 @@ pub fn addresses(
     made: &CoreMap,
     files: &dyn FileBytes,
     comments: &dyn CommentReader,
+    whole: &BTreeSet<String>,
 ) -> Result<Addresses, CoreError> {
     let (map, reach) = (&made.map, &made.reach);
     let all: Vec<Option<(Key, &str)>> = routes(map)
@@ -173,7 +148,12 @@ pub fn addresses(
     };
     let with_code = reach.ways.iter();
     let with_code = with_code.filter(|(_, file)| !file.functions.is_empty());
-    let paths = with_code.map(|(path, _)| path.clone()).collect();
+    let also = whole.iter().filter(|path| reach.runs.contains_key(*path));
+    let paths = with_code
+        .map(|(path, _)| path)
+        .chain(also)
+        .cloned()
+        .collect();
     let code = Code::of(paths, files, comments)?;
     for (path, file) in &reach.ways {
         for number in file.routes.values().flatten() {
@@ -212,6 +192,22 @@ pub fn addresses(
             for number in numbers {
                 way(&mut found.ways, number, &mut |way| {
                     way.functions.extend(function.clone());
+                });
+            }
+        }
+    }
+    for path in whole {
+        for ((first, name), (last, numbers)) in reach.runs.get(path).into_iter().flatten() {
+            let function = Function {
+                code: code.line("lines", path, Some((*first, *last))),
+                at: ChangedFunction {
+                    name: name.clone(),
+                    path: path.clone(),
+                },
+            };
+            for number in numbers {
+                way(&mut found.ways, *number, &mut |way| {
+                    way.functions.insert(function.clone());
                 });
             }
         }
@@ -328,5 +324,6 @@ pub fn differs(before: &Addresses, after: &Addresses) -> Differs {
     found
 }
 
+mod plain;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::NotFollowed;
+use ikarita_model::{NotFollowed, RouteGap};
 
 use super::followed;
 use crate::crates::Crate;
@@ -18,9 +18,9 @@ const OTHER_ROUTERS: [&str; 6] = ["actix-web", "aide", "poem", "rocket", "utoipa
 const OTHER_CALL: &str =
     " The map does not know a route call of this app: addresses can be missing.";
 
-/// The words of `NOT_FOLLOWED`, with the router libraries of the crates
-/// with routes: most addresses of an app can be missing for them.
-fn not_followed_text(crates: &[Crate]) -> String {
+/// The router libraries of the crates with routes that the reader does not
+/// read: most addresses of an app can be missing for them.
+fn other_routers(crates: &[Crate]) -> Vec<String> {
     let with_axum = crates.iter().filter(|item| item.normal.contains("axum"));
     let used: BTreeSet<&str> = with_axum
         .flat_map(|item| {
@@ -29,10 +29,14 @@ fn not_followed_text(crates: &[Crate]) -> String {
                 .filter(|name| item.normal.contains(*name))
         })
         .collect();
+    used.into_iter().map(str::to_owned).collect()
+}
+
+/// The words of `NOT_FOLLOWED`, with these libraries.
+fn not_followed_text(used: &[String]) -> String {
     if used.is_empty() {
         return NOT_FOLLOWED.to_owned();
     }
-    let used: Vec<&str> = used.into_iter().collect();
     format!(
         "{NOT_FOLLOWED} The map does not read the routes of {}: many addresses can be missing.",
         used.join(" and ")
@@ -42,8 +46,14 @@ fn not_followed_text(crates: &[Crate]) -> String {
 /// The words for each crate that the reader follows: also a library, whose
 /// code the routes of another crate reach.
 pub(super) fn not_followed(crates: &[Crate], codes: &[CrateCode], other: bool) -> Vec<NotFollowed> {
-    let mut text = not_followed_text(crates);
+    let used = other_routers(crates);
+    let mut text = not_followed_text(&used);
+    let mut gaps = Vec::new();
+    if !used.is_empty() {
+        gaps.push(RouteGap::Libraries(used));
+    }
     if other {
+        gaps.push(RouteGap::Call);
         text.push_str(OTHER_CALL);
     }
     let all = codes.iter().zip(followed(crates));
@@ -52,21 +62,22 @@ pub(super) fn not_followed(crates: &[Crate], codes: &[CrateCode], other: bool) -
             app: code.name.clone(),
             ending: ".rs".to_owned(),
             text: text.clone(),
+            gaps: gaps.clone(),
         })
         .collect()
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{NOT_FOLLOWED, not_followed_text};
+    use super::{NOT_FOLLOWED, not_followed_text, other_routers};
     use crate::uses::tests::a_crate;
 
     #[test]
     fn the_sentence_names_a_router_library_that_the_reader_does_not_read() {
         let axum = a_crate("app", Vec::new(), &["axum"], &[]);
-        assert_eq!(not_followed_text(&[axum]), NOT_FOLLOWED);
+        assert_eq!(not_followed_text(&other_routers(&[axum])), NOT_FOLLOWED);
         let both = a_crate("app", Vec::new(), &["axum", "utoipa-axum"], &[]);
-        assert!(not_followed_text(&[both]).ends_with(
+        assert!(not_followed_text(&other_routers(&[both])).ends_with(
             "The map does not read the routes of utoipa-axum: many addresses can be missing."
         ));
     }

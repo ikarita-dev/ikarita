@@ -22,14 +22,16 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/history/addresses.rs:6`](../../../../../src/history/addresses.rs#L6)
-- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:7`](../../../../../src/history/addresses.rs#L7)
-- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:9`](../../../../../src/history/addresses.rs#L9)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/history/addresses.rs:10`](../../../../../src/history/addresses.rs#L10)
-- [module `ikarita::comment_reader`](../comment_reader.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:11`](../../../../../src/history/addresses.rs#L11)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:12`](../../../../../src/history/addresses.rs#L12)
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/history/addresses.rs:7`](../../../../../src/history/addresses.rs#L7)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:8`](../../../../../src/history/addresses.rs#L8)
+- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:10`](../../../../../src/history/addresses.rs#L10)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/history/addresses.rs:11`](../../../../../src/history/addresses.rs#L11)
+- [module `ikarita::comment_reader`](../comment_reader.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:12`](../../../../../src/history/addresses.rs#L12)
+- [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:13`](../../../../../src/history/addresses.rs#L13)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:14`](../../../../../src/history/addresses.rs#L14)
+- [module `ikarita::history::old_map`](old_map.md) · approximate · path in the code · [`src/history/addresses.rs:58`](../../../../../src/history/addresses.rs#L58)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

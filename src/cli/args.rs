@@ -41,6 +41,12 @@ pub enum Command {
         service: Option<String>,
         json: bool,
     },
+    /// `comment [--since <revision>] [--short] [--json]` (37a).
+    Comment {
+        since: Option<String>,
+        short: bool,
+        json: bool,
+    },
     /// `describe <part> <text> [--by <actor>]`, `describe <part>
     /// --remove`, or `describe --stale | --import | --prune` (29b).
     Describe(Describe),
@@ -77,6 +83,7 @@ pub enum Topic {
     Map,
     Check,
     Open,
+    Comment,
     Describe,
     Share,
     Unshare,
@@ -295,6 +302,11 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
                 json: has("--json"),
             }
         }
+        Topic::Comment => Command::Comment {
+            since: value("--since"),
+            short: has("--short"),
+            json: has("--json"),
+        },
         Topic::Describe => Command::Describe(describe::describe(
             &seen,
             (position, second, value("--by")),

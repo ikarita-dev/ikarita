@@ -37,3 +37,21 @@ pub fn compared_map_failed(commit: &str, message: &str) -> Notice {
         ),
     }
 }
+
+/// `nothing-to-compare`: `comment` with no commit before `HEAD` (37a).
+#[must_use]
+pub fn nothing_to_compare() -> ErrorMessage {
+    whole(
+        "nothing-to-compare",
+        "there is no commit before HEAD to compare with. In a shallow clone, get one more commit (git fetch --deepen 1); else give --since <revision>.".to_owned(),
+    )
+}
+
+/// The note `no-comment`: the change touches no part of the app.
+#[must_use]
+pub fn no_comment() -> Notice {
+    Notice {
+        code: "no-comment",
+        message: "no part of the app changed, so there is no comment.".to_owned(),
+    }
+}
