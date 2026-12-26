@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.42 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Languages and frameworks: the reference of ikarita</title>
+<meta name="description" content="What the map has for each framework, and how it reads TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.42">
+<script src="/site/site.js?v=0.1.0-alpha.42"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Languages and frameworks: the reference of ikarita">
+<meta property="og:description" content="What the map has for each framework, and how it reads TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/" aria-current="page">Guide</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Reference <span>Languages and frameworks</span></summary>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks" aria-current="page">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</details>
+<nav class="g-menu" aria-label="Guide">
+<p class="g-menu-title">Guide</p>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks" aria-current="page">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>Languages and frameworks</h1>
+<p class="g-lede">What the map has for your framework, and how it reads your language.</p>
+<section aria-labelledby="frameworks">
+<h2 id="frameworks"><a href="#frameworks">What each framework has</a></h2>
+<div class="pan g-grid"><table class="g-table">
+<thead><tr><td></td><th scope="col">CakePHP, Laravel</th><th scope="col">Ruby on Rails</th><th scope="col">Next.js</th><th scope="col">Rust: Axum</th><th scope="col">Go: net/http, chi, Gin, Echo, gorilla/mux</th><th scope="col">Another framework</th></tr></thead>
+<tbody>
+<tr><th scope="row">The path of a request</th><td>yes</td><td>yes</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes</td><td>yes</td><td>no: a box for each top folder</td></tr>
+<tr><th scope="row">Addresses to check</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Follow one address</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">Where and why the code changed</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes, without the way of a request</td></tr>
+<tr><th scope="row">Different now</th><td>yes</td><td>not yet</td><td>not yet</td><td>yes</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">Where a table is made</th><td>yes, from the migrations and SQL files</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">The columns of a table, and a query to copy</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">The tables that a foreign key joins with a table</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+</tbody>
+</table></div>
+<p><strong>Not there yet for CakePHP and Laravel:</strong> the columns of a table with the query to copy, and the tables that a foreign key joins with it.</p>
+<p><strong>Not there yet for Rails:</strong> the way of one address and what is different for it, and the place that makes a table, with its columns.</p>
+<p><strong>Not there yet for Next.js:</strong> what is different for one address, the tables of another library or of SQL text, and the addresses of <code>rewrites</code>, <code>redirects</code> or a custom server.</p>
+<p><strong>Another framework</strong> is, for example, Symfony, Django, FastAPI, Flask, Nuxt, SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The map says in "What the map did not look for" that it does not have the path of a request for them.</p>
+<p id="livewire">In Laravel, a changed Blade view gives the addresses that show it, also through a layout or an <code>@include</code>. The view of a Livewire component gives no address when a page names the component only with a tag such as <code>&lt;livewire:like-article&gt;</code>.</p>
+<p id="rails-checks">In Rails, a changed sign-in check gives the addresses that run it, and not the ones whose controller skips it. A skip with a condition stays <code>approximate</code>: see <a href="/guide/limits#to-check">the limits</a>.</p>
+</section>
+<section aria-labelledby="next-way">
+<h2 id="next-way"><a href="#next-way">The way of one address in Next.js</a></h2>
+<p>In a Next.js app, the way of one address is complete only for some kinds of code. When the map sees a gap, the card says it:</p>
+<div class="pan g-grid"><table class="g-table">
+<thead><tr><th scope="col">The code of the app</th><th scope="col">The way</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prisma or Drizzle in the app itself, server actions, API routes, <code>fetch</code> with a fixed address</th><td>the tables and the services, also through a relation of a query</td></tr>
+<tr><th scope="row">NextAuth or Better Auth</th><td>what the library runs says <code>Perhaps</code>: the e-mail, the check of a person, and its own tables when the app names them</td></tr>
+<tr><th scope="row">SQL text, Supabase</th><td>the card says that it cannot name the table</td></tr>
+<tr><th scope="row">a database or a service in another package of the repository</th><td>the card names the package and does not follow it</td></tr>
+<tr><th scope="row">an address that the code makes from a variable</th><td>the card says it</td></tr>
+<tr><th scope="row">a service that the map does not follow, through a package that gets a key, an address or a value of the environment</th><td>the last line of the way names the package</td></tr>
+<tr><th scope="row">tRPC, a job, a layout, the middleware, or an address outside that the code makes itself</th><td>only the list "What the map does not follow" says it</td></tr>
+</tbody>
+</table></div>
+<p>So for an app such as <code>nextjs/saas-starter</code> the way is almost complete, and for an app that uses Supabase or has its database in a package it has mostly gaps.</p>
+</section>
+<section aria-labelledby="request">
+<h2 id="request"><a href="#request">Follow a request through an app</a></h2>
+<p>The first picture of some apps goes from the left to the right, as a request does: the way in, the code that answers, the code that asks the database, and the pages. The boxes are your own folders. The map has this picture for:</p>
+<ul class="g-list">
+<li><strong>CakePHP and Laravel.</strong> See <a href="#php">an example</a>.</li>
+<li><strong>Ruby on Rails.</strong> The tables come from the models and from the schema in <code>db/</code>. The way of one address is not there yet.</li>
+<li><strong>Next.js.</strong> The folder <code>app/</code> or <code>pages/</code> is one frame, and each row has its address. The map on the <a href="/#map">home page</a> is an example. A folder such as <code>lib/</code> is open when it hides a way: you see the file that <code>signs in</code>, the file that <code>sends e-mails</code> and the file that <code>takes payments</code>. The map finds the sign-in of Better Auth, NextAuth, Clerk, AuthKit, Auth0 and Lucia, not one that you wrote by hand.</li>
+<li><strong>Rust with Axum.</strong> The tables come from the SQL in your code, the pages from Askama. A click on the name of a table shows <a href="/guide/see-a-change">its columns and the tables that point to it</a>.</li>
+<li><strong>Go with net/http, chi, Gin, Echo or gorilla/mux.</strong> The tables come from the SQL in your code and from GORM, the pages from <code>html/template</code> and templ.</li>
+</ul>
+<p>In a CakePHP, a Laravel or a Rails app, the box of the models names its tables, the most used first. A line to an outside service says what the app does with it, for example <code>takes payments</code> or <code>sends e-mails</code>. The card of the database names the file and the line that choose it.</p>
+<p>In a Rust or a Go app, a box says how many URLs its code answers and which tables it can read and write. <code>can</code> means that the code of an address can reach the table. A request does not always do it. Click <code>+N more</code> to see each of the smaller boxes.</p>
+<p>An app of another framework, for example Symfony, Django, FastAPI or Express, does not have this picture yet: it has a box for each top folder.</p>
+</section>
+<section aria-labelledby="sources">
+<h2 id="sources"><a href="#sources">What the map reads</a></h2>
+<p>ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python, Wrangler files and <code>vercel.json</code>, on any host: the catalog has 82 services and database engines and their packages on npm, crates.io, Go modules, RubyGems, Packagist and PyPI, and the hosts of their APIs. These sources are not read yet:</p>
+<ul class="g-list">
+<li>An address whose host is made at run time, for example from a variable or a configuration file. The first page of the map names the file.</li>
+<li>The routes of Express, Hono, Fastify, Remix and React Router, and the server routes of Nuxt.</li>
+<li>A job of another scheduler than Wrangler, <code>vercel.json</code>, Solid Queue, sidekiq-cron, sidekiq-scheduler, whenever, Laravel, Symfony, Celery beat, APScheduler and Airflow, for example a cron of a server or a timer in code.</li>
+<li>The code of another language, for example Java or C#. The map names it with its number of files, for example <code>not read: Java 40 files</code>.</li>
+</ul>
+</section>
+<section aria-labelledby="typescript">
+<h2 id="typescript"><a href="#typescript">TypeScript and JavaScript</a></h2>
+<ul class="g-list">
+<li>Each package that runs or is built, and each website, is an app with its own box. A <code>package.json</code> that only holds tools, such as a linter, gives no box.</li>
+<li>Open an app to see a box for each folder and each code file. A line between two files is an import.</li>
+<li>Each <code>.vue</code>, <code>.svelte</code> and <code>.astro</code> file is a box too, for example <code>Vue component</code>. The map reads its script blocks, not its template. So a component that a template uses with no import line has no line to it.</li>
+<li>When a part has no text in the description file, the map reads the code. The description of an app comes from its <code>package.json</code> or from the comment at the start of its first file. The description of a file is the comment at its start. In a component file, it is the comment at the start of its first script block (Astro: the <code>---</code> block).</li>
+<li>Tests, scripts, configuration files and one-time helpers that only a script uses are no parts. The card of the app gives their numbers, for example <code class="g-long">Not on the map: 50 tests, 4 helpers.</code></li>
+<li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
+</ul>
+</section>
+<section aria-labelledby="ruby">
+<h2 id="ruby"><a href="#ruby">Ruby</a></h2>
+<ul class="g-list">
+<li>A gem, a Rails app or engine, a Sinatra, Hanami or Rack app and a Ruby program are apps with their own box. ikarita runs no Ruby code and needs no <code>ruby</code>.</li>
+<li>A Rails app is one box: its browser code in <code>app/javascript</code> and a <code>package.json</code> that only builds it are inside. A program with its own <code>package.json</code> in the folder of the Rails app is a part inside it. A website in its own subfolder, outside the folders of Rails, is its own box.</li>
+<li>The first picture of a Rails app <a href="#request">follows a request</a> from the left to the right: <code>config/routes.rb</code>, the controllers, the views, and below them the models, the database and the files for the browser. Click the green mark on the box of the routes to see all routes, each with the page that it shows.</li>
+<li>The folders of Rails have their own words, for example <code>Rails models</code>, <code>Rails controllers</code> and <code>browser code</code>.</li>
+<li><code>require</code> and <code>require_relative</code> give a line. A constant name, for example <code>Order</code>, gives a dashed line to the file that owns it by the naming rule of Zeitwerk, for example <code>app/models/order.rb</code>. A base class of the app, such as <code>ApplicationRecord</code>, gives no line.</li>
+<li>When a file has no text in the description file, its description is the block of <code>#</code> lines directly above its class or module. A gem uses the <code>summary</code> of its gemspec.</li>
+<li>A gem of the catalog gives the box of its service or database, for example <code>stripe</code> or <code>sidekiq</code> to Redis. Active Record gives the database of <code>config/database.yml</code>. The card shows the names of the variables of <code>ENV</code>, never their values.</li>
+<li>A local address such as <code>http://127.0.0.1:4100</code> in Ruby code gives a dashed line to the program of the repository that listens on that port.</li>
+<li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it. A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
+<li>Each view in <code>app/views/orders/</code>, for example <code>orders/show.html.erb</code>, is a page of <code>orders_controller.rb</code>. A partial and a layout are no page.</li>
+<li>An association of a model, such as <code>has_many :line_items</code>, gives a dashed line to the model of that name. The line says its call. The names follow the inflection rules of Rails and of <code class="g-long">config/initializers/inflections.rb</code>.</li>
+<li>Each task of <code>config/recurring.yml</code> (Solid Queue), each job of sidekiq-cron or sidekiq-scheduler, and each time of the <code>every</code> blocks of whenever is a job box, with a line to the file of its class. Its card shows the schedule as written, the environments and the class or the command. The schedule has no <code>(UTC)</code>: it runs in the time zone of the app.</li>
+<li>A call of <code>Net::HTTP</code>, <code>URI.open</code>, Faraday or HTTParty to a fixed address gives a line to the service of its host.</li>
+<li>The pins of <code>config/importmap.rb</code> are imports between the browser files, for example from <code>application.js</code> to each Stimulus controller. A <code>fetch("/orders")</code> in the browser code gives a dashed line to the controller file of that route.</li>
+</ul>
+</section>
+<section aria-labelledby="php">
+<h2 id="php"><a href="#php">PHP</a></h2>
+<ul class="g-list">
+<li>A Laravel, Symfony or CakePHP app, another PHP program with a <code>composer.json</code>, a Composer package and a plain PHP website are apps with their own box. ikarita runs no PHP code and needs no <code>php</code> and no <code>composer</code>.</li>
+<li>The app is one box: the JavaScript that it builds, for example <code>resources/js</code> or <code>assets/</code>, is inside. A program or a website with its own <code>package.json</code> in the folder of the app is a part of its own.</li>
+<li>The first picture of a Laravel or a CakePHP app <a href="#request">follows a request</a> from the left to the right: the routes, the code that answers, the pages, and below them the data and the files for the browser. Each one is in the frame of its folder. Select the routes and paste a URL to <a href="/guide/marks-and-words#follow">follow it</a>. The picture below this list is an example. An app of Symfony or of another PHP framework does not have this picture yet: it has a box for each top folder.</li>
+<li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. The migrations, the tests and <code>vendor/</code> are no parts: a small quiet box says why. In a Laravel or a CakePHP app, each folder of templates and the folder of the settings are parts.</li>
+<li>A class name gives a line to the file of the class, by the rules of PHP and of Composer. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
+<li>Each route is an entry point of the file of its controller, for example <code>GET /orders/{order}</code> on <code>OrderController.php</code>, at the line of its method. It comes from the route files of Laravel, the <code>Route</code> attributes and the route files of Symfony, and <code>config/routes.php</code> of CakePHP with its fallbacks. A route with its code in the route file is on the card of the app. A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
+<li>Each view that a file shows, for example <code>orders/show.blade.php</code>, is on its card under <strong>Entry points and pages</strong>; so is a page of Inertia. A command shows its name, for example <code>orders:close</code>.</li>
+<li>When a file has no text in the description file, its description is the <code>/** … */</code> block of its class. A block that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
+<li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>. The database engine comes from the configuration. When only a default names it, the card says so: the server can use another engine. ikarita reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
+<li>A request to a fixed address, for example with <code>Http::get</code>, Guzzle or curl, gives a line to the service of its host.</li>
+<li>Each schedule of Laravel (<code>Schedule::command(…)-&gt;daily()</code>) and of the Scheduler of Symfony (<code>#[AsCronTask]</code>) is a job box, with a line to the code that it runs. Its card shows the time as the code writes it.</li>
+<li>A <code>fetch('/api/orders')</code> in the browser code gives a dashed line to the controller of that route.</li>
+<li>Not found yet: the routes that a package adds, for example the ones of Filament or API Platform. <a href="/guide/limits#not-there">All the limits of PHP</a></li>
+</ul>
+<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/request.webp" width="1170" height="780" loading="lazy" alt="The first picture of a small CakePHP app: a request goes to routes.php in config/, which runs the controllers in src/. They ask the models, which read and write MySQL, and show the templates. The static folder webroot/ and two quiet boxes, bin/ and plugins/Fines/, are at the right."></figure>
+</section>
+<section aria-labelledby="python">
+<h2 id="python"><a href="#python">Python</a></h2>
+<ul class="g-list">
+<li>A Django project, a FastAPI or Flask app, a Streamlit app, an MCP server, a package and a folder of scripts are apps with their own box. ikarita finds them from <code>pyproject.toml</code>, <code>setup.py</code>, <code>requirements.txt</code> or <code>manage.py</code>. It runs no Python code and needs no <code>python</code>.</li>
+<li>The known files of Django have their own words, for example <code>Django models</code> and <code>Django views</code>, and so have a <code>FastAPI router</code>, a <code>Flask blueprint</code> and the files with <code>database models</code>. The tests, the migrations and a virtual environment are no parts.</li>
+<li>Each import gives a line, also one inside a function or only for types. An <code>__init__.py</code> that only repeats names has no box: the line goes to the file that defines the name.</li>
+<li>A model or a module that Django names in a string, for example <code>ForeignKey("customers.Customer")</code> or <code>include("orders.urls")</code>, gives a dashed line.</li>
+<li>Each route is an entry point of the file that answers, for example <code>GET /api/v1/items/{id}</code>, at the line of its function. ikarita follows the prefix of each router of FastAPI, each blueprint of Flask, and each <code>include</code> and router of Django. <code>ANY</code> says that the code names no method, <code>ANY /accounts/*</code> that a package answers there, and <code>…</code> that the code gives a part only when it runs.</li>
+<li>The templates that a view shows and the pages of Streamlit are on the card of the file, and so are the commands, as a person types them (<code>manage.py close_orders</code>, <code>parcel send</code>), and the tools of an MCP server (<code>tool find</code>).</li>
+<li>Each schedule of Celery beat, APScheduler or Airflow is a job box, with a line to its code. A request to a fixed address, for example <code class="g-long">httpx.get("https://api.acme.dev")</code>, gives a line to the service of its host.</li>
+<li>Each notebook is a box with its title and its imports. ikarita never reads an output of a notebook.</li>
+<li>When a website and its API are two apps of one repository, a call such as <code>fetch("/api/v1/items")</code> gives a dashed line to the file that answers, in each language of the API. When two apps can answer, there is no line.</li>
+<li>When a file has no text in the description file, its description is its docstring, or the docstring of its one class. A docstring that only repeats the name counts as no description.</li>
+<li>A package of the catalog gives the box of its service, for example <code>anthropic</code>, <code>stripe</code> or <code>qdrant-client</code>. The database engine comes from the settings. When only a default names it, the card says so. ikarita never opens <code>.env</code>.</li>
+<li>Not found yet: the routes that a package adds, for example the ones of <code>allauth</code>. <a href="/guide/limits#not-there">All the limits of Python</a></li>
+</ul>
+</section>
+
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

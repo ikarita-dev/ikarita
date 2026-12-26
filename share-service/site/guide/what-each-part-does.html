@@ -1,0 +1,46 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>What each part does: the guide of {{NAME}}</title>
+<meta name="description" content="Click a box of the map to see what the part does, what it uses and what uses it, and add a description.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>What each part does</h1>
+<p class="g-lede">Click a box. Its card says what the part does, what it uses, and what uses it.</p>
+<section aria-labelledby="card">
+<h2 id="card"><a href="#card">Read the card</a></h2>
+<figure class="shot g-shot g-card"><img src="/site/img/app-card.webp" width="380" height="947" alt="The card of ReplyController.php in laravel.io: it saves and deletes the replies of the forum. It answers three addresses, uses five parts, and routes/ uses it."></figure>
+<p>This is <code>ReplyController.php</code> of <a href="https://github.com/laravelio/laravel.io">laravel.io</a>. An agent wrote its description for this page.</p>
+<ul class="g-list">
+<li><strong>What it does</strong>: a text that a person or an agent wrote, with its writer and its date.</li>
+<li><strong>Entry points</strong>: the addresses (URLs) that it answers.</li>
+<li><strong>Uses</strong>: the parts that it needs.</li>
+<li><strong>Used by</strong>: the parts that can break when you change it.</li>
+<li><code>exact</code>: the code proves the relation. <code>approximate</code>: the code only suggests it.</li>
+</ul>
+<p>In the list at the left, click a file to read its code beside the map.</p>
+</section>
+<section aria-labelledby="describe">
+<h2 id="describe"><a href="#describe">When it says “No description yet”</a></h2>
+<p>{{NAME}} never writes a description itself: it uses no LLM. So most boxes of a new map have none. You can add one in three ways:</p>
+<ol class="g-list">
+<li>Let your agent do it. It describes each part that it changes, after you <a href="/guide/install-and-set-up#map">add the map to your repository</a>.</li>
+<li>Click <strong>Add a description</strong> on the card, write one sentence, and click <code>Save</code>.</li>
+<li>Write it in the terminal, with the path of the file or the folder:</li>
+</ol>
+<div class="command"><code>{{NAME}} describe app/Http/Controllers/ReplyController.php 'Saves and deletes the replies of the forum.'</code><button type="button" class="copy" data-copy="{{NAME}} describe app/Http/Controllers/ReplyController.php &#x27;Saves and deletes the replies of the forum.&#x27;" hidden>Copy</button></div>
+<p>The text goes into <code>docs/{{NAME}}/descriptions/</code>. No code file changes. When the code changes after the text, the card says so. A comment at the top of a file is a description too.</p>
+<p><a href="/guide/agents-and-json#describe">All details of the descriptions</a></p>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

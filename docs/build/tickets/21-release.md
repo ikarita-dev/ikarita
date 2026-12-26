@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:23:05+09:00" }
 ---
 
 ## Question
@@ -956,8 +956,8 @@ keeps format 10 and the snapshot keeps version 20.
   The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the last
   step, on the last commit itself, after the merge of `0.1.0-alpha.39`.
 
-The release `0.1.0-alpha.39` is prepared on `release/0.1.0-alpha.39`, on
-2026-12-26; nothing is published. A person can follow one address in a Next.js app (I21,
+The release `0.1.0-alpha.39` is published on 2026-12-26 (run 51959299232, the tag
+on 8687e544f). A person can follow one address in a Next.js app (I21,
 D990 to D999), in `35c`. The release adds no crate. The map data keeps format 10 and the
 snapshot has version 20.
 

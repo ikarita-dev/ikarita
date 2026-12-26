@@ -2,8 +2,8 @@
 <!-- ikarita 0.1.0-alpha.42 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
-<title>Keep it current: the guide of ikarita</title>
-<meta name="description" content="Git hooks write the ikarita map again at each commit and merge, and a CI job fails when the map is not the map of the code.">
+<title>Keep it current: the reference of ikarita</title>
+<meta name="description" content="The git hooks and the CI job that keep the map current, and what to do when the map is old.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Keep it current: the guide of ikarita">
-<meta property="og:description" content="Git hooks write the ikarita map again at each commit and merge, and a CI job fails when the map is not the map of the code.">
+<meta property="og:title" content="Keep it current: the reference of ikarita">
+<meta property="og:description" content="The git hooks and the CI job that keep the map current, and what to do when the map is old.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -38,28 +38,52 @@
 </header>
 <div class="in g-layout">
 <details class="g-menu-small">
-<summary>Guide <span>4. Keep it current</span></summary>
+<summary>Reference <span>Keep it current</span></summary>
 <ol class="g-pages">
 <li><a href="/guide/">Start</a></li>
-<li><a href="/guide/read-the-map">Read the map</a></li>
-<li><a href="/guide/see-a-change">See a change</a></li>
-<li><a href="/guide/keep-it-current" aria-current="page">Keep it current</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
 <li><a href="/guide/share-with-your-team">Share with your team</a></li>
 <li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
-<li><a href="/guide/commands">Commands</a></li>
 </ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current" aria-current="page">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
 </details>
 <nav class="g-menu" aria-label="Guide">
 <p class="g-menu-title">Guide</p>
 <ol class="g-pages">
 <li><a href="/guide/">Start</a></li>
-<li><a href="/guide/read-the-map">Read the map</a></li>
-<li><a href="/guide/see-a-change">See a change</a></li>
-<li><a href="/guide/keep-it-current" aria-current="page">Keep it current</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
 <li><a href="/guide/share-with-your-team">Share with your team</a></li>
 <li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
-<li><a href="/guide/commands">Commands</a></li>
 </ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current" aria-current="page">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
 </nav>
 <main id="main" class="g-text">
 <h1>Keep it current</h1>
@@ -99,7 +123,7 @@ Run "ikarita map" and commit the result.</code></pre>
 <pre class="g-out"><code>[descriptions]
 required = true</code></pre>
 <p>Only the parts that the change touches count, so an old part with no description never fails. A description whose code changed never fails: the map only says that the code changed after the text. The variable <code>IKARITA_DESCRIPTIONS</code> in the settings of the GitHub repository (Settings, Secrets and variables, Actions, Variables), set to <code>warn</code> or <code>fail</code>, wins over the file. To run it yourself, use <code>ikarita check --base HEAD~1</code>.</p>
-<p>At a new version of ikarita, a job file that you did not change gets the new text. A job file that you changed gets only the new version, so it gives no base commit, and the check of the descriptions does not run. The <a href="https://github.com/ikarita-dev/ikarita#the-first-map-sets-up-the-repository">README</a> says how to add the base.</p>
+<p>At a new version of ikarita, a job file that you did not change gets the new text. A job file that you changed gets only the new version, so it gives no base commit, and the check of the descriptions does not run. <a href="/guide/install-and-set-up#map">How to add the base</a>.</p>
 </section>
 <section aria-labelledby="repair">
 <h2 id="repair"><a href="#repair">When CI says that the map is old</a></h2>
@@ -112,6 +136,11 @@ required = true</code></pre>
 <p>Resolve the conflicts in the code. Then run <code>ikarita map</code>, which resolves <code>docs/ikarita/</code>, and finish with <code>git commit</code>.</p>
 <p>After a merge, the hook can replace the new commit with the same commit plus the map. It prints both commits. To undo that merge, reset to <code>ORIG_HEAD</code>, not to <code>HEAD@{1}</code>.</p>
 </section>
+<section aria-labelledby="replaced">
+<h2 id="replaced"><a href="#replaced">When a hook replaces a commit</a></h2>
+<p>At a merge, a cherry-pick or a revert, git makes the commit before the hook can add the map. So the hook replaces that new commit with the same commit plus the map: the same parents, message, author, committer and signing key. It prints <code class="g-long">ikarita: the map was added to the commit &lt;old&gt;; it is now &lt;new&gt;.</code> The commit exists only in your clone at that time, so no shared history changes. When ikarita cannot copy the commit exactly (for example a commit signed with a key that is not your default key), it replaces nothing and says so; CI then finds the old map.</p>
+<p>To undo a merge or a pick that ikarita replaced, reset to <code>ORIG_HEAD</code> (after a merge) or, right after it, to <code>HEAD@{2}</code>. <code>HEAD@{1}</code> is the replaced commit, not the commit before. The entry of <code>git reflog</code> names the commit to reset to.</p>
+</section>
 <section aria-labelledby="hooks">
 <h2 id="hooks"><a href="#hooks">With your own folder of hooks</a></h2>
 <p>When the git setting <code>core.hooksPath</code> names a folder of hooks, or a hook manager writes the hooks, ikarita writes no hook by itself. Then the map does not update at each commit, and <code>ikarita map</code> and <code>ikarita check</code> print one line:</p>
@@ -120,9 +149,9 @@ required = true</code></pre>
 <div class="command"><code>ikarita hooks</code><button type="button" class="copy" data-copy="ikarita hooks" hidden>Copy</button></div>
 <p>In a folder outside the repository, such as <code>~/.githooks</code> for all your repositories, it adds the four hooks of ikarita. A hook that was there moves to <code>before-ikarita/</code> in that folder and still runs. In a repository with no map, the hooks do nothing. A second run changes nothing.</p>
 <p>With husky, lefthook, the pre-commit framework, or a folder of hooks inside the repository, it writes nothing. It prints the line to add to each hook. Add it in a commit that a person reviews.</p>
-<p>To remove the hooks, follow the steps in the <a href="https://github.com/ikarita-dev/ikarita#remove-the-hooks">README</a>.</p>
+<p>To remove the hooks, follow the steps in <a href="/guide/install-and-set-up#remove">Remove</a>.</p>
 </section>
-<a class="g-next" href="/guide/share-with-your-team"><span class="g-next-label">Next</span><span class="g-next-name">Share with your team <span class="arrow" aria-hidden="true">&rarr;</span></span></a>
+
 </main>
 </div>
 <footer class="foot">

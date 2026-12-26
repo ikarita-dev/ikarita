@@ -1,0 +1,32 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>How it works: the reference of {{NAME}}</title>
+<meta name="description" content="How {{NAME}} makes the map: the readers, the map data, the page, and what uses the network.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>How it works</h1>
+<p class="g-lede">{{NAME}} reads files, makes one set of data from them, and draws the map from this data.</p>
+<section aria-labelledby="readers">
+<h2 id="readers"><a href="#readers">From the code to the map</a></h2>
+<p>{{NAME}} reads the code with seven readers: Rust (the crates and modules of a Cargo workspace), Go (the modules and packages), TypeScript and JavaScript (the apps, their folders, their code files, the script blocks of their Vue, Svelte and Astro components, the pages and routes of Next.js, Astro and SvelteKit, and the pages of Nuxt), Ruby (the gems, the Rails apps and engines, the Rack apps and the Ruby programs, their folders and files, their <code>require</code> and constant names, the routes and views of Rails, the associations of the models and the jobs of their schedule files), PHP (the Laravel, Symfony and CakePHP apps, the Composer packages and the plain PHP websites, their folders and files, their class names and <code>require</code>, and the routes, views, commands and schedules of the frameworks), Python (the Django, FastAPI and Flask apps, the packages and the scripts, their folders and files, their imports, and the routes, templates and commands of the frameworks) and Wrangler (the data stores of the Workers, the websites that they serve, and their crons and queue consumers). The TypeScript and JavaScript reader also reads the crons of <code>vercel.json</code>. The Rust, Go, and TypeScript and JavaScript readers also give the packages and the addresses that the code uses; the Ruby reader gives the gems, the variables and the addresses, and the PHP reader the Composer packages, the variables, the addresses and the default database engine. The Python reader gives the packages of PyPI, the variables, the addresses and the default database engine. The TypeScript and JavaScript reader also reads the import map of a Rails or a Symfony app. The core finds in them the packages and the hosts of the catalog of outside services and databases (<code>crates/model/catalog/</code>). A reader only reads files; the Go reader also runs <code>go list</code>. No reader builds or runs your code. The TypeScript and JavaScript reader and the readers of Ruby, PHP, Python, Go and Rust also give the static folder of a website or a program and the paths of the files that the code reads; the core finds the content folders from these paths. The core turns the facts of the readers into the map data: the parts, their relations, the parts inside each part and the place of each box. The same map data gives the committed map in <code>docs/{{NAME}}/</code> (markdown pages with Mermaid pictures) and the interactive page of <code>{{NAME}} open</code>. So the two can never disagree.</p>
+<p>The map has no date and nothing of your computer: the same code gives the same bytes on each computer. That is why <code>{{NAME}} check</code> can compare the committed map with the map of the code. The git hooks write the map again at each commit, and the CI job runs <code>{{NAME}} check</code> at each push and pull request.</p>
+<p><code>{{NAME}} map</code>, <code>check</code>, <code>open</code> and <code>skill</code> never use the network. Only <code>share</code> and <code>unshare</code> do, and the page of <code>open</code> after a click on <code>Share</code>, only to its share service: the content policy of the page allows no other address.</p>
+</section>
+<section aria-labelledby="commands">
+<h2 id="commands"><a href="#commands">What each command does</a></h2>
+<p>Commit <code>docs/{{NAME}}/</code> with the code. Do not edit it by hand. In CI, run <code>{{NAME}} check</code>: it fails when the map is not the map of the code. Run <code>{{NAME}} --help</code> and <code>{{NAME}} &lt;command&gt; --help</code> for each option.</p>
+<p><code>{{NAME}} open</code> writes one page that holds everything in the cache folder of the user and opens it in the browser. In a terminal, a small server on <code>127.0.0.1</code> sends the page and waits, so the page can save the descriptions that you edit, and commit them; stop it with Ctrl+C. The page contacts nothing else until you click its button <code>Share</code>. One click locks the map in the browser, sends only the locked map to the share service, copies the link and shows when the link stops, with a button to delete it. With no network, the page shows the command to run instead. In a terminal, the view <code>Change</code> also lists the commits with the reason from their messages. Only this server gives the messages, and only to its own page. <code>{{NAME}} share</code> sends the same snapshot to a share service, locked on your computer, and prints a link. In both ways the key is only in the part of the link after <code>#</code>, so the service cannot read the map. Each person who has the complete link can open the map until the link stops (30 days by default, at most 90). A shared map holds the names of the files of your commits, also of the hidden files, new code that has its own box, and a new manifest such as <code>package.json</code>. It names and counts no other file that is in no commit, and it never holds the text of a file. Only the computer that made a share can delete it early: <code>{{NAME}} share --list</code> shows the shares of the command, and the message of the page deletes a share of the page. <code>share</code> and <code>unshare</code> are the only commands that use the network. The first <code>{{NAME}} map</code> installs a skill that tells an agent how to read and keep the map (<a href="/guide/agents-and-json#skill">more</a>). <code>{{NAME}} skill</code> installs it again, or in the folder of another agent tool with <code>--dir</code>.</p>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

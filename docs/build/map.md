@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:23:05+09:00" }
 ---
 
 ## Destination
@@ -188,7 +188,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   the descriptions that stay while a file cannot be read (`29a`, D985): it is released, with
   no new crate.
   `0.1.0-alpha.39` is follow one address for Next.js (`35c`, D990 to D1000), with snapshot 20:
-  it is prepared, with no new crate.
+  it is released, with no new crate.
   `0.1.0-alpha.40` is a map for each repository with Rust, with no `cargo`, and one broken
   manifest that takes only its own parts from the map (`04a`, D986, D1010 to D1014): it is
   prepared, with no new crate.

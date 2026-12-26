@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::{GUIDE, site_files};
+use super::{GUIDE, MOVED, REFERENCE, site_files};
 use crate::view::VERSION;
 
 fn root() -> PathBuf {
@@ -49,7 +49,7 @@ fn each_page_has_its_title_its_description_and_the_preview_of_a_link() {
 #[test]
 fn the_menu_of_the_guide_marks_its_page_and_links_to_the_next() {
     let pages = pages();
-    for (at, (name, title)) in GUIDE.iter().enumerate() {
+    for (at, (name, title)) in GUIDE.iter().chain(&REFERENCE).enumerate() {
         let (_, page) = pages
             .iter()
             .find(|(path, _)| path == &format!("site/guide/{name}.html"))
@@ -57,12 +57,38 @@ fn the_menu_of_the_guide_marks_its_page_and_links_to_the_next() {
         assert!(page.contains(&format!("<h1>{title}</h1>")), "{name}");
         // Guide in the bar, and the page in the two forms of the menu.
         assert_eq!(page.matches(" aria-current=\"page\"").count(), 3, "{name}");
+        // The reference has no order, so its pages have no next page.
         let next = GUIDE
             .get(at + 1)
             .map(|(next, _)| format!("<a class=\"g-next\" href=\"/guide/{next}\">"));
         match next {
             Some(link) => assert!(page.contains(&link), "{name}"),
             None => assert!(!page.contains("g-next"), "{name}"),
+        }
+    }
+}
+
+/// An old address of the guide still answers, with a link for each of its
+/// sections, and it is in no menu.
+#[test]
+fn a_moved_page_of_the_guide_links_to_the_new_place_of_each_section() {
+    let pages = pages();
+    for (name, title) in MOVED {
+        let (_, page) = pages
+            .iter()
+            .find(|(path, _)| path == &format!("site/guide/{name}.html"))
+            .expect("a moved page");
+        assert!(page.contains(&format!("<h1>{title}</h1>")), "{name}");
+        assert_eq!(page.matches(" aria-current=\"page\"").count(), 1, "{name}");
+        let places: Vec<&str> = page
+            .split("<li id=\"")
+            .skip(1)
+            .filter_map(|rest| rest.split_once('"').map(|(id, _)| id))
+            .collect();
+        assert_eq!(places.len(), 17, "{name}");
+        for id in places {
+            let link = format!("#{id}\">");
+            assert!(page.contains(&link), "{name}: {id}");
         }
     }
 }
@@ -173,7 +199,12 @@ fn the_sitemap_has_each_page_and_robots_txt_names_it() {
         .map(|(address, _)| address.strip_prefix(&host).expect("the host"))
         .collect();
     let mut expected = vec!["/".to_owned(), "/privacy".to_owned(), "/guide/".to_owned()];
-    expected.extend(GUIDE[1..].iter().map(|(name, _)| format!("/guide/{name}")));
+    expected.extend(
+        GUIDE[1..]
+            .iter()
+            .chain(&REFERENCE)
+            .map(|(name, _)| format!("/guide/{name}")),
+    );
     assert_eq!(found, expected);
     assert_eq!(
         text("robots.txt"),

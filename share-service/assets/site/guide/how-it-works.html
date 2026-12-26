@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.42 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>How it works: the reference of ikarita</title>
+<meta name="description" content="How ikarita makes the map: the readers, the map data, the page, and what uses the network.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.42">
+<script src="/site/site.js?v=0.1.0-alpha.42"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="How it works: the reference of ikarita">
+<meta property="og:description" content="How ikarita makes the map: the readers, the map data, the page, and what uses the network.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/" aria-current="page">Guide</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Reference <span>How it works</span></summary>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works" aria-current="page">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</details>
+<nav class="g-menu" aria-label="Guide">
+<p class="g-menu-title">Guide</p>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works" aria-current="page">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>How it works</h1>
+<p class="g-lede">ikarita reads files, makes one set of data from them, and draws the map from this data.</p>
+<section aria-labelledby="readers">
+<h2 id="readers"><a href="#readers">From the code to the map</a></h2>
+<p>ikarita reads the code with seven readers: Rust (the crates and modules of a Cargo workspace), Go (the modules and packages), TypeScript and JavaScript (the apps, their folders, their code files, the script blocks of their Vue, Svelte and Astro components, the pages and routes of Next.js, Astro and SvelteKit, and the pages of Nuxt), Ruby (the gems, the Rails apps and engines, the Rack apps and the Ruby programs, their folders and files, their <code>require</code> and constant names, the routes and views of Rails, the associations of the models and the jobs of their schedule files), PHP (the Laravel, Symfony and CakePHP apps, the Composer packages and the plain PHP websites, their folders and files, their class names and <code>require</code>, and the routes, views, commands and schedules of the frameworks), Python (the Django, FastAPI and Flask apps, the packages and the scripts, their folders and files, their imports, and the routes, templates and commands of the frameworks) and Wrangler (the data stores of the Workers, the websites that they serve, and their crons and queue consumers). The TypeScript and JavaScript reader also reads the crons of <code>vercel.json</code>. The Rust, Go, and TypeScript and JavaScript readers also give the packages and the addresses that the code uses; the Ruby reader gives the gems, the variables and the addresses, and the PHP reader the Composer packages, the variables, the addresses and the default database engine. The Python reader gives the packages of PyPI, the variables, the addresses and the default database engine. The TypeScript and JavaScript reader also reads the import map of a Rails or a Symfony app. The core finds in them the packages and the hosts of the catalog of outside services and databases (<code>crates/model/catalog/</code>). A reader only reads files; the Go reader also runs <code>go list</code>. No reader builds or runs your code. The TypeScript and JavaScript reader and the readers of Ruby, PHP, Python, Go and Rust also give the static folder of a website or a program and the paths of the files that the code reads; the core finds the content folders from these paths. The core turns the facts of the readers into the map data: the parts, their relations, the parts inside each part and the place of each box. The same map data gives the committed map in <code>docs/ikarita/</code> (markdown pages with Mermaid pictures) and the interactive page of <code>ikarita open</code>. So the two can never disagree.</p>
+<p>The map has no date and nothing of your computer: the same code gives the same bytes on each computer. That is why <code>ikarita check</code> can compare the committed map with the map of the code. The git hooks write the map again at each commit, and the CI job runs <code>ikarita check</code> at each push and pull request.</p>
+<p><code>ikarita map</code>, <code>check</code>, <code>open</code> and <code>skill</code> never use the network. Only <code>share</code> and <code>unshare</code> do, and the page of <code>open</code> after a click on <code>Share</code>, only to its share service: the content policy of the page allows no other address.</p>
+</section>
+<section aria-labelledby="commands">
+<h2 id="commands"><a href="#commands">What each command does</a></h2>
+<p>Commit <code>docs/ikarita/</code> with the code. Do not edit it by hand. In CI, run <code>ikarita check</code>: it fails when the map is not the map of the code. Run <code>ikarita --help</code> and <code>ikarita &lt;command&gt; --help</code> for each option.</p>
+<p><code>ikarita open</code> writes one page that holds everything in the cache folder of the user and opens it in the browser. In a terminal, a small server on <code>127.0.0.1</code> sends the page and waits, so the page can save the descriptions that you edit, and commit them; stop it with Ctrl+C. The page contacts nothing else until you click its button <code>Share</code>. One click locks the map in the browser, sends only the locked map to the share service, copies the link and shows when the link stops, with a button to delete it. With no network, the page shows the command to run instead. In a terminal, the view <code>Change</code> also lists the commits with the reason from their messages. Only this server gives the messages, and only to its own page. <code>ikarita share</code> sends the same snapshot to a share service, locked on your computer, and prints a link. In both ways the key is only in the part of the link after <code>#</code>, so the service cannot read the map. Each person who has the complete link can open the map until the link stops (30 days by default, at most 90). A shared map holds the names of the files of your commits, also of the hidden files, new code that has its own box, and a new manifest such as <code>package.json</code>. It names and counts no other file that is in no commit, and it never holds the text of a file. Only the computer that made a share can delete it early: <code>ikarita share --list</code> shows the shares of the command, and the message of the page deletes a share of the page. <code>share</code> and <code>unshare</code> are the only commands that use the network. The first <code>ikarita map</code> installs a skill that tells an agent how to read and keep the map (<a href="/guide/agents-and-json#skill">more</a>). <code>ikarita skill</code> installs it again, or in the folder of another agent tool with <code>--dir</code>.</p>
+</section>
+
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

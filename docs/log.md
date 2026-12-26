@@ -4,9 +4,12 @@
 
 - `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`; nothing is published. It has only repairs: the right checks of a Rails app (D1030), an action that gives data shows no page (D1031), and `cargo xtask ci` on a Mac also runs clippy for Linux.
 - A repair of the published versions: an address of a Rails app that always answers with JSON or a file had a page that it never shows, and a view for JSON hid the page or the stream of its action ([33h](/spec/33h-request-map-rails-addresses.md), D1031).
+- The guide for new engineers ([30b](/spec/30b-agent-install.md)), on `docs/guide-for-new-engineers`; nothing is published. Seven short pages, a reference of nine pages, a README of less than 250 lines, `CHANGELOG.md`, `CONTRIBUTING.md` and the form `What stopped you?`.
 
 ## 2026-12-26
 
+- The release `0.1.0-alpha.39` is published (run 51959299232, the tag on 8687e544f): in a Next.js app a person can follow one address, and a click on Change opens in each app.
+- The owner stopped new features: the last one is a comment of ikarita in a pull request. Then come a shorter guide and README, and the feedback of other engineers. Follow one address for Rails (I29) is paused on `feat/rails-follow`.
 - `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018, D1019).
 - Right addresses for Rust (I30, [33d](/spec/33d-request-map-rust-work.md), D1018, D1019), on `fix/addresses-with-no-prefix`, for `0.1.0-alpha.41`; nothing is published. In windmill 44 addresses that do not exist go and 23 real ones come. An address whose start the map does not know has `…`, and its card says it.
 - `cargo xtask ci` on a Mac also runs clippy for Linux ([16a](/spec/16a-repository.md)), on `fix/linux-dead-helper`; nothing is published. The job `lint` of `0.1.0-alpha.40` failed on Linux with an error that no check on a Mac could find. The test that had lost its check of the entries has it again.

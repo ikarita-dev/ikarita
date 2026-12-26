@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:23:05+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,22 +14,22 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.38` (2026-12-26, run 51932717692), tag
-  `v0.1.0-alpha.38` on `4040a98b`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.39` (2026-12-26, run 51959299232), tag
+  `v0.1.0-alpha.39` on `8687e544f`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943).
-- **Prepared, not published:** `0.1.0-alpha.39` on `release/0.1.0-alpha.39`: follow one
-  address for Next.js (I21), and a click on Change that opens in each app (D1016, D1017).
-- **Prepared after it, not published:** `0.1.0-alpha.40` on `release/0.1.0-alpha.40`: a file
+- **Prepared, not published:** `0.1.0-alpha.40` on `release/0.1.0-alpha.40`: a file
   that ikarita cannot read never stops the map, Rust code needs no `cargo`, and the order of
   the members of a workspace does not change the map.
-- **Prepared after that, not published:** `0.1.0-alpha.41` on `release/0.1.0-alpha.41`: the right
+- **Prepared after it, not published:** `0.1.0-alpha.41` on `release/0.1.0-alpha.41`: the right
   addresses of a Rust app with Axum (I30).
 - **Prepared after that, not published:** `0.1.0-alpha.42` on `release/0.1.0-alpha.42`: the right
   checks of a Rails app, only repairs.
-- **Paused:** follow one address for Rails (I29), on `feat/rails-follow`. The owner stopped new
-  features on 2026-12-26 for promotion, the guide and feedback. `docs/TASKS.md` of that branch has
-  the state.
+- **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
+  pull request. Then come a shorter guide and README, and the feedback of other engineers.
+- **In work:** the comment in a pull request, on `docs/pull-request-comment`.
+- **Paused:** follow one address for Rails (I29), on `feat/rails-follow`. Its state is in
+  `docs/TASKS.md` of that branch. Keep the branch.
 - **The second part of the audit** (a reader answers questions with only the map) waits: the
   owner chooses the moment.
 - **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
@@ -41,13 +41,12 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.39` (with `feat/next-follow`,
-  `fix/service-ports-of-the-tests` and `fix/lines-with-no-route`), `release/0.1.0-alpha.40` (with
+- **Branches with work on them:** `release/0.1.0-alpha.40` (with
   `fix/one-manifest-stops-the-map` and `fix/order-of-members`), `release/0.1.0-alpha.41` (with
   `fix/addresses-with-no-prefix`), `release/0.1.0-alpha.42` (with
   `fix/rails-callbacks-and-redirects` and `fix/linux-dead-helper`), the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.38`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.39`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -80,7 +79,7 @@ and the newest entries of the [log](/log.md).
   `go.mod` or Wrangler file takes only its own parts from the map, and the terminal and the page
   name it (D1010 to D1013). The order of the members of a workspace changes nothing (I27, D1014).
   Snapshot 20, map data format 10. The owner has not confirmed the decisions of the lead.
-- **`0.1.0-alpha.39`** (prepared, not published): follow one address for
+- **`0.1.0-alpha.39`** (run 51959299232): follow one address for
   Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D1000), with the
   actions, the sign-in library and the gaps. Snapshot 20, map data format 10. Tables in SQL
   text, Supabase, tRPC and the packages of the repository come later. The owner has not
