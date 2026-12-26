@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.42 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.43 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Marks and words of the map: the reference of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.42">
-<script src="/site/site.js?v=0.1.0-alpha.42"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.43">
+<script src="/site/site.js?v=0.1.0-alpha.43"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -117,14 +117,14 @@
 <p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, and where its code is.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/next-card.webp" width="380" height="624" loading="lazy" alt="The card of the folder lib/ of a bike workshop: what it does, who wrote it, and the parts that it uses and that use it."></figure>
 <ul class="g-list">
-<li><strong>What it does</strong>: the description from the description file, with who wrote it, when and for which commit, and the doc comment in the code when there is one. When you run <code>ikarita open</code> in a terminal, the card also has <code>Edit</code> or <code>Add a description</code>: see <a href="/guide/agents-and-json#describe">how to write a description</a>.</li>
+<li><strong>What it does</strong>: the description from the description file, with who wrote it, when and for which commit, and the doc comment in the code when there is one. In the map of <code>ikarita open</code>, the card also has <code>Edit</code> or <code>Add a description</code>: see <a href="/guide/agents-and-json#describe">how to write a description</a>.</li>
 <li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
 <li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript, JavaScript or Python, a <code>require</code> in Ruby, a class name in PHP, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby, or a model that Django names in a string.</li>
 </ul>
 </section>
 <section aria-labelledby="file">
 <h2 id="file"><a href="#file">Read a file in the map</a></h2>
-<p>Run <code>ikarita open</code> in a terminal, then click a file in the list. Its text opens over the picture. The list stays, so you can click the next file.</p>
+<p>Run <code>ikarita open</code>, then click a file in the list. Its text opens over the picture. The list stays, so you can click the next file.</p>
 <figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/read.webp" width="1100" height="640" loading="lazy" alt="The file README.md of a CakePHP app, open as a formatted document beside the list Parts."></figure>
 <ul class="g-list">
 <li>A Markdown file shows as a document. Each other text file shows with line numbers. A link to another file of the repository opens that file.</li>
@@ -157,7 +157,7 @@
 <p>In a CakePHP, a Laravel or a Next.js app, and in a Rust app with Axum, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The addresses on the card of the app and of a controller do the same. The boxes that are not on the way become quiet.</p>
 <figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/follow.webp" width="1440" height="820" loading="lazy" alt="The address /repairs/{id}/close of a small CakePHP app. The picture shows its way from routes.php to RepairsController::close, to the tables that it reads and writes in MySQL, and to the page. The card at the right says the same way in steps."></figure>
 <ul class="g-list">
-<li>The number on a box is the number of the step in the card. Each step has the file and the line in the code. When you run <code>ikarita open</code> in a terminal, a click opens the file at this line.</li>
+<li>The number on a box is the number of the step in the card. Each step has the file and the line in the code. In the map of <code>ikarita open</code>, a click opens the file at this line.</li>
 <li><code>can read</code> and <code>can write</code>: the code of this address can reach the table. A request does not always do it. <code>Perhaps</code> says that the code does not prove it.</li>
 <li>When a query has a table that ikarita cannot name, a step says it with the number of these queries.</li>
 <li><code>What the map does not follow</code> is always there: the code before the address (sign-in, permissions, middleware), events and jobs, and code that the app chooses only when it runs.</li>
@@ -198,7 +198,7 @@
 </section>
 <section aria-labelledby="why">
 <h2 id="why"><a href="#why">Where and why</a></h2>
-<p>When you run <code>ikarita open</code> in a terminal, the change view also lists the changes: one row for each commit since the compared commit, the newest first. Each row has the reason and the places that it changed. The work that is not committed yet is the first row.</p>
+<p>In the map of <code>ikarita open</code>, the change view also lists the changes: one row for each commit since the compared commit, the newest first. Each row has the reason and the places that it changed. The work that is not committed yet is the first row.</p>
 <figure class="shot pan g-shot" data-pan-start="1"><img src="/site/img/why.webp" width="1440" height="820" loading="lazy" alt="The change view of a bike workshop in Next.js. At the right, the list of five changes, each with its reason and its places, for example: pay an invoice online, customers had to come back to the shop only to pay. The first row is the work that is not committed yet."></figure>
 <ul class="g-list">
 <li>Click a change. The picture marks only its places. The card has the reason, the addresses to check and the files.</li>

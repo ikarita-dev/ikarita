@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.42 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.43 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Install and set up: the reference of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.42">
-<script src="/site/site.js?v=0.1.0-alpha.42"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.43">
+<script src="/site/site.js?v=0.1.0-alpha.43"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -93,15 +93,15 @@
 <p>ikarita needs git 2.31 or later. To read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. Rust, TypeScript, JavaScript, Ruby, PHP and Python need nothing more: no <code>cargo</code>, no toolchain and no Node.js.</p>
 <h3>macOS and Linux</h3>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.42</span> from GitHub, checks its SHA-256 against <code>SHA256SUMS</code>, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. A wrong checksum stops it, and it installs nothing. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
+<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.43</span> from GitHub, checks its SHA-256 against <code>SHA256SUMS</code>, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. A wrong checksum stops it, and it installs nothing. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
 <p>ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not supported yet.</p>
-<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.42</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.42</code>.</p>
+<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.43</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.43</code>.</p>
 <p><code class="g-long">IKARITA_VERSION=&lt;version&gt;</code> installs another version, <code class="g-long">IKARITA_INSTALL_DIR=&lt;folder&gt;</code> another folder, and <code>IKARITA_NO_SKILL=1</code> no skill. Put the variable before <code>sh</code>, for example <code>| IKARITA_NO_SKILL=1 sh</code>.</p>
 <h3 id="rust"><a href="#rust">With Rust</a></h3>
 <p><code>cargo install</code> builds ikarita in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
-<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.42</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.42" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.43</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.43" hidden>Copy</button></div>
 <p>With <a href="https://github.com/cargo-bins/cargo-binstall#installation">cargo-binstall</a>, an extra tool of cargo, there is no build:</p>
-<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.42</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.42" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.43</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.43" hidden>Copy</button></div>
 <p>Each version is a pre-release for now, so both cargo commands name it.</p>
 </section>
 <section aria-labelledby="binaries">
@@ -177,7 +177,7 @@ To commit the map, you can run:
 </section>
 <section aria-labelledby="source">
 <h2 id="source"><a href="#source">Build from source</a></h2>
-<p>A build from source (a clone, <code>cargo install --path</code> or <code>--git</code>) is not a release: crates.io can lack its version. So it writes no CI job file and never raises the version of a map, and a new map gets its version with <code>+source</code> (for example <code>0.1.0-alpha.42+source</code>). The first release build (from crates.io, or a binary of a release) that runs on that map gives it its own version and writes the CI job file. A map that a build from source made with a newer version than this alpha still needs that build until the version is published, because this alpha does not write over it.</p>
+<p>A build from source (a clone, <code>cargo install --path</code> or <code>--git</code>) is not a release: crates.io can lack its version. So it writes no CI job file and never raises the version of a map, and a new map gets its version with <code>+source</code> (for example <code>0.1.0-alpha.43+source</code>). The first release build (from crates.io, or a binary of a release) that runs on that map gives it its own version and writes the CI job file. A map that a build from source made with a newer version than this alpha still needs that build until the version is published, because this alpha does not write over it.</p>
 </section>
 
 </main>

@@ -2,12 +2,12 @@
 type: Runbook
 title: "Set up ikarita for a person"
 description: "What a coding agent does to install ikarita and open the map, with the approval of the person."
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:12:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
 ---
 
 # Set up ikarita for a person
 
-You are a coding agent. A person gave you this page so that you install ikarita 0.1.0-alpha.42
+You are a coding agent. A person gave you this page so that you install ikarita 0.1.0-alpha.43
 and show them the map of their repository: its apps, services and databases, and what uses what.
 ikarita itself uses no LLM. It reads your code and draws the map. If your tool gave you only a summary, get the full text: `curl -fsSL https://ikarita.dev/setup.md`
 
@@ -37,7 +37,7 @@ command -v go
 ```
 
 - **System:** macOS or Linux, on arm64 or x86-64, with git 2.31 or later. If not, see the end.
-- **ikarita:** 0.1.0-alpha.42 or newer: install nothing. Older: update it in the folder where it is.
+- **ikarita:** 0.1.0-alpha.43 or newer: install nothing. Older: update it in the folder where it is.
 - **`PATH`:** the second line shows what a new terminal finds. Your own shell can differ. The file
   to change: `~/.zshrc`; for bash `~/.bashrc`, or `~/.bash_profile` on macOS; fish needs no file.
 - **Repository:** the current folder. If it is in no git repository, ask which one.
@@ -53,7 +53,7 @@ ALREADY HERE
   git 2.50.1
 
 I INSTALL WHEN YOU SAY YES
-  ikarita 0.1.0-alpha.42, in ~/.local/bin
+  ikarita 0.1.0-alpha.43, in ~/.local/bin
   its skill for agents, in ~/.claude/skills
   and ~/.agents/skills
 
@@ -83,18 +83,18 @@ Run `curl -fsSL https://ikarita.dev/install.sh | sh`
 
 - Another folder: end with `| IKARITA_INSTALL_DIR=<folder> sh`. No skill: end with
   `| IKARITA_NO_SKILL=1 sh`. Only the skill is missing: run `ikarita skill`, not the script.
-- Check that `~/.local/bin/ikarita --version` prints `ikarita 0.1.0-alpha.42`. Use this full path in
+- Check that `~/.local/bin/ikarita --version` prints `ikarita 0.1.0-alpha.43`. Use this full path in
   the next steps, because your shell keeps its old `PATH`.
 - When the script prints a `PATH` line and the list had it, add it as a new last line of the file
   that the script names (with fish, run it). Then run the second line of step 1 again: it must find `ikarita`.
 
 ## Step 4: open the map
 
-1. In the repository, run `ikarita open --json`. It opens the browser and ends. When `browser` is
-   false, give the person at this computer the path in `page`. In the cloud, offer the link of step 5.
-2. Run `ikarita map --dry-run --json` into a temporary file outside the repository. It writes no map.
-   In `map.data.parts`, read `label` and `word` of the parts whose `role` is not `inside`: `app`,
-   `outside` (a service), `data` or `job`. Then delete the file.
+1. In the repository, run `ikarita open --json`. It opens the browser and ends; its server
+   stops 30 minutes after the last page closed. With `address` null, the map is the file in `page`, with no list
+   of commits. With `browser` false, give the person that path. In the cloud, offer the link of step 5.
+2. Run `ikarita map --dry-run --json` into a temporary file outside the repository, and delete it after. In
+   `map.data.parts`, read `label` and `word` of each part with the `role` `app`, `outside` (a service), `data` or `job`.
 3. Say in two or three sentences what the map shows. Name only parts that are in this data.
 
 ## Step 5: ask one question, with two offers, and wait for the answer
@@ -115,6 +115,6 @@ Leave out an empty heading: **Installed**, **Already here**, **Changed** (each f
 
 - **Windows** is not supported yet. For another system or CPU, the script names a `cargo install`
   command: give it to the person. Stop, and look for no other way.
-- **An old git:** the person updates it. **No network, or a sandbox blocks it:** ask to allow it.
-- **A wrong checksum:** nothing was installed. Do not download it from another place.
+- **An old git:** the person updates it. **A wrong checksum:** nothing was installed; use no other place.
+- **No network, or a sandbox** (`open` fails or `address` is null): ask the person to allow the command.
 - **A warning about the skill, or an error of `open`:** say what it says. Do not repair the code.

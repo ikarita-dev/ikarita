@@ -3,7 +3,7 @@
 > ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
 > Ruby, PHP and Python code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.42, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.43, for
 > macOS and Linux. Windows is not supported yet.
 
 ikarita itself uses no LLM. It reads your code and draws the map.
@@ -16,7 +16,7 @@ to wait for a yes. This page is the reference of the commands.
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.42 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.43 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -24,10 +24,10 @@ to wait for a yes. This page is the reference of the commands.
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.42` builds
+- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.43` builds
   ikarita in one to two minutes. It needs Rust 1.89 or later and a C
   compiler. With cargo-binstall, an extra tool of cargo, there is no build:
-  `cargo binstall ikarita@0.1.0-alpha.42`.
+  `cargo binstall ikarita@0.1.0-alpha.43`.
 
 ## What the map shows
 
@@ -50,15 +50,15 @@ to wait for a yes. This page is the reference of the commands.
 - For Laravel, CakePHP and Rust with Axum: the way of one address in the page of `ikarita open`:
   the route, the code, the tables that it can read and write, and the page. The
   card says what the map does not follow. Not yet for another framework.
-- For Rust with Axum and SQL: the card of a table in `ikarita open` in a terminal, with
+- For Rust with Axum and SQL: the card of a table in `ikarita open`, with
   its columns, the tables that a foreign key joins with it, and a `SELECT` to copy.
   ikarita never connects to a database. A shared map never holds this. Not yet for
   Laravel, CakePHP or another framework.
-- In the change view of `ikarita open` in a terminal: the commits since the
+- In the change view of `ikarita open`: the commits since the
   compared commit, each with the reason from its message, its places and its
   addresses to check. ikarita writes no reason itself: write it in the body of
   each commit. A shared map never holds a message.
-- The text of a file, at a click, only in `ikarita open` in a terminal. A
+- The text of a file, at a click, only in `ikarita open`. A
   shared map never holds it.
 - For TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust: each content folder that the code
   reads, with the pages that show it (`shown at`), and the static folder
@@ -82,7 +82,11 @@ to wait for a yes. This page is the reference of the commands.
 
 Run each command in a folder of the git repository.
 
-- `ikarita open`: opens the map in the browser of this computer.
+- `ikarita open`: opens the map in the browser of this computer and ends. A
+  small server on 127.0.0.1 continues, and stops by itself 30 minutes after the
+  last page closed. With no server or no browser, for example in a sandbox,
+  the map is a file with no list of commits: ask the person to allow the
+  command. `--json` gives `address`, `page` and `server.stopNow`.
 - `ikarita share --days 7 --json`: sends a locked map to
   https://ikarita.dev and prints one JSON document. Its key `link` opens
   the map for 7 days.
@@ -101,7 +105,7 @@ Run each command in a folder of the git repository.
 
 ## Show the map to the person
 
-- The person is at this computer: run `ikarita open`.
+- The person is at this computer: run `ikarita open`. It returns.
 - The person wants a link to copy, is at another computer, or you run in
   the cloud: also run `ikarita share --days 7 --json` and write its `link`
   in your reply.

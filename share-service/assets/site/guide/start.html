@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.42 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.43 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Start: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.42">
-<script src="/site/site.js?v=0.1.0-alpha.42"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.43">
+<script src="/site/site.js?v=0.1.0-alpha.43"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -104,7 +104,7 @@
 <ol class="agent-steps" aria-labelledby="agent-steps">
 <li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
 <li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/agents-and-json#list">See an example of the list</a></li>
-<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.42</span> and its skill for agents, with the official script.</li>
+<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.43</span> and its skill for agents, with the official script.</li>
 <li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
 </ol>
 </div>
@@ -112,7 +112,7 @@
 <div class="way" id="terminal" role="tabpanel" aria-labelledby="tab-terminal">
 <h3 id="by-hand">In your terminal</h3>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<pre class="g-out"><code>Installed ikarita 0.1.0-alpha.42 in ~/.local/bin
+<pre class="g-out"><code>Installed ikarita 0.1.0-alpha.43 in ~/.local/bin
 Installed the ikarita skill for your coding agents:
   ~/.claude/skills/ikarita/   (Claude Code)
   ~/.agents/skills/ikarita/   (Codex and other agents)</code></pre>
@@ -147,7 +147,7 @@ Installed the ikarita skill for your coding agents:
 </section>
 <section aria-labelledby="change">
 <h2 id="change"><a href="#change">Understand one change</a></h2>
-<p>In the map of <code>ikarita open</code>, click <strong>Change</strong>, then click a commit in the list. Did your agent open the map? Then run <code>ikarita open</code> in a terminal first: only that map has the list.</p>
+<p>In the map of <code>ikarita open</code>, click <strong>Change</strong>, then click a commit in the list.</p>
 <figure class="shot pan g-shot g-pic" data-pan-start="1"><a href="/site/img/app-change-full.webp" title="Open the complete window"><img src="/site/img/app-change.webp" width="760" height="690" loading="lazy" alt="One commit of laravel.io, Enforce thread locks on direct reply submissions. The card has the reason from the commit message, and one address to check: POST /replies. The changed folder Requests/ is orange."></a></figure>
 <p>An agent wrote this commit. The card says <strong>why</strong>, in the words of the commit message. It also says what to check: of 59 addresses, only <code>POST /replies</code> uses the changed code.</p>
 <p>Or ask your agent:</p>
