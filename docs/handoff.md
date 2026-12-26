@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:40:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -22,7 +22,7 @@ and the newest entries of the [log](/log.md).
   folder of the helpers in a Next.js app (I20, the owner accepted its form on 2026-12-26), a
   broken file never removes a description (I25), and the first `open` does not wait for the
   dates of the descriptions (I18).
-- **In preparation:** `0.1.0-alpha.39` on `release/0.1.0-alpha.39`: follow one address for
+- **Prepared after it, not published:** `0.1.0-alpha.39` on `release/0.1.0-alpha.39`: follow one address for
   Next.js (I21).
 - **In work:** a manifest that
   ikarita cannot read never stops the map, on `fix/one-manifest-stops-the-map`.
@@ -56,8 +56,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.39`** (in preparation, not published): follow one address for
-  Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D999), with the
+- **`0.1.0-alpha.39`** (prepared, not published): follow one address for
+  Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D1000), with the
   actions, the sign-in library and the gaps. Snapshot 20, map data format 10. Tables in SQL
   text, Supabase, tRPC and the packages of the repository come later. The owner has not
   confirmed the decisions of the lead.

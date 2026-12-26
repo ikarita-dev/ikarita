@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:40:00+09:00" }
 ---
 
 ## Question
@@ -872,13 +872,30 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.39` is in preparation on `release/0.1.0-alpha.39`, on
+The release `0.1.0-alpha.39` is prepared on `release/0.1.0-alpha.39`, on
 2026-12-26; nothing is published. A person can follow one address in a Next.js app (I21,
 D990 to D999), in `35c`. The release adds no crate. The map data keeps format 10 and the
 snapshot has version 20.
 
-- **Not done yet:** the complete browser tests; and the update of each example from
-  `0.1.0-alpha.38`.
+- **The way beside the card** (D1000). At 1440 × 900, no lit part of 533 addresses in 15 apps is
+  under the card or out of the window. In the size of the map of the home page, a part leaves
+  the window at 50 % in two very large apps only. `0.1.0-alpha.38` had the fault for Axum.
+- **The size of the page.** The style and the script have 213 060 bytes from the local server,
+  222 569 as a local page in a file, 212 499 in the mode `file` and 219 142 in the mode
+  `shared`, with a limit of 224 000 for each (D997).
+- **The first picture** of `example-fleet` shows in 256 ms on the normal machine (12g), and the
+  served page in 125 ms. The limit is 300 ms.
+- **The work of `open --out`** is 5 % more than in `0.1.0-alpha.38` for `dubinc/dub` and 10 %
+  more for `formbricks/formbricks`, in instructions of the processor.
+- **A repository on `0.1.0-alpha.38`.** The local builds of the two versions ran on each example
+  that `0.1.0-alpha.38` can read (189 of 195). `check` on the old map gives exit 1, and `check` of
+  `0.1.0-alpha.38` on the new map gives exit 2. After `map`, `check` gives exit 0. The example
+  with a page that is not of ikarita (`committed-map-safety`) fails, as it must. No page comes and
+  no page goes. In 187 examples only the version changes. In `js-next-workshop` the false line of
+  `lib/payments.ts` to the database goes (D995), and in `js-pattern-next` one approximate address
+  is sure.
+- **The tests.** `cargo xtask ci` passes. The complete browser tests in Chromium, Firefox and
+  WebKit pass: 1 424, with 13 skipped. The tests of the share service and of `share` pass.
 
 The release `0.1.0-alpha.38` is prepared on `release/0.1.0-alpha.38`, on
 2026-12-26; nothing is published. It has three parts. The first one: the page of `ikarita open` in a
