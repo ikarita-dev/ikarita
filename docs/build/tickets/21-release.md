@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:06:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:09:00+09:00" }
 ---
 
 ## Question
@@ -924,8 +924,8 @@ The release adds no crate. The map data keeps format 10 and the snapshot keeps v
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
-The release `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`, on
-2026-12-27; nothing is published. It has only repairs: the right checks of a Rails app (D1030,
+The release `0.1.0-alpha.42` is published on 2026-12-27 (run 52014688796, the tag
+on a1a6876b8). It has only repairs: the right checks of a Rails app (D1030,
 D1031, in `33h`), and clippy for Linux in `cargo xtask ci` on a Mac (`16a`). The release adds no
 crate. The map data keeps format 10 and the snapshot keeps version 20.
 

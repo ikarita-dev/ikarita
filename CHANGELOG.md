@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:06:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:09:00+09:00" }
 ---
 
 # Changelog
@@ -13,7 +13,7 @@ that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
 
-## `0.1.0-alpha.44`
+## `0.1.0-alpha.44` (2026-12-27)
 
 New since `0.1.0-alpha.43`: **a Livewire component of a Laravel app has its addresses to check.**
 
@@ -69,7 +69,7 @@ that they use change. In each other repository, only the version changes.
 
 An update from an older version also brings what each version below changed.
 
-## `0.1.0-alpha.43`
+## `0.1.0-alpha.43` (2026-12-27)
 
 New since `0.1.0-alpha.42`: **the map that your agent opens says why the code changed.** When your
 agent opens the map, you now see the list of commits, the reasons and what is different, as in
