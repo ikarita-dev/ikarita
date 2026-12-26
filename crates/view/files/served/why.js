@@ -10,7 +10,6 @@ const FEW_ADDRESSES = 10;
 const CARD_ADDRESSES = 6;
 // The files that are in no commit: the key of the position, and its row.
 const NOW = 'now';
-const NO_LINE = 'no line here';
 const NO_REASON = 'The commit gives no reason.';
 // Rows of the list "Parts" whose files run in no request.
 const QUIET_WORDS = /^(documents|test code|CI)$/;
@@ -20,20 +19,22 @@ const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\
 function makeWhy(page) {
   const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move } = page;
   let commits = [];
-  let unread = null;
+  let [unread, lost] = [];
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
-  const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
-  const differs = globalThis.{{NAME}}Differs({ ...page, key });
+  const differs = globalThis.{{NAME}}Differs(page);
   const keyOf = (item) => item.commit.slice(0, 10);
   const chosen = () => commits.find((item) => keyOf(item) === world.commit) || null;
-  fetch('/reasons', { headers: { 'X-{{NAME}}-Key': key } }).then((answer) => answer.json()).then((all) => {
+  globalThis.{{NAME}}Ask('/reasons').then((all) => {
     ({ commits, unread } = all);
     if (all.notCommitted.length > 0) commits.unshift({ commit: NOW, day: 'Now', subject: 'Not committed yet', body: '', files: all.notCommitted });
     // A short hash that a person wrote is enough.
     const same = world.commit && commits.find((item) => item.commit.startsWith(world.commit));
     const notices = world.commit && !same ? [`The position names a commit that is not in this list of changes: ${world.commit}.`] : [];
     if (world.view === 'change' || world.commit) move({ commit: same ? keyOf(same) : null }, { replace: true, redraw: true, notices });
-  }).catch(() => {});
+  }).catch(() => {
+    lost = globalThis.{{NAME}}Gone('see the changes');
+    if (lost) move({}, { replace: true, redraw: true });
+  });
 
   // The name of a box as the picture has it: `telephony/`, `public_assets.rs`.
   const nameOf = ({ box, part }) => box.querySelector('.label')?.textContent || part.label;
@@ -249,7 +250,7 @@ function makeWhy(page) {
     return more;
   }
 
-  const listCard = () => [
+  const listCard = () => lost ? element('p', 'none-here', lost) : [
     element('div', 'card-head', element('h2', 'card-label', plural(commits.length, 'change'))),
     element('p', 'why-hint', 'Newest first. The words come from the commit messages: {{NAME}} writes none of them. Select a change to see where it is.'),
     rowsOf(commits.slice(0, FIRST_ROWS)),
@@ -306,7 +307,7 @@ function makeWhy(page) {
 
   const sayOnly = (own) => about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${own.subject}`));
   return {
-    ready: () => commits.length > 0,
+    ready: () => lost || commits.length > 0,
     choose,
     // The address on the picture, inside the change or not (36b).
     follow(number, way) {

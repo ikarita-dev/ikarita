@@ -40,7 +40,7 @@ Indirect: 42 more parts, through the parts above.
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:151`](../../../../src/commands/map.rs#L151)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/agents.rs:11`](../../../../src/hook/agents.rs#L11)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 

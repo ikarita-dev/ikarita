@@ -7,7 +7,7 @@ use std::os::fd::AsFd;
 
 fn main() {
     let version = env!("CARGO_PKG_VERSION");
-    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    let mut args: Vec<_> = std::env::args_os().skip(1).collect();
     let test = std::env::var_os(ikarita_exec::test_variable());
     // The tool started as its own parse child (03e).
     let child_test = test.as_ref().and_then(|value| value.to_str());
@@ -17,6 +17,8 @@ fn main() {
     if let Ok(program) = std::env::current_exe() {
         ikarita::parse_child::turn_on(program, version, test);
     }
+    // The second run of `open` for an agent (23c).
+    let waiting = ikarita::commands::open::background::second_run(&mut args);
     ikarita::defects::quiet_panics();
     ikarita::stop_on_signals();
     let folder = std::env::current_dir().unwrap_or_default();
@@ -37,6 +39,7 @@ fn main() {
         // Set by `build.rs` for a build of the published package or of
         // the release workflow (11c, "The builds").
         release: cfg!(release_build),
+        waiting,
         out: &mut stdout.lock(),
         err: &mut stderr.lock(),
         out_terminal,

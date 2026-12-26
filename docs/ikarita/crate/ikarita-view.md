@@ -96,4 +96,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-view::comments`](ikarita-view/comments.md) · Leaves out the comment lines of the script and the style in each delivery of the page, so a person downloads less and the source keeps its explanations. · uses 0, used by 1
 - [module `ikarita-view::served`](ikarita-view/served.md) · The parts of the page that need the local server: the edit of a description (29c; D526) and the text of a file (34a). · uses 2, used by 2
-- [static folder `crates/view/files`](ikarita-view/static-folder-files.md) · Static folder: files `46 .js, 16 .css, 1 .html`. · uses 0, used by 1
+- [static folder `crates/view/files`](ikarita-view/static-folder-files.md) · Static folder: files `47 .js, 16 .css, 1 .html`. · uses 0, used by 1

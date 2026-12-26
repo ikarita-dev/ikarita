@@ -23,11 +23,12 @@ None.
 ## Uses
 
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · path in the code · [`src/main.rs:11`](../../../../src/main.rs#L11)
-- [module `ikarita::cli`](cli.md) · approximate · path in the code · [`src/main.rs:32`](../../../../src/main.rs#L32)
-- [module `ikarita::defects`](defects.md) · approximate · path in the code · [`src/main.rs:20`](../../../../src/main.rs#L20)
+- [module `ikarita::cli`](cli.md) · approximate · path in the code · [`src/main.rs:34`](../../../../src/main.rs#L34)
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/main.rs:21`](../../../../src/main.rs#L21)
+- [module `ikarita::defects`](defects.md) · approximate · path in the code · [`src/main.rs:22`](../../../../src/main.rs#L22)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/main.rs:14`](../../../../src/main.rs#L14)
 
-Indirect: 44 more parts, through the parts above.
+Indirect: 43 more parts, through the parts above.
 
 ## Used by
 
@@ -40,10 +41,12 @@ flowchart TB
   crate__ikarita__binary_ikarita["binary ikarita"]:::this
   crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita__cli["module cli"]
+  crate__ikarita__commands["module commands"]
   crate__ikarita__defects["module defects"]
   crate__ikarita__parse_Uchild["module parse_child"]
   crate__ikarita__binary_ikarita -.-> crate__ikarita_exec
   crate__ikarita__binary_ikarita -.-> crate__ikarita__cli
+  crate__ikarita__binary_ikarita -.-> crate__ikarita__commands
   crate__ikarita__binary_ikarita -.-> crate__ikarita__defects
   crate__ikarita__binary_ikarita -.-> crate__ikarita__parse_Uchild
   classDef this stroke-width:3px

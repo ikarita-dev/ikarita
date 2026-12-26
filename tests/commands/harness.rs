@@ -146,6 +146,10 @@ impl TestRepo {
             // The test binary is a build from source; the tests of the
             // other rules run it as a release build (11c, "The builds").
             (RELEASE_VARIABLE, OsString::from("1")),
+            // `open` refuses the browser of the person who runs the tests,
+            // and a server that a test leaves stops soon (23c).
+            ("IKARITA_TEST_RUN", OsString::from("1")),
+            ("IKARITA_TEST_QUIET_MS", OsString::from("20000")),
             // The block of AGENTS.md (D340) is off, so that the tests of
             // the other rules see only their files; the tests of the
             // block set the variable empty.

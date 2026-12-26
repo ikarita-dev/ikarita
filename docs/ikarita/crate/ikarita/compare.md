@@ -36,7 +36,7 @@ Indirect: 44 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/hook.rs:16`](../../../../src/hook.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:16`](../../../../src/write.rs#L16)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Neighbours
 

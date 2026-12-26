@@ -32,16 +32,21 @@ None.
 
 ## Used by
 
+- [module `ikarita::commands::open::background`](background.md) · approximate · `use` line · [`src/commands/open/background.rs:14`](../../../../../../src/commands/open/background.rs#L14)
 - [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:10`](../../../../../../src/commands/open/served.rs#L10)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_exec("crate ikarita-exec · library"):::outside
+  crate__ikarita__commands__open__background["module background"]
   crate__ikarita__commands__open__browser["module browser"]:::this
   crate__ikarita__commands__open__served["module served"]
   crate__ikarita__setup["module setup"]:::outside
+  crate__ikarita__commands__open__background -.-> crate__ikarita__commands__open__browser
   crate__ikarita__commands__open__browser -.-> crate__ikarita_exec
   crate__ikarita__commands__open__browser -.-> crate__ikarita__setup
   crate__ikarita__commands__open__served -.-> crate__ikarita__commands__open__browser

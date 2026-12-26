@@ -63,6 +63,8 @@ fn site(root: PathBuf) -> Site<'static> {
         remake: Box::new(|_| None),
         reasons: Box::new(|| serde_json::json!({ "commits": [] })),
         tables: serde_json::json!([]),
+        signs: super::signs::Signs::default(),
+        stops: false,
         differs: Box::new(|commit| {
             (commit == "now").then(|| serde_json::json!({ "follows": true }))
         }),

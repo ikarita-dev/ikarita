@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::serve"
-description: "The local server of `open` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file."
+description: "The local server of `open` (23b, 23c; D347 to D350, D1021): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file."
 x-ikarita-format: "1"
 ---
 
@@ -14,10 +14,11 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The local server of `open` in a terminal (23b; D347 to
-> D350): only the standard library, `127.0.0.1` only, one thread for each
+> The local server of `open` (23b, 23c; D347 to
+> D350, D1021): only the standard library, `127.0.0.1` only, one thread for each
 > connection, the page as one complete file. It stops with
-> Ctrl+C, SIGTERM or SIGHUP, prints nothing more and exits 0.
+> Ctrl+C, SIGTERM or SIGHUP, prints nothing more and exits 0; one with no
+> terminal also stops some time after the last page closed.
 
 ## Entry points and pages
 
@@ -28,14 +29,14 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:8`](../../../../src/serve/describe.rs#L8)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:9`](../../../../src/serve/describe.rs#L9)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 3 relations of parts inside · [`src/serve/describe.rs:11`](../../../../src/serve/describe.rs#L11)
-- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:231`](../../../../src/serve/routes.rs#L231)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:60`](../../../../src/serve/routes.rs#L60)
+- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:251`](../../../../src/serve/routes.rs#L251)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:61`](../../../../src/serve/routes.rs#L61)
 - [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:16`](../../../../src/serve/describe.rs#L16)
 - [module `ikarita::errors`](errors.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:17`](../../../../src/serve/describe.rs#L17)
 - [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:18`](../../../../src/serve/describe.rs#L18)
-- [module `ikarita::position`](position.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
+- [module `ikarita::position`](position.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:13`](../../../../src/serve/routes.rs#L13)
 - [module `ikarita::repository`](repository.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
-- [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:13`](../../../../src/serve/routes.rs#L13)
+- [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:14`](../../../../src/serve/routes.rs#L14)
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:20`](../../../../src/serve/describe.rs#L20)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:22`](../../../../src/serve/describe.rs#L22)
@@ -44,9 +45,10 @@ Indirect: 33 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 4 relations of parts inside · [`src/commands/open/served.rs:22`](../../../../src/commands/open/served.rs#L22)
+- [module `ikarita::commands`](commands.md) · approximate · 10 relations of parts inside · [`src/commands/open/background.rs:19`](../../../../src/commands/open/background.rs#L19)
+- [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/messages/settings.rs:8`](../../../../src/messages/settings.rs#L8)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 
@@ -54,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 4 parts inside, 15 related parts outside and 28 relations.
+This part has 5 parts inside, 15 related parts outside and 31 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -66,9 +68,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::serve::routes`](serve/routes.md) · The routes of the local server and its safety rules (23b, D348): the `Host`, the key, the `Origin`, `OPTIONS`, no path from the request. · uses 10, used by 3
+- [module `ikarita::serve::routes`](serve/routes.md) · The routes of the local server and its safety rules (23b, D348): the `Host`, the key, the `Origin`, `OPTIONS`, no path from the request. · uses 11, used by 3
 
 ### Row 3
 
 - [module `ikarita::serve::http`](serve/http.md) · The HTTP/1.1 of the local server (23b, D348): one request on one connection, read with limits of size and time, and one answer with `Connection: close`. · uses 0, used by 3
 - [module `ikarita::serve::read`](serve/read.md) · Gives the page the text of one file at the click of a person, so they can read a document or the code of a part in the map. · uses 3, used by 2
+- [module `ikarita::serve::signs`](serve/signs.md) · The signs of life of the pages of the local server (23c): each open page asks for something at least one time in a minute. · uses 0, used by 3

@@ -278,7 +278,7 @@ pub fn part_counts(map: &Map) -> (usize, usize, usize) {
 }
 
 /// One action of the setup (10d, 11b).
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct SetupAction {
     pub action: &'static str,
     pub path: Option<String>,

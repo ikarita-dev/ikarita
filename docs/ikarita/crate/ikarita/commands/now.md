@@ -43,10 +43,10 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands::open`](open.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/commands/open.rs:14`](../../../../../src/commands/open.rs#L14)
+- [module `ikarita::commands::open`](open.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/commands/open.rs:18`](../../../../../src/commands/open.rs#L18)
 - [module `ikarita::commands::share`](share.md) · approximate · `use` line, path in the code · [`src/commands/share.rs:13`](../../../../../src/commands/share.rs#L13)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

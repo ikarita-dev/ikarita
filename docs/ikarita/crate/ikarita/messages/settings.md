@@ -25,6 +25,7 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/messages/settings.rs:4`](../../../../../src/messages/settings.rs#L4)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/messages/settings.rs:7`](../../../../../src/messages/settings.rs#L7)
+- [module `ikarita::serve`](../serve.md) · approximate · 1 relation of a part inside · [`src/messages/settings.rs:8`](../../../../../src/messages/settings.rs#L8)
 
 ## Used by
 
@@ -37,8 +38,10 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__errors["module errors"]:::outside
   crate__ikarita__messages__settings["module settings"]:::this
+  crate__ikarita__serve["module serve"]:::outside
   crate__ikarita__messages__settings -.-> crate__ikarita_model
   crate__ikarita__messages__settings -.-> crate__ikarita__errors
+  crate__ikarita__messages__settings -.-> crate__ikarita__serve
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

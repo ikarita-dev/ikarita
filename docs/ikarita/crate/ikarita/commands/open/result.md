@@ -23,10 +23,15 @@ None.
 
 ## Uses
 
-- [module `ikarita::history`](../../history.md) · approximate · `use` line · [`src/commands/open/result.rs:9`](../../../../../../src/commands/open/result.rs#L9)
-- [module `ikarita::output`](../../output.md) · approximate · `use` line · [`src/commands/open/result.rs:10`](../../../../../../src/commands/open/result.rs#L10)
-- [module `ikarita::shown`](../../shown.md) · approximate · `use` line · [`src/commands/open/result.rs:11`](../../../../../../src/commands/open/result.rs#L11)
-- [module `ikarita::snapshot`](../../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/open/result.rs:12`](../../../../../../src/commands/open/result.rs#L12)
+- [module `ikarita::commands::open::background`](background.md) · approximate · `use` line · [`src/commands/open/result.rs:8`](../../../../../../src/commands/open/result.rs#L8)
+- [module `ikarita::history`](../../history.md) · approximate · `use` line · [`src/commands/open/result.rs:10`](../../../../../../src/commands/open/result.rs#L10)
+- [module `ikarita::messages`](../../messages.md) · approximate · `use` line · [`src/commands/open/result.rs:11`](../../../../../../src/commands/open/result.rs#L11)
+- [module `ikarita::output`](../../output.md) · approximate · `use` line · [`src/commands/open/result.rs:12`](../../../../../../src/commands/open/result.rs#L12)
+- [module `ikarita::serve`](../../serve.md) · approximate · 1 relation of a part inside · [`src/commands/open/result.rs:13`](../../../../../../src/commands/open/result.rs#L13)
+- [module `ikarita::shown`](../../shown.md) · approximate · `use` line · [`src/commands/open/result.rs:14`](../../../../../../src/commands/open/result.rs#L14)
+- [module `ikarita::snapshot`](../../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/open/result.rs:15`](../../../../../../src/commands/open/result.rs#L15)
+
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
@@ -34,17 +39,4 @@ None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita__commands__open__result["module result"]:::this
-  crate__ikarita__history["module history"]:::outside
-  crate__ikarita__output["module output"]:::outside
-  crate__ikarita__shown["module shown"]:::outside
-  crate__ikarita__snapshot["module snapshot"]:::outside
-  crate__ikarita__commands__open__result -.-> crate__ikarita__history
-  crate__ikarita__commands__open__result -.-> crate__ikarita__output
-  crate__ikarita__commands__open__result -.-> crate__ikarita__shown
-  crate__ikarita__commands__open__result -.-> crate__ikarita__snapshot
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

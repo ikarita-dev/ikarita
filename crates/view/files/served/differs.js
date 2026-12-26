@@ -27,8 +27,8 @@ function tableWords(word, names) {
   return names.length === 1 || (names.length < 4 && text.length <= 24) ? text : `${word} ${names.length} ${word === 'calls' ? 'services' : word === 'shows' ? 'pages' : 'tables'}`;
 }
 
-function makeDiffers({ element, append, actionButton, section, plural, moreRows, nearestApp, holdsPath, svg, world, key }) {
-  const get = (path) => fetch(path, { headers: { 'X-{{NAME}}-Key': key } }).then((answer) => (answer.ok ? answer.json() : Promise.reject(answer.status)));
+function makeDiffers({ element, append, actionButton, section, plural, moreRows, nearestApp, holdsPath, svg, world }) {
+  const get = globalThis.{{NAME}}Ask;
   const answers = new Map();
   const ask = (commit) => {
     if (!answers.has(commit)) answers.set(commit, get(`/differs/${commit}`));
@@ -199,7 +199,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     return said;
   }
   const waiting = () => section('differs waits', 'Different now', null, element('p', 'none-here', 'The map compares the addresses …'));
-  const failed = () => section('differs', 'Different now', null, element('p', 'none-here', 'The map cannot compare this change.'));
+  const failed = () => section('differs', 'Different now', null, element('p', 'none-here', globalThis.{{NAME}}Gone('see what is different') || 'The map cannot compare this change.'));
   // `make` gives the nodes for the place of `node` when the answer is there.
   function fill(node, commit, make) {
     const act = (all) => node.isConnected && node.replaceWith(...make(all));

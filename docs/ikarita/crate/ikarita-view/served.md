@@ -26,12 +26,12 @@ None.
 
 ## Uses
 
-- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:78`](../../../../crates/view/src/served.rs#L78)
+- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:79`](../../../../crates/view/src/served.rs#L79)
 - [static folder `crates/view/files`](static-folder-files.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:47`](../../../../crates/view/src/served.rs#L47)
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:76`](../../../../src/commands/open/served.rs#L76)
+- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:107`](../../../../src/commands/open/served.rs#L107)
 - [module `ikarita-view::modes`](modes.md) · approximate · `use` line, path in the code · [`crates/view/src/modes.rs:3`](../../../../crates/view/src/modes.rs#L3)
 
 ## Neighbours

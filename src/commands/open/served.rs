@@ -1,7 +1,7 @@
-//! `open` in a terminal (23b, D347): the page of the mode
-//! `local` with the flag `served`, sent by the local server; the browser
-//! opens on its address, the tool prints two lines and waits until the
-//! person stops it.
+//! The page of the local server (23b, D347): the page of the mode `local`
+//! with the flag `served`. In a terminal, the browser opens on its address,
+//! the tool prints two lines and waits until the person stops it; with no
+//! terminal, see `background`.
 
 use std::ffi::OsString;
 
@@ -19,13 +19,19 @@ use crate::repository::Repository;
 use crate::serve::describe::Editor;
 use crate::serve::read::Reader;
 use crate::serve::routes::{Call, Site};
+use crate::serve::signs::Signs;
 use crate::serve::{FIRST_PORT, LAST_PORT, bind, new_key, serve};
 use crate::sharing::address::Address;
 use crate::sharing::client::Client;
 use crate::snapshot::{DescriptionFiles, Mode};
 
 /// What the served page shows besides the snapshot.
+#[derive(Clone, Copy)]
 pub struct Page<'a> {
+    pub now: &'a Now<'a>,
+    pub repository: &'a Repository,
+    /// The share service of the button `Share` (D192).
+    pub service: &'a Address,
     /// The version of an older committed map, for the legend (D497).
     pub older: Option<&'a str>,
 }
@@ -36,23 +42,53 @@ pub struct Page<'a> {
 /// # Errors
 ///
 /// `server-failed` when no port and no key can be had.
-pub fn serve_page(
-    run: &mut Run,
-    repository: &Repository,
-    now: &Now,
-    service: &Address,
-    options: &Page,
-) -> Result<i32, ErrorMessage> {
-    let (listener, port) =
-        bind(FIRST_PORT..=LAST_PORT).map_err(|error| server_failed(&error.to_string()))?;
-    let key = new_key().map_err(|error| server_failed(&error.to_string()))?;
-    let editor = Editor::new(repository.root.clone(), run.env.to_vec());
+pub fn serve_page(run: &mut Run, page: Page) -> Result<i32, ErrorMessage> {
+    let failed = |error: std::io::Error| server_failed(&error.to_string());
+    let (listener, port) = bind(FIRST_PORT..=LAST_PORT).map_err(failed)?;
+    let key = new_key().map_err(failed)?;
+    if let Err(reason) = page.now.history.record_look() {
+        run.output.warning(look_not_recorded(&reason));
+    }
+    let address = address(port);
+    let opened = open_address(&address, run.env);
+    let repository_name = crate::shown::shown(&page.now.repository);
+    let words = served_lines(&repository_name, &address, opened);
+    let (env, version) = (run.env, run.version);
+    with_site((env, version), page, (port, key), false, |site, later| {
+        std::thread::scope(|scope| {
+            scope.spawn(later);
+            serve(&listener, site, || run.output.result(&words))
+        })
+    })
+}
+
+/// The address of a server.
+pub fn address(port: u16) -> String {
+    format!("http://127.0.0.1:{port}/")
+}
+
+/// Makes the site of the page for `act`. `stops` is true for a server with
+/// no terminal. `act` also gets the work that waits for the first picture: it
+/// reads the code of the functions (36b) and the ages.
+pub fn with_site<T>(
+    (env, version): (&[(OsString, OsString)], &str),
+    options: Page,
+    (port, key): (u16, String),
+    stops: bool,
+    act: impl FnOnce(&Site, &(dyn Fn() + Sync)) -> T,
+) -> T {
+    let Page {
+        now,
+        repository,
+        service,
+        older,
+    } = options;
+    let editor = Editor::new(repository.root.clone(), env.to_vec());
     let made = time::now();
     let mut header = now.header(made, Mode::Local, true);
     header.description_files = editor.files(now.map());
     let page_of = {
-        let (version, service) = (run.version, service.text());
-        let (key, older) = (key.clone(), options.older);
+        let (service, key) = (service.text(), key.clone());
         move |snapshot: &str| ikarita_view::served_page(version, snapshot, &service, &key, older)
     };
     let (page, policy) = page_of(&now.json(&header));
@@ -61,11 +97,6 @@ pub fn serve_page(
         header.description_files = Some(files.clone());
         Some(page_of(&now.json_again(&header, repository)?).0)
     };
-    if let Err(reason) = now.history.record_look() {
-        run.output.warning(look_not_recorded(&reason));
-    }
-    let address = format!("http://127.0.0.1:{port}/");
-    let opened = open_address(&address, run.env);
     let made_differs = Made::default();
     let site = Site {
         port,
@@ -73,8 +104,8 @@ pub fn serve_page(
         page: std::sync::Mutex::new(page),
         files: std::sync::Mutex::new(header.description_files.clone().unwrap_or_default()),
         policy,
-        view: ikarita_view::served::files(run.version),
-        forward: forward(service.clone(), run.version.to_owned(), run.env.to_vec()),
+        view: ikarita_view::served::files(version),
+        forward: forward(service.clone(), version.to_owned(), env.to_vec()),
         editor,
         reader: Reader::new(repository.root.clone(), &repository.paths),
         map: now.map().clone(),
@@ -90,16 +121,14 @@ pub fn serve_page(
         }),
         tables: tables_json(&now.map.tables_made),
         differs: Box::new(|commit| answer(now, &repository.root, &made_differs, made, commit)),
+        signs: Signs::default(),
+        stops,
     };
-    let repository_name = crate::shown::shown(&now.repository);
-    std::thread::scope(|scope| {
-        // The page does not wait for the code of the functions (36b).
-        scope.spawn(|| made_differs.read_now(now, &repository.root));
-        scope.spawn(|| now.all_ages.in_background());
-        serve(&listener, &site, || {
-            run.output
-                .result(&served_lines(&repository_name, &address, opened));
-        })
+    act(&site, &|| {
+        std::thread::scope(|scope| {
+            scope.spawn(|| made_differs.read_now(now, &repository.root));
+            scope.spawn(|| now.all_ages.in_background());
+        });
     })
 }
 

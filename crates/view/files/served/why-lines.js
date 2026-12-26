@@ -1,6 +1,7 @@
 // Where the boxes and the lines of the picture are, for the way of a request
 // to a change (36a). It is a part of `/why.js`.
 
+const NO_LINE = 'no line here';
 function placeOf(box) {
   const { e: x, f: y } = box.transform.baseVal.consolidate().matrix;
   const { width, height } = box.querySelector('.shape').getBBox();

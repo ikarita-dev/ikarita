@@ -1,8 +1,10 @@
 //! The `PATH` of the tests with no `ikarita` installed on the computer
-//! (16b): a test runs only the binary that it chose.
+//! (16b): a test runs only the binary that it chose. It also has a stand-in
+//! for the program that opens the browser.
 
 use std::ffi::OsString;
 use std::fs;
+use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::sync::OnceLock;
 
@@ -45,7 +47,17 @@ pub fn path_without_tool() -> OsString {
                 }
                 mirror
             });
-        std::env::join_paths(folders.collect::<Vec<_>>()).expect("a PATH")
+        // No test opens the browser of the person who runs it.
+        let no_browser = mirrors.join("no-browser");
+        fs::create_dir_all(&no_browser).expect("a folder");
+        for program in ["open", "xdg-open"] {
+            let path = no_browser.join(program);
+            fs::write(&path, "#!/bin/sh\n# A stand-in for the browser.\nexit 1\n")
+                .expect("a stand-in");
+            fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).expect("a mode");
+        }
+        let all = std::iter::once(no_browser.clone()).chain(folders);
+        std::env::join_paths(all.collect::<Vec<_>>()).expect("a PATH")
     })
     .clone()
 }

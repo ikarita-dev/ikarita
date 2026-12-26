@@ -9,7 +9,12 @@ use std::path::{Path, PathBuf};
 
 use serde_json::Value;
 
-use super::harness::{Ran, TestRepo};
+use super::harness::{Ran, TestRepo, path_without_tool};
+
+/// The time that `open` waits for the first request of a browser.
+fn short() -> OsString {
+    OsString::from("300")
+}
 
 /// The program that opens the browser on this system (10c).
 const BROWSER: &str = if cfg!(target_os = "macos") {
@@ -20,7 +25,7 @@ const BROWSER: &str = if cfg!(target_os = "macos") {
 
 /// A `PATH` with a fake browser program first: it writes its arguments
 /// to `tmp/browser.log`, then runs the body.
-fn fake_browser(repo: &TestRepo, body: &str) -> OsString {
+pub fn fake_browser(repo: &TestRepo, body: &str) -> OsString {
     let bin = repo.folder().join("tmp/fake-browser");
     fs::create_dir_all(&bin).expect("a folder");
     let log = repo.folder().join("tmp/browser.log");
@@ -28,7 +33,7 @@ fn fake_browser(repo: &TestRepo, body: &str) -> OsString {
     fs::write(
         &text,
         format!(
-            "#!/bin/sh\nprintf '%s\\n' \"$@\" >> '{}'\n{body}\n",
+            "#!/bin/sh\n# A stand-in for the browser.\nprintf '%s\\n' \"$@\" >> '{}'\n{body}\n",
             log.display()
         ),
     )
@@ -42,11 +47,11 @@ fn fake_browser(repo: &TestRepo, body: &str) -> OsString {
     fs::set_permissions(bin.join(BROWSER), fs::Permissions::from_mode(0o755)).expect("a mode");
     let mut path = bin.into_os_string();
     path.push(":");
-    path.push(std::env::var_os("PATH").unwrap_or_default());
+    path.push(path_without_tool());
     path
 }
 
-fn browser_log(repo: &TestRepo) -> Option<String> {
+pub fn browser_log(repo: &TestRepo) -> Option<String> {
     fs::read_to_string(repo.folder().join("tmp/browser.log")).ok()
 }
 
@@ -58,7 +63,7 @@ fn snapshot_of(page: &str) -> Value {
     serde_json::from_str(&page[start..end]).expect("the snapshot parses")
 }
 
-fn pages_folder(repo: &TestRepo) -> PathBuf {
+pub fn pages_folder(repo: &TestRepo) -> PathBuf {
     let home = repo.folder().join("home");
     if cfg!(target_os = "macos") {
         home.join("Library/Caches/ikarita/pages")
@@ -85,7 +90,10 @@ fn lines(ran: &Ran) -> Vec<&str> {
 fn open_writes_the_page_in_the_cache_folder_and_opens_the_browser() {
     let repo = TestRepo::with_example("example-shop");
     let path = fake_browser(&repo, "exit 0");
-    let ran = repo.run_with(&["open"], &[("PATH", &path)]);
+    // This browser never asks the server for the page (23c).
+    let wait = short();
+    let env = [("PATH", &path), ("IKARITA_TEST_BROWSER_MS", &wait)];
+    let ran = repo.run_with(&["open"], &env);
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     let out = lines(&ran);
     assert_eq!(out[0], "Opened the map of repo in the browser.");
@@ -98,10 +106,9 @@ fn open_writes_the_page_in_the_cache_folder_and_opens_the_browser() {
     assert!(out[1].ends_with(".html") && !out[1].contains('#'));
     assert_eq!(out[2], "Nothing to compare: HEAD is the first commit.");
     assert_eq!(out.len(), 3);
-    assert_eq!(
-        browser_log(&repo).as_deref(),
-        Some(format!("{}\n", out[1]).as_str())
-    );
+    let log = browser_log(&repo).expect("the browser started");
+    assert!(log.starts_with("http://127.0.0.1:"), "{log}");
+    assert_eq!(log.lines().nth(1), Some(out[1]));
     let mode = fs::metadata(page).expect("the page").permissions().mode() & 0o777;
     assert_eq!(mode, 0o600);
     let snapshot = snapshot_of(&fs::read_to_string(page).expect("the page"));
@@ -111,7 +118,7 @@ fn open_writes_the_page_in_the_cache_folder_and_opens_the_browser() {
     // older commit.
     repo.write("crates/shop-core/src/extra.rs", "//! More.\n");
     repo.commit_all();
-    let again = repo.run_with(&["open", "--json"], &[("PATH", &path)]);
+    let again = repo.run_with(&["open", "--json"], &env);
     let document: Value = serde_json::from_str(&again.stdout).expect("JSON");
     let open = &document["open"];
     assert_eq!(open["mode"], "local");
@@ -125,6 +132,8 @@ fn open_writes_the_page_in_the_cache_folder_and_opens_the_browser() {
             "page",
             "bytes",
             "browser",
+            "address",
+            "server",
             "repository",
             "commit",
             "uncommitted",
@@ -160,8 +169,10 @@ fn a_browser_that_fails_still_gives_the_page_and_exit_0() {
 fn a_browser_that_keeps_running_gives_a_result_after_5_seconds() {
     let repo = TestRepo::with_example("rust-one-crate");
     let path = fake_browser(&repo, "sleep 30");
+    let wait = short();
+    let env = [("PATH", &path), ("IKARITA_TEST_BROWSER_MS", &wait)];
     let started = std::time::Instant::now();
-    let ran = repo.run_with(&["open"], &[("PATH", &path)]);
+    let ran = repo.run_with(&["open"], &env);
     let took = started.elapsed();
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     assert!(

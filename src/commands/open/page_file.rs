@@ -75,23 +75,33 @@ pub fn page_name(root: &Path) -> String {
 ///
 /// `write-failed`.
 pub fn write_page(pages: &Path, name: &str, bytes: &[u8]) -> Result<PathBuf, ErrorMessage> {
-    use std::os::unix::fs::DirBuilderExt;
     let path = pages.join(name);
-    let failed = |error: &io::Error| write_failed(&path.to_string_lossy(), error);
-    fs::DirBuilder::new()
-        .recursive(true)
-        .mode(0o700)
-        .create(pages)
-        .map_err(|error| failed(&error))?;
-    let temporary = format!(".{name}.tmp-{}", std::process::id());
-    Temporary::write_named(pages, &temporary, bytes, Some(0o600))
-        .and_then(|written| written.rename(&path))
-        .map_err(|error| failed(&error))?;
+    write_private(&path, bytes).map_err(|error| write_failed(&path.to_string_lossy(), &error))?;
     remove_old_pages(pages, SystemTime::now());
     Ok(path)
 }
 
-/// Deletes each file `*.html` of the folder whose modification time is
+/// Writes a file that only this user can read, in a folder that only this
+/// user can open.
+///
+/// # Errors
+///
+/// The error of the system.
+pub fn write_private(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    use std::os::unix::fs::DirBuilderExt;
+    let (Some(folder), Some(name)) = (path.parent(), path.file_name()) else {
+        return Err(io::ErrorKind::InvalidInput.into());
+    };
+    fs::DirBuilder::new()
+        .recursive(true)
+        .mode(0o700)
+        .create(folder)?;
+    let temporary = format!(".{}.tmp-{}", name.to_string_lossy(), std::process::id());
+    Temporary::write_named(folder, &temporary, bytes, Some(0o600))
+        .and_then(|written| written.rename(path))
+}
+
+/// Deletes each file `*.html` and `*.server` of the folder whose modification time is
 /// older than 30 days. A file that cannot be deleted stays.
 fn remove_old_pages(pages: &Path, now: SystemTime) {
     let Ok(entries) = fs::read_dir(pages) else {
@@ -109,7 +119,7 @@ fn remove_old_pages(pages: &Path, now: SystemTime) {
         if old
             && path
                 .extension()
-                .is_some_and(|extension| extension == "html")
+                .is_some_and(|extension| extension == "html" || extension == "server")
         {
             let _ = fs::remove_file(path);
         }

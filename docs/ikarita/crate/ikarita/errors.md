@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::cli`](cli.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
+- [module `ikarita::cli`](cli.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
 - [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line · [`src/code_tree.rs:15`](../../../../src/code_tree.rs#L15)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 15 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
 - [module `ikarita::defects`](defects.md) · approximate · `use` line, path in the code · [`src/defects.rs:9`](../../../../src/defects.rs#L9)

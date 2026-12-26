@@ -23,6 +23,7 @@ mod commands {
     pub mod no_commit;
     pub mod open;
     pub mod open_change;
+    pub mod open_leaves;
     pub mod open_links;
     pub mod open_map_older;
     pub mod open_service;

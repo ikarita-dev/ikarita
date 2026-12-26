@@ -22,7 +22,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
   - [`src/commands/open/served.rs:67`](../../src/commands/open/served.rs#L67)
-  - [`src/serve/routes.rs:147`](../../src/serve/routes.rs#L147)
+  - [`src/serve/routes.rs:161`](../../src/serve/routes.rs#L161)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
@@ -48,7 +48,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/agents.rs:79`](../../src/agents.rs#L79)
   - [`src/code_tree.rs:123`](../../src/code_tree.rs#L123)
   - [`src/commands.rs:248`](../../src/commands.rs#L248)
-  - [`src/commands/open/page_file.rs:97`](../../src/commands/open/page_file.rs#L97)
+  - [`src/commands/open/browser.rs:76`](../../src/commands/open/browser.rs#L76)
+  - [`src/commands/open/page_file.rs:107`](../../src/commands/open/page_file.rs#L107)
+  - [`src/commands/open/running.rs:39`](../../src/commands/open/running.rs#L39)
   - [`src/commands/to_commit.rs:202`](../../src/commands/to_commit.rs#L202)
   - [`src/comment_reader.rs:100`](../../src/comment_reader.rs#L100)
   - [`src/compare.rs:83`](../../src/compare.rs#L83)
@@ -100,7 +102,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 903 parts have no description.
+0 of 907 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

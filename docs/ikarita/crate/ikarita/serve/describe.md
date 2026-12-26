@@ -35,7 +35,7 @@ None.
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/serve/describe.rs:21`](../../../../../src/serve/describe.rs#L21)
 - [module `ikarita::snapshot_map`](../snapshot_map.md) · approximate · `use` line, path in the code · [`src/serve/describe.rs:22`](../../../../../src/serve/describe.rs#L22)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

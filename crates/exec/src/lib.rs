@@ -10,6 +10,7 @@ mod call;
 mod child;
 mod language;
 mod launch;
+mod leave;
 mod regular;
 mod strip;
 
@@ -18,6 +19,7 @@ pub use child::serve::{MEMORY, serve};
 pub use child::{CHILD_ARGUMENT, ChildProgram, PROTOCOL, ParseChild, first_line, test_variable};
 pub use language::{LIMIT, LanguageRunner};
 pub use launch::{Launched, launch};
+pub use leave::{Waiting, start_and_wait};
 pub use regular::read_regular;
 
 #[cfg(test)]

@@ -59,6 +59,8 @@ function showNote(node, data, change, state, notices, impact, label, routes) {
     view === 'impact' && sel === null && help('Select a part to see what can break if you change it.'),
     view === 'impact' && impact && impactLine(label, impact, routes),
     view !== 'impact' && byId('map').matches('.many-lines') && help('Select a part to see its lines.'),
+    // An agent opened it, and no server sends the list of commits (23c).
+    view === 'change' && data.mode === 'local' && !data.served && help('This page has no list of commits. Run {{NAME}} open in a terminal to see it.'),
     notices.concat(data.unread?.[view] || []).map((text) => element('span', 'notice', text)),
   ]);
   node.hidden = !node.firstChild;

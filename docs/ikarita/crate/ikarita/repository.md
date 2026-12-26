@@ -28,7 +28,7 @@ None.
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/repository.rs:11`](../../../../src/repository.rs#L11)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 43 more parts, through the parts above.
 
 ## Used by
 
@@ -41,7 +41,7 @@ Indirect: 4 more parts, through the parts above.
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 

@@ -41,7 +41,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/code_tree.rs:16`](../../../../src/code_tree.rs#L16)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/code_tree.rs:17`](../../../../src/code_tree.rs#L17)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 41 more parts, through the parts above.
 
 ## Used by
 
@@ -50,7 +50,7 @@ Indirect: 3 more parts, through the parts above.
 - [module `ikarita::history`](history.md) · approximate · 2 relations of parts inside · [`src/history/addresses.rs:9`](../../../../src/history/addresses.rs#L9)
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:17`](../../../../src/hook/events.rs#L17)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Neighbours
 

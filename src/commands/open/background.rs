@@ -1,0 +1,121 @@
+//! `open` for an agent or a script (23c, D1021): the command starts the tool
+//! again, the second run serves the page and continues, and the command
+//! returns. The page of the browser then has the same parts as in a terminal.
+//! With no server or no browser, the page is a file and nothing continues.
+
+use std::ffi::{OsStr, OsString};
+use std::path::Path;
+use std::sync::atomic::AtomicBool;
+use std::time::Duration;
+
+use ikarita_exec::{Waiting, start_and_wait};
+use ikarita_model::NAME;
+
+use super::browser::open_address;
+use super::running::Running;
+use super::served::{Page, address, with_site};
+use crate::commands::Run;
+use crate::serve::signs::QUIET;
+use crate::serve::{accept, close, is_serving_now, new_key};
+use crate::setup::in_ci;
+
+/// The first word of the second run, in the place of `open`.
+pub const SECOND_RUN: &str = "__open-and-continue";
+
+/// The longest wait for the first request of the browser.
+const FIRST_PAGE: Duration = Duration::from_secs(10);
+
+/// The command that waits, when the arguments and the input are the ones of a
+/// second run; the first argument is then `open` again.
+#[must_use]
+pub fn second_run(args: &mut [OsString]) -> Option<Waiting> {
+    let first = args.first_mut().filter(|first| *first == SECOND_RUN)?;
+    let waiting = Waiting::of_input()?;
+    *first = "open".into();
+    Some(waiting)
+}
+
+/// Starts the second run with the arguments of the command (`open` first) and
+/// waits until it printed the result. Gives the exit code; `None` when there is
+/// no second run: in CI, which has no browser, and when it cannot start.
+#[must_use]
+pub fn start(args: &[OsString], folder: &Path, env: &[(OsString, OsString)]) -> Option<i32> {
+    if in_ci(env) {
+        return None;
+    }
+    // Only the binary knows its program: a test of the library is another one.
+    let program = crate::parse_child::program()?.program;
+    let mut args = args.to_vec();
+    *args.first_mut()? = SECOND_RUN.into();
+    let code = start_and_wait(&program, &args, folder, env).ok()?;
+    Some(code.unwrap_or(0))
+}
+
+/// The server that continues, for the result of `open`.
+pub struct Server {
+    pub address: String,
+    pub pid: u32,
+}
+
+impl Server {
+    /// The command that stops it.
+    #[must_use]
+    pub fn stop_now(&self) -> String {
+        format!("kill {}", self.pid)
+    }
+}
+
+/// Serves the page until its last sign of life. `print` writes the page in a
+/// file and prints the result, when the browser asked for the page. Returns
+/// only when there is no such server: the caller then opens the file.
+pub fn serve_and_leave(
+    run: &mut Run,
+    waiting: Waiting,
+    page: Page,
+    running: &Running,
+    print: impl FnOnce(&mut Run, &Server),
+) {
+    let (Ok((listener, port)), Ok(key)) = (running.replace(), new_key()) else {
+        return;
+    };
+    let (env, version) = (run.env, run.version);
+    let time = |name: &str, usual: Duration| test_time(env, name).unwrap_or(usual);
+    let closed = AtomicBool::new(false);
+    let own = (port, key.clone());
+    with_site((env, version), page, own, true, |site, later| {
+        std::thread::scope(|scope| {
+            scope.spawn(|| accept(&listener, site, &closed));
+            let server = Server {
+                address: address(port),
+                pid: std::process::id(),
+            };
+            let is_open = waiting.is_there()
+                && open_address(&server.address, env)
+                && site
+                    .signs
+                    .wait_for_page(time("TEST_BROWSER_MS", FIRST_PAGE));
+            if !is_open {
+                close(port, &closed);
+                return;
+            }
+            running.keep(port, &key);
+            print(run, &server);
+            is_serving_now();
+            if waiting.leave() {
+                scope.spawn(later);
+                site.signs.wait_for_end(time("TEST_QUIET_MS", QUIET));
+            }
+            running.forget(&key);
+            // No child runs on, and no temporary folder stays.
+            ikarita_exec::kill_children_and(|| crate::write::stop(0));
+        });
+    });
+}
+
+/// A shorter time for the tests, in milliseconds: `<NAME>_<name>`.
+fn test_time(env: &[(OsString, OsString)], name: &str) -> Option<Duration> {
+    let name = format!("{}_{name}", NAME.to_ascii_uppercase());
+    let found = env.iter().rev().find(|(key, _)| key == OsStr::new(&name));
+    let value = found?.1.to_str()?.parse().ok()?;
+    Some(Duration::from_millis(value))
+}

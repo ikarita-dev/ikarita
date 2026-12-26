@@ -54,9 +54,24 @@ fn launch_browser(target: &OsStr, folder: &Path, env: &[(OsString, OsString)]) -
     let Some(found) = find_program(program(), path) else {
         return false;
     };
+    if is_real_in_a_test(&found, env) {
+        eprintln!(
+            "A test must not open the browser of the person: put a stand-in for \"{}\" first on its PATH (tests/commands/tool_path.rs).",
+            program()
+        );
+        std::process::exit(101);
+    }
     let args: [&OsStr; 1] = [target];
     matches!(
         launch(&found, &args, folder, env, WAIT),
         Ok(Launched::Exited(Some(0)) | Launched::Running)
     )
+}
+
+/// True when a test (`<NAME>_TEST_RUN` is `1`) would start a program that is
+/// not a stand-in: a script with the word `stand-in`.
+fn is_real_in_a_test(program: &Path, env: &[(OsString, OsString)]) -> bool {
+    let name = format!("{}_TEST_RUN", ikarita_model::NAME.to_ascii_uppercase());
+    let is_test = env.iter().any(|(key, value)| *key == *name && value == "1");
+    is_test && !std::fs::read_to_string(program).is_ok_and(|text| text.contains("stand-in"))
 }

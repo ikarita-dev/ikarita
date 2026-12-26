@@ -9,10 +9,11 @@ use std::ffi::OsString;
 use std::io::Write;
 use std::path::PathBuf;
 
+use ikarita_exec::Waiting;
 use ikarita_model::NAME;
 
 use crate::commands::describe::describe;
-use crate::commands::open::{Options, open};
+use crate::commands::open::{Options, Way, background::start, open};
 use crate::commands::share::{self, list, share};
 use crate::commands::{Run, check::check, hooks::hooks, map::map, skill::skill, unshare::unshare};
 use crate::defects::caught;
@@ -38,6 +39,9 @@ pub struct Context<'a> {
     /// the release workflow (11c, "The builds"). A run with the variable
     /// `<NAME>_TEST_RELEASE_BUILD` = `1` also acts as a release build.
     pub release: bool,
+    /// The command that waits for this run, for the second run of `open`
+    /// (23c).
+    pub waiting: Option<Waiting>,
     pub out: &'a mut dyn Write,
     pub err: &'a mut dyn Write,
     /// True when standard output is a terminal.
@@ -120,9 +124,17 @@ pub fn run(context: Context) -> i32 {
                         out: out.as_deref(),
                         service: service.as_deref(),
                         json,
-                        serve: terminal && !json && out.is_none(),
+                        way: match context.waiting {
+                            _ if out.is_some() => Way::File,
+                            _ if terminal && !json => Way::Serve,
+                            Some(waiting) => Way::ServeAndLeave(waiting),
+                            None => match start(&context.args, run.folder, run.env) {
+                                Some(code) => return (Ok(code), json),
+                                None => Way::File,
+                            },
+                        },
                     };
-                    (open(&mut run, &options), json)
+                    (open(&mut run, options), json)
                 }
                 Command::Describe(options) => {
                     (describe(&mut run, &options, terminal), options.json)

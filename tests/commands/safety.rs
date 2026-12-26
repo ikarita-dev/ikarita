@@ -30,6 +30,7 @@ fn run_tool(repo: &TestRepo, args: &[&str]) -> (i32, String, String) {
     let mut out = Vec::new();
     let mut err = Vec::new();
     let code = ikarita::cli::run(ikarita::cli::Context {
+        waiting: None,
         args: args.iter().map(OsString::from).collect(),
         folder: repo.root.clone(),
         env,

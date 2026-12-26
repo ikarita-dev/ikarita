@@ -1,7 +1,8 @@
-//! The local server of `open` in a terminal (23b; D347 to
-//! D350): only the standard library, `127.0.0.1` only, one thread for each
+//! The local server of `open` (23b, 23c; D347 to
+//! D350, D1021): only the standard library, `127.0.0.1` only, one thread for each
 //! connection, the page as one complete file. It stops with
-//! Ctrl+C, SIGTERM or SIGHUP, prints nothing more and exits 0.
+//! Ctrl+C, SIGTERM or SIGHUP, prints nothing more and exits 0; one with no
+//! terminal also stops some time after the last page closed.
 
 pub mod describe;
 pub mod http;
@@ -9,6 +10,7 @@ pub mod http;
 mod limits_tests;
 pub mod read;
 pub mod routes;
+pub mod signs;
 #[cfg(test)]
 mod tests;
 
@@ -92,13 +94,35 @@ fn start(announce: impl FnOnce()) {
 /// the person; it runs only when the state is serving.
 pub fn serve(listener: &TcpListener, site: &Site, announce: impl FnOnce()) -> ! {
     start(announce);
+    accept(listener, site, &AtomicBool::new(false));
+    unreachable!("nothing closes the listener")
+}
+
+/// A signal stops the tool with exit code 0 from now on.
+pub fn is_serving_now() {
+    SERVING.store(true, Ordering::SeqCst);
+}
+
+/// Answers each connection until `closed` is true; a last connection wakes
+/// it up (`close`).
+pub fn accept(listener: &TcpListener, site: &Site, closed: &AtomicBool) {
     // Safari opens a connection before it needs one. On one thread, the
     // page waited 10 seconds for it.
     std::thread::scope(|scope| {
         loop {
-            if let Ok((stream, _)) = listener.accept() {
-                scope.spawn(|| handle(stream, site));
+            let accepted = listener.accept();
+            if closed.load(Ordering::SeqCst) {
+                break;
+            }
+            if let Ok((stream, _)) = accepted {
+                scope.spawn(|| site.signs.during(|| handle(stream, site)));
             }
         }
-    })
+    });
+}
+
+/// Ends `accept` on this port.
+pub fn close(port: u16, closed: &AtomicBool) {
+    closed.store(true, Ordering::SeqCst);
+    let _ = TcpStream::connect((Ipv4Addr::LOCALHOST, port));
 }

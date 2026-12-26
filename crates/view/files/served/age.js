@@ -4,15 +4,14 @@
 
 // After this time, the page says that it waits.
 const WAIT_WORDS = 700;
-const key = () => document.querySelector('meta[name="{{NAME}}-key"]').content;
-const ask = (path) => fetch(path, { headers: { 'X-{{NAME}}-Key': key() } });
+const ask = (path) => globalThis.{{NAME}}Ask(path);
 const asked = new Map();
 
 // The age of one part, asked one time: null for a part with no age, and
 // `unknown` when the server stopped.
 function ageOf(name, ages) {
   if (!asked.has(name)) {
-    asked.set(name, ask(`/age/${encodeURIComponent(name)}`).then((answer) => (answer.ok ? answer.json() : null)).then((age) => {
+    asked.set(name, ask(`/age/${encodeURIComponent(name)}`).then((age) => {
       if (age) ages.set(name, age);
       return age;
     }).catch(() => {
@@ -42,9 +41,7 @@ globalThis.{{NAME}}Age = ({ name, description }, ages, line) => {
 globalThis.{{NAME}}Ages = async (show) => {
   const wait = setTimeout(() => show(['Asking git when each description last changed. A large map can take a minute…']), WAIT_WORDS);
   try {
-    const answer = await ask('/ages');
-    if (!answer.ok) throw new Error('stopped');
-    return await answer.json();
+    return await ask('/ages');
   } catch (error) {
     // The button has the words for a server that stopped.
     throw new Error('stopped');

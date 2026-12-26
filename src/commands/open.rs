@@ -1,15 +1,19 @@
 //! `<name> open` (10c): writes the interactive page of the working folder,
-//! with the changes that are not committed, as one file, and opens it in
-//! the browser (D61, D89).
+//! with the changes that are not committed, and opens it in the browser
+//! (D61, D89): from the local server, or as one file.
 
+pub mod background;
 mod browser;
 mod differs;
 mod page_file;
 mod reasons;
 mod result;
+mod running;
 mod served;
 
 use std::path::PathBuf;
+
+use ikarita_exec::Waiting;
 
 use super::now::Now;
 use super::{Run, older_map};
@@ -24,6 +28,7 @@ use crate::snapshot::Mode;
 use browser::open_browser;
 use page_file::{out_file, page_name, pages_folder, write_out, write_page};
 use result::{Done, print};
+use running::Running;
 
 /// The options of `open`.
 pub struct Options<'a> {
@@ -33,9 +38,18 @@ pub struct Options<'a> {
     /// `--service`: the share service of the button `Share` (D192).
     pub service: Option<&'a str>,
     pub json: bool,
-    /// In a terminal with no `--json` and no `--out`: serve the page
-    /// from the local server and wait (D347).
-    pub serve: bool,
+    pub way: Way,
+}
+
+/// How the page comes to the browser.
+pub enum Way {
+    /// One file.
+    File,
+    /// In a terminal: the local server, and the command waits (D347).
+    Serve,
+    /// With no terminal, or with `--json`: the local server continues and
+    /// the command that waits returns (23c). Without a server, one file.
+    ServeAndLeave(Waiting),
 }
 
 /// Where the page goes: the cache folder of the user, or `--out`.
@@ -51,7 +65,7 @@ enum Target<'a> {
 ///
 /// Each error of 10d that stops `open`; then no page is written and no
 /// look is recorded.
-pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
+pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
     // 1. The arguments and the position text, steps 1 to 3; the share
     // service of the button `Share`, only for a page of the mode `local`
     // (D192), with the checks of `share`.
@@ -81,7 +95,7 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
         &position,
         options.since,
         options.out.is_some(),
-        options.serve,
+        matches!(options.way, Way::Serve),
     )?;
     // The note `map-older` of `check`; the page names the version of the
     // committed map in its legend (D497).
@@ -89,11 +103,14 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     if let Some(map) = &older {
         run.output.note(map_older(map, run.version));
     }
-    if let (true, Some(service)) = (options.serve, &service) {
-        let page = served::Page {
-            older: older.as_deref(),
-        };
-        return served::serve_page(run, &repository, &now, service, &page);
+    let served = service.as_ref().map(|service| served::Page {
+        now: &now,
+        repository: &repository,
+        service,
+        older: older.as_deref(),
+    });
+    if let (Way::Serve, Some(page)) = (&options.way, served) {
+        return served::serve_page(run, page);
     }
     // 7. The snapshot.
     let mode = match target {
@@ -102,20 +119,44 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     };
     let header = now.header(time::now(), mode, false);
     let snapshot = now.json(&header);
-    let service = service.map(|address| address.text());
+    let address = service.as_ref().map(|address| address.text());
     let page =
-        ikarita_view::local_page(run.version, &snapshot, service.as_deref(), older.as_deref());
+        ikarita_view::local_page(run.version, &snapshot, address.as_deref(), older.as_deref());
+    let done = Done {
+        header: &header,
+        page: None,
+        given: None,
+        bytes: page.len(),
+        browser: None,
+        server: None,
+        words: now.words.clone(),
+        look_recorded: false,
+        setup,
+    };
+    // The local server that continues: it returns only when there is none.
+    if let (Way::ServeAndLeave(waiting), Some(served), Target::Pages(pages)) =
+        (options.way, served, &target)
+    {
+        let name = page_name(&repository.root);
+        let running = Running::beside(pages, &name);
+        background::serve_and_leave(run, waiting, served, &running, |run, server| {
+            let done = Done {
+                // The map is in the browser: a file that cannot be written
+                // stops nothing.
+                page: write_page(pages, &name, page.as_bytes()).ok(),
+                browser: Some(true),
+                server: Some(server),
+                look_recorded: record_look(run, &now),
+                ..done.clone()
+            };
+            finish(run, &done, options.json);
+        });
+    }
     // 8. The page; 9. the look and the browser.
     let (path, browser, look_recorded) = match &target {
         Target::Pages(pages) => {
             let path = write_page(pages, &page_name(&repository.root), page.as_bytes())?;
-            let recorded = match now.history.record_look() {
-                Ok(look) => look.is_some(),
-                Err(reason) => {
-                    run.output.warning(look_not_recorded(&reason));
-                    false
-                }
-            };
+            let recorded = record_look(run, &now);
             let opened = open_browser(&path, run.env);
             (path, Some(opened), recorded)
         }
@@ -124,23 +165,36 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
             (path.clone(), None, false)
         }
     };
-    // 10. The note of the skill, then the result.
-    for notice in crate::skill::outdated(run.env, run.folder, run.version) {
-        run.output.note(notice);
-    }
     let done = Done {
-        header: &header,
-        page: &path,
+        page: Some(path),
         given: match &target {
             Target::Out { given, .. } => Some(given),
             Target::Pages(_) => None,
         },
-        bytes: page.len(),
         browser,
-        words: now.words.clone(),
         look_recorded,
-        setup,
+        ..done
     };
-    print(run, &done, options.json);
+    finish(run, &done, options.json);
     Ok(0)
+}
+
+/// 10. The note of the skill, then the result.
+fn finish(run: &mut Run, done: &Done, json: bool) {
+    for notice in crate::skill::outdated(run.env, run.folder, run.version) {
+        run.output.note(notice);
+    }
+    print(run, done, json);
+}
+
+/// Records that the person looks at the map now. False when it is not
+/// recorded.
+fn record_look(run: &mut Run, now: &Now) -> bool {
+    match now.history.record_look() {
+        Ok(look) => look.is_some(),
+        Err(reason) => {
+            run.output.warning(look_not_recorded(&reason));
+            false
+        }
+    }
 }

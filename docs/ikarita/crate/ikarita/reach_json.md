@@ -37,7 +37,7 @@ None.
 
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line · [`src/snapshot.rs:23`](../../../../src/snapshot.rs#L23)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 

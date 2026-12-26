@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::commands::open::served"
-description: "`open` in a terminal (23b, D347): the page of the mode `local` with the flag `served`, sent by the local server; the browser opens on its address, the tool prints two lines and waits until the person stops it."
+description: "The page of the local server (23b, D347): the page of the mode `local` with the flag `served`."
 x-ikarita-format: "1"
 ---
 
@@ -14,10 +14,10 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> `open` in a terminal (23b, D347): the page of the mode
-> `local` with the flag `served`, sent by the local server; the browser
-> opens on its address, the tool prints two lines and waits until the
-> person stops it.
+> The page of the local server (23b, D347): the page of the mode `local`
+> with the flag `served`. In a terminal, the browser opens on its address,
+> the tool prints two lines and waits until the person stops it; with no
+> terminal, see `background`.
 
 ## Entry points and pages
 
@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-view`](../../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open/served.rs:56`](../../../../../../src/commands/open/served.rs#L56)
+- [crate `ikarita-view`](../../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open/served.rs:92`](../../../../../../src/commands/open/served.rs#L92)
 - [module `ikarita::commands::now`](../now.md) · approximate · `use` line · [`src/commands/open/served.rs:14`](../../../../../../src/commands/open/served.rs#L14)
 - [module `ikarita::commands::open::browser`](browser.md) · approximate · `use` line · [`src/commands/open/served.rs:10`](../../../../../../src/commands/open/served.rs#L10)
 - [module `ikarita::commands::open::differs`](differs.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:11`](../../../../../../src/commands/open/served.rs#L11)
@@ -34,16 +34,18 @@ None.
 - [module `ikarita::history`](../../history.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:16`](../../../../../../src/commands/open/served.rs#L16)
 - [module `ikarita::messages`](../../messages.md) · approximate · `use` line · [`src/commands/open/served.rs:17`](../../../../../../src/commands/open/served.rs#L17)
 - [module `ikarita::repository`](../../repository.md) · approximate · `use` line · [`src/commands/open/served.rs:18`](../../../../../../src/commands/open/served.rs#L18)
-- [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 3 relations of parts inside · [`src/commands/open/served.rs:22`](../../../../../../src/commands/open/served.rs#L22)
-- [module `ikarita::sharing`](../../sharing.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:23`](../../../../../../src/commands/open/served.rs#L23)
-- [module `ikarita::shown`](../../shown.md) · approximate · path in the code · [`src/commands/open/served.rs:94`](../../../../../../src/commands/open/served.rs#L94)
-- [module `ikarita::snapshot`](../../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:25`](../../../../../../src/commands/open/served.rs#L25)
+- [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands/open/served.rs:23`](../../../../../../src/commands/open/served.rs#L23)
+- [module `ikarita::sharing`](../../sharing.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:24`](../../../../../../src/commands/open/served.rs#L24)
+- [module `ikarita::shown`](../../shown.md) · approximate · path in the code · [`src/commands/open/served.rs:54`](../../../../../../src/commands/open/served.rs#L54)
+- [module `ikarita::snapshot`](../../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:26`](../../../../../../src/commands/open/served.rs#L26)
 
 Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita::commands::open::background`](background.md) · approximate · `use` line · [`src/commands/open/background.rs:16`](../../../../../../src/commands/open/background.rs#L16)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

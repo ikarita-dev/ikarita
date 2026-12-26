@@ -35,7 +35,10 @@ impl Page {
     /// browser opens: the programs that open one do nothing.
     fn open_without(fresh: &Fresh, variables: &[&str]) -> Page {
         for program in ["open", "xdg-open"] {
-            write_script(&fresh.repo.folder().join("bin").join(program), "exit 1");
+            write_script(
+                &fresh.repo.folder().join("bin").join(program),
+                "# A stand-in.\nexit 1",
+            );
         }
         let mut command = fresh.program("ikarita", fresh.root(), &["open"]);
         for name in variables {

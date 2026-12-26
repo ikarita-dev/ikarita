@@ -34,7 +34,9 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita::commands::open::running`](running.md) · approximate · `use` line · [`src/commands/open/running.rs:15`](../../../../../../src/commands/open/running.rs#L15)
+
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

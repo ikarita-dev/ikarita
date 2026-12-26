@@ -5,6 +5,7 @@ use ikarita_model::NAME;
 
 use super::Notice;
 use crate::errors::ErrorMessage;
+use crate::serve::signs::QUIET;
 
 /// The name of the settings file at the root of git.
 #[must_use]
@@ -83,6 +84,15 @@ pub fn served_lines(repository: &str, address: &str, opened: bool) -> String {
         format!("The browser could not be opened. Open the map of {repository} at: {address}")
     };
     format!("{first}\nThe page can save the descriptions that you edit. Stop with Ctrl+C.\n")
+}
+
+/// The lines of `open` with the local server that continues (23c).
+#[must_use]
+pub fn left_lines(repository: &str, address: &str, words: &str, stop_now: &str) -> String {
+    let minutes = QUIET.as_secs() / 60;
+    format!(
+        "Opened the map of {repository} in the browser: {address}\n{words}\nIts server continues after this command. It stops by itself {minutes} minutes after the last page closed. To stop it now: {stop_now}\n"
+    )
 }
 
 /// `server-failed`: the local server cannot start (23b).

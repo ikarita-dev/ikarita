@@ -8,6 +8,7 @@ use serde_json::json;
 use super::describe::{BODY as DESCRIPTION_BODY, Editor};
 use super::http::{Answer, Request};
 use super::read::Reader;
+use super::signs::Signs;
 use crate::description_file::Homes;
 use crate::position::decode;
 use crate::sharing::client::{self, Failure};
@@ -74,6 +75,18 @@ pub struct Site<'a> {
     pub ages: Ages<'a>,
     /// Where the code makes each table (36b).
     pub tables: serde_json::Value,
+    /// The signs of life of the pages (23c).
+    pub signs: Signs,
+    /// True for a server with no terminal: a new one of the same repository
+    /// can stop it, with the key.
+    pub stops: bool,
+}
+
+/// The path that stops a server with no terminal. It has the name of the
+/// tool: another program can have the port.
+#[must_use]
+pub fn stop_path() -> String {
+    format!("/{}/stop", ikarita_model::NAME)
 }
 
 /// The most bytes of the body of a request to the path.
@@ -121,6 +134,7 @@ impl Site<'_> {
         }
         if request.method == "GET" && (request.path == "/" || request.path.starts_with("/?")) {
             self.refresh();
+            self.signs.open();
             return Answer {
                 status: 200,
                 kind: "text/html; charset=utf-8",
@@ -151,7 +165,12 @@ impl Site<'_> {
         {
             return Answer::empty(403);
         }
+        self.signs.sign();
         let path = request.path.as_str();
+        if self.stops && request.method == "POST" && path == stop_path() {
+            self.signs.end();
+            return Answer::empty(204);
+        }
         match (request.method.as_str(), path) {
             ("POST", "/description") => {
                 let (answer, saved) = self.editor.save(&request.body, |part| self.file_of(part));
@@ -174,6 +193,7 @@ impl Site<'_> {
                     .filter(|name| self.map.parts.iter().any(|part| part.name.as_str() == name));
                 found(part.map(|name| (self.ages)(Some(&name))))
             }
+            ("GET", "/here") => Answer::empty(204),
             ("GET", "/tables") => Answer::json(200, &self.tables),
             ("POST", "/read") => self.reader.answer(&request.body),
             ("POST", "/share") => self.share_post(request),
