@@ -36,6 +36,7 @@ None.
 
 - [module `ikarita-reader-rust::child`](../child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:15`](../../../../../crates/reader-rust/src/child.rs#L15)
 - [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · 8 relations of parts inside · [`crates/reader-rust/src/request/follow/index.rs:13`](../../../../../crates/reader-rust/src/request/follow/index.rs#L13)
+- [module `ikarita-reader-rust::request::schema`](schema.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/schema.rs:9`](../../../../../crates/reader-rust/src/request/schema.rs#L9)
 
 Indirect: 2 more parts, through the parts above.
 
@@ -48,6 +49,7 @@ flowchart TB
   crate__ikarita_reader_rust__patterns["module patterns"]:::outside
   crate__ikarita_reader_rust__request__follow["module follow"]
   crate__ikarita_reader_rust__request__outline["module outline"]:::this
+  crate__ikarita_reader_rust__request__schema["module schema"]
   crate__ikarita_reader_rust__request__words["module words"]
   crate__ikarita_reader_rust__source["module source"]:::outside
   crate__ikarita_reader_rust__child -.-> crate__ikarita_reader_rust__request__outline
@@ -56,6 +58,7 @@ flowchart TB
   crate__ikarita_reader_rust__request__outline -.-> crate__ikarita_reader_rust__patterns
   crate__ikarita_reader_rust__request__outline -.-> crate__ikarita_reader_rust__request__words
   crate__ikarita_reader_rust__request__outline -.-> crate__ikarita_reader_rust__source
+  crate__ikarita_reader_rust__request__schema -.-> crate__ikarita_reader_rust__request__outline
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -35,7 +35,7 @@ pub struct Now<'a> {
     pub code_links: CodeLinks,
     /// The words of the compared point: line 3 of `open` (10c).
     pub words: String,
-    map: CoreMap,
+    pub(super) map: CoreMap,
     views: Views,
     /// For a local page, the map that its button `Share` sends, when a file
     /// is in no commit (D780).
@@ -107,6 +107,7 @@ impl<'a> Now<'a> {
                     from_files: Vec::new(),
                     flows: Vec::new(),
                     tables: Default::default(),
+                    tables_made: Vec::new(),
                 }),
                 None,
             ),

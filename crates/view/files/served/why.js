@@ -17,10 +17,12 @@ const QUIET_WORDS = /^(documents|test code|CI)$/;
 // A document or a test in a folder of code.
 const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\/)(tests?|__tests__)\//;
 
-function makeWhy({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move }) {
+function makeWhy(page) {
+  const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move } = page;
   let commits = [];
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
   const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
+  const differs = globalThis.{{NAME}}Differs({ ...page, key });
   const keyOf = (item) => item.commit.slice(0, 10);
   const chosen = () => commits.find((item) => keyOf(item) === world.commit) || null;
   fetch('/reasons', { headers: { 'X-{{NAME}}-Key': key } }).then((answer) => answer.json()).then((all) => {
@@ -44,8 +46,7 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
   };
   // The ones that hold a file of the commit, with these files.
   const placesOf = ({ files }) => boxes.map((place) => ({ ...place, paths: files.filter(place.holds) })).filter(({ paths }) => paths.length > 0)
-    .map((place) => ({ ...place, quiet: place.quiet || place.paths.every((path) => QUIET_FILE.test(path)) }))
-    .sort((a, b) => a.quiet - b.quiet);
+    .map((place) => ({ ...place, quiet: place.quiet || place.paths.every((path) => QUIET_FILE.test(path)) })).sort((a, b) => a.quiet - b.quiet);
   // The App that holds a file, by the row of the file in the list "Parts".
   function appOf(path) {
     let at = path;
@@ -101,7 +102,6 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     return [...folders].map(([name, paths]) => ({ name, paths, quiet: !name.endsWith('/') || paths.every((path) => QUIET_FILE.test(path)) }));
   }
 
-  // The place of a box in the picture.
   function placeOf(box) {
     const { e: x, f: y } = box.transform.baseVal.consolidate().matrix;
     const { width, height } = box.querySelector('.shape').getBBox();
@@ -267,18 +267,18 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     return [element('p', 'why-source', ['From the commit message', author && ` · ${author}`]), docText(body)];
   }
 
+  const codeOf = (all) => all.filter(({ quiet }) => !quiet).flatMap((own) => own.paths).filter((path) => !QUIET_FILE.test(path));
   // The addresses that use the code of the change, and what the map cannot
   // say: with two Apps, by the name of the App. Null for a change of only
   // documents, tests or files of the top folder.
   function toCheck(commit, all) {
-    const code = all.filter(({ quiet }) => !quiet).flatMap((own) => own.paths).filter((path) => !QUIET_FILE.test(path));
+    const code = codeOf(all);
     if (code.length === 0) return null;
     const list = checkSection(only(commit), CARD_ADDRESSES);
     const apps = [...new Set(code.map(appOf))].filter((app) => follows(app) !== null);
     const lines = apps.filter((app) => !list || !follows(app)).map((app) => element('p', 'none-here',
       `${apps.length > 1 ? `${app.label}: ` : ''}${follows(app) ? 'The map found no address that uses this change.' : NO_ADDRESSES}`));
-    if (list) append(list, lines);
-    return list || (lines.length > 0 && section('to-check', 'Addresses to check', null, lines));
+    return list ? append(list, lines) : (lines.length > 0 && section('to-check', 'Addresses to check', null, lines));
   }
 
   function commitCard(commit) {
@@ -299,17 +299,23 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
         element('div', 'card-buttons', [actionButton('card-button', 'All changes', () => choose(null)), step('Newer', commits[at - 1]), step('Older', commits[at + 1])]),
       ]),
       section('why', 'Why', null, reason(commit)),
+      codeOf(all).map(appOf).some((app) => follows(app) && differs.has(app)) && differs.section(commit.commit),
       toCheck(commit, all),
-      section('where', 'Where', plural(commit.files.length, 'file'), [
-        all.map(({ name, quiet, paths }) => place(name, quiet, paths)),
-      ]),
+      section('where', 'Where', plural(commit.files.length, 'file'), all.map(({ name, quiet, paths }) => place(name, quiet, paths))),
     ];
   }
 
+  const sayOnly = (own) => about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${own.subject}`));
   return {
     ready: () => commits.length > 0,
     choose,
-    // Marks only the places of the selected commit; false with none.
+    // The address on the picture, inside the change or not (36b).
+    follow(number, way) {
+      const own = world.view === 'change' && chosen();
+      if (own) sayOnly(own);
+      differs.follow(number, way, own?.commit);
+    },
+    // Marks the places of the selected commit; false with none.
     paint() {
       const commit = chosen();
       if (commit === null) return false;
@@ -334,11 +340,9 @@ function makeWhy({ element, append, actionButton, section, plural, moreRows, hol
     show(card) {
       readBoxes();
       const commit = chosen();
-      if (commit === null) card.fill('why', 'The changes, newest first', listCard());
-      else {
-        card.fill(commit.commit, `The change ${commit.subject}`, commitCard(commit));
-        about.querySelector('.summary-line')?.replaceChildren(element('span', 'compared', `Only this change is marked: ${commit.subject}`));
-      }
+      if (commit === null) return card.fill('why', 'The changes, newest first', listCard());
+      card.fill(commit.commit, `The change ${commit.subject}`, commitCard(commit));
+      return sayOnly(commit);
     },
   };
 }

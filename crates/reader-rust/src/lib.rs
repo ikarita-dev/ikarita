@@ -188,6 +188,7 @@ impl ikarita_model::Reader for RustReader {
             facts.steps = request.steps;
             facts.tables = request.tables;
             facts.open_queries = request.open_queries;
+            facts.tables_made = request.tables_made;
             facts.functions = request.functions;
             facts.not_followed = request.not_followed;
             facts.way_limits = request.way_limits;
@@ -217,6 +218,7 @@ impl ikarita_model::Reader for RustReader {
         facts.steps = parts.steps;
         facts.tables = parts.tables;
         facts.open_queries = parts.open_queries;
+        facts.tables_made = parts.tables_made;
         facts.functions = parts.functions;
         facts.not_followed = parts.not_followed;
         facts.way_limits = parts.way_limits;

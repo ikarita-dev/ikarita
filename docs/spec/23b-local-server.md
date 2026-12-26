@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open, its safety, the size and the 
 description: "How ikarita open serves the page from 127.0.0.1 in a terminal, so that a person can edit and commit a description: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:35:59+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
@@ -81,6 +81,9 @@ removed with its route (D350, D397).
 | `GET /read.js`, `GET /read.css` | the script and the style of the text of a file (34a), public |
 | `POST /read` | the text of one file of the list of the map (34a) |
 | `GET /why.js`, `GET /why.css` | the script and the style of the list of the changes (36a), public |
+| `GET /differs.js`, `GET /differs.css` | the script and the style of what is different for an address, and of the card of a table (36b), public |
+| `GET /differs/<commit>` | what each address does now that it did not do before this commit, as JSON; `now` is the work that is not committed. It needs the key (36b, D963) |
+| `GET /tables` | where the code makes each table, and the words of its author, as JSON (36b, D965); it needs the key |
 | `GET /reasons` | the commits since the compared point with their messages, and the files that are not committed, as JSON (36a, D935); it needs the key |
 | `POST /description` | writes one entry of a description file (29c, "Save") |
 | `POST /commit` | commits one description file (29c, "Commit") |

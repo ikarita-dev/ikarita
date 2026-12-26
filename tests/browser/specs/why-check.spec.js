@@ -13,6 +13,7 @@ const { serve, stop, watch } = require('../support/serve');
 test.use({ offline: false, viewport: { width: 1440, height: 900 } });
 
 const RUST = 'rust-request-library';
+const RAILS = 'ruby-rails-workshop';
 const DJANGO = 'python-django-shop';
 const NEXT = 'js-next-workshop';
 const NONE = 'The map found no address that uses this change.';
@@ -55,6 +56,23 @@ async function changes(page, examples, commits, run) {
 const section = (page) => page.locator('.card .to-check');
 const lines = (page) => section(page).locator('.none-here').allTextContents();
 
+// The map has no way of an address for Rails and Next.js yet: the card has no
+// empty part about it (36b), also not while it waits.
+async function hasNoDifferences(page) {
+  const asked = [];
+  page.on('request', (request) => request.url().includes('/differs/') && asked.push(request.url()));
+  await page.evaluate(() => {
+    window.__parts = 0;
+    new MutationObserver(() => { window.__parts += document.querySelectorAll('.card .differs').length; }).observe(document.body, { childList: true, subtree: true });
+  });
+  return async () => {
+    // Longer than the pause before the page asks.
+    await page.waitForTimeout(400);
+    expect(asked).toEqual([]);
+    expect(await page.evaluate(() => window.__parts)).toBe(0);
+  };
+}
+
 test('the map follows the App: a change that no address uses says so', async ({ page }) => {
   const report = ['src/report.rs'];
   await changes(page, { '.': RUST }, [report], async (choose) => {
@@ -69,6 +87,7 @@ test('the map follows the App: a change that no address uses says so', async ({ 
 test('the map does not follow the App yet: the card says that it does not know, and no box says that its line is missing', async ({ page }) => {
   const [model, view] = [['customers/models.py'], ['docs/views.py']];
   await changes(page, { '.': DJANGO }, [model, view], async (choose) => {
+    const none = await hasNoDifferences(page);
     for (const files of [model, view]) {
       await choose(files);
       expect(await lines(page)).toEqual([NOT_KNOWN]);
@@ -76,6 +95,25 @@ test('the map does not follow the App yet: the card says that it does not know, 
       await expect(page.locator('.why-alone')).toHaveCount(0);
       expect(await page.locator('#map').textContent()).not.toContain('no line here');
     }
+    await none();
+  });
+});
+
+// The map follows the requests of Rails, and it has no way of one address yet.
+test('a Rails app: the card has the addresses to check, and no part Different now', async ({ page }) => {
+  const [model, view, unused] = [['app/models/bike.rb'], ['app/views/bikes/show.html.erb'], ['app/models/unused.rb']];
+  await changes(page, { '.': RAILS }, [model, view, unused], async (choose) => {
+    const none = await hasNoDifferences(page);
+    for (const files of [model, view]) {
+      await choose(files);
+      await expect(section(page).locator('.route').first()).toBeVisible();
+      expect(await lines(page)).toEqual([]);
+      await expect(section(page).locator('.count-chip')).toHaveText(/^\d+ of 27 routes$/);
+    }
+    await choose(unused);
+    expect(await lines(page)).toEqual([NONE]);
+    await expect(page.locator('.card')).not.toContainText('does not know the addresses');
+    await none();
   });
 });
 
@@ -95,8 +133,10 @@ test('two Apps, one followed and one not: the App of the changed files decides, 
   await changes(page, { desk: RUST, shop: DJANGO }, [rust, django, both, reached], async (choose) => {
     await choose(rust);
     expect(await lines(page)).toEqual([NONE]);
+    await expect(page.locator('.card .differs')).toHaveCount(1);
     await choose(django);
     expect(await lines(page)).toEqual([NOT_KNOWN]);
+    await expect(page.locator('.card .differs')).toHaveCount(0);
     await choose(both);
     expect(await lines(page)).toEqual([`library-desk: ${NONE}`, `shop: ${NOT_KNOWN}`]);
     await choose(reached);
@@ -111,12 +151,14 @@ test('an App whose folders are its addresses: the card has the addresses, and th
   const [lib, layout, unused] = [['lib/payments.ts'], ['app/layout.tsx'], ['lib/unused.ts']];
   const line = (from, to) => page.locator(`#map .line[data-from="${from}"][data-to="${to}"]`);
   await changes(page, { '.': NEXT }, [lib, layout, unused], async (choose) => {
+    const none = await hasNoDifferences(page);
     await choose(lib);
     await expect(section(page).locator('.count-chip')).toHaveText('2 of 12 routes');
     expect((await numbers(page)).first).toEqual(['/api/payments', '/invoices/[id]']);
     await expect(line('js-folder:app', 'js-folder:lib').first()).toHaveClass(/why-near/);
     await expect(line('js-folder:app', 'js-folder:db').first()).not.toHaveClass(/why-near/);
     await expect(page.locator('.why-alone')).toHaveCount(0);
+    await none();
     // The layout is in the folder where the lines start.
     await choose(layout);
     const own = await numbers(page);

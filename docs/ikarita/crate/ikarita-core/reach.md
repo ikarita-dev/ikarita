@@ -39,9 +39,10 @@ Indirect: 27 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:24`](../../../../crates/core/src/build.rs#L24)
+- [module `ikarita-core::differs`](differs.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:14`](../../../../crates/core/src/differs.rs#L14)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Neighbours
 
@@ -49,11 +50,13 @@ Indirect: 22 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
+  crate__ikarita_core__differs["module differs"]
   crate__ikarita_core__pages["module pages"]
   crate__ikarita_core__reach["module reach"]:::this
   crate__ikarita_core__request["module request"]
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__build -.-> crate__ikarita_core__reach
+  crate__ikarita_core__differs -.-> crate__ikarita_core__reach
   crate__ikarita_core__pages -.-> crate__ikarita_core__reach
   crate__ikarita_core__reach -.-> crate__ikarita_model
   crate__ikarita_core__reach -.-> crate__ikarita_core__request

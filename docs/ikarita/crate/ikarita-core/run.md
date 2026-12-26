@@ -51,7 +51,7 @@ Indirect: 24 more parts, through the parts above.
 - [module `ikarita-core::services`](services.md) · approximate · `use` line · [`crates/core/src/services.rs:14`](../../../../crates/core/src/services.rs#L14)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:15`](../../../../crates/core/src/tree/reasons.rs#L15)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:17:41+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -130,7 +130,9 @@ changed   docs/ikarita/crate/shop-api.md
 deleted   docs/ikarita/crate/shop-api/routes/legacy.md
 Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 31 unchanged.
 5 of 30 parts have no description.
-Commit docs/ikarita/ with the code.
+To commit only the map, you can run:
+  git add docs/ikarita
+  git commit -m "Update the ikarita map" -- docs/ikarita
 ```
 
 1. One file line for each file that is `new`, `changed` or `deleted`,
@@ -141,15 +143,9 @@ Commit docs/ikarita/ with the code.
    [The core](/spec/07a-core-map.md):
    `<n> of <m> parts have no description. Write one with: ikarita describe
    <part> "<what it does>"`. For one part: `1 of <m> parts has`.
-4. One line names each file that the command wrote and that the person
-   commits, in this order: `docs/ikarita/` when the command wrote a file
-   of the map; `.github/workflows/ikarita.yml` when it wrote the CI job
-   file (at the first map, or at the adoption of `11c`); `AGENTS.md` and
-   `CLAUDE.md` when it wrote the block for agents in them (step 11, D340).
-   For example `Commit docs/ikarita/ with the code.`, or at a first map
-   `Commit docs/ikarita/, .github/workflows/ikarita.yml and AGENTS.md with the code.`
-   Two names are joined by `and`; more names by commas and a last `and`.
-   When the command wrote none of these files, no line.
+4. How to commit the files of ikarita that wait for a commit (D970, I15).
+   It is a suggestion to copy. See "The lines for the commit" below. No
+   line when they are all in a commit, also when this run wrote nothing.
 
 With `--dry-run`, lines 1 and 3 are the same, line 2 is
 `Nothing was written (--dry-run): 1 new, 2 changed, 1 deleted, 30 unchanged.`,
@@ -172,6 +168,64 @@ Standard error has the warning `foreign-file` of each foreign file of
 `check` gives too, the lines of the setup and of the repair of `11b`, the one line
 `hooks-missing` of the check of the hooks (D121, D188), and the notes of steps
 9 to 12.
+
+### The lines for the commit
+
+They name the files that wait in git, not only the files that this run
+wrote, in this order: `docs/ikarita`, or `docs/ikarita/descriptions` when
+only description files wait; `.github/workflows/ikarita.yml`; `AGENTS.md`;
+`CLAUDE.md`. The last three only when their one change since `HEAD` is
+the one that ikarita writes. With an edit of the person in it, the file
+is a file of the person and is not named.
+
+1. Only files of ikarita wait:
+
+   ```text
+   To commit the map, you can run:
+     git add docs/ikarita .github/workflows/ikarita.yml AGENTS.md
+     git commit -m "Add the ikarita map"
+   ```
+
+   The message is `Add the ikarita map` when `HEAD` has no map, else
+   `Update the ikarita map`. When no file of the map waits, the lines say
+   `To commit the files of ikarita, you can run:` and the message is
+   `Update the files of ikarita`. The `git add` line names only the files
+   that are not staged; with none, there is no such line.
+2. Other files wait too, and the map alone is right: the first line is
+   `To commit only the map, you can run:`, and ` -- <the files>` comes
+   after the message. Then git leaves each other file as it is, also a
+   staged one.
+3. The code changed too, and the map alone is not right. The map shows
+   the working folder, so without the hooks a commit of only the map would
+   show code that is not in the commit, and `ikarita check` would fail in
+   CI. With the hooks, the commit would be empty: the hook writes the map
+   of the commit again, and that map did not change.
+
+   ```text
+   Your code changed too: commit it with the map.
+     git add docs/ikarita
+   ```
+
+   With the hooks, the first line also has ` The git hook adds the map.`,
+   and the `git add` line names only what the hook does not add: the
+   description files, the CI job file and the files of the block. With
+   none, there is no such line. ikarita gives no message here, because it
+   does not know the reason of the change.
+4. A merge, a rebase, a cherry-pick or a revert waits: as 3, with the
+   first words `A merge is not finished: commit the map with it.` Git
+   refuses a commit of only some paths in a merge.
+5. A file that ikarita did not make waits in `docs/ikarita/`: one line,
+   `Before you commit the map, move the files that ikarita did not make out of docs/ikarita/.`
+
+The map alone is right when no other file waits, when the hooks are
+installed and `HEAD` has no map yet, when no file of the map waits, or
+when the map of `HEAD` with the waiting files of ikarita has the same
+bytes as the map on the disk. ikarita makes this second map only when no
+changed file is the file of a part (then the answer is no).
+
+Each path starts at the folder of the person (`../` for each step to the
+root), so it needs no quotes in a shell. When a git call fails, there is
+no line. `--json` has no field for this, and the hooks print nothing.
 
 ## The block of AGENTS.md
 

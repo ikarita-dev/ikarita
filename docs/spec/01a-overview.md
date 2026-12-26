@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:02:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:30:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -278,6 +278,7 @@ one of them.
 | [35a](/spec/35a-follow-one-address.md) | Follow one address | how a person chooses an address, its way in the first picture, the card in words, the tables of CakePHP and Laravel, the data |
 | [35b](/spec/35b-follow-one-address-rust.md) | Follow one address in a Rust app | the facts of the Rust reader, the words of the card, the picture, the limits, the check with public apps |
 | [36a](/spec/36a-where-and-why.md) | Where and why the code changed | the list of the commits with their reasons in the view Change, one change on the picture, the source of the words, the address, what never leaves the computer, the rule for agents |
+| [36b](/spec/36b-address-before-after.md) | What an address does now that it did not do before | the lines `+` and `−` in the card of a change, the signs on the picture of an address, the card of a table with the place that makes it, what each language gives, the time |
 
 # Decisions covered
 

@@ -24,7 +24,8 @@ None.
 ## Uses
 
 - [module `ikarita-model::repo_path`](../repo_path.md) · approximate · `use` line · [`crates/model/src/sql/schema.rs:9`](../../../../../crates/model/src/sql/schema.rs#L9)
-- [module `ikarita-model::sql::words`](words.md) · approximate · `use` line · [`crates/model/src/sql/schema.rs:6`](../../../../../crates/model/src/sql/schema.rs#L6)
+- [module `ikarita-model::sql::made`](made.md) · approximate · `use` line · [`crates/model/src/sql/schema.rs:6`](../../../../../crates/model/src/sql/schema.rs#L6)
+- [module `ikarita-model::sql::words`](words.md) · approximate · `use` line · [`crates/model/src/sql/schema.rs:7`](../../../../../crates/model/src/sql/schema.rs#L7)
 
 ## Used by
 
@@ -35,9 +36,11 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_model__repo_Upath["module repo_path"]:::outside
+  crate__ikarita_model__sql__made["module made"]
   crate__ikarita_model__sql__schema["module schema"]:::this
   crate__ikarita_model__sql__words["module words"]
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__repo_Upath
+  crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__made
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__words
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

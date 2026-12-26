@@ -9,5 +9,5 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-ikarita-model = { path = "../crates/model", version = "=0.1.0-alpha.34" }
-ikarita-view = { path = "../crates/view", version = "=0.1.0-alpha.34" }
+ikarita-model = { path = "../crates/model", version = "=0.1.0-alpha.35" }
+ikarita-view = { path = "../crates/view", version = "=0.1.0-alpha.35" }

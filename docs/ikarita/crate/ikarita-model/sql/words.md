@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-model::sql::schema`](schema.md) · approximate · `use` line · [`crates/model/src/sql/schema.rs:6`](../../../../../crates/model/src/sql/schema.rs#L6)
+- [module `ikarita-model::sql::schema`](schema.md) · approximate · `use` line · [`crates/model/src/sql/schema.rs:7`](../../../../../crates/model/src/sql/schema.rs#L7)
 
 ## Neighbours
 

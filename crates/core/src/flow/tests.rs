@@ -119,6 +119,7 @@ fn core(modules: &[&str]) -> CoreMap {
         from_files: Vec::new(),
         flows,
         tables: Default::default(),
+        tables_made: Vec::new(),
     }
 }
 

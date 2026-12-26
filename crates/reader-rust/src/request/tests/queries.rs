@@ -148,3 +148,41 @@ fn a_part_of_a_text_that_the_code_chooses_names_its_tables() {
     assert_eq!(tables.collect::<Vec<_>>(), ["books", "loans"]);
     assert_eq!(open("sqlx", code), [5]);
 }
+
+#[test]
+fn the_place_of_a_table_is_in_a_migration_or_in_the_code() {
+    let code = "fn r() { Router::new().route(\"/\", get(h)); }\n\
+        async fn h() { sqlx::query(\"SELECT 1 FROM books, loans, members\").execute(&pool); }\n\
+        const SCHEMA: &str = \"\n  -- Each member.\n  CREATE TABLE members (id);\";\n";
+    let (_, request) = facts_with(
+        &["axum", "sqlx"],
+        &[
+            ("src/lib.rs", code),
+            (
+                "migrations/1.sql",
+                "CREATE TABLE books (id);\n\nCREATE TABLE loans (id);\nCREATE TABLE more (id);",
+            ),
+            (
+                "migrations/2.sql",
+                "DROP TABLE books;\nCREATE TABLE books (id);",
+            ),
+            ("tests/fixtures/3.sql", "CREATE TABLE books (id);"),
+        ],
+    );
+    let made = request.tables_made.iter();
+    let made: Vec<String> = made
+        .flat_map(|own| own.places.iter().map(move |place| (own, place)))
+        .map(|(own, place)| format!("{} {}:{}", own.table, place.path, place.line.unwrap_or(0)))
+        .collect();
+    // Only the tables that a request uses.
+    assert_eq!(
+        made,
+        [
+            "books migrations/2.sql:2",
+            "loans migrations/1.sql:3",
+            "members src/lib.rs:5"
+        ]
+    );
+    let words = request.tables_made[2].words.as_ref().expect("words");
+    assert_eq!(words.text, "Each member.");
+}

@@ -1,0 +1,177 @@
+---
+type: Spec
+title: "ikarita spec 36b — what an address does now that it did not do before"
+description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it and the words of its author. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
+tags: [ikarita, spec, page, local-server, request]
+status: draft
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:02:31+09:00" }
+---
+
+The view Change says where an agent changed the code and why
+([36a](/spec/36a-where-and-why.md)). A person still had to read the code to
+know the effect: `Addresses to check` lists each address that can use a changed
+file, and this list is often long. This part says what an address does now that
+it did not do before (I12 of the [initiatives](/initiatives.md); question 3 of
+the [brief](/brief.md)). The owner accepted the form from its pictures on
+2026-12-26.
+
+# What the person sees
+
+## In the card of a change
+
+**(D960)** After "Why", for example:
+
+```text
+Different now 1
+POST /loans
++ It can now write notices.
+```
+
+- `+` is new, `−` is no longer. One line for each kind of use: it reads, writes,
+  calls or shows something.
+- Addresses with the same difference are together. The first 4 show.
+- A use that the code does not say for sure starts with `Perhaps it can now`.
+- **New on the map**: the addresses that only the later map has.
+- **(D962) The map no longer finds**: the addresses that only the earlier map
+  has. The app can still answer one of them, so the page never says "gone".
+- **(D961) Changed, same way**: the addresses whose code changed and that use
+  the same things, with the names of the changed functions (`~ loans::give_back`)
+  and the sentence `A rule can be different.`
+- With no address in a list: `No address uses another table, service or page. A
+  rule can be different.` The card never says that nothing changed.
+- A change of only documents or tests, and a change in an App whose addresses have
+  no way on the map yet (Rails, Next.js, Go), have no such part, also not while
+  the card waits.
+- **(D968) Work that is not committed**: the page shows the code of its start. An
+  agent can work while the page is open, so the card says from which moment the
+  code is: `This is the code of 14:32, when the map was made.`
+
+## In the picture of an address
+
+**(D964)** A click on an address opens its way
+([35a](/spec/35a-follow-one-address.md)) inside the change. The card has
+"Different now" first. The boxes have the signs: `+ writes notices`, `− reads
+3 tables`, `~ sign_in` for a changed function. A box that the address left is
+red. `Close` goes back to the change.
+
+The picture always shows the code of now. When a later change took the
+difference away, the card says `A later change is different again. The picture
+shows the code of now.`
+
+## The card of a table
+
+**(D965)** The name of a table is a link, in the lines above and in the steps of
+an address. It opens a card under the line:
+
+1. The name.
+2. `Made in migrations/0001_books.sql:6`. A click opens the file at the line.
+   When the table had another name there, the card says it.
+3. The words of the author: a comment directly above the statement, or
+   `COMMENT ON TABLE`, with the source. ikarita writes no words. One word, a
+   line of a tool (`+goose Up`) and code in a comment do not show.
+4. The addresses that write it, then the ones that read it, in the code of now.
+
+The place is the last statement that makes the table that exists now. A table
+that the migrations drop and make again has the place of the later one. When two
+statements can be the one that runs, for example a dump and a migration, the card
+shows both. With no place: `The map does not know where this table is made.`
+Migrations of tests, fixtures and examples, and the part that undoes a
+migration, do not count.
+
+# What each language gives
+
+The comparison and the page know no language. They need the way of an address
+(35a).
+
+| | Rust with Axum | Laravel | CakePHP | Go, Rails, the others |
+| --- | --- | --- | --- | --- |
+| what is different for an address | yes | yes | yes | no part in the card: the map does not have the way of an address |
+| the place of a table | `CREATE TABLE` in `.sql` files and in the texts of the code | `Schema::create`, SQL in a migration, `.sql` files | `$this->table(…)->create()` of Phinx, SQL in a migration, `.sql` files | no |
+| the words of its author | a comment above, `COMMENT ON TABLE` | also `$table->comment(…)` | also the option `comment` | no |
+
+The tables that Diesel, SeaORM or an entity of Doctrine declares with no SQL and
+no migration have no place. In a PHP migration, a name that is not a fixed text
+has none, and `save()` gives none: it can also change a table that exists.
+
+# How the map compares
+
+- An address is the same at both points when its App, its method and its path are
+  the same. The names of the parameters do not count: `/books/{id}` and
+  `/books/{book}` are one address.
+- The code of each function that a way names is compared with no comments, no
+  empty lines and no line numbers. A function that only moved is no change. A
+  new indentation is a change.
+- **(D963)** The server makes the map of the commit and the one before it when a
+  person selects the change. It keeps the answers, and the ways of 12 points.
+- **(D968)** The server reads the code of the working folder one time, directly
+  after it made the map of now, and never again. So a file that changes later
+  cannot mix with the lines of the older map. A new start of `ikarita open` shows
+  the new code. This read takes 0.1 to 0.8 s, and the first picture does not wait
+  for it.
+
+**The time** of `GET /differs`, on a laptop, on 2026-12-26. The card says
+`The map compares the addresses …` in this time and shows its other parts. The
+second time, the answer is there at once.
+
+| Repository | Addresses | With no other work | With other builds |
+| --- | --- | --- | --- |
+| a Rust app with several crates | 549 | 1.0 to 1.5 s | 1.0 to 2.9 s |
+| BookStack (Laravel) | 257 | 0.7 to 0.75 s | 1.3 to 1.65 s |
+
+Three runs with no other work: six changes of the Rust app, one of BookStack.
+
+# What never leaves the computer
+
+**(D966)** Only the local server gives the differences (`GET /differs/<commit>`)
+and the places of the tables (`GET /tables`), with the key of the page
+([23b](/spec/23b-local-server.md)). No snapshot, no shared map and no page of
+`open --out` has them, and none has the files `/differs.js` and `/differs.css`.
+The words of an author go in as text, never as HTML.
+
+# The size
+
+**(D967)**
+
+| What | Bytes | Limit |
+| --- | --- | --- |
+| `/differs.js` and `/differs.css` | 16 599 | 18 000 |
+| `/why.js` and `/why.css` | 20 173 | 21 000 |
+| the style and the script of the local page | 215 252 | 216 000 (D941) |
+
+# The limits
+
+- The map does not see a rule: an address that now asks for another condition is
+  in "Changed, same way", or in no list when the changed function is not one
+  that the way names.
+- A file that changes in the moment between the map and the read of the code, less
+  than a second at the start, can still mix the two.
+- A layer around the code of an address (a sign-in, a limit) is not on its way.
+- The comparison has the limits of the way of an address: 35a and
+  [35b](/spec/35b-follow-one-address-rust.md) name them.
+
+# The tests
+
+- **Rust**: `crates/core/src/differs/tests.rs` (new, no longer, a function that
+  moved, a changed rule, a parameter with another name), `crates/model/src/sql/`
+  (the place after a drop, a rename and two places; the words),
+  `crates/reader-rust` and `crates/reader-php` (the migrations of each
+  framework), `src/serve/tests.rs` (the key, a commit that is not there),
+  `tests/commands/served.rs` (nothing in the served page, in `open --out`, in
+  `open` with no terminal and in `--json`; a change after the start),
+  `tests/share/share_tables.rs` (nothing in a share).
+- **The browser** (`differs.spec.js`; Chromium, Firefox and WebKit): each list,
+  the card before the answer, a change that the reader passes, the signs on the
+  picture, the position, the card of a table, a hostile comment and work that is
+  not committed. `why-check.spec.js`: Rails and Next.js have no such part.
+
+# Out of scope
+
+- The columns of a table and a query to copy: the next step of I12.
+- A connection to a database: ikarita never makes one.
+
+# Related
+
+- [Where and why the code changed](/spec/36a-where-and-why.md)
+- [Follow one address](/spec/35a-follow-one-address.md)
+- [The local server](/spec/23b-local-server.md)
+- [Decisions](/decisions.md)

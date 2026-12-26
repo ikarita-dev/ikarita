@@ -5,7 +5,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use ikarita_model::{FORMAT, FromFiles, Map, Part, PartFact, StableName, Tree};
+use ikarita_model::{FORMAT, FromFiles, Map, Part, PartFact, StableName, TableMade, Tree};
 
 use crate::addresses::address_join;
 use crate::calls::calls_uses;
@@ -49,6 +49,9 @@ pub struct CoreMap {
     pub flows: Vec<Flow>,
     /// The tables of the models of each App (33f); never in the map data.
     pub tables: crate::request::Tables,
+    /// Where the code makes each table of a request, by name (36b); never in
+    /// the map data.
+    pub tables_made: Vec<TableMade>,
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -146,6 +149,7 @@ pub fn build_map(
     let reach = reach::reach(&map, &all);
     let flows = flows(&map, &all, &listed);
     let tables = crate::request::tables(&map, &all);
+    let tables_made = tables_made(&all);
     Ok(CoreMap {
         map,
         contents,
@@ -157,7 +161,29 @@ pub fn build_map(
             .collect(),
         flows,
         tables,
+        tables_made,
     })
+}
+
+/// Where the code makes each table. Two languages can each have the table: a
+/// person sees both places.
+fn tables_made(all: &[ReaderFacts]) -> Vec<TableMade> {
+    let mut found: BTreeMap<&str, TableMade> = BTreeMap::new();
+    for own in all.iter().flat_map(|own| &own.facts.tables_made) {
+        let made = found.entry(&own.table).or_insert_with(|| TableMade {
+            places: Vec::new(),
+            ..own.clone()
+        });
+        for place in &own.places {
+            if !made.places.contains(place) {
+                made.places.push(place.clone());
+            }
+        }
+        if made.words.is_none() {
+            made.words.clone_from(&own.words);
+        }
+    }
+    found.into_values().collect()
 }
 
 /// The `Part` of a `PartFact`: its fields, without `ownFiles`, `folder`

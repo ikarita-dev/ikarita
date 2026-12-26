@@ -112,7 +112,7 @@ fn a_release_build_adopts_a_map_of_a_build_from_source() {
     );
     assert!(
         ran.stdout
-            .ends_with("Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.\n"),
+            .ends_with("  git add docs/ikarita .github/workflows/ikarita.yml\n  git commit -m \"Update the ikarita map\"\n"),
         "{}",
         ran.stdout
     );

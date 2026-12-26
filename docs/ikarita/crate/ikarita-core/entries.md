@@ -36,7 +36,9 @@ Indirect: 25 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-core::differs`](differs.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:12`](../../../../crates/core/src/differs.rs#L12)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

@@ -29,17 +29,20 @@ None.
 ## Used by
 
 - [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/request/outline/expr.rs:38`](../../../../crates/reader-go/src/request/outline/expr.rs#L38)
-- [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 6 relations of parts inside · [`crates/reader-rust/src/request.rs:31`](../../../../crates/reader-rust/src/request.rs#L31)
+- [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/request/schema.rs:8`](../../../../crates/reader-php/src/request/schema.rs#L8)
+- [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 6 relations of parts inside · [`crates/reader-rust/src/request/follow/values.rs:15`](../../../../crates/reader-rust/src/request/follow/values.rs#L15)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_reader_go("crate ikarita-reader-go · library"):::outside
+  crate__ikarita_reader_php("crate ikarita-reader-php · library"):::outside
   crate__ikarita_reader_rust("crate ikarita-reader-rust · library"):::outside
   crate__ikarita_model__repo_Upath["module repo_path"]
   crate__ikarita_model__sql["module sql"]:::this
   crate__ikarita_reader_go -.-> crate__ikarita_model__sql
+  crate__ikarita_reader_php -.-> crate__ikarita_model__sql
   crate__ikarita_reader_rust -.-> crate__ikarita_model__sql
   crate__ikarita_model__sql -.-> crate__ikarita_model__repo_Upath
   classDef this stroke-width:3px
@@ -48,16 +51,18 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 2 relations.
+This part has 3 parts inside, 1 related part outside and 3 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model__repo_Upath["module repo_path"]:::outside
   subgraph crate__ikarita_model__sql ["module sql"]
+    crate__ikarita_model__sql__made["module made"]
     crate__ikarita_model__sql__schema["module schema"]
     crate__ikarita_model__sql__words["module words"]
   end
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__repo_Upath
+  crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__made
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__words
   classDef outside stroke-dasharray:4 3
 ```
@@ -66,8 +71,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-model::sql::schema`](sql/schema.md) · The tables that a repository makes: its `.sql` files, and the texts with `CREATE TABLE`. · uses 2, used by 0
+- [module `ikarita-model::sql::schema`](sql/schema.md) · The tables that a repository makes: its `.sql` files, and the texts with `CREATE TABLE`. · uses 3, used by 0
 
 ### Row 2
 
+- [module `ikarita-model::sql::made`](sql/made.md) · Where a statement makes a table and what its author wrote about it (36b). · uses 0, used by 1
 - [module `ikarita-model::sql::words`](sql/words.md) · The words of an SQL text: the names with no quotes and no schema, and the signs. · uses 0, used by 1
