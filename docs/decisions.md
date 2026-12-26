@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:52:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:01:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -782,6 +782,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D954 | 2026-12-26 | **A file `test_<x>.rb` in `app/` of a Rails app is code** (27b). Rails loads each file of `app/`, for example `test_notifications_controller.rb`. The map left it out as a test, with its routes. Proposed by the lead; the owner has not confirmed it. |
 | D955 | 2026-12-26 | **A callback of a model has only the addresses that cause its event** (33h): a check, a save, a creation, a change, a delete or a touch. `save(validate: false)` runs no check, and a `save` in `unless new_record?` creates nothing. A validator has the addresses that check a record, not each address that uses the model. Proposed by the lead; the owner has not confirmed it. |
 | D956 | 2026-12-26 | **The approximate addresses to check are in one closed row** (33h; it would amend D790 and D791), for each language: the list, the heading and the box have the exact ones only, then `+12 approximate: the code does not say it for sure`. With no exact address the row is open. In the committed map each of the two lists has its own limit of 16. In a sample of 40 approximate addresses of Rails apps, 14 never use the file, and such rows make a person trust the exact ones less. Proposed; not built, and the owner has not confirmed it. |
+| D957 | 2026-12-26 | **The usual share of Ruby in the speed test is 0.20, and not 0.16** (16b; as D850 for PHP). New is the list of addresses to check for Rails (33h): the reader follows each route through the methods, the callbacks and the views. The first build had 2.6 times the old share, and five repairs of real faults took it to 1.25 on a quiet computer. The maps of five public apps did not change by a byte after them. On mastodon `ikarita open` takes 1.48 s; `0.1.0-alpha.32` takes 1.09 s. The limit of the growth stays 5, and the limit of the share stays 1.5 times the usual one. Decided by the lead; the owner has not confirmed it. |
+| D958 | 2026-12-26 | **An action that always redirects has no view, and the call or the class can give the layout** (33h). The view with the name of an action goes away only when each way through the action ends in a redirect or a `head`. `layout: false` and `layout: "auth"` of a call win, then `layout` of the class with its `only:` and `except:`. A module of a gem that a file of the app only opens is not this file. Decided by the lead; the owner has not confirmed it. |
 
 # Notes
 

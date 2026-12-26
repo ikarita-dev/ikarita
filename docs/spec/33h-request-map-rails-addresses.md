@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:41:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:01:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -37,13 +37,20 @@ address.
 | `perform_later`, `perform_async`, a method of a mailer | the job, the mailer and its view |
 | `authorize @repair` | `RepairPolicy` and its method |
 | `Current.user` | the class of `Current`, and what the code puts in it |
-| `render`, or an action with no `render` | the view, its layout, its partials; `render @repairs` shows `repairs/_repair`. An action that the class above has looks in the folder of its own class first |
+| `render`, or an action with no `render` | the view, its partials, and the layout that the call, the class or the name gives (`layout: "auth"`, `layout false, only: :index`); `render @repairs` shows `repairs/_repair`. An action that the class above has looks in the folder of its own class first |
 | `has_rich_text :body`, and a view that shows `note.body` | the layout of Action Text |
 | a view | the helpers and the methods of `helper_method`; the files for the browser; the controllers of Stimulus |
 
 The code that the app declares in `config.autoload_paths` is code of the app
 too. A route whose action is in no class and that has no view has no addresses:
 Rails answers that there is no such page.
+
+An action has no view with its name when **each** way through it ends in a
+`redirect_to`, a `redirect_back` or a `head`. One way without it keeps the view.
+`render layout: false` gives no layout.
+
+A constant leads to the file that has code for it. `Rails.configuration` does not lead
+to a file of the app with `module Rails` around its own module.
 
 ## What happens to a record
 
@@ -137,11 +144,11 @@ The numbers are the ones of the code with all rules below.
 
 | App | Routes | Pairs | Approximate pairs | Ruby files of the app with an address | Views with an address |
 | --- | --- | --- | --- | --- | --- |
-| lobsters | 204 | 6 932 | 792 | 123 of 137 | 130 of 134 |
-| once-campfire | 180 | 6 955 | 588 | 158 of 187 | 121 of 134 |
+| lobsters | 204 | 6 915 | 788 | 123 of 137 | 130 of 134 |
+| once-campfire | 180 | 6 897 | 574 | 158 of 187 | 121 of 134 |
 | rails-realworld-example-app | 19 | 129 | 12 | 12 of 15 | 10 of 13 |
 | mission_control-jobs (an engine) | 25 | 808 | 0 | 27 of 31 | 49 of 54 |
-| mastodon | 754 | 90 290 | 33 046 | 1 225 of 1 301 | 311 of 388 |
+| mastodon | 754 | 92 196 | 32 312 | 1 225 of 1 301 | 313 of 388 |
 
 `Pairs` has only the ones that are not approximate. The number of files is
 the one of `app/`. In `lib/` of the engine, 14 files have no address, because only
@@ -154,29 +161,26 @@ rails-realworld-example-app; the engine has none).
 
 | | The address can use the file | It never does |
 | --- | --- | --- |
-| 80 pairs | 76 | 4 |
-| 40 approximate pairs | 30 | 10 |
+| 80 pairs | 79 | 1 |
+| 40 approximate pairs | 25 | 15 |
 
-An earlier sample, before the rules, had 76 and 4, and 26 and 14. A sample of 40 has a
-wide error, so 30 is not proved to be better than 26. About 17 of the 76 are right
-only because a class that the route uses names the module or the constant.
+A sample before these last rules had 76 and 4, and 30 and 10. A sample of 40 has a
+wide error, so the approximate pairs are not proved to be worse than before. Each
+sample has new pairs. The sample before this one found the fault of `module Rails` and
+the one of `validates :short_id`.
 
 ## Why an address is wrong
 
-**The 4 of the 80:**
+**The 1 of the 80:** a value decides. A `case` of the code can make a serializer of a
+reaction, and this address asks only for a status. No rule is possible: the map does
+not run the code.
+
+**The 15 of the 40:**
 
 | Cause | Number | A rule that is possible |
 | --- | --- | --- |
-| The action always answers with `redirect_to`, but the list has the view with its name | 1 | the action has no view; 188 pairs in once-campfire |
-| `render layout: false`, but the list has the layout | 2 | this call has no layout |
-| A value of the path decides | 1 | none: the map does not run the code |
-
-**The 10 of the 40:**
-
-| Cause | Number | A rule that is possible |
-| --- | --- | --- |
-| A module or a class above calls a method that several controllers have, and the list has the one of another controller | 5 | the method of the controller of the route; at most 7 117 pairs in mastodon |
-| A type or a fixed value decides: `case notifiable`, a list of activities, a form with a fixed action, a new record with no parent | 5 | none |
+| A module or a class above calls a method that several controllers have, and the list has the one of another controller | 4 | the method of the controller of the route (not there yet, below) |
+| A type or a value decides: `case notifiable`, a list of activities, a callback with `if:`, a new record or not | 11 | none |
 
 ## What each rule did
 
@@ -189,6 +193,11 @@ only because a class that the route uses names the module or the constant.
 | A class is only named, and a method that it replaces counts | the method counts only when the class above, or a file that names the class, calls it. A call on a class of a gem is not such a call: 2 744 approximate pairs less in mastodon |
 | A method that only a class below has | approximate: 5 846 pairs in mastodon were exact and wrong or not proved |
 
+| The action always answers with `redirect_to` or `head`, but the list had the view with its name | the action has no view |
+| `render layout: false` had the layout; `layout false, only: :index` took it from each action | the layout of the call, then the one of the class for this action |
+| `Rails.configuration` led to the only file with `module Rails` around its own module | the module is of a gem: 1 517 pairs less in mastodon, 741 of them for this one file |
+| `validates :short_id` led to the class `ShortId` | it names a value; only `validates_with ShortIdValidator` names a class |
+
 These rules add addresses:
 
 - `super` runs the method above.
@@ -197,19 +206,38 @@ These rules add addresses:
   `class Api::RoomsController < RoomsController` has the actions of
   `RoomsController`. In mastodon two routes got 264 pairs, and no pair is gone.
 - An action of the class above shows the view of the class of the route.
+- `render "x", layout: "auth"` shows this layout: 2 698 pairs in mastodon, because each
+  controller can show one page with it.
 
 The 72 pairs that are gone in once-campfire were all read. 60 are HTML partials with
 their helpers and scripts, on a JSON page. 8 are the page `show.html` of an `update`
 that never shows it. 4 are JSON partials of a `create` with `formats: :html`. Two of
 the 72 can be right: the class of an emoji, when a message has one.
 
+The 232 pairs that are gone there after the rules for redirects and layouts were all read:
+188 are the view of `Rooms::OpensController#show` and `Rooms::ClosedsController#show`,
+which only redirect, and 44 are the layout of two lists with `layout: false`. No right pair
+is gone. The other rules took 21 pairs from lobsters. Two of them, `message.rb` for
+the two routes of a mail to the moderators, were right by accident: a check of the type
+names the class, but the list had it because of `validates :message`.
+
 ## The time
 
 The release build on mastodon (`ikarita open`, three runs each in turn on one
 computer, on 2026-12-26): 0.1.0-alpha.32 takes 1.09, 1.09 and 1.17 s, this code 1.41, 1.48
 and 1.74 s. The middle values are 1.09 s and 1.48 s: 36 % more. The most memory goes from
-127 to 165 MB. In the speed test, Ruby has 1.25 of its usual share (at most 1.5) on a quiet
-computer and up to 1.52 on a busy one. It grows 3.45 times for 4 times the files.
+127 to 165 MB. In the speed test, Ruby had 1.25 of its old usual share (at most 1.5) on a quiet
+computer and up to 1.52 on a busy one, so its usual share has a new number (D957). It
+grows 3.45 times for 4 times the files.
+
+# Not there yet
+
+- **The method of the controller of the route.** A module or a class above calls
+  `current_account`, and several controllers have their own method with this name. The list
+  has the ones of all of them, as `approximate`. The code of the route says which one runs,
+  so a rule can keep only this one. It concerns at most 7 117 pairs in mastodon, and 4 of
+  the 15 wrong ones of the sample.
+- The way of one address ([35a](/spec/35a-follow-one-address.md)) for Rails.
 
 # Proposed: the approximate addresses in one closed row
 
@@ -263,11 +291,11 @@ already, so its form does not change.
   and an engine that loads a file when it starts.
 - `crates/reader-ruby/src/tests/addresses/`: `not_reached.rs` has each rule that takes
   addresses away, `places.rs` an engine, `super` and the classes above and below,
-  `views.rs` the views that Rails finds by a rule.
+  `views.rs` the views that Rails finds by a rule, the redirects and the layouts.
 - `crates/reader-ruby/src/routes/options_tests.rs`: `with_options` (27e).
 - The examples `ruby-rails-workshop` and the other Rails examples have the lists
   in their expected maps.
 
 # The decisions
 
-D950 to D956, in [the decisions](/decisions.md).
+D950 to D958, in [the decisions](/decisions.md).
