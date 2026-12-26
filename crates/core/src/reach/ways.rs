@@ -3,8 +3,8 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
-    AskFact, Facts, FunctionLines, GapFact, ImportUse, Map, Place, StableName, Stop, TableAccess,
-    is_query_file,
+    AskFact, Facts, FunctionLines, GapFact, GapKind, ImportUse, Map, Place, StableName, Stop,
+    TableAccess, is_query_file,
 };
 
 use outside::{services, users_of_outside};
@@ -30,9 +30,8 @@ pub enum WayUse {
     /// The function is between the address and a service, this number of
     /// steps from the address (35c).
     Through(usize, String),
-    /// One sentence about what the map does not follow here (35c). True when a
-    /// way says it only one time.
-    Gap(bool, String),
+    /// What the map does not follow here (35c).
+    Gap(GapKind, String),
 }
 
 /// One function on the way of an address.

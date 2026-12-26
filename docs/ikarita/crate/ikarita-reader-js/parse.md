@@ -39,13 +39,14 @@ None.
 - [module `ikarita-reader-js::sign_in`](sign_in.md) · approximate · path in the code, and 1 relation of a part inside · [`crates/reader-js/src/parse.rs:76`](../../../../crates/reader-js/src/parse.rs#L76)
 - [module `ikarita-reader-js::taken`](taken.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:73`](../../../../crates/reader-js/src/parse.rs#L73)
 
-Indirect: 29 more parts, through the parts above.
+Indirect: 30 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-js::address`](address.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-js/src/address.rs:14`](../../../../crates/reader-js/src/address.rs#L14)
 - [module `ikarita-reader-js::blocks`](blocks.md) · approximate · `use` line · [`crates/reader-js/src/blocks.rs:10`](../../../../crates/reader-js/src/blocks.rs#L10)
 - [module `ikarita-reader-js::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/child.rs:15`](../../../../crates/reader-js/src/child.rs#L15)
+- [module `ikarita-reader-js::clients`](clients.md) · approximate · `use` line · [`crates/reader-js/src/clients.rs:6`](../../../../crates/reader-js/src/clients.rs#L6)
 - [module `ikarita-reader-js::comments`](comments.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/comments.rs:7`](../../../../crates/reader-js/src/comments.rs#L7)
 - [module `ikarita-reader-js::component`](component.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/component/mask.rs:8`](../../../../crates/reader-js/src/component/mask.rs#L8)
 - [module `ikarita-reader-js::data_calls`](data_calls.md) · approximate · `use` line · [`crates/reader-js/src/data_calls.rs:6`](../../../../crates/reader-js/src/data_calls.rs#L6)

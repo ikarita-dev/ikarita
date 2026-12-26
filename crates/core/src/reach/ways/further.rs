@@ -33,7 +33,7 @@ impl<'f> Uses<'f> {
                 *all.entry(key).or_default() |= own.sure && *is_sure;
             }
             for own in self.gaps.get(stop).into_iter().flatten() {
-                let key = (stop, &own.place, WayUse::Gap(own.once, own.text.clone()));
+                let key = (stop, &own.place, WayUse::Gap(own.kind, own.text.clone()));
                 *all.entry(key).or_default() |= *is_sure;
             }
         }

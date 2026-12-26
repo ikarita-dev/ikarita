@@ -38,7 +38,7 @@ function wayNames(uses, answer, address) {
 // What the code of an address or of a piece does, by kind. `isSure` is false
 // when the code does not say that it runs.
 function usesOf(number, ways, isSure, told) {
-  const uses = { reads: [], writes: [], open: [], calls: [], through: [], gap: [], shows: [], asks: [], once: [] };
+  const uses = { reads: [], writes: [], open: [], calls: [], through: [], gap: [], shows: [], asks: [], once: [], package: [] };
   for (const [path, , functions] of ways) {
     for (const [code, , , items] of functions) {
       for (const [line, kind, name, sure, unsure, near = []] of items) {
@@ -48,10 +48,10 @@ function usesOf(number, ways, isSure, told) {
     }
   }
   // A gap of the whole way is only at its first step.
-  const { shows, asks, once, ...own } = uses;
+  const { shows, asks, once, package: packages, ...own } = uses;
   own.gap.push(...once.filter(({ name }) => !told.has(name)));
   for (const { name } of once) told.add(name);
-  return { shows, asks, own };
+  return { shows, asks, packages, own };
 }
 
 // `reads` and `writes` with the same tables are one sentence (35c).
@@ -68,7 +68,7 @@ function wayOf(number, { ways: { ways, routes, joinsOf, code, limits, starts, pi
   const start = starts.get(app);
   const answer = code.get(number) || {};
   const told = new Set();
-  const { own: uses, shows, asks } = usesOf(number, ways, true, told);
+  const { own: uses, shows, asks, packages } = usesOf(number, ways, true, told);
   const items = (all, from) => Object.entries(all).filter(([, own]) => own.length > 0).map(([kind, own]) => ({ kind, uses: own, answer: from, names: wayNames(own, from, item.label) })).map(start ? isBoth : (own) => own);
   const reached = new Map(reach.files.map(([path, runs]) => [path, sureOf(runs, number)]).filter(([, sure]) => sure !== null));
   // The page of the route, or each page that the code makes.
@@ -86,7 +86,8 @@ function wayOf(number, { ways: { ways, routes, joinsOf, code, limits, starts, pi
       const route = reach.routes[to];
       const from = code.get(to) || {};
       const next = usesOf(to, ways, sure, told);
-      const head = { kind: 'asks', uses: [route ? { path, line } : from], names: [{ name: route ? route.item.label : from.name, sure }], library: pieces[to - reach.routes.length], route };
+      packages.push(...next.packages);
+      const head = { kind: 'asks', to: from.path || routes.get(to)?.path, uses: [route ? { path, line } : from], names: [{ name: route ? route.item.label : from.name, sure }], library: pieces[to - reach.routes.length], route };
       asked.push([head, ...items(next.own, from)]);
       follow(next.asks);
     }
@@ -106,7 +107,7 @@ function wayOf(number, { ways: { ways, routes, joinsOf, code, limits, starts, pi
     start && none,
     !start && [{ kind: 'page', uses: pages, answer, names: item.page && !page ? [{ name: item.page, sure: true }] : wayNames(pages, answer, item.label) }],
   ].filter(Boolean).map((own, at) => ({ items: own, number: at + 1 }));
-  return { owner, answer, steps, items: steps.flatMap(({ items: all, number: own }) => all.map((step) => ({ ...step, number: own }))), reached, leftOut, builders };
+  return { owner, answer, steps, items: steps.flatMap(({ items: all, number: own }) => all.map((step) => ({ ...step, number: own }))), reached, leftOut, builders, packages: wayNames(packages, answer, '') };
 }
 
 // `a, b and c`, each name strong.
@@ -248,6 +249,17 @@ function passedSection({ items, reached }, world) {
   return rows.length > 0 && section('passes', 'Other files that it passes', all.reduce((sum, [, files]) => sum + files.length, 0), firstRows(rows, 5, 'more folder'));
 }
 
+// The packages whose work the way does not show, one time for the address.
+const FIRST_PACKAGES = 5;
+function packagesLine({ packages }) {
+  const said = (own, start) => {
+    const names = packages.filter(({ sure }) => sure === own).map(({ name }) => name);
+    return names.length > 0 && element('div', null, [`${start} uses packages that this way does not follow: `, strongNames(names.slice(0, FIRST_PACKAGES)), names.length > FIRST_PACKAGES ? '' : '.',
+      names.length > FIRST_PACKAGES && moreRows(`+${plural(names.length - FIRST_PACKAGES, 'more package')}`, element('div', null, strongNames(names.slice(FIRST_PACKAGES))))]);
+  };
+  return packages.length > 0 && element('div', 'way-packages', [said(true, 'It also'), said(false, 'Perhaps it also')]);
+}
+
 // The card of an address.
 function wayCard(way, title, world) {
   return [
@@ -256,10 +268,10 @@ function wayCard(way, title, world) {
       element('div', 'card-kind', element('span', 'kind', `address of ${nearestApp(way.owner, world.parts).label}`)),
       element('div', 'card-buttons', cardButton('Close', false, () => world.close())),
     ]),
-    section('way', 'The way of this address', null, element('ol', 'way-steps', way.steps.map((step) => element('li', 'way-step', [
+    section('way', 'The way of this address', null, [element('ol', 'way-steps', way.steps.map((step) => element('li', 'way-step', [
       element('span', 'way-number', step.number, { 'aria-hidden': 'true' }),
       element('div', null, [step.items.map((own) => stepWords(own, way, world)).filter(Boolean).map((words) => element('div', 'way-words', words)), stepPlaces(step, world)]),
-    ])))),
+    ]))), packagesLine(way)]),
     passedSection(way, world),
     notKnown('What the map does not follow', way.leftOut),
   ];

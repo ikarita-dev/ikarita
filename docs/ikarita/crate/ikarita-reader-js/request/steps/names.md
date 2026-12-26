@@ -26,16 +26,16 @@ None.
 - [module `ikarita-reader-js::apps`](../../apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:8`](../../../../../../crates/reader-js/src/request/steps/names.rs#L8)
 - [module `ikarita-reader-js::blocks`](../../blocks.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:9`](../../../../../../crates/reader-js/src/request/steps/names.rs#L9)
 - [module `ikarita-reader-js::child`](../../child.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:10`](../../../../../../crates/reader-js/src/request/steps/names.rs#L10)
-- [module `ikarita-reader-js::kinds`](../../kinds.md) · approximate · path in the code · [`crates/reader-js/src/request/steps/names.rs:70`](../../../../../../crates/reader-js/src/request/steps/names.rs#L70)
+- [module `ikarita-reader-js::kinds`](../../kinds.md) · approximate · path in the code · [`crates/reader-js/src/request/steps/names.rs:72`](../../../../../../crates/reader-js/src/request/steps/names.rs#L72)
 - [module `ikarita-reader-js::parse`](../../parse.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:11`](../../../../../../crates/reader-js/src/request/steps/names.rs#L11)
 - [module `ikarita-reader-js::resolve`](../../resolve.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:13`](../../../../../../crates/reader-js/src/request/steps/names.rs#L13)
 - [module `ikarita-reader-js::run`](../../run.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:14`](../../../../../../crates/reader-js/src/request/steps/names.rs#L14)
 - [module `ikarita-reader-js::scan`](../../scan.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:15`](../../../../../../crates/reader-js/src/request/steps/names.rs#L15)
-- [module `ikarita-reader-js::sign_in`](../../sign_in.md) · approximate · path in the code · [`crates/reader-js/src/request/steps/names.rs:91`](../../../../../../crates/reader-js/src/request/steps/names.rs#L91)
+- [module `ikarita-reader-js::sign_in`](../../sign_in.md) · approximate · path in the code · [`crates/reader-js/src/request/steps/names.rs:93`](../../../../../../crates/reader-js/src/request/steps/names.rs#L93)
 
 ## Used by
 
-- [module `ikarita-reader-js::request::steps::library`](library.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/library.rs:7`](../../../../../../crates/reader-js/src/request/steps/library.rs#L7)
+- [module `ikarita-reader-js::request::steps::library`](library.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/library.rs:9`](../../../../../../crates/reader-js/src/request/steps/library.rs#L9)
 - [module `ikarita-reader-js::request::steps::links`](links.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/links.rs:5`](../../../../../../crates/reader-js/src/request/steps/links.rs#L5)
 - [module `ikarita-reader-js::request::steps::way`](way.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/way.rs:10`](../../../../../../crates/reader-js/src/request/steps/way.rs#L10)
 

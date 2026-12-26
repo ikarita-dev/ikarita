@@ -1,5 +1,7 @@
 //! Tests of what a way asks, of its gaps, its nearest tables and the functions before a service (35c).
 
+use ikarita_model::GapKind;
+
 use super::*;
 
 /// The function `send` of `d.php`, which `one` of the example asks.
@@ -90,7 +92,7 @@ fn a_package_is_a_gap_only_when_it_uses_something_outside() {
         let package = ikarita_model::StableName::from_text(package);
         let (_, reach) = example_with(|facts| {
             facts.gaps.push(GapFact {
-                once: false,
+                kind: GapKind::Each,
                 from: Stop::member("a.php", "one"),
                 place: at("a.php", 14),
                 text: "A gap.".to_owned(),
@@ -102,7 +104,7 @@ fn a_package_is_a_gap_only_when_it_uses_something_outside() {
             "a.php",
             "A::one",
             14,
-            WayUse::Gap(false, "A gap.".to_owned()),
+            WayUse::Gap(GapKind::Each, "A gap.".to_owned()),
         )
     };
     // `crate:a` uses the service; no part has the other name.

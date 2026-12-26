@@ -259,7 +259,7 @@ impl<'r> Code<'r> {
     pub(super) fn missed(&self, place: &Place, facts: &mut Facts) {
         let from = self.innermost(&place.path, place.line.unwrap_or(1));
         facts.gaps.push(ikarita_model::GapFact {
-            once: false,
+            kind: ikarita_model::GapKind::Each,
             from,
             place: place.clone(),
             text: "It asks an address that the map cannot tell.".to_owned(),

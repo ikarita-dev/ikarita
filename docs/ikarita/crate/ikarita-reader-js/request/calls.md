@@ -29,7 +29,7 @@ None.
 - [module `ikarita-reader-js::parse`](../parse.md) · approximate · `use` line · [`crates/reader-js/src/request/calls.rs:14`](../../../../../crates/reader-js/src/request/calls.rs#L14)
 - [module `ikarita-reader-js::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-js/src/request/calls.rs:11`](../../../../../crates/reader-js/src/request/calls.rs#L11)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 

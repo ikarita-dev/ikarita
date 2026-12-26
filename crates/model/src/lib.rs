@@ -71,7 +71,7 @@ pub use parse_bound::ParseBound;
 pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem, over_the_limit};
 pub use request_path::{
-    AskFact, GROUP, GapFact, ImportUse, NotFollowed, RouteStart, StepFact, Stop, WayLimits,
+    AskFact, GROUP, GapFact, GapKind, ImportUse, NotFollowed, RouteStart, StepFact, Stop, WayLimits,
 };
 pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};

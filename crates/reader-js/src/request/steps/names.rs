@@ -22,6 +22,8 @@ pub(in crate::request) struct Code<'r> {
     pub(super) set_ups: BTreeSet<(&'r str, usize)>,
     /// What is behind each package of the repository, by its number.
     pub(super) behind: BTreeMap<usize, Behind>,
+    /// The packages that a `package.json` of the repository names.
+    pub(super) declared: BTreeSet<String>,
 }
 
 /// What a package of the repository can ask.
@@ -107,8 +109,11 @@ impl<'r> Code<'r> {
                 }
             }
         }
+        let lists = repo.packages.values().flat_map(|own| own.lists.iter());
+        let names = lists.flatten();
         Code {
             behind: behind(repo, run, &files),
+            declared: names.map(|own| own.name.clone()).collect(),
             run,
             files,
             set_ups: found,

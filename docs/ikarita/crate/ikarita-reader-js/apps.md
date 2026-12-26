@@ -53,7 +53,7 @@ Indirect: 16 more parts, through the parts above.
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:13`](../../../../crates/reader-js/src/vercel.rs#L13)
 - [module `ikarita-reader-js::word`](word.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/word.rs:9`](../../../../crates/reader-js/src/word.rs#L9)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 

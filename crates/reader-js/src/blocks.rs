@@ -44,6 +44,8 @@ pub(crate) struct Block {
     pub gives_base: bool,
     /// The names of the libraries that get only fixed addresses.
     pub fixed_bases: Vec<String>,
+    /// The names that it sets up as a client of something outside.
+    pub clients: Vec<String>,
     /// The calls that can start a sign-in.
     pub starts: Vec<Start>,
     pub first: u32,
@@ -118,11 +120,13 @@ pub(crate) fn blocks(top: &[Node<'_>], source: &str, file: &mut JsFile) {
         let mut members = BTreeSet::new();
         let mut loads = BTreeSet::new();
         let mut gives_base = false;
+        let mut clients = BTreeSet::new();
         let mut bases: std::collections::BTreeMap<String, bool> = std::collections::BTreeMap::new();
         walk(*node, &mut |node| {
             uses.extend(used(node, source, &known, &whole));
             members.extend(with_member(node, source, &known));
             loads.extend(crate::loads::load(node, source));
+            clients.extend(crate::clients::client(node, source).map(str::to_owned));
             if let Some((name, is_fixed)) = crate::inner::base(node, source) {
                 *bases.entry(name.to_owned()).or_insert(true) &= is_fixed;
             }
@@ -132,6 +136,7 @@ pub(crate) fn blocks(top: &[Node<'_>], source: &str, file: &mut JsFile) {
         let block = &mut file.blocks[own];
         uses.extend(block.uses.drain(..));
         loads.extend(block.loads.drain(..));
+        block.clients.extend(clients);
         block.gives_base |= gives_base;
         let fixed = bases.into_iter().filter(|(_, is_fixed)| *is_fixed);
         block.fixed_bases.extend(fixed.map(|(name, _)| name));

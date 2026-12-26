@@ -69,6 +69,18 @@ pub struct AskFact {
     pub through: Option<String>,
 }
 
+/// Where the way of an address says a gap (35c).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum GapKind {
+    /// At each step that has it.
+    Each,
+    /// One time, at the first step that has it.
+    Once,
+    /// The text is the name of a package outside the repository: the end of
+    /// the way has one line for all of them.
+    Package,
+}
+
 /// A place where the way of an address has a gap (35c).
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct GapFact {
@@ -76,8 +88,7 @@ pub struct GapFact {
     pub place: Place,
     /// One sentence for a person.
     pub text: String,
-    /// The way of an address says it one time, at the first step with it.
-    pub once: bool,
+    pub kind: GapKind,
     /// The packages that the code uses here: it is a gap only when one of
     /// them uses something outside. Empty for a gap of another kind.
     pub packages: Vec<StableName>,

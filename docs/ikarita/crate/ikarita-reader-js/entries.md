@@ -41,7 +41,7 @@ Indirect: 19 more parts, through the parts above.
 - [module `ikarita-reader-js::stays_out`](stays_out.md) · approximate · `use` line · [`crates/reader-js/src/stays_out.rs:9`](../../../../crates/reader-js/src/stays_out.rs#L9)
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:14`](../../../../crates/reader-js/src/vercel.rs#L14)
 
-Indirect: 31 more parts, through the parts above.
+Indirect: 32 more parts, through the parts above.
 
 ## Neighbours
 

@@ -2,7 +2,9 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{AskFact, Facts, FunctionLines, GapFact, Place, Stop, TableAccess, TableFact};
+use ikarita_model::{
+    AskFact, Facts, FunctionLines, GapFact, GapKind, Place, Stop, TableAccess, TableFact,
+};
 
 use super::names::Code;
 use crate::blocks::Shape;
@@ -176,7 +178,7 @@ impl<'r> Code<'r> {
                 text: format!(
                     "{library} has its own tables: the map does not show which ones it uses."
                 ),
-                once: true,
+                kind: GapKind::Once,
                 packages: Vec::new(),
             });
             return;

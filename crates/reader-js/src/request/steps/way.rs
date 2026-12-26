@@ -3,16 +3,18 @@
 use std::collections::BTreeSet;
 
 use ikarita_model::{
-    AskFact, Facts, FunctionLines, GapFact, ImportUse, OpenQuery, Place, Stop, WayLimits,
+    AskFact, Facts, FunctionLines, GapFact, GapKind, ImportUse, OpenQuery, Place, Stop, WayLimits,
 };
 
 use super::Asked;
 use super::names::{Code, block};
 use crate::blocks::{ALL, Block, Shape};
+use crate::clients::{READ_THEIR_OWN, is_unseen};
 use crate::data_calls::Side;
 use crate::parse::JsFile;
 use crate::paths::file_name;
 use crate::resolve::Target;
+use crate::taken::Taken;
 
 /// What the way of an address of a Next.js app leaves out, the most
 /// important first.
@@ -144,6 +146,13 @@ impl<'r> Code<'r> {
                 Some((Target::App(_), _)) => {
                     self.package(path, from, line, &taken.module, facts);
                 }
+                _ if self.sets_up(file, takes.block, taken) => facts.gaps.push(GapFact {
+                    kind: GapKind::Package,
+                    from: from.clone(),
+                    place: Place::line(path, line),
+                    text: name_of(&taken.module).to_owned(),
+                    packages: Vec::new(),
+                }),
                 _ => {}
             }
             facts.import_uses.push(ImportUse {
@@ -156,6 +165,16 @@ impl<'r> Code<'r> {
                 line,
             });
         }
+    }
+
+    /// True when the code sets up a declared package as a client on the
+    /// server, and the card names nothing of its work.
+    fn sets_up(&self, file: &JsFile, own: &Block, taken: &Taken) -> bool {
+        let package = name_of(&taken.module);
+        file.side != Some(Side::Browser)
+            && (own.clients.contains(&taken.local) || READ_THEIR_OWN.contains(&package))
+            && self.declared.contains(package)
+            && is_unseen(&taken.module)
     }
 
     /// The gap of a package of the repository that the map does not enter.
@@ -175,7 +194,7 @@ impl<'r> Code<'r> {
             return;
         };
         facts.gaps.push(GapFact {
-            once: true,
+            kind: GapKind::Once,
             // A database is always a gap: the map finds no table.
             packages: match self.behind.get(to) {
                 Some(own) if !own.database => own.names.clone(),
@@ -270,7 +289,7 @@ impl<'r> Code<'r> {
             _ => format!("The map does not find `{name}` in {own}."),
         };
         facts.gaps.push(GapFact {
-            once: false,
+            kind: GapKind::Each,
             from: from.clone(),
             place: Place::line(&from.path, line),
             text,

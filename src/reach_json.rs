@@ -3,7 +3,7 @@
 use std::borrow::Cow;
 
 use ikarita_core::{Reach, Reached, WayUse};
-use ikarita_model::StableName;
+use ikarita_model::{GapKind, StableName};
 use serde::ser::{Serialize, SerializeSeq, Serializer};
 
 /// One row for each file: its path and the runs of the numbers of its
@@ -102,8 +102,13 @@ pub fn ways_data(reach: &Reach) -> Vec<WayData<'_>> {
                         WayUse::Through(steps, name) => {
                             ("through", Cow::from(format!("{steps} {name}")))
                         }
-                        WayUse::Gap(once, text) => {
-                            (if *once { "once" } else { "gap" }, Cow::from(text.as_str()))
+                        WayUse::Gap(kind, text) => {
+                            let kind = match kind {
+                                GapKind::Each => "gap",
+                                GapKind::Once => "once",
+                                GapKind::Package => "package",
+                            };
+                            (kind, Cow::from(text.as_str()))
                         }
                     };
                     UseData(*line, kind, name, both(reached), runs(&reached.nearest))

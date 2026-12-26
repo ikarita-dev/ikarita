@@ -3,7 +3,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{
-    Facts, GapFact, ModelTable, PackageFact, Place, ReaderError, Stop, TableAccess, TableFact,
+    Facts, GapFact, GapKind, ModelTable, PackageFact, Place, ReaderError, Stop, TableAccess,
+    TableFact,
 };
 
 use super::{DRIVERS, part};
@@ -104,7 +105,7 @@ pub(super) fn add(
                         from: Stop::file(path),
                         place: Place::line(path, query.line),
                         text: RELATION.to_owned(),
-                        once: false,
+                        kind: GapKind::Each,
                         packages: Vec::new(),
                     }),
                 }
