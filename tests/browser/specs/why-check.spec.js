@@ -85,6 +85,19 @@ test('the map follows the App: a change that no address uses says so', async ({ 
   });
 });
 
+// `apps/` is a box that holds two Apps (20a), so the row of an App
+// and its box are two objects.
+test('the manifest of an App gives the line, and with a second file of this App still one line', async ({ page }) => {
+  const manifest = ['apps/desk/Cargo.toml'];
+  const both = ['apps/desk/Cargo.toml', 'apps/desk/src/report.rs'];
+  await changes(page, { 'apps/desk': RUST, 'apps/shop': RAILS, site: DJANGO }, [manifest, both], async (choose) => {
+    for (const files of [manifest, both]) {
+      await choose(files);
+      expect(await lines(page), files.join()).toEqual([NONE]);
+    }
+  });
+});
+
 test('the map does not follow the App yet: the card says that it does not know, and no box says that its line is missing', async ({ page }) => {
   const [model, view] = [['customers/models.py'], ['docs/views.py']];
   await changes(page, { '.': DJANGO }, [model, view], async (choose) => {
