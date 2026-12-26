@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:38:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:53:43+09:00" }
 ---
 
 ## Question
@@ -897,7 +897,12 @@ data keeps format 10 and the snapshot keeps version 20.
 - **A repository with the comment.** `map` changes the version in the two CI job files and names both
   in its `git add` line. The hook of a commit puts both in that commit.
 - **An older share.** A share of `0.1.0-alpha.45` uses `snapshot-20.json` in its test too.
-- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 542 pass and 13 are
+- **After the merge of `0.1.0-alpha.45`** with its repairs, on `merge/45-into-46`: the view, the site and
+  the pictures are made again. The five changes, the number of laravel.io, the 195 examples, the five
+  public apps and the repository with the comment ran again, and each number above is the same.
+- **The page.** The style and the script of the local page have 223 703 bytes (224 000), and `/why.js` with
+  its style 21 478 (21 500, D1023).
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 551 pass and 13 are
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 

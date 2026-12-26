@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The final `0.1.0-alpha.45` with its repairs is merged into `0.1.0-alpha.46`, on `merge/45-into-46`; nothing is published. The view and the pictures are made again.
 - The texts about the comment in a pull request say "ikarita uses no LLM for it: each word comes from the code or from the descriptions that you or your agent wrote", on `release/0.1.0-alpha.46`. An agent can write a description, so "no LLM writes it" was not exact.
 - `0.1.0-alpha.46` is prepared on `release/0.1.0-alpha.46`; nothing is published. It has the comment in a pull request (D1040 to D1057) and the routes of axum-extra (D1052). No comment was written on GitHub yet.
 - `ikarita comment --on` writes the CI job file that keeps one comment in each pull request on GitHub ([37b](/spec/37b-comment-command.md), D1056, D1057), on `feat/pull-request-comment`. The tests use a stand-in; no comment was written on GitHub yet.
