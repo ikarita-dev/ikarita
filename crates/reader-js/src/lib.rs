@@ -51,6 +51,7 @@ mod prisma;
 mod reaches;
 mod read_calls;
 mod reads;
+mod relations;
 mod request;
 mod resolve;
 mod run;

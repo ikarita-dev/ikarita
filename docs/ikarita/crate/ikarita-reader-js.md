@@ -37,7 +37,7 @@ None.
 ## Uses
 
 - [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, and 5 relations of parts inside · [`crates/reader-js/Cargo.toml:11`](../../../crates/reader-js/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 36 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 37 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
 
 Indirect: 1 more part, through the parts above.
 
@@ -61,7 +61,7 @@ flowchart TB
 
 ## Inside
 
-This part has 52 parts inside, 2 related parts outside and 246 relations.
+This part has 53 parts inside, 2 related parts outside and 250 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -74,23 +74,27 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-js::address`](ikarita-reader-js/address.md) · The addresses and the path calls of one file (22a, 22c): the walk of `parse` gives each node to `Collector::node`, which keeps the strings, the calls and the bindings of the file; `finish` finds the head of each argument of a request call (the request rule, D305) and gives the facts. · uses 4, used by 3
 - [module `ikarita-reader-js::request`](ikarita-reader-js/request.md) · The path of a request in an App whose folders are its routes: the folder of the routes, the code that runs before it, the folder that asks the database, the folder of the pieces of the pages, and the tables. · uses 19, used by 1
 
 ### Row 3
 
+- [module `ikarita-reader-js::address`](ikarita-reader-js/address.md) · The addresses and the path calls of one file (22a, 22c): the walk of `parse` gives each node to `Collector::node`, which keeps the strings, the calls and the bindings of the file; `finish` finds the head of each argument of a request call (the request rule, D305) and gives the facts. · uses 4, used by 3
 - [module `ikarita-reader-js::env`](ikarita-reader-js/env.md) · The environment variables that a file reads with a fixed name (21a, "VariableFact"): the name, never its value. · uses 1, used by 2
 - [module `ikarita-reader-js::packages`](ikarita-reader-js/packages.md) · The packages of the catalog that the Apps declare and the files import, and the environment variables that the files read (21a): the facts that the core joins with the catalog. · uses 12, used by 1
-- [module `ikarita-reader-js::parse`](ikarita-reader-js/parse.md) · The parse of one code file with tree-sitter (19a, "The parser"; 19c, "The imports that count"): its imports with a fixed text, the first line of each kind of import that the reader cannot follow, and its file comment. · uses 12, used by 18
 - [module `ikarita-reader-js::reaches`](ikarita-reader-js/reaches.md) · How many exported functions of a file reach another file: `lib/email.ts` has 19 functions, and each one calls the file that sends. · uses 6, used by 1
 
 ### Row 4
 
-- [module `ikarita-reader-js::blocks`](ikarita-reader-js/blocks.md) · The statements at the top of a file, each with the names that it gives and the names that it uses: one function of a file does not use what another one uses (33g, "The addresses to check"). · uses 4, used by 8
-- [module `ikarita-reader-js::data_calls`](ikarita-reader-js/data_calls.md) · What a file says about the tables of a database and about the side that runs it: the tables of Drizzle, the queries of Prisma and Drizzle, and `"use client"` or `"use server"`. · uses 2, used by 2
-- [module `ikarita-reader-js::taken`](ikarita-reader-js/taken.md) · The names that a file takes from another one, and the names that it gives to an element of JSX: they say which code calls a server action. · uses 2, used by 2
+- [module `ikarita-reader-js::data_calls`](ikarita-reader-js/data_calls.md) · What a file says about the tables of a database and about the side that runs it: the tables of Drizzle, the queries of Prisma and Drizzle, and `"use client"` or `"use server"`. · uses 3, used by 2
+- [module `ikarita-reader-js::parse`](ikarita-reader-js/parse.md) · The parse of one code file with tree-sitter (19a, "The parser"; 19c, "The imports that count"): its imports with a fixed text, the first line of each kind of import that the reader cannot follow, and its file comment. · uses 13, used by 19
 
 ### Row 5
+
+- [module `ikarita-reader-js::blocks`](ikarita-reader-js/blocks.md) · The statements at the top of a file, each with the names that it gives and the names that it uses: one function of a file does not use what another one uses (33g, "The addresses to check"). · uses 4, used by 9
+- [module `ikarita-reader-js::relations`](ikarita-reader-js/relations.md) · The other tables that a query reads: `include: { team: true }` of Prisma and `with: { team: true }` of Drizzle, and the relations of a Drizzle schema that say which table such a name is (35c). · uses 2, used by 2
+- [module `ikarita-reader-js::taken`](ikarita-reader-js/taken.md) · The names that a file takes from another one, and the names that it gives to an element of JSX: they say which code calls a server action. · uses 2, used by 2
+
+### Row 6
 
 - [module `ikarita-reader-js::calls`](ikarita-reader-js/calls.md) · The address facts and the path calls of the kept files (22a, 22c): one fact for each file, host and `request` (or variable), and one for each file and path, with the lowest line; the path calls only in an App with the output `website`. · uses 7, used by 1
 - [module `ikarita-reader-js::inner`](ikarita-reader-js/inner.md) · What is inside one statement at the top of a file: the functions that an object holds by name, and the calls that can start a sign-in. · uses 4, used by 2
@@ -99,35 +103,35 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-js::sign_in`](ikarita-reader-js/sign_in.md) · The files that set up a sign-in library: they call its set-up function, or a function of a package of the repository that calls it. · uses 9, used by 4
 - [module `ikarita-reader-js::stays_out`](ikarita-reader-js/stays_out.md) · What the map says about the parts of component files that the reader does not read (25b, "What stays out"; D385). · uses 7, used by 1
 
-### Row 6
+### Row 7
 
 - [module `ikarita-reader-js::entry`](ikarita-reader-js/entry.md) · The entry files of an App (19b, "An import brings a file back" and "Descriptions"): the files that run it, which are always kept, and the first of them that gives the description of the App. · uses 3, used by 1
 - [module `ikarita-reader-js::keep`](ikarita-reader-js/keep.md) · Which code files an App keeps (19b, "What is left out", "An import brings a file back", "One-time helpers"; D223): the reasons by the path and by the text, the files that an import of kept code brings back, and the one-time helpers that only a script reaches. · uses 6, used by 1
 - [module `ikarita-reader-js::parts`](ikarita-reader-js/parts.md) · The parts of the reader (19a, "The Apps"; 19b, "Folders and files", "Descriptions"): one App, its folders between the App folder and a kept code file, and each kept code file. · uses 12, used by 3
 - [module `ikarita-reader-js::run`](ikarita-reader-js/run.md) · One run of the reader before its facts: the Apps, the parse of their code files, the imports between the files and the files that each App keeps. · uses 9, used by 9
 
-### Row 7
+### Row 8
 
 - [module `ikarita-reader-js::apps`](ikarita-reader-js/apps.md) · The Apps (19a, "The Apps"; D221): packages, Worker projects with no `package.json`, plain websites and programs with no `package.json`, in four steps. · uses 5, used by 17
 - [module `ikarita-reader-js::browser`](ikarita-reader-js/browser.md) · The browser code of an App of another reader (27a, "One box for a Rails app"; D423). · uses 5, used by 4
 
-### Row 8
+### Row 9
 
 - [module `ikarita-reader-js::host`](ikarita-reader-js/host.md) · Finds the Rails or PHP app whose box takes the JavaScript of its folder, and says which folders belong to that app. · uses 2, used by 2
 - [module `ikarita-reader-js::scan`](ikarita-reader-js/scan.md) · What the reader takes from the list of files before a parse (19a): the files and folders of the tree, each `package.json`, the folders of a crate or a Go module, the Wrangler files and the scripts that each HTML file loads. · uses 8, used by 20
 
-### Row 9
+### Row 10
 
 - [module `ikarita-reader-js::entries`](ikarita-reader-js/entries.md) · What the TypeScript and JavaScript reader did not look for (19a, "The entries of what the map did not look for"; D46): the texts, and the entries of the imports that give no relation. · uses 2, used by 9
 - [module `ikarita-reader-js::framework`](ikarita-reader-js/framework.md) · The pages and the routes of frameworks (22c, "The pages and routes of frameworks"): Next.js (the app router and the pages router), Astro, SvelteKit and Nuxt (25b, D384) list their pages and route handlers by the names of their files, with the route path as label (D312, D313). · uses 5, used by 1
 - [module `ikarita-reader-js::vercel`](ikarita-reader-js/vercel.md) · The crons of `vercel.json` (21c, "The crons of `vercel.json`"): one job for each distinct route of a file, with its schedules, and the relation `runs` from the job to the App of the folder of the file. · uses 8, used by 2
 
-### Row 10
+### Row 11
 
 - [module `ikarita-reader-js::alias`](ikarita-reader-js/alias.md) · The fixed aliases of frameworks (25a, "The aliases of frameworks"; D381). · uses 5, used by 1
 - [module `ikarita-reader-js::resolve`](ikarita-reader-js/resolve.md) · How a module name finds a file (19c, "How a module name finds a file"; D224): the first step that applies decides. · uses 6, used by 8
 
-### Row 11
+### Row 12
 
 - [module `ikarita-reader-js::child`](ikarita-reader-js/child.md) · The parse of the reader in its parse child (19a, "The limits"; 03e; D163). · uses 4, used by 11
 - [module `ikarita-reader-js::component`](ikarita-reader-js/component.md) · The block scanner of the component files (25a, "The blocks"; D376): the script blocks of a `.vue`, `.svelte` or `.astro` file, with the rules of their compilers. · uses 3, used by 2
@@ -141,7 +145,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-js::word`](ikarita-reader-js/word.md) · The word, the outputs and the tags of an App (19a, "The word, the outputs and the tags"; D227): only from `package.json`, the Wrangler files and the names of files. · uses 6, used by 3
 - [module `ikarita-reader-js::workers`](ikarita-reader-js/workers.md) · The Wrangler files, as the TypeScript and JavaScript reader reads them (19a): by the rules of 06a for the files and their order of preference, and only the keys `main` and the served folder of each scope. · uses 3, used by 1
 
-### Row 12
+### Row 13
 
 - [module `ikarita-reader-js::doc`](ikarita-reader-js/doc.md) · The file comment of a code file (19b, "Descriptions"; D226): the first comment that is not for a tool or a licence, when an empty line, an import or nothing comes after it, or when it has a tag of a file. · uses 1, used by 3
 - [module `ikarita-reader-js::exports`](ikarita-reader-js/exports.md) · `exports` and `imports` of a `package.json`, and the patterns of the paths of `tsconfig.json` (19c, "Exports and imports", "The paths of tsconfig"): the keys with their targets, and the key that a module name matches. · uses 1, used by 2

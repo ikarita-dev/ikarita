@@ -135,7 +135,7 @@ fn an_address_has_its_line_its_function_and_the_uses_of_the_code_that_it_runs() 
                     WayUse::Shows(name) => format!("shows {name}"),
                     WayUse::Asks(number) => format!("asks {number}"),
                     WayUse::Through(_, name) => format!("through {name}"),
-                    WayUse::Gap(text) => format!("gap {text}"),
+                    WayUse::Gap(_, text) => format!("gap {text}"),
                 };
                 rows.push(format!(
                     "  {line} {what} {:?} {:?}",

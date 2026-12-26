@@ -129,8 +129,15 @@ pub(super) fn files(code: &Code<'_>, facts: &mut Facts) {
         code.functions(path, file, facts);
     }
     for table in &mut facts.tables {
-        if let (true, Some(line)) = (code.files.contains_key(&*table.from.path), table.place.line) {
+        // A stop with a name has its function already.
+        let is_file = table.from.member.is_none() && code.files.contains_key(&*table.from.path);
+        if let (true, Some(line)) = (is_file, table.place.line) {
             table.from = code.innermost(&table.from.path, line);
+        }
+    }
+    for gap in &mut facts.gaps {
+        if let (super::tables::RELATION, Some(line)) = (&*gap.text, gap.place.line) {
+            gap.from = code.innermost(&gap.place.path, line);
         }
     }
     let all = steps.into_iter();

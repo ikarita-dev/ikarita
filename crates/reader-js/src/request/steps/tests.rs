@@ -36,7 +36,7 @@ fn from(facts: &Facts, start: &Stop) -> Vec<String> {
         }
         for own in facts.asks.iter().filter(|own| own.from == *stop) {
             let to = name(&own.to).or_else(|| own.to.member.clone());
-            let library = own.through.as_ref().map(|own| format!("{own}: "));
+            let library = own.through.as_ref().map(|own| own.replace("{}.", ""));
             found.insert(format!(
                 "asks {}{}{}",
                 word(own.sure && is_sure(stop)),
@@ -104,7 +104,7 @@ fn a_call_that_starts_a_sign_in_runs_perhaps_the_option_with_its_name() {
     };
     assert_eq!(
         of("sendIt"),
-        ["asks perhaps Better Auth: sendMagicLink", "sendIt"]
+        ["asks perhaps Better Auth then runs sendMagicLink", "sendIt"]
     );
     assert_eq!(of("sendMagicLink"), ["sendLink", "sendMagicLink"]);
 }
@@ -124,7 +124,7 @@ fn the_client_of_the_library_and_its_address_reach_the_options_too() {
         ("app/api/auth/[...all]/route.ts", route),
     ];
     let home = way(&files, "/");
-    assert!(home.contains(&"asks perhaps Better Auth: sendMagicLink".to_owned()));
+    assert!(home.contains(&"asks perhaps Better Auth then runs sendMagicLink".to_owned()));
     assert!(!home.iter().any(|own| own.contains("sendResetPassword")));
     let me = way(&files, "/me");
     assert!(!me.iter().any(|own| own.starts_with("asks")), "{me:?}");
@@ -136,8 +136,8 @@ fn the_client_of_the_library_and_its_address_reach_the_options_too() {
     assert_eq!(
         asks,
         [
-            "asks perhaps Better Auth: sendMagicLink",
-            "asks perhaps Better Auth: sendResetPassword"
+            "asks perhaps Better Auth then runs sendMagicLink",
+            "asks perhaps Better Auth then runs sendResetPassword"
         ]
     );
 }
@@ -164,7 +164,10 @@ export default NextAuth(options);
     // `signIn` of this app uses no code: the card has nothing to say of it.
     assert_eq!(
         way(&files, "/"),
-        ["Home", "asks perhaps NextAuth: sendVerificationRequest"]
+        [
+            "Home",
+            "asks perhaps NextAuth then runs sendVerificationRequest"
+        ]
     );
 }
 
@@ -244,3 +247,5 @@ fn a_query_in_a_text_is_open_only_when_it_asks_a_table() {
         .collect();
     assert_eq!(lines, BTreeSet::from([Some(3)]));
 }
+
+mod tables;

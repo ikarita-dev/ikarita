@@ -159,6 +159,30 @@ fn names(node: Node<'_>, source: &str) -> Option<Vec<String>> {
     }
 }
 
+/// The library that a call sets up, and true when the call gives it a fixed
+/// address: `new OpenAI({ baseURL: "https://other.example" })`.
+pub(crate) fn base<'s>(node: Node<'_>, source: &'s str) -> Option<(&'s str, bool)> {
+    let field = match node.kind() {
+        "new_expression" => "constructor",
+        "call_expression" => "function",
+        _ => return None,
+    };
+    let name = node.child_by_field_name(field)?;
+    let name = Some(name).filter(|own| own.kind() == "identifier")?;
+    let first = node.child_by_field_name("arguments")?.named_child(0);
+    let is_fixed = first.is_some_and(|own| {
+        let mut cursor = own.walk();
+        let mut all = own.named_children(&mut cursor);
+        all.any(|own| {
+            let key = own.child_by_field_name("key");
+            let value = own.child_by_field_name("value");
+            key.is_some_and(|own| text(own, source) == "baseURL")
+                && value.is_some_and(|own| fixed_text(own, source).is_some())
+        })
+    });
+    Some((text(name, source), is_fixed))
+}
+
 /// The calls of a statement that can start a sign-in or a sign-up: the
 /// library decides it with the name, and the reader with what the first name
 /// is.

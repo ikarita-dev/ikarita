@@ -29,14 +29,14 @@ None.
 - [module `ikarita-reader-js::literal`](literal.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/read_calls/path.rs:158`](../../../../crates/reader-js/src/read_calls/path.rs#L158)
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-js/src/read_calls.rs:12`](../../../../crates/reader-js/src/read_calls.rs#L12)
 
-Indirect: 38 more parts, through the parts above.
+Indirect: 39 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:91`](../../../../crates/reader-js/src/parse.rs#L91)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:92`](../../../../crates/reader-js/src/parse.rs#L92)
 - [module `ikarita-reader-js::reads`](reads.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/reads.rs:13`](../../../../crates/reader-js/src/reads.rs#L13)
 
-Indirect: 25 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Neighbours
 

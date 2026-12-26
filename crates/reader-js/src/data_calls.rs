@@ -28,6 +28,8 @@ pub(crate) struct Query {
     pub name: String,
     pub writes: bool,
     pub line: u32,
+    /// The relations that it also reads.
+    pub with: Vec<crate::relations::With>,
 }
 
 const TABLES: [&str; 3] = ["pgTable", "mysqlTable", "sqliteTable"];
@@ -249,22 +251,24 @@ pub(crate) fn node(node: Node<'_>, source: &str, file: &mut JsFile) {
     let (Some(method), Some(object)) = (method.map(|own| text(own, source)), object) else {
         return;
     };
-    let mut push = |name: Node<'_>, writes: bool| {
+    let mut push = |name: Node<'_>, writes: bool, with: Vec<crate::relations::With>| {
         file.queries.push(Query {
             name: text(name, source).to_owned(),
             writes,
             line: line_of(node),
+            with,
         });
     };
     if (READS.contains(&method) || WRITES.contains(&method))
         && let Some(model) = object.child_by_field_name("property")
     {
-        push(model, WRITES.contains(&method));
+        let with = first.map_or_else(Vec::new, |own| crate::relations::with(own, source));
+        push(model, WRITES.contains(&method), with);
     }
     let table = first.filter(|arg| arg.kind() == "identifier");
     if let Some(table) = table
         && (FROM.contains(&method) || INTO.contains(&method))
     {
-        push(table, INTO.contains(&method));
+        push(table, INTO.contains(&method), Vec::new());
     }
 }

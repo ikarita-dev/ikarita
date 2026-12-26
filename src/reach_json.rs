@@ -102,7 +102,9 @@ pub fn ways_data(reach: &Reach) -> Vec<WayData<'_>> {
                         WayUse::Through(steps, name) => {
                             ("through", Cow::from(format!("{steps} {name}")))
                         }
-                        WayUse::Gap(text) => ("gap", Cow::from(text.as_str())),
+                        WayUse::Gap(once, text) => {
+                            (if *once { "once" } else { "gap" }, Cow::from(text.as_str()))
+                        }
                     };
                     UseData(*line, kind, name, both(reached), runs(&reached.nearest))
                 });

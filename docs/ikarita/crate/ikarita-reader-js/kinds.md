@@ -33,10 +33,10 @@ None.
 - [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line · [`crates/reader-js/src/packages.rs:15`](../../../../crates/reader-js/src/packages.rs#L15)
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:15`](../../../../crates/reader-js/src/parts.rs#L15)
 - [module `ikarita-reader-js::reads`](reads.md) · approximate · `use` line · [`crates/reader-js/src/reads.rs:10`](../../../../crates/reader-js/src/reads.rs#L10)
-- [module `ikarita-reader-js::request`](request.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-js/src/request.rs:14`](../../../../crates/reader-js/src/request.rs#L14)
+- [module `ikarita-reader-js::request`](request.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-js/src/request.rs:13`](../../../../crates/reader-js/src/request.rs#L13)
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:15`](../../../../crates/reader-js/src/vercel.rs#L15)
 
-Indirect: 33 more parts, through the parts above.
+Indirect: 34 more parts, through the parts above.
 
 ## Neighbours
 

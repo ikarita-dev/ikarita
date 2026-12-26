@@ -74,6 +74,7 @@ pub(crate) struct JsFile {
     pub given: Vec<crate::taken::Given>,
     /// Where it sets up a sign-in library.
     pub signs_in: Vec<crate::sign_in::SetUp>,
+    pub adapter: Option<crate::sign_in::adapter::Adapter>,
     /// The names that the file exports at its top (22c).
     pub named: Vec<crate::named::Named>,
     /// The functions at its top, exported or not.
@@ -96,6 +97,7 @@ pub(crate) struct JsFile {
     /// The tables that the file declares, and the calls that can be queries.
     pub tables: Vec<crate::data_calls::TableOfCode>,
     pub queries: Vec<crate::data_calls::Query>,
+    pub relations: Vec<crate::relations::Relation>,
     /// The lines of the queries whose table the reader does not read: a text
     /// of SQL, or a name in a text.
     pub open: Vec<u32>,
@@ -148,6 +150,7 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
         file.taken.iter().map(|own| own.local.as_str()).collect();
     file.given.retain(|own| taken.contains(own.local.as_str()));
     file.signs_in = crate::sign_in::set_ups(&good, source, &file);
+    file.adapter = crate::sign_in::adapter::adapter(&good, source, &file);
     crate::blocks::blocks(&good, source, &mut file);
     let functions = good
         .iter()
@@ -217,6 +220,7 @@ fn walk<'t>(from: Node<'t>, source: &'t str, file: &mut JsFile, collector: &mut 
                 crate::data_calls::open(node, source, file);
                 crate::data_calls::blind(node, source, file);
                 crate::data_calls::node(node, source, file);
+                crate::relations::relations(node, source, file);
             }
             "new_expression" if is_new_url(node, source) => {
                 file.loads.get_or_insert(line_of(node));

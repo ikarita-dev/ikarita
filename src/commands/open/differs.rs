@@ -178,7 +178,7 @@ fn use_json(own: &Used) -> Value {
         // The core gives none of them here.
         WayUse::Asks(_) => ("asks", ""),
         WayUse::Through(_, name) => ("through", name.as_str()),
-        WayUse::Gap(text) => ("gap", text.as_str()),
+        WayUse::Gap(_, text) => ("gap", text.as_str()),
     };
     json!({ "kind": kind, "name": name, "sure": own.sure, "label": own.label, "paths": own.paths })
 }

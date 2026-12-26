@@ -90,6 +90,7 @@ fn a_package_is_a_gap_only_when_it_uses_something_outside() {
         let package = ikarita_model::StableName::from_text(package);
         let (_, reach) = example_with(|facts| {
             facts.gaps.push(GapFact {
+                once: false,
                 from: Stop::member("a.php", "one"),
                 place: at("a.php", 14),
                 text: "A gap.".to_owned(),
@@ -101,7 +102,7 @@ fn a_package_is_a_gap_only_when_it_uses_something_outside() {
             "a.php",
             "A::one",
             14,
-            WayUse::Gap("A gap.".to_owned()),
+            WayUse::Gap(false, "A gap.".to_owned()),
         )
     };
     // `crate:a` uses the service; no part has the other name.
@@ -148,7 +149,7 @@ fn a_service_of_an_import_belongs_to_the_function_that_uses_it() {
         facts.import_uses.push(ImportUse {
             import: at("c.php", 2),
             from: Stop::member("b.php", "hook"),
-            sure: true,
+            sure: Some(true),
             line: 9,
         });
         facts.steps.push(StepFact {

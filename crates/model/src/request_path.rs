@@ -64,7 +64,8 @@ pub struct AskFact {
     pub sure: bool,
     /// The call.
     pub place: Place,
-    /// The library that runs the function, as a person names it.
+    /// The sentence of a library that runs the function by itself, with `{}`
+    /// for the name of the function.
     pub through: Option<String>,
 }
 
@@ -75,6 +76,8 @@ pub struct GapFact {
     pub place: Place,
     /// One sentence for a person.
     pub text: String,
+    /// The way of an address says it one time, at the first step with it.
+    pub once: bool,
     /// The packages that the code uses here: it is a gap only when one of
     /// them uses something outside. Empty for a gap of another kind.
     pub packages: Vec<StableName>,
@@ -86,8 +89,9 @@ pub struct GapFact {
 pub struct ImportUse {
     pub import: Place,
     pub from: Stop,
-    /// False when the code gives another address to the library.
-    pub sure: bool,
+    /// False when the code can give another address to the library, and none
+    /// when it always does: it never calls the service.
+    pub sure: Option<bool>,
     pub line: u32,
 }
 

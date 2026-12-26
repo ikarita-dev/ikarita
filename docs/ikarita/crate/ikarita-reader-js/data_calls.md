@@ -22,17 +22,18 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-js::blocks`](blocks.md) · approximate · path in the code · [`crates/reader-js/src/data_calls.rs:215`](../../../../crates/reader-js/src/data_calls.rs#L215)
+- [module `ikarita-reader-js::blocks`](blocks.md) · approximate · path in the code · [`crates/reader-js/src/data_calls.rs:217`](../../../../crates/reader-js/src/data_calls.rs#L217)
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line · [`crates/reader-js/src/data_calls.rs:6`](../../../../crates/reader-js/src/data_calls.rs#L6)
+- [module `ikarita-reader-js::relations`](relations.md) · approximate · path in the code · [`crates/reader-js/src/data_calls.rs:32`](../../../../crates/reader-js/src/data_calls.rs#L32)
 
 Indirect: 39 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:95`](../../../../crates/reader-js/src/parse.rs#L95)
-- [module `ikarita-reader-js::request`](request.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-js/src/request.rs:12`](../../../../crates/reader-js/src/request.rs#L12)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:96`](../../../../crates/reader-js/src/parse.rs#L96)
+- [module `ikarita-reader-js::request`](request.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-js/src/request.rs:11`](../../../../crates/reader-js/src/request.rs#L11)
 
-Indirect: 25 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Neighbours
 
@@ -41,9 +42,11 @@ flowchart TB
   crate__ikarita_reader_js__blocks["module blocks"]
   crate__ikarita_reader_js__data_Ucalls["module data_calls"]:::this
   crate__ikarita_reader_js__parse["module parse"]
+  crate__ikarita_reader_js__relations["module relations"]
   crate__ikarita_reader_js__request["module request"]
   crate__ikarita_reader_js__data_Ucalls -.-> crate__ikarita_reader_js__blocks
   crate__ikarita_reader_js__data_Ucalls -.-> crate__ikarita_reader_js__parse
+  crate__ikarita_reader_js__data_Ucalls -.-> crate__ikarita_reader_js__relations
   crate__ikarita_reader_js__parse -.-> crate__ikarita_reader_js__data_Ucalls
   crate__ikarita_reader_js__request -.-> crate__ikarita_reader_js__data_Ucalls
   classDef this stroke-width:3px

@@ -179,7 +179,10 @@ pub fn addresses(
             // The number of an asked code can be another one before.
             let uses = own.uses.iter();
             let uses = uses.filter(|((_, what), _)| {
-                !matches!(what, WayUse::Asks(_) | WayUse::Gap(_) | WayUse::Through(..))
+                !matches!(
+                    what,
+                    WayUse::Asks(_) | WayUse::Gap(..) | WayUse::Through(..)
+                )
             });
             for ((_, what), reached) in uses {
                 let (sure, approximate) = (&reached.sure, &reached.approximate);

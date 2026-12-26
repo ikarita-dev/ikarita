@@ -213,6 +213,7 @@ pub(crate) fn files(set_ups: &SetUps<'_>) -> Vec<Place> {
         .collect()
 }
 
+pub(crate) mod adapter;
 pub(crate) mod fit;
 
 #[cfg(test)]

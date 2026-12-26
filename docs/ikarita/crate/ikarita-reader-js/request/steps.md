@@ -32,11 +32,14 @@ None.
 - [module `ikarita-reader-js::loads`](../loads.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/request/steps/links.rs:8`](../../../../../crates/reader-js/src/request/steps/links.rs#L8)
 - [module `ikarita-reader-js::parse`](../parse.md) · approximate · 4 relations of parts inside · [`crates/reader-js/src/request/steps/library.rs:10`](../../../../../crates/reader-js/src/request/steps/library.rs#L10)
 - [module `ikarita-reader-js::paths`](../paths.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-js/src/request/steps.rs:8`](../../../../../crates/reader-js/src/request/steps.rs#L8)
-- [module `ikarita-reader-js::request::matcher`](matcher.md) · approximate · path in the code · [`crates/reader-js/src/request/steps.rs:231`](../../../../../crates/reader-js/src/request/steps.rs#L231)
+- [module `ikarita-reader-js::request::matcher`](matcher.md) · approximate · path in the code · [`crates/reader-js/src/request/steps.rs:238`](../../../../../crates/reader-js/src/request/steps.rs#L238)
+- [module `ikarita-reader-js::request::tables`](tables.md) · approximate · path in the code · [`crates/reader-js/src/request/steps.rs:139`](../../../../../crates/reader-js/src/request/steps.rs#L139)
 - [module `ikarita-reader-js::resolve`](../resolve.md) · approximate · 3 relations of parts inside · [`crates/reader-js/src/request/steps/links.rs:11`](../../../../../crates/reader-js/src/request/steps/links.rs#L11)
 - [module `ikarita-reader-js::run`](../run.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/request/steps/names.rs:14`](../../../../../crates/reader-js/src/request/steps/names.rs#L14)
 - [module `ikarita-reader-js::scan`](../scan.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/request/steps/names.rs:15`](../../../../../crates/reader-js/src/request/steps/names.rs#L15)
-- [module `ikarita-reader-js::sign_in`](../sign_in.md) · approximate · 3 relations of parts inside · [`crates/reader-js/src/request/steps/library.rs:114`](../../../../../crates/reader-js/src/request/steps/library.rs#L114)
+- [module `ikarita-reader-js::sign_in`](../sign_in.md) · approximate · 4 relations of parts inside · [`crates/reader-js/src/request/steps/library.rs:136`](../../../../../crates/reader-js/src/request/steps/library.rs#L136)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 

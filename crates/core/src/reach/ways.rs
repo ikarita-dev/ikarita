@@ -30,8 +30,9 @@ pub enum WayUse {
     /// The function is between the address and a service, this number of
     /// steps from the address (35c).
     Through(usize, String),
-    /// One sentence about what the map does not follow here (35c).
-    Gap(String),
+    /// One sentence about what the map does not follow here (35c). True when a
+    /// way says it only one time.
+    Gap(bool, String),
 }
 
 /// One function on the way of an address.
@@ -137,8 +138,17 @@ impl<'f> Uses<'f> {
             let place = (&*open.place.path, open.place.line);
             add(Some(&open.from), place, WayUse::Open, true);
         }
+        let mut imports: HashMap<&Place, Vec<&ImportUse>> = HashMap::new();
+        for own in &facts.import_uses {
+            imports.entry(&own.import).or_default().push(own);
+        }
+        // A library that always gets another address never calls its service.
+        let never = |place: &Place| {
+            let own = imports.get(place);
+            own.is_some_and(|all| all.iter().all(|own| own.sure.is_none()))
+        };
         let mut named: HashMap<&str, Vec<(u32, &StableName)>> = HashMap::new();
-        for (place, name) in services(map) {
+        for (place, name) in services(map).filter(|(place, _)| !never(place)) {
             if let (true, Some(line)) = (facts.can_reach, place.line)
                 && around(&place.path, line).is_none()
             {
@@ -148,19 +158,12 @@ impl<'f> Uses<'f> {
             add(None, place, WayUse::Calls(name.clone()), true);
         }
         // The code uses the service in the function that uses the import.
-        let mut imports: HashMap<&Place, Vec<&ImportUse>> = HashMap::new();
-        for own in &facts.import_uses {
-            imports.entry(&own.import).or_default().push(own);
-        }
         for (place, name) in services(map).filter(|_| !imports.is_empty()) {
             for own in imports.get(place).into_iter().flatten() {
                 let place = (&*own.from.path, Some(own.line));
-                add(
-                    Some(&own.from),
-                    place,
-                    WayUse::Calls(name.clone()),
-                    own.sure,
-                );
+                if let Some(sure) = own.sure {
+                    add(Some(&own.from), place, WayUse::Calls(name.clone()), sure);
+                }
             }
         }
         let (mut asks, mut gaps) = (HashMap::new(), HashMap::new());

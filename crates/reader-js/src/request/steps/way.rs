@@ -18,8 +18,8 @@ use crate::resolve::Target;
 /// important first.
 const LIMITS: [&str; 9] = [
     "the code around each page and before each address: a layout, the middleware or the proxy",
-    "the tables that a sign-in library reads and writes by itself, and its other options",
-    "tables that only a text of SQL, a call of Supabase or a relation of another table names",
+    "the tables of the plugins of a sign-in library, and its other options",
+    "tables that only a text of SQL, a call of Supabase, a condition or a nested write names",
     "a service that the map does not know",
     "a router of tRPC, and an address that the code makes from a variable",
     "which function of an object or a class runs, when the code does not name it",
@@ -50,7 +50,7 @@ pub(super) fn limits() -> WayLimits {
 struct Takes<'u> {
     line: u32,
     uses: &'u [String],
-    gives_base: bool,
+    block: &'u Block,
 }
 
 /// The name of a statement for a person: of its function, else its file.
@@ -85,7 +85,7 @@ impl<'r> Code<'r> {
                 let takes = Takes {
                     line: own.first,
                     uses: &own.uses,
-                    gives_base: own.gives_base,
+                    block: own,
                 };
                 self.imports(path, file, &block(path, at), &takes, facts);
             }
@@ -97,7 +97,7 @@ impl<'r> Code<'r> {
                 let takes = Takes {
                     line: inner.first,
                     uses: &inner.uses,
-                    gives_base: own.gives_base,
+                    block: own,
                 };
                 self.imports(path, file, &stop, &takes, facts);
                 facts.functions.push(FunctionLines {
@@ -149,7 +149,10 @@ impl<'r> Code<'r> {
             facts.import_uses.push(ImportUse {
                 import: Place::line(path, file.imports[at].line),
                 from: from.clone(),
-                sure: !takes.gives_base,
+                sure: match takes.block {
+                    own if own.fixed_bases.contains(&taken.local) => None,
+                    own => Some(!own.gives_base),
+                },
                 line,
             });
         }
@@ -172,6 +175,7 @@ impl<'r> Code<'r> {
             return;
         };
         facts.gaps.push(GapFact {
+            once: true,
             // A database is always a gap: the map finds no table.
             packages: match self.behind.get(to) {
                 Some(own) if !own.database => own.names.clone(),
@@ -266,6 +270,7 @@ impl<'r> Code<'r> {
             _ => format!("The map does not find `{name}` in {own}."),
         };
         facts.gaps.push(GapFact {
+            once: false,
             from: from.clone(),
             place: Place::line(&from.path, line),
             text,
