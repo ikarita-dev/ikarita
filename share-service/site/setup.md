@@ -90,13 +90,11 @@ Run `curl -fsSL https://{{NAME}}.dev/install.sh | sh`
 
 ## Step 4: open the map
 
-1. In the repository, run `{{NAME}} open --json`. It opens the browser and ends. The map is at
-   `address`: its server continues, and stops by itself 30 minutes after the last page closed.
-   When `address` is null, the map is the file in `page`, with no list of commits. When `browser` is
-   false, give the person at this computer that path. In the cloud, offer the link of step 5.
-2. Run `{{NAME}} map --dry-run --json` into a temporary file outside the repository. It writes no map.
-   In `map.data.parts`, read `label` and `word` of the parts whose `role` is not `inside`: `app`,
-   `outside` (a service), `data` or `job`. Then delete the file.
+1. In the repository, run `{{NAME}} open --json`. It opens the browser and ends; its server
+   stops 30 minutes after the last page closed. With `address` null, the map is the file in `page`, with no list
+   of commits. With `browser` false, give the person that path. In the cloud, offer the link of step 5.
+2. Run `{{NAME}} map --dry-run --json` into a temporary file outside the repository, and delete it after. In
+   `map.data.parts`, read `label` and `word` of each part with the `role` `app`, `outside` (a service), `data` or `job`.
 3. Say in two or three sentences what the map shows. Name only parts that are in this data.
 
 ## Step 5: ask one question, with two offers, and wait for the answer
@@ -117,8 +115,6 @@ Leave out an empty heading: **Installed**, **Already here**, **Changed** (each f
 
 - **Windows** is not supported yet. For another system or CPU, the script names a `cargo install`
   command: give it to the person. Stop, and look for no other way.
-- **An old git:** the person updates it. **No network:** ask to allow it.
-- **A sandbox:** when `{{NAME}} open` fails or `address` is null, your sandbox perhaps blocks the local
-  server or the browser. Ask the person to allow this command, then run it again.
-- **A wrong checksum:** nothing was installed. Do not download it from another place.
+- **An old git:** the person updates it. **A wrong checksum:** nothing was installed; use no other place.
+- **No network, or a sandbox** (`open` fails or `address` is null): ask the person to allow the command.
 - **A warning about the skill, or an error of `open`:** say what it says. Do not repair the code.
