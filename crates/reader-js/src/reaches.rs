@@ -88,7 +88,7 @@ fn count(run: &Run, from: &str, file: &JsFile, to: &str) -> Option<usize> {
     });
     let reach: BTreeSet<&str> = exported.filter(|own| names.contains(own)).collect();
     let is_function = |own: &&str| file.functions.iter().any(|name| name == own);
-    let is_certain = !names.contains("default") && reach.iter().all(|own| is_function(own));
+    let is_certain = !names.contains("default") && reach.iter().all(is_function);
     (is_certain && !reach.is_empty()).then_some(reach.len())
 }
 

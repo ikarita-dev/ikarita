@@ -5,7 +5,7 @@ const PACKAGE: (&str, &str) = (
     r#"{"name":"shop","dependencies":{"next":"16.0.0"}}"#,
 );
 
-fn found(name: &str, files: &[(&str, &str)]) -> Vec<String> {
+fn found(files: &[(&str, &str)]) -> Vec<String> {
     // Each file has a page that uses it, so the reader keeps it.
     let page: String = files
         .iter()
@@ -15,7 +15,7 @@ fn found(name: &str, files: &[(&str, &str)]) -> Vec<String> {
     let page = page + "export default function Page() {}\n";
     let mut files = files.to_vec();
     files.push(("app/page.tsx", &page));
-    let facts = facts(name, &files);
+    let facts = facts(&files);
     let places = facts.sign_ins.iter();
     places
         .map(|own| format!("{}:{}", own.path, own.line.unwrap_or(0)))
@@ -44,7 +44,7 @@ fn a_file_that_calls_a_sign_in_library_or_writes_its_options() {
         ),
     ];
     assert_eq!(
-        found("libraries", &files),
+        found(&files),
         [
             "lib/config.ts:2",
             "lib/login.ts:3",
@@ -68,7 +68,7 @@ fn a_file_that_asks_for_the_session_or_only_names_a_type_sets_up_nothing() {
         ),
         ("lib/next-auth.ts", "export const NextAuth = () => 1;\n"),
     ];
-    assert_eq!(found("session", &files), [""; 0]);
+    assert_eq!(found(&files), [""; 0]);
 }
 
 #[test]
@@ -101,7 +101,7 @@ fn a_function_of_a_package_of_the_repository_sets_it_up_too() {
         ),
     ];
     assert_eq!(
-        found("package", &files),
+        found(&files),
         ["lib/auth.ts:3", "packages/login/src/login.ts:3"]
     );
 }
