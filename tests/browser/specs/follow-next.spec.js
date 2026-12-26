@@ -103,8 +103,9 @@ test('a line is dashed only when each step that uses it says "Perhaps"', async (
   await expect(page.locator('.legend')).toContainText('An approximate relation');
 });
 
-// A page of the local server with one commit that changes `file`.
-async function changed(page, run, { file, from, to, add = {}, longer = [] }) {
+// A page of the local server with one commit that changes `file`, or with the
+// same change in no commit.
+async function changed(page, run, { file, from, to, add = {}, longer = [], inCommit = true }) {
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'follow-next-')));
   const repo = ScratchRepo.ofExample(scratch, 'cycles', 'js-next-workshop', 'cycles');
   for (const [name, text] of Object.entries(add)) {
@@ -121,11 +122,11 @@ async function changed(page, run, { file, from, to, add = {}, longer = [] }) {
   expect(text).toContain(from);
   fs.writeFileSync(at, text.replace(from, () => to));
   for (const name of longer) fs.appendFileSync(path.join(repo.root, name), '\n// A word.\n');
-  commit('A change');
+  if (inCommit) commit('A change');
   const id = repo.git(['rev-parse', 'HEAD']).trim().slice(0, 10);
-  const server = await serve(repo, ['open', '--since', 'HEAD~1']);
+  const server = await serve(repo, ['open', '--since', inCommit ? 'HEAD~1' : 'HEAD']);
   try {
-    await page.goto(`${server.url}#view=change&commit=${id}`);
+    await page.goto(`${server.url}#view=change&commit=${inCommit ? id : 'now'}`);
     await run(server);
   } finally {
     if (server.child.exitCode === null && server.child.signalCode === null) await stop(server);
@@ -149,14 +150,23 @@ test.describe('on the page of the local server', () => {
     }, OTHER_PAGE);
   });
 
-  test('a commit that also changes a Rust app: the card does not say that no address is different', async ({ page }) => {
-    const desk = path.join(EXAMPLES, 'rust-request-library/repo');
-    const add = Object.fromEntries(fs.readdirSync(desk, { recursive: true }).filter((name) => fs.statSync(path.join(desk, name)).isFile()).map((name) => [`desk/${name}`, fs.readFileSync(path.join(desk, name), 'utf8')]));
-    await changed(page, async () => {
-      const card = page.locator('.card');
-      await expect(card).toContainText('A change');
-      await page.waitForLoadState('networkidle');
-      await expect(card).not.toContainText(/No address uses another|same way/);
-    }, { ...OTHER_PAGE, add, longer: ['desk/src/loans/mod.rs'] });
-  });
+  const DESK = path.join(EXAMPLES, 'rust-request-library/repo');
+  const desk = () => Object.fromEntries(fs.readdirSync(DESK, { recursive: true }).filter((name) => fs.statSync(path.join(DESK, name)).isFile()).map((name) => [`desk/${name}`, fs.readFileSync(path.join(DESK, name), 'utf8')]));
+
+  for (const inCommit of [true, false]) {
+    const kind = inCommit ? 'a commit' : 'a change in no commit';
+    const subject = inCommit ? 'A change' : 'Not committed yet';
+
+    test(`${kind} that also changes a Rust app: the card does not say that no address is different`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(String(error)));
+      await changed(page, async () => {
+        const card = page.locator('.card');
+        await expect(card).toContainText(subject);
+        await page.waitForLoadState('networkidle');
+        await expect(card).not.toContainText(/No address uses another|same way|The map compares/);
+        expect(errors).toEqual([]);
+      }, { ...OTHER_PAGE, add: desk(), longer: ['desk/src/loans/mod.rs'], inCommit });
+    });
+  }
 });
