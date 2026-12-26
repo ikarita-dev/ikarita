@@ -23,7 +23,7 @@ Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 9625c8f.
 The doc comment:
 
 > The words for a file that says which parts there are, and that the tool
-> could not read (10d, `manifest-unread`; D993).
+> could not read (10d, `manifest-unread`; D1012).
 
 ## Entry points and pages
 

@@ -223,7 +223,7 @@ fn an_address_has_no_names_of_its_parameters() {
     }
 }
 
-/// A broken manifest hides addresses and tables at one point (D994).
+/// A broken manifest hides addresses and tables at one point (D1013).
 #[test]
 fn an_address_or_a_table_of_a_file_that_cannot_be_read_is_not_gone_and_not_new() {
     let whole = app(CODE, &["POST /in", "GET /old"], &["users", "books"], false);

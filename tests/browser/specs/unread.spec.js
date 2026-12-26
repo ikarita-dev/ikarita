@@ -1,4 +1,4 @@
-// A manifest that is broken in one commit and repaired in the next (D994), in
+// A manifest that is broken in one commit and repaired in the next (D1013), in
 // Chromium, Firefox and WebKit, with the local server: no view and no card says
 // that its parts, addresses or tables are gone or new.
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -179,7 +179,7 @@ The Go reader answers a `MissingCommand` itself: it reads the files
 ([The Go reader](/spec/05a-go-reader.md), D858). It gives `CommandFailed`
 and `Internal` as they are. A manifest that cannot be read is no error: it is
 in `Facts.unread`, with its line and its reason, and it gives an entry of
-`notLookedFor` (D986, D991, D992).
+`notLookedFor` (D986, D1010, D1011).
 The runner gives `CommandFailed` for a time-out and for a command that cannot
 start or be waited for, and `Internal` for a forbidden argument or a folder
 outside the tree ([The command runner](/spec/03e-command-runner.md)).

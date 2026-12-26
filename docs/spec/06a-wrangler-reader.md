@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:21:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -154,7 +154,7 @@ its environments set.
 
 # Errors
 
-(D992) A Wrangler file that the reader cannot parse or use is **broken**. The
+(D1011) A Wrangler file that the reader cannot parse or use is **broken**. The
 same is true for a file that parses but has a key that the reader reads with
 a value of the wrong type, or with a required field missing (D134).
 
@@ -307,7 +307,7 @@ needs these examples of that list:
 | D35 | How the reader finds its files (skipped folders) |
 | D46 | What the reader does not read |
 | D59 | Rules for the whole reader; The parse; Errors |
-| D992 | Errors |
+| D1011 | Errors |
 | D69, D72 | Sameness |
 | D73 | Errors |
 | D74, D75 | The introduction |

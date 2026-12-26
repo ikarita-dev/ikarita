@@ -1,5 +1,5 @@
 //! The compared map without the changes that only a file that cannot be read
-//! makes (07c, D994): a part that one of the two maps lacks because of such
+//! makes (07c, D1013): a part that one of the two maps lacks because of such
 //! a file is not new, and nobody removed it.
 
 use std::borrow::Cow;

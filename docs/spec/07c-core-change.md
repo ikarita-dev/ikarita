@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:20:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -34,7 +34,7 @@ or the colours, signs and words of the marks (see
 - With no compared point, or when the map of the compared point cannot be
   made, there is no change data. The change view then shows no mark and
   says why.
-- **(D994) A file that only one of the two maps could not read makes no
+- **(D1013) A file that only one of the two maps could not read makes no
   change.** `Unread` of [the description files](/spec/29a-description-file.md)
   names these files. The compared map gets, before the comparison:
   - the parts that it lacks because of its own file, with their contents, and it
@@ -325,7 +325,7 @@ must cover.
 | Decision | Where in this file |
 | --- | --- |
 | D34 | The change of a part |
-| D994 | The two maps |
+| D1013 | The two maps |
 | D38, D80, D89 | The two maps |
 | D44 | The change of a part; The mark of a part |
 | D50 | The change of a relation and of a line |

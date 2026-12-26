@@ -51,7 +51,7 @@ mod support {
         let mut alone = read(&tree, false).expect("the facts with no go");
         let note = std::mem::take(&mut alone.from_files);
         // The words of the fault are the ones of `go` when it runs; they are
-        // only for the terminal, and the map never has them (D991).
+        // only for the terminal, and the map never has them (D1010).
         for file in alone.unread.iter_mut().zip(&with_go.unread) {
             file.0.reason.clone_from(&file.1.reason);
         }

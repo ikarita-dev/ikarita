@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:20:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -256,7 +256,7 @@ summary of the change view at 1440 px).
 | The help of the impact view | in the impact view, no part selected | `Select a part to see what can break if you change it.` |
 | The help of a picture with many lines | in the structure view and the change view, when the picture has more than 40 lines ([The map of a level](/spec/12b-page-map.md), D842); also with a selected part, so that the stage does not move | `Select a part to see its lines.` |
 | The sentence of the impact view | in the impact view, a part selected | what can break if the reader changes the part (see [The views](/spec/12c-page-views.md), "The sentence of the impact view", D187) |
-| A file that cannot be read (D994) | the map of now could not read a file that says which parts there are; in the change view also when only the map of the compared point could not | `ikarita cannot read <file>:<line>, so its parts are not on the map.`; in the impact view `…, so the map does not know what its parts use.`; in the change view `…, so the map does not know what changed there.`, and for the compared point `ikarita could not read <file>:<line> at <short>, so …`. With more files: `<file>:<line> and 2 more files` |
+| A file that cannot be read (D1013) | the map of now could not read a file that says which parts there are; in the change view also when only the map of the compared point could not | `ikarita cannot read <file>:<line>, so its parts are not on the map.`; in the impact view `…, so the map does not know what its parts use.`; in the change view `…, so the map does not know what changed there.`, and for the compared point `ikarita could not read <file>:<line> at <short>, so …`. With more files: `<file>:<line> and 2 more files` |
 | The notice of a position | after the page changed a position that it read | see [The position](/spec/12f-page-position-keys.md) |
 
 # The title of the level
@@ -354,7 +354,7 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 | --- | --- |
 | D46, D186 | The line of facts |
 | D52 | The line of facts |
-| D994 | The note: the line under the bar |
+| D1013 | The note: the line under the bar |
 | D61 | What the page is |
 | D64 | The order of the file |
 | D82 | What the page is; The three modes |

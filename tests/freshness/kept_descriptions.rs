@@ -120,7 +120,7 @@ fn a_broken_wrangler_file_keeps_the_descriptions() {
 }
 
 /// The hook speaks at the commit that breaks the file, and not at each
-/// later commit; `map` and `check` always say it (D993).
+/// later commit; `map` and `check` always say it (D1012).
 #[test]
 fn the_hook_names_a_broken_file_at_its_own_commit_only() {
     let fresh = Fresh::new();

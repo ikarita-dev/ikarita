@@ -1,4 +1,4 @@
-//! A manifest that only one of the two maps could not read (D994): the change
+//! A manifest that only one of the two maps could not read (D1013): the change
 //! never says that its parts are gone, or that they are new.
 
 use ikarita_model::{EntryPoint, FactKind, Interface, Part, Place, Unread};

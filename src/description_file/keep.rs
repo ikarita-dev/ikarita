@@ -155,7 +155,7 @@ fn renew(
 
 /// The files that the person must hear about: with `map`, each one that
 /// cannot be read; at a commit, only the ones that this commit changes, so
-/// that a broken file of a test does not speak at each commit (D993).
+/// that a broken file of a test does not speak at each commit (D1012).
 fn to_say(repository: &Repository, side: Side, unread: &[Unread]) -> Vec<Unread> {
     if side == Side::Working || unread.is_empty() {
         return unread.to_vec();

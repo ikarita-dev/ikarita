@@ -63,8 +63,8 @@ fn a_newer_go_is_a_warning() {
 }
 
 /// One file that cannot be read never stops a command, and never makes the
-/// check of a person red: the terminal says what to repair (D986, D991 to
-/// D993).
+/// check of a person red: the terminal says what to repair (D986, D1010 to
+/// D1012).
 #[test]
 fn a_manifest_that_cannot_be_read_is_a_warning() {
     let cases = [

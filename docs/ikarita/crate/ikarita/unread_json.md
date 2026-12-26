@@ -23,7 +23,7 @@ Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 9625c8f. The co
 The doc comment:
 
 > What the page says about the files that a map could not read (12a, "The
-> note"; D994). The words are made here, because the script of the page has a
+> note"; D1013). The words are made here, because the script of the page has a
 > limit. They have the path and the line. The reason can have words of the
 > file, so it stays in the terminal.
 

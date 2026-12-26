@@ -48,7 +48,7 @@ function impactLine(label, { usedBy, uses, inside }, routes) {
   ]);
 }
 
-// With the files not read (D994) and the notices (12f).
+// With the files not read (D1013) and the notices (12f).
 function showNote(node, data, change, state, notices, impact, label, routes) {
   const { view, sel } = state;
   const help = (text) => element('span', 'help', text);

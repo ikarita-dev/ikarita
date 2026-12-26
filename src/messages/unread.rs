@@ -1,5 +1,5 @@
 //! The words for a file that says which parts there are, and that the tool
-//! could not read (10d, `manifest-unread`; D993).
+//! could not read (10d, `manifest-unread`; D1012).
 
 use ikarita_model::{NAME, Unread};
 

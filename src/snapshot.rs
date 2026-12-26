@@ -94,7 +94,7 @@ impl Views {
     /// when there is one and it could be made, and the changed files.
     #[must_use]
     pub fn of(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> Views {
-        // A file that one of the maps could not read makes no change (D994).
+        // A file that one of the maps could not read makes no change (D1013).
         let made = before.map(|before| comparable(now, before));
         let compared = made.as_deref();
         let mut all = view_levels(now, compared, files);
@@ -194,7 +194,7 @@ struct Snapshot<'a> {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     can_reach: Vec<&'a StableName>,
     compared: &'a Compared,
-    /// The files that hide parts (07c, D994); not there when each file was
+    /// The files that hide parts (07c, D1013); not there when each file was
     /// read.
     #[serde(skip_serializing_if = "Option::is_none")]
     unread: Option<UnreadData>,

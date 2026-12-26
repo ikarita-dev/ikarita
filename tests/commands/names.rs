@@ -18,7 +18,7 @@ fn a_forged_folder_name_stays_on_the_line_of_its_error() {
     let repo = TestRepo::new();
     repo.write(&format!("{FORGED}/wrangler.toml"), "name = \n");
     repo.commit_all();
-    // The file is no error (D992): the warning is one line, and the map has
+    // The file is no error (D1011): the warning is one line, and the map has
     // no line that the name forged.
     let message = format!(
         "cannot read {SHOWN}/wrangler.toml:1 (it is not valid TOML), so its data stores and jobs are not on the map. Repair the file, and they come back."

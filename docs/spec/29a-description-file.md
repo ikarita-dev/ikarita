@@ -4,7 +4,7 @@ title: "ikarita spec 29a — the description file: descriptions outside the code
 description: "How a team keeps the description of each part in a file of docs/ikarita/descriptions/ in place of a comment in the code: the problem, the file and its entries, the hash of the code with no comments, the order of the sources, the quiet line of an old text, the kind of the file in the map folder, a folder that git ignores, and the move of an entry when a part moves. The first of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
 ---
 
 This file is the first of three files on the description file. It says what the file is. The owner accepted the
@@ -379,7 +379,7 @@ in other folders.
   An empty manifest counts too, in each language, also when the language
   accepts it.
 - **A broken `Cargo.toml`, `go.mod` or Wrangler file** is the same since
-  `0.1.0-alpha.39` (D986, D991, D992). Before, it stopped the map.
+  `0.1.0-alpha.40` (D986, D1010, D1011). Before, it stopped the map.
 - **A code file with a syntax error** hides parts too: a service that only
   this file calls, or the modules of a Rust file. The same rule holds when the
   map reads a code file only in part and did not at `HEAD`. A file that was
@@ -398,7 +398,7 @@ in other folders.
   ([10d](/spec/10d-commands-output.md)). It names the file. With no such
   entry, the line is `manifest-unread`; the hook prints it only at the commit
   that changes the file, so a repository that holds a broken file for a test
-  does not see it at each commit (D993).
+  does not see it at each commit (D1012).
 - **`describe --prune`** removes nothing while a manifest cannot be read, and
   gives the error `describe-prune-unread`. With only a code file that is read
   in part, it works as before. `describe <stable name> --remove` removes one

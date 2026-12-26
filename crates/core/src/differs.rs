@@ -274,7 +274,7 @@ pub fn differs(before: &Addresses, after: &Addresses) -> Differs {
         ..Differs::default()
     };
     // A map with a file that it could not read lacks addresses and tables
-    // that the app has: it proves nothing about them (D994).
+    // that the app has: it proves nothing about them (D1013).
     let (knows_before, knows_after) = (
         found.unread_before.is_empty(),
         found.unread_after.is_empty(),
