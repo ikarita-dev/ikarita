@@ -37,7 +37,7 @@ Not on the map: 1 configuration file.
 
 ## Uses
 
-- [PostgreSQL database `PostgreSQL`](../data-store/database-postgresql.md) · exact · package `postgres`, and 8 relations of parts inside · [`package.json:10`](../../../package.json#L10)
+- [PostgreSQL database `PostgreSQL`](../data-store/database-postgresql.md) · exact · package `postgres`, and 7 relations of parts inside · [`package.json:10`](../../../package.json#L10)
 - [e-mail server `SMTP`](../outside-service/service-smtp.md) · exact · package `nodemailer`, and 1 relation of a part inside · [`package.json:9`](../../../package.json#L9)
 - [payment service `Stripe`](../outside-service/service-stripe.md) · exact · package `stripe`, and 1 relation of a part inside · [`package.json:13`](../../../package.json#L13)
 

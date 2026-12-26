@@ -21,11 +21,21 @@ pub(crate) struct TableOfCode {
     pub line: u32,
 }
 
+/// Which library writes a query in this form.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub(crate) enum Form {
+    /// `prisma.bike.create(…)`.
+    Prisma,
+    /// `db.select().from(bikes)`, `db.query.bikes.findMany()`.
+    Drizzle,
+}
+
 /// A call that can be a query: the name of the model or of the table as the
 /// code writes it. It counts only when a schema of the App has the name.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct Query {
     pub name: String,
+    pub form: Form,
     pub writes: bool,
     pub line: u32,
     /// The relations that it also reads.
@@ -251,9 +261,10 @@ pub(crate) fn node(node: Node<'_>, source: &str, file: &mut JsFile) {
     let (Some(method), Some(object)) = (method.map(|own| text(own, source)), object) else {
         return;
     };
-    let mut push = |name: Node<'_>, writes: bool, with: Vec<crate::relations::With>| {
+    let mut push = |name: Node<'_>, form: Form, writes: bool, with: Vec<crate::relations::With>| {
         file.queries.push(Query {
             name: text(name, source).to_owned(),
+            form,
             writes,
             line: line_of(node),
             with,
@@ -263,12 +274,19 @@ pub(crate) fn node(node: Node<'_>, source: &str, file: &mut JsFile) {
         && let Some(model) = object.child_by_field_name("property")
     {
         let with = first.map_or_else(Vec::new, |own| crate::relations::with(own, source));
-        push(model, WRITES.contains(&method), with);
+        // Another library has such calls too: `stripe.checkout.sessions.create`.
+        let above = object.child_by_field_name("object");
+        let above = above.and_then(|own| own.child_by_field_name("property"));
+        let form = match above.is_some_and(|own| text(own, source) == "query") {
+            true => Form::Drizzle,
+            false => Form::Prisma,
+        };
+        push(model, form, WRITES.contains(&method), with);
     }
     let table = first.filter(|arg| arg.kind() == "identifier");
     if let Some(table) = table
         && (FROM.contains(&method) || INTO.contains(&method))
     {
-        push(table, INTO.contains(&method), Vec::new());
+        push(table, Form::Drizzle, INTO.contains(&method), Vec::new());
     }
 }

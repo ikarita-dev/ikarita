@@ -143,3 +143,10 @@ fn a_library_that_always_gets_another_address_does_not_call_its_service() {
     assert_eq!(sure("{ baseURL: address }"), Some(false));
     assert_eq!(sure("{ baseURL: \"https://other.example/v1\" }"), None);
 }
+
+#[test]
+fn a_call_of_another_library_with_the_name_of_a_table_is_no_query() {
+    let page = "import { pay } from \"../lib/pay\";\nexport default async function Home() {\n  await pay.checkout.visits.create({});\n  await pay.visits.findMany();\n}\n";
+    let facts = facts_with(&[SCHEMA, ("app/page.tsx", page)]);
+    assert!(tables(&facts, "app/page.tsx").is_empty());
+}

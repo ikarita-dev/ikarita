@@ -22,7 +22,6 @@ None.
 
 ## Uses
 
-- [PostgreSQL database `PostgreSQL`](../../../data-store/database-postgresql.md) · exact · package `postgres` · [`lib/payments.ts:7`](../../../../../lib/payments.ts#L7)
 - [payment service `Stripe`](../../../outside-service/service-stripe.md) · exact · package `stripe` · [`lib/payments.ts:2`](../../../../../lib/payments.ts#L2)
 
 ## Used by
@@ -37,11 +36,9 @@ None.
 
 ```mermaid
 flowchart TB
-  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   js_app___Aroot__lib__payments_T2ets["TypeScript file payments.ts"]:::this
   js_app___Aroot__app["folder app"]:::outside
   outside_service__service_stripe[/"payment service Stripe"/]:::outside
-  js_app___Aroot__lib__payments_T2ets --> data_store__database_postgresql
   js_app___Aroot__lib__payments_T2ets --> outside_service__service_stripe
   js_app___Aroot__app --> js_app___Aroot__lib__payments_T2ets
   classDef this stroke-width:3px

@@ -7,6 +7,7 @@ use ikarita_model::{
 };
 
 use super::{DRIVERS, part};
+use crate::data_calls::Form;
 use crate::kinds::JS_FILE;
 use crate::parse::JsFile;
 use crate::paths::folder_of;
@@ -32,9 +33,9 @@ pub(super) fn add(
     files: &BTreeMap<&str, &JsFile>,
     facts: &mut Facts,
 ) -> Result<BTreeSet<String>, ReaderError> {
-    let mut names: BTreeMap<String, String> = BTreeMap::new();
+    let mut names: BTreeMap<(Form, String), String> = BTreeMap::new();
     // The table that a relation of a table leads to, in the names of the code.
-    let mut relations: BTreeMap<(String, String), String> = BTreeMap::new();
+    let mut relations: BTreeMap<(Form, String, String), String> = BTreeMap::new();
     let mut found = Vec::new();
     let mut fact = |path: &str, table: &str, access: TableAccess, line: u32, sure: bool| {
         found.push(TableFact {
@@ -51,18 +52,18 @@ pub(super) fn add(
             let name = first_small(&model.name);
             fact(path, &model.table, TableAccess::Read, model.line, true);
             for (field, to) in &model.fields {
-                relations.insert((name.clone(), field.clone()), first_small(to));
+                relations.insert((Form::Prisma, name.clone(), field.clone()), first_small(to));
             }
-            names.insert(name, model.table.clone());
+            names.insert((Form::Prisma, name), model.table.clone());
         }
     }
     for (path, file) in files {
         for table in &file.tables {
             fact(path, &table.table, TableAccess::Read, table.line, true);
-            names.insert(table.name.clone(), table.table.clone());
+            names.insert((Form::Drizzle, table.name.clone()), table.table.clone());
         }
         for own in &file.relations {
-            let key = (own.table.clone(), own.name.clone());
+            let key = (Form::Drizzle, own.table.clone(), own.name.clone());
             relations.insert(key, own.to.clone());
         }
     }
@@ -80,7 +81,7 @@ pub(super) fn add(
     for (path, file) in files {
         let mut first = None;
         for query in &file.queries {
-            let Some(table) = names.get(&query.name) else {
+            let Some(table) = names.get(&(query.form, query.name.clone())) else {
                 continue;
             };
             let access = if query.writes {
@@ -93,10 +94,10 @@ pub(super) fn add(
                 let mut at = query.name.as_str();
                 let mut steps = own.path.iter();
                 let is_known = steps.all(|step| {
-                    let to = relations.get(&(at.to_owned(), step.clone()));
+                    let to = relations.get(&(query.form, at.to_owned(), step.clone()));
                     to.inspect(|to| at = to).is_some()
                 });
-                match names.get(at).filter(|_| is_known) {
+                match names.get(&(query.form, at.to_owned())).filter(|_| is_known) {
                     Some(table) => fact(path, table, TableAccess::Read, query.line, own.sure),
                     None if own.is_column => {}
                     None => facts.gaps.push(GapFact {
