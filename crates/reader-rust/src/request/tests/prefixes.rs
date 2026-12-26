@@ -8,6 +8,42 @@ fn find(text: &str) -> Vec<String> {
 }
 
 #[test]
+fn the_router_of_a_trait_is_the_one_of_the_type_that_the_call_gives() {
+    let text = r#"
+trait Source { fn more(&self) -> Router { Router::new().route("/none", get(h)) } }
+struct Files;
+struct Mail;
+struct Plain;
+impl Source for Files { fn more(&self) -> Router { Router::new().route("/disks", get(h)) } }
+impl Source for Mail { fn more(&self) -> Router { Router::new().nest("/box", inbox()) } }
+impl Source for Plain {}
+fn inbox() -> Router { Router::new().route("/list", get(h)) }
+fn all<T: Source>(source: T) -> Router {
+    let more = source.more();
+    Router::new().route("/new", post(h)).merge(more)
+}
+fn passed(source: impl Source) -> Router { all(source.clone()) }
+fn app() -> Router {
+    Router::new()
+        .nest("/files", all(Files))
+        .nest("/mail", passed(Mail))
+        .nest("/plain", all(Plain))
+}
+"#;
+    assert_eq!(
+        find(text),
+        [
+            "GET /files/disks src/lib.rs:6",
+            "GET /mail/box/list src/lib.rs:9",
+            "GET /plain/none src/lib.rs:2",
+            "POST /files/new src/lib.rs:12",
+            "POST /mail/new src/lib.rs:12",
+            "POST /plain/new src/lib.rs:12",
+        ]
+    );
+}
+
+#[test]
 fn the_fallback_of_a_method_router_answers_its_own_path() {
     let text = r#"
 fn hooks() -> Router {
@@ -30,6 +66,22 @@ fn app() -> Router { Router::new().nest("/hooks", hooks()).fallback(page) }
 }
 
 #[test]
+fn two_calls_of_a_function_that_takes_a_router_keep_their_routes() {
+    let text = r#"
+fn guarded(router: Router) -> Router { router.layer(l) }
+fn one() -> Router { Router::new().route("/one", get(h)) }
+fn two() -> Router { Router::new().route("/two", get(h)) }
+fn app() -> Router {
+    Router::new().nest("/v1", Router::new().merge(guarded(one())).merge(guarded(two())))
+}
+"#;
+    assert_eq!(
+        find(text),
+        ["GET /v1/one src/lib.rs:3", "GET /v1/two src/lib.rs:4"]
+    );
+}
+
+#[test]
 fn a_router_that_is_a_service_keeps_its_prefix() {
     let text = r#"
 fn app() -> Router {
@@ -40,4 +92,24 @@ fn app() -> Router {
 fn files() -> Router { Router::new().route("/style.css", get(h)) }
 "#;
     assert_eq!(find(text), ["GET /static/style.css src/lib.rs:7"]);
+}
+
+#[test]
+fn a_type_that_the_code_does_not_say_is_each_one_with_the_trait() {
+    let text = r#"
+trait Part { fn routes(&self) -> Router; }
+struct One;
+struct Two;
+impl Part for One { fn routes(&self) -> Router { Router::new().route("/one", get(h)) } }
+impl Part for Two { fn routes(&self) -> Router { Router::new().route("/two", get(h)) } }
+fn app(parts: Vec<Box<dyn Part>>) -> Router {
+    let mut inner = Router::new();
+    for part in parts { inner = inner.merge(part.routes()); }
+    Router::new().nest("/parts", inner)
+}
+"#;
+    assert_eq!(
+        find(text),
+        ["GET /parts/one src/lib.rs:5", "GET /parts/two src/lib.rs:6",]
+    );
 }

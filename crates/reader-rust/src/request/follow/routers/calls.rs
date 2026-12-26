@@ -1,0 +1,81 @@
+//! The router that a call gives: the one of a function, or the one of a
+//! method of a trait, whose type the call around it says.
+
+use std::rc::Rc;
+
+use super::Routers;
+use super::tree::{Args, Method, Router, Typed, joined};
+use crate::request::follow::values::Value;
+use crate::request::outline::{At, MethodCall, Step};
+use crate::request::words::is_same_method;
+
+impl Routers<'_, '_> {
+    /// The router that a function of the repository gives.
+    pub(super) fn call(&mut self, own: usize, args: Args) -> Option<Rc<Router>> {
+        self.used.insert(own);
+        match self.of(own).gives {
+            Some(gives) => Some(Rc::new(Router::Of(own, gives, args))),
+            None => joined(args.routers.into_iter().flatten().collect()),
+        }
+    }
+
+    /// The router that a method of a trait gives: the type that the call
+    /// around it gives says which one.
+    pub(super) fn of_trait(
+        &mut self,
+        function: usize,
+        of_trait: usize,
+        call: &MethodCall,
+        args: Args,
+    ) -> Option<Rc<Router>> {
+        let index = self.follower.index;
+        let member = (of_trait, call.name.as_str());
+        let all = index.implemented.get(&member).into_iter().flatten();
+        let mut gives = false;
+        for own in all.chain(index.written.get(&member)) {
+            if self.of(*own).gives.is_some() {
+                self.used.insert(*own);
+                gives = true;
+            }
+        }
+        if !gives {
+            return joined(args.routers.into_iter().flatten().collect());
+        }
+        Some(Rc::new(Router::Method(Method {
+            on: call.on.and_then(|on| self.parameter(function, on)),
+            of_trait,
+            name: call.name.clone(),
+            args,
+        })))
+    }
+
+    /// The parameter that a step gives, also as a clone.
+    fn parameter(&self, function: usize, mut at: At) -> Option<usize> {
+        let item = self.follower.index.functions[function].item;
+        loop {
+            if let Some(place) = item.parameters.iter().position(|own| *own == Some(at)) {
+                return Some(place);
+            }
+            match item.steps.get(at as usize)? {
+                Step::Method(call) if is_same_method(&call.name) => at = call.on?,
+                _ => return None,
+            }
+        }
+    }
+
+    pub(super) fn types(
+        &self,
+        function: usize,
+        args: &[Option<At>],
+        values: &[Value],
+    ) -> Vec<Option<Typed>> {
+        let typed = |at: At| match self.parameter(function, at) {
+            Some(place) => Some(Typed::Parameter(place)),
+            None => match values.get(at as usize)? {
+                Value::Type(ty) => Some(Typed::Is(*ty)),
+                _ => None,
+            },
+        };
+        args.iter().map(|at| at.and_then(typed)).collect()
+    }
+}

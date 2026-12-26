@@ -34,7 +34,7 @@ Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::request::follow::routers`](routers.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/request/follow/routers.rs:10`](../../../../../../crates/reader-rust/src/request/follow/routers.rs#L10)
+- [module `ikarita-reader-rust::request::follow::routers`](routers.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-rust/src/request/follow/routers.rs:10`](../../../../../../crates/reader-rust/src/request/follow/routers.rs#L10)
 
 ## Neighbours
 

@@ -11,10 +11,13 @@ use super::values::{Follower, Value};
 use crate::request::outline::{At, Step, TypeText};
 
 mod answers;
+mod calls;
 mod list;
+mod tree;
 
 pub(crate) use answers::Answer;
 use list::{Around, Listed};
+use tree::{Args, Router, joined};
 
 /// The entry of a path or a prefix that is not a fixed text.
 pub(crate) const NOT_LITERAL: &str =
@@ -41,19 +44,6 @@ pub(crate) struct Routes {
     /// has the root.
     pub routes: BTreeMap<AxumRoute, Vec<usize>>,
     pub entries: BTreeSet<(&'static str, Place)>,
-}
-
-/// A router.
-#[derive(Debug)]
-enum Router {
-    /// A call of `.route` or `.fallback` in a function.
-    Route(usize, At),
-    /// The router that a function gets: the number of its parameter.
-    Given(usize),
-    Join(Vec<Rc<Router>>),
-    Nest(String, Rc<Router>),
-    /// The router that a function gives, with the routers that it gets.
-    Of(usize, Rc<Router>, Vec<Option<Rc<Router>>>),
 }
 
 /// The routers of one function: the one that it gives, and each one that
@@ -149,10 +139,8 @@ impl<'f, 'a> Routers<'f, 'a> {
         budget: &mut Budget,
     ) -> BTreeMap<AxumRoute, Vec<usize>> {
         let mut found: BTreeMap<AxumRoute, Vec<usize>> = BTreeMap::new();
-        let top = Around {
-            given: &[],
-            up: None,
-        };
+        let args = Args::default();
+        let top = Around::top(&args);
         for function in functions {
             let own = self.of(*function);
             let gives = own.gives.filter(|_| !self.used.contains(function));
@@ -245,21 +233,28 @@ impl<'f, 'a> Routers<'f, 'a> {
             Step::Tuple(all) => joined(all.iter().filter_map(|at| router(*at)).collect()),
             Step::Field(on, _) => router(Some(*on)),
             Step::Call(to, args, _) => {
-                let given: Vec<_> = args.iter().map(|at| router(*at)).collect();
+                let routers: Vec<_> = args.iter().map(|at| router(*at)).collect();
                 match values.get(*to as usize) {
-                    Some(Value::Function(own)) => self.call(*own, given),
-                    _ => joined(given.into_iter().flatten().collect()),
+                    Some(Value::Function(own)) => {
+                        let types = self.types(function, args, values);
+                        self.call(*own, Args { routers, types })
+                    }
+                    _ => joined(routers.into_iter().flatten().collect()),
                 }
             }
             Step::Method(call) => {
                 let on = router(call.on);
-                let own = match call.on.and_then(|on| values.get(on as usize)) {
-                    Some(Value::Type(ty)) => self.follower.methods(*ty, &call.name).0,
-                    _ => Vec::new(),
-                };
-                if let Some(own) = own.first() {
-                    let given = call.args.iter().map(|at| router(*at)).collect();
-                    return self.call(*own, given);
+                if let Some(Value::Type(ty)) = call.on.and_then(|on| values.get(on as usize))
+                    && let Some(own) = self.follower.methods(*ty, &call.name).0.first()
+                {
+                    let args = Args {
+                        routers: call.args.iter().map(|at| router(*at)).collect(),
+                        types: self.types(function, &call.args, values),
+                    };
+                    if self.follower.index.is_trait(*ty) {
+                        return self.of_trait(function, *ty, call, args);
+                    }
+                    return self.call(*own, args);
                 }
                 let line = Place::line(self.follower.index.functions[function].file, call.line);
                 match (call.name.as_str(), call.args.as_slice()) {
@@ -302,19 +297,6 @@ impl<'f, 'a> Routers<'f, 'a> {
             _ => None,
         }
     }
-
-    /// The router that a function of the repository gives.
-    fn call(&mut self, own: usize, given: Vec<Option<Rc<Router>>>) -> Option<Rc<Router>> {
-        let gives = self.of(own).gives;
-        self.used.insert(own);
-        match gives {
-            Some(gives) if given.iter().any(Option::is_some) => {
-                Some(Rc::new(Router::Of(own, gives, given)))
-            }
-            Some(gives) => Some(Rc::new(Router::Of(own, gives, Vec::new()))),
-            None => joined(given.into_iter().flatten().collect()),
-        }
-    }
 }
 
 /// True for a step that makes a route, for the search of the routers.
@@ -324,12 +306,4 @@ fn is_route(step: &Step) -> bool {
 
 fn is_text(step: Option<&Step>) -> bool {
     matches!(step, Some(Step::Text(..)))
-}
-
-/// One router of the ones in the list.
-fn joined(mut all: Vec<Rc<Router>>) -> Option<Rc<Router>> {
-    match all.len() {
-        0 | 1 => all.pop(),
-        _ => Some(Rc::new(Router::Join(all))),
-    }
 }

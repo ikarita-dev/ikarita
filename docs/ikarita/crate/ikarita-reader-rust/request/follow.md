@@ -30,8 +30,8 @@ None.
 - [module `ikarita-reader-rust::lookup`](../lookup.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:9`](../../../../../crates/reader-rust/src/request/follow/index.rs#L9)
 - [module `ikarita-reader-rust::module_ids`](../module_ids.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/request/follow/index.rs:10`](../../../../../crates/reader-rust/src/request/follow/index.rs#L10)
 - [module `ikarita-reader-rust::parts`](../parts.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/request/follow/index.rs:11`](../../../../../crates/reader-rust/src/request/follow/index.rs#L11)
-- [module `ikarita-reader-rust::request::outline`](outline.md) · approximate · 8 relations of parts inside · [`crates/reader-rust/src/request/follow/index.rs:13`](../../../../../crates/reader-rust/src/request/follow/index.rs#L13)
-- [module `ikarita-reader-rust::request::words`](words.md) · approximate · 4 relations of parts inside · [`crates/reader-rust/src/request/follow/routers/answers.rs:8`](../../../../../crates/reader-rust/src/request/follow/routers/answers.rs#L8)
+- [module `ikarita-reader-rust::request::outline`](outline.md) · approximate · 10 relations of parts inside · [`crates/reader-rust/src/request/follow/index.rs:13`](../../../../../crates/reader-rust/src/request/follow/index.rs#L13)
+- [module `ikarita-reader-rust::request::words`](words.md) · approximate · 5 relations of parts inside · [`crates/reader-rust/src/request/follow/routers/answers.rs:8`](../../../../../crates/reader-rust/src/request/follow/routers/answers.rs#L8)
 
 Indirect: 2 more parts, through the parts above.
 
