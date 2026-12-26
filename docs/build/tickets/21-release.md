@@ -890,12 +890,15 @@ crate. The map data keeps format 10 and the snapshot keeps version 20.
   tests of the size (224 000 bytes) and of the first picture (300 ms) pass.
 - **The work of `open --out`** is more for a Rails app, in instructions of the processor: 4 % for
   discourse, 6 % for once-campfire, 10 % for mastodon and fizzy, 15 % for gumroad. The largest
-  difference in processor time is 0.5 s, for gumroad (10.6 and 11.1 s).
+  difference in processor time is 0.5 s, for gumroad (10.6 and 11.1 s). The lead accepted this
+  cost: the list is right now.
 - **An older share.** A share of `0.1.0-alpha.41` has the same keys as one of `0.1.0-alpha.39`, so
   its test uses `snapshot-20.json` too.
 - **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 470 pass and 13 are
-  skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as
-  the last step, on the last commit itself.
+  skipped. The tests of the share service (34) and of `share` (29) pass. After them came the merge
+  of the final `0.1.0-alpha.41`, with the new guide and the short README: it changes no code of the
+  tool. The tests of the site, the guide, the view and a shared page ran again after it.
+  `cargo xtask ci` runs as the last step, on the last commit itself.
 
 The release `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`, on
 2026-12-26; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018,
