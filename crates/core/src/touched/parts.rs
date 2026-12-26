@@ -38,8 +38,6 @@ pub struct TouchedPart {
 /// The kind of a folder of content that the code reads: its documents are a
 /// part of the app.
 const CONTENT: &str = "content-folder";
-/// The kind of a part that is one folder in the words of its language.
-const GO_PACKAGE: &str = "go-package";
 
 /// The part that holds each file: the smallest one, for example a module and
 /// not its crate.
@@ -149,9 +147,7 @@ pub(super) fn parts(
 }
 
 fn touched_part(own: Changed) -> TouchedPart {
-    let is_folder = own
-        .part
-        .is_some_and(|part| part.kind.as_str() == GO_PACKAGE);
+    let is_folder = own.part.is_some_and(|part| is_one_folder(part, &own.files));
     let path = match own.files.as_slice() {
         [file] if !is_folder => (*file).to_owned(),
         files => common_folder(files).unwrap_or_else(|| {
@@ -168,6 +164,17 @@ fn touched_part(own: Changed) -> TouchedPart {
         urls: own.urls,
         lists: own.lists,
     }
+}
+
+/// True for a part inside an App that is the folder of its files, as a
+/// package of Go: the person knows it by the folder.
+fn is_one_folder(part: &Part, files: &[&str]) -> bool {
+    let name = part.name.as_str().split_once(':').map(|(_, name)| name);
+    part.role == Role::Inside
+        && files.iter().all(|file| {
+            let folder = file.rsplit_once('/').map_or(".", |(folder, _)| folder);
+            name == Some(folder)
+        })
 }
 
 /// The deepest folder that holds all these files; none for the top folder.

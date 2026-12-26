@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/touched/parts.rs:5`](../../../../../crates/core/src/touched/parts.rs#L5)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/touched/parts.rs:5`](../../../../../crates/core/src/touched/parts.rs#L5)
 - [module `ikarita-core::build`](../build.md) · approximate · `use` line · [`crates/core/src/touched/parts.rs:10`](../../../../../crates/core/src/touched/parts.rs#L10)
 - [module `ikarita-core::pages`](../pages.md) · approximate · `use` line · [`crates/core/src/touched/parts.rs:11`](../../../../../crates/core/src/touched/parts.rs#L11)
 - [module `ikarita-core::reach`](../reach.md) · approximate · `use` line · [`crates/core/src/touched/parts.rs:12`](../../../../../crates/core/src/touched/parts.rs#L12)

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:28:50+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -26,6 +26,7 @@ is made from that one value (D30, D62).
 | `ikarita map` | Writes the committed map in `docs/ikarita/` (D57) | yes | no |
 | `ikarita check` | Exits 1 when `docs/ikarita/` is not the map of the code (D57, D68) | yes | no |
 | `ikarita open [position]` | Writes the interactive page and opens it in the browser (D57, D61) | yes | no |
+| `ikarita comment` | Prints the text of a pull request comment; a CI job sends it (D1048, [37b](/spec/37b-comment-command.md)) | yes | no |
 | `ikarita skill` | Installs the skill for the developer (D60) | no | no |
 | `ikarita share [position]` | Sends a locked snapshot and prints a link (D82) | yes (not with `--list`) | yes (not with `--list`) |
 | `ikarita unshare <link or identifier>` | Deletes a share now (D85) | no | yes |
@@ -274,6 +275,7 @@ Commands:
   check              Fail when docs/ikarita/ is not the map of the code
   open [position]    Open the interactive map in the browser
   describe <part>    Write the description of a part in the description file
+  comment            Print the text of a pull request comment; send nothing
   share [position]   Send a locked snapshot to a share service; print a link
   unshare <link>     Delete a shared link now
   skill              Install the skill that tells an agent how to use ikarita
@@ -294,6 +296,7 @@ Examples:
   ikarita check                    in CI: fail when the map is old
   ikarita open 'view=change'       see what changed since your last look
   ikarita describe --stale         list the texts older than their code
+  ikarita comment --since main     what a branch changes, and what uses it
   ikarita share --days 7           make a link that stops after 7 days
 ```
 

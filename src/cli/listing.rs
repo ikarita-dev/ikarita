@@ -65,7 +65,7 @@ pub const COMMANDS: &[Listed] = &[
         summary: "Print the text of a pull request comment; send nothing",
         examples: &[(
             "comment --since main",
-            "what your branch changes, and the URLs to check",
+            "what a branch changes, and what uses it",
         )],
     },
     Listed {

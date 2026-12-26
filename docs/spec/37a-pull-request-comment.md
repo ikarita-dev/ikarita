@@ -1,115 +1,124 @@
 ---
 type: Spec
 title: "ikarita spec 37a — a comment in the pull request"
-description: "A draft. One comment in a pull request says what changed and which addresses can break, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map with its own yes, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
+description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map with its own yes, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
 tags: [ikarita, spec, change, pull-request, ci]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:28:50+09:00" }
 ---
 
 An engineer who never installed ikarita opens a pull request that an agent
-wrote. In 30 seconds this person must know **what changed and what it can
-break** (questions 3 and 4 of the [brief](/brief.md)). The view Change
+wrote. In 30 seconds this person must know **what changed and what uses it**
+(questions 3 and 4 of the [brief](/brief.md)). The view Change
 ([36a](/spec/36a-where-and-why.md), [36b](/spec/36b-address-before-after.md))
 gives this answer only to a person who runs ikarita.
 
-The owner said yes to the feature on 2026-12-26. The form below is a proposal:
-the owner has not confirmed the decisions D1040 to D1051. Nothing is built.
+The owner said yes to the feature on 2026-12-26. The lead decided the form below
+on 2026-12-27; the owner has not confirmed the decisions D1040 to D1055. The command that
+prints the text is built ([37b](/spec/37b-comment-command.md)). Nothing else is.
+
+The comment says **URL**, and not "address" as the page does: the reader has never seen
+ikarita (D1053).
 
 # What the person reads
 
 **(D1040)** The comment has only facts of the map, in this order. No language
 model writes a word of it.
 
-1. **The first sentence**: `3 parts changed. Up to 2 of 181 addresses can break.`
+1. **The first sentence**: `3 parts changed. 2 of 181 URLs use them.`
 2. **The changed parts**, with the first sentence of their description below the
-   name, and how many addresses use each one. The most used part is first.
-3. **New and lost addresses**: `New address: /v1/entries/{entryID}/share
-   (DELETE, POST)` and `ikarita no longer finds the address …`. It never says
+   name, and how many URLs use each one. The most used part is first.
+3. **New and lost URLs**: `New URL: /v1/entries/{entryID}/share
+   (DELETE, POST)` and `ikarita no longer finds …`. It never says
    "gone" (D962).
-4. **What an address does now** (36b), for example `POST /loans: It can now write
+4. **What a URL does now** (36b), for example `POST /loans: it can now write
    notices.` At most 4 lines are open.
-5. **The addresses to check.** At most 6 are open.
-6. **One small line**: how many changed parts have no description, the commit
-   that ikarita read, `with no AI`, and `A list can miss an address.`
+5. **The URLs to check.** At most 6 are open.
+6. **One small line**: the commit that ikarita read, `with no LLM`, and `A list can miss a
+   URL.` The name ikarita is a link to its site. How many changed parts have no description is
+   there only when the repository has a map in `docs/ikarita/` and a description in it: for
+   each other reader it is noise (D1053).
 
-**(D1041) "Can break" and "Up to … can break" are different.** Where the map
-compares functions (36b), the number counts the addresses that run a changed
-function: `6 of 44 addresses can break`. In the other frameworks the map knows only
-that an address uses a changed file. The number is then too high, so the sentence
-says `Up to`.
+**(D1041) The first sentence is a fact and no alarm.** It never says "can break".
 
-**(D1042) The order of the addresses to check:**
+- Where the map compares functions (36b): `1 part changed. 6 of 106 URLs run the changed
+  code.`
+- In the other frameworks the map knows only that a URL uses a changed file:
+  `4 parts changed. 50 of 158 URLs use them.`
+
+**(D1042) The order of the URLs to check:**
 
 1. the ones that run a changed function, or that use another table, service or page;
 2. then the ones that use the most changed files;
 3. then by name.
 
-With more than 7 addresses, the title is `Check these addresses first.` and the next
-sentence gives the reason: `They run a function that changed.` or `They use the
-most changed files.` The other addresses are in a closed `<details>`. The
+With more than 7 URLs, the title is `Check these URLs first.` and the next
+sentence gives the reason: `They run the changed code.` or `They use the
+most changed files.` The other URLs are in a closed `<details>`. The
 approximate ones (D956) have a closed row of their own:
 `Perhaps 12 more: the code does not say it for sure`.
 
 **(D1043) What does not count:**
 
-- A file that only lists the addresses (`config/routes.rb`, a file with only
-  `mux.Handle` lines) does not make each address "changed". Its effect is in "new"
+- A file that only lists the URLs (`config/routes.rb`, a file with only
+  `mux.Handle` lines) does not make each URL "changed". Its effect is in "new"
   and "no longer finds". In a real change of lobsters this file alone
-  gave 177 of 178 addresses.
+  gave 177 of 178 URLs.
 - A part with no changed file. The map can mark one because a fact about it
-  changed, for example its number of addresses.
+  changed, for example its number of URLs.
 - Tests and documents. A pull request with only these gets no comment.
 
-**(D1044) The comment says when it does not know.** It never says "nothing can
-break".
+**(D1044) The comment says when it does not know.**
 
 | What the map knows | The first sentence |
 | --- | --- |
-| It does not read the addresses of this framework | `2 parts changed. ikarita does not know what this can break.` and `The map does not know the addresses for this framework yet.` |
-| The app uses a router library that the map does not read | the same first sentence, and `It does not read the addresses of utoipa-axum yet: many addresses of this app can be missing.` |
-| It read the addresses and found none | `2 parts changed. ikarita found no address that uses the change.` |
-| It could not read a file | the sentence of D1013, with the file and the line |
+| It does not read the URLs of this framework | `2 parts changed. ikarita does not know which URLs use them.` and `ikarita does not read the URLs of this framework yet.` |
+| The app uses a router library that the map does not read | the same first sentence, and `ikarita does not read the routes of utoipa-axum yet: many URLs can be missing.` |
+| The app has a route call that the map does not know (D1052) | the same, and `ikarita does not know a route call of this app: URLs can be missing.` |
+| It follows the URLs, and none uses the change | `2 parts changed. No URL uses them.` |
+| The code does not say it for sure | `2 parts changed. Perhaps 3 of 44 URLs use them.` |
+| The changed files only list URLs (D1043) | `1 part changed. It only lists URLs.` |
+| It found no URL in the app: a library, a program, or a framework that it does not know | `1 part changed. ikarita found no URL in this app.` and `If this app has URLs, ikarita does not know their framework yet.` |
+| It could not read a file | `ikarita could not read a/Cargo.toml:3 after this change. So it does not know all URLs.` |
 
-With such a library and some addresses found, the second sentence stays, and
-the number is `at least`.
+With such a library and some URLs found, the second sentence stays, and
+the first one says `At least 2 of 40 URLs use them.`
 
 **(D1045) The limits.** At most 25 lines are open: 6 parts, 4 differences, 6
-addresses. When only one row is over the limit, it shows. A closed list has at
+URLs. When only one row is over the limit, it shows. A closed list has at
 most 200 names, then `+N more`. The whole text has at most 60 000 characters;
 GitHub refuses more than 65 536. A small change has a small comment: 9
 lines in the first example.
 
 ## The examples
 
-These are real changes of public repositories. The numbers are from the page data of
-`0.1.0-alpha.41`. A script outside this repository put them into the form of this spec.
+These are real changes of public repositories. `ikarita comment` made the text.
 
 | Example | Change | First sentence | Open lines |
 | --- | --- | --- | --- |
-| Small, Rails | lobsters `5da42d7`, 5 files | 3 parts changed. Up to 2 of 181 addresses can break. | 9 |
-| Usual, Go | miniflux `24a9a31`, 9 files | 4 parts changed. Up to 50 of 158 addresses can break. | 16 |
-| Large, Rails | lobsters `4db13e6`, 32 files | 16 parts changed. Up to 151 of 178 addresses can break. | 19 |
-| Functions, Rust | docs.rs `120306b`, 1 file | 1 part changed. 6 of 44 addresses can break. | 12 |
-| Not known, Rust | crates.io `3965bae`, 2 files | 1 part changed. ikarita does not know what this can break. | 5 |
+| Small, Rails | lobsters `5da42d7` | 3 parts changed. 2 of 181 URLs use them. | 9 |
+| Usual, Go | miniflux `24a9a31` | 4 parts changed. 50 of 158 URLs use them. | 16 |
+| Large, Rails | lobsters `4db13e6` | 18 parts changed. 151 of 178 URLs use them. | 19 |
+| Functions, Rust | docs.rs `120306b` | 1 part changed. 6 of 80 URLs run the changed code. | 12 |
+| Not known, Rust | crates.io `3965bae` | 1 part changed. ikarita does not know which URLs use it. | 5 |
 
 The small one, complete:
 
 ```markdown
-**3 parts changed. Up to 2 of 181 addresses can break.**
+**3 parts changed. 2 of 181 URLs use them.**
 
-| Changed part | Addresses that use it |
+| Changed part | URLs that use it |
 | --- | ---: |
 | `app/models/search.rb` | 2 |
 | `app/models/search_parser.rb` | 2 |
 | `app/views/search/index.html.erb` | 2 |
 
-**Check these addresses**
+**Check these URLs.**
 
 - `/search`
 - `/search/:q`
 
-<sub>3 of 3 changed parts have no description. ikarita read the code of 5da42d7, with no AI. A list can miss an address.</sub>
+<sub>[ikarita](https://ikarita.dev) read the code of 5da42d7, with no LLM. A list can miss a URL.</sub>
 ```
 
 # No picture
@@ -117,9 +126,9 @@ The small one, complete:
 **(D1046)** The comment has no picture and no Mermaid graph. The first three examples
 were drawn with both forms:
 
-- With 3 parts and 2 addresses, the graph has 6 lines that all say the same
+- With 3 parts and 2 URLs, the graph has 6 lines that all say the same
   thing. It repeats the two lists below it.
-- With 6 parts and 6 addresses, about 30 lines cross. No person can
+- With 6 parts and 6 URLs, about 30 lines cross. No person can
   follow one. The comment is more than two times as high (1 565 pixels, not 701), and the
   answer is below the graph.
 - The number beside each part answers the question faster: `story.rb` 114,
@@ -210,9 +219,9 @@ the action stops when it finds this event.
 
 # The text of the repository
 
-A name, a description or an address can have any sign. An attacker can choose it.
+A name, a description or a URL can have any sign. An attacker can choose it.
 
-- **A name, a path, an address** is code. The fence has one more backtick than the
+- **A name, a path, a URL** is code. The fence has one more backtick than the
   longest run in the text. A `|` in a table has a `\`.
 - **A description**: a word with `@`, `#`, `://` or `www.` at its start becomes code, so it calls
   no person and makes no link. An HTML entity for `@` is not enough: GitHub can look for
@@ -220,7 +229,7 @@ A name, a description or an address can have any sign. An attacker can choose it
   Markdown get a `\`.
 - Line ends become one space. Control signs and signs that turn the direction of the text go
   away.
-- A description that is only an address of the web does not show. A sentence stops
+- A description that is only a link does not show. A sentence stops
   after 140 characters.
 - The commit message, the title and the branch are not in the comment. The action
   gives values to its script only through the environment, never inside the script.
@@ -244,18 +253,16 @@ lists and says their numbers.
 
 | Gap | Effect on the comment |
 | --- | --- |
-| The changed functions are known for Axum, CakePHP and Laravel only | For Rails, Next.js and Go the number is `Up to`, and often too high: 50 addresses for a change of one endpoint in miniflux |
-| `.route_with_tsr(…)` of axum-extra is not read, and no sentence says it | docs.rs: the map has 32 of the 68 route calls of its main file. For `5c2d269` it does not name `/about/builds`, the page that this change is about. **This must be repaired first** |
+| The changed functions are known for Axum, CakePHP and Laravel only | For Rails, Next.js and Go the number is the URLs that use a changed file, and it is often high: 50 URLs for a change of one endpoint in miniflux |
 | `routes!(…)` of utoipa-axum is not read; a sentence says it | crates.io has 49 such lines. The comment can only say that it does not know |
 | A changed table or migration is no fact of the change | The comment does not say `This change alters the table domains` |
 | A job that uses a changed part is only "may be affected" | The comment does not name it |
-| Only the local server gives the differences of 36b | They must also come from a command |
-| Most repositories have no description | The names of the files must be enough. The last line says the number |
+| Most repositories have no description | The names of the files must be enough |
 
 # The tests
 
 - The text of each example and of each row of D1044, with the exact output.
-- The limits: 6, 7, 8 and 5 000 addresses; 60 000 characters.
+- The limits: 6, 7, 8 and 5 000 URLs; 60 000 characters.
 - Escaping: `@name`, `#12`, a link, HTML, a backtick, `|`, a line end, a sign that turns the
   text. A Markdown reader makes the HTML, and the test finds no link and no
   element that ikarita did not write.
@@ -270,13 +277,13 @@ Each step can be released alone.
 
 | Step | What | Size |
 | --- | --- | --- |
-| 1 | Read `route_with_tsr` and the other route methods of axum-extra. Say it in a sentence when an app uses a form that is not read | small |
-| 2 | `ikarita comment --since` prints the text: the facts, the order, the limits, the escaping, `--json`, `--short` | medium |
+| 1, built | Read `route_with_tsr` and the other route methods of axum-extra. Say it in a sentence when an app uses a form that is not read | small |
+| 2, built | `ikarita comment` prints the text: the facts, the order, the limits, the escaping, `--json`, `--short` | medium |
 | 3 | The action, `ikarita comment --on`, the job summary for forks, the stand-in of the API | medium |
 | 4 | Try it on ikarita itself and on one public Rails, Go and Rust repository. Then promote it | small |
-| 5 | The changed functions for Go, then Rails, then Next.js: `Up to` goes away | large, one release for each |
-| 6 | `routes!(…)` of utoipa-axum | medium |
-| 7 | The link to the map, when the two problems have an answer | medium |
+| 5, after feedback | The changed functions for Go, then Rails, then Next.js: the first sentence says `run the changed code` | large, one release for each |
+| 6, after feedback | `routes!(…)` of utoipa-axum | medium |
+| 7, when the owner says yes | The link to the map, when the two problems have an answer | medium |
 
 Steps 1 to 4 are enough to promote ikarita. Step 5 gives the most to the reader after that.
 

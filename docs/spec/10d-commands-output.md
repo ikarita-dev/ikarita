@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:28:50+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -327,6 +327,8 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 | --- | --- | --- | --- |
 | `bad-position` | error | a position that fails a step of "The position text" (`10a`) | `ikarita: the position '<text>' is not valid: <reason>.` (the text of `14c`) |
 | `since-not-commit` | error | `--since` is not a commit (`13a`) | `ikarita: --since "<revision>" is not a commit of this repository.` (the text of `13a`) |
+| `nothing-to-compare` | error (`comment`) | no commit before `HEAD`, or a shallow clone does not have it ([37b](/spec/37b-comment-command.md)) | `ikarita: there is no commit before HEAD to compare with. In a shallow clone, get one more commit (git fetch --deepen 1); else give --since <revision>.` |
+| `no-comment` | note (`comment`) | the change touches no part of the app | `ikarita: no part of the app changed, so there is no comment.` |
 | `no-cache-folder` | error | `HOME` is not set | `ikarita: the cache folder of the user cannot be found, because HOME is not set. Set HOME, or write the page with --out <file>.` |
 | `out-is-folder` | error | `--out` names a folder | `ikarita: --out names a folder: <path>. Give the path of a file, for example --out map.html.` |
 | `out-in-map-folder` | error | `--out` is inside `docs/ikarita/` | `ikarita: --out cannot write in docs/ikarita/: ikarita owns this folder. Choose a file outside it.` |
