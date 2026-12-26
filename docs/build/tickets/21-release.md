@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:06:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:34:50+09:00" }
 ---
 
 ## Question
@@ -962,8 +962,8 @@ crate. The map data keeps format 10 and the snapshot has version 19 (D959).
 - **An older share.** The views of `0.1.0-alpha.34` and `0.1.0-alpha.35` open the file
   `snapshot-18.json`.
 
-The release `0.1.0-alpha.35` is prepared on `release/0.1.0-alpha.35`, on
-2026-12-26; nothing is published. It has what an address does now that it did not do
+The release `0.1.0-alpha.35` is published on 2026-12-26 (run 51886298637, the tag
+on df56933d). It has what an address does now that it did not do
 before and the place that makes a table (`36b`, D960 to D968), and the commit of the map
 that `ikarita map` suggests (`10b`, D970). It adds no crate. The map data keeps format 10
 and the snapshot keeps version 18: only the local server gives the differences (D966).
