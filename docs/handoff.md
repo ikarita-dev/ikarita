@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:46:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:20:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -58,6 +58,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **In work, `feat/next-follow`** (not released, nothing published): follow one address for
+  Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D997), with the
+  actions, the sign-in library and the gaps. Snapshot 20, map data format 10. Tables in SQL
+  text, Supabase, tRPC and the packages of the repository come later. The owner has not
+  confirmed the decisions of the lead.
 - **`0.1.0-alpha.37`** (prepared, not published): the card of a table says first what the
   table is for (D972), and has its columns with the button `Copy query` (D969) and the
   tables that a foreign key joins with it (D973,

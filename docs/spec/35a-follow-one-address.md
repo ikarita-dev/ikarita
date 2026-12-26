@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:35:00+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -14,7 +14,8 @@ initiative I4 of the [initiatives](/initiatives.md). It answers questions 2
 and 4 of the brief for one address.
 
 It works for CakePHP and Laravel, and for Rust with Axum
-([35b](/spec/35b-follow-one-address-rust.md)). Go comes next.
+([35b](/spec/35b-follow-one-address-rust.md)), and for Next.js
+([35c](/spec/35c-follow-one-address-nextjs.md)). Go comes next.
 For each other framework an address stays as it was: a row selects the file of
 its code.
 
@@ -237,7 +238,8 @@ their file.
 | A | the facts of the PHP reader | built |
 | B | the data, the picture, the card, the position | built |
 | C | the same for Rust ([35b](/spec/35b-follow-one-address-rust.md)) | built |
-| D | the same for Go | next |
+| D | the same for Next.js ([35c](/spec/35c-follow-one-address-nextjs.md)) | built |
+| E | the same for Go | next |
 | later | the view Change with an address: which files of the way changed | its own release |
 
 # The tests

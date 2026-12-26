@@ -50,7 +50,7 @@ What each app has now:
 | --- | --- | --- | --- | --- | --- | --- |
 | The path of a request | yes | yes | yes, with the tables of Prisma and Drizzle | yes | yes | no: a box for each top folder |
 | Addresses to check | yes | yes | yes | yes | yes | no |
-| Follow one address | yes | not yet | not yet | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
+| Follow one address | yes | not yet | yes, with the tables of Prisma and Drizzle | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
 | Where and why the code changed | yes | yes | yes | yes | yes | yes, without the way of a request |
 | Different now | yes | not yet | not yet | yes | not yet | no |
 | Where a table is made | yes, from the migrations and SQL files | not yet | not yet | yes, from SQL files and SQL text (not from Diesel or SeaORM) | not yet | no |
@@ -63,7 +63,7 @@ the tables that a foreign key joins with it.
 **Not there yet for Rails:** the way of one address and what is different for it, and the
 place that makes a table, with its columns.
 
-**Not there yet for Next.js:** the way of one address and what is different for it, the tables of another library or
+**Not there yet for Next.js:** what is different for one address, the tables of another library or
 of SQL text, and the addresses of `rewrites`, `redirects` or a custom server.
 
 **Another framework** is, for example, Symfony, Django, FastAPI, Flask, Nuxt,
@@ -670,7 +670,7 @@ boxes of its top folders. These limits stay:
 - in an app with many packages that answer, the picture is high, so it opens
   small.
 
-The way of one address is only for CakePHP, Laravel and Axum. It does not have:
+The way of one address is only for CakePHP, Laravel, Next.js and Axum. It does not have:
 
 - the code before the address: the sign-in, the permissions and the middleware;
 - the events and the jobs that its code starts;
@@ -678,7 +678,22 @@ The way of one address is only for CakePHP, Laravel and Axum. It does not have:
   reaches;
 - the queries that the page itself starts.
 
-"Different now" is for the same three. It compares the tables, the services and the pages
+In a Next.js app, the way of one address is complete only for some kinds of code. When the
+map sees a gap, the card says it:
+
+| The code of the app | The way |
+| --- | --- |
+| Prisma or Drizzle in the app itself, server actions, API routes, `fetch` with a fixed address | the tables and the services, also through a relation of a query |
+| NextAuth or Better Auth | what the library runs says `Perhaps`: the e-mail, the check of a person, and its own tables when the app names them |
+| SQL text, Supabase | the card says that it cannot name the table |
+| a database or a service in another package of the repository | the card names the package and does not follow it |
+| an address that the code makes from a variable | the card says it |
+| tRPC, a job, a layout, the middleware, or a service that the map does not know | only the list "What the map does not follow" says it |
+
+So for an app such as `nextjs/saas-starter` the way is almost complete, and for an app that
+uses Supabase or has its database in a package it has mostly gaps.
+
+"Different now" is for CakePHP, Laravel and Axum. It compares the tables, the services and the pages
 that an address uses, so it does not see a new condition or a new text. An address that
 the map finds no more can still be there: the card says `The map no longer finds`.
 
