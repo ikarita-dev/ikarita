@@ -2,7 +2,7 @@
 // frame, the lines and the fit move in 0.2 s, and end exactly at the
 // places of the jump; with `prefers-reduced-motion: reduce` they jump.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, fileUrl, watch } = require('../support/page');
 
 // The folder `crates/` of example-shop: its change view has a removed

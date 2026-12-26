@@ -10,7 +10,7 @@
 // page against a fixed reference page on the same machine, and not against
 // the clock (D712).
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, fileUrl } = require('../support/page');
 const { LIMIT, firstPicture, median, listed, newLoads } = require('../support/speed');
 

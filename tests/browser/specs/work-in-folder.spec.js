@@ -1,7 +1,7 @@
 // The open folder of the helpers in a Next.js app (33g, D977): the way from
 // the sign-in to the e-mail, with no click.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, snapshot, watch, open } = require('../support/page');
 
 const LIB = 'js-folder:lib';

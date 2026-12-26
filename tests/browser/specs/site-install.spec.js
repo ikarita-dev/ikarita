@@ -4,7 +4,7 @@
 // no broken inline code on a phone. The way with an agent is in
 // site-agent.spec.js.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { service, PAGES } = require('../support/site');
 
 // The service runs on localhost: the page needs its network.

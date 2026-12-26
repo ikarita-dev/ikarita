@@ -2,7 +2,7 @@
 // columns, the words `for ...`, the helpers with `+N more`, and what a person
 // finds in it.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, shown } = require('../support/page');
 
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);

@@ -58,6 +58,9 @@ it. The table in [Known limits](#known-limits) has each case.
 
 **Fixed:**
 
+- In a Rust or Go app with more than 12 helpers, a click on Change could do nothing, or stop
+  before the end of the motion. This was in each version from `0.1.0-alpha.30`. Change opens
+  now, and it also shows a new or removed use of a helper that `+N more` hides.
 - When you follow an address, each part of its way is beside the card. Before, the end of a line
   could be under the card, and the picture was smaller than it had to be. This is for CakePHP,
   Laravel and Axum too.

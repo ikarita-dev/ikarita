@@ -1277,7 +1277,7 @@ function drawLevel(svg, view, entering) {
   const places = placesOf(level, all);
   const lines = svgElement('g', { class: 'lines' });
   places.lines.forEach((place, at) => {
-    if (place.removed && !all) return;
+    if (!place.path || (place.removed && !all)) return;
     lines.appendChild(lineGroup(place, data.lines[at], parts, relations));
   });
   const shown = places.boxes.filter((place) => all || !place.changeOnly);

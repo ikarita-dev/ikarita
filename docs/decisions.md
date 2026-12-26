@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:28:42+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -859,6 +859,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D998 | 2026-12-26 | **The end of a way names the packages that it does not follow** (35c): `It also uses packages that this way does not follow: @axiomhq/js and @upstash/redis.` Only a package that a `package.json` declares and that a call on the server gives a value of the environment, a key or an address. Without this rule a card had 9 to 20 names on average, for example `zod`; with it 0 to 4. The words are not "that the map does not know", because the map knows Redis. Asked by the lead; the owner has not confirmed it. |
 | D999 | 2026-12-26 | **On the way of one address, a line is dashed when each step that uses it says `Perhaps`, and solid when one step is sure** (35a), for each framework. The picture must say the same as the card. The normal picture keeps its rule: a dashed line is a relation that the map is not sure of. The legend has the words of the picture that shows. Asked by the lead; the owner has not confirmed it. |
 | D1000 | 2026-12-26 | **While a person follows an address, no lit part is under the card, and the picture is at 75 % or more when the way has the room for it** (35a, 12b; it amends D854 and D905, for each framework). D854, which the owner confirmed, allowed 75 % of the scale before, so 64 % at a start of 85 %, and it counted only the boxes: the end of a line could be under the card. When the two rules cannot both be true, the size gives way, down to 50 %. Decided by the lead; the owner has not confirmed it. |
+| D1016 | 2026-12-26 | **A line with no route is never measured, and the view Change shows both ends of a new or removed line** (33c, 08a, 12b; it amends D848). A helper that `+N more` hides has no box, so its lines have an empty path in the snapshot. A mark or a motion on such a line stopped the page, and Change did not open. The page does not draw these lines, and in Change such a helper has its box. Each browser test fails now when a page throws an error. Decided by the worker; the owner has not confirmed it. |
 
 # Notes
 

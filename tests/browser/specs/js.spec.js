@@ -3,7 +3,7 @@
 // the quiet line of the files that an App leaves out, the languages that
 // the map cannot read, the word "serves", and the text of a package.json.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, selectBox } = require('../support/page');
 const { LARGE } = require('../support/js');
 

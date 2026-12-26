@@ -1,7 +1,7 @@
 // Follow one address of a Rust app (35a, step C): the card and the picture,
 // with the tables that a person found in the code.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, encode } = require('../support/page');
 
 const words = (page) => page.locator('.card .way-words').allTextContents();

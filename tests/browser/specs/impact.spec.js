@@ -5,7 +5,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { EXAMPLES } = require('../support/repo');
 const { pages, snapshot, canonical, watch, open, pace } = require('../support/page');
 

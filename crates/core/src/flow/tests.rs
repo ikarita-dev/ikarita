@@ -305,11 +305,48 @@ fn a_changed_helper_is_never_hidden() {
             .collect();
         let changed = Changed::of(&changes);
         let flow = &core.flows[0];
-        let (hidden, row) = super::more::hidden(flow, &flow.boxes, Some(&changed));
+        let (hidden, row) =
+            super::more::hidden(flow, &flow.boxes, Some(&changed), &BTreeSet::new());
         assert!(changes.iter().all(|own| !hidden.contains(&own.part)));
         assert_eq!(row.count, hidden.len());
         assert_eq!(hidden.len(), 23 - count.max(11));
     }
+}
+
+/// The picture of the view Change has both ends of a new line, also when no
+/// file of the helper changed. Each line with no box at an end has no route.
+#[test]
+fn a_new_line_to_a_helper_shows() {
+    let more: Vec<String> = (0..20).map(|at| format!("extra{at:02}")).collect();
+    let mut modules = FOLDERS.to_vec();
+    modules.extend(more.iter().map(String::as_str));
+    let before = core(&modules);
+    let mut now = core(&modules);
+    let (from, to) = (name("module:shop::orders"), name("module:shop::extra19"));
+    let mut line = now.map.relations[0].clone();
+    (line.from, line.to) = (from.clone(), to.clone());
+    now.map.relations.push(line);
+    now.map
+        .relations
+        .sort_by(|a, b| (&a.from, &a.to).cmp(&(&b.from, &b.to)));
+    let changed = Changed::of(&[]);
+    let levels = made_levels(&now, Some(&before.map));
+    let levels = crate::flow::with_flows(levels, &now, Some(&before.map), Some(&changed));
+    let app = levels
+        .iter()
+        .find(|own| own.flow.is_some())
+        .expect("the App");
+    let drawn = |level: &crate::levels::Level| {
+        let placed = places(&level.page_picture(&now.map, "shop"));
+        assert_eq!(problems(&placed), Vec::<String>::new());
+        let mut lines = placed.lines.iter();
+        let line = lines.find(|line| line.from == from && line.to == to);
+        let has_box = placed.boxes.iter().any(|item| item.part == to);
+        (has_box, !line.expect("the line").path.is_empty())
+    };
+    assert_eq!(drawn(app), (false, false));
+    let change = app.in_change.as_deref().expect("the view Change");
+    assert_eq!(drawn(change), (true, true));
 }
 
 /// Level 1 comes first when the repository has another program.

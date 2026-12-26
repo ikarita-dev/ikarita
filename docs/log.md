@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- A repair of the published versions from `0.1.0-alpha.30`: in a Rust or Go app with more than 12 helpers, a click on Change could do nothing (D1016, [33c](/spec/33c-request-map-rust.md)), on `fix/lines-with-no-route`; nothing is published. The measurement of the fault F3 of the audit found it.
 - `0.1.0-alpha.39` is prepared on `release/0.1.0-alpha.39`; nothing is published. It has follow one address for Next.js (I21, 35c). Two faults that the live map of the site showed are repaired: an open folder on the way of an address had a lit line to the database also when none of its files on this way asks it, and the list of the addresses said that a page of Next.js is no page.
 - While a person follows an address, no lit part is under the card, for each framework (D1000, 35a), on `release/0.1.0-alpha.39`; nothing is published. The published versions had this fault for Axum too.
 - Follow one address for Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D999) is built on `feat/next-follow`; nothing is published. The page, each action and address that it asks, and the functions that NextAuth or Better Auth perhaps runs have their own steps. A way with a gap says it. The snapshot has version 20 and the limit of the style and the script is 224 000 bytes. The end of a way names the packages that it does not follow (D998), and a line of a way is dashed when each step on it says `Perhaps` (D999, each framework). A repair of the published versions: a call of Stripe was a query of a Drizzle table with the same name.
