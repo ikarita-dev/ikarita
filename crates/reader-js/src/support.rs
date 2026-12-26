@@ -43,3 +43,42 @@ pub(crate) fn bytes(
             })
     }
 }
+
+/// The facts of a repository of these files. Nothing is on the disk: this
+/// crate writes no file (16a).
+pub(crate) fn facts(files: &[(&str, &str)]) -> ikarita_model::Facts {
+    let repo = repo(files);
+    let texts: HashMap<String, Vec<u8>> = files
+        .iter()
+        .map(|(path, text)| ((*path).to_owned(), text.as_bytes().to_vec()))
+        .collect();
+    let bytes = |path: &str| {
+        texts
+            .get(path)
+            .cloned()
+            .ok_or_else(|| ReaderError::ReadFailed {
+                path: path.to_owned(),
+                message: "no such file".to_owned(),
+            })
+    };
+    let mut configs = crate::tsconfig::Configs::new(&repo, &bytes);
+    let server = crate::child::JsServer::new(std::path::PathBuf::from("."));
+    let channel = Memory(server, texts.clone());
+    let root = std::path::PathBuf::from(".");
+    let mut files = crate::child::JsFiles::new(root, Some(Box::new(channel)));
+    let found = crate::run::run(&repo, &mut configs, &mut files).expect("a run");
+    crate::facts::facts(&repo, &found, (&configs.unreadable, &configs.broken)).expect("the facts")
+}
+
+/// The parse child, with the files in memory.
+struct Memory(crate::child::JsServer, HashMap<String, Vec<u8>>);
+
+impl ikarita_model::ParseChannel for Memory {
+    fn ask(
+        &mut self,
+        request: &[u8],
+        _: std::time::Duration,
+    ) -> Result<Vec<u8>, ikarita_model::ParseStop> {
+        Ok(self.0.serve_text(request, &self.1))
+    }
+}

@@ -38,15 +38,8 @@ impl OldMap {
     #[must_use]
     pub fn into_core(self) -> CoreMap {
         CoreMap {
-            map: self.map,
-            contents: self.contents,
-            tree: self.tree,
             unread: self.unread,
-            reach: Default::default(),
-            from_files: Vec::new(),
-            flows: Vec::new(),
-            tables: Default::default(),
-            tables_made: Vec::new(),
+            ..CoreMap::stored(self.map, self.contents, self.tree)
         }
     }
 }

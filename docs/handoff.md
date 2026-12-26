@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:46:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:06:03+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,20 +14,21 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.34` (2026-12-26, run 51876373905), tag
-  `v0.1.0-alpha.34` on `4b0bac46`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.35` (2026-12-26, run 51886298637), tag
+  `v0.1.0-alpha.35` on `df56933d`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943).
-- **Prepared, not published:** `0.1.0-alpha.35` on `release/0.1.0-alpha.35`:
-  what an address does now that it did not do before (I12), and the commit that
-  `ikarita map` suggests (I15). The owner accepted the form of I12 on 2026-12-26.
-- **Prepared after it, not published:** `0.1.0-alpha.36` on `release/0.1.0-alpha.36`:
+- **Prepared, not published:** `0.1.0-alpha.36` on `release/0.1.0-alpha.36`:
   the addresses to check for Rails (I9), and one closed row for the approximate addresses
   of each framework (D956).
 - **Prepared after it, not published:** `0.1.0-alpha.37` on `release/0.1.0-alpha.37`:
   the card of a table with its columns, a query to copy (I14) and the tables that point to
   it (I17), for Rust with SQL; and a map of a commit that does not copy the pictures and
   other media of the repository (I16).
+- **Prepared after it, not published:** `0.1.0-alpha.38` on `release/0.1.0-alpha.38`: the page opens before
+  the ages of the descriptions are ready (I18), and the folder of the helpers of a
+  Next.js app is open when it hides a way (I19, I20). A file that ikarita
+  cannot read removes no description (I25).
 - **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
   (I14, I17).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
@@ -37,11 +38,12 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.35` (with `feat/address-before-after`, its prototype
-  `proto/address-before-after`, and `feat/map-commit-example`), `release/0.1.0-alpha.36`
+- **Branches with work on them:** `release/0.1.0-alpha.36`
   (with `feat/rails-addresses`), `release/0.1.0-alpha.37` (with `feat/table-columns`,
-  `feat/table-relations` and `fix/export-only-what-is-read`), and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.34`, for example
+  `feat/table-relations` and `fix/export-only-what-is-read`), `release/0.1.0-alpha.38`
+  (with `fix/description-dates`, `feat/work-in-folder`, `fix/words-and-lines-outside` and
+  `fix/keep-descriptions`), and the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.35`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -58,6 +60,14 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.38`** (prepared, not published): the page of `ikarita open` in a
+  terminal shows before the ages of the descriptions are ready (I18, D974,
+  [13b](/spec/13b-description-age.md)). `Share` waits for all of them.
+  The folder of the helpers of a Next.js app is open when it hides a way from the sign-in to a
+  service (I20, D977, D978, [33g](/spec/33g-request-map-nextjs.md)), with two repairs of the
+  picture (D975, D976) and two of the marks (D987, D988). A file that ikarita cannot read removes no description (I25, D985,
+  [29a](/spec/29a-description-file.md)). The owner accepted the form of D977 and has not confirmed the other
+  decisions. Map data format 10, snapshot 19.
 - **`0.1.0-alpha.37`** (prepared, not published): the card of a table says first what the
   table is for (D972), and has its columns with the button `Copy query` (D969) and the
   tables that a foreign key joins with it (D973,
@@ -73,7 +83,7 @@ and the newest entries of the [log](/log.md).
   no message (D951). Map data format 10, snapshot 19 (D959). No new crate. The way of one
   address and "Different now" are not there for Rails. The owner has not confirmed the
   decisions of the lead.
-- **`0.1.0-alpha.35`** (prepared, not published): what an address does now that it did
+- **`0.1.0-alpha.35`** (run 51886298637): what an address does now that it did
   not do before, and the place that makes a table
   ([36b](/spec/36b-address-before-after.md), D960 to D968), for Rust with Axum, Laravel
   and CakePHP; the commit of the map that `ikarita map` suggests

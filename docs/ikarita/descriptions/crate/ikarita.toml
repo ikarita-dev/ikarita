@@ -7,6 +7,13 @@ at = 2026-12-26T10:35:21+09:00
 commit = "1e28fabf36f83e789068993cf75535b661206621"
 code = "sha256:99dcc9e1f528e52f"
 
+["module:ikarita::commands::now::leaving"]
+text = "Makes the map that leaves the computer, for a share or a file: it names no file that is in no commit."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T11:39:25+09:00
+commit = "7ed8f6b94a406a972b376f01a459e308975a4638"
+code = "sha256:64094c6e98ba5e20"
+
 ["module:ikarita::commands::open::reasons"]
 text = "Gives the page of the local server the reasons of the changes: the commits since the compared point with the words of their messages, and the files that are not committed. No snapshot has them, so no shared map can hold a message."
 by = "claude-code/claude-opus-5-6"
@@ -41,6 +48,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T18:59:44+09:00
 commit = "aa2b1c746b161f4fb5b37e1e1fb1bc8b807920e8"
 code = "sha256:a20707aa2b8dbc82"
+
+["module:ikarita::history::ages::store"]
+text = "Holds the age of each description, so that the page opens before git gives them: a card gets its own first, the rest comes in the background, and Share or a file gets all."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T11:39:23+09:00
+commit = "7ed8f6b94a406a972b376f01a459e308975a4638"
+code = "sha256:22ac2a791b15038f"
 
 ["module:ikarita::json_edits"]
 text = "Finds the edits that make one JSON value from another one. A local page holds them, so its button Share sends the same map as the command share."

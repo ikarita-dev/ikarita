@@ -35,15 +35,16 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/alone.rs:10`](../../../../../crates/core/src/request/alone.rs#L10)
 - [module `ikarita-core::request::data`](data.md) · approximate · `use` line · [`crates/core/src/request/alone.rs:9`](../../../../../crates/core/src/request/alone.rs#L9)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::data`](data.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:11`](../../../../../crates/core/src/request/data.rs#L11)
-- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:14`](../../../../../crates/core/src/request/level.rs#L14)
+- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:15`](../../../../../crates/core/src/request/level.rs#L15)
+- [module `ikarita-core::request::libraries`](libraries.md) · approximate · `use` line · [`crates/core/src/request/libraries.rs:10`](../../../../../crates/core/src/request/libraries.rs#L10)
 - [module `ikarita-core::request::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/lines.rs:9`](../../../../../crates/core/src/request/lines.rs#L9)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 
@@ -54,12 +55,14 @@ flowchart TB
   crate__ikarita_core__request__alone["module alone"]:::this
   crate__ikarita_core__request__data["module data"]
   crate__ikarita_core__request__level["module level"]
+  crate__ikarita_core__request__libraries["module libraries"]
   crate__ikarita_core__request__lines["module lines"]
   crate__ikarita_core__request__alone -.-> crate__ikarita_model
   crate__ikarita_core__request__alone -.-> crate__ikarita_core__levels
   crate__ikarita_core__request__alone -.-> crate__ikarita_core__request__data
   crate__ikarita_core__request__data -.-> crate__ikarita_core__request__alone
   crate__ikarita_core__request__level -.-> crate__ikarita_core__request__alone
+  crate__ikarita_core__request__libraries -.-> crate__ikarita_core__request__alone
   crate__ikarita_core__request__lines -.-> crate__ikarita_core__request__alone
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

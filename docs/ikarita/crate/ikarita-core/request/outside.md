@@ -29,14 +29,15 @@ None.
 - [module `ikarita-core::places`](../places.md) · approximate · `use` line · [`crates/core/src/request/outside.rs:11`](../../../../../crates/core/src/request/outside.rs#L11)
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/outside.rs:9`](../../../../../crates/core/src/request/outside.rs#L9)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:9`](../../../../../crates/core/src/request/drawing.rs#L9)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:13`](../../../../../crates/core/src/request/level.rs#L13)
+- [module `ikarita-core::request::work`](work.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/below.rs:9`](../../../../../crates/core/src/request/work/below.rs#L9)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 
@@ -49,12 +50,14 @@ flowchart TB
   crate__ikarita_core__request__level["module level"]
   crate__ikarita_core__request__outside["module outside"]:::this
   crate__ikarita_core__request__shapes["module shapes"]
+  crate__ikarita_core__request__work["module work"]
   crate__ikarita_core__request__drawing -.-> crate__ikarita_core__request__outside
   crate__ikarita_core__request__level -.-> crate__ikarita_core__request__outside
   crate__ikarita_core__request__outside -.-> crate__ikarita_model
   crate__ikarita_core__request__outside -.-> crate__ikarita_core__levels
   crate__ikarita_core__request__outside -.-> crate__ikarita_core__places
   crate__ikarita_core__request__outside -.-> crate__ikarita_core__request__shapes
+  crate__ikarita_core__request__work -.-> crate__ikarita_core__request__outside
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

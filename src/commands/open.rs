@@ -81,6 +81,7 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
         &position,
         options.since,
         options.out.is_some(),
+        options.serve,
     )?;
     // The note `map-older` of `check`; the page names the version of the
     // committed map in its legend (D497).

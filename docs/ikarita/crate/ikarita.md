@@ -31,10 +31,10 @@ None.
 ## Uses
 
 - [content folder `skill`](../data-store/content-folder-skill.md) · approximate · reads `skill`, 1 relation of a part inside · [`src/skill.rs:19`](../../../src/skill.rs#L19)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 46 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 47 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 8 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
-- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 29 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 93 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 31 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 94 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:83`](../../../Cargo.toml#L83)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency · [`Cargo.toml:85`](../../../Cargo.toml#L85)
@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 38 parts inside, 9 related parts outside and 222 relations.
+This part has 38 parts inside, 9 related parts outside and 223 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -79,7 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 4
 
 - [module `ikarita::agents`](ikarita/agents.md) · The block of the tool in `AGENTS.md` (D340): the rules for any agent, between two marker lines, which `map` and the hook keep current. · uses 5, used by 2
-- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file. · uses 13, used by 1
+- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file. · uses 14, used by 1
 - [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 10, used by 5
 - [module `ikarita::sharing`](ikarita/sharing.md) · What `share` and `unshare` need besides the snapshot and the lock (14a, 14c): the address of the service and the argument of `unshare`, the requests to the service, the local record of the shares, and the delete token. · uses 7, used by 2
 
@@ -104,7 +104,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::code_tree`](ikarita/code_tree.md) · Gives the files of the working folder or of a commit to the map, and the content of a picture only when something asks for it. · uses 6, used by 4
 - [module `ikarita::output`](ikarita/output.md) · Standard output and standard error (10a): the result on standard output, each error, warning and note on standard error with the prefix `<name>: `, colour only where it is allowed, and the items of `warnings` of the JSON result. · uses 4, used by 8
-- [module `ikarita::position`](ikarita/position.md) · The position text that `open` and `share` take (10a, "The position text"; 12f, "The text"): the strict check of its steps 1 to 4, and its canonical text, which becomes `start` of the snapshot (14a). · uses 2, used by 1
+- [module `ikarita::position`](ikarita/position.md) · The position text that `open` and `share` take (10a, "The position text"; 12f, "The text"): the strict check of its steps 1 to 4, and its canonical text, which becomes `start` of the snapshot (14a). · uses 2, used by 2
 - [module `ikarita::repository`](ikarita/repository.md) · The repository of a command (10a, "The repository"; 03a): git and its version, the root of the working folder, and the list of its files. · uses 4, used by 8
 - [module `ikarita::settings`](ikarita/settings.md) · The settings file `<name>.toml` at the root of git (D346, D594): its one table `[descriptions]` holds `required`. · uses 3, used by 1
 

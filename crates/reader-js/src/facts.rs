@@ -236,6 +236,8 @@ pub(crate) fn facts(
         ..Facts::default()
     };
     crate::request::add(repo, run, &kept, &app_facts, &mut facts)?;
+    facts.sign_ins = crate::sign_in::files(repo, run, &kept);
+    facts.functions_to = crate::reaches::functions(run, &facts.sign_ins);
     crate::vercel::add(repo, &run.apps, &mut facts)?;
     facts.sort();
     facts.check_unique_names()?;

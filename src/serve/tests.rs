@@ -66,6 +66,7 @@ fn site(root: PathBuf) -> Site<'static> {
         differs: Box::new(|commit| {
             (commit == "now").then(|| serde_json::json!({ "follows": true }))
         }),
+        ages: Box::new(|part| serde_json::json!({ "part": part })),
         files: std::sync::Mutex::default(),
         forward: Box::new(|call| {
             Ok(client::Answer {
@@ -139,6 +140,8 @@ fn each_call_but_the_page_needs_the_key() {
             ("POST", "/read"),
             ("GET", "/differs/now"),
             ("GET", "/tables"),
+            ("GET", "/ages"),
+            ("GET", "/age/js-app:."),
         ] {
             let answer = site.answer(&request(method, path, &headers, b"{}"));
             assert_eq!(answer.status, 403, "{method} {path} {key:?}");

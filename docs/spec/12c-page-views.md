@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:06:03+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -151,6 +151,13 @@ only.
   the note shows, in place of the summary, the words of
   [The compared point](/spec/13a-compared-point.md) that say why.
 
+**One new relation has one line** (D988). A new line to or from an open
+folder can repeat what the lines of its rows show: `api/` → `lib/` and
+`api/` → `payments.ts`. The quiet line of the folder does not show when
+other marked lines, between the same parts or parts inside them, show each
+relation behind it. It shows when the folder is selected or under the
+pointer. A line with a word always shows.
+
 In the page of the local server, the list of the commits with their reasons
 stands beside the picture, and a person can select one
 ([36a](/spec/36a-where-and-why.md)).
@@ -203,6 +210,11 @@ lines of that box and not its way.
   seed, not the box of the open part and has no mark has the opacity 0.4.
 - The selected box has the look "selected". When the box of the open part
   is selected, the boxes inside the frame are not dimmed.
+- What is inside the selected part belongs to it (D987). In an open folder,
+  the boxes and rows inside have their normal look, with no mark of "used
+  by" or "uses", also when a line goes from one to another. The numbers of
+  the note and of the card do not count them. This is one rule for each
+  open folder, of each framework.
 - The lines of a box with no mark under the pointer, or with the focus,
   take `--accent` at strength 1 (D93, D115).
 - With no selected part, the impact view shows no mark, and the note says

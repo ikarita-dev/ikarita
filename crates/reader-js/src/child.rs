@@ -132,6 +132,18 @@ impl JsServer {
         self.content(path, &bytes)
     }
 
+    /// The reply for a file of a test.
+    #[cfg(test)]
+    pub(crate) fn serve_text(
+        &mut self,
+        request: &[u8],
+        files: &std::collections::HashMap<String, Vec<u8>>,
+    ) -> Vec<u8> {
+        let request: Request = serde_json::from_slice(request).expect("a request");
+        let (reply, _) = self.content(&request.path, &files[&request.path]);
+        serde_json::to_vec(&reply).expect("a reply")
+    }
+
     /// The facts of the bytes of one file, and its tokens.
     fn content(&mut self, path: &str, bytes: &[u8]) -> (Result<Read, Failure>, usize) {
         if bytes.len() as u64 > LIMIT {

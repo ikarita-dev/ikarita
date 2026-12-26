@@ -56,6 +56,27 @@ pub struct CoreMap {
     /// Where the code makes each table of a request, by name (36b); never in
     /// the map data.
     pub tables_made: Vec<TableMade>,
+    /// What the files of an App do (33g); never in the map data.
+    pub work: crate::request::Work,
+}
+
+impl CoreMap {
+    /// The map of an older commit, with only what the tool keeps of it.
+    #[must_use]
+    pub fn stored(map: Map, contents: Vec<PartContent>, tree: TreeFacts) -> Self {
+        CoreMap {
+            map,
+            contents,
+            tree,
+            reach: Reach::default(),
+            from_files: Vec::new(),
+            unread: Vec::new(),
+            flows: Vec::new(),
+            tables: Default::default(),
+            tables_made: Vec::new(),
+            work: Default::default(),
+        }
+    }
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -155,6 +176,7 @@ pub fn build_map(
     let flows = flows(&map, &all, &listed);
     let tables = crate::request::tables(&map, &all);
     let tables_made = tables_made(&all);
+    let work = crate::request::work(&all);
     let unread = crate::unread::unread(tree, &all);
     Ok(CoreMap {
         map,
@@ -169,6 +191,7 @@ pub fn build_map(
         flows,
         tables,
         tables_made,
+        work,
     })
 }
 

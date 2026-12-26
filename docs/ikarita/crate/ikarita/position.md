@@ -31,9 +31,10 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/now.rs:19`](../../../../src/commands/now.rs#L19)
+- [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/now.rs:20`](../../../../src/commands/now.rs#L20)
+- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 
@@ -43,8 +44,10 @@ flowchart TB
   crate__ikarita__errors["module errors"]
   crate__ikarita__messages["module messages"]
   crate__ikarita__position["module position"]:::this
+  crate__ikarita__serve["module serve"]
   crate__ikarita__commands -.-> crate__ikarita__position
   crate__ikarita__position -.-> crate__ikarita__errors
   crate__ikarita__position -.-> crate__ikarita__messages
+  crate__ikarita__serve -.-> crate__ikarita__position
   classDef this stroke-width:3px
 ```

@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/levels.rs:14`](../../../../crates/core/src/levels.rs#L14)
 - [module `ikarita-core::build`](build.md) · approximate · 1 relation of a part inside · [`crates/core/src/levels/home.rs:7`](../../../../crates/core/src/levels/home.rs#L7)
 - [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
 - [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
 
 Indirect: 26 more parts, through the parts above.
@@ -40,7 +40,7 @@ Indirect: 26 more parts, through the parts above.
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:23`](../../../../crates/core/src/pages.rs#L23)
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
-- [module `ikarita-core::request`](request.md) · approximate · 11 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)
+- [module `ikarita-core::request`](request.md) · approximate · 15 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
 Indirect: 19 more parts, through the parts above.

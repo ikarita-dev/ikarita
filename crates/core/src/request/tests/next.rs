@@ -16,7 +16,7 @@ const FOLDER: PartKind = PartKind::new("js-folder", Role::Inside, "folder");
 const FILE: PartKind = PartKind::new("js-file", Role::Inside, "TypeScript file");
 const DATABASE: PartKind = PartKind::new("database", Role::Data, "PostgreSQL database");
 
-fn file(path: &str) -> Part {
+pub(super) fn file(path: &str) -> Part {
     let (folder, label) = path.rsplit_once('/').unwrap_or(("", path));
     let parent = match folder {
         "" => "js-app:.".to_owned(),
@@ -38,7 +38,7 @@ fn page(path: &str, url: &str) -> Part {
 }
 
 /// An App with `count` pages, each one in its folder.
-fn next(count: usize) -> Map {
+pub(super) fn next(count: usize) -> Map {
     let root = "js-app:.";
     let mut routes = part(&FOLDER, "app", "app", Some(root));
     routes.stations = vec![Station::WayIn, Station::Answer, Station::Page];

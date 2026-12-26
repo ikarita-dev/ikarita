@@ -143,3 +143,11 @@ fn quoted_for_sqlite(name: &str) -> String {
         name.to_owned()
     }
 }
+
+/// How many exported functions of a file reach another file (33g).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct FunctionsTo {
+    pub from: String,
+    pub to: String,
+    pub count: usize,
+}

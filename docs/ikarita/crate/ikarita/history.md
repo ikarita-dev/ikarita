@@ -38,7 +38,7 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 4 relations of parts inside · [`src/history.rs:32`](../../../../src/history.rs#L32)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, and 7 relations of parts inside · [`src/history.rs:33`](../../../../src/history.rs#L33)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, and 9 relations of parts inside · [`src/history.rs:33`](../../../../src/history.rs#L33)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`src/history.rs:34`](../../../../src/history.rs#L34)
 - [module `ikarita::code_tree`](code_tree.md) · approximate · 2 relations of parts inside · [`src/history/addresses.rs:9`](../../../../src/history/addresses.rs#L9)
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/history/addresses.rs:10`](../../../../src/history/addresses.rs#L10)
@@ -52,7 +52,7 @@ Indirect: 35 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 11 relations of parts inside · [`src/commands/describe.rs:14`](../../../../src/commands/describe.rs#L14)
+- [module `ikarita::commands`](commands.md) · approximate · 12 relations of parts inside · [`src/commands/describe.rs:14`](../../../../src/commands/describe.rs#L14)
 - [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:16`](../../../../src/description_file/edit.rs#L16)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/descriptions.rs:22`](../../../../src/descriptions.rs#L22)
 - [module `ikarita::leaving`](leaving.md) · approximate · 1 relation of a part inside · [`src/leaving.rs:14`](../../../../src/leaving.rs#L14)
