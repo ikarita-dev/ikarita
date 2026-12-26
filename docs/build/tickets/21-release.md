@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:38:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:58:00+09:00" }
 ---
 
 ## Question
@@ -882,13 +882,16 @@ The release adds no crate. The map data keeps format 10 and the snapshot keeps v
   This was before the secret address; the tests of the commands have both.
 - **A repository on `0.1.0-alpha.42`.** No reader and no code of the map changed, so an update changes
   only the version of the map. It was not run on the examples again.
-- **The page.** `/differs.js` has 21 073 bytes with its style (21 500) and `/why.js` 20 996 (21 500, D1023).
-  A shared page has no change but its version and one line of code that it never uses.
+- **The page.** `/differs.js` has 21 073 bytes with its style (21 500) and `/why.js` 21 055 (21 500, D1023).
+  A shared page has no change but its version and two lines of code that it never uses.
+- **Two repairs after the CI of `0.1.0-alpha.42`.** A call of git does not wait 20 ms after its end any
+  more (`03e`). A late list of the changes loses no click and no key in the card (`36a`): the tests of
+  Edit, Save, Commit and of the list ran 10 times in three browsers on a busy computer, 810 pass.
 - **An older share.** A share of `0.1.0-alpha.42` has the same keys as one of `0.1.0-alpha.39`, so
   its test uses `snapshot-20.json` too.
 - **Not tested:** a real session of Codex, whose default sandbox refused a local server and the cache
   folder in a study; and the server that continues, on Linux. CI runs its tests on Linux.
-- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 521 pass and 13 are
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 530 pass and 13 are
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
