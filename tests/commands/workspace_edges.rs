@@ -67,6 +67,12 @@ fn a_control_character_in_a_folder_name_is_a_byte_of_the_name() {
     repo.write("a\u{7f}b/src/lib.rs", "");
     repo.commit_all();
     assert!(part_names(&repo).contains(&"crate:a".to_owned()));
+    // The map has the package, so no entry says that a package is missing.
+    let entries = entries(&repo);
+    assert!(
+        !entries.iter().any(|(text, _)| text.starts_with("Cargo")),
+        "{entries:?}"
+    );
 }
 
 /// The names of the parts of the map data.
