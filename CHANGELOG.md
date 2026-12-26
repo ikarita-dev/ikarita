@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:38:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:45:00+09:00" }
 ---
 
 # Changelog
@@ -48,6 +48,9 @@ no data. Another computer could never ask this server.
 
 **Each command can be a little faster.** After a call of `git` or `go`, ikarita could wait 20 ms for
 nothing. It happened by chance, in each version until now, and a command makes many such calls.
+
+**No click and no key is lost.** When the list of the changes came late, a click on Commit could do
+nothing, and the next keys in a description could go nowhere. Now neither is lost.
 
 **What you can notice:** an open page of an older server does not open the new map. Use the page that
 opened last. A bookmark of `http://127.0.0.1:4317/` does not work any more.
