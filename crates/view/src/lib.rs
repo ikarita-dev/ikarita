@@ -15,10 +15,12 @@
 use ikarita_model::NAME;
 
 mod comments;
+mod modes;
 mod policy;
 pub mod served;
 pub mod service;
 
+pub use modes::Mode;
 pub use policy::policy;
 
 /// The list of the files of a folder of `files/` in their order, and their
@@ -93,47 +95,10 @@ const SCRIPT: &[(&str, &str)] = listed!(
     "js/copy.js",
     "js/shared.js",
     "js/sendshare.js",
+    "js/server.js",
     "js/start.js",
     "js/main.js",
 );
-
-/// The three deliveries of the view (12a, 16a). Each holds the same source
-/// files, without the script files that it can never run (D335).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Mode {
-    /// The local page of `open`: its button `Share` sends to its share
-    /// service (D192).
-    Local,
-    /// The page of `open --out`: its button `Share position` copies the
-    /// link (D168). It has no share service.
-    File,
-    /// The view of the share service: a shared page, with no data block
-    /// (14e), and the live map of the site, with a data block (16a).
-    Shared,
-}
-
-impl Mode {
-    /// The three modes.
-    pub const ALL: [Self; 3] = [Self::Local, Self::File, Self::Shared];
-
-    /// The script files that a page of this mode can never run (D335).
-    #[must_use]
-    pub fn left_out(self) -> &'static [&'static str] {
-        match self {
-            // No shared page, and `Share` in place of the copy.
-            Self::Local => &["js/unlock.js", "js/shared.js", "js/copy.js"],
-            // No share service and no shared page: no lock and no unlock.
-            Self::File => &[
-                "js/lock.js",
-                "js/unlock.js",
-                "js/shared.js",
-                "js/sendshare.js",
-            ],
-            // Its own start, and the button `Share` is not active (D195).
-            Self::Shared => &["js/start.js", "js/sendshare.js"],
-        }
-    }
-}
 
 /// The HTML of the page, with its tokens.
 const HTML: &str = include_str!("../files/view.html");
@@ -179,9 +144,14 @@ pub fn style(version: &str) -> String {
 /// list (16a, D335), with no comment line (D785).
 #[must_use]
 pub fn script(version: &str, mode: Mode) -> String {
+    script_without(version, |path| mode.left_out().contains(&path))
+}
+
+/// The joined script without the files that `is_left_out` names.
+fn script_without(version: &str, is_left_out: impl Fn(&str) -> bool) -> String {
     let joined: String = SCRIPT
         .iter()
-        .filter(|(path, _)| !mode.left_out().contains(path))
+        .filter(|(path, _)| !is_left_out(path))
         .map(|(_, text)| *text)
         .collect();
     format!(
@@ -264,7 +234,13 @@ fn page(
     } else {
         Mode::File
     };
-    let script = policy::inline_text(&format!("\n{}", script(version, mode)));
+    let script = script_without(version, |path| {
+        if key.is_some() && path == served::ONLY_SERVED {
+            return false;
+        }
+        mode.left_out().contains(&path) || (key.is_some() && served::NEXT_TO_PAGE.contains(&path))
+    });
+    let script = policy::inline_text(&format!("\n{script}"));
     let connect = if key.is_some() {
         Some("'self'")
     } else {

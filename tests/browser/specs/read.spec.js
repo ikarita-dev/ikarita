@@ -4,7 +4,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { NAME } = require('../support/repo');
 const { reading, noProblems } = require('../support/reading');
 const { stop } = require('../support/serve');

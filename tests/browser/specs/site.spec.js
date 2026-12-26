@@ -3,7 +3,7 @@
 // and no other origin, the links, Copy, the menu of the guide, the width on a phone, the contrast, and the pages
 // without JavaScript.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { service, PAGES, GUIDE, watch, lowContrast } = require('../support/site');
 
 // The service runs on localhost: the page needs its network.

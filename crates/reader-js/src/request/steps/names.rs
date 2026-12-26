@@ -2,28 +2,148 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-use ikarita_model::Stop;
+use ikarita_model::{StableName, Stop};
 
 use super::Asked;
-use crate::blocks::ALL;
+use crate::apps::Owner;
+use crate::blocks::{ALL, Block, Shape};
+use crate::child::Read;
 use crate::parse::JsFile;
+use crate::request::DRIVERS;
 use crate::resolve::Target;
 use crate::run::Run;
+use crate::scan::Repo;
 
 /// The files that a step can go to.
-pub(super) struct Code<'r> {
-    pub run: &'r Run,
-    pub files: BTreeMap<&'r str, &'r JsFile>,
+pub(in crate::request) struct Code<'r> {
+    pub(super) run: &'r Run,
+    pub(super) files: BTreeMap<&'r str, &'r JsFile>,
+    /// The statements that set up a sign-in library.
+    pub(super) set_ups: BTreeSet<(&'r str, usize)>,
+    /// What is behind each package of the repository, by its number.
+    pub(super) behind: BTreeMap<usize, Behind>,
+    /// The packages that a `package.json` of the repository names.
+    pub(super) declared: BTreeSet<String>,
+}
+
+/// What a package of the repository can ask.
+#[derive(Default)]
+pub(super) struct Behind {
+    /// The package and each one that it uses.
+    pub names: Vec<StableName>,
+    /// One of them opens a connection to a database.
+    pub database: bool,
+}
+
+/// The stores that a package of the repository can open.
+const STORES: [&str; 3] = ["redis", "ioredis", "@upstash/redis"];
+
+/// What is behind each package that another one uses.
+fn behind(repo: &Repo<'_>, run: &Run, files: &BTreeMap<&str, &JsFile>) -> BTreeMap<usize, Behind> {
+    let mut uses: BTreeMap<usize, BTreeSet<usize>> = BTreeMap::new();
+    let mut opens = BTreeSet::new();
+    for (path, file) in files {
+        let Owner::App(own) = run.apps.owner(repo, path) else {
+            continue;
+        };
+        for (target, _) in run.resolved.get(*path).into_iter().flatten() {
+            if let Target::App(to) = target {
+                uses.entry(own).or_default().insert(*to);
+            }
+        }
+        let mut names = file.imports.iter().map(|own| own.name.as_str());
+        if names.any(|own| DRIVERS.contains(&own) || STORES.contains(&own)) {
+            opens.insert(own);
+        }
+    }
+    let used: BTreeSet<usize> = uses.values().flatten().copied().collect();
+    let all = used.into_iter().map(|first| {
+        let mut seen = BTreeSet::from([first]);
+        let mut front = vec![first];
+        while let Some(at) = front.pop() {
+            for to in uses.get(&at).into_iter().flatten() {
+                if seen.insert(*to) {
+                    front.push(*to);
+                }
+            }
+        }
+        let names = seen.iter();
+        let names = names.filter_map(|at| {
+            StableName::of_path(&crate::kinds::JS_APP, &run.apps.list[*at].folder).ok()
+        });
+        let own = Behind {
+            names: names.collect(),
+            database: seen.iter().any(|at| opens.contains(at)),
+        };
+        (first, own)
+    });
+    all.collect()
 }
 
 /// A statement of a file, by its number from the top.
-fn block(path: &str, at: usize) -> Stop {
+pub(super) fn block(path: &str, at: usize) -> Stop {
     Stop::member(path, &at.to_string())
 }
 
 impl<'r> Code<'r> {
+    pub(in crate::request) fn new(
+        repo: &Repo<'_>,
+        run: &'r Run,
+        kept: &'r BTreeSet<String>,
+        set_ups: &crate::sign_in::SetUps<'r>,
+    ) -> Self {
+        let files = kept.iter().filter_map(|path| match run.reads.get(path) {
+            Some(Read::File { file, .. }) => Some((path.as_str(), &**file)),
+            _ => None,
+        });
+        let files: BTreeMap<&str, &JsFile> = files.collect();
+        let mut found = BTreeSet::new();
+        for (path, lines) in set_ups {
+            let blocks = files.get(path).map(|own| own.blocks.as_slice());
+            for (at, own) in blocks.unwrap_or_default().iter().enumerate() {
+                if lines
+                    .iter()
+                    .any(|line| (own.first..=own.last).contains(line))
+                {
+                    found.insert((*path, at));
+                }
+            }
+        }
+        let lists = repo.packages.values().flat_map(|own| own.lists.iter());
+        let names = lists.flatten();
+        Code {
+            behind: behind(repo, run, &files),
+            declared: names.map(|own| own.name.clone()).collect(),
+            run,
+            files,
+            set_ups: found,
+        }
+    }
+
+    /// The file and the number of a statement.
+    pub(super) fn number(&self, stop: &Stop) -> Option<(&'r str, usize)> {
+        let at = stop.member.as_ref()?.parse().ok()?;
+        let (path, _) = self.files.get_key_value(stop.path.as_str())?;
+        Some((path, at))
+    }
+
+    pub(super) fn is_set_up(&self, stop: &Stop) -> bool {
+        self.number(stop)
+            .is_some_and(|own| self.set_ups.contains(&own))
+    }
+
+    /// True when the functions inside a statement have their own stops.
+    pub(super) fn is_open(&self, path: &str, at: usize, own: &Block) -> bool {
+        !own.inner.is_empty() && (own.shape == Shape::Value || self.set_ups.contains(&(path, at)))
+    }
+
+    /// The function of an object.
+    pub(super) fn inside(path: &str, at: usize, number: usize) -> Stop {
+        Stop::member(path, &format!("{at}.{number}"))
+    }
+
     /// The file of a module name.
-    fn file_of(&self, path: &str, module: &str) -> Option<&'r str> {
+    pub(super) fn file_of(&self, path: &str, module: &str) -> Option<&'r str> {
         let file = self.files.get(path)?;
         let at = file.imports.iter().position(|own| own.name == module)?;
         match self.run.resolved.get(path)?.get(at)? {
@@ -114,7 +234,7 @@ impl<'r> Code<'r> {
     }
 
     /// The steps of the names that one statement uses.
-    fn uses(&self, path: &'r str, file: &JsFile, name: &str) -> Vec<(Stop, bool)> {
+    pub(super) fn uses(&self, path: &'r str, file: &JsFile, name: &str) -> Vec<(Stop, bool)> {
         let (local, member) = match name.split_once('.') {
             Some((local, member)) => (local, Some(member)),
             None => (name, None),
@@ -142,68 +262,6 @@ impl<'r> Code<'r> {
         found.into_iter().map(|own| (own, true)).collect()
     }
 
-    /// The steps inside a file and out of it.
-    pub(super) fn steps(
-        &self,
-        path: &'r str,
-        file: &JsFile,
-        push: &mut dyn FnMut(Stop, Stop, bool),
-    ) {
-        if file.partial {
-            for (target, _) in self.run.resolved.get(path).into_iter().flatten() {
-                if let Target::File(to) = target {
-                    push(Stop::file(path), Stop::file(to), false);
-                }
-            }
-            return;
-        }
-        let load = Stop::member(path, "");
-        push(Stop::file(path), load.clone(), true);
-        for own in &file.exports {
-            let mut found = Vec::new();
-            let to = own.module.as_ref().and_then(|own| self.file_of(path, own));
-            match to {
-                Some(to) if own.local == ALL => found.push(Stop::file(to)),
-                Some(to) => found = self.find(to, &own.local),
-                None => {}
-            }
-            for to in found {
-                push(Stop::file(path), to, true);
-            }
-        }
-        for (at, own) in (0..).zip(&file.blocks) {
-            let from = if own.names.is_empty() {
-                load.clone()
-            } else {
-                push(Stop::file(path), block(path, at), true);
-                push(block(path, at), load.clone(), true);
-                block(path, at)
-            };
-            for name in &own.uses {
-                for (to, sure) in self.uses(path, file, name) {
-                    push(from.clone(), to, sure);
-                }
-            }
-            for module in &own.loads {
-                let Some(to) = self.file_of(path, module) else {
-                    continue;
-                };
-                // `import "./x"` only runs it; `import()` takes the default.
-                if own.first == own.last && own.names.is_empty() && own.uses.is_empty() {
-                    push(from.clone(), Stop::member(to, ""), true);
-                    continue;
-                }
-                let found = self.find(to, "default");
-                if found.is_empty() {
-                    push(from.clone(), Stop::file(to), false);
-                }
-                for to in found {
-                    push(from.clone(), to, true);
-                }
-            }
-        }
-    }
-
     /// The stop of the statement at a line.
     pub(super) fn at_line(&self, path: &str, line: u32) -> Stop {
         let blocks = self.files.get(path).map(|own| own.blocks.as_slice());
@@ -226,15 +284,7 @@ impl<'r> Code<'r> {
             .into_iter()
             .filter(|own| all.contains(own))
             .collect();
-        let last = asked.name.rsplit('.').next().unwrap_or_default();
-        let by_name = match last {
-            "get" | "useSWR" | "useSWRImmutable" => Some("GET"),
-            "post" => Some("POST"),
-            "put" => Some("PUT"),
-            "patch" => Some("PATCH"),
-            "del" | "delete" => Some("DELETE"),
-            _ => None,
-        };
+        let by_name = asked.method.as_deref();
         let only = all.first().copied().filter(|_| all.len() == 1);
         match by_name.filter(|own| all.contains(own)).or(only) {
             None if all.is_empty() => vec![(Stop::file(to), asked.exact)],

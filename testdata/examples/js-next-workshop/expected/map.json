@@ -2644,21 +2644,6 @@
     },
     {
       "from": "js-file:lib/payments.ts",
-      "to": "database:postgresql",
-      "exact": true,
-      "found": [
-        {
-          "fact": "package",
-          "place": {
-            "path": "lib/payments.ts",
-            "line": 7
-          },
-          "name": "postgres"
-        }
-      ]
-    },
-    {
-      "from": "js-file:lib/payments.ts",
       "to": "service:stripe",
       "exact": true,
       "found": [

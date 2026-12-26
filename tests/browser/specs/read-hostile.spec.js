@@ -2,7 +2,7 @@
 // its HTML, runs nothing, loads nothing and breaks no rule of its content
 // policy.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { reading } = require('../support/reading');
 
 test.use({ offline: false });

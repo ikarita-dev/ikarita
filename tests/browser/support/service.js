@@ -1,6 +1,6 @@
 // The share service of the tests of the shared page (14e, "Tests"; 16b):
 // `wrangler dev` in local mode, with a local bucket, on a free port of
-// localhost. The global setup builds the Worker, makes the assets with
+// localhost that wrangler takes. The global setup builds the Worker, makes the assets with
 // `cargo xtask view <version> --out <folder>`, stores the shares of the
 // tests with the time offset 0 (also the shares that `share` of the tool
 // sends, 14c "Tests", 1), then starts the service again two days later on
@@ -9,7 +9,6 @@
 // removed gives the page `service-error`.
 
 const fs = require('node:fs');
-const net = require('node:net');
 const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
 const { NAME, ROOT } = require('./repo');
@@ -51,44 +50,38 @@ function testConfig(assets) {
   return lines.join('\n');
 }
 
-function freePort() {
-  return new Promise((resolve, reject) => {
-    const server = net.createServer();
-    server.once('error', reject);
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address();
-      server.close(() => resolve(port));
-    });
-  });
-}
-
 // Starts `wrangler dev`; gives the process and the origin when it answers.
-async function start(scratch, config, state, offset, samePort = null) {
-  if (!fs.existsSync(WRANGLER)) throw new Error(`No wrangler at ${WRANGLER}. Run "npm ci" in share-service/ first.`);
-  const port = samePort || await freePort();
-  const log = fs.openSync(path.join(scratch, `wrangler-${port}.log`), 'w');
-  const child = spawn(WRANGLER, ['dev', '--config', config, '--env', 'test', '--ip', '127.0.0.1',
-    '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', state,
+// Wrangler takes a free port for each socket itself (the port 0): a port
+// that a test finds and releases can go to another program first. Only the
+// second start asks for a port, the one of the first start.
+async function start(scratch, config, state, offset, samePort = 0, wrangler = WRANGLER) {
+  if (!fs.existsSync(wrangler)) throw new Error(`No wrangler at ${wrangler}. Run "npm ci" in share-service/ first.`);
+  const file = path.join(scratch, `wrangler-${offset}.log`);
+  const log = fs.openSync(file, 'w');
+  const child = spawn(wrangler, ['dev', '--config', config, '--env', 'test', '--ip', '127.0.0.1',
+    '--port', String(samePort), '--inspector-port', '0', '--persist-to', state,
     '--var', `TEST_NOW_OFFSET:${offset}`], {
     cwd: path.dirname(config),
     detached: true,
     stdio: ['ignore', log, log],
     env: { ...process.env, WRANGLER_SEND_METRICS: 'false', WRANGLER_HIDE_BANNER: 'true', CI: 'true' },
   });
-  const origin = `http://127.0.0.1:${port}`;
+  let why = null;
   const until = Date.now() + 90_000;
-  while (Date.now() < until) {
-    try {
-      const answer = await fetch(`${origin}/site/site.css`);
-      if (answer.status === 200) return { child, origin };
-    } catch (error) {
-      // Not started yet.
-    }
+  while (why === null) {
     await new Promise((resolve) => { setTimeout(resolve, 200); });
+    const text = fs.readFileSync(file, 'utf8');
+    const origin = /Ready on (http:\/\/127\.0\.0\.1:\d+)/.exec(text)?.[1];
+    if (text.includes('Address already in use')) why = 'a socket is in use';
+    else if (child.exitCode !== null) why = `wrangler stopped (${child.exitCode})`;
+    else if (origin && await answers(`${origin}/site/site.css`)) return { child, origin };
+    else if (Date.now() > until) why = 'no answer in 90 s';
   }
   await stop(child);
-  throw new Error(`wrangler dev did not start: ${fs.readFileSync(path.join(scratch, `wrangler-${port}.log`), 'utf8')}`);
+  throw new Error(`wrangler dev did not start: ${why}:\n${fs.readFileSync(file, 'utf8')}`);
 }
+
+const answers = (address) => fetch(address).then((answer) => answer.status === 200, () => false);
 
 // Stops wrangler and its workerd: the whole process group.
 async function stop(child) {
@@ -169,4 +162,4 @@ async function startService(scratch, locks, plan, withTool) {
   return { child: later.child, origin: later.origin, shares, assets, tool };
 }
 
-module.exports = { startService, stop, olderVersions, VERSION };
+module.exports = { startService, start, stop, olderVersions, VERSION };

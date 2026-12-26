@@ -5,7 +5,7 @@
 // the first box of each row on `example-fleet`. Check 8 is in
 // `impact.spec.js`.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { inPage, afterFit } = require('../support/checks');
 const { pages, snapshot, canonical, watch, open, goTo, shown } = require('../support/page');
 

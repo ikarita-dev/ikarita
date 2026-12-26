@@ -1,11 +1,12 @@
 // The tests of the page (16b, "The page"; 12g, "The tests"): each runs in
 // Chromium, Firefox and WebKit. The tests of the page file itself (the
-// size, the privacy rules) need no browser and run one time. A test that
-// fails only sometimes is a defect: no retry.
+// size, the privacy rules), of the start of the service and of the specs
+// need no browser and run one time. A test that fails only sometimes is a
+// defect: no retry.
 
 const { defineConfig } = require('@playwright/test');
 
-const FILE_TESTS = /(privacy|size|tree-rows|tree-files)\.spec\.js$/;
+const FILE_TESTS = /(privacy|service-start|page-errors|size|tree-rows|tree-files)\.spec\.js$/;
 
 module.exports = defineConfig({
   testDir: './specs',
@@ -26,3 +27,4 @@ module.exports = defineConfig({
     { name: 'webkit', testIgnore: FILE_TESTS, use: { browserName: 'webkit' } },
   ],
 });
+module.exports.FILE_TESTS = FILE_TESTS;

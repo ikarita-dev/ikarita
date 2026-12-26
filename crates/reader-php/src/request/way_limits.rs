@@ -17,5 +17,7 @@ pub(crate) fn way_limits() -> WayLimits {
     WayLimits {
         left_out: LIMITS.into_iter().map(str::to_owned).collect(),
         builders: Vec::new(),
+        start: None,
+        nearest: false,
     }
 }

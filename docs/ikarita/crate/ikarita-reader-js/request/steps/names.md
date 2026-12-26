@@ -23,30 +23,22 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:5`](../../../../../../crates/reader-js/src/request/steps/names.rs#L5)
-- [module `ikarita-reader-js::blocks`](../../blocks.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:8`](../../../../../../crates/reader-js/src/request/steps/names.rs#L8)
-- [module `ikarita-reader-js::parse`](../../parse.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:9`](../../../../../../crates/reader-js/src/request/steps/names.rs#L9)
-- [module `ikarita-reader-js::resolve`](../../resolve.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:10`](../../../../../../crates/reader-js/src/request/steps/names.rs#L10)
-- [module `ikarita-reader-js::run`](../../run.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:11`](../../../../../../crates/reader-js/src/request/steps/names.rs#L11)
+- [module `ikarita-reader-js::apps`](../../apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:8`](../../../../../../crates/reader-js/src/request/steps/names.rs#L8)
+- [module `ikarita-reader-js::blocks`](../../blocks.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:9`](../../../../../../crates/reader-js/src/request/steps/names.rs#L9)
+- [module `ikarita-reader-js::child`](../../child.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:10`](../../../../../../crates/reader-js/src/request/steps/names.rs#L10)
+- [module `ikarita-reader-js::kinds`](../../kinds.md) · approximate · path in the code · [`crates/reader-js/src/request/steps/names.rs:72`](../../../../../../crates/reader-js/src/request/steps/names.rs#L72)
+- [module `ikarita-reader-js::parse`](../../parse.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:11`](../../../../../../crates/reader-js/src/request/steps/names.rs#L11)
+- [module `ikarita-reader-js::resolve`](../../resolve.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/request/steps/names.rs:13`](../../../../../../crates/reader-js/src/request/steps/names.rs#L13)
+- [module `ikarita-reader-js::run`](../../run.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:14`](../../../../../../crates/reader-js/src/request/steps/names.rs#L14)
+- [module `ikarita-reader-js::scan`](../../scan.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/names.rs:15`](../../../../../../crates/reader-js/src/request/steps/names.rs#L15)
+- [module `ikarita-reader-js::sign_in`](../../sign_in.md) · approximate · path in the code · [`crates/reader-js/src/request/steps/names.rs:93`](../../../../../../crates/reader-js/src/request/steps/names.rs#L93)
 
 ## Used by
 
-None.
+- [module `ikarita-reader-js::request::steps::library`](library.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/library.rs:9`](../../../../../../crates/reader-js/src/request/steps/library.rs#L9)
+- [module `ikarita-reader-js::request::steps::links`](links.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/links.rs:5`](../../../../../../crates/reader-js/src/request/steps/links.rs#L5)
+- [module `ikarita-reader-js::request::steps::way`](way.md) · approximate · `use` line · [`crates/reader-js/src/request/steps/way.rs:10`](../../../../../../crates/reader-js/src/request/steps/way.rs#L10)
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_js__blocks["module blocks"]:::outside
-  crate__ikarita_reader_js__parse["module parse"]:::outside
-  crate__ikarita_reader_js__request__steps__names["module names"]:::this
-  crate__ikarita_reader_js__resolve["module resolve"]:::outside
-  crate__ikarita_reader_js__run["module run"]:::outside
-  crate__ikarita_reader_js__request__steps__names -.-> crate__ikarita_model
-  crate__ikarita_reader_js__request__steps__names -.-> crate__ikarita_reader_js__blocks
-  crate__ikarita_reader_js__request__steps__names -.-> crate__ikarita_reader_js__parse
-  crate__ikarita_reader_js__request__steps__names -.-> crate__ikarita_reader_js__resolve
-  crate__ikarita_reader_js__request__steps__names -.-> crate__ikarita_reader_js__run
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

@@ -3,7 +3,7 @@
 // button `Legend` is always highlighted, the limits of the map are on the
 // card of their part, and the impact view says what can break.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, secrets, snapshot, watch, open, goTo } = require('../support/page');
 const { NAME } = require('../support/repo');
 const { VERSION } = require('../support/service');

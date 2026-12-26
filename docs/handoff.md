@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:40:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:40:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -22,7 +22,9 @@ and the newest entries of the [log](/log.md).
   folder of the helpers in a Next.js app (I20, the owner accepted its form on 2026-12-26), a
   broken file never removes a description (I25), and the first `open` does not wait for the
   dates of the descriptions (I18).
-- **In work:** follow one address for Next.js (I21), on `feat/next-follow`. A manifest that
+- **Prepared after it, not published:** `0.1.0-alpha.39` on `release/0.1.0-alpha.39`: follow one address for
+  Next.js (I21).
+- **In work:** a manifest that
   ikarita cannot read never stops the map, on `fix/one-manifest-stops-the-map`.
 - **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
   (I14, I17).
@@ -47,12 +49,18 @@ and the newest entries of the [log](/log.md).
   Keep these branches.
 - **CI:** the speed tests have their own test binary and run alone
   (D495); they compare work on one machine and have no limit in seconds but
-  a guard against a hang (D800, D801). The browser setup has a
-  flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
-  is on `fix/browser-service-ports`.
+  a guard against a hang (D800, D801). The flaky start of
+  `wrangler dev` in the browser setup (see the log of 2026-12-21) is repaired on
+  `fix/service-ports-of-the-tests` (I28), in a shorter form than on
+  `fix/browser-service-ports`.
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.39`** (prepared, not published): follow one address for
+  Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D1000), with the
+  actions, the sign-in library and the gaps. Snapshot 20, map data format 10. Tables in SQL
+  text, Supabase, tRPC and the packages of the repository come later. The owner has not
+  confirmed the decisions of the lead.
 - **`0.1.0-alpha.38`** (prepared, not published): the page of `ikarita open` in a
   terminal shows before the ages of the descriptions are ready (I18, D974,
   [13b](/spec/13b-description-age.md)). `Share` waits for all of them.

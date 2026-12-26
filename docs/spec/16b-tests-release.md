@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:01:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:28:42+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -365,7 +365,10 @@ How it is built (step 17):
   2 and 4 of `14a`) one time; the projects
   `chromium`, `firefox` and `webkit` run the others. A test fails on each
   error of the script, each message of the console, each request and each
-  violation of the content policy of its page. No test retries.
+  violation of the content policy of its page. `support/test.js` gives each
+  spec with a browser its `test`: it fails on an error that any page of the
+  test does not catch, also when the test does not look for one (D1016). No
+  test retries.
 - The speed runs in each job `browser`, only in Chromium: each run of the
   first picture is a new page load, and a second test runs it with the
   CPU 4 times slower (D339). This second test compares the page with a
@@ -393,7 +396,11 @@ How it is built (step 17):
   the Worker, makes the assets with `cargo xtask view --out`, stores the
   shares of the tests with the time offset 0, removes the view of one
   version, and starts the service again two days later, so that the page
-  `stopped` and the page `service-error` come from the real service. It
+  `stopped` and the page `service-error` come from the real service. As in
+  `tests/share.rs`, wrangler takes each port itself (`--port 0
+  --inspector-port 0`); only the second start asks for a port, the one of
+  the first start. A start fails at once with its log when wrangler stops or
+  a socket is in use (`specs/service-start.spec.js`). It
   stops the service in its teardown. These specs use the network of
   `localhost` (`offline: false`), and each page reads with its own
   `CF-Connecting-IP`. One more kind of console line is allowed there: the

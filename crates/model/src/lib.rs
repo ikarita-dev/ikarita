@@ -39,7 +39,7 @@ pub use address::{
 };
 pub use boundary::{
     Facts, FolderWord, FromFiles, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact,
-    UsesTarget, WayLimits,
+    UsesTarget,
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
@@ -70,7 +70,9 @@ pub use parse::{
 pub use parse_bound::ParseBound;
 pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem, over_the_limit};
-pub use request_path::{NotFollowed, RouteStart, StepFact, Stop};
+pub use request_path::{
+    AskFact, GROUP, GapFact, GapKind, ImportUse, NotFollowed, RouteStart, StepFact, Stop, WayLimits,
+};
 pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};

@@ -3,7 +3,7 @@
 // route label breaks only after a `/`, and an association line says its
 // call, not `constant` (D444).
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, open } = require('../support/page');
 
 const MODELS = 'open=ruby-folder:app/models';

@@ -171,7 +171,8 @@ function drawLevel(svg, view, entering) {
   // The lines of the data and of the places have the same order (14a).
   const lines = svgElement('g', { class: 'lines' });
   places.lines.forEach((place, at) => {
-    if (place.removed && !all) return;
+    // A line to a box that `+N more` hides has no route (33c).
+    if (!place.path || (place.removed && !all)) return;
     lines.appendChild(lineGroup(place, data.lines[at], parts, relations));
   });
   const shown = places.boxes.filter((place) => all || !place.changeOnly);

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:34:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:30:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -98,6 +98,8 @@ snapshot; a new run makes a new one.
 **From the path of a request for Next.js** the snapshot is version 18: its `now` is map data of format 10 ([33g](/spec/33g-request-map-nextjs.md), D914, D940). A view of format 9 has no words for the new facts `runs-in`, `calls-route` and `calls-action`, so it must refuse the map.
 
 **From the addresses to check for Rails** the snapshot is version 19 (D959): the lists of `reach` have the addresses of a Rails app, and the page has the approximate ones in one closed row ([33h](/spec/33h-request-map-rails-addresses.md), D956). The form of the data did not change.
+
+**From the way of an address for Next.js** the snapshot is version 20: a use of `ways` can have the kinds `asks`, `gap`, `once`, `through` and `package` and a sixth item, and the keys `wayPieces` and `wayStarts` are new ([35c](/spec/35c-follow-one-address-nextjs.md), "The data"). They are not there when they are empty. The map data keeps format 10.
 
 **From the PHP reader** the snapshot is version 10: its `now` is map data of format 8 ([31d](/spec/31d-php-examples.md), D575).
 

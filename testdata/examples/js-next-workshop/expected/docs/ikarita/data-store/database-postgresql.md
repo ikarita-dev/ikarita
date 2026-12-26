@@ -25,7 +25,6 @@ x-ikarita-format: "1"
 
 `bike-workshop › lib ›`
 
-- [TypeScript file `lib/payments.ts`](../js-app/@root/lib/payments~2ets.md): The payment of an invoice with Stripe. Package `postgres`.
 - [TypeScript file `lib/session.ts`](../js-app/@root/lib/session~2ets.md): The session of a mechanic. Package `postgres`.
 
 ## What it does
@@ -47,7 +46,7 @@ None.
 
 ## Used by
 
-- [Next.js app `bike-workshop`](../js-app/@root.md) · exact · package `postgres`, and 8 relations of parts inside · [`package.json:10`](../../../package.json#L10)
+- [Next.js app `bike-workshop`](../js-app/@root.md) · exact · package `postgres`, and 7 relations of parts inside · [`package.json:10`](../../../package.json#L10)
 
 ## Neighbours
 

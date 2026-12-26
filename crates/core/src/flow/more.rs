@@ -1,5 +1,6 @@
 //! The helpers that the picture has room for (33c): the ones that the most
-//! parts use, then `+N more`. The view Change shows each changed one.
+//! parts use, then `+N more`. The view Change shows each changed one, and
+//! each end of a new or removed line.
 
 use std::cmp::Reverse;
 use std::collections::BTreeSet;
@@ -13,13 +14,14 @@ use crate::request::{Changed, More};
 /// The most rows under the way in, with the row `+N more`.
 const MOST: usize = 12;
 
-/// The helpers with no box, and what the last row says. A changed one always
-/// has a box: it takes the place of the last one with no change, and when all
+/// The helpers with no box, and what the last row says. A changed one, or
+/// one of the `ends` of the changed lines, always has a box: it takes the place of the last one with no change, and when all
 /// the places have a changed one, the list is longer.
 pub(super) fn hidden(
     flow: &Flow,
     boxes: &[FlowBox],
     changed: Option<&Changed>,
+    ends: &BTreeSet<StableName>,
 ) -> (BTreeSet<StableName>, More) {
     let is_helper = |item: &&FlowBox| item.column == Column::Helper && !item.removed;
     let helpers: Vec<&FlowBox> = boxes.iter().filter(is_helper).collect();
@@ -36,7 +38,9 @@ pub(super) fn hidden(
         all.path(&joined(&flow.source, &item.name)) || flow.homes.iter().any(own)
     };
     let mut order: Vec<&FlowBox> = helpers;
-    let is_kept = |item: &FlowBox| changed.is_some_and(|all| is_changed(all, item));
+    let is_kept = |item: &FlowBox| {
+        changed.is_some_and(|all| ends.contains(&item.part) || is_changed(all, item))
+    };
     order.sort_by_key(|item| (!is_kept(item), Reverse(item.users()), item.name.as_str()));
     let kept = order.iter().filter(|item| is_kept(item)).count();
     let left = order.split_off(kept.max(MOST - 1).min(order.len()));

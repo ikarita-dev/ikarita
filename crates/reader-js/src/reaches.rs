@@ -54,7 +54,7 @@ fn count(run: &Run, from: &str, file: &JsFile, to: &str) -> Option<usize> {
     let loads = file.blocks.iter().flat_map(|own| &own.loads);
     let is_open = file.partial
         || file.over
-        || loads.into_iter().any(|own| is_from(own))
+        || loads.into_iter().any(|own| is_from(&own.module))
         || file.exports.iter().any(|own| own.name == ALL)
         || file
             .exports

@@ -1,0 +1,65 @@
+# The way of each address, written by hand from the code in repo/.
+# "~" is approximate: the code does not say that it runs.
+# An action has its own lines: the address only asks it.
+
+/
+  reads repairs
+
+/bikes
+  asks GET /api/bikes
+  reads bikes
+
+/bikes/[id]
+  reads bikes
+  reads repairs
+
+/customers
+  reads customers
+
+/customers/[id]
+  reads bikes
+  reads customers
+
+/invoices/[id]
+  asks payInvoice
+  reads invoices
+
+/login
+  asks login
+
+/repairs
+  reads repairs
+
+/repairs/[id]
+  asks finishRepair
+  reads repairs
+
+/repairs/new
+  asks startRepair
+  reads bikes
+
+GET /api/bikes
+  reads bikes
+
+POST /api/payments
+  calls Stripe
+  writes invoices
+
+finishRepair
+  calls SMTP
+  reads bikes
+  reads customers
+  reads repairs
+  writes invoices
+  writes repairs
+
+login
+  reads mechanics
+  writes sessions
+
+payInvoice
+  calls Stripe
+  reads invoices
+
+startRepair
+  writes repairs

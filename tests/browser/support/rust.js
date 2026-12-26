@@ -4,6 +4,8 @@
 // - `desk`: the library with a folder for each feature, with 14 more small
 //   files, so that `+N more` hides some helpers. `clock.rs` uses each
 //   of them, and the last commit changes `note12.rs`.
+// - `hidden`: `desk`, and the last commit adds a relation to `note13.rs`,
+//   which `+N more` hides and which has no change of its own.
 // - `check`: the library with 14 more folders of templates, so that `+N more`
 //   hides some rows. The last commit changes two templates, one of them in a
 //   row that is hidden at rest, a route file and the library crate. It has a
@@ -102,15 +104,26 @@ const TWO_SHOPS = {
   ...SHOP('office', ['staff', 'pay']),
 };
 
-function rustPages(scratch, out) {
-  const desk = ScratchRepo.ofExample(scratch, 'desk', 'rust-request-library', 'desk');
+function withNotes(scratch, folder) {
+  const desk = ScratchRepo.ofExample(scratch, folder, 'rust-request-library', 'desk');
   write(desk.root, Object.fromEntries(NOTES.map((name) => [`src/${name}.rs`, `//! The words of ${name}.\n\npub const TEXT: &str = "${name}";\n`])));
   const source = (file) => path.join(desk.root, 'src', file);
   fs.appendFileSync(source('main.rs'), NOTES.map((name) => `mod ${name};\n`).join(''));
   fs.appendFileSync(source('clock.rs'), `\npub fn words() -> [&'static str; 14] {\n    [${NOTES.map((name) => `crate::${name}::TEXT`).join(', ')}]\n}\n`);
   desk.commitAll();
-  fs.appendFileSync(source('note12.rs'), 'pub const MORE: &str = "more";\n');
+  return desk;
+}
+
+function rustPages(scratch, out) {
+  const desk = withNotes(scratch, 'desk');
+  fs.appendFileSync(path.join(desk.root, 'src/note12.rs'), 'pub const MORE: &str = "more";\n');
   desk.commitAll();
+  const hidden = withNotes(scratch, 'hidden');
+  const session = path.join(hidden.root, 'src/session.rs');
+  fs.appendFileSync(session, `\npub const FIRST: [&str; 13] = [${NOTES.slice(0, 13).map((name) => `crate::${name}::TEXT`).join(', ')}];\n`);
+  hidden.commitAll();
+  fs.appendFileSync(session, 'pub const LAST: &str = crate::note13::TEXT;\n');
+  hidden.commitAll();
   const check = ScratchRepo.ofExample(scratch, 'check', 'rust-request-library', 'check');
   write(check.root, Object.fromEntries(NOTES.map((name, at) => [`templates/part${name.slice(4)}/row.html`, `<p>${at}</p>\n`])));
   write(check.root, {
@@ -134,8 +147,9 @@ function rustPages(scratch, out) {
     repo.commitAll();
     return [name, repo];
   });
-  const pages = { desk: out(scratch, 'desk.html'), check: out(scratch, 'check.html'), board: out(scratch, 'board.html'), stock: out(scratch, 'stock.html') };
+  const pages = { desk: out(scratch, 'desk.html'), hidden: out(scratch, 'hidden.html'), check: out(scratch, 'check.html'), board: out(scratch, 'board.html'), stock: out(scratch, 'stock.html') };
   desk.run(['open', '--out', pages.desk, '--since', 'HEAD~1']);
+  hidden.run(['open', '--out', pages.hidden, '--since', 'HEAD~1']);
   check.run(['open', '--out', pages.check, '--since', 'HEAD~1']);
   board.run(['open', '--out', pages.board]);
   stock.run(['open', '--out', pages.stock]);

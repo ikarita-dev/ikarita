@@ -3,7 +3,7 @@
 // word of the reader, a shape for each role, and a sign for an outside
 // service and for a job.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { inPage, afterFit } = require('../support/checks');
 const { pages, snapshot, canonical, watch, open, goTo, selectBox } = require('../support/page');
 

@@ -2,7 +2,7 @@
 // frame"; 12f, "The address and the history"): the page around the map
 // does not jump to the frame when the map starts or goes home.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open } = require('../support/page');
 const { openFramed, outerScroll } = require('../support/frame');
 

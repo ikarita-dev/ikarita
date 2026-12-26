@@ -260,7 +260,8 @@ of the App. The card of a changed file says:
 
 - **What changed:** the file, and how many files include it;
 - **Addresses to check** (D792): each route that uses the file, with its
-  address and the page that it shows (`—` is no page), by the code that
+  address and the page that it shows (`—` is no page; in an app where the
+  map knows no page, the list does not have this column), by the code that
   answers it. The way goes from the file to the templates that include it,
   to the methods that show them or use it, to the routes. The first 16
   addresses show, then `+N more`, then the approximate ones in one closed row (below). The title, the

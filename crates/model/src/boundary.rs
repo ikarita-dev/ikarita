@@ -21,7 +21,9 @@ use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
-use crate::request_path::{NotFollowed, RouteStart, StepFact};
+use crate::request_path::{
+    AskFact, GapFact, ImportUse, NotFollowed, RouteStart, StepFact, WayLimits,
+};
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
 use crate::table_use::{FunctionLines, FunctionsTo, ModelTable, OpenQuery, TableFact, TableMade};
@@ -153,6 +155,10 @@ pub struct Facts {
     /// The path of each request, for the addresses to check (33b).
     pub starts: Vec<RouteStart>,
     pub steps: Vec<StepFact>,
+    /// The code with its own way that the way of an address asks (35c).
+    pub asks: Vec<AskFact>,
+    pub gaps: Vec<GapFact>,
+    pub import_uses: Vec<ImportUse>,
     /// The ways of a request that the steps leave out (33b).
     pub not_followed: Vec<NotFollowed>,
     /// What the way of an address leaves out (35a); none when the reader does
@@ -179,15 +185,6 @@ pub struct FromFiles {
     pub missing: bool,
     /// The version of the language that the manifest asks for.
     pub version: Option<String>,
-}
-
-/// What the way of an address leaves out (35a).
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct WayLimits {
-    /// One short text for each thing, the most important first.
-    pub left_out: Vec<String>,
-    /// The libraries of the App that write queries with no text of SQL.
-    pub builders: Vec<String>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for

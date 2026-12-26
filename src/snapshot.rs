@@ -18,14 +18,16 @@ use ikarita_model::{Map, Part, Role, StableName};
 use crate::change_json::ChangeData;
 use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
-use crate::reach_json::{ReachData, WayData, not_followed_data, reach_data, ways_data};
+use crate::reach_json::{
+    ReachData, WayData, not_followed_data, reach_data, way_limits, way_starts, ways_data,
+};
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 
-/// The version of the snapshot document (14a): 19 since the approximate
-/// addresses are in one closed row and a Rails app has its addresses to
-/// check (33h, D956, D959). The map data is of format 10 (33g, D914).
-pub const SNAPSHOT: u32 = 19;
+/// The version of the snapshot document (14a): 20 since the way of an address
+/// has the code that it asks, its gaps and the nearest tables (35c). The map
+/// data is of format 10 (33g, D914).
+pub const SNAPSHOT: u32 = 20;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -179,6 +181,14 @@ struct Snapshot<'a> {
     /// libraries that write queries with no text of SQL (35a).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     way_limits: Vec<(&'a StableName, &'a [String], &'a [String])>,
+    /// `[app, sentence]`: what the file with an address does, when it is no
+    /// file of routes (35c).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    way_starts: Vec<(&'a StableName, &'a str)>,
+    /// The code that an address asks and that is no address: its number is
+    /// the one of all routes and its place here. The library that runs it.
+    #[serde(skip_serializing_if = "<[_]>::is_empty")]
+    way_pieces: &'a [Option<String>],
     #[serde(skip_serializing_if = "Vec::is_empty")]
     not_followed: Vec<(&'a str, &'a str, &'a str)>,
     /// The Apps whose routes can reach a file, and do not always do it
@@ -289,11 +299,9 @@ pub fn snapshot_json(
         now: MapData::of(now, people, &tree.in_files),
         reach: reach_data(reach),
         ways: ways_data(reach),
-        way_limits: reach
-            .way_limits
-            .iter()
-            .map(|(app, own)| (app, &*own.left_out, &*own.builders))
-            .collect(),
+        way_limits: way_limits(reach),
+        way_starts: way_starts(reach),
+        way_pieces: &reach.pieces,
         not_followed: not_followed_data(reach),
         can_reach: reach.can.iter().collect(),
         compared: &header.compared,

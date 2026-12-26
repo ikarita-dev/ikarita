@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.38 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.39 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Read the map: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.38">
-<script src="/site/site.js?v=0.1.0-alpha.38"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.39">
+<script src="/site/site.js?v=0.1.0-alpha.39"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -143,7 +143,7 @@
 </section>
 <section aria-labelledby="follow">
 <h2 id="follow"><a href="#follow">Follow one address</a></h2>
-<p>In a CakePHP or a Laravel app, and in a Rust app with Axum, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The addresses on the card of the app and of a controller do the same. The boxes that are not on the way become quiet.</p>
+<p>In a CakePHP, a Laravel or a Next.js app, and in a Rust app with Axum, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The addresses on the card of the app and of a controller do the same. The boxes that are not on the way become quiet.</p>
 <figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/follow.webp" width="1440" height="820" loading="lazy" alt="The address /repairs/{id}/close of a small CakePHP app. The picture shows its way from routes.php to RepairsController::close, to the tables that it reads and writes in MySQL, and to the page. The card at the right says the same way in steps."></figure>
 <ul class="g-list">
 <li>The number on a box is the number of the step in the card. Each step has the file and the line in the code. When you run <code>ikarita open</code> in a terminal, a click opens the file at this line.</li>
@@ -152,6 +152,9 @@
 <li><code>What the map does not follow</code> is always there: the code before the address (sign-in, permissions, middleware), events and jobs, and code that the app chooses only when it runs.</li>
 <li>Press Escape or click <code>Close</code> to go back to the complete picture. <code>Share position</code> gives a link that opens at the address.</li>
 <li>In a Rust app, ikarita reads the tables in the text of SQL (sqlx, rusqlite, tokio-postgres). When the app uses Diesel, SeaORM or a similar library, the card names the library and says that tables can be missing.</li>
+<li>In a Next.js app, click the box of the folder with the pages, for example <code>app/</code>: its card lists the addresses. Each server action and each API route that the page asks is a step of its own. With NextAuth or Better Auth, a step says <code>Perhaps</code> for what the library runs: the e-mail that it sends and its tables. ikarita names the tables of Prisma and Drizzle.</li>
+<li>A line in the picture is dashed when each step that uses it says <code>Perhaps</code>.</li>
+<li>The last line of the way, <code>It also uses packages</code>, names packages that the way does not follow and that get a key, an address or a value of the environment, for example for logs or a cache. Look in the code for what they do.</li>
 <li>Not yet for Rails, Go or another framework: there a click on an address selects its code.</li>
 </ul>
 </section>

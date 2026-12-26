@@ -16,73 +16,52 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.38`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.39`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.37`: in a Next.js app, the first picture shows which file signs people
-in, which one sends the e-mails and which one takes payments. And `ikarita open` in a terminal
-shows the page before the dates of the descriptions are ready. A broken file no longer removes
-your descriptions: see "Fixed".
+New since `0.1.0-alpha.38`: **in a Next.js app, you can follow one address.** Before, a click on
+an address only selected its code.
 
-**The folder of the helpers of a Next.js app is open when it hides a way.** Before, `lib/` was
-one closed box. In [boxyhq/saas-starter-kit](https://github.com/boxyhq/saas-starter-kit) you
-now see inside it, with no click:
+Click the box of the folder with the pages, for example `app/`. Its card lists all addresses:
+click one, or paste a URL. The boxes that are not on the way become quiet, and the card says the way in
+numbered steps, each with its file and line:
 
-- `nextAuth.ts` `signs in`. From there the lines go through `email/sendMagicLink.ts` and
-  `accountLock.ts` to `email/sendEmail.ts`, which `sends e-mails`.
-- `stripe.ts` `takes payments`, `recaptcha.ts` asks `www.google.com`, and `prisma.ts` and
-  `permissions.ts` ask the database. `+37 more` opens the complete folder.
+- the page, then each server action and each API route that the page asks, one step for each;
+- in each step, the tables that it can read and write, and the services that it can call, for
+  example Stripe or the e-mail server, with the functions between;
+- with NextAuth or Better Auth, what the library runs at a sign-in or a sign-up: the e-mail that
+  it sends and the tables that the app gives to it.
 
-The rows come from what the code does, never from the name of a file. The folder opens in a
-Next.js app when one of these is in it:
+**The card does not hide what it does not know:**
 
-- a way from the file that sets up a sign-in library to a file that calls a service. The
-  libraries are Better Auth, NextAuth (Auth.js), Clerk, AuthKit of WorkOS, Auth0 and Lucia;
-- two or more files that call a service.
+- `Perhaps` says that the code does not prove a step. In the picture, the line to a box is
+  dashed when each step that uses it says `Perhaps`. This is now the rule for CakePHP, Laravel
+  and Axum too.
+- A sentence names each gap, for example a package of your repository that the map does not
+  follow.
+- The last line of the way names the packages that get a key, an address or a value of the
+  environment, and that the way does not follow, for example `@axiomhq/js`.
 
-Only one folder opens, with at most 8 rows. It stays one box when the picture would be too
-small to read. **A sign-in that you wrote by hand, or with another library, is not found:** no
-row says `signs in`. The files that call a service still have their rows.
-
-**`ikarita open` is faster at the first time:**
-
-- **The page does not wait.** The card of a part says when the comment that describes it last
-  changed. ikarita asks git for each of these dates. Before, the page waited for all of them,
-  and again after each commit. In a generated repository with 5 000 described files, the page
-  opens after 2.0 s; it took 29.7 s.
-- **The date comes after the rest of the card.** The card shows the description at once. The
-  other dates are made while you look at the map.
-- **After a commit, only some dates are asked again:** the ones of the files that the new
-  commits changed. The others stay.
-- **`Share` waits for all dates,** because a shared map has them. Directly after the first
-  `ikarita open` of a very large repository this can take about as long as the page took
-  before: 24 s in the same repository. The page says that it waits.
-- `ikarita open --out` and `ikarita share` still wait for all dates the first time.
-
-This is for comments in the code, in each language. A description that `ikarita describe`
-wrote has its own date and never waited.
+**It works best with Prisma or Drizzle in the app itself.** With Supabase, with SQL text, or with
+the database in another package of the repository, the way has mostly gaps, and the card says
+it. The table in [Known limits](#known-limits) has each case.
 
 **Fixed:**
 
-- **A broken file no longer removes your descriptions.** When you committed, for example, a
-  `package.json` with a conflict mark of git, ikarita removed the texts that `ikarita describe`
-  had written for its parts. After the repair, the parts came back with no text. Now the texts
-  stay, and the terminal names the file to repair.
-  - **To get a lost text back,** take the description file from the commit before the loss: the
-    guide has the two commands, in
-    [Keep it current](https://ikarita.dev/guide/keep-it-current).
-  - **What still goes:** when you delete an ordinary code file, or leave it empty, its
-    description goes too, as before.
-- **Each line to a service has its word,** for example `sends e-mails`. At the edge of the
-  picture the word could be missing. This is for each framework whose path of a request is on
-  the map.
-- **A service that only a library of the repository calls has its line,** for example the
-  e-mail server behind `packages/mail`. Before, its box had no line.
-- **When you select an open folder in `Impact`,** the parts inside it have their normal look.
-  Before, they were dim, as if they had no relation with it.
+- When you follow an address, each part of its way is beside the card. Before, the end of a line
+  could be under the card, and the picture was smaller than it had to be. This is for CakePHP,
+  Laravel and Axum too.
+- In a Next.js app, a call of another library was read as a query when its name was the one
+  of a Drizzle table: `stripe.checkout.sessions.create` was a write to the table `sessions`.
+  The picture had a line from this file to the database. Both are gone.
+- In a repository with a Next.js app and an app of another framework, the card of a commit
+  that changes both could say `No address uses another table, service or page.` ikarita does
+  not compare the addresses of Next.js yet, so the card does not say it any more.
+- The list `All routes` of a Next.js, Axum or Go app said that each address has no page, also
+  for the address of a page. The map does not know the page there, so the list does not say it.
 
 What each app has now:
 
@@ -90,7 +69,7 @@ What each app has now:
 | --- | --- | --- | --- | --- | --- | --- |
 | The path of a request | yes | yes | yes, with the tables of Prisma and Drizzle | yes | yes | no: a box for each top folder |
 | Addresses to check | yes | yes | yes | yes | yes | no |
-| Follow one address | yes | not yet | not yet | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
+| Follow one address | yes | not yet | yes, with the tables of Prisma and Drizzle | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
 | Where and why the code changed | yes | yes | yes | yes | yes | yes, without the way of a request |
 | Different now | yes | not yet | not yet | yes | not yet | no |
 | Where a table is made | yes, from the migrations and SQL files | not yet | not yet | yes, from SQL files and SQL text (not from Diesel or SeaORM) | not yet | no |
@@ -103,7 +82,7 @@ the tables that a foreign key joins with it.
 **Not there yet for Rails:** the way of one address and what is different for it, and the
 place that makes a table, with its columns.
 
-**Not there yet for Next.js:** the way of one address and what is different for it, the tables of another library or
+**Not there yet for Next.js:** what is different for one address, the tables of another library or
 of SQL text, and the addresses of `rewrites`, `redirects` or a custom server.
 
 **Another framework** is, for example, Symfony, Django, FastAPI, Flask, Nuxt,
@@ -111,17 +90,19 @@ SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The m
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.37`
+### When you update from `0.1.0-alpha.38`
 
-The committed map changes one time, and only its version:
+The committed map changes one time. Most apps get only the new version in it. In a Next.js app
+also these lines can change: a false line to the database goes (see "Fixed"), and an address
+that was `approximate` for a file can be sure now.
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.37` until you commit the new map.
-- With `0.1.0-alpha.38`, `ikarita check` fails until you run
+  `0.1.0-alpha.38` until you commit the new map.
+- With `0.1.0-alpha.39`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.38`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.39`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
@@ -195,14 +176,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.38
+cargo install ikarita --locked --version 0.1.0-alpha.39
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.38
+cargo binstall ikarita@0.1.0-alpha.39
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -712,7 +693,7 @@ boxes of its top folders. These limits stay:
 - in an app with many packages that answer, the picture is high, so it opens
   small.
 
-The way of one address is only for CakePHP, Laravel and Axum. It does not have:
+The way of one address is only for CakePHP, Laravel, Next.js and Axum. It does not have:
 
 - the code before the address: the sign-in, the permissions and the middleware;
 - the events and the jobs that its code starts;
@@ -720,7 +701,23 @@ The way of one address is only for CakePHP, Laravel and Axum. It does not have:
   reaches;
 - the queries that the page itself starts.
 
-"Different now" is for the same three. It compares the tables, the services and the pages
+In a Next.js app, the way of one address is complete only for some kinds of code. When the
+map sees a gap, the card says it:
+
+| The code of the app | The way |
+| --- | --- |
+| Prisma or Drizzle in the app itself, server actions, API routes, `fetch` with a fixed address | the tables and the services, also through a relation of a query |
+| NextAuth or Better Auth | what the library runs says `Perhaps`: the e-mail, the check of a person, and its own tables when the app names them |
+| SQL text, Supabase | the card says that it cannot name the table |
+| a database or a service in another package of the repository | the card names the package and does not follow it |
+| an address that the code makes from a variable | the card says it |
+| a service that the map does not follow, through a package that gets a key, an address or a value of the environment | the last line of the way names the package |
+| tRPC, a job, a layout, the middleware, or an address outside that the code makes itself | only the list "What the map does not follow" says it |
+
+So for an app such as `nextjs/saas-starter` the way is almost complete, and for an app that
+uses Supabase or has its database in a package it has mostly gaps.
+
+"Different now" is for CakePHP, Laravel and Axum. It compares the tables, the services and the pages
 that an address uses, so it does not see a new condition or a new text. An address that
 the map finds no more can still be there: the card says `The map no longer finds`.
 
@@ -753,7 +750,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.38+source`). The first release
+with `+source` (for example `0.1.0-alpha.39+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

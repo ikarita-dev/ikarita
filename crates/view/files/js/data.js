@@ -2,7 +2,7 @@
 // snapshot in its block, and the page of an error when it cannot be read.
 
 // The versions of the documents that this view knows (14a).
-const SNAPSHOT_VERSION = 19;
+const SNAPSHOT_VERSION = 20;
 const MAP_FORMAT = 10;
 
 // The view knows `snapshot` and `now.format` (14a, "The encoding"; 14e,
@@ -16,19 +16,6 @@ function knownSnapshot(data) {
 let savedData = null;
 function dataText() {
   return savedData || byId('{{NAME}}-data').textContent;
-}
-
-// Puts the new description of a part (29c) in the data and in the snapshot
-// that `Share` sends, and in the counts of its pictures.
-function keepDescription(data, part, description) {
-  const sent = JSON.parse(dataText());
-  const first = !part.description && isCode(part) && !hasFacts(part);
-  for (const { now, levels } of [data, sent]) {
-    now.parts.find((item) => item.name === part.name).description = description;
-    for (const { data: level } of levels.flatMap(picturesOf)) if (first && level.parts.includes(part.name)) level.facts.noDescription -= 1;
-  }
-  part.description = description;
-  savedData = JSON.stringify(sent);
 }
 
 // Null when the block cannot be parsed or has a version that this view

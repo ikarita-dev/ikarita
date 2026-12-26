@@ -5,10 +5,23 @@ use std::collections::{BTreeSet, HashMap};
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
 
+use crate::inner::{Inner, Start};
+use crate::loads::Load;
 use crate::parse::{JsFile, TYPE_KINDS, fixed_text, line_of, source_of, text};
 
 /// The name of a whole module: `import * as db`, `export * from "./x"`.
 pub(crate) const ALL: &str = "*";
+
+/// What a statement declares.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) enum Shape {
+    /// A function, or a class with one method.
+    Function,
+    /// A class with two methods or more: who uses one runs not each one.
+    Class,
+    #[default]
+    Value,
+}
 
 /// One statement at the top of a file that is no import.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -20,7 +33,21 @@ pub(crate) struct Block {
     /// name of a whole module.
     pub uses: Vec<String>,
     /// The modules that it loads by a call, `import("./x")`.
-    pub loads: Vec<String>,
+    pub loads: Vec<Load>,
+    pub shape: Shape,
+    /// The functions that its objects hold.
+    pub inner: Vec<Inner>,
+    /// `users.find` for each name of the file with a member, `users` for one
+    /// with none.
+    pub members: Vec<String>,
+    /// It gives an address to a library: `new OpenAI({ baseURL })`.
+    pub gives_base: bool,
+    /// The names of the libraries that get only fixed addresses.
+    pub fixed_bases: Vec<String>,
+    /// The names that it sets up as a client of something outside.
+    pub clients: Vec<String>,
+    /// The calls that can start a sign-in.
+    pub starts: Vec<Start>,
     pub first: u32,
     pub last: u32,
 }
@@ -46,7 +73,10 @@ pub(crate) fn blocks(top: &[Node<'_>], source: &str, file: &mut JsFile) {
                     && !inner.any(|own| own.kind() == "import_clause")
                 {
                     file.blocks.push(Block {
-                        loads: vec![module],
+                        loads: vec![Load {
+                            module,
+                            names: Vec::new(),
+                        }],
                         first: line_of(*node),
                         last: line_of(*node),
                         ..Block::default()
@@ -62,6 +92,7 @@ pub(crate) fn blocks(top: &[Node<'_>], source: &str, file: &mut JsFile) {
             _ if is_type(*node) => {}
             _ => file.blocks.push(Block {
                 names: names(*node, source),
+                shape: crate::inner::shape(*node),
                 first: line_of(*node),
                 last: u32::try_from(node.end_position().row).map_or(u32::MAX, |row| row + 1),
                 ..Block::default()
@@ -86,43 +117,87 @@ pub(crate) fn blocks(top: &[Node<'_>], source: &str, file: &mut JsFile) {
             continue;
         };
         let mut uses = BTreeSet::new();
+        let mut members = BTreeSet::new();
         let mut loads = BTreeSet::new();
-        walk(*node, &mut |node| match node.kind() {
-            "identifier" | "shorthand_property_identifier" => {
-                let name = text(node, source);
-                if !known.contains(name) {
-                    return;
-                }
-                let member = whole.contains(name).then(|| member(node, source)).flatten();
-                uses.insert(member.map_or_else(|| name.to_owned(), |own| format!("{name}.{own}")));
+        let mut gives_base = false;
+        let mut clients = BTreeSet::new();
+        let mut bases: std::collections::BTreeMap<String, bool> = std::collections::BTreeMap::new();
+        walk(*node, &mut |node| {
+            uses.extend(used(node, source, &known, &whole));
+            members.extend(with_member(node, source, &known));
+            loads.extend(crate::loads::load(node, source));
+            clients.extend(crate::clients::client(node, source).map(str::to_owned));
+            if let Some((name, is_fixed)) = crate::inner::base(node, source) {
+                *bases.entry(name.to_owned()).or_insert(true) &= is_fixed;
             }
-            "call_expression" => {
-                let function = node.child_by_field_name("function");
-                let is_load = function
-                    .is_some_and(|own| own.kind() == "import" || text(own, source) == "require");
-                let first = node
-                    .child_by_field_name("arguments")
-                    .filter(|_| is_load)
-                    .and_then(|own| own.named_child(0));
-                loads.extend(first.and_then(|own| fixed_text(own, source)));
-            }
-            _ => {}
+            gives_base |= node.kind() == "property_identifier" && text(node, source) == "baseURL";
         });
         // Two statements can be on one line.
         let block = &mut file.blocks[own];
         uses.extend(block.uses.drain(..));
         loads.extend(block.loads.drain(..));
+        block.clients.extend(clients);
+        block.gives_base |= gives_base;
+        let fixed = bases.into_iter().filter(|(_, is_fixed)| *is_fixed);
+        block.fixed_bases.extend(fixed.map(|(name, _)| name));
         let names = &block.names;
         block.uses = uses
             .into_iter()
             .filter(|own| !names.contains(own))
             .collect();
         block.loads = loads.into_iter().collect();
+        block.members.extend(members);
+        block.starts.extend(crate::inner::starts(*node, source));
+        let lines = block.first..=block.last;
+        let is_set_up = file.signs_in.iter().any(|own| lines.contains(&own.line));
+        if is_set_up || block.shape == Shape::Value {
+            let inside = |node: Node<'_>| {
+                let mut uses = BTreeSet::new();
+                let mut loads = BTreeSet::new();
+                walk(node, &mut |node| {
+                    uses.extend(used(node, source, &known, &whole));
+                    loads.extend(crate::loads::load(node, source));
+                });
+                (uses.into_iter().collect(), loads.into_iter().collect())
+            };
+            let inner = crate::inner::inner(*node, source, is_set_up, &inside);
+            block.inner.extend(inner);
+        }
     }
 }
 
+/// The name of the file that a node uses.
+fn used(
+    node: Node<'_>,
+    source: &str,
+    known: &BTreeSet<String>,
+    whole: &BTreeSet<String>,
+) -> Option<String> {
+    if !matches!(node.kind(), "identifier" | "shorthand_property_identifier") {
+        return None;
+    }
+    let name = text(node, source);
+    if !known.contains(name) {
+        return None;
+    }
+    let member = whole.contains(name).then(|| member(node, source)).flatten();
+    Some(member.map_or_else(|| name.to_owned(), |own| format!("{name}.{own}")))
+}
+
+/// `users.find`, for a name of the file; only `users` when the code gives
+/// it away.
+fn with_member(node: Node<'_>, source: &str, known: &BTreeSet<String>) -> Option<String> {
+    let is_name = matches!(node.kind(), "identifier" | "shorthand_property_identifier");
+    let name = is_name.then(|| text(node, source))?;
+    if !known.contains(name) {
+        return None;
+    }
+    let own = member(node, source).map(|own| format!("{name}.{own}"));
+    Some(own.unwrap_or_else(|| name.to_owned()))
+}
+
 /// `x` of `db.x` and of `<db.x />`.
-fn member<'s>(node: Node<'_>, source: &'s str) -> Option<&'s str> {
+pub(crate) fn member<'s>(node: Node<'_>, source: &'s str) -> Option<&'s str> {
     let up = node.parent()?;
     let is_object = up.child_by_field_name("object") == Some(node);
     let own = up.child_by_field_name("property").filter(|_| is_object)?;

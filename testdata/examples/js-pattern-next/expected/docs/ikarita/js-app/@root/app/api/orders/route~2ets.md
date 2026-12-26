@@ -32,7 +32,7 @@ None.
 
 ## Addresses to check
 
-- `/api/orders`, approximate: `/`
+- `/`, `/api/orders`
 
 ## Neighbours
 

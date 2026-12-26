@@ -120,12 +120,37 @@ fn asked(
     }
 }
 
-/// Adds one relation for each file, route and path, and gives each call.
+/// The starts of the name of a module of the App.
+const OWN: [&str; 4] = [".", "@/", "~/", "#"];
+
+/// The method of a call: from its name, else from its options.
+fn method(file: &JsFile, call: &crate::address::RouteCall) -> Option<String> {
+    let last = call.name.rsplit('.').next().unwrap_or_default();
+    let own = match last {
+        "get" | "useSWR" | "useSWRImmutable" => "GET",
+        "post" => "POST",
+        "put" => "PUT",
+        "patch" => "PATCH",
+        "del" | "delete" => "DELETE",
+        _ => {
+            let mut same = file.path_calls.iter().filter(|own| own.line == call.line);
+            let own = same
+                .next()
+                .filter(|_| call.request && same.next().is_none());
+            return own?.method.clone();
+        }
+    };
+    Some(own.to_owned())
+}
+
+/// Adds one relation for each file, route and path, and gives each call; then the
+/// calls whose address the map does not find.
 pub(super) fn add(
     files: &BTreeMap<&str, &JsFile>,
     facts: &mut Facts,
-) -> Result<Vec<Asked>, ReaderError> {
+) -> Result<(Vec<Asked>, Vec<Place>), ReaderError> {
     let mut calls = Vec::new();
+    let mut missed = Vec::new();
     let own: BTreeSet<StableName> = files
         .keys()
         .map(|path| part(&JS_FILE, path))
@@ -147,6 +172,23 @@ pub(super) fn add(
         let from = part(&JS_FILE, path)?;
         for call in &file.route_calls {
             let Some((asks, has_base)) = asked(call, &passes) else {
+                // Another function of the App gets an address of the App.
+                let own = file.taken.iter().find(|own| own.local == call.name);
+                let is_own =
+                    own.is_some_and(|own| OWN.iter().any(|start| own.module.starts_with(start)));
+                let method = file.path_calls.iter().find(|own| own.line == call.line);
+                if let Some((to, _)) = answer(&routes, &call.path).filter(|_| is_own)
+                    && *to != from
+                {
+                    calls.push(Asked {
+                        from: (*path).to_owned(),
+                        line: call.line,
+                        to: to.key().to_owned(),
+                        exact: false,
+                        method: method.and_then(|own| own.method.clone()),
+                        is_guess: true,
+                    });
+                }
                 continue;
             };
             let based = || {
@@ -157,6 +199,10 @@ pub(super) fn add(
             let plain = answer(&routes, &asks);
             let plain = plain.map(|(to, exact)| (to, exact && !asks.contains(HOLE), asks.clone()));
             let Some((to, exact, whole)) = plain.or_else(based) else {
+                // An address of the App that the map does not find.
+                if call.request && asks.starts_with('/') {
+                    missed.push(Place::line(path, call.line));
+                }
                 continue;
             };
             let start = call.path.split(HOLE).next().unwrap_or_default();
@@ -169,7 +215,8 @@ pub(super) fn add(
                 line: call.line,
                 to: to.key().to_owned(),
                 exact,
-                name: call.name.clone(),
+                method: method(file, call),
+                is_guess: false,
             });
             let place = Place::line(path, call.line);
             let own = found
@@ -180,6 +227,23 @@ pub(super) fn add(
                 own.1 = place;
             }
         }
+        // A line whose address the reader knows is no gap.
+        let is_known = |(line, name): &&(u32, String)| {
+            let constants: Vec<_> = file
+                .blocks
+                .iter()
+                .filter(|own| own.names.contains(name))
+                .collect();
+            file.path_calls.iter().any(|own| own.line == *line)
+                || file.addresses.iter().any(|own| {
+                    let holds = |block: &crate::blocks::Block| {
+                        (block.first..=block.last).contains(&own.line)
+                    };
+                    own.line == *line || constants.iter().any(|own| holds(own))
+                })
+        };
+        let blind = file.blind.iter().filter(|own| !is_known(own));
+        missed.extend(blind.map(|(line, _)| Place::line(path, *line)));
     }
     let uses = found
         .into_iter()
@@ -199,7 +263,7 @@ pub(super) fn add(
     facts
         .path_calls
         .retain(|call| !starts.contains(&(call.from.clone(), call.path.clone())));
-    Ok(calls)
+    Ok((calls, missed))
 }
 
 #[cfg(test)]

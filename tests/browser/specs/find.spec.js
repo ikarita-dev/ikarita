@@ -2,7 +2,7 @@
 // answer, in the first picture or in the card after one click. A fact that
 // needs more clicks fails.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open } = require('../support/page');
 
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);

@@ -44,6 +44,24 @@ pub(crate) struct SetUp {
     pub function: Option<String>,
 }
 
+/// The words of a call that can start a sign-in, a sign-up or the message of
+/// one. A call that only asks who is there has none.
+const STARTS: [&str; 9] = [
+    "signIn",
+    "signUp",
+    "requestPasswordReset",
+    "forgetPassword",
+    "forgotPassword",
+    "sendVerificationEmail",
+    "sendVerificationOTP",
+    "sendVerificationOtp",
+    "sendMagicLink",
+];
+
+pub(crate) fn can_start(name: &str) -> bool {
+    STARTS.iter().any(|own| name.starts_with(own))
+}
+
 fn has(list: &[(&str, &[&str])], module: &str, name: &str) -> bool {
     let mut own = list.iter().filter(|(own, _)| *own == module);
     own.any(|(_, names)| names.contains(&name))
@@ -122,8 +140,11 @@ pub(crate) fn set_ups(top: &[Node<'_>], source: &str, file: &JsFile) -> Vec<SetU
     found
 }
 
-/// The files of the map that set up a sign-in library.
-pub(crate) fn files(repo: &Repo<'_>, run: &Run, kept: &BTreeSet<String>) -> Vec<Place> {
+/// The lines of the set-ups of each file: first the ones of the library, then
+/// the ones of a function of a package that sets it up.
+pub(crate) type SetUps<'r> = BTreeMap<&'r str, Vec<u32>>;
+
+pub(crate) fn all<'r>(repo: &Repo<'_>, run: &'r Run, kept: &'r BTreeSet<String>) -> SetUps<'r> {
     let files: BTreeMap<&str, &JsFile> = kept
         .iter()
         .filter_map(|path| match run.reads.get(path) {
@@ -135,14 +156,16 @@ pub(crate) fn files(repo: &Repo<'_>, run: &Run, kept: &BTreeSet<String>) -> Vec<
         Owner::App(at) => Some(at),
         _ => None,
     };
-    let mut found: BTreeMap<&str, u32> = BTreeMap::new();
+    let mut found = SetUps::new();
     // The functions of each package that set up the sign-in.
     let mut given: HashMap<(usize, &str), &str> = HashMap::new();
     for (path, file) in &files {
-        let Some(first) = file.signs_in.iter().map(|own| own.line).min() else {
+        let mut lines: Vec<u32> = file.signs_in.iter().map(|own| own.line).collect();
+        if lines.is_empty() {
             continue;
-        };
-        found.insert(path, first);
+        }
+        lines.sort_unstable();
+        found.insert(path, lines);
         for name in file
             .signs_in
             .iter()
@@ -154,7 +177,7 @@ pub(crate) fn files(repo: &Repo<'_>, run: &Run, kept: &BTreeSet<String>) -> Vec<
         }
     }
     if given.is_empty() {
-        return places(found);
+        return found;
     }
     for (path, file) in &files {
         for taken in &file.taken {
@@ -168,20 +191,30 @@ pub(crate) fn files(repo: &Repo<'_>, run: &Run, kept: &BTreeSet<String>) -> Vec<
             let Some(app) = app.filter(|app| owner(path) != Some(*app)) else {
                 continue;
             };
-            let uses = |own: &&crate::blocks::Block| own.uses.contains(&taken.local);
-            let used = file.blocks.iter().find(uses);
-            if let Some(used) = used.filter(|_| given.contains_key(&(app, taken.name.as_str()))) {
-                found.entry(path).or_insert(used.first);
+            if !given.contains_key(&(app, taken.name.as_str())) {
+                continue;
+            }
+            let used = file.blocks.iter();
+            let used = used.filter(|own| own.uses.contains(&taken.local));
+            let used: Vec<u32> = used.map(|own| own.first).collect();
+            if !used.is_empty() {
+                found.entry(path).or_default().extend(used);
             }
         }
     }
-    places(found)
+    found
 }
 
-fn places(found: BTreeMap<&str, u32>) -> Vec<Place> {
-    let found = found.into_iter();
-    found.map(|(path, line)| Place::line(path, line)).collect()
+/// The files of the map that set up a sign-in library.
+pub(crate) fn files(set_ups: &SetUps<'_>) -> Vec<Place> {
+    let first = set_ups.iter();
+    first
+        .filter_map(|(path, lines)| Some(Place::line(path, *lines.first()?)))
+        .collect()
 }
+
+pub(crate) mod adapter;
+pub(crate) mod fit;
 
 #[cfg(test)]
 mod tests;
