@@ -212,6 +212,22 @@ impl Git {
         }
     }
 
+    /// The way from a folder to the root of its working folder: `../` for
+    /// each step, nothing at the root (`git rev-parse --show-cdup`).
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn up_to_root(&self, folder: &Path) -> Result<String, GitError> {
+        const COMMAND: &str = "git rev-parse";
+        let finished = succeeded(
+            self.call(folder, &["rev-parse", "--show-cdup"], COMMAND)?,
+            COMMAND,
+        )?;
+        let text = String::from_utf8_lossy(&finished.stdout);
+        Ok(text.trim_end().to_owned())
+    }
+
     /// The paths of the working folder (03a): the tracked files and the
     /// files that git does not track and does not ignore
     /// (`git ls-files -z --cached --others --exclude-standard`), from the

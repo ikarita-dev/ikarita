@@ -31,9 +31,16 @@ fn is_name(c: char) -> bool {
 }
 
 pub(super) fn words(text: &str) -> Vec<Word> {
+    placed(text).0
+}
+
+/// The words and, for each one, the byte where it starts.
+pub(super) fn placed(text: &str) -> (Vec<Word>, Vec<usize>) {
     let mut words: Vec<Word> = Vec::new();
+    let mut starts: Vec<usize> = Vec::new();
     let mut rest = text;
     while let Some(first) = rest.chars().next() {
+        let start = text.len() - rest.len();
         let after = &rest[first.len_utf8()..];
         rest = match first {
             c if c.is_whitespace() => after,
@@ -46,7 +53,7 @@ pub(super) fn words(text: &str) -> Vec<Word> {
             '"' | '`' | '[' => {
                 let close = if first == '[' { ']' } else { first };
                 let Some((name, after)) = after.split_once(close) else {
-                    return words;
+                    return (words, starts);
                 };
                 push(&mut words, name, true);
                 after
@@ -70,8 +77,13 @@ pub(super) fn words(text: &str) -> Vec<Word> {
                 after
             }
         };
+        // `shop.books` is one word.
+        starts.truncate(words.len());
+        if starts.len() < words.len() {
+            starts.push(start);
+        }
     }
-    words
+    (words, starts)
 }
 
 /// The text after the next `close`.

@@ -40,6 +40,8 @@ Indirect: 23 more parts, through the parts above.
 
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/entries.rs:12`](../../../../crates/core/src/entries.rs#L12)
 
+Indirect: 2 more parts, through the parts above.
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

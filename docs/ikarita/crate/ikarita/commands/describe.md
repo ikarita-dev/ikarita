@@ -33,7 +33,7 @@ None.
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/describe.rs:20`](../../../../../src/commands/describe.rs#L20)
 - [module `ikarita::shown`](../shown.md) · approximate · `use` line · [`src/commands/describe.rs:21`](../../../../../src/commands/describe.rs#L21)
 
-Indirect: 30 more parts, through the parts above.
+Indirect: 31 more parts, through the parts above.
 
 ## Used by
 

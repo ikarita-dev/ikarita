@@ -7,7 +7,8 @@ use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::{
     Budget, EntryPoint, FunctionLines, Interface, NotFollowed, NotLookedFor, OpenQuery, PartFact,
-    Place, ReadFact, RouteStart, ServedFact, StableName, StepFact, Stop, TableFact, WayLimits,
+    Place, ReadFact, RouteStart, ServedFact, StableName, StepFact, Stop, TableFact, TableMade,
+    WayLimits,
 };
 
 mod follow;
@@ -15,6 +16,7 @@ mod functions;
 mod not_followed;
 mod outline;
 mod reach;
+mod schema;
 mod templates;
 mod way_limits;
 mod words;
@@ -28,10 +30,9 @@ use crate::parts::CrateCode;
 use crate::patterns::Owners;
 use crate::uses::lookup;
 use follow::{Answer, AxumRoute, Follower, Index, Libraries, Routers};
-use ikarita_model::sql::{self, Schema};
 use not_followed::not_followed;
-use outline::Step;
 use reach::reach;
+use schema::{schema, tables_made};
 use templates::Templates;
 use way_limits::way_limits;
 
@@ -59,6 +60,7 @@ pub(crate) struct RequestFacts {
     pub steps: Vec<StepFact>,
     pub tables: Vec<TableFact>,
     pub open_queries: Vec<OpenQuery>,
+    pub tables_made: Vec<TableMade>,
     pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
     pub not_followed: Vec<NotFollowed>,
@@ -154,6 +156,7 @@ pub(crate) fn request_facts(
         facts.way_limits = Some(way_limits(crates));
     }
     let reached = reach(&follower, front, &mut facts);
+    facts.tables_made = tables_made(&facts.tables, schema);
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();
     let mut templates = Templates::new(files, served, reads);
     let mut shown = BTreeSet::new();
@@ -249,36 +252,6 @@ fn give(
             to: route.answer.map(|answer| stop(index, answer.function)),
         });
     }
-}
-
-/// The tables that the repository makes: first the `.sql` files in the
-/// order of their paths, then the texts of the code.
-fn schema(files: &Files<'_>, outlines: &HashMap<String, Outline>) -> Schema {
-    let mut schema = Schema::default();
-    let sql = files.set.iter().filter(|path| sql::is_schema_file(path));
-    for path in sql {
-        if let Some(text) = (files.read)(path).filter(|text| sql::makes_tables(text)) {
-            schema.read(sql::without_down(&text));
-        }
-    }
-    let mut paths: Vec<&String> = outlines.keys().collect();
-    paths.sort();
-    for outline in paths.into_iter().filter_map(|path| outlines.get(path)) {
-        let constants = outline.constants.iter().map(|own| &own.text);
-        let steps = outline.functions.iter().flat_map(|own| &own.steps);
-        let steps = steps.filter_map(|step| match step {
-            Step::Text(text, _) => Some(text),
-            _ => None,
-        });
-        for part in constants.chain(steps).flatten() {
-            if let outline::TextPart::Fixed(text) = part
-                && sql::makes_tables(text)
-            {
-                schema.read(text);
-            }
-        }
-    }
-    schema
 }
 
 fn entry(text: &str, place: Place) -> NotLookedFor {

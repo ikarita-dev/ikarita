@@ -131,7 +131,7 @@ function startMap(data) {
     open: openLevel,
     show: showPart,
     close: () => select(null),
-    follow: (number, keyboard) => go({ view: 'structure', open: appOf(number), sel: null }, { follow: number, keyboard }),
+    follow: (number, keyboard) => go({ ...(inChange() && state.commit ? state : { view: 'structure' }), open: appOf(number), sel: null }, { follow: number, keyboard }),
   };
   // The new description of a part after a Save (29c), also on its box.
   function describe(name, description) {
@@ -171,7 +171,7 @@ function startMap(data) {
     // A part that does not show is not selected (12f), but a helper is (33c).
     const hidden = level.places.flow && drawn.get(state.sel)?.parent === state.open;
     if (state.sel !== null && !hidden && boxesOf(svg, state.sel).length === 0) state.sel = null;
-    const isOne = Boolean(inChange() && why?.paint());
+    const isOne = inChange() && (state.follow !== null || why?.paint());
     if (inChange() && !isOne) {
       const marks = changeMarks(change, level, parts, levels);
       for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
@@ -211,7 +211,7 @@ function startMap(data) {
   // of the history), redraw (the same position again), first (the start), follow (the number of an address:
   // each other change leaves it, 35a), keyboard }.
   function go(next, how = {}) {
-    const follow = how.follow ?? null;
+    const follow = how.follow ?? (how.redraw ? state.follow : null);
     const commit = next.commit ?? null;
     let other = how.redraw || follow !== state.follow || commit !== state.commit;
     const level = next.open !== state.open || how.first;
@@ -226,7 +226,7 @@ function startMap(data) {
     if (level || view || other) drawMap(level && !how.first);
     showTabs(state.view);
     // The list of the changes is in the place of the card.
-    const reasons = Boolean(inChange() && why?.ready());
+    const reasons = follow === null && inChange() && why?.ready();
     camera.setBeside(reasons);
     if (follow === null) {
       list.hold(reasons);
@@ -263,6 +263,7 @@ function startMap(data) {
     list.hold(true);
     camera.setWay({ nodes, list: list.held(), height: card.height });
     card.showWay(way, title, world, keyboard);
+    why?.follow(state.follow, way);
     byId('live').textContent = `Follows ${title}: ${plural(way.steps.length, 'step')}`;
   }
 

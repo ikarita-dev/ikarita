@@ -6,6 +6,7 @@
 use std::ffi::OsString;
 
 use super::browser::open_address;
+use super::differs::{Made, answer, tables_json};
 use super::reasons::reasons;
 use crate::commands::Run;
 use crate::commands::now::Now;
@@ -63,6 +64,7 @@ pub fn serve_page(
     }
     let address = format!("http://127.0.0.1:{port}/");
     let opened = open_address(&address, run.env);
+    let made_differs = Made::default();
     let site = Site {
         port,
         key,
@@ -76,11 +78,17 @@ pub fn serve_page(
         map: now.map().clone(),
         remake: Box::new(again),
         reasons: Box::new(|| reasons(now)),
+        tables: tables_json(&now.map.tables_made),
+        differs: Box::new(|commit| answer(now, &repository.root, &made_differs, made, commit)),
     };
     let repository_name = crate::shown::shown(&now.repository);
-    serve(&listener, &site, || {
-        run.output
-            .result(&served_lines(&repository_name, &address, opened));
+    std::thread::scope(|scope| {
+        // The page does not wait for the code of the functions (36b).
+        scope.spawn(|| made_differs.read_now(now, &repository.root));
+        serve(&listener, &site, || {
+            run.output
+                .result(&served_lines(&repository_name, &address, opened));
+        })
     })
 }
 

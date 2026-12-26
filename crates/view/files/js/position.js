@@ -52,10 +52,13 @@ function resolvePosition(found, map) {
   else if (found.view) notices.push(`The position names a view that does not exist: ${found.view.shown}.`);
   let open = map.homeOpen;
   let sel = null;
-  // An address (35a) has its own picture: no other key but the App counts.
+  // Only the local server has the commits (36a).
+  const commit = map.hasCommits && view === 'change' && found.commit ? found.commit.value : null;
+  // An address (35a) has its own picture: only the App and the selected
+  // change (36b) count.
   if (found.follow) {
     const follow = found.follow.value === null ? null : map.routeOf(found.follow.value, found.open?.value);
-    if (follow) return { position: { ...home, ...follow }, notices };
+    if (follow) return { position: { ...home, ...(commit && { view, commit }), ...follow }, notices };
     notices.push(`This map cannot follow the address ${found.follow.shown}. The page shows home.`);
     return { position: home, notices };
   }
@@ -85,8 +88,6 @@ function resolvePosition(found, map) {
     if (map.onLevel(open, chosen, view)) sel = chosen;
     else notices.push(`The position names a part that is not in this picture: ${chosen}.`);
   }
-  // Only the local server has the commits (36a).
-  const commit = map.hasCommits && view === 'change' && found.commit ? found.commit.value : null;
   return { position: { view, open, sel, commit }, notices };
 }
 

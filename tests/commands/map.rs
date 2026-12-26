@@ -48,6 +48,9 @@ fn descriptions(data: &Value) -> (usize, usize) {
     (none, code.len())
 }
 
+/// The last lines while the first map waits for a commit (10b, line 4).
+const COMMIT: &str = "To commit the map, you can run:\n  git add docs/ikarita .github/workflows/ikarita.yml\n  git commit -m \"Add the ikarita map\"\n";
+
 fn first_map_text(name: &str, dry_run: bool) -> String {
     let map = expected_map(name);
     let mut text = String::new();
@@ -73,7 +76,7 @@ fn first_map_text(name: &str, dry_run: bool) -> String {
         }
         text.push('\n');
     } else {
-        text.push_str("Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.\n");
+        text.push_str(COMMIT);
     }
     text
 }
@@ -122,7 +125,7 @@ fn each_example_in_text_and_json(name: &str) {
     assert_eq!(
         ran.stdout,
         format!(
-            "The map in docs/ikarita/ is current: {} files, nothing to write.\n{count}",
+            "The map in docs/ikarita/ is current: {} files, nothing to write.\n{count}{COMMIT}",
             expected_map(name).len()
         )
     );

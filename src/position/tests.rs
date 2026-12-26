@@ -105,10 +105,23 @@ fn an_address_that_the_page_follows() {
             .message
             .ends_with("GET /books/{id} is not an address that this map can follow.")
     );
-    for other in ["sel=a", "view=change"] {
+    for other in ["sel=a", "view=impact"] {
         let message = reason(&format!("follow=a&{other}"));
-        assert!(message.ends_with("'follow' cannot be together with 'sel' or 'view'."));
+        assert!(message.ends_with(
+            "'follow' cannot be together with 'sel', or with a view that is not 'change'."
+        ));
     }
+}
+
+#[test]
+fn an_address_in_one_change_has_the_view_and_the_commit() {
+    let text = "view=change&commit=0123456789&follow=GET%20/books/%7Bid%7D";
+    let position = Position::parse(text).expect("a position");
+    assert_eq!(position.canonical(None), text);
+    // A map that leaves the computer has no commit: its position is valid.
+    let left = position.leaving().canonical(None);
+    assert_eq!(left, "view=change&follow=GET%20/books/%7Bid%7D");
+    assert!(Position::parse(&left).is_ok());
 }
 
 #[test]

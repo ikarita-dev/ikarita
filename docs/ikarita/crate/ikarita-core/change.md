@@ -38,7 +38,7 @@ Indirect: 24 more parts, through the parts above.
 
 - [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/changed.rs:8`](../../../../crates/core/src/request/changed.rs#L8)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Neighbours
 

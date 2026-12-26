@@ -37,7 +37,7 @@ None.
 - [module `ikarita-core::folder_parts`](folder_parts.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:18`](../../../../crates/core/src/build.rs#L18)
 - [module `ikarita-core::hosted`](hosted.md) · approximate · `use` line · [`crates/core/src/build.rs:19`](../../../../crates/core/src/build.rs#L19)
 - [module `ikarita-core::join`](join.md) · approximate · `use` line · [`crates/core/src/build.rs:20`](../../../../crates/core/src/build.rs#L20)
-- [module `ikarita-core::local`](local.md) · approximate · path in the code · [`crates/core/src/build.rs:75`](../../../../crates/core/src/build.rs#L75)
+- [module `ikarita-core::local`](local.md) · approximate · path in the code · [`crates/core/src/build.rs:78`](../../../../crates/core/src/build.rs#L78)
 - [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/build.rs:21`](../../../../crates/core/src/build.rs#L21)
 - [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · `use` line · [`crates/core/src/build.rs:22`](../../../../crates/core/src/build.rs#L22)
 - [module `ikarita-core::not_read`](not_read.md) · approximate · `use` line · [`crates/core/src/build.rs:23`](../../../../crates/core/src/build.rs#L23)
@@ -56,12 +56,13 @@ Indirect: 5 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
+- [module `ikarita-core::differs`](differs.md) · approximate · `use` line · [`crates/core/src/differs.rs:10`](../../../../crates/core/src/differs.rs#L10)
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:7`](../../../../crates/core/src/entries.rs#L7)
 - [module `ikarita-core::flow`](flow.md) · approximate · 1 relation of a part inside · [`crates/core/src/flow/level.rs:12`](../../../../crates/core/src/flow/level.rs#L12)
 - [module `ikarita-core::levels`](levels.md) · approximate · 1 relation of a part inside · [`crates/core/src/levels/home.rs:7`](../../../../crates/core/src/levels/home.rs#L7)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/rows.rs:14`](../../../../crates/core/src/tree/rows.rs#L14)
 
-Indirect: 19 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Neighbours
 

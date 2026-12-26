@@ -26,7 +26,10 @@ None.
 
 ## Used by
 
+- [module `ikarita-core::differs`](differs.md) · approximate · `use` line · [`crates/core/src/differs.rs:11`](../../../../crates/core/src/differs.rs#L11)
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:8`](../../../../crates/core/src/entries.rs#L8)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -34,8 +37,10 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__code_Utext["module code_text"]:::this
+  crate__ikarita_core__differs["module differs"]
   crate__ikarita_core__entries["module entries"]
   crate__ikarita_core__code_Utext -.-> crate__ikarita_model
+  crate__ikarita_core__differs -.-> crate__ikarita_core__code_Utext
   crate__ikarita_core__entries -.-> crate__ikarita_core__code_Utext
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

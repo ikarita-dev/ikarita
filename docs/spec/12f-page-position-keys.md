@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:35:59+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -37,7 +37,7 @@ key      = "view" / "open" / "sel" / "commit" / "follow"
 | `open` | the stable name of the open part; the empty value means level 1 with no automatic open | the open part of home: `homeOpen` ([The core: levels](/spec/07b-core-levels.md)) |
 | `sel` | the stable name of the selected part | no part is selected |
 | `commit` | the start of the hash of a commit, or `now`, only with `view=change` and only in the page of the local server ([36a](/spec/36a-where-and-why.md), D934) | the list of the changes |
-| `follow` | the label of an address that the page follows ([35a](/spec/35a-follow-one-address.md), D852) | no address |
+| `follow` | the label of an address that the page follows ([35a](/spec/35a-follow-one-address.md), D852); with `view=change` and `commit`, inside this change ([36b](/spec/36b-address-before-after.md), D964) | no address |
 
 - The encoding of a value: its UTF-8 bytes; each byte that is not
   `A`–`Z`, `a`–`z`, `0`–`9`, `-`, `.`, `_`, `~`, `:`, `/` or `@` is written

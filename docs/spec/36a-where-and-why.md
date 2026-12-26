@@ -4,7 +4,7 @@ title: "ikarita spec 36a — where and why the code changed"
 description: "The view Change of the local page lists the commits since the compared point with the reason that their messages give. A person selects one and sees only its places, the way of a request to them and the addresses to check. What the page says when there is no reason, the work that is not committed, the address, the data that never leaves the computer, the rule for agents, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:28:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:56:02+09:00" }
 ---
 
 An agent changed the code, and a person wants to understand it. The view
@@ -65,9 +65,11 @@ A click on a row, or Enter:
 - The card has the subject, the day, the short hash, `3 of 14`, the buttons
   `All changes`, `Newer` and `Older`, and then:
   1. **Why**: the reason.
-  2. **Addresses to check**: the first 6 addresses, then the others behind
+  2. **Different now**: what each address does that it did not do before
+     ([36b](/spec/36b-address-before-after.md)).
+  3. **Addresses to check**: the first 6 addresses, then the others behind
      a row. The words with no address are below.
-  3. **Where**: the places with their files. Documents and tests are closed.
+  4. **Where**: the places with their files. Documents and tests are closed.
 - Escape, or `All changes`, goes back to the list and to the same row.
 
 ## The addresses that the map does not have
@@ -158,8 +160,8 @@ its style for the subject.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/why.js` and `/why.css`, as the server sends them | 19 781 | 20 000 |
-| the style and the script of the local page | 215 079 | 216 000 (D941) |
+| `/why.js` and `/why.css`, as the server sends them | 20 173 | 21 000 (D967) |
+| the style and the script of the local page | 215 252 | 216 000 (D941) |
 
 **The time.** The page asks for the reasons while it draws, and never waits for
 them: with no answer, the first picture and its marks show, and the list
@@ -207,6 +209,7 @@ committed.
 # Related
 
 - [The views](/spec/12c-page-views.md)
+- [What an address does now that it did not do before](/spec/36b-address-before-after.md)
 - [The local server](/spec/23b-local-server.md)
 - [Sharing](/spec/14a-sharing.md)
 - [Decisions](/decisions.md)

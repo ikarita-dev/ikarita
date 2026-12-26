@@ -70,9 +70,15 @@ impl Position {
                 "'{view}' is not a view (structure, change, impact)"
             )));
         }
-        if position.follow.is_some() && (position.sel.is_some() || position.view.is_some()) {
+        // An address can be followed inside one change (36b).
+        let in_view = position
+            .view
+            .as_deref()
+            .is_some_and(|view| view != "change");
+        if position.follow.is_some() && (position.sel.is_some() || in_view) {
             return Err(bad(
-                "'follow' cannot be together with 'sel' or 'view'".to_owned()
+                "'follow' cannot be together with 'sel', or with a view that is not 'change'"
+                    .to_owned(),
             ));
         }
         if position.commit.is_some() && position.view.as_deref() != Some("change") {

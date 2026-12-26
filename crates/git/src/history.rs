@@ -107,19 +107,37 @@ impl Git {
     ///
     /// `Failed` when the call fails.
     pub fn status_entries(&self, top: &Path, excluded: &str) -> Result<Vec<StatusEntry>, GitError> {
-        const COMMAND: &str = "git status";
         let exclude = format!(":(top,exclude,literal){excluded}");
-        let args = [
+        self.status(top, "--renames", &[":/", exclude.as_str()])
+    }
+
+    /// Each change of the worktree and of the index, a rename as a removed
+    /// and a new path.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn changed_entries(&self, top: &Path) -> Result<Vec<StatusEntry>, GitError> {
+        self.status(top, "--no-renames", &[":/"])
+    }
+
+    fn status(
+        &self,
+        top: &Path,
+        renames: &str,
+        paths: &[&str],
+    ) -> Result<Vec<StatusEntry>, GitError> {
+        const COMMAND: &str = "git status";
+        let mut args = vec![
             "status",
             "--porcelain=v1",
             "-z",
             "--untracked-files=all",
-            "--renames",
+            renames,
             "--ignore-submodules=all",
             "--",
-            ":/",
-            exclude.as_str(),
         ];
+        args.extend(paths);
         let more = variables(&NO_GLOBAL_MAGIC);
         let finished = succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
         let mut fields = finished.stdout.split(|byte| *byte == 0);

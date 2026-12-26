@@ -173,6 +173,123 @@ fn the_reasons_need_the_key_and_are_in_no_page() {
     assert_eq!(stop(child), Some(0));
 }
 
+const LEND: &str = "    change(&state.db, Change::Lend { member, book }).await?;\n";
+const LENT: &str =
+    "    sqlx::query(\"INSERT INTO notices (member_id) VALUES ($1)\").execute(&state.db).await?;\n";
+
+/// A library whose code of now writes one more table than its last commit.
+fn library_that_writes_a_notice() -> TestRepo {
+    let repo = TestRepo::with_example("rust-request-library");
+    let tables = repo.read("migrations/0001_books.sql");
+    let words = "-- What a member must read.\nCREATE TABLE notices";
+    repo.write(
+        "migrations/0001_books.sql",
+        &tables.replace("CREATE TABLE notices", words),
+    );
+    repo.commit_all();
+    let loans = repo.read("src/loans/mod.rs");
+    assert!(loans.contains(LEND));
+    repo.write(
+        "src/loans/mod.rs",
+        &loans.replace(LEND, &format!("{LEND}{LENT}")),
+    );
+    repo
+}
+
+/// What is different for an address and the places of the tables are only in
+/// the answers to the page with the key (36b, D966): a comment of a
+/// migration can name a customer.
+#[test]
+fn the_differences_and_the_tables_are_in_no_page_and_in_no_file() {
+    let repo = library_that_writes_a_notice();
+    let since = ["--since", "HEAD~1"];
+    let ran = repo.run(&["open", "--out", "out.html", since[0], since[1]]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    // With no terminal, and as JSON: this data is also the one of a share.
+    let no_terminal = repo.run(&["open", since[0], since[1]]);
+    assert_eq!(no_terminal.code, Some(0), "{no_terminal:?}");
+    let path = no_terminal.stdout.split_whitespace();
+    let path = path.map(|word| word.trim_end_matches('.'));
+    let path = path.rev().find(|word| word.ends_with(".html"));
+    let in_folder = std::fs::read_to_string(path.expect("the path of the page")).expect("a page");
+    let json = repo.run(&["open", "--json", since[0], since[1]]);
+    let (child, first, _) = start(&repo, &["open", since[0], since[1]]);
+    let get = page_of(&first);
+    let page = get("/", false);
+    for text in [&repo.read("out.html"), &in_folder, &json.stdout, &page] {
+        for own in [
+            "must read",
+            "inDatabase",
+            "tables_made",
+            "tablesMade",
+            "sameWay",
+            "noLonger",
+            "makeDiffers",
+        ] {
+            assert!(!text.contains(own), "{own}");
+        }
+    }
+    for own in ["/tables", "/differs/now"] {
+        assert!(get(own, false).starts_with("HTTP/1.1 403"), "{own}");
+    }
+    let tables = get("/tables", true);
+    assert!(
+        tables.contains("\"text\":\"What a member must read.\""),
+        "{tables}"
+    );
+    assert!(
+        tables.contains("\"line\":6,\"path\":\"migrations/0001_books.sql\""),
+        "{tables}"
+    );
+    assert_eq!(stop(child), Some(0));
+}
+
+/// An agent works while the page is open: the answer stays the one of the
+/// map that the page shows (36b, D968).
+#[test]
+fn a_change_after_the_start_is_not_mixed_with_the_map_of_the_start() {
+    let repo = library_that_writes_a_notice();
+    let head = repo.git(&["rev-parse", "HEAD"]);
+    let (child, first, _) = start(&repo, &["open"]);
+    let get = page_of(&first);
+    // The first answer comes after the code of the start is read.
+    let other = get(&format!("/differs/{}", head.trim()), true);
+    assert!(other.starts_with("HTTP/1.1 200"), "{other}");
+    let loans = repo.read("src/loans/mod.rs");
+    let later = loans
+        .replace(LENT, "")
+        .replace("    Ok(())", "    done();\n    Ok(())");
+    repo.write(
+        "src/loans/mod.rs",
+        &format!("// one\nfn done() {{}}\n\n{later}"),
+    );
+    let now = get("/differs/now", true);
+    assert!(now.contains("\"label\":\"POST /loans\""), "{now}");
+    assert!(now.contains("\"name\":\"notices\""), "{now}");
+    assert!(now.contains("\"sameWay\":[]"), "{now}");
+    assert!(!now.contains("give_back"), "{now}");
+    assert!(now.contains("\"made\":"), "{now}");
+    assert_eq!(stop(child), Some(0));
+}
+
+/// A request for a path of the served page, with its key or with
+/// none.
+fn page_of(first: &str) -> impl Fn(&str, bool) -> String {
+    let port = first.trim_end().rsplit(':').next().expect("a port");
+    let port = port.trim_end_matches('/').to_owned();
+    let get = move |path: &str, more: &str| {
+        ask(
+            &port,
+            &format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n{more}\r\n"),
+        )
+    };
+    let page = get("/", "");
+    let key = page.split("name=\"ikarita-key\" content=\"").nth(1);
+    let key = key.and_then(|rest| rest.split('"').next());
+    let key = format!("X-Ikarita-Key: {}\r\n", key.expect("the key"));
+    move |path: &str, with_key: bool| get(path, if with_key { &key } else { "" })
+}
+
 #[test]
 fn open_with_json_or_no_terminal_writes_one_file() {
     let repo = TestRepo::with_example("js-imports");

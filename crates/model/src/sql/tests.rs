@@ -1,4 +1,5 @@
 use super::*;
+use crate::{Place, TableMade};
 
 /// `r books` and `w loans` for each table of the text.
 fn of(text: &str) -> Vec<String> {
@@ -103,4 +104,94 @@ fn a_known_table_ends_before_a_part_that_is_not_known() {
         schema.with_ends("SELECT id FROM books…, old_books… WHERE …"),
         "SELECT id FROM books …, old_books… WHERE …"
     );
+}
+
+/// The tables of these migrations; the file `n` has the name `n.sql`.
+fn made(files: &[&str], table: &str) -> Option<TableMade> {
+    let mut schema = Schema::default();
+    for (at, text) in files.iter().enumerate() {
+        let path = format!("{}.sql", at + 1);
+        schema.read_at(text, &|line, _| Some(Place::line(&path, line + 1)));
+    }
+    schema.made(table)
+}
+
+fn places(own: &TableMade) -> Vec<String> {
+    let all = own.places.iter();
+    all.map(|own| format!("{}:{}", own.path, own.line.unwrap_or_default()))
+        .collect()
+}
+
+#[test]
+fn the_place_of_a_table_is_the_statement_that_makes_the_one_that_exists_now() {
+    let own = |files: &[&str]| places(&made(files, "books").expect("a table"));
+    let first = "CREATE TABLE a (id INT);\n\nCREATE TABLE shop.books (id INT);\n";
+    assert_eq!(own(&[first]), ["1.sql:3"]);
+    // Dropped and made again.
+    let again = "DROP TABLE books;\nCREATE TABLE books (id INT);";
+    assert_eq!(own(&[first, again]), ["2.sql:2"]);
+    // Another name: SQLite makes a new table to change a column.
+    let copy = "CREATE TABLE books_new (id INT);\nDROP TABLE books;\nALTER TABLE books_new RENAME TO books;";
+    assert_eq!(own(&[first, copy]), ["2.sql:1"]);
+    let was = |files: &[&str]| made(files, "books").expect("a table").was;
+    assert_eq!(was(&[first, copy]).as_deref(), Some("books_new"));
+    assert_eq!(was(&[first]), None);
+    // Two folders for two databases: the code does not say which one runs.
+    assert_eq!(
+        own(&[first, "create table if not exists Books (id INT)"]),
+        ["1.sql:3", "2.sql:1"]
+    );
+    assert_eq!(made(&[first, "DROP TABLE books"], "books"), None);
+    assert_eq!(made(&[first], "none"), None);
+    // A table that is only in a new name, with no place.
+    assert_eq!(made(&["ALTER TABLE x RENAME TO y"], "y"), None);
+}
+
+#[test]
+fn the_words_of_a_table_are_the_ones_of_its_author() {
+    let words = |text: &str| made(&[text], "books").expect("a table").words;
+    let above = words("SELECT 1;\n-- The books of the library.\n--   One row for each copy.\nCREATE TABLE books (id INT);").expect("words");
+    assert_eq!(
+        above.text,
+        "The books of the library.\nOne row for each copy."
+    );
+    assert!(!above.in_database && above.place == Place::line("1.sql", 4));
+    let block = "/*\n * The books.\n */\nCREATE TABLE books (id INT);";
+    assert_eq!(words(block).expect("words").text, "The books.");
+    for text in [
+        "-- The start of the file.\n\nCREATE TABLE books (id INT);",
+        "-- +goose Up\nCREATE TABLE books (id INT);",
+        "-- Add migration script here\nCREATE TABLE books (id INT);",
+        "-- 0001_init.up.sql\nCREATE TABLE books (id INT);",
+        "-- Books\nCREATE TABLE books (id INT);",
+        "-- ==========\nCREATE TABLE books (id INT);",
+        "-- DROP TABLE books;\nCREATE TABLE books (id INT);",
+        "SELECT 1; -- a\nCREATE TABLE a (id INT); CREATE TABLE books (id INT);",
+    ] {
+        assert_eq!(words(text), None, "{text}");
+    }
+    let text = "-- Above it.\nCREATE TABLE books (id INT);\nCOMMENT ON TABLE public.books IS 'The reader''s books';";
+    let own = words(text).expect("words");
+    assert_eq!(
+        (own.text.as_str(), own.in_database),
+        ("The reader's books", true)
+    );
+    assert_eq!(own.place, Place::line("1.sql", 3));
+    let gone = format!("{text}\nCOMMENT ON TABLE books IS NULL;");
+    assert_eq!(words(&gone).expect("words").text, "Above it.");
+}
+
+#[test]
+fn the_migrations_run_in_the_order_of_their_numbers() {
+    let all = [
+        "m/10_b.sql",
+        "m/2_a.sql",
+        "m/2_a.down.sql",
+        "tests/1.sql",
+        "a.rs",
+        "m/1_c.sql",
+    ];
+    let all = all.map(str::to_owned);
+    let own: Vec<&String> = schema_files(all.iter());
+    assert_eq!(own, ["m/1_c.sql", "m/2_a.sql", "m/10_b.sql"]);
 }
