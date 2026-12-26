@@ -173,6 +173,8 @@ test.describe('on a phone', () => {
         await expect.poll(() => shown.evaluate((img) => Math.abs(img.naturalWidth / img.naturalHeight - Number(img.getAttribute('width')) / Number(img.getAttribute('height'))))).toBeLessThan(0.01);
       }
       await page.locator('#tab-1').click();
+      // The sentence says that a request comes in at the left: it is there.
+      expect(await page.locator('.map .small:visible').evaluate((shot) => shot.scrollLeft), name).toBe(0);
     }
     expect(asked.filter((path) => path.startsWith('/example') || path.startsWith('/v/'))).toEqual([]);
     // Each choice is large enough for a finger.

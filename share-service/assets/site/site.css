@@ -65,6 +65,7 @@
   --map-line-bright: #3b4261;
   --map-soft: #a9b1d6;
   --map-accent: #22c55e;
+  --map-accent-strong: #4ade80;
 
   /* One spacing scale: inside a block, between blocks, between sections. */
   --s-1: 8px;
@@ -369,11 +370,6 @@ button { font: inherit; color: inherit; }
 .lede-note { margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 1.5; }
 /* One small block of two lines. */
 .no-llm + .lede-note { margin-top: 2px; }
-.actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
-/* One green button in the first screen: the one of the hero. */
-.home .bar .btn { border-color: var(--line-bright); background: transparent; color: var(--strong); }
-.home .bar .btn:hover { background: var(--panel); border-color: var(--muted); }
-
 /* The terminal window. */
 .term {
   position: relative;
@@ -458,21 +454,22 @@ html:not(.js) .small:not([hidden]) { display: block; }
 .frame .shot { flex: 1; min-width: 0; }
 .frame .shot img { border: 0; border-radius: 0; }
 .frame iframe { display: block; flex: 1; min-width: 0; height: clamp(620px, 100vh - 116px, 860px); border: 0; }
+/* Small and quiet: it belongs to the example, not to the map. */
 .same-app {
   display: flex;
   flex: none;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px 12px;
+  gap: 4px;
+  padding: 10px 8px;
   border-right: 1px solid var(--map-line);
   background: var(--map-chrome);
 }
-.same-app label { position: relative; cursor: pointer; }
-.same-app input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.same-app span { display: flex; align-items: center; justify-content: center; min-width: 76px; min-height: 40px; padding: 0 12px; border: 1px solid var(--map-line-bright); border-radius: 8px; color: var(--map-soft); font-size: 15px; font-weight: 600; line-height: 1.2; }
-.same-app label:hover span { border-color: var(--map-soft); color: #fff; }
-.same-app input:checked + span { border-color: var(--map-accent); background: var(--map-accent); color: var(--map-ground); }
-.same-app input:focus-visible + span, .same-app[data-keys] input:focus + span { outline: 2px solid #fff; outline-offset: 2px; }
+.same-app label { position: relative; display: flex; align-items: center; cursor: pointer; }
+.same-app input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.same-app span { flex: 1; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; color: var(--map-soft); font-size: 13px; font-weight: 500; line-height: 26px; text-align: center; }
+.same-app label:hover span { color: #fff; }
+.same-app input:checked + span { border-color: var(--map-accent); color: var(--map-accent-strong); font-weight: 600; }
+.same-app input:focus-visible + span, .same-app[data-keys] input:focus + span { outline: 2px solid #fff; outline-offset: 1px; }
 .caption { margin-top: var(--s-2); color: var(--muted); font-size: 15px; }
 
 /* What is on the map, and what is not yet. */
@@ -495,8 +492,10 @@ html:not(.js) .small:not([hidden]) { display: block; }
 @media (max-width: 1179px) {
   .frame { display: block; }
   .frame iframe { width: 100%; }
-  .same-app { flex-direction: row; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--map-line); }
-  .same-app span { min-width: 96px; min-height: 44px; }
+  /* A target of 44 px for a finger, around a small button. */
+  .same-app { flex-direction: row; padding: 0 12px; border-right: 0; border-bottom: 1px solid var(--map-line); }
+  .same-app label { min-height: 44px; }
+  .same-app span { padding-inline: 12px; }
 }
 @media (max-width: 1079px) {
   .frame iframe, .caption { display: none; }
@@ -508,8 +507,6 @@ html:not(.js) .small:not([hidden]) { display: block; }
 @media (max-width: 860px) {
   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .frame { margin-inline: 0; }
-  .same-app { padding: 10px; }
-  .same-app label { flex: 1; }
 }
 
 @media (max-width: 560px) {

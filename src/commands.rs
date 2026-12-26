@@ -12,6 +12,7 @@ pub mod now;
 pub mod open;
 pub mod share;
 pub mod skill;
+mod to_commit;
 pub mod unshare;
 
 use std::ffi::OsString;

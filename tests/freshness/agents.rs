@@ -38,8 +38,14 @@ fn map_makes_agents_md_and_keeps_the_text_outside_the_block() {
         line_with(&ran.stderr, "AGENTS.md"),
         "ikarita: wrote the block of ikarita in AGENTS.md: the rules for agents."
     );
-    // The last line names each file to commit: here only AGENTS.md.
-    assert_eq!(last_line(&ran.stdout), "Commit AGENTS.md with the code.");
+    // The last lines commit the file: here only AGENTS.md.
+    assert!(
+        ran.stdout.ends_with(
+            "To commit the files of ikarita, you can run:\n  git add AGENTS.md\n  git commit -m \"Update the files of ikarita\"\n"
+        ),
+        "{}",
+        ran.stdout
+    );
     let tool = env!("CARGO_PKG_VERSION");
     assert!(
         fresh
@@ -83,7 +89,11 @@ fn claude_md_gets_the_block_only_when_it_does_not_import_agents_md() {
     fresh.repo.write("CLAUDE.md", "# Claude\n");
     let ran = map(&fresh, &[]);
     assert!(ran.stderr.contains("in CLAUDE.md"), "{}", ran.stderr);
-    assert_eq!(last_line(&ran.stdout), "Commit CLAUDE.md with the code.");
+    // The person wrote the rest of CLAUDE.md: it is not in the command.
+    assert_eq!(
+        last_line(&ran.stdout),
+        "  git commit -m \"Update the files of ikarita\" -- AGENTS.md"
+    );
     assert!(
         fresh
             .repo
@@ -107,29 +117,6 @@ fn the_option_the_variable_and_ci_turn_it_off() {
         assert!(!fresh.root().join("AGENTS.md").exists(), "{ran:?}");
         assert!(!ran.stdout.contains("AGENTS.md"), "{ran:?}");
     }
-}
-
-#[test]
-fn the_last_line_names_the_map_and_each_file_of_the_block() {
-    let fresh = Fresh::new();
-    fresh.repo.write("CLAUDE.md", "# Claude\n");
-    fresh.add_module("alpha");
-    let ran = map(&fresh, &[]);
-    assert_eq!(ran.code, Some(0), "{ran:?}");
-    assert_eq!(
-        last_line(&ran.stdout),
-        "Commit docs/ikarita/, AGENTS.md and CLAUDE.md with the code."
-    );
-    // With the block off, only the map.
-    fresh.add_module("beta");
-    let ran = fresh.tool_in(fresh.root(), &["map", "--no-agents"], &[ON]);
-    assert_eq!(
-        last_line(&ran.stdout),
-        "Commit docs/ikarita/ with the code."
-    );
-    // Nothing written: no line to commit.
-    let ran = map(&fresh, &[]);
-    assert!(!ran.stdout.contains("Commit "), "{ran:?}");
 }
 
 fn last_line(text: &str) -> &str {

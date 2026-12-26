@@ -4,7 +4,7 @@ title: "ikarita spec 36b — what an address does now that it did not do before"
 description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it, the words of its author, its columns and a query to copy. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
 tags: [ikarita, spec, page, local-server, request]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:28:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:03:35+09:00" }
 ---
 
 The view Change says where an agent changed the code and why
@@ -136,16 +136,16 @@ Server has no `LIMIT`: the person must change the query.
   the new code. This read takes 0.1 to 0.8 s, and the first picture does not wait
   for it.
 
-**The time** of `GET /differs`, on a laptop with other work, on 2026-12-26. The
-card says `The map compares the addresses …` in this time and shows its other
-parts. The second time, the answer is there at once.
+**The time** of `GET /differs`, on a laptop, on 2026-12-26. The card says
+`The map compares the addresses …` in this time and shows its other parts. The
+second time, the answer is there at once.
 
-| Repository | Addresses | The time | The bytes |
+| Repository | Addresses | With no other work | With other builds |
 | --- | --- | --- | --- |
-| a Rust app with several crates | 549 | 1.0 to 2.9 s in 5 runs of 6 changes | 65 to 1 563 |
-| BookStack (Laravel) | 257 | 1.3 to 1.65 s, one change | 372 |
+| a Rust app with several crates | 549 | 1.0 to 1.5 s | 1.0 to 2.9 s |
+| BookStack (Laravel) | 257 | 0.7 to 0.75 s | 1.3 to 1.65 s |
 
-A quiet machine has no measured number yet.
+Three runs with no other work: six changes of the Rust app, one of BookStack.
 
 # What never leaves the computer
 

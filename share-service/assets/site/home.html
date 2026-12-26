@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.34 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.35 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>ikarita: the map of your code</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.34">
-<script src="/site/site.js?v=0.1.0-alpha.34"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.35">
+<script src="/site/site.js?v=0.1.0-alpha.35"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -22,7 +22,7 @@
 <meta property="og:title" content="ikarita: the map of your code">
 <meta property="og:description" content="See the parts of your app, and how a request moves from the address to the code and the data. ikarita itself uses no LLM. It reads your code and draws the map: Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.">
 </head>
-<body class="home">
+<body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
 <div class="in">
@@ -44,7 +44,6 @@
 <p class="lede">See the parts of your app, and how a request moves from the address to the code and the data. The map updates at each commit.</p>
 <p class="no-llm">ikarita itself uses no LLM. It reads your code and draws the map.</p>
 <p class="lede-note languages">Languages: Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.</p>
-<div class="actions"><a class="btn" href="#install">Install</a></div>
 </div>
 </section>
 
@@ -77,7 +76,7 @@
 <label><input type="radio" name="app" value="rails"><span>Rails</span></label>
 </div>
 <iframe name="bare-map" title="The live map of a bike workshop in Next.js"></iframe>
-<figure class="shot small pan" data-app="next" data-tab="tab-1" data-pan-start="0.276"><img src="/site/img/next-structure.webp" width="995" height="669" loading="lazy" alt="The bike workshop in Next.js: a request goes from proxy.ts to the pages in app/, then to components/, db/ and lib/, to the database PostgreSQL, the e-mail server and Stripe."></figure>
+<figure class="shot small pan" data-app="next" data-tab="tab-1" data-pan-start="0"><img src="/site/img/next-structure.webp" width="995" height="669" loading="lazy" alt="The bike workshop in Next.js: a request goes from proxy.ts to the pages in app/, then to components/, db/ and lib/, to the database PostgreSQL, the e-mail server and Stripe."></figure>
 <figure class="shot small card" data-app="next" data-tab="tab-2" hidden><img src="/site/img/next-card.webp" width="380" height="624" loading="lazy" alt="The bike workshop in Next.js: the card of the folder lib/: what it does, and the parts that it uses and that use it."></figure>
 <figure class="shot small pan" data-app="next" data-tab="tab-3" data-pan-start="0.276" hidden><img src="/site/img/next-change.webp" width="995" height="669" loading="lazy" alt="The bike workshop in Next.js: the payments are new: Stripe, lib/ and the pages of an invoice have a mark."></figure>
 <figure class="shot small pan" data-app="next" data-tab="tab-4" data-pan-start="0.276" hidden><img src="/site/img/next-impact.webp" width="994" height="669" loading="lazy" alt="The bike workshop in Next.js: the folder lib/ is selected, with the parts that use it and the parts that it uses."></figure>
@@ -148,7 +147,7 @@
 <ol class="agent-steps" aria-labelledby="agent-steps">
 <li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
 <li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/#agent-list">See an example</a></li>
-<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.34</span> and its skill for agents, with the official script.</li>
+<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.35</span> and its skill for agents, with the official script.</li>
 <li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
 </ol>
 <p class="agent-never">No <code>sudo</code>, no password, no change in your code. ikarita sends nothing unless you ask for a link.</p>
@@ -161,11 +160,11 @@
 <div class="option">
 <h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.34</span> and the skill for your agents. No Rust needed.</p>
+<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.35</span> and the skill for your agents. No Rust needed.</p>
 </div>
 <div class="option">
 <h4>With Rust</h4>
-<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.34</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.34" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.35</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.35" hidden>Copy</button></div>
 <p class="option-note">It builds ikarita in one to two minutes. It needs Rust 1.89 or later and a <span class="nw">C compiler.</span> <a class="nw" href="/guide/#install">The way with no build</a></p>
 </div>
 </div>

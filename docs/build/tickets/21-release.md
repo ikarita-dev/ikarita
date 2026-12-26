@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:34:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:36:03+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,27 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.35` is prepared on `release/0.1.0-alpha.35`, on
+2026-12-26; nothing is published. It has what an address does now that it did not do
+before and the place that makes a table (`36b`, D960 to D968), and the commit of the map
+that `ikarita map` suggests (`10b`, D970). It adds no crate. The map data keeps format 10
+and the snapshot keeps version 18: only the local server gives the differences (D966).
+
+- **The size.** The style and the script have 215 252 bytes in the mode `local`. The
+  limit is 216 000 bytes (D941). The files of only the local server have their own limits
+  (D967).
+- **Texts.** The README says which frameworks have the differences and the place of a
+  table, and which do not. The guide "See a change" has a part about them.
+- **A repository on `0.1.0-alpha.34`.** The local builds of the two versions, which act as
+  release builds (`IKARITA_TEST_RELEASE_BUILD`), ran on each example that
+  `0.1.0-alpha.34` can read (189 of 195).
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.34` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - Only the version changes. No page comes and no page goes.
+- **An older share.** The test of the older shares gives the view of `0.1.0-alpha.34` the
+  file `snapshot-18.json`.
 
 The release `0.1.0-alpha.34` is prepared on `release/0.1.0-alpha.34`, on
 2026-12-26; nothing is published. It has the path of a request and the addresses to
