@@ -160,3 +160,25 @@ fn app(parts: Vec<Box<dyn Part>>) -> Router {
         ["GET /parts/one src/lib.rs:5", "GET /parts/two src/lib.rs:6",]
     );
 }
+
+#[test]
+fn a_router_of_a_function_that_is_a_value_has_an_open_start() {
+    let page =
+        r#"fn page() -> Router { Router::new().route("/", get(h)).route("/{*path}", get(h)) }"#;
+    let app = "fn app(page: fn() -> Router) -> Router { Router::new().nest(\"/web\", page()) }";
+    let passed = format!("{page}\n{app}\nfn main() {{ serve(app(page)); }}\n");
+    assert_eq!(
+        find(&passed),
+        [
+            "GET /… src/lib.rs:1",
+            "GET /…/{*path} src/lib.rs:1",
+            "! Axum routes of a function that the code passes as a value: the map cannot read the start of their address, and shows it as `…` src/lib.rs:1",
+        ]
+    );
+    // A call of the function itself says that there is no prefix.
+    let called = format!("{passed}fn other() {{ serve(page()); }}\n");
+    assert_eq!(
+        find(&called),
+        ["GET / src/lib.rs:1", "GET /{*path} src/lib.rs:1"]
+    );
+}

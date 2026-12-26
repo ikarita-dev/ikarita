@@ -176,6 +176,7 @@ function wayCard(way, title, world) {
       element('div', 'card-kind', element('span', 'kind', `address of ${nearestApp(way.owner, world.parts).label}`)),
       element('div', 'card-buttons', cardButton('Close', false, () => world.close())),
     ]),
+    title.includes('…') && element('p', 'none-here', 'The map cannot read the part … of this address.'),
     section('way', 'The way of this address', null, element('ol', 'way-steps', way.steps.map((step) => element('li', 'way-step', [
       element('span', 'way-number', step.number, { 'aria-hidden': 'true' }),
       element('div', null, [element('div', 'way-words', stepWords(step, way, world)), stepPlaces(step, world)]),

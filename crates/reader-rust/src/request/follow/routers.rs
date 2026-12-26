@@ -26,6 +26,9 @@ pub(crate) const NOT_LITERAL: &str =
 /// The entry of a method router that the reader cannot follow.
 pub(crate) const UNREADABLE: &str = "Axum routes with a method router that the map cannot read";
 
+/// The entry of a router whose place in the app is not known.
+pub(crate) const PASSED: &str = "Axum routes of a function that the code passes as a value: the map cannot read the start of their address, and shows it as `…`";
+
 /// One route.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) struct AxumRoute {
@@ -144,9 +147,22 @@ impl<'f, 'a> Routers<'f, 'a> {
         for function in functions {
             let own = self.of(*function);
             let gives = own.gives.filter(|_| !self.used.contains(function));
-            for router in own.others.iter().chain(&gives) {
+            let passed = gives.is_some() && self.is_passed(*function);
+            if passed {
+                let source = &self.follower.index.functions[*function];
+                let line = source.item.lines.map_or(1, |(first, _)| first);
+                self.entries
+                    .insert((PASSED, Place::line(source.file, line)));
+            }
+            let start = if passed {
+                format!("/{HOLE}")
+            } else {
+                String::new()
+            };
+            let others = own.others.iter().map(|router| (router, ""));
+            for (router, prefix) in others.chain(gives.iter().map(|own| (own, start.as_str()))) {
                 let mut listed = Listed::from(*function);
-                let complete = self.list(router, "", &top, budget, &mut listed);
+                let complete = self.list(router, prefix, &top, budget, &mut listed);
                 for (route, through) in listed.found {
                     let own = found.entry(route).or_default();
                     for at in through {
