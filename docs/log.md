@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The release `0.1.0-alpha.35` is published (run 51886298637, the tag on df56933d): the card of a change says what each address does now that it did not do before, and `ikarita map` suggests the commit of the map.
 - The release `0.1.0-alpha.34` is published (run 51876373905, the tag on 4b0bac46): the map of a Next.js app follows a request to the data, and the new home page is live. The publication stopped one time before the tag, because the release branch was not at the commit of `main`; the lead moved the branch forward, and nothing wrong went out.
 - `0.1.0-alpha.35` is prepared on `release/0.1.0-alpha.35`; nothing is published. It has what an address does now that it did not do before (I12, 36b), for Rust with Axum, Laravel and CakePHP, and the commit of the map that `ikarita map` suggests (I15, 10b). The map data and the snapshot keep their versions: an update from `0.1.0-alpha.34` changes only the version of the map.
 - What an address does now that it did not do before (I12, [36b](/spec/36b-address-before-after.md), D960 to D968) is built on `feat/address-before-after`, for Rust with Axum, Laravel and CakePHP. The card of a change has one line for each difference. The name of a table leads to the migration that makes it. Only the local server gives both.

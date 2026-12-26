@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:40:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:14:38+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,15 +14,19 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.34` (2026-12-26, run 51876373905), tag
-  `v0.1.0-alpha.34` on `4b0bac46`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.35` (2026-12-26, run 51886298637), tag
+  `v0.1.0-alpha.35` on `df56933d`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943).
-- **Prepared, not published:** `0.1.0-alpha.35` on `release/0.1.0-alpha.35`:
-  what an address does now that it did not do before (I12), and the commit that
-  `ikarita map` suggests (I15). The owner accepted the form of I12 on 2026-12-26.
-- **In work:** the addresses to check for Rails (I9), on `release/0.1.0-alpha.36`. The
-  columns of a table and a query to copy (I14), on `release/0.1.0-alpha.37`.
+- **Prepared, not published:** `0.1.0-alpha.36` on `release/0.1.0-alpha.36`:
+  the addresses to check for Rails (I9), and one closed row for the approximate addresses
+  of each framework (D956).
+- **Prepared after it, not published:** `0.1.0-alpha.37` on `release/0.1.0-alpha.37`: the
+  columns of a table and a query to copy (I14).
+- **In work:** the files of a closed folder that sign in or ask a service, on
+  `feat/work-in-folder`; the owner accepted its form on 2026-12-26. A manifest that ikarita
+  cannot read must delete no description, on `fix/keep-descriptions`. The dates of the
+  descriptions (I18), on `fix/description-dates`.
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -30,11 +34,11 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.35` (with `feat/address-before-after`, its prototype
-  `proto/address-before-after`, and `feat/map-commit-example`), `release/0.1.0-alpha.36`
-  (with `feat/rails-addresses`), `release/0.1.0-alpha.37` (with `feat/table-columns` and
-  `feat/table-relations`), and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.34`, for example
+- **Branches with work on them:** `release/0.1.0-alpha.36` (with `feat/rails-addresses`),
+  `release/0.1.0-alpha.37` (with `feat/table-columns` and `feat/table-relations`),
+  `feat/work-in-folder` (with `fix/words-and-lines-outside`), `fix/keep-descriptions`,
+  `fix/description-dates`, and the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.35`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -51,7 +55,7 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.35`** (prepared, not published): what an address does now that it did
+- **`0.1.0-alpha.35`** (run 51886298637): what an address does now that it did
   not do before, and the place that makes a table
   ([36b](/spec/36b-address-before-after.md), D960 to D968), for Rust with Axum, Laravel
   and CakePHP; the commit of the map that `ikarita map` suggests
