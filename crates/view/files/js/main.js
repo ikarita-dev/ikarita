@@ -175,7 +175,7 @@ function startMap(data) {
     if (inChange() && !isOne) {
       const marks = changeMarks(change, level, parts, levels);
       for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
-      paintChange(svg, marks, frameOf(level.places, true));
+      paintChange(svg, marks, frameOf(level.places, true), drawn, data.now.relations);
       markRows(svg, world.reach);
     }
     if (!isOne) paintReach(svg, world, null);
@@ -232,7 +232,7 @@ function startMap(data) {
       list.hold(reasons);
       camera.setWay(null);
     }
-    impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
+    impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel, drawn) : null;
     if (state.view === 'impact') {
       paintImpact(svg, impact);
       paintReach(svg, world, drawn.get(state.sel));

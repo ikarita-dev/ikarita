@@ -57,6 +57,9 @@
 .sign rect { fill: var(--box); stroke: var(--lc); stroke-width: 1; }
 .sign text { font: 700 12px var(--mono); fill: var(--lc); text-anchor: middle; }
 
+/* The lines of the rows of an open folder show the same relations. */
+.by-rows:not(.lit, .chosen) { display: none; }
+
 /* The impact view with a selected part (12c, "The impact view"): what can
    break is strong, what the part needs is quieter. */
 .box.dim, .box.i-uses.indirect { opacity: 0.4; }

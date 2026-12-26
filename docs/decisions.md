@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:29:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:06:03+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -846,6 +846,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D977 | 2026-12-26 | **In a Next.js app, the closed folder of the helpers is an open frame when it hides a way from the sign-in to a service, or two files that call a service** (33g; it amends D913). At most 8 rows and 6 lines between them: the way first, then the other files that call a service, then files that ask the database, then `+N more`. The rows come from what the code does, never from the name of a file, and each file stays in its folder: no group is invented. The folder stays one box when the open picture is higher than 1 300 points, thus at less than about 60 %. The owner accepted the form (form A of the study) on 2026-12-26. The limits and the words of the rows were decided by the lead. |
 | D978 | 2026-12-26 | **The services of these rows stand below the open folder, and their lines pass around the small boxes at the side** (33g; it amends 33b, only for a picture with such a folder). In the first real picture, the line to the e-mail service went between the small boxes and around the frame. In each picture of a request, a line that follows the border of a frame now has a high price, not only one that crosses it: such a line looks like the border. Of the examples, only `js-next-workshop` changed. Asked by the lead; the owner has not confirmed it. |
 | D985 | 2026-12-26 | **While ikarita cannot read a file that says which parts there are, it removes no description, from no folder** (29a, I25; it changes D522). Before, one commit with a broken `package.json` removed the texts of its parts, and the repair brought the parts back with no text: a lost text of a person is worse than a missing part. A code file with a syntax error that `HEAD` did not have counts too, because a service that only this file calls goes from the map. An entry then follows only a rename of git, and never goes to another part at the same path. `map`, the hook and `check` say it in one line, only when a text is kept; `describe --prune` removes nothing, and `describe <name> --remove` removes one text on purpose. The commit of the repair removes nothing too. Decided by the lead on 2026-12-26; the owner has not confirmed it. |
+| D987 | 2026-12-26 | **What is inside the selected part has its normal look in Impact** (12c). With the open folder of the helpers (D977) the rows of a selected `lib/` were dim, and a person could read this as "not related". Now a box inside the selected part, at each depth, is not dim and has no mark, and the numbers of the note and of the card do not count it. Decided by the lead on 2026-12-26; the owner has not confirmed it. |
+| D988 | 2026-12-26 | **In Change, one new relation has one line** (12c). A new line to the frame of an open folder and a second one to its row said the same fact. The quiet line of the frame does not show when the lines of the rows show each relation behind it. In 86 examples, 16 of 724 marked lines do not show, and no relation is without its line. Decided by the lead on 2026-12-26; the owner has not confirmed it. |
 
 # Notes
 

@@ -14,10 +14,12 @@ function directOf(line, relations) {
   return line && line.direct !== null ? relations[line.direct] : null;
 }
 
+// True for a part and for each part around it.
+const isIn = (parts, name, holder) => name === holder || partsAbove(parts.get(name), parts).some((up) => up.name === holder);
+
 // The folders at or inside `to` that the parts inside `from` read (28a).
 function folderReads(from, to, parts, relations) {
-  const inside = (name, holder) => name === holder || partsAbove(parts.get(name), parts).some((up) => up.name === holder);
-  return relations.flatMap((item) => item.found.filter((found) => found.fact === 'reads-folder' && inside(item.from, from) && inside(item.to, to)));
+  return relations.flatMap((item) => item.found.filter((found) => found.fact === 'reads-folder' && isIn(parts, item.from, from) && isIn(parts, item.to, to)));
 }
 
 function lineGroup(place, line, parts, relations) {

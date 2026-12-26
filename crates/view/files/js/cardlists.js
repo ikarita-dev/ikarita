@@ -33,7 +33,8 @@ function neighboursOf(part, { levels, relations, parts }) {
   const items = (mine, other) => lines.filter((item) => item[mine] === part.name)
     .map((item) => ({ part: item[other], line: item.line, direct: directOf(item.line, relations), reads: folderReads(item.from, item.to, parts, relations) }))
     .sort((a, b) => codeOrder(a.part, b.part));
-  const indirect = (forward) => [...walkFrom([part.name], lines, forward).values()].filter((depth) => depth > 1).length;
+  const own = namesInside(part.name, parts);
+  const indirect = (forward) => [...walkFrom([part.name], lines, forward)].filter(([name, depth]) => depth > 1 && !own.has(name)).length;
   return { uses: items('from', 'to'), usedBy: items('to', 'from'), indirectUses: indirect(true), indirectUsedBy: indirect(false) };
 }
 
@@ -60,6 +61,9 @@ function neighbourSection(cls, title, items, indirect, world) {
     indirect > 0 && element('p', 'indirect-count', `Indirect: ${plural(indirect, 'more part')}, through the parts above.`),
   ]);
 }
+
+// The names of the parts inside a part, at each depth.
+const namesInside = (name, all) => new Set(insideParts(name, all).map((part) => part.name));
 
 function insideParts(name, all) {
   return [...all.values()].filter((part) => {

@@ -2,7 +2,7 @@
 // the sign-in to the e-mail, with no click.
 
 const { test, expect } = require('@playwright/test');
-const { pages, watch, open } = require('../support/page');
+const { pages, snapshot, watch, open } = require('../support/page');
 
 const LIB = 'js-folder:lib';
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
@@ -66,4 +66,44 @@ test('the view Change marks a changed row and says that a hidden file changed', 
   await page.locator('#views [data-view="change"]').click();
   await expect(box(page, 'js-file:lib/login.ts')).toBeVisible();
   await expect(page.locator('#map .more-row', { hasText: '+10 more, 1 changed' })).toHaveCount(1);
+});
+
+// What is inside the selected folder belongs to it: it is not dim, and it
+// has no mark of "uses" or "used by" (12c). One rule for each framework.
+for (const name of ['login', 'theatre', 'workshop', 'bikes', 'desk', 'stock']) {
+  test(`the boxes in a selected open folder have their normal look: ${name}`, async ({ page }) => {
+    const file = pages()[name];
+    const parents = new Map(snapshot(file).now.parts.map((part) => [part.name, part.parent]));
+    const isInside = (part, folder) => {
+      for (let up = parents.get(part); up; up = parents.get(up)) if (up === folder) return true;
+      return false;
+    };
+    await open(page, file);
+    const folders = await page.locator('#map .open-folder').evaluateAll((all) => all.map((own) => own.dataset.part));
+    let found = 0;
+    for (const folder of folders) {
+      for (const view of ['structure', 'impact']) {
+        await page.evaluate((hash) => { window.location.hash = hash; }, `view=${view}&sel=${encodeURIComponent(folder)}`);
+        await expect(box(page, folder).first()).toHaveClass(/selected/);
+        const boxes = await page.locator('#map .box[data-part]').evaluateAll((all) => all.map((own) => [own.dataset.part, own.matches('.dim, .marked')]));
+        const inside = boxes.filter(([part]) => isInside(part, folder));
+        found += inside.length;
+        expect(inside.filter(([, isMarked]) => isMarked)).toEqual([]);
+      }
+    }
+    expect(found).toBeGreaterThan(0);
+  });
+}
+
+test('the view Change draws one line for one new relation', async ({ page }) => {
+  await open(page, pages().payments);
+  await page.locator('#views [data-view="change"]').click();
+  const line = (from, to) => page.locator(`#map .line[data-from="${from}"][data-to="${to}"]`);
+  await expect(line('js-folder:app/api', 'js-file:lib/payments.ts')).toBeVisible();
+  await expect(line('js-folder:app/api', LIB)).toBeHidden();
+  await expect(line(LIB, 'service:stripe')).toBeHidden();
+  await expect(line('js-file:lib/payments.ts', 'service:stripe')).toBeVisible();
+  // The selected folder shows its own lines.
+  await box(page, LIB).click({ position: { x: 60, y: 12 } });
+  await expect(line(LIB, 'service:stripe')).toBeVisible();
 });

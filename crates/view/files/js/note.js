@@ -32,12 +32,13 @@ function changeSummary(data, levelChange) {
 }
 
 // The sentence of the impact view (12c, D187).
-function impactLine(label, { usedBy, uses }, routes) {
+function impactLine(label, { usedBy, uses, inside }, routes) {
   const sign = (cls, text) => element('span', `impact-sign ${cls}`, text, { 'aria-hidden': 'true' });
   const name = element('strong', null, label);
   const [users, needs] = [usedBy, uses].map((walk) => {
-    const direct = [...walk.values()].filter((depth) => depth === 1).length;
-    return { direct, more: walk.size - direct };
+    const depths = [...walk].filter(([name]) => !inside.has(name)).map(([, depth]) => depth);
+    const direct = depths.filter((depth) => depth === 1).length;
+    return { direct, more: depths.length - direct };
   });
   return element('span', 'impact-line', [
     users.direct ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]

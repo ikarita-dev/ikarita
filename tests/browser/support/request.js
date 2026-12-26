@@ -11,12 +11,14 @@
 //   a person can follow (35a); the ways are compared by hand.
 // - `bikes`: the Rails app of a bike workshop (33f).
 // - `cycles`: the same workshop in Next.js (33g), with its committed map.
+// - `payments`: this workshop when the payments are new, as on the site.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { ScratchRepo } = require('./repo');
 const { write } = require('./write');
+const { workshop } = require('../pictures/workshops');
 
 const ORDERS = {
   '.github/workflows/checks.yml': 'on: push\n',
@@ -92,6 +94,9 @@ function requestPages(scratch, out) {
   paid.commitAll();
   pages.paid = out(scratch, 'paid.html');
   paid.run(['open', '--out', pages.paid, '--since', 'HEAD~1']);
+  pages.payments = out(scratch, 'payments.html');
+  fs.mkdirSync(path.join(scratch, 'paid-first'));
+  workshop(path.join(scratch, 'paid-first'), 'next').run(['open', '--out', pages.payments, '--since', 'HEAD~1']);
   // The sign-in is a package of the repository, and the way from it to the
   // e-mail is inside `lib/`, with more files than the frame has rows.
   const login = ScratchRepo.ofExample(scratch, 'login', 'js-next-workshop', 'login');
