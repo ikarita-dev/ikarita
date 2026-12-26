@@ -191,7 +191,7 @@ fn the_terminal_names_the_file_and_prune_removes_nothing() {
     let fresh = described(&JS);
     let good = fresh.repo.read(JS.manifest);
     fresh.repo.write(JS.manifest, "<<<<<<< HEAD\n");
-    let line = "ikarita: cannot read web/package.json, so ikarita keeps 2 descriptions. Their parts are not on the map now. Repair the file, and the text shows again.";
+    let line = "ikarita: cannot read web/package.json, so ikarita keeps 2 descriptions. Their parts are not on the map now. Repair the file, and they show again.";
     fresh.git(&["add", "-A"]);
     let commit = fresh.git_ran(&["commit", "-q", "-m", "broken"]);
     assert_eq!(line_with(&commit.stderr, "cannot read"), line);
@@ -264,7 +264,7 @@ fn a_conflict_that_the_parser_accepts_keeps_the_descriptions() {
     fresh.repo.write(path, &broken(path, &good)[0]);
     fresh.git(&["add", "-A"]);
     let commit = fresh.git_ran(&["commit", "-q", "-m", "broken"]);
-    let line = "ikarita: cannot read all of config/application.rb, so ikarita keeps 1 description. Its part is not on the map now. Repair the file, and the text shows again. If a part is really gone, run: ikarita describe --prune";
+    let line = "ikarita: cannot read all of config/application.rb, so ikarita keeps 1 description. Its part is not on the map now. Repair the file, and it shows again. If a part is really gone, run: ikarita describe --prune";
     assert_eq!(line_with(&commit.stderr, "cannot read"), line);
     assert_eq!(
         line_with(&fresh.tool(&["check"]).stderr, "cannot read"),
