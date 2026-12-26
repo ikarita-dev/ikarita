@@ -15,8 +15,8 @@ use super::looks::{is_full_commit, tool_folder};
 use super::old_map::OldMap;
 
 /// The version of the form of a cache file: 2 since the folders of the
-/// parts (12d).
-const CACHE: u32 = 2;
+/// parts (12d), 3 since the blob of the files that no reader reads (D971).
+const CACHE: u32 = 3;
 
 /// At most this many maps of commits, in all version folders.
 const MOST: usize = 50;

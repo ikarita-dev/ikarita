@@ -207,15 +207,20 @@ impl Code {
         files: &dyn FileBytes,
         comments: &dyn CommentReader,
     ) -> Result<Code, CoreError> {
-        let found = comments.comments(&paths);
+        let mut found: BTreeMap<&str, Option<Comments>> = paths
+            .iter()
+            .map(String::as_str)
+            .zip(comments.comments(&paths))
+            .collect();
+        let names: Vec<&str> = found.keys().copied().collect();
         let mut all = BTreeMap::new();
-        for (path, comments) in paths.into_iter().zip(found) {
-            let bytes = files.bytes(&path).map_err(|error| CoreError::ReadFailed {
-                path: path.clone(),
-                message: error.to_string(),
-            })?;
-            all.insert(path, (bytes, comments));
-        }
+        files.each(&names, &mut |path, reader| {
+            let mut bytes = Vec::new();
+            reader.read_to_end(&mut bytes)?;
+            let comments = found.remove(path).flatten();
+            all.insert(path.to_owned(), (bytes, comments));
+            Ok(())
+        })?;
         Ok(Code(all))
     }
 

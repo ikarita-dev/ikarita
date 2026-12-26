@@ -33,11 +33,11 @@ None.
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
 - [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/agents/block.rs:12`](../../../../src/agents/block.rs#L12)
 
-Indirect: 38 more parts, through the parts above.
+Indirect: 39 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:150`](../../../../src/commands/map.rs#L150)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:151`](../../../../src/commands/map.rs#L151)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/agents.rs:11`](../../../../src/hook/agents.rs#L11)
 
 Indirect: 16 more parts, through the parts above.

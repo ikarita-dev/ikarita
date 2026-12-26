@@ -8,12 +8,13 @@ use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
 use ikarita_git::{Replaced, Side, Source};
-use ikarita_model::{Map, NAME, Tree};
+use ikarita_model::{Map, NAME};
 
 use super::agents::blocks_in_hook;
 use super::folder::map_into_folder;
 use super::job::{adopt_job, raise_in_index};
 use super::replace::{post_commit, post_merge};
+use crate::code_tree::CodeTree;
 use crate::commands::first_map::raise;
 use crate::commands::{Run, add_map, readme_path, stopped};
 use crate::compare::Action;
@@ -170,22 +171,17 @@ fn map_index(
     let root = &repository.root;
     let git_error = |error| Failure::Map(of_git(&error));
     let fast = git.working_equals_index(root).map_err(git_error)?;
-    let export;
-    let tree = if fast {
-        repository.tree()
+    let code = if fast {
+        CodeTree::working(repository)
     } else {
         let index = match env.iter().rev().find(|(key, _)| key == "GIT_INDEX_FILE") {
             Some((_, value)) => PathBuf::from(value),
             None => git.git_path(root, "index").map_err(git_error)?,
         };
-        export = git.export(root, Source::Index(&index)).map_err(git_error)?;
-        Tree {
-            root: export.tree.clone(),
-            files: export.files.clone(),
-        }
+        CodeTree::export(git, root, Source::Index(&index)).map_err(Failure::Map)?
     };
     // The entries of the description files follow their parts (29a).
-    let kept = keep(run, repository, (&tree, Side::Index), stamp)?;
+    let kept = keep(run, repository, (&code, Side::Index), stamp)?;
     kept.write_index(repository)?;
     let (files, actions, map) = map_into_folder(run, repository, (kept.made, kept.files))?;
     state.files = actions;

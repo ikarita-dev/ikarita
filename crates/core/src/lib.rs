@@ -56,6 +56,7 @@ pub use entries::{
 };
 pub use error::CoreError;
 pub use flow::{Flow, FlowPlaces, SharedPlace};
+pub use hash::file_hash_streamed;
 pub use levels::{
     Band, FOLDER_PREFIX, Folder, Folders, Level, LevelFacts, LevelLine, LevelPicture, PathBox,
     PictureBox, PictureLine, RelationKey, folder_name, folders, home_open, is_folder, levels,
@@ -75,7 +76,7 @@ pub use places::{
 pub use reach::{Reach, Reached, WayFile, WayFunction, WayUse, Ways};
 pub use request::{Item, LineLook, Look, More, Request, Row as FrameRow};
 pub use run::{ReaderFacts, run_readers};
-pub use source::{DiskFiles, FileBytes};
+pub use source::{DiskFiles, FileBytes, NotRead, ReadFile};
 pub use tree::{
     Entry as TreeEntry, EntryKind, PartTree, Reason, Row, Sign, Top, TopFolder, TreeFacts,
     TreeInput, tree_rows,
@@ -83,7 +84,8 @@ pub use tree::{
 
 /// Makes the map data of a tree, as the command `map` does (07a): runs the
 /// readers, then makes the map data from their facts and from the files
-/// of the tree on the disk.
+/// of the tree. `contents` gives the content of each file for the hashes
+/// that the change compares; with none, `CoreMap::contents` is empty.
 ///
 /// # Errors
 ///
@@ -92,10 +94,11 @@ pub fn map_tree(
     tree: &Tree,
     readers: &[&dyn Reader],
     runner: &dyn CommandRunner,
+    contents: Option<&dyn FileBytes>,
 ) -> Result<CoreMap, CoreError> {
     let tree = &without_map(tree);
     let facts = run_readers(tree, readers, runner)?;
-    build_map(tree, facts, &DiskFiles::new(tree.root.clone()))
+    build_map(tree, facts, contents)
 }
 
 /// The tree without the committed map: its pages have the folders of the

@@ -5,10 +5,10 @@ use std::path::Path;
 
 use ikarita_core::{CoreMap, MapFile, map_files};
 use ikarita_git::Side;
-use ikarita_model::Tree;
 
 use super::renew::{self, Renewed};
 use super::{EntryFiles, Gone, Head, Homes, Moved, settle, write_changes};
+use crate::code_tree::CodeTree;
 use crate::commands::{Run, code_map_of_tree};
 use crate::errors::ErrorMessage;
 use crate::history::History;
@@ -46,14 +46,14 @@ type Changes = Vec<(String, Option<String>)>;
 pub fn keep(
     run: &mut Run,
     repository: &Repository,
-    (tree, side): (&Tree, Side),
+    (code, side): (&CodeTree, Side),
     stamp: &Stamp,
 ) -> Result<Kept, ErrorMessage> {
-    let (old, notes) = EntryFiles::load(&tree.root, &tree.files)?;
+    let (old, notes) = EntryFiles::load(&code.tree.root, &code.tree.files)?;
     for note in notes {
         run.output.note(note);
     }
-    let mut made = code_map_of_tree(tree, run.var("PATH").cloned())?;
+    let mut made = code_map_of_tree(code, run.var("PATH").cloned())?;
     let mut all = old.clone();
     let before = OnceCell::new();
     let head = || {
@@ -73,13 +73,13 @@ pub fn keep(
     let renewed = renew(
         run,
         repository,
-        (&mut all, &made, &tree.root),
+        (&mut all, &made, code),
         &moved,
         stamp,
         "HEAD",
     );
     warn_orphans(&all, &made, run.output);
-    all.put_into(&mut made, &tree.root)?;
+    all.put_into(&mut made, code)?;
     Ok(Kept {
         files: map_files(&made.map, &made.reach, &stamp.version),
         changes: all.changes(&old),
@@ -100,22 +100,15 @@ pub fn keep(
 pub fn keep_commit(
     run: &mut Run,
     repository: &Repository,
-    tree: &Tree,
+    code: &CodeTree,
     stamp: &Stamp,
     base: &str,
 ) -> Result<Kept, ErrorMessage> {
-    let (old, _) = EntryFiles::load(&tree.root, &tree.files)?;
-    let mut made = code_map_of_tree(tree, run.var("PATH").cloned())?;
+    let (old, _) = EntryFiles::load(&code.tree.root, &code.tree.files)?;
+    let mut made = code_map_of_tree(code, run.var("PATH").cloned())?;
     let mut all = old.clone();
-    let renewed = renew(
-        run,
-        repository,
-        (&mut all, &made, &tree.root),
-        &[],
-        stamp,
-        base,
-    );
-    all.put_into(&mut made, &tree.root)?;
+    let renewed = renew(run, repository, (&mut all, &made, code), &[], stamp, base);
+    all.put_into(&mut made, code)?;
     Ok(Kept {
         files: map_files(&made.map, &made.reach, &stamp.version),
         changes: all.changes(&old),
@@ -132,7 +125,7 @@ pub fn keep_commit(
 fn renew(
     run: &mut Run,
     repository: &Repository,
-    (all, made, root): (&mut EntryFiles, &CoreMap, &Path),
+    (all, made, code): (&mut EntryFiles, &CoreMap, &CodeTree),
     moved: &[Moved],
     stamp: &Stamp,
     base: &str,
@@ -140,7 +133,7 @@ fn renew(
     if stamp.raised.is_none() {
         return Vec::new();
     }
-    let renewed = renew::find(run, repository, (all, made, root), moved, base);
+    let renewed = renew::find(run, repository, (all, made, code), moved, base);
     renew::put(all, &renewed);
     if !renewed.is_empty() {
         run.output.note(descriptions_renewed(renewed.len()));

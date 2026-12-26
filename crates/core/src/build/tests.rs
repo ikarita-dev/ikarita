@@ -132,7 +132,7 @@ fn bytes_hash(path: &str) -> String {
 
 #[test]
 fn the_map_data_of_the_facts() {
-    let made = build_map(&tree(FILES), facts(), &files()).expect("the map data");
+    let made = build_map(&tree(FILES), facts(), Some(&files())).expect("the map data");
     let map = &made.map;
     let names: Vec<&str> = map.parts.iter().map(|part| part.name.as_str()).collect();
     assert_eq!(
@@ -189,7 +189,7 @@ fn the_map_data_of_the_facts() {
 
 #[test]
 fn the_content_of_each_part() {
-    let made = build_map(&tree(FILES), facts(), &files()).expect("the map data");
+    let made = build_map(&tree(FILES), facts(), Some(&files())).expect("the map data");
     assert_eq!(
         made.contents,
         [
@@ -230,14 +230,14 @@ fn the_content_of_each_part() {
 
 #[test]
 fn the_same_facts_in_a_different_order_give_the_same_result() {
-    let first = build_map(&tree(FILES), facts(), &files()).expect("the map data");
+    let first = build_map(&tree(FILES), facts(), Some(&files())).expect("the map data");
     let mut shuffled = facts();
     shuffled.reverse();
     for reader in &mut shuffled {
         reader.facts.parts.reverse();
         reader.facts.uses.reverse();
     }
-    let second = build_map(&tree(FILES), shuffled, &files()).expect("the map data");
+    let second = build_map(&tree(FILES), shuffled, Some(&files())).expect("the map data");
     assert_eq!(first, second);
     assert_eq!(first.map.to_json(), second.map.to_json());
 }
@@ -246,7 +246,7 @@ fn the_same_facts_in_a_different_order_give_the_same_result() {
 fn a_file_that_cannot_be_read_stops_the_core() {
     let mut files = files();
     files.0.remove("tools/src/main.rs");
-    let result = build_map(&tree(FILES), facts(), &files);
+    let result = build_map(&tree(FILES), facts(), Some(&files));
     let Err(CoreError::ReadFailed { path, .. }) = result else {
         panic!("a read error, not {result:?}");
     };
@@ -257,7 +257,7 @@ fn a_file_that_cannot_be_read_stops_the_core() {
 fn a_failed_check_of_the_facts_stops_the_core() {
     let mut all = facts();
     all[1].facts.not_owned.push("none.rs".to_owned());
-    let result = build_map(&tree(FILES), all, &files());
+    let result = build_map(&tree(FILES), all, Some(&files()));
     assert!(
         matches!(result, Err(CoreError::Internal { .. })),
         "{result:?}"
@@ -270,7 +270,7 @@ fn map_data_that_breaks_a_rule_of_the_model_is_an_internal_error() {
     // A module with no parent passes the check of the facts, but not the
     // rules of the map data.
     all[1].facts.parts[2].parent = None;
-    let result = build_map(&tree(FILES), all, &files());
+    let result = build_map(&tree(FILES), all, Some(&files()));
     let Err(CoreError::Internal { message }) = result else {
         panic!("an internal error, not {result:?}");
     };

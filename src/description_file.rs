@@ -14,9 +14,10 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
-use ikarita_core::{CoreMap, DESCRIPTIONS, DiskFiles, Entry, entry_files, map_folder, put_entries};
+use ikarita_core::{CoreMap, DESCRIPTIONS, Entry, entry_files, map_folder, put_entries};
 use ikarita_model::Map;
 
+use crate::code_tree::CodeTree;
 use crate::comment_reader::TreeComments;
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, is_git_name, kind};
@@ -215,7 +216,7 @@ impl EntryFiles {
     /// # Errors
     ///
     /// `read-failed` for a file of a part with an entry.
-    pub fn put_into(&self, core: &mut CoreMap, root: &Path) -> Result<(), ErrorMessage> {
+    pub fn put_into(&self, core: &mut CoreMap, code: &CodeTree) -> Result<(), ErrorMessage> {
         let described = core.map.parts.iter().any(|part| {
             part.description
                 .as_ref()
@@ -230,13 +231,8 @@ impl EntryFiles {
             .into_iter()
             .filter_map(|name| Some((name, &self.entry(name, &homes)?.1.entry)))
             .collect();
-        put_entries(
-            core,
-            &entries,
-            &DiskFiles::new(root.to_path_buf()),
-            &TreeComments::new(root),
-        )
-        .map_err(|error| ErrorMessage::of_core(&error))
+        put_entries(core, &entries, code, &TreeComments::new(&code.tree.root))
+            .map_err(|error| ErrorMessage::of_core(&error))
     }
 
     /// The bytes of each file that differs from `old`: `None` for a file

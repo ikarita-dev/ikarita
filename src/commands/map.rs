@@ -14,6 +14,7 @@ use super::{
     Run, SetupAction, file_line, part_counts, readme_path, readme_version_of_tree, stopped,
     warn_when_ignored,
 };
+use crate::code_tree::CodeTree;
 use crate::compare::{Action, plan};
 use crate::description_file::keep;
 use crate::descriptions::{asked, note_since_head};
@@ -88,7 +89,7 @@ pub fn map(
         .map_err(|stop| stopped(stop, run.version))?;
     let (mut setup, mut hooks) = repair(&repository, run.env, run.output, !dry_run, Report::Short);
     // The entries of the description files follow their parts (29a).
-    let tree = (&repository.tree(), Side::Working);
+    let tree = (&CodeTree::working(&repository), Side::Working);
     let kept = keep(run, &repository, tree, &stamp)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();

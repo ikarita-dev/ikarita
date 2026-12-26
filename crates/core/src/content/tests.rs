@@ -10,7 +10,7 @@ use ikarita_model::{PartFact, Place, Span, StableName};
 
 use super::contents;
 use crate::hash::sha256_hex;
-use crate::source::FileBytes;
+use crate::source::{FileBytes, NotRead, ReadFile};
 use crate::tests::kinds::{CRATE, MODULE};
 use crate::tests::{MemoryFiles, name, part};
 
@@ -192,8 +192,8 @@ impl FileBytes for StreamOnly {
         Err(io::Error::other("the whole file must not be read"))
     }
 
-    fn open(&self, path: &str) -> io::Result<Box<dyn io::Read + '_>> {
-        self.0.open(path)
+    fn each(&self, paths: &[&str], read: &mut ReadFile<'_>) -> Result<(), NotRead> {
+        self.0.each(paths, read)
     }
 }
 

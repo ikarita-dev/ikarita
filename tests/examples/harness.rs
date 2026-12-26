@@ -9,7 +9,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use ikarita_core::{CoreMap, map_folder, map_tree};
+use ikarita_core::{CoreMap, DiskFiles, map_folder, map_tree};
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{CommandRunner, Reader, Tree};
 
@@ -220,7 +220,12 @@ fn outcome(
     readers: &[&dyn Reader],
     runner: &dyn CommandRunner,
 ) -> (Outcome, Option<CoreMap>) {
-    match map_tree(tree, readers, runner) {
+    match map_tree(
+        tree,
+        readers,
+        runner,
+        Some(&DiskFiles::new(tree.root.clone())),
+    ) {
         Ok(made) => (Outcome::Map(made.map.to_json()), Some(made)),
         Err(error) => (
             Outcome::Error(ErrorMessage::of_core(&error).standard_error()),
@@ -237,7 +242,13 @@ fn outcome(
 pub fn map_of(repo: &Path, readers: &[&dyn Reader]) -> Result<CoreMap, String> {
     let copy = tree_of_folder(repo).map_err(|error| error.to_string())?;
     let runner = LanguageRunner::new(&copy.tree.root).map_err(|error| format!("{error:?}"))?;
-    map_tree(&copy.tree, readers, &runner).map_err(|error| error.to_string())
+    map_tree(
+        &copy.tree,
+        readers,
+        &runner,
+        Some(&DiskFiles::new(copy.tree.root.clone())),
+    )
+    .map_err(|error| error.to_string())
 }
 
 /// The tree of a copy of a folder, as the test makes it for `repo/` of

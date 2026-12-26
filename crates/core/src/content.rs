@@ -25,6 +25,7 @@ pub struct PartContent {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct FileHash {
     pub path: String,
+    /// The SHA-256 of its bytes, or the text of `FileBytes::known`.
     pub sha256: String,
 }
 
@@ -58,28 +59,29 @@ pub(crate) fn contents(
         .chain(inline.keys().copied())
         .collect();
     let owned_paths: BTreeSet<&str> = owned.values().flatten().map(String::as_str).collect();
-    let mut file_hashes: HashMap<&str, String> = HashMap::new();
+    let mut file_hashes: HashMap<String, String> = HashMap::new();
     let mut span_hashes: HashMap<&StableName, String> = HashMap::new();
-    for path in paths {
+    // A file with no module written inside it (each file that is not code,
+    // and most code) is hashed as a stream.
+    let (mut streamed, with_modules): (Vec<&str>, Vec<&str>) = paths
+        .into_iter()
+        .partition(|path| !inline.contains_key(path));
+    file_hashes.extend(files.known(&streamed)?);
+    streamed.retain(|path| !file_hashes.contains_key(*path));
+    files.each(&streamed, &mut |path, reader| {
+        file_hashes.insert(path.to_owned(), file_hash_streamed(reader)?);
+        Ok(())
+    })?;
+    for path in with_modules {
         let read_failed = |error: std::io::Error| CoreError::ReadFailed {
             path: path.to_owned(),
             message: error.to_string(),
         };
         let modules = inline.get(path).map_or(&[][..], Vec::as_slice);
-        // A file with no module written inside it (each file that is not
-        // code, and most code) is hashed as a stream.
-        if modules.is_empty() {
-            let hash = files
-                .open(path)
-                .and_then(file_hash_streamed)
-                .map_err(read_failed)?;
-            file_hashes.insert(path, hash);
-            continue;
-        }
         let bytes = files.bytes(path).map_err(read_failed)?;
         if owned_paths.contains(path) {
             let spans = modules.iter().map(|module| module.range).collect();
-            file_hashes.insert(path, file_hash(&bytes, spans));
+            file_hashes.insert(path.to_owned(), file_hash(&bytes, spans));
         }
         let lines = Lines::new(&bytes);
         for (module, inner) in modules.iter().zip(inner_ranges(modules)) {

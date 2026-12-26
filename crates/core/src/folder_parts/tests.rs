@@ -92,7 +92,7 @@ pub(super) fn made(files: &[&str], all: Vec<(ReaderId, Facts)>) -> CoreMap {
         .into_iter()
         .map(|(reader, facts)| ReaderFacts { reader, facts })
         .collect();
-    build_map(&tree(files), all, &bytes).expect("a map")
+    build_map(&tree(files), all, Some(&bytes)).expect("a map")
 }
 
 pub(super) fn js(reads: Vec<ReadFact>) -> CoreMap {
