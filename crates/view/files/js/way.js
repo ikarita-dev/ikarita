@@ -129,7 +129,7 @@ function sharedWay({ path, arrows }, lit) {
 
 // The request comes in at the first box of the picture, also when another
 // file has the address. Then the shared lines, only between strong boxes.
-function paintFlow(svg, { boxes: all, request, flow }) {
+function paintFlow(svg, { boxes: all, request, flow }, says, world) {
   if (!flow) return;
   const node = ({ part }) => svg.querySelector(`.box:not(.path-box)[data-part="${CSS.escape(part)}"]`);
   const boxes = all.filter(node);
@@ -145,8 +145,24 @@ function paintFlow(svg, { boxes: all, request, flow }) {
     group.classList.toggle('off-way', !own);
     if (!own) return;
     group.querySelector('.path').setAttribute('d', own.path);
+    const ends = strong.filter((place) => own.to.some(({ x, y }) => at(x, y)(place))).map(({ part }) => isSureLine(null, part, says, world));
+    group.classList.toggle('approximate', ends.includes(false) && !ends.includes(true));
     group.querySelectorAll('.head').forEach((head, number) => { head.style.display = own.to.includes(flow.shared[index].arrows[number]) ? '' : 'none'; });
   });
+}
+
+// Each use of a step with its file, and false when the step says `Perhaps`.
+const waySays = ({ items }) => items.filter(({ kind }) => kind !== 'start').flatMap(({ kind, uses, to, names }) => uses.map(({ path, name, sure }) => ({ kind, path: to || path, name, sure: (kind === 'asks' ? names[0].sure : sure) !== false })));
+
+// True when one step that uses a line is sure, false when each one says
+// `Perhaps`, null when no step names it.
+function isSureLine(from, to, says, world) {
+  const [start, end] = [from, to].map((name) => world.parts.get(name));
+  const isStore = end.role === 'data';
+  let own = says.filter(({ kind, path, name }) => (end.role === 'outside' ? kind === 'calls' && name === to : isStore ? ['reads', 'writes', 'open'].includes(kind) : holdsPath(end, world)(path)));
+  const near = own.filter(({ path }) => start && holdsPath(start, world)(path));
+  if ((isStore || end.role === 'outside') && near.length > 0) own = near;
+  return own.length > 0 ? own.some(({ sure }) => sure) : null;
 }
 
 // `title` is the address in the words of its row. The boxes of the way, for
@@ -156,7 +172,8 @@ function paintWay(svg, way, title, places, world) {
   svg.classList.add('follows');
   for (const own of on) paintBox(own, way, title);
   paintHidden(svg, hidden);
-  paintFlow(svg, places);
+  const says = waySays(way);
+  paintFlow(svg, places, says, world);
   for (const box of svg.querySelectorAll('.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
   const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
   // A box that has only the routes sends the address to its code, or with no
@@ -169,6 +186,12 @@ function paintWay(svg, way, title, places, world) {
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
     if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), world)(target.uses[0].path)))) continue;
     node.classList.add('on-way');
+    const isSure = node.matches('.line') ? isSureLine(from, to, says, world) : null;
+    if (isSure !== null) {
+      node.classList.toggle('approximate', !isSure);
+      const said = node.querySelector('title');
+      said.textContent = said.textContent.replace(/ — (exact|approximate)/, isSure ? '' : ' — perhaps');
+    }
     const [use, ...other] = node.matches('.line-word') ? Object.keys(on.find(({ part }) => part.role === 'data' && part.name === to)?.names || {}) : [];
     if (!use || other.length > 0) continue;
     // A word at the left of its line ends at the same point as before.

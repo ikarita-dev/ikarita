@@ -59,6 +59,33 @@ test('a way with a gap says it and does not look complete', async ({ page }) => 
   expect(await steps(page)).toContain('It asks an address that the map cannot tell.');
 });
 
+test('a package that the way does not follow is in one line, with no name of a helper', async ({ page }) => {
+  await at(page, 'join', 'POST /api/log');
+  await expect(page.locator('.card .way-packages')).toHaveText('It also uses packages that this way does not follow: @axiomhq/js.');
+  await at(page, 'join', '/me');
+  await expect(page.locator('.card .way-packages')).toHaveCount(0);
+});
+
+test('a line is dashed only when each step that uses it says "Perhaps"', async ({ page }) => {
+  const line = (to) => page.locator(`#map .line.on-way[data-to="${to}"]`);
+  await at(page, 'join', '/join');
+  const mail = line('service:smtp');
+  await expect(mail).toHaveCount(1);
+  await expect(mail).toHaveClass(/approximate/);
+  await expect(mail.locator('title')).toContainText('perhaps');
+  // An action in `app/` writes a table for sure; in `lib/` only the sign-in
+  // library perhaps does.
+  const stores = await line('database:postgresql').evaluateAll((all) => all.map((own) => [own.dataset.from, own.matches('.approximate')]));
+  expect(new Map(stores.map(([from, dashed]) => [from.split('/')[0].includes('app') || from.includes('app/') ? 'app' : 'lib', dashed]))).toEqual(new Map([['app', false], ['lib', true]]));
+  await page.locator('.legend-button').click();
+  await expect(page.locator('.legend')).toContainText('Each step that uses this line says Perhaps in the card.');
+  await expect(page.locator('.legend')).not.toContainText('An approximate relation');
+  // The normal picture says only how the map found the relation.
+  await page.locator('.card').getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('#map .line[data-to="service:smtp"]').and(page.locator('.approximate'))).toHaveCount(0);
+  await expect(page.locator('.legend')).toContainText('An approximate relation');
+});
+
 // A page of the local server with one commit that changes `file`.
 async function changed(page, run, { file, from, to, add = {}, longer = [] }) {
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'follow-next-')));

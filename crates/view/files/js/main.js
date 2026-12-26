@@ -68,7 +68,7 @@ function startMap(data) {
   };
 
   function showLegendFor() {
-    if (!legend.hidden) showLegend(legend, data, state.view, levelOf(state.open).places);
+    if (!legend.hidden) showLegend(legend, data, state.view, levelOf(state.open).places, state.follow !== null);
   }
 
   const treeMark = (name) => markInTree(name, state.view, change, removed, impact);

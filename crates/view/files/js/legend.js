@@ -74,13 +74,19 @@ function olderMap() {
   return meta?.content;
 }
 
-// For the view and the picture (20b).
-function showLegend(node, data, view, places) {
+// The lines of a followed address say what its card says (35a).
+const WAY_ENTRIES = [
+  ['line', 'A step of this address uses this line.'],
+  ['line dashed', 'Each step that uses this line says `Perhaps` in the card.'],
+];
+
+// For the view and the picture (20b), and for the way of an address.
+function showLegend(node, data, view, places, follows) {
   const has = (test) => places.boxes.some(test);
   const entries = FRAME_ENTRIES.concat(
     has((place) => place.part.startsWith('dir:') && place.look !== 'frame') ? [FOLDER_ENTRY] : [],
     has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
-    VIEW_ENTRIES[view], roleEntries(data), noDescriptionEntry(data),
+    follows && view === 'structure' ? [] : VIEW_ENTRIES[view], follows ? WAY_ENTRIES : [], roleEntries(data), noDescriptionEntry(data),
   );
   node.replaceChildren(
     element('h2', 'legend-heading', 'Marks in this view'),

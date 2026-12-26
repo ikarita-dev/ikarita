@@ -80,6 +80,8 @@ export async function join() { await db.insert(customers).values({}); await db.i
   'app/join/page.tsx': 'import { askLink, join } from "./actions";\nexport default function Join() { return <><form action={askLink} /><form action={join} /></>; }\n',
   'app/me/page.tsx': 'import { auth } from "@/lib/auth";\nexport default async function Me() { return <p>{(await auth.api.getSession({}))?.user.name}</p>; }\n',
   'app/api/far/route.ts': 'import { addresses } from "@/lib/far";\nexport async function GET() { return fetch(addresses.stock); }\n',
+  'package.json': '{"name":"cycles","dependencies":{"next":"16.0.0","better-auth":"1.0.0","drizzle-orm":"1.0.0","nodemailer":"6.0.0","postgres":"3.0.0","stripe":"1.0.0","@axiomhq/js":"1.0.0","zod":"3.0.0"}}\n',
+  'app/api/log/route.ts': 'import { Axiom } from "@axiomhq/js";\nimport { z } from "zod";\nconst logs = new Axiom({ token: process.env.AXIOM_TOKEN ?? "" });\nexport async function POST(own: Request) { logs.ingest("a", z.object({ url: z.string() }).parse(await own.json())); return new Response(); }\n',
   'lib/far.ts': 'export const addresses = { stock: process.env.STOCK ?? "" };\n',
 };
 
