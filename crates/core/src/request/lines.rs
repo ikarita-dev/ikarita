@@ -25,7 +25,7 @@ pub(super) struct Boxes<'a> {
     pub items: HashMap<&'a StableName, &'a Item>,
     pub app: &'a StableName,
     /// The quiet boxes at the top of the App.
-    quiet: HashSet<&'a StableName>,
+    pub quiet: HashSet<&'a StableName>,
 }
 
 impl<'a> Boxes<'a> {
@@ -47,7 +47,7 @@ impl<'a> Boxes<'a> {
     /// The boxes of one end of a relation: the deepest one that holds it,
     /// then the open folder of the pages above that one. For an end outside
     /// the App: its part of level 1.
-    fn ends<'n>(&self, index: &'n Index, chain: &[usize]) -> Vec<&'n StableName> {
+    pub(super) fn ends<'n>(&self, index: &'n Index, chain: &[usize]) -> Vec<&'n StableName> {
         let app = chain.iter().position(|&at| index.name(at) == self.app);
         let Some(app) = app else {
             return chain

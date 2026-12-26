@@ -9,9 +9,9 @@ use ikarita_model::{FactKind, Map, Relation, Role, StableName, Station};
 use super::changed::{Changed, More};
 use super::items::{Builder, Cut};
 use super::layout::{Layout, has_two_columns};
-use super::lines::Boxes;
+use super::lines::{Boxes, Pairs};
 use super::outside;
-use super::{Item, LineLook, Request, all_items, alone, data, folders};
+use super::{Item, LineLook, Request, all_items, alone, data, folders, libraries};
 use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
@@ -169,10 +169,19 @@ fn make(
         .clone()
         .unwrap_or_else(|| StableName::from_text(""));
     let boxes = Boxes::new(&app, &items);
-    let pairs = boxes.pairs(index, uses);
-    let looks = boxes.looks(index.map, &pairs);
+    let with_libraries = |index: &Index, own: Pairs, all: &Pairs| {
+        let needed = libraries::needed(&boxes, &own, all);
+        let mut pairs = own;
+        pairs.extend(needed.clone());
+        let mut looks = boxes.looks(index.map, &pairs);
+        libraries::show_one(&pairs, &needed, &mut looks);
+        (pairs, looks)
+    };
+    let own = boxes.pairs(index, uses);
+    let libraries = libraries::all(&boxes, index, uses, &own);
+    let (pairs, looks) = with_libraries(index, own, &libraries);
     let mut lines: BTreeMap<(StableName, StableName), (LevelLine, LineLook)> = BTreeMap::new();
-    let mut add = |map: &Map, pairs: super::lines::Pairs, looks: Vec<LineLook>, removed: bool| {
+    let mut add = |map: &Map, pairs: Pairs, looks: Vec<LineLook>, removed: bool| {
         for ((pair, behind), look) in pairs.into_iter().zip(looks) {
             lines
                 .entry(pair)
@@ -182,17 +191,25 @@ fn make(
     add(index.map, pairs, looks, false);
     let mut old = BTreeSet::new();
     if let Some((before, uses)) = before {
-        let pairs = boxes.pairs(before, uses);
-        old = pairs.keys().cloned().collect();
-        let looks = boxes.looks(before.map, &pairs);
+        let own = boxes.pairs(before, uses);
+        let all = libraries::all(&boxes, before, uses, &own);
+        old = own.keys().chain(all.keys()).cloned().collect();
+        // A library that still calls the service did not change.
+        let gone = all.into_iter();
+        let gone = gone.filter(|(pair, _)| !libraries.contains_key(pair));
+        let (pairs, looks) = with_libraries(before, own, &gone.collect());
         add(before.map, pairs, looks, true);
     }
     // The boxes outside the App: the ends that are no item.
     let mut outside: BTreeMap<StableName, PictureBox> = BTreeMap::new();
     let mut outside_now = 0;
-    let ends = lines
-        .values()
-        .flat_map(|(line, _)| [(&line.from, Band::UsesLevel), (&line.to, Band::UsedByLevel)]);
+    let is_item = |name: &StableName| boxes.items.contains_key(name);
+    let ends = lines.values().flat_map(|(line, _)| {
+        // The App uses a library with a line of its own.
+        let from = is_item(&line.from) || is_item(&line.to);
+        let from = from.then_some((&line.from, Band::UsesLevel));
+        from.into_iter().chain([(&line.to, Band::UsedByLevel)])
+    });
     // A service that only the App itself names has its box, with no line.
     let old_uses = before.iter().flat_map(|(_, uses)| *uses);
     let named = uses.iter().chain(old_uses);

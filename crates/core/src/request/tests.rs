@@ -12,6 +12,7 @@ use super::Look;
 
 mod alone;
 mod changed;
+mod libraries;
 mod maps;
 mod next;
 mod rails;

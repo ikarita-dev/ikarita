@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Two repairs of the picture of a request (I19, 33f, D975, D976), on `fix/words-and-lines-outside`; nothing is published. The word of a line at the right edge was dropped, so a line to an e-mail service said nothing. A service that only a library of the repository calls had a box with no line. The next points are I20 and I21.
 - A repair of the published versions (36a): the card of a change said `no line here` at a part that its addresses use, when the picture hides the line or when more than 10 addresses use a Rails model. The line shows now, in each framework.
 - `0.1.0-alpha.36` is prepared on `release/0.1.0-alpha.36`; nothing is published. It has the addresses to check for Rails (I9, 33h) and one closed row for the approximate addresses of each framework (D956). The snapshot has version 19 and the map data keeps format 10. An update from `0.1.0-alpha.35` changes the pages of a Rails app, and a line with both sure and approximate addresses when they are more than 16 together; in each other repository it changes only the version.
 - The approximate addresses to check are in one closed row at the end of the list, for each language (D956, 33a, 09c). The title and the boxes count the exact ones only, and in the committed map the two lists have a limit of 16 each. The snapshot is version 19 (D959). It is on `feat/rails-addresses`; nothing is published.

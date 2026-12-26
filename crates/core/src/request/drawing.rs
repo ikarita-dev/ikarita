@@ -229,10 +229,10 @@ impl<'a> Drawing<'a> {
                         rects: &taken,
                         routes: &lines,
                         frames: &frames,
+                        width,
                     },
                 );
-                // A word outside the picture would be cut.
-                if let Some(rect) = place.filter(|rect| rect.right() <= width) {
+                if let Some(rect) = place {
                     router.block(&rect);
                     taken.push(rect);
                     found.words.insert(at, rect);

@@ -38,7 +38,7 @@ fn page(path: &str, url: &str) -> Part {
 }
 
 /// An App with `count` pages, each one in its folder.
-fn next(count: usize) -> Map {
+pub(super) fn next(count: usize) -> Map {
     let root = "js-app:.";
     let mut routes = part(&FOLDER, "app", "app", Some(root));
     routes.stations = vec![Station::WayIn, Station::Answer, Station::Page];

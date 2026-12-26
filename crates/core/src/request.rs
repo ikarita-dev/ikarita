@@ -14,6 +14,7 @@ mod items;
 mod join;
 mod layout;
 mod level;
+mod libraries;
 mod lines;
 mod numbers;
 mod outside;

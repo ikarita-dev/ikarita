@@ -15,6 +15,8 @@ pub(super) struct Taken<'a> {
     pub rects: &'a [Rect],
     pub routes: &'a [Vec<(i32, i32)>],
     pub frames: &'a [Rect],
+    /// A word outside the picture would be cut.
+    pub width: i32,
 }
 
 impl Taken<'_> {
@@ -56,7 +58,9 @@ impl Taken<'_> {
             .iter()
             .any(|(a, b)| wide.is_crossed(*a, *b))
         };
-        !self.rects.iter().any(|other| rect.meets(other))
+        rect.x >= 0
+            && rect.right() <= self.width
+            && !self.rects.iter().any(|other| rect.meets(other))
             && !self.routes.iter().any(crossed)
             && !(borders && self.frames.iter().any(on_border))
     }

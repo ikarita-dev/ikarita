@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:24:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -836,6 +836,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D967 | 2026-12-26 | **`/differs.js` and `/differs.css` have at most 18 000 bytes, and `/why.js` and `/why.css` 21 000, not 20 000** (36b, 12g; it amends D937). The list of the changes got the open folders of Next.js (D942) and the hooks for the differences: it has 20 173 bytes. The limit of the page stays at 216 000 bytes (D941): it has 215 252 in the mode `local`, 173 more than before, because the new part is in files that only the local server sends. Proposed by the agent that built it; the owner has not confirmed it. |
 | D968 | 2026-12-26 | **The differences of the work that is not committed are the ones of the start of the page, and the card says the time** (36b). The server reads the code of the working folder one time, directly after the map of now. Before, it read the files at the click, with the lines of the older map: when an agent worked while the page was open, a function could look changed that was not. Found by the lead on 2026-12-26; the owner has not confirmed it. |
 | D970 | 2026-12-26 | **The last lines of `map` are a suggestion of the commit** (10b, "The lines for the commit"): the commands to copy, for only the files of ikarita that wait, also at a run that writes nothing. Other files of the person, staged or not, stay as they are. When the map shows code that is not in a commit, the lines say to commit the code with the map: measured, a commit of only the map fails `ikarita check` without the hooks and is empty with them. The owner asked for a suggestion that is safe with other files that are not committed (2026-12-26); the exact words are a choice of the lead. |
+| D975 | 2026-12-26 | **A library of the repository has the line to a service or a store that the App names and that no box of the App calls** (33f; it adds to D898). In a Next.js app with a mail library in `packages/`, the box of the e-mail server had no line: its caller is in no box of the App. Now the library has the line, with the word of the service. Of several libraries, the one with the most relations has the line at rest. A service that only a library names gets no new box: in public repositories this gives up to 21 more boxes in one picture. In the pictures of Rust and Go the case does not occur. Asked by the lead; the owner has not confirmed it. |
+| D976 | 2026-12-26 | **A word on a line that the edge of the picture would cut goes to the next free place** (33f; it amends 33b). Before, the word was dropped, and the line to an e-mail service at the right edge said nothing. Asked by the lead; the owner has not confirmed it. |
 
 # Notes
 

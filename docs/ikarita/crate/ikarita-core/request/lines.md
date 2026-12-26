@@ -28,11 +28,12 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/lines.rs:11`](../../../../../crates/core/src/request/lines.rs#L11)
 - [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line · [`crates/core/src/request/lines.rs:9`](../../../../../crates/core/src/request/lines.rs#L9)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:12`](../../../../../crates/core/src/request/level.rs#L12)
+- [module `ikarita-core::request::libraries`](libraries.md) · approximate · `use` line, path in the code · [`crates/core/src/request/libraries.rs:12`](../../../../../crates/core/src/request/libraries.rs#L12)
 
 Indirect: 5 more parts, through the parts above.
 
@@ -44,8 +45,10 @@ flowchart TB
   crate__ikarita_core__levels["module levels"]:::outside
   crate__ikarita_core__request__alone["module alone"]
   crate__ikarita_core__request__level["module level"]
+  crate__ikarita_core__request__libraries["module libraries"]
   crate__ikarita_core__request__lines["module lines"]:::this
   crate__ikarita_core__request__level -.-> crate__ikarita_core__request__lines
+  crate__ikarita_core__request__libraries -.-> crate__ikarita_core__request__lines
   crate__ikarita_core__request__lines -.-> crate__ikarita_model
   crate__ikarita_core__request__lines -.-> crate__ikarita_core__levels
   crate__ikarita_core__request__lines -.-> crate__ikarita_core__request__alone
