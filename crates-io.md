@@ -40,6 +40,10 @@ whose code has SQL. Click the name of a table in `ikarita open` to see the card.
 - **Your computer keeps this.** A shared map and the page of `--out` have no column and no
   such line.
 
+Faster, for each language: `Different now`, the git hook and `ikarita check` do not copy
+pictures, fonts, videos and other media any more. In a generated repository with 5 000 code
+files and 300 MB of media, `Different now` takes 1.7 s; it took 2.4 s. The map is the same.
+
 What each app has now:
 
 | | CakePHP, Laravel | Ruby on Rails | Next.js | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |
