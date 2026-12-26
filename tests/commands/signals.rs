@@ -182,16 +182,24 @@ fn a_signal_at_any_moment_leaves_the_old_or_the_new_map() {
 
 #[test]
 fn a_signal_stops_each_child_of_the_tool() {
+    a_signal_stops_go("exec /bin/sleep 30");
+}
+
+/// The tool waits in another way for a child with no output any more.
+#[test]
+fn a_signal_stops_a_child_that_closed_its_output() {
+    a_signal_stops_go("exec /bin/sleep 30 >&- 2>&-");
+}
+
+/// `map` with a `go` that ends in `last`: a signal stops both.
+fn a_signal_stops_go(last: &str) {
     let repo = TestRepo::with_example("go-root-module");
     let bin = repo.folder().join("tmp/slow-bin");
     fs::create_dir_all(&bin).expect("a folder");
     let pid_file = repo.folder().join("tmp/go.pid");
     write_executable(
         &bin.join("go"),
-        format!(
-            "#!/bin/sh\necho $$ > '{}'\nexec /bin/sleep 30\n",
-            pid_file.display()
-        ),
+        format!("#!/bin/sh\necho $$ > '{}'\n{last}\n", pid_file.display()),
     );
     let mut path = bin.into_os_string();
     path.push(":");

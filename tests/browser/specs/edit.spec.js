@@ -3,59 +3,15 @@
 // the hooks of the tool.
 
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
 const { test, expect } = require('../support/test');
-const { NAME, BINARY, ScratchRepo } = require('../support/repo');
+const { FILES, FILE, repository, card, open, read, served, answered, save, commit } = require('../support/edit');
+const { NAME } = require('../support/repo');
 const { serve, stop, watch } = require('../support/serve');
 
 test.use({ offline: false });
 
-const FILES = {
-  'package.json': '{ "name": "shop" }\n',
-  'lib/index.ts': '// Starts the shop.\n\nimport { cart } from "./cart";\nimport { pay } from "./pay";\nconsole.log(cart, pay);\n',
-  'lib/cart.ts': '/**\n * @file The cart of a user. It has a limit.\n */\n\nexport const cart = () => 1;\n',
-  'lib/pay.ts': 'export const pay = () => 2;\n',
-};
-const FILE = `docs/${NAME}/descriptions/js-app/lib.toml`;
 const HOSTILE = '<img src=x onerror="window.__bad=1"> pays.\n\n[a]\nb = """';
-
-// A repository with its map and the hooks of the tool; the tool is on the
-// `PATH` of the server, so the hooks run this build.
-function repository(ignore = '') {
-  const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'edit-')));
-  const repo = new ScratchRepo(scratch, 'shop');
-  for (const [file, text] of Object.entries(FILES)) {
-    fs.mkdirSync(path.dirname(path.join(repo.root, file)), { recursive: true });
-    fs.writeFileSync(path.join(repo.root, file), text);
-  }
-  if (ignore) fs.writeFileSync(path.join(repo.root, '.gitignore'), ignore);
-  const bin = path.join(scratch, 'bin');
-  fs.mkdirSync(bin);
-  fs.symlinkSync(BINARY, path.join(bin, NAME));
-  repo.env.PATH = `${bin}${path.delimiter}${repo.env.PATH}`;
-  repo.git(['config', 'user.name', 'Ada']);
-  const ci = repo.env.CI;
-  delete repo.env.CI; // In CI, `map` adds no hook.
-  repo.run(['map']);
-  repo.env.CI = ci;
-  repo.commitAll();
-  return repo;
-}
-
-const card = (page) => page.locator('.card');
-const open = (page, server, file) => page.goto(`${server.url}#sel=js-file:lib/${file}`);
-const read = (repo) => fs.readFileSync(path.join(repo.root, FILE), 'utf8');
-
-async function served(run, ignore) {
-  const repo = repository(ignore);
-  const server = await serve(repo, ['open']);
-  try {
-    await run(repo, server);
-  } finally {
-    await stop(server);
-  }
-}
 
 test('Add a description: the rules, Save, the card, the box, the count and Commit', async ({ page }) => {
   await served(async (repo, server) => {
@@ -66,17 +22,17 @@ test('Add a description: the rules, Save, the card, the box, the count and Commi
     await expect(card(page).locator('.agent-will')).toHaveText('Your agent will describe this part the next time it changes it.');
     await card(page).locator('.edit-open', { hasText: 'Add a description' }).click();
     const field = card(page).locator('.edit-field');
-    const save = card(page).locator('.edit-save');
+    const button = card(page).locator('.edit-save');
     await expect(field).toBeFocused();
     await expect(field).toHaveValue('');
-    await expect(save).toBeDisabled();
+    await expect(button).toBeDisabled();
     await field.fill('a'.repeat(2001));
     await expect(card(page).locator('.edit-rule')).toHaveText('Use at most 2 000 bytes.');
-    await expect(save).toBeDisabled();
+    await expect(button).toBeDisabled();
     await field.fill(' ');
     await expect(card(page).locator('.edit-rule')).toHaveText('Write at least one sentence.');
     await field.fill(HOSTILE);
-    await field.press('ControlOrMeta+Enter');
+    await answered(page, '/description', () => field.press('ControlOrMeta+Enter'));
     await expect(card(page).locator('.edit-note')).toHaveText(`✓ Saved in ${FILE}.`);
     await expect(card(page).locator('.edit-commit')).toBeFocused();
     // Text, never HTML.
@@ -90,7 +46,7 @@ test('Add a description: the rules, Save, the card, the box, the count and Commi
     expect(read(repo)).toContain('by = "human:Ada"');
     fs.writeFileSync(path.join(repo.root, 'other.txt'), 'mine\n');
     repo.git(['add', 'other.txt']);
-    await card(page).locator('.edit-commit').click();
+    await commit(page);
     await expect(card(page).locator('.edit-note')).toHaveText(/^✓ Committed as [0-9a-f]{7}: docs: describe pay\.ts\.$/);
     await expect(card(page).locator('.edit-commit')).toHaveCount(0);
     const files = repo.git(['show', '--name-only', '--format=', 'HEAD']).trim().split('\n');
@@ -131,7 +87,7 @@ test('Edit starts from the comment, the card shows both texts, and the keys', as
     await expect(card(page).locator('.about .doc')).toContainText('The cart of a user.');
     await card(page).locator('.edit-open').click();
     await field.fill('Keeps what a user buys.');
-    await card(page).locator('.edit-save').click();
+    await save(page);
     await expect(card(page).locator('.text-from')).toHaveText(['From the description file', 'From the doc comment']);
     expect(fs.readFileSync(path.join(repo.root, 'lib/cart.ts'), 'utf8')).toBe(FILES['lib/cart.ts']);
     // The code changes: a quiet line, at the next start.
@@ -153,7 +109,7 @@ test('a file that changed is never written over, and a commit that git refuses s
     const field = card(page).locator('.edit-field');
     await field.fill('Mine.');
     repo.run(['describe', 'lib/pay.ts', 'Of an agent.', '--by', 'tool/model']);
-    await card(page).locator('.edit-save').click();
+    await save(page);
     const failed = card(page).locator('.edit-note.failed');
     await expect(failed).toHaveText('Someone changed this description file after the page loaded (for example an agent). Your text is not saved. Copy it, then reload the page.');
     await expect(field).toHaveValue('Mine.');
@@ -164,14 +120,14 @@ test('a file that changed is never written over, and a commit that git refuses s
     await expect(card(page).locator('.about .doc')).toHaveText('Of an agent.');
     await card(page).locator('.edit-open').click();
     await field.fill('Mine.');
-    await card(page).locator('.edit-save').click();
+    await save(page);
     const merge = path.join(repo.root, '.git', 'MERGE_HEAD');
     fs.writeFileSync(merge, repo.git(['rev-parse', 'HEAD']));
-    await card(page).locator('.edit-commit').click();
+    await commit(page);
     await expect(failed).toHaveText('A merge is in progress. Commit the description file with the merge.');
     fs.rmSync(merge);
     fs.writeFileSync(path.join(repo.root, '.git', 'hooks', 'commit-msg'), '#!/bin/sh\necho "no ticket" >&2\nexit 1\n', { mode: 0o755 });
-    await card(page).locator('.edit-commit').click();
+    await commit(page);
     await expect(failed).toHaveText('A git hook stopped the commit:');
     await expect(card(page).locator('.edit pre')).toContainText('no ticket');
     await expect(card(page).locator('.edit-commit')).toBeEnabled();
@@ -210,7 +166,7 @@ test('a file that git ignores has Save, a quiet line that says why, and no Commi
     await open(page, server, 'pay.ts');
     await card(page).locator('.edit-open').click();
     await card(page).locator('.edit-field').fill('Only here.');
-    await card(page).locator('.edit-save').click();
+    await save(page);
     await expect(card(page).locator('.edit-note')).toHaveText(`✓ Saved in ${FILE}.`);
     await expect(card(page).locator('.edit-say')).toHaveText('git ignores this file, so there is nothing to commit. The text is only on this computer.');
     await expect(card(page).locator('.edit-commit')).toHaveCount(0);
@@ -239,7 +195,7 @@ test('Share of a served page has the saved text and not the name of the person (
     await open(page, server, 'pay.ts');
     await card(page).locator('.edit-open').click();
     await card(page).locator('.edit-field').fill('Pays an order.');
-    await card(page).locator('.edit-save').click();
+    await save(page);
     await expect(card(page).locator('.about .age')).toContainText('Written by Ada on');
     await page.locator('#share').click();
     await expect(page.locator('#tip')).toContainText('Link copied.');

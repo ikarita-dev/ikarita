@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:06:00+09:00" }
 ---
 
 # Changelog
@@ -102,6 +102,12 @@ a description and share the map. This was so in each version with the local serv
 only at an address with a secret, which your command prints. Each other address gives a page with
 no data. Another computer could never ask this server.
 
+**Each command can be a little faster.** After a call of `git` or `go`, ikarita could wait 20 ms for
+nothing. It happened by chance, in each version until now, and a command makes many such calls.
+
+**No click and no key is lost.** When the list of the changes came late, a click on Commit could do
+nothing, and the next keys in a description could go nowhere. Now neither is lost.
+
 **What you can notice:** an open page of an older server does not open the new map. Use the page that
 opened last. A bookmark of `http://127.0.0.1:4317/` does not work any more.
 
@@ -123,7 +129,7 @@ In the committed map, only the version changes.
 
 An update from an older version also brings what each version below changed.
 
-## `0.1.0-alpha.42`
+## `0.1.0-alpha.42` (2026-12-27)
 
 New since `0.1.0-alpha.41`: **right checks for Ruby on Rails.** The older versions could show a
 sign-in check on an address that is open to all. A person could then believe that the address is
@@ -169,7 +175,7 @@ can change. For each other repository, only the version changes.
 
 An update from an older version also brings what each version below changed.
 
-## `0.1.0-alpha.41`
+## `0.1.0-alpha.41` (2026-12-27)
 
 New since `0.1.0-alpha.40`: **right addresses for Rust.** In an app with Axum, the map could
 show an address that the app does not have, or show an address without its first part. A person who
@@ -223,7 +229,7 @@ An update from `0.1.0-alpha.35` or older changes more, for example the pages of 
 Rails app: see the
 [README of 0.1.0-alpha.36](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.36/README.md#status).
 
-## `0.1.0-alpha.40` (2026-12-26)
+## `0.1.0-alpha.40` (2026-12-27)
 
 New since `0.1.0-alpha.39`: **a repository with Rust gets a map, also with no Rust on your
 computer.** And one broken file does not stop the map of the complete repository any more.
