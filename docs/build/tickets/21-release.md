@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:10:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T23:21:27+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,33 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`, on
+2026-12-26; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018,
+D1019, in `33d` and `35a`). The release adds no crate. The map data keeps format 10 and the
+snapshot keeps version 20.
+
+- **The public repositories.** Of 30 clones, 7 have another map. In windmill, 44 addresses go and
+  23 come (1 060 before, 1 039 now); in openobserve, 13 go and 22 come (2 533 before, 2 542 now).
+  Of each, 20 random addresses were compared with the code by hand: all 40 are right. In windmill,
+  7 addresses behind `if T::CONSTANT` are still wrong, and the map names the place.
+- **A repository on `0.1.0-alpha.40`.** Local builds of the two versions, with the mark of a
+  release, ran on each of the 195 examples. `0.1.0-alpha.40` can make the map of 194. `check` on
+  the old map gives exit 1, and `check` of `0.1.0-alpha.40` on the new map gives exit 2. After
+  `map`, `check` gives exit 0 for 193; `committed-map-safety` fails, as it must. In all 194 only
+  the version changes.
+- **The size of the page.** The style and the script have 213 282 bytes from the local server,
+  222 791 as a local page in a file, 212 721 in the mode `file` and 219 364 in the mode
+  `shared`, with a limit of 224 000 for each.
+- **The first picture** of `example-fleet` shows in 254 to 272 ms on the normal machine in three runs (12g),
+  and the served page in 120 ms. The limit is 300 ms.
+- **The work of `open --out`** is the same as in `0.1.0-alpha.40` for windmill, openobserve and
+  `dubinc/dub`, in instructions of the processor (less than 5 % of difference, in both directions).
+- **An older share.** A share of `0.1.0-alpha.40` has the same keys as one of `0.1.0-alpha.39`, so
+  its test uses `snapshot-20.json` too.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit, with the smallest app
+  of each language: 1 467 pass and 13 are skipped. The tests of the share service (34) and of
+  `share` (29) pass. `cargo xtask ci` runs as the last step, on the last commit itself.
 
 The release `0.1.0-alpha.40` is prepared on `release/0.1.0-alpha.40`, on
 2026-12-26; nothing is published. Each repository with Rust has a map (I26, D986, in `04a`), one
