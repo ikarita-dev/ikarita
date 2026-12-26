@@ -6,7 +6,7 @@
 #
 #   curl -fsSL https://ikarita.dev/install.sh | sh
 #
-# IKARITA_VERSION       the version to install (default: 0.1.0-alpha.35)
+# IKARITA_VERSION       the version to install (default: 0.1.0-alpha.36)
 # IKARITA_INSTALL_DIR   the folder of the binary (default: ~/.local/bin)
 # IKARITA_NO_SKILL=1    do not install the skill
 #
@@ -18,7 +18,7 @@ set -u
 
 NAME="ikarita"
 REPO="https://github.com/ikarita-dev/ikarita"
-SITE_VERSION="0.1.0-alpha.35"
+SITE_VERSION="0.1.0-alpha.36"
 
 say() { printf '%s\n' "$*"; }
 note() { printf '%s install: %s\n' "$NAME" "$*" >&2; }

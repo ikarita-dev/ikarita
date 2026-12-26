@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:29:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:01:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -226,7 +226,9 @@ names the class, but the list had it because of `validates :message`.
 The release build on mastodon (`ikarita open`, three runs each in turn on one
 computer, on 2026-12-26): 0.1.0-alpha.32 takes 1.09, 1.09 and 1.17 s, this code 1.41, 1.48
 and 1.74 s. The middle values are 1.09 s and 1.48 s: 36 % more. The most memory goes from
-127 to 165 MB. In the speed test, Ruby had 1.25 of its old usual share (at most 1.5) on a quiet
+127 to 165 MB. The final code, five runs each in turn on a quiet computer:
+0.1.0-alpha.35 takes 1.01 to 1.67 s and 0.1.0-alpha.36 1.43 to 1.52 s. The middle values
+are 1.09 s and 1.46 s. In the speed test, Ruby had 1.25 of its old usual share (at most 1.5) on a quiet
 computer and up to 1.52 on a busy one, so its usual share has a new number (D957). It
 grows 3.45 times for 4 times the files.
 

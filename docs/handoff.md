@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:33:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:46:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -23,8 +23,11 @@ and the newest entries of the [log](/log.md).
 - **Prepared after it, not published:** `0.1.0-alpha.35` on `release/0.1.0-alpha.35`:
   what an address does now that it did not do before (I12), and the commit that
   `ikarita map` suggests (I15). The owner accepted the form of I12 on 2026-12-26.
+- **Prepared after it, not published:** `0.1.0-alpha.36` on `release/0.1.0-alpha.36`:
+  the addresses to check for Rails (I9), and one closed row for the approximate addresses
+  of each framework (D956).
 - **In work:** the columns of a table and a query to copy (I14), on
-  `feat/table-columns`. The addresses to check for Rails (I9).
+  `feat/table-columns`.
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -35,8 +38,8 @@ and the newest entries of the [log](/log.md).
 - **Branches with work on them:** `release/0.1.0-alpha.34` (with
   `feat/home-page`, `feat/next-request` and `feat/next-addresses`),
   `release/0.1.0-alpha.35` (with `feat/address-before-after`, its prototype
-  `proto/address-before-after`, and `feat/map-commit-example`), `feat/table-columns`,
-  `feat/rails-addresses`, and the branches of the audit (below).
+  `proto/address-before-after`, and `feat/map-commit-example`), `release/0.1.0-alpha.36`
+  (with `feat/rails-addresses`), `feat/table-columns`, and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.33`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
@@ -54,6 +57,13 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.36`** (prepared, not published): the addresses to check for Rails
+  ([33h](/spec/33h-request-map-rails-addresses.md), D950 to D955, D957, D958), and one
+  closed row for the approximate addresses, for each framework (D956). It repairs the
+  routes in `with_options` (D953), the files `test_<x>.rb` in `app/` (D954) and a stop with
+  no message (D951). Map data format 10, snapshot 19 (D959). No new crate. The way of one
+  address and "Different now" are not there for Rails. The owner has not confirmed the
+  decisions of the lead.
 - **`0.1.0-alpha.35`** (prepared, not published): what an address does now that it did
   not do before, and the place that makes a table
   ([36b](/spec/36b-address-before-after.md), D960 to D968), for Rust with Axum, Laravel
@@ -169,7 +179,7 @@ and the newest entries of the [log](/log.md).
   ([29a](/spec/29a-description-file.md) to
   [29c](/spec/29c-description-file-page.md)).
 
-The map data is format 10 and the snapshot is version 18 (D940). A share of
+The map data is format 10 and the snapshot is version 19 (D959). A share of
 an older version opens with the view of its version (D84). The records are
 in [ticket 21](/build/tickets/21-release.md). The owner gave the lead the
 open decisions and the publication of each finished release until release C
