@@ -55,7 +55,8 @@ function makeWhy(page) {
     let at = path;
     while (!paths.has(at) && at !== '') at = at.slice(0, Math.max(0, at.lastIndexOf('/')));
     for (let node = world.nodes.get(paths.get(at) ?? ''); node; node = world.nodes.get(node.parent)) {
-      const part = node.part || world.parts.get(node.carries);
+      // The row of an App in a folder box is not the object of the box.
+      const part = world.parts.get(node.part?.name ?? node.carries) || node.part;
       if (part) return nearestApp(part, world.parts);
     }
     return undefined;

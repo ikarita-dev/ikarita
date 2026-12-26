@@ -40,7 +40,7 @@ Indirect: 16 more parts, through the parts above.
 ## Used by
 
 - [binary `src/main.rs`](../../binary-ikarita.md) · approximate · path in the code · [`src/main.rs:21`](../../../../../../src/main.rs#L21)
-- [module `ikarita::cli`](../../cli.md) · approximate · `use` line · [`src/cli.rs:16`](../../../../../../src/cli.rs#L16)
+- [module `ikarita::cli`](../../cli.md) · approximate · `use` line · [`src/cli.rs:17`](../../../../../../src/cli.rs#L17)
 - [module `ikarita::commands::open::result`](result.md) · approximate · `use` line · [`src/commands/open/result.rs:8`](../../../../../../src/commands/open/result.rs#L8)
 
 ## Neighbours

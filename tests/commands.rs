@@ -8,10 +8,13 @@
 
 mod commands {
     pub mod check;
+    pub mod comment;
+    pub mod comment_job;
     pub mod executable;
     pub mod fleet;
     pub mod folder;
     pub mod git_environment;
+    pub mod github;
     pub mod harness;
     pub mod help;
     pub mod help_describe;

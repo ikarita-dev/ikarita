@@ -32,6 +32,27 @@ fn lines(stdout: &[u8]) -> Vec<String> {
 }
 
 impl Git {
+    /// The newest commit that both commits have (`git merge-base`), or
+    /// `None` when they have none, or when a shallow clone does not have it.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails for another reason.
+    pub fn merge_base(
+        &self,
+        top: &Path,
+        one: &str,
+        other: &str,
+    ) -> Result<Option<String>, GitError> {
+        const COMMAND: &str = "git merge-base";
+        let finished = self.call(top, &["merge-base", one, other], COMMAND)?;
+        match finished.code {
+            Some(0) => Ok(lines(&finished.stdout).into_iter().next()),
+            Some(1) => Ok(None),
+            _ => Err(failed(COMMAND, &finished.stderr)),
+        }
+    }
+
     /// The commits of `commits` that are in the repository and are
     /// ancestors of `of` (`of` itself included).
     ///

@@ -36,11 +36,11 @@ None.
 - [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:26`](../../../../src/snapshot.rs#L26)
 - [module `ikarita::unread_json`](unread_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:27`](../../../../src/snapshot.rs#L27)
 
-Indirect: 36 more parts, through the parts above.
+Indirect: 37 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 7 relations of parts inside · [`src/commands/now.rs:22`](../../../../src/commands/now.rs#L22)
+- [module `ikarita::commands`](commands.md) · approximate · 8 relations of parts inside · [`src/commands/comment.rs:23`](../../../../src/commands/comment.rs#L23)
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:17`](../../../../src/history/links.rs#L17)
 - [module `ikarita::serve`](serve.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
 

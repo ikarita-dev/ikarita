@@ -32,7 +32,7 @@ None.
 - [module `ikarita-reader-rust::request::words`](../words.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:15`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L15)
 - [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/request/outline/body.rs:16`](../../../../../../crates/reader-rust/src/request/outline/body.rs#L16)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

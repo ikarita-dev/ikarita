@@ -134,6 +134,8 @@ pub struct NotFollowed {
 pub enum RouteGap {
     /// The router libraries of the App whose form the reader does not read.
     Libraries(Vec<String>),
+    /// A route call that the reader does not know.
+    Call,
 }
 
 /// One route with the first place of its path.

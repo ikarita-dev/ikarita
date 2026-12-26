@@ -24,17 +24,17 @@ None.
 ## Uses
 
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`src/cli.rs:13`](../../../../src/cli.rs#L13)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 7 relations of parts inside · [`src/cli.rs:13`](../../../../src/cli.rs#L13)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:14`](../../../../src/cli/args.rs#L14)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 10 relations of parts inside · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
-- [module `ikarita::defects`](defects.md) · approximate · `use` line · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
-- [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:21`](../../../../src/cli.rs#L21)
-- [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/cli.rs:22`](../../../../src/cli.rs#L22)
-- [module `ikarita::messages`](messages.md) · approximate · 2 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
-- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:23`](../../../../src/cli.rs#L23)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 11 relations of parts inside · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
+- [module `ikarita::defects`](defects.md) · approximate · `use` line · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:21`](../../../../src/cli.rs#L21)
+- [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:22`](../../../../src/cli.rs#L22)
+- [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/cli.rs:23`](../../../../src/cli.rs#L23)
+- [module `ikarita::messages`](messages.md) · approximate · 3 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
+- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:24`](../../../../src/cli.rs#L24)
 
-Indirect: 37 more parts, through the parts above.
+Indirect: 38 more parts, through the parts above.
 
 ## Used by
 

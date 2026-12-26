@@ -32,11 +32,11 @@ None.
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/merge_driver.rs:14`](../../../../src/merge_driver.rs#L14)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/merge_driver.rs:16`](../../../../src/merge_driver.rs#L16)
 
-Indirect: 45 more parts, through the parts above.
+Indirect: 46 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:22`](../../../../src/cli.rs#L22)
+- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:23`](../../../../src/cli.rs#L23)
 
 Indirect: 23 more parts, through the parts above.
 

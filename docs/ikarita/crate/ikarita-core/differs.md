@@ -40,7 +40,28 @@ Indirect: 27 more parts, through the parts above.
 ## Used by
 
 - [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/commands/open/differs.rs:9`](../../../../src/commands/open/differs.rs#L9)
+- [module `ikarita-core::touched`](touched.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/touched.rs:11`](../../../../crates/core/src/touched.rs#L11)
 
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_core__touched["module touched"]:::outside
+  subgraph crate__ikarita_core__differs ["module differs"]
+    crate__ikarita_core__differs__plain["module plain"]
+  end
+  crate__ikarita_core__touched -.-> crate__ikarita_core__differs__plain
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::differs::plain`](differs/plain.md) · One address at two points of the code (36b): the names of its parameters do not count. · uses 0, used by 1

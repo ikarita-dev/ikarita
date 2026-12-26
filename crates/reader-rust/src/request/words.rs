@@ -199,8 +199,17 @@ pub(super) fn verb(name: &str) -> Option<&'static str> {
     verbs.find(|(own, _)| *own == name).map(|(_, word)| *word)
 }
 
-/// The methods of a router that the reader follows.
-pub(super) const ROUTER: [&str; 5] = ["route", "nest", "nest_service", "merge", "fallback"];
+/// The methods of a router that the reader follows. `route_with_tsr` of
+/// axum-extra is `route`; the path with, or without, the last `/` only sends
+/// the browser to it.
+pub(super) const ROUTER: [&str; 6] = [
+    "route",
+    "route_with_tsr",
+    "nest",
+    "nest_service",
+    "merge",
+    "fallback",
+];
 
 /// The libraries that get the text of a query.
 pub(super) const SQL_LIBRARIES: [&str; 11] = [

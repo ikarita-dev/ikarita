@@ -31,19 +31,25 @@ fn not_followed(app: &str, gaps: Vec<RouteGap>) -> NotFollowed {
 
 #[test]
 fn the_number_says_that_more_routes_are_not_read() {
-    let gap = || vec![RouteGap::Libraries(vec!["utoipa-axum".to_owned()])];
-    let flow = flow(|facts| facts.not_followed = vec![not_followed("crate:shop", gap())]);
-    assert_eq!(
-        own(&flow, "routes.rs").lines[0],
-        "2 URLs · more are not read"
-    );
-    assert_eq!(
-        flow.summary,
-        "2 URLs in 1 file · more are not read · a request can reach 1 table · 1 page shown"
-    );
-    // The line is a button with a border and a sign: the box does not cut it.
-    let text = text_width("2 URLs · more are not read", LINE);
-    assert!(width(&[own(&flow, "routes.rs")], 0) >= 22 + text + 25);
+    for gap in [
+        RouteGap::Libraries(vec!["utoipa-axum".to_owned()]),
+        RouteGap::Call,
+    ] {
+        let flow =
+            flow(|facts| facts.not_followed = vec![not_followed("crate:shop", vec![gap.clone()])]);
+        assert_eq!(
+            own(&flow, "routes.rs").lines[0],
+            "2 URLs · more are not read"
+        );
+        assert_eq!(
+            flow.summary,
+            "2 URLs in 1 file · more are not read · a request can reach 1 table · 1 page shown"
+        );
+        // The line is a button with a border and a sign: the box does not cut
+        // it.
+        let text = text_width("2 URLs · more are not read", LINE);
+        assert!(width(&[own(&flow, "routes.rs")], 0) >= 22 + text + 25);
+    }
 }
 
 #[test]

@@ -12,7 +12,7 @@ use crate::source::FileBytes;
 use crate::tests::maps::MapMaker;
 
 /// The code of `sign_in` and of `limit`, which it runs.
-const CODE: &str =
+pub(crate) const CODE: &str =
     "fn sign_in() {\n    limit();\n    answer(200)\n}\n\nfn limit() {\n    write(1)\n}\n";
 
 struct OneFile(String);
@@ -38,9 +38,21 @@ impl CommentReader for OneFile {
     }
 }
 
-/// The addresses of an app with this code. Each route of `labels` runs
-/// `sign_in`; `limit` writes each table of `tables`.
+/// The addresses of `made`.
 fn app(code: &str, labels: &[&str], tables: &[&str], service: bool) -> Addresses {
+    ways(&made(code, labels, tables, service), code, &[])
+}
+
+/// The addresses of a map with this code, with each function of `whole`.
+pub(crate) fn ways(made: &CoreMap, code: &str, whole: &[&str]) -> Addresses {
+    let file = OneFile(code.to_owned());
+    let whole = whole.iter().map(|path| (*path).to_owned()).collect();
+    addresses(made, &file, &file, &whole).expect("the addresses")
+}
+
+/// The map of an app with this code. Each route of `labels` runs
+/// `sign_in`; `limit` writes each table of `tables`.
+pub(crate) fn made(code: &str, labels: &[&str], tables: &[&str], service: bool) -> CoreMap {
     let mut map = MapMaker::new()
         .tops(&["crate:a", "r2:mail"])
         .uses("crate:a", "r2:mail", FactKind::Binding)
@@ -110,7 +122,7 @@ fn app(code: &str, labels: &[&str], tables: &[&str], service: bool) -> Addresses
     };
     let reader = ReaderId::Rust;
     let reach = reach(&map, &[ReaderFacts { reader, facts }]);
-    let made = CoreMap {
+    CoreMap {
         map,
         contents: Vec::new(),
         tree: Default::default(),
@@ -121,9 +133,7 @@ fn app(code: &str, labels: &[&str], tables: &[&str], service: bool) -> Addresses
         tables: Default::default(),
         tables_made: Vec::new(),
         work: Default::default(),
-    };
-    let file = OneFile(code.to_owned());
-    addresses(&made, &file, &file).expect("the addresses")
+    }
 }
 
 fn between(before: &Addresses, after: &Addresses) -> Differs {

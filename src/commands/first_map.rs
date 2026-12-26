@@ -14,7 +14,9 @@ use crate::messages::{
 };
 use crate::output::Output;
 use crate::repository::Repository;
-use crate::setup::ci_job::{JobFile, go_mod_of, job_path, job_text, raise_version, write_job};
+use crate::setup::ci_job::{
+    JobFile, go_mod_of, job_path, job_paths, job_text, raise_version, write_job,
+};
 use crate::setup::{HookState, Report, check_hooks, in_ci, install};
 use crate::skill::at_map::{Done, skill_at_map};
 use crate::skill::home;
@@ -94,7 +96,7 @@ pub fn job_setup(
     let root = &repository.root;
     let path = job_path();
     let text = job_text(version, go_mod_of(root, map).as_deref());
-    let job = match write_job(root, &text, dry_run) {
+    let job = match write_job(root, &path, &text, dry_run) {
         Ok(JobFile::Written) => Some(("ci-job-written", ci_job_written(&path))),
         Ok(JobFile::NotWritten) => Some(("ci-job-not-written", ci_job_not_written(&path))),
         Ok(JobFile::Same) => None,
@@ -121,7 +123,7 @@ pub fn job_setup(
 }
 
 /// The map has a newer version (11c): the line of the version of the CI
-/// job file changes, and the note `version-raised`.
+/// job files changes, and the note `version-raised`.
 ///
 /// # Errors
 ///
@@ -132,7 +134,10 @@ pub fn raise(
     old: &str,
     output: &mut Output,
 ) -> Result<(), ErrorMessage> {
-    raise_version(&repository.root, tool).map_err(|error| write_failed(&job_path(), &error))?;
+    for path in job_paths() {
+        let raised = raise_version(&repository.root, &path, tool);
+        raised.map_err(|error| write_failed(&path, &error))?;
+    }
     output.note(version_raised(tool, old));
     Ok(())
 }

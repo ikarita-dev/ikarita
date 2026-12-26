@@ -32,7 +32,7 @@ None.
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/hook/job.rs:13`](../../../../../src/hook/job.rs#L13)
 - [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/hook/job.rs:14`](../../../../../src/hook/job.rs#L14)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/hook/job.rs:15`](../../../../../src/hook/job.rs#L15)
-- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/hook/job.rs:16`](../../../../../src/hook/job.rs#L16)
+- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/hook/job.rs:17`](../../../../../src/hook/job.rs#L17)
 
 ## Used by
 

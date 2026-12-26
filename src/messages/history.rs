@@ -3,6 +3,7 @@
 
 use super::{Notice, short, whole};
 use crate::errors::ErrorMessage;
+use ikarita_model::NAME;
 
 /// `since-not-commit`: `--since` is not a commit (13a). `revision` is the
 /// text that the developer gave.
@@ -36,4 +37,44 @@ pub fn compared_map_failed(commit: &str, message: &str) -> Notice {
             short(commit)
         ),
     }
+}
+
+/// `nothing-to-compare`: `comment` with no commit before `HEAD` (37a).
+#[must_use]
+pub fn nothing_to_compare() -> ErrorMessage {
+    whole(
+        "nothing-to-compare",
+        "there is no commit before HEAD to compare with. In a shallow clone, get one more commit (git fetch --deepen 1); else give --since <revision>.".to_owned(),
+    )
+}
+
+/// The note `no-comment`: the change touches no part of the app.
+#[must_use]
+pub fn no_comment() -> Notice {
+    Notice {
+        code: "no-comment",
+        message: "no part of the app changed, so there is no comment.".to_owned(),
+    }
+}
+
+/// `comment-job-exists`: `comment --on`, and another file has the path (37b).
+#[must_use]
+pub fn comment_job_exists(path: &str) -> ErrorMessage {
+    whole(
+        "comment-job-exists",
+        format!(
+            "{path} exists with another text, and {NAME} does not write over it. To get the text of this version, delete the file and run \"{NAME} comment --on\" again."
+        ),
+    )
+}
+
+/// `comment-job-not-release`: `comment --on` of a build from source (37b).
+#[must_use]
+pub fn comment_job_not_release(path: &str) -> ErrorMessage {
+    whole(
+        "comment-job-not-release",
+        format!(
+            "did not write {path}: this build of {NAME} is not a release, and the job installs its version from crates.io. Run the command with a release."
+        ),
+    )
 }

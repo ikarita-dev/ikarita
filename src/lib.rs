@@ -10,6 +10,7 @@ pub mod change_json;
 pub mod cli;
 pub mod code_tree;
 pub mod commands;
+pub mod comment;
 pub mod comment_reader;
 pub mod compare;
 pub mod defects;

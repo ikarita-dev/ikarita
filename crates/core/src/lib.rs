@@ -38,6 +38,7 @@ mod served;
 mod services;
 mod shown_at;
 mod source;
+mod touched;
 mod tree;
 mod unread;
 
@@ -74,10 +75,11 @@ pub use places::{
     Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
     PathPlace, QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
 };
-pub use reach::{Reach, Reached, WayFile, WayFunction, WayUse, Ways};
+pub use reach::{Reach, Reached, Runs, WayFile, WayFunction, WayUse, Ways};
 pub use request::{Item, LineLook, Look, More, Request, Row as FrameRow};
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes, NotRead, ReadFile};
+pub use touched::{Difference, Known, PartState, Points, Touched, TouchedPart, Url, touched};
 pub use tree::{
     Entry as TreeEntry, EntryKind, PartTree, Reason, Row, Sign, Top, TopFolder, TreeFacts,
     TreeInput, tree_rows,

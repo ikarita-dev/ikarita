@@ -41,6 +41,14 @@ pub enum Command {
         service: Option<String>,
         json: bool,
     },
+    /// `comment [--since <revision>] [--short] [--json]` and
+    /// `comment --on [--json]` (37b).
+    Comment {
+        on: bool,
+        since: Option<String>,
+        short: bool,
+        json: bool,
+    },
     /// `describe <part> <text> [--by <actor>]`, `describe <part>
     /// --remove`, or `describe --stale | --import | --prune` (29b).
     Describe(Describe),
@@ -77,6 +85,7 @@ pub enum Topic {
     Map,
     Check,
     Open,
+    Comment,
     Describe,
     Share,
     Unshare,
@@ -292,6 +301,15 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
                 service: value("--service"),
                 since: value("--since"),
                 list,
+                json: has("--json"),
+            }
+        }
+        Topic::Comment => {
+            words::only_on(has("--on"), value("--since").is_some(), has("--short"))?;
+            Command::Comment {
+                on: has("--on"),
+                since: value("--since"),
+                short: has("--short"),
                 json: has("--json"),
             }
         }

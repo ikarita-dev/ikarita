@@ -18,7 +18,7 @@ use crate::description_file::keep_commit;
 use crate::errors::ErrorMessage;
 use crate::messages::{commit_replaced, of_git};
 use crate::repository::Repository;
-use crate::setup::ci_job::job_path;
+use crate::setup::ci_job::job_paths;
 
 /// The replacement of a merge commit (11a, post-merge; D120).
 pub fn post_merge(
@@ -121,7 +121,8 @@ pub fn post_commit(
     after.map_err(|error| {
         let mut paths = vec![map_folder()];
         if raised.is_some() {
-            paths.push(job_path());
+            let jobs = job_paths().into_iter();
+            paths.extend(jobs.filter(|path| repository.root.join(path).is_file()));
         }
         Failure::Index {
             commit: state

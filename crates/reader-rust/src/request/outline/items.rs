@@ -195,7 +195,7 @@ impl Items {
             module: self.module.clone(),
             owner,
             name: unraw(name),
-            line: super::expr::first_line(value),
+            line: super::text::first_line(value),
             text,
         });
     }

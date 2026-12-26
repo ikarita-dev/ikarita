@@ -172,7 +172,7 @@ fn a_router_of_a_function_that_is_a_value_has_an_open_start() {
         [
             "GET /… src/lib.rs:1",
             "GET /…/{*path} src/lib.rs:1",
-            "! Axum routes of a function that the code passes as a value: the map cannot read the start of their address, and shows it as `…` src/lib.rs:1",
+            "! Axum routes of a function that the code passes as a value: the map cannot read the start of their address, and shows it as … src/lib.rs:1",
         ]
     );
     // A call of the function itself says that there is no prefix.

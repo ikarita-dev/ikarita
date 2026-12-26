@@ -23,6 +23,7 @@ None.
 
 ## Uses
 
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/messages/history.rs:6`](../../../../../src/messages/history.rs#L6)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/messages/history.rs:5`](../../../../../src/messages/history.rs#L5)
 
 ## Used by
@@ -33,8 +34,10 @@ None.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__errors["module errors"]:::outside
   crate__ikarita__messages__history["module history"]:::this
+  crate__ikarita__messages__history -.-> crate__ikarita_model
   crate__ikarita__messages__history -.-> crate__ikarita__errors
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

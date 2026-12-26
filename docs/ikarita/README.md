@@ -47,11 +47,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/reader-wrangler/src/lib.rs:196`](../../crates/reader-wrangler/src/lib.rs#L196)
   - [`src/agents.rs:79`](../../src/agents.rs#L79)
   - [`src/code_tree.rs:123`](../../src/code_tree.rs#L123)
-  - [`src/commands.rs:248`](../../src/commands.rs#L248)
+  - [`src/commands.rs:249`](../../src/commands.rs#L249)
   - [`src/commands/open/browser.rs:76`](../../src/commands/open/browser.rs#L76)
   - [`src/commands/open/page_file.rs:107`](../../src/commands/open/page_file.rs#L107)
   - [`src/commands/open/running.rs:39`](../../src/commands/open/running.rs#L39)
-  - [`src/commands/to_commit.rs:202`](../../src/commands/to_commit.rs#L202)
+  - [`src/commands/to_commit.rs:205`](../../src/commands/to_commit.rs#L205)
   - [`src/comment_reader.rs:100`](../../src/comment_reader.rs#L100)
   - [`src/compare.rs:83`](../../src/compare.rs#L83)
   - [`src/description_file.rs:101`](../../src/description_file.rs#L101)
@@ -68,8 +68,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/merge_driver.rs:33`](../../src/merge_driver.rs#L33)
   - [`src/serve/describe.rs:47`](../../src/serve/describe.rs#L47)
   - [`src/settings.rs:39`](../../src/settings.rs#L39)
-  - [`src/setup.rs:54`](../../src/setup.rs#L54)
-  - [`src/setup/ci_job.rs:110`](../../src/setup/ci_job.rs#L110)
+  - [`src/setup.rs:55`](../../src/setup.rs#L55)
+  - [`src/setup/ci_job.rs:119`](../../src/setup/ci_job.rs#L119)
   - [`src/sharing/record.rs:120`](../../src/sharing/record.rs#L120)
   - [`src/write.rs:177`](../../src/write.rs#L177)
   - [`xtask/src/exceptions.rs:30`](../../xtask/src/exceptions.rs#L30)
@@ -99,11 +99,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Languages that the map cannot read
 
-- Shell: 2 files
+- Shell: 4 files
 
 ## Descriptions
 
-0 of 915 parts have no description.
+0 of 931 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

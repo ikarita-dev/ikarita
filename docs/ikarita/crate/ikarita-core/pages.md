@@ -39,6 +39,7 @@ Indirect: 24 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/entries.rs:12`](../../../../crates/core/src/entries.rs#L12)
+- [module `ikarita-core::touched`](touched.md) · approximate · 1 relation of a part inside · [`crates/core/src/touched/parts.rs:11`](../../../../crates/core/src/touched/parts.rs#L11)
 
 Indirect: 2 more parts, through the parts above.
 

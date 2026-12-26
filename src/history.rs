@@ -24,12 +24,13 @@ mod old_map;
 mod point;
 pub mod time;
 
+use std::collections::BTreeSet;
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::Duration;
 
-use ikarita_core::{Addresses, map_folder};
+use ikarita_core::{Addresses, CoreMap, map_folder};
 use ikarita_git::{Git, Reason, StatusEntry};
 use ikarita_model::Map;
 
@@ -224,7 +225,23 @@ impl<'a> History<'a> {
     ///
     /// The error of the export, of a reader or of the core.
     pub fn addresses(&self, commit: &str) -> Result<Addresses, ErrorMessage> {
-        addresses::of_commit(self.git, self.top, self.path.clone(), commit)
+        let found = self.map_and_addresses(commit, &BTreeSet::new());
+        found.map(|(_, ways)| ways)
+    }
+
+    /// The map of a commit with the routes that reach each file, which the
+    /// cache does not keep, and the ways of its addresses (37a). Each function
+    /// of the files `whole` counts.
+    ///
+    /// # Errors
+    ///
+    /// As `addresses`.
+    pub fn map_and_addresses(
+        &self,
+        commit: &str,
+        whole: &BTreeSet<String>,
+    ) -> Result<(CoreMap, Addresses), ErrorMessage> {
+        addresses::of_commit(self.git, self.top, self.path.clone(), commit, whole)
     }
 
     /// The ages of the descriptions of the map of now (13b): the ones that

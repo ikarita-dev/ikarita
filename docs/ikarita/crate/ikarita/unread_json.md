@@ -38,6 +38,7 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
+- [module `ikarita::comment`](comment.md) · approximate · 2 relations of parts inside · [`src/comment/json.rs:8`](../../../../src/comment/json.rs#L8)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:27`](../../../../src/snapshot.rs#L27)
 
 Indirect: 23 more parts, through the parts above.
@@ -48,9 +49,11 @@ Indirect: 23 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
+  crate__ikarita__comment["module comment"]
   crate__ikarita__snapshot["module snapshot"]
   crate__ikarita__unread_Ujson["module unread_json"]:::this
   crate__ikarita__commands -.-> crate__ikarita__unread_Ujson
+  crate__ikarita__comment -.-> crate__ikarita__unread_Ujson
   crate__ikarita__snapshot -.-> crate__ikarita__unread_Ujson
   crate__ikarita__unread_Ujson -.-> crate__ikarita_model
   classDef this stroke-width:3px

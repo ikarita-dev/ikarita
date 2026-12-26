@@ -201,6 +201,11 @@ impl<'f> Uses<'f> {
         }
     }
 
+    /// The lines of the function at this stop.
+    pub(super) fn lines(&self, stop: &Stop) -> Option<&'f FunctionLines> {
+        self.functions.get(stop).copied()
+    }
+
     /// Adds the way of one address. A class around a function does not run
     /// its other functions: they are no part of the way.
     pub(super) fn follow(
@@ -224,6 +229,9 @@ impl<'f> Uses<'f> {
             for at in graph.walk(one.start, sure, true, seen) {
                 best.entry(at).or_insert(sure);
             }
+        }
+        for (at, _) in best.iter().filter(|(_, sure)| **sure) {
+            seen.runs[*at].push(number);
         }
         // The best answer of each use.
         let mut all: BTreeMap<(&FunctionLines, u32, &WayUse), bool> = BTreeMap::new();

@@ -30,9 +30,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
-- [module `ikarita-core::run`](run.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/reach.rs:8`](../../../../crates/core/src/reach.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/core/src/reach.rs:6`](../../../../crates/core/src/reach.rs#L6)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/reach.rs:9`](../../../../crates/core/src/reach.rs#L9)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/reach.rs:10`](../../../../crates/core/src/reach.rs#L10)
 
 Indirect: 28 more parts, through the parts above.
 
@@ -41,6 +41,7 @@ Indirect: 28 more parts, through the parts above.
 - [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:24`](../../../../crates/core/src/build.rs#L24)
 - [module `ikarita-core::differs`](differs.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:15`](../../../../crates/core/src/differs.rs#L15)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
+- [module `ikarita-core::touched`](touched.md) · approximate · 2 relations of parts inside · [`crates/core/src/touched/parts.rs:12`](../../../../crates/core/src/touched/parts.rs#L12)
 
 Indirect: 24 more parts, through the parts above.
 
@@ -55,12 +56,14 @@ flowchart TB
   crate__ikarita_core__reach["module reach"]:::this
   crate__ikarita_core__request["module request"]
   crate__ikarita_core__run["module run"]
+  crate__ikarita_core__touched["module touched"]
   crate__ikarita_core__build -.-> crate__ikarita_core__reach
   crate__ikarita_core__differs -.-> crate__ikarita_core__reach
   crate__ikarita_core__pages -.-> crate__ikarita_core__reach
   crate__ikarita_core__reach -.-> crate__ikarita_model
   crate__ikarita_core__reach -.-> crate__ikarita_core__request
   crate__ikarita_core__reach -.-> crate__ikarita_core__run
+  crate__ikarita_core__touched -.-> crate__ikarita_core__reach
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
