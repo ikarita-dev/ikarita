@@ -51,6 +51,15 @@ Faster, for each language: `Different now`, the git hook and `ikarita check` do 
 pictures, fonts, videos and other media any more. In a generated repository with 5 000 code
 files and 300 MB of media, `Different now` takes 1.7 s; it took 2.4 s. The map is the same.
 
+**Fixed:**
+
+- In a Next.js app, a call of another library was read as a query when its name was the one
+  of a Drizzle table: `stripe.checkout.sessions.create` was a write to the table `sessions`.
+  The picture had a line from this file to the database. Both are gone.
+- In a repository with a Next.js app and an app of another framework, the card of a commit
+  that changes both could say `No address uses another table, service or page.` ikarita does
+  not compare the addresses of Next.js yet, so the card does not say it any more.
+
 What each app has now:
 
 | | CakePHP, Laravel | Ruby on Rails | Next.js | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |
@@ -695,7 +704,8 @@ map sees a gap, the card says it:
 | SQL text, Supabase | the card says that it cannot name the table |
 | a database or a service in another package of the repository | the card names the package and does not follow it |
 | an address that the code makes from a variable | the card says it |
-| tRPC, a job, a layout, the middleware, or a service that the map does not know | only the list "What the map does not follow" says it |
+| a service that the map does not follow, through a package that gets a key, an address or a value of the environment | the last line of the way names the package |
+| tRPC, a job, a layout, the middleware, or an address outside that the code makes itself | only the list "What the map does not follow" says it |
 
 So for an app such as `nextjs/saas-starter` the way is almost complete, and for an app that
 uses Supabase or has its database in a package it has mostly gaps.

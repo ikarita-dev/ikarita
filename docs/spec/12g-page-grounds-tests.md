@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:05:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive

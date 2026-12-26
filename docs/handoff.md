@@ -59,7 +59,7 @@ and the newest entries of the [log](/log.md).
 ## 2. The last releases
 
 - **In work, `feat/next-follow`** (not released, nothing published): follow one address for
-  Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D997), with the
+  Next.js (I21, [35c](/spec/35c-follow-one-address-nextjs.md), D990 to D999), with the
   actions, the sign-in library and the gaps. Snapshot 20, map data format 10. Tables in SQL
   text, Supabase, tRPC and the packages of the repository come later. The owner has not
   confirmed the decisions of the lead.

@@ -4,7 +4,7 @@ title: "ikarita spec 35c — follow one address in a Next.js app"
 description: "How the way of one address works for a Next.js app: the page and what it asks, the sign-in library, the gaps, the nearest tables, the facts of the JavaScript reader, the data, the comparison with five public apps, and what comes later."
 tags: [ikarita, spec, page, request, javascript, nextjs]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:05:00+09:00" }
 ---
 
 A person selects an address of a Next.js app and sees only its way, as in
@@ -75,6 +75,38 @@ A package and the tables of a library have their sentence one time, at the first
 uses them. The other gaps stand at each step. With more than three, the others are behind
 `+n more gaps`.
 
+# The packages that the way does not follow
+
+After the last step, one quiet line names the packages that do something outside and whose
+work the card does not show (D998):
+
+```text
+It also uses packages that this way does not follow: @retracedhq/retraced and svix.
+```
+
+A package is in this line when all of these are true:
+
+- a `package.json` of the repository names it;
+- code on the way calls it on the server, not in a file with `"use client"`;
+- a call gives it a value of the environment (`twitter(process.env.KEY)`,
+  `Redis.fromEnv()`), or `new` or a function `…Client` gets an object with a key, a token,
+  an address or a host. `@vercel/edge-config` and `@vercel/kv` read their variable
+  themselves, so each call of them counts;
+- the card does not show its work: it is no outside service of the catalog, no engine whose
+  tables the reader names, no sign-in library of the steps, and not Next.js itself.
+
+`KEY: process.env.KEY` only passes the variable on, so a package that checks the environment
+is not named. The value is never in the data. With more than 5 names, the others are behind
+`+n more packages`.
+
+| Public app | Addresses | With this line | Names, on average and at most | With no rule, on average |
+| --- | --- | --- | --- | --- |
+| nextjs/saas-starter | 12 | 0 | 0 | 9.1 |
+| boxyhq/saas-starter-kit | 73 | 27 | 0.5, 2 | 8.5 |
+| chatbot-ui | 27 | 1 | 0, 1 | 5.9 |
+| dub | 336 | 299 | 4.0, 8 | 16.4 |
+| formbricks | 654 | 99 | 0.2, 2 | 20.5 |
+
 # A long list of tables
 
 With more than 6 tables, the card shows the 6 nearest to the address first, and the others
@@ -105,8 +137,9 @@ The snapshot is version 20 ([14a](/spec/14a-sharing.md)). In a row of `ways`
 
 - the asked code has a number too, after the ones of the addresses. `wayPieces` has one item
   for each: null, or the sentence of a library with `{}` for the name of the function;
-- a use has four new kinds: `asks` (the name is the number), `gap`, `once` (a gap that the
-  card says one time) and `through` (a function before a service, with its number of steps);
+- a use has five new kinds: `asks` (the name is the number), `gap`, `once` (a gap that the
+  card says one time) and `through` (a function before a service, with its number of steps) and
+  `package` (the name of a package that the way does not follow);
 - a use can have a sixth item: the addresses for which the table is one of the nearest;
 - `wayStarts` has the sentence of a file that shows a page, for each App.
 
@@ -144,7 +177,7 @@ tables and services before it looked at the answer of the tool.
 | exact and wrong | 0 |
 | `Perhaps` and right | 17 |
 | `Perhaps` and not true | 1: a value at run time turns this code off |
-| missing, a service that the map does not know | 67 |
+| missing as a step, a service that the map does not follow | 67 |
 | missing, other | 3, all in one address of dub whose card has a gap |
 
 - 10 more steps say that the map cannot name the table of a query. They are gaps, not tables.
@@ -153,10 +186,9 @@ tables and services before it looked at the answer of the tool.
 - An earlier `Perhaps` that was not true, OpenAI for an app that always gives its library
   another address, is gone.
 
-**A card can look complete when the map does not know a service.** The 67 missing ones are
-Axiom, Tinybird, Vercel Edge Config, R2, Svix, Retraced, a seller of domains, and Upstash
-Redis, which the map knows only as a database. Most of these cards have no gap. Only the list
-above says it.
+The 67 missing ones are Axiom, Tinybird, Vercel Edge Config, R2, Svix, Retraced, a seller of
+domains and Upstash Redis. The line of the packages now names 65 of them. The other two are an address outside
+that the code makes itself, and a method of a cache object that the map does not follow.
 
 The 12 addresses that the same draw gave for formbricks are not in the comparison: 11 have a
 gap for the package of the database, and one only sends the person to another address.
@@ -203,4 +235,4 @@ Other work ran on the computer, so the instructions are the better number.
 
 # The decisions
 
-D990 to D997, in [the decisions](/decisions.md).
+D990 to D999, in [the decisions](/decisions.md).

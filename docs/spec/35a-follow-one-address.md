@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:05:00+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -55,6 +55,11 @@ The same first picture, with each box in the same place (D853).
   the way. The routes have only the line to the code that answers; with no
   code, the line to the page. A line that the first picture hides stays
   hidden: a small box on the way has its number and no line.
+- **A line is dashed when each step that uses it says `Perhaps`**, and solid when
+  one step is sure (D999). For a line to a store or a service, the steps are the
+  ones whose code is in the box where the line starts, else each step that names
+  it. The normal picture does not change, and the legend has the words of the
+  picture that shows.
 - **The word of a line to a store is true for this address:** `reads`,
   `writes`, or `reads and writes`.
 - **The boxes say the real names:** the address, `BooksController::lend`,
