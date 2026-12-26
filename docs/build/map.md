@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:38:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:06:56+09:00" }
 ---
 
 ## Destination
@@ -195,7 +195,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.41` is the right addresses of a Rust app with Axum (`33d`, D1018, D1019): it is
   released, with no new crate, and with the new guide.
   `0.1.0-alpha.42` is the right checks of a Rails app (`33h`, D1030, D1031), only repairs: it is
-  prepared, with no new crate.
+  released, with no new crate.
   `0.1.0-alpha.43` is the list of the commits in the map that an agent opens, and the secret address
   of the local server (`23c`, D1021 to D1023): it is prepared, with no new crate.
 
