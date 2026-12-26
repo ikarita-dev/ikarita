@@ -80,6 +80,16 @@ impl<'t> Statement<'t> {
         Statement { text, words, at }.part(0..end.unwrap_or(words.len()))
     }
 
+    pub(super) fn words(self) -> &'t [Word] {
+        self.words
+    }
+
+    /// True when a part of the text is a value of the code.
+    pub(super) fn has_hole(self) -> bool {
+        let all = self.at.first().zip(self.at.last());
+        all.is_some_and(|(first, last)| self.text[first.start..last.end].contains(HOLE))
+    }
+
     fn part(self, own: Range<usize>) -> Self {
         Statement {
             text: self.text,
@@ -93,7 +103,7 @@ impl<'t> Statement<'t> {
     }
 
     /// The parts between the commas that are in no parentheses.
-    fn parts(self) -> Vec<Self> {
+    pub(super) fn parts(self) -> Vec<Self> {
         let (mut found, mut depth, mut start) = (Vec::new(), 0_usize, 0);
         for (at, word) in self.words.iter().enumerate() {
             match word {
@@ -111,7 +121,7 @@ impl<'t> Statement<'t> {
     }
 
     /// The words in the parentheses at the start, and the ones after them.
-    fn inside(self) -> Option<(Self, Self)> {
+    pub(super) fn inside(self) -> Option<(Self, Self)> {
         let mut depth = 0_usize;
         for (at, word) in self.words.iter().enumerate() {
             match word {
@@ -134,7 +144,7 @@ impl<'t> Statement<'t> {
     }
 
     /// The words that start the text are these ones, after `at`.
-    fn has(self, at: usize, own: &[&str]) -> bool {
+    pub(super) fn has(self, at: usize, own: &[&str]) -> bool {
         starts(self.words.get(at..).unwrap_or_default(), own)
     }
 
@@ -144,7 +154,7 @@ impl<'t> Statement<'t> {
     }
 
     /// True for a rule of the table, which is no column.
-    fn is_rule(self) -> bool {
+    pub(super) fn is_rule(self) -> bool {
         if self.is_one_of(&RULES) {
             return true;
         }
@@ -224,12 +234,10 @@ impl<'t> Statement<'t> {
         Some(own)
     }
 
-    /// One `ALTER TABLE`, from the word after the name of the table.
+    /// One action of `ALTER TABLE`.
     pub(super) fn change(self, own: &mut TableColumns) {
-        for action in self.parts() {
-            if action.apply(own).is_none() {
-                own.is_open = true;
-            }
+        if self.apply(own).is_none() {
+            own.is_open = true;
         }
     }
 

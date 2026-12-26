@@ -181,6 +181,12 @@ fn tables_made(all: &[ReaderFacts]) -> Vec<TableMade> {
                 columns.is_open = true;
             }
         }
+        if made.relations != own.relations {
+            made.relations = made.relations.take().or_else(|| own.relations.clone());
+            if let Some(relations) = &mut made.relations {
+                relations.is_open = true;
+            }
+        }
         for place in &own.places {
             if !made.places.contains(place) {
                 made.places.push(place.clone());

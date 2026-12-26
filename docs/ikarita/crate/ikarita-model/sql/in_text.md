@@ -24,11 +24,12 @@ None.
 ## Uses
 
 - [module `ikarita-model::sql::columns`](columns.md) · approximate · `use` line, path in the code · [`crates/model/src/sql/in_text.rs:4`](../../../../../crates/model/src/sql/in_text.rs#L4)
-- [module `ikarita-model::sql::words`](words.md) · approximate · `use` line · [`crates/model/src/sql/in_text.rs:5`](../../../../../crates/model/src/sql/in_text.rs#L5)
+- [module `ikarita-model::sql::keys`](keys.md) · approximate · `use` line, path in the code · [`crates/model/src/sql/in_text.rs:5`](../../../../../crates/model/src/sql/in_text.rs#L5)
+- [module `ikarita-model::sql::words`](words.md) · approximate · `use` line · [`crates/model/src/sql/in_text.rs:6`](../../../../../crates/model/src/sql/in_text.rs#L6)
 
 ## Used by
 
-- [module `ikarita-model::sql::schema`](schema.md) · approximate · `use` line, path in the code · [`crates/model/src/sql/schema.rs:7`](../../../../../crates/model/src/sql/schema.rs#L7)
+- [module `ikarita-model::sql::relations`](relations.md) · approximate · `use` line · [`crates/model/src/sql/relations.rs:8`](../../../../../crates/model/src/sql/relations.rs#L8)
 
 ## Neighbours
 
@@ -36,10 +37,12 @@ None.
 flowchart TB
   crate__ikarita_model__sql__columns["module columns"]
   crate__ikarita_model__sql__in_Utext["module in_text"]:::this
-  crate__ikarita_model__sql__schema["module schema"]
+  crate__ikarita_model__sql__keys["module keys"]
+  crate__ikarita_model__sql__relations["module relations"]
   crate__ikarita_model__sql__words["module words"]
   crate__ikarita_model__sql__in_Utext -.-> crate__ikarita_model__sql__columns
+  crate__ikarita_model__sql__in_Utext -.-> crate__ikarita_model__sql__keys
   crate__ikarita_model__sql__in_Utext -.-> crate__ikarita_model__sql__words
-  crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__in_Utext
+  crate__ikarita_model__sql__relations -.-> crate__ikarita_model__sql__in_Utext
   classDef this stroke-width:3px
 ```

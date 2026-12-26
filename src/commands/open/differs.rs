@@ -119,6 +119,11 @@ pub fn tables_json(made: &[TableMade]) -> Value {
                 "place": words.place,
                 "inDatabase": words.in_database,
             })),
+            "foreignKeys": own.relations.as_ref().map(|own| json!({
+                "to": own.to,
+                "from": own.from,
+                "open": own.is_open,
+            })),
             "columns": own.columns.as_ref().map(|columns| json!({
                 "list": columns.list.iter().map(|own| json!({
                     "name": own.name,

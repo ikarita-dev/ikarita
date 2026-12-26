@@ -51,7 +51,7 @@ flowchart TB
 
 ## Inside
 
-This part has 5 parts inside, 1 related part outside and 8 relations.
+This part has 7 parts inside, 1 related part outside and 15 relations.
 
 ```mermaid
 flowchart TB
@@ -59,16 +59,25 @@ flowchart TB
   subgraph crate__ikarita_model__sql ["module sql"]
     crate__ikarita_model__sql__columns["module columns"]
     crate__ikarita_model__sql__in_Utext["module in_text"]
+    crate__ikarita_model__sql__keys["module keys"]
     crate__ikarita_model__sql__made["module made"]
+    crate__ikarita_model__sql__relations["module relations"]
     crate__ikarita_model__sql__schema["module schema"]
     crate__ikarita_model__sql__words["module words"]
   end
   crate__ikarita_model__sql__columns -.-> crate__ikarita_model__sql__words
   crate__ikarita_model__sql__in_Utext -.-> crate__ikarita_model__sql__columns
+  crate__ikarita_model__sql__in_Utext -.-> crate__ikarita_model__sql__keys
   crate__ikarita_model__sql__in_Utext -.-> crate__ikarita_model__sql__words
+  crate__ikarita_model__sql__keys -.-> crate__ikarita_model__sql__columns
+  crate__ikarita_model__sql__keys -.-> crate__ikarita_model__sql__words
+  crate__ikarita_model__sql__made -.-> crate__ikarita_model__sql__keys
+  crate__ikarita_model__sql__relations -.-> crate__ikarita_model__sql__columns
+  crate__ikarita_model__sql__relations -.-> crate__ikarita_model__sql__in_Utext
+  crate__ikarita_model__sql__relations -.-> crate__ikarita_model__sql__made
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__repo_Upath
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__columns
-  crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__in_Utext
+  crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__keys
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__made
   crate__ikarita_model__sql__schema -.-> crate__ikarita_model__sql__words
   classDef outside stroke-dasharray:4 3
@@ -78,14 +87,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-model::sql::relations`](sql/relations.md) · The tables that point to another one (36c): what each statement of the migrations does to the foreign keys, and the lists of now. · uses 3, used by 0
 - [module `ikarita-model::sql::schema`](sql/schema.md) · The tables that a repository makes: its `.sql` files, and the texts with `CREATE TABLE`. · uses 5, used by 0
 
 ### Row 2
 
-- [module `ikarita-model::sql::in_text`](sql/in_text.md) · SQL that is a text in SQL: `EXECUTE 'ALTER TABLE …'` (36b). · uses 2, used by 1
+- [module `ikarita-model::sql::in_text`](sql/in_text.md) · SQL that is a text in SQL: `EXECUTE 'ALTER TABLE …'` (36b). · uses 3, used by 1
+- [module `ikarita-model::sql::keys`](sql/keys.md) · The foreign keys that a table has now (36c), after each statement of the migrations. · uses 2, used by 3
+- [module `ikarita-model::sql::made`](sql/made.md) · Where a statement makes a table and what its author wrote about it (36b). · uses 1, used by 2
 
 ### Row 3
 
-- [module `ikarita-model::sql::columns`](sql/columns.md) · The columns that a table has now (36b): the ones of `CREATE TABLE`, and then each `ALTER TABLE` in the order of the migrations. · uses 1, used by 2
-- [module `ikarita-model::sql::made`](sql/made.md) · Where a statement makes a table and what its author wrote about it (36b). · uses 0, used by 1
-- [module `ikarita-model::sql::words`](sql/words.md) · The words of an SQL text: the names with no quotes and no schema, and the signs. · uses 0, used by 3
+- [module `ikarita-model::sql::columns`](sql/columns.md) · The columns that a table has now (36b): the ones of `CREATE TABLE`, and then each `ALTER TABLE` in the order of the migrations. · uses 1, used by 4
+- [module `ikarita-model::sql::words`](sql/words.md) · The words of an SQL text: the names with no quotes and no schema, and the signs. · uses 0, used by 4

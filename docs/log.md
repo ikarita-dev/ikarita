@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The card of a table says which tables a foreign key joins with it (I17, [36b](/spec/36b-address-before-after.md), D973), on `feat/table-relations`, for Rust. Nothing is published.
 - The card of a table has its columns of now and the button `Copy query` (I14, [36b](/spec/36b-address-before-after.md), D969), on `feat/table-columns`, for Rust. Nothing is published.
 - `0.1.0-alpha.35` is prepared on `release/0.1.0-alpha.35`; nothing is published. It has what an address does now that it did not do before (I12, 36b), for Rust with Axum, Laravel and CakePHP, and the commit of the map that `ikarita map` suggests (I15, 10b). The map data and the snapshot keep their versions: an update from `0.1.0-alpha.34` changes only the version of the map.
 - What an address does now that it did not do before (I12, [36b](/spec/36b-address-before-after.md), D960 to D968) is built on `feat/address-before-after`, for Rust with Axum, Laravel and CakePHP. The card of a change has one line for each difference. The name of a table leads to the migration that makes it. Only the local server gives both.

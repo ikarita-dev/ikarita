@@ -6,8 +6,10 @@ use crate::{HOLE, TableAccess};
 
 mod columns;
 mod in_text;
+mod keys;
 mod made;
 pub use made::comment_above;
+mod relations;
 mod schema;
 mod words;
 

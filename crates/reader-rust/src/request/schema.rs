@@ -51,12 +51,26 @@ pub(super) fn schema(files: &Files<'_>, outlines: &HashMap<String, Outline>) -> 
     schema
 }
 
-/// Where the code makes the tables that a request uses.
+/// Where the code makes the tables that a request uses, and the ones that a
+/// foreign key joins with them: the card of a table leads to each of them.
 pub(super) fn tables_made<'s>(
     used: &[TableFact],
     schema: impl Fn() -> &'s Schema,
 ) -> Vec<TableMade> {
-    let names: BTreeSet<&str> = used.iter().map(|own| own.table.as_str()).collect();
-    let made = names.into_iter().filter_map(|name| schema().made(name));
-    made.collect()
+    let mut next: Vec<String> = used.iter().map(|own| own.table.clone()).collect();
+    let (mut seen, mut found) = (BTreeSet::new(), Vec::new());
+    while let Some(name) = next.pop() {
+        if !seen.insert(name.to_ascii_lowercase()) {
+            continue;
+        }
+        let Some(made) = schema().made(&name) else {
+            continue;
+        };
+        if let Some(own) = &made.relations {
+            next.extend(own.to.iter().chain(&own.from).cloned());
+        }
+        found.push(made);
+    }
+    found.sort_by(|a, b| a.table.cmp(&b.table));
+    found
 }

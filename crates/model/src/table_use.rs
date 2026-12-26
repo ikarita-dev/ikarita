@@ -66,6 +66,20 @@ pub struct TableMade {
     /// None when the reader does not read them: code of a framework makes
     /// the table.
     pub columns: Option<TableColumns>,
+    /// None when no SQL text makes the table.
+    pub relations: Option<TableRelations>,
+}
+
+/// The tables that a foreign key joins with this one (36c).
+#[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TableRelations {
+    /// The tables that this one points to; its own name when it points to
+    /// itself.
+    pub to: Vec<String>,
+    /// The other tables that point to this one.
+    pub from: Vec<String>,
+    /// True when a key cannot be read with certainty: no list has it.
+    pub is_open: bool,
 }
 
 /// The columns that a table has now, after each migration (36b).

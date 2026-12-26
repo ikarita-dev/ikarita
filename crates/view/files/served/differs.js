@@ -67,6 +67,18 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     return element('div', 'table-columns', [element('h4', 'table-title', ['Columns', list.length > 0 && element('span', 'count-chip', list.length), copy]), firstRows(rows, COLUMNS, 'more column', 'more columns'), note]);
   }
 
+  // The tables that a foreign key joins with this one (36c).
+  function keyLines(name, { to, from, open }) {
+    if (to.length + from.length === 0 && !open) return null;
+    const names = (all) => all.map((own, at) => [at > 0 && ', ', own === name ? 'itself' : tableButton(own)]);
+    const few = (all) => [names(all.slice(0, FIRST)), all.length > FIRST && element('details', 'differs-more', [element('summary', null, `+${all.length - FIRST} more`), names(all.slice(FIRST))])];
+    return element('div', 'table-keys', [
+      to.length > 0 && element('div', 'table-made', ['Points to ', few([...to].sort((a, b) => (a === name) - (b === name)))]),
+      from.length > 0 && element('div', 'table-made', from.length === 1 ? [names(from), ' points to it'] : [`${from.length} tables point to it: `, few(from)]),
+      open && element('p', 'none-here', 'The list of the tables that it points to, or that point to it, can be incomplete.'),
+    ]);
+  }
+
   // The card of a table: under the line with its name, one at a time.
   function tableCard(name) {
     const users = { reads: [], writes: [] };
@@ -79,12 +91,13 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     }
     const list = (title, rows) => element('div', 'table-users', [element('h4', 'table-title', [title, element('span', 'count-chip', rows.length)]), rows.length > 0 ? firstRows(rows, FIRST, 'more address', 'more addresses') : element('p', 'none-here', 'The map found none.')]);
     const link = (place) => element('span', 'way-place', actionButton('place link', breakable(`${place.path}:${place.line}`), () => world.read(place.path, place.line)));
-    const { places = [], words, was, columns } = made.get(name) || {};
+    const { places = [], words, was, columns, foreignKeys } = made.get(name) || {};
     return element('div', 'table-card', [
       element('b', 'table-name', breakable(name, /(?<=_)/)),
       // First what the table is for, in the words of its author.
       words ? element('div', 'table-words', [element('p', null, words.text), element('p', 'why-source', words.inDatabase ? ['From the comment in the database, ', link(words.place)] : 'From the comment above it')])
         : places.length > 0 && element('p', 'none-here', 'The map found no comment about this table.'),
+      foreignKeys && keyLines(name, foreignKeys),
       places.length === 0 ? element('p', 'none-here', 'The map does not know where this table is made.')
         : element('p', 'table-made', [`Made in${places.length > 1 ? ' one of' : ''} `, places.map((place, at) => [at > 0 && element('br'), link(place)]), was && `, with the name ${was}`]),
       columns && columnRows(columns),
@@ -93,6 +106,15 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   }
   function tableButton(name, words = name) {
     return actionButton('table-link', words, ({ currentTarget: own }) => {
+      // A name in the card of a table: this card takes its place.
+      const inside = own.closest('.table-card');
+      if (inside) {
+        const next = tableCard(name);
+        next.tabIndex = -1;
+        inside.replaceWith(next);
+        next.focus();
+        return;
+      }
       const isOpen = own.getAttribute('aria-expanded') === 'true';
       for (const other of document.querySelectorAll('.table-link[aria-expanded=true]')) other.setAttribute('aria-expanded', 'false');
       document.querySelector('.table-card')?.remove();

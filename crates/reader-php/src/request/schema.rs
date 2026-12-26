@@ -44,6 +44,7 @@ pub(crate) fn tables_made(repo: &[String], files: &PhpFiles) -> Vec<TableMade> {
         // The builder of a framework can change the columns, and this reader
         // does not read them yet: a list of the SQL only could be wrong.
         own.columns = None;
+        own.relations = None;
     }
     all
 }

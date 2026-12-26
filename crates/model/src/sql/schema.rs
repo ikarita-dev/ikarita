@@ -4,18 +4,20 @@
 use std::collections::BTreeMap;
 
 use super::columns::{Statement, renamed};
-use super::in_text::{Changed, changed_by_text};
+use super::keys::Keys;
 use super::made::{Making, Own, comment_above, quoted};
 use super::words::{Word, placed};
 use super::{name, skip, starts as starts_with};
 use crate::repo_path::folders_below;
-use crate::{HOLE, Place, TableColumns};
+use crate::{HOLE, Place};
 
 /// The tables of a repository: each name in small letters, with the name
 /// as the code writes it.
 #[derive(Debug, Default)]
 pub struct Schema {
     pub(super) tables: BTreeMap<String, Own>,
+    /// True when a text that is not fixed can add a key to each table.
+    pub(super) has_open_keys: bool,
 }
 
 /// The folders whose SQL is not the one of the app.
@@ -130,11 +132,12 @@ impl Schema {
                 1
             } else if starts_with(rest, &["drop", "table"]) {
                 let mut own = skip(rest, 2, &["if", "exists"]);
-                self.remove(name(rest, own));
+                let is_cascade = statement.words().iter().any(|word| word.is("cascade"));
+                self.drop_table(name(rest, own), is_cascade);
                 // `DROP TABLE a, b`.
                 while rest.get(own + 1) == Some(&Word::Sign(',')) {
                     own += 2;
-                    self.remove(name(rest, own));
+                    self.drop_table(name(rest, own), is_cascade);
                 }
                 continue;
             } else if starts_with(rest, &["comment", "on", "table"]) {
@@ -152,20 +155,16 @@ impl Schema {
                 let to = rest.get(own + 1..).unwrap_or_default();
                 if starts_with(to, &["rename", "to"]) {
                     // The statement that made it stays.
+                    self.move_keys(name(rest, own), name(to, 2));
                     let mut table = self.remove(name(rest, own)).unwrap_or_default();
                     if let (Some(columns), Some(to)) =
                         (&mut table.columns, statement.written(own + 3))
                     {
                         columns.table = renamed(&columns.table, to);
                     }
-                    self.add(name(to, 2), table.makings, table.comment, table.columns);
-                } else if let Some(columns) = name(rest, own)
-                    .and_then(|name| self.tables.get_mut(&name.to_ascii_lowercase()))
-                    .and_then(|own| own.columns.as_mut())
-                {
-                    let before = columns.list.clone();
-                    statement.from(own + 1).change(columns);
-                    columns.is_open |= is_in_code && columns.list != before;
+                    self.add(name(to, 2), table);
+                } else if let Some(table) = name(rest, own) {
+                    self.change(table, statement.from(own + 1), is_in_code);
                 }
                 continue;
             } else {
@@ -187,33 +186,44 @@ impl Schema {
                     })
                 });
                 let mut columns = statement.from(start).made();
-                if let Some(columns) = &mut columns {
-                    columns.is_open |= is_in_code;
+                let mut keys = Keys::made(statement.from(start));
+                if is_in_code {
+                    keys.none_is_sure();
+                    if let Some(columns) = &mut columns {
+                        columns.is_open = true;
+                    }
                 }
-                self.add(table, making.into_iter().collect(), None, columns);
+                self.add(
+                    table,
+                    Own {
+                        makings: making.into_iter().collect(),
+                        columns,
+                        keys,
+                        ..Own::default()
+                    },
+                );
             }
         }
     }
 
     /// Adds a table. One that exists already keeps its statements too: the
     /// code does not say which one runs.
-    pub(super) fn add(
-        &mut self,
-        name: Option<&str>,
-        makings: Vec<Making>,
-        comment: Option<(String, Place)>,
-        columns: Option<TableColumns>,
-    ) {
+    pub(super) fn add(&mut self, name: Option<&str>, added: Own) {
         if let Some(name) = name {
             let own = self.tables.entry(name.to_ascii_lowercase()).or_default();
+            if own.name.is_empty() {
+                own.keys = added.keys;
+            } else {
+                own.keys.join(added.keys);
+            }
             own.name = name.to_owned();
-            for making in makings {
+            for making in added.makings {
                 if own.makings.iter().all(|other| other.place != making.place) {
                     own.makings.push(making);
                 }
             }
-            own.comment = comment.or(own.comment.take());
-            match (&mut own.columns, columns) {
+            own.comment = added.comment.or(own.comment.take());
+            match (&mut own.columns, added.columns) {
                 // The code does not say which one runs.
                 (Some(own), Some(other)) => own.is_open |= other.is_open || own.list != other.list,
                 (own, other) => *own = own.take().or(other),
@@ -221,25 +231,9 @@ impl Schema {
         }
     }
 
-    /// `EXECUTE 'ALTER TABLE …'`: the code does not say if it runs.
-    fn open_when_code_writes_sql(&mut self, value: &str) {
-        let Some(changed) = changed_by_text(value) else {
-            return;
-        };
-        for (name, own) in &mut self.tables {
-            let is_it = match &changed {
-                Changed::One(own) => own == name,
-                Changed::Each => true,
-            };
-            if let Some(columns) = own.columns.as_mut().filter(|_| is_it) {
-                columns.is_open = true;
-            }
-        }
-    }
-
     /// Adds a table that the code makes with no SQL text.
     pub fn insert(&mut self, name: &str) {
-        self.add(Some(name), Vec::new(), None, None);
+        self.add(Some(name), Own::default());
     }
 
     /// The text with a space between a known table and a part that is not

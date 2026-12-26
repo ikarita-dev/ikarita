@@ -2,19 +2,24 @@
 //! when its code says so, and a part of it can be a value.
 
 use super::columns::Statement;
-use super::words::placed;
+use super::keys::Keys;
+use super::words::{Word, placed};
 use super::{name, skip};
 use crate::TableColumns;
 
 /// What `EXECUTE 'ALTER TABLE …'` can change.
-pub(super) enum Changed {
-    One(String),
-    /// The name of the table is not in the text.
-    Each,
+pub(super) struct Changed {
+    /// None when the name of the table is not in the text.
+    pub table: Option<String>,
+    pub columns: bool,
+    /// The keys that it can add.
+    pub keys: Keys,
+    /// True when it can remove a key; the name when the text has it.
+    pub drops_key: bool,
+    pub key: Option<String>,
 }
 
-/// The tables whose columns the SQL in a text of SQL can change. None when it
-/// changes no column.
+/// None for a text that changes no column and no foreign key.
 pub(super) fn changed_by_text(value: &str) -> Option<Changed> {
     let own = value.strip_prefix('\'')?;
     let start = own.to_ascii_lowercase().find("alter table")?;
@@ -28,17 +33,32 @@ pub(super) fn changed_by_text(value: &str) -> Option<Changed> {
         .iter()
         .position(|word| actions.iter().any(|own| word.is(own)))
         .map_or(words.len(), |action| at + action);
+    let table = name(&words, at).filter(|_| action == at + 1);
+    let table = table.map(str::to_ascii_lowercase);
     let mut none = TableColumns {
         table: String::new(),
         list: Vec::new(),
         is_open: false,
     };
-    all.from(action).change(&mut none);
-    if !none.is_open && none.list.is_empty() {
-        return None;
+    let mut keys = Keys::default();
+    let (mut drops_key, mut key) = (action == words.len(), None);
+    for own in all.from(action).parts() {
+        if own.has(0, &["drop"]) && (own.has(1, &["constraint"]) || own.has(1, &["foreign"])) {
+            let at = skip(own.words(), 2, &["key", "if", "exists"]);
+            // `%I` is the place of a value.
+            let is_fixed = !matches!(own.words().get(at), Some(Word::Sign(_)));
+            (drops_key, key) = (true, name(own.words(), at).filter(|_| is_fixed));
+        }
+        keys.change(table.as_deref().unwrap_or_default(), own, &none);
+        own.change(&mut none);
     }
-    Some(match name(&words, at).filter(|_| action == at + 1) {
-        Some(name) => Changed::One(name.to_ascii_lowercase()),
-        None => Changed::Each,
-    })
+    let changed = Changed {
+        columns: none.is_open || !none.list.is_empty(),
+        key: key.map(str::to_ascii_lowercase),
+        table,
+        keys,
+        drops_key,
+    };
+    let is_same = !changed.columns && !drops_key && changed.keys == Keys::default();
+    (!is_same).then_some(changed)
 }
