@@ -23,7 +23,7 @@ const RELATIONS: [&str; 11] = [
 ];
 
 /// What the reader does not follow in a component of Livewire.
-const LIVEWIRE: &str = " For Livewire, it can also miss an address: the map does not read the PHP code in a Blade file, a component name that the code makes, or the layout of a component.";
+const LIVEWIRE: &str = " For Livewire, it can also miss an address: the map does not read the PHP code in a Blade file, a component name that the code makes, the layout of a component, or a component whose class and Blade file both have code.";
 
 /// One text for each App whose requests the map follows and that has
 /// such a way. `apps` are the names of the Apps, in their order.
