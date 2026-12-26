@@ -14,6 +14,10 @@ const NOT_FOLLOWED: &str = "This list can miss an address. The map does not foll
 /// The libraries that make routes in a form that the reader does not read.
 const OTHER_ROUTERS: [&str; 6] = ["actix-web", "aide", "poem", "rocket", "utoipa-axum", "warp"];
 
+/// The words when an app has a route call that the reader does not know.
+const OTHER_CALL: &str =
+    " The map does not know a route call of this app: addresses can be missing.";
+
 /// The words of `NOT_FOLLOWED`, with the router libraries of the crates
 /// with routes: most addresses of an app can be missing for them.
 fn not_followed_text(crates: &[Crate]) -> String {
@@ -37,8 +41,11 @@ fn not_followed_text(crates: &[Crate]) -> String {
 
 /// The words for each crate that the reader follows: also a library, whose
 /// code the routes of another crate reach.
-pub(super) fn not_followed(crates: &[Crate], codes: &[CrateCode]) -> Vec<NotFollowed> {
-    let text = not_followed_text(crates);
+pub(super) fn not_followed(crates: &[Crate], codes: &[CrateCode], other: bool) -> Vec<NotFollowed> {
+    let mut text = not_followed_text(crates);
+    if other {
+        text.push_str(OTHER_CALL);
+    }
     let all = codes.iter().zip(followed(crates));
     all.filter(|(_, followed)| *followed)
         .map(|(code, _)| NotFollowed {

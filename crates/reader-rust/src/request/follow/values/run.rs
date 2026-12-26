@@ -82,7 +82,7 @@ impl Run<'_, '_> {
                 self.macro_call(names);
                 Value::Unknown
             }
-            Step::Closure(_) => Value::Unknown,
+            Step::Closure(_) | Step::OtherRoute(_) => Value::Unknown,
         }
     }
 

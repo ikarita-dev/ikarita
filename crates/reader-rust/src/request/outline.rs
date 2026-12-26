@@ -13,6 +13,7 @@ mod expr;
 mod flow;
 mod items;
 mod macros;
+mod other_routes;
 mod text;
 
 pub(crate) use items::outline;
@@ -156,6 +157,9 @@ pub(crate) enum Step {
     /// A closure of the outline that answers a route: its number.
     #[serde(rename = "l")]
     Closure(usize),
+    /// The line of a route call that the reader does not know.
+    #[serde(rename = "o")]
+    OtherRoute(u32),
 }
 
 impl Step {

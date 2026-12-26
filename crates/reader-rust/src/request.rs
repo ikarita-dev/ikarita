@@ -36,7 +36,7 @@ use schema::{schema, tables_made};
 use templates::Templates;
 use way_limits::way_limits;
 
-pub(crate) use follow::{NOT_LITERAL, UNREADABLE};
+pub(crate) use follow::{NOT_LITERAL, OTHER, PASSED, SWITCHED, UNREADABLE};
 
 /// The pattern of the entry points (04d).
 pub(crate) const PATTERN: &str = "axum-route";
@@ -154,7 +154,8 @@ pub(crate) fn request_facts(
         );
     }
     if !facts.starts.is_empty() {
-        facts.not_followed = not_followed(crates, codes);
+        let other = facts.entries.iter().any(|own| own.text == OTHER);
+        facts.not_followed = not_followed(crates, codes, other);
         facts.way_limits = Some(way_limits(crates));
     }
     let reached = reach(&follower, front, &mut facts);

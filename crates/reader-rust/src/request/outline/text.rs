@@ -10,6 +10,7 @@ use syn::{BinOp, Expr, Lit, Macro, Token};
 
 use super::Names;
 use super::around::names_of;
+use crate::patterns::line_of;
 
 /// A text in parts.
 pub(crate) type Text = Vec<TextPart>;
@@ -98,7 +99,9 @@ pub(super) fn macro_text(mac: &Macro, args: &[Expr]) -> Option<Text> {
             };
             Some(filled(&pattern, args))
         }
-        "indoc" | "formatcp" | "concatcp" | "const_format" => text_of(args.first()?, false),
+        "indoc" | "vpath" | "formatcp" | "concatcp" | "const_format" => {
+            text_of(args.first()?, false)
+        }
         _ => None,
     }
 }
@@ -167,4 +170,28 @@ fn named<'e>(arg: &'e Expr, name: &str) -> Option<&'e Expr> {
         },
         _ => None,
     }
+}
+
+/// The line where an expression that can be a text starts; 0 for another
+/// one.
+pub(super) fn first_line(expr: &Expr) -> u32 {
+    match expr {
+        Expr::Lit(literal) => line_of(literal.lit.span()),
+        Expr::Macro(call) => macro_line(&call.mac),
+        Expr::Path(path) => {
+            let first = path.path.segments.first();
+            first.map_or(0, |first| line_of(first.ident.span()))
+        }
+        Expr::Binary(sum) => first_line(&sum.left),
+        Expr::MethodCall(call) => first_line(&call.receiver),
+        Expr::Call(call) => first_line(&call.func),
+        Expr::Reference(own) => line_of(own.and_token.span),
+        Expr::Paren(own) => first_line(&own.expr),
+        Expr::Group(own) => first_line(&own.expr),
+        _ => 0,
+    }
+}
+
+pub(super) fn macro_line(mac: &Macro) -> u32 {
+    line_of(mac.bang_token.span)
 }

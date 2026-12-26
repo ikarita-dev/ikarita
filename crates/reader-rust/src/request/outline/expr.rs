@@ -6,37 +6,14 @@ use syn::{Expr, ExprCall, ExprMethodCall, Lit, Macro};
 use super::around::names_of;
 use super::body::Body;
 use super::macros::{calls_of, has_group, is_message};
-use super::text::{arguments, has_sql, macro_text, text_of};
+use super::other_routes::{is_other_route, is_resource};
+use super::text::{arguments, first_line, has_sql, macro_line, macro_text, text_of};
 use super::{At, MethodCall, Names, Step, Text, TextPart, TypeText};
 use crate::patterns::line_of;
 use crate::request::words::{
     EXTRACTORS, MAPS, MESSAGE_METHODS, ROUTER, is_holder, is_query_method, is_same_call, verb,
 };
 use crate::source::unraw;
-
-/// The line where an expression that can be a text starts; 0 for another
-/// one.
-pub(super) fn first_line(expr: &Expr) -> u32 {
-    match expr {
-        Expr::Lit(literal) => line_of(literal.lit.span()),
-        Expr::Macro(call) => macro_line(&call.mac),
-        Expr::Path(path) => {
-            let first = path.path.segments.first();
-            first.map_or(0, |first| line_of(first.ident.span()))
-        }
-        Expr::Binary(sum) => first_line(&sum.left),
-        Expr::MethodCall(call) => first_line(&call.receiver),
-        Expr::Call(call) => first_line(&call.func),
-        Expr::Reference(own) => line_of(own.and_token.span),
-        Expr::Paren(own) => first_line(&own.expr),
-        Expr::Group(own) => first_line(&own.expr),
-        _ => 0,
-    }
-}
-
-fn macro_line(mac: &Macro) -> u32 {
-    line_of(mac.bang_token.span)
-}
 
 fn first_type(args: &syn::AngleBracketedGenericArguments) -> Option<&syn::Type> {
     args.args.iter().find_map(|arg| match arg {
@@ -107,7 +84,13 @@ impl Body<'_, '_> {
                 self.path(names)
             }
             Expr::Call(call) => self.call(call),
-            Expr::MethodCall(call) => self.method(call),
+            Expr::MethodCall(call) => {
+                let value = self.method(call);
+                if is_other_route(call) {
+                    self.step(Step::OtherRoute(line_of(call.method.span())));
+                }
+                value
+            }
             Expr::Field(field) => {
                 let on = self.value(&field.base)?;
                 let name = match &field.member {
@@ -178,6 +161,9 @@ impl Body<'_, '_> {
     }
 
     fn call(&mut self, call: &ExprCall) -> Option<At> {
+        if is_resource(call) {
+            self.step(Step::OtherRoute(first_line(&call.func)));
+        }
         let wraps = std::mem::take(&mut self.wraps);
         if let Expr::Path(path) = call.func.as_ref() {
             let names = self.known(self.written(path));

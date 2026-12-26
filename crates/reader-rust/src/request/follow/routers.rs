@@ -16,6 +16,7 @@ mod list;
 mod tree;
 
 pub(crate) use answers::Answer;
+use calls::{is_route, is_text};
 use list::{Around, Listed};
 use tree::{Args, Router, in_place, joined};
 
@@ -26,8 +27,12 @@ pub(crate) const NOT_LITERAL: &str =
 /// The entry of a method router that the reader cannot follow.
 pub(crate) const UNREADABLE: &str = "Axum routes with a method router that the map cannot read";
 
+/// The entry of a route call in a form that the reader does not know.
+pub(crate) const OTHER: &str =
+    "Axum routes of a call that the map does not know, for example .typed_get";
+
 /// The entry of a router whose place in the app is not known.
-pub(crate) const PASSED: &str = "Axum routes of a function that the code passes as a value: the map cannot read the start of their address, and shows it as `…`";
+pub(crate) const PASSED: &str = "Axum routes of a function that the code passes as a value: the map cannot read the start of their address, and shows it as …";
 
 /// The entry of a route that a constant of a type can switch off.
 pub(crate) const SWITCHED: &str = "Axum routes behind a condition on a type: the map shows them for each type, also when the app does not have them";
@@ -287,7 +292,9 @@ impl<'f, 'a> Routers<'f, 'a> {
                 }
                 let line = Place::line(self.follower.index.functions[function].file, call.line);
                 match (call.name.as_str(), call.args.as_slice()) {
-                    ("route", [Some(path), _]) if is_text(item.steps.get(*path as usize)) => {
+                    ("route" | "route_with_tsr", [Some(path), _])
+                        if is_text(item.steps.get(*path as usize)) =>
+                    {
                         let own = At::try_from(at).ok()?;
                         self.calls.insert((function, own));
                         let own = Rc::new(Router::Route(function, own));
@@ -323,16 +330,12 @@ impl<'f, 'a> Routers<'f, 'a> {
                     _ => on,
                 }
             }
+            Step::OtherRoute(line) => {
+                let file = self.follower.index.functions[function].file;
+                self.entries.insert((OTHER, Place::line(file, *line)));
+                None
+            }
             _ => None,
         }
     }
-}
-
-/// True for a step that makes a route, for the search of the routers.
-fn is_route(step: &Step) -> bool {
-    matches!(step, Step::Method(call) if matches!(call.name.as_str(), "route" | "nest" | "nest_service" | "merge" | "fallback"))
-}
-
-fn is_text(step: Option<&Step>) -> bool {
-    matches!(step, Some(Step::Text(..)))
 }

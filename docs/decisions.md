@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:18:08+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -883,6 +883,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1049 | 2026-12-27 | **One comment for each pull request, updated in place** (37a). The action edits only a comment with its mark and of its own account, and it checks the head just before it writes. Proposed by the worker; the owner has not confirmed it. |
 | D1050 | 2026-12-27 | **The link to the shared map has its own yes and is not in the first release** (37a). Each reader of the pull request could open the map, and the runner forgets the key that deletes it. Proposed by the worker; the owner has not confirmed it. |
 | D1051 | 2026-12-27 | **A pull request from a fork gets the text in the job summary, and `pull_request_target` is never used** (37a). The token of a fork can only read. Proposed by the worker; the owner has not confirmed it. |
+| D1052 | 2026-12-27 | **A route call that the map does not know is named; `.route_with_tsr` of axum-extra is read** (04d, 33d). docs.rs writes 36 of its 68 routes with this method: the map did not have them and did not say it. The reader now reads it as `.route`. It cannot know each method of each library, so an unknown method of a router with a path and a second argument, `.typed_get` and the others of its family, and `Resource::named` get an entry with their place, and the card says that addresses can be missing. Decided by the lead; the owner has not confirmed it. |
 
 # Notes
 

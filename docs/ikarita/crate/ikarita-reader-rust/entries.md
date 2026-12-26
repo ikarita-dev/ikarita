@@ -30,7 +30,7 @@ None.
 - [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/entries.rs:7`](../../../../crates/reader-rust/src/entries.rs#L7)
 - [module `ikarita-reader-rust::packages`](packages.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:77`](../../../../crates/reader-rust/src/entries.rs#L77)
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:95`](../../../../crates/reader-rust/src/entries.rs#L95)
-- [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · path in the code, and 2 relations of parts inside · [`crates/reader-rust/src/entries.rs:112`](../../../../crates/reader-rust/src/entries.rs#L112)
+- [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · path in the code, and 2 relations of parts inside · [`crates/reader-rust/src/entries.rs:115`](../../../../crates/reader-rust/src/entries.rs#L115)
 - [module `ikarita-reader-rust::request`](request.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:98`](../../../../crates/reader-rust/src/entries.rs#L98)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:76`](../../../../crates/reader-rust/src/entries.rs#L76)
 - [module `ikarita-reader-rust::walk`](walk.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:93`](../../../../crates/reader-rust/src/entries.rs#L93)

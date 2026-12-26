@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:48:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:18:08+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -56,7 +56,8 @@ of the entry points. It now follows the routers between functions (D836):
 | Code | What the reader does |
 | --- | --- |
 | `.route("/a", get(f).post(g))` | one entry point for each method |
-| `.route(paths::LIST, get(f))` | the path of a constant, also of a type (`List::PATH`), of `concat!` and of `format!` with constants |
+| `.route_with_tsr("/a", get(f))` of `axum-extra` | the same as `.route` (D1052) |
+| `.route(paths::LIST, get(f))` | the path of a constant, also of a type (`List::PATH`), of `concat!`, of `vpath!` and of `format!` with constants |
 | `.merge(orders::router())` | the routes of that function, with no change |
 | `.nest("/admin", admin::router())` | the routes of that function, each with the prefix; a function in two nests gives two URLs |
 | `let app = app.nest(...)` | the variable is followed in the function |
@@ -80,6 +81,10 @@ of the entry points. It now follows the routers between functions (D836):
   (`if T::HAS_TEST`) is not read, so the map can show an address that one type does not have.
   The entry `Axum routes behind a condition on a type: the map shows them for each type, also when
   the app does not have them` names the call.
+- **A route call that the reader does not know** (`.typed_get(f)`, `Resource::named("users")`, or an
+  unknown method of a router with a path and a second argument) gives no address. The entry `Axum routes of a call that the map does not know, for example .typed_get`
+  names the call, and the card of each changed part says `The map does not know a route call of this
+  app: addresses can be missing.` (D1052)
 - A router that no other function uses is a root. A route in a router that
   reaches no root keeps its own path. The reader decides both only after it read
   the routers of all crates (D1014): a function of another crate can use the

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:18:08+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -61,7 +61,9 @@ The reader follows the routers between functions, for the picture of
 are in [33d](/spec/33d-request-map-rust-work.md) (D836).
 
 **Matches:** each method call `.route(<path>, <method router>)` with two
-arguments, in any expression and in any function, and each `.fallback(f)`.
+arguments, in any expression and in any function, each
+`.route_with_tsr(…)` of `axum-extra`, which is the same route and also
+sends the URL with another `/` at its end to it (D1052), and each `.fallback(f)`.
 
 - `<path>` is a string literal, a constant with a text, or `concat!` or
   `format!` of them.
@@ -97,7 +99,12 @@ line of the path; for a fallback, the line of the call.
   `get_service(...)`): the entry `Axum routes with a method router that
   the map cannot read`, with the place of the call;
 - `.route_service` and `.nest_service`: the entry `Axum routes from
-  .route_service and .nest_service` says so.
+  .route_service and .nest_service` says so;
+- the other route calls of `axum-extra` (`.typed_get(f)` and the other
+  `.typed_…`, `.route_service_with_tsr`, `Resource::named("users")`), and each unknown
+  method of a router with a path and a second argument: the entry `Axum routes of a
+  call that the map does not know, for example .typed_get`, with the place of
+  the call (D1052).
 
 ```rust
 // the example rust-pattern-axum-route: crates/api/src/routes/mod.rs
@@ -343,6 +350,7 @@ case" is given one time for each place.
 | a crate exists | `static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir` | null |
 | a crate uses `axum` | `Axum routes from .route_service and .nest_service` | null |
 | a crate uses `axum` | `checks that a layer does before an Axum handler` | null |
+| a crate has a route call that the reader does not know | `Axum routes of a call that the map does not know, for example .typed_get` | the first call |
 | a crate uses `utoipa-axum` or `axum-extra` | `Axum routes of utoipa-axum, and of TypedPath in axum-extra` | null |
 | a crate uses `actix-web`, `rocket`, `warp` or `poem` | `Rust routes of actix-web, Rocket, Warp and Poem` | null |
 | a crate uses `diesel` or `sea-orm` | `tables of Diesel and SeaORM` | null |

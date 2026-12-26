@@ -9,5 +9,7 @@ mod routers;
 mod values;
 
 pub(crate) use index::Index;
-pub(crate) use routers::{Answer, AxumRoute, NOT_LITERAL, Routers, UNREADABLE};
+pub(crate) use routers::{
+    Answer, AxumRoute, NOT_LITERAL, OTHER, PASSED, Routers, SWITCHED, UNREADABLE,
+};
 pub(crate) use values::{Follower, Libraries, Value};

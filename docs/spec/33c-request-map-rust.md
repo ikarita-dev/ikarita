@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:28:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:18:08+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -253,6 +253,7 @@ not look for,** by the name of the library, only when the app uses it:
 - `Rust templates of a library other than askama`
 - `Axum routes of utoipa-axum, and of TypedPath in axum-extra`
 - `Axum routes from .route_service and .nest_service`
+- `Axum routes of a call that the map does not know, for example .typed_get`, with its place (D1052)
 - `checks that a layer does before an Axum handler`
 
 An app with no route that the map can read has no station. It keeps the

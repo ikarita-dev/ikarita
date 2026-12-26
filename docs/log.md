@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The map has the routes that an Axum app writes with `.route_with_tsr` of axum-extra (D1052, [04d](/spec/04d-rust-patterns.md)), on `feat/pull-request-comment`; nothing is published. In docs.rs 36 of 68 routes were missing, and the map did not say it. A route call that the map does not know is now named.
 - A draft of the comment in a pull request ([37a](/spec/37a-pull-request-comment.md), D1040 to D1051), on `docs/pull-request-comment`; nothing is built. The five examples showed that the map does not read `route_with_tsr` of axum-extra: this must be repaired first.
 
 ## 2026-12-26

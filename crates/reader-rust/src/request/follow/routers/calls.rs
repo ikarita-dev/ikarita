@@ -7,7 +7,7 @@ use super::Routers;
 use super::tree::{Args, Method, Router, Typed, joined};
 use crate::request::follow::values::Value;
 use crate::request::outline::{At, MethodCall, Step};
-use crate::request::words::is_same_method;
+use crate::request::words::{ROUTER, is_same_method};
 
 impl Routers<'_, '_> {
     /// The router that a function of the repository gives: the one of each
@@ -118,4 +118,17 @@ impl Routers<'_, '_> {
         };
         args.iter().map(|at| at.and_then(typed)).collect()
     }
+}
+
+/// True for a step that makes a route, for the search of the routers.
+pub(super) fn is_route(step: &Step) -> bool {
+    match step {
+        Step::Method(call) => ROUTER.contains(&call.name.as_str()),
+        Step::OtherRoute(_) => true,
+        _ => false,
+    }
+}
+
+pub(super) fn is_text(step: Option<&Step>) -> bool {
+    matches!(step, Some(Step::Text(..)))
 }
