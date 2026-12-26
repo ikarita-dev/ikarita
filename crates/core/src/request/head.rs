@@ -1,11 +1,15 @@
 //! The top folders of a picture (33a, D759): each folder at the top of the
 //! App, or of the repository, has a box; one with no part gets a quiet box.
 
-use ikarita_model::{Map, Part, Role, StableName};
+use std::collections::BTreeSet;
 
+use ikarita_model::{Map, Part, Role, StableName, Station};
+
+use super::numbers::count;
+use super::{Item, Look};
 use crate::flow::FlowPicture;
 use crate::levels::{Band, FOLDER_PREFIX, Holder, LevelPicture, home_open};
-use crate::places::PART_OF;
+use crate::places::{BESIDE, PART_OF};
 use crate::tree::{PartTree, TopFolder, TreeFacts};
 
 impl LevelPicture {
@@ -58,6 +62,12 @@ impl LevelPicture {
                 }
             }
         }
+        if let Some(request) = &mut self.request {
+            for item in &mut request.items {
+                add_urls_in(facts, item);
+                find_arrivals(facts, item);
+            }
+        }
         // The picture of a module says itself which folders it shows (33e).
         let is_module = self.flow.as_ref().is_some_and(FlowPicture::is_module);
         let carried = |folder: &TopFolder| {
@@ -94,6 +104,13 @@ impl LevelPicture {
             for folder in self.quiet.iter_mut().filter(|own| own.text == long) {
                 folder.text = format!("{PART_OF}{}", app.word);
                 folder.is_counted = true;
+            }
+        }
+        if self.request.is_some() {
+            for folder in &mut self.quiet {
+                if let Some(urls) = urls_in(facts, &folder.path) {
+                    add_urls_to(folder, &urls);
+                }
             }
         }
         if (self.request.is_some() || self.flow.is_some())
@@ -142,6 +159,71 @@ impl LevelPicture {
             parts,
         })
     }
+}
+
+/// `345 URLs`: the ones that the files of a folder declare, for example the
+/// plugins of an App. The way in has only the number of its own.
+pub(super) fn urls_in(facts: &TreeFacts, folder: &str) -> Option<String> {
+    let is_below = |path: &str| {
+        let rest = path.strip_prefix(folder);
+        rest.is_some_and(|rest| rest.starts_with('/'))
+    };
+    let files = facts.urls.iter().filter(|(path, _)| is_below(path));
+    let urls: BTreeSet<&String> = files.flat_map(|(_, urls)| urls).collect();
+    (!urls.is_empty()).then(|| count(urls.len(), "URL", "URLs"))
+}
+
+/// Adds the number to the reason of a quiet folder: `part of the Laravel app
+/// · 1 URL`. It replaces another number, such as `214 parts inside`.
+pub(super) fn add_urls_to(folder: &mut TopFolder, urls: &str) {
+    let has_reason = !folder.is_counted || folder.text.starts_with(PART_OF);
+    folder.text = match has_reason && !folder.text.is_empty() {
+        true => format!("{}{BESIDE}{urls}", folder.text),
+        false => urls.to_owned(),
+    };
+    folder.is_counted = true;
+}
+
+/// Gives the number to each closed box with a folder that declares URLs. The
+/// way in and the code that answers have numbers of their own.
+fn add_urls_in(facts: &TreeFacts, item: &mut Item) {
+    if item.whole {
+        return;
+    }
+    for item in &mut item.items {
+        add_urls_in(facts, item);
+    }
+    let is_said = [Station::WayIn, Station::Answer];
+    if item.look == Look::Frame || is_said.iter().any(|own| item.stations.contains(own)) {
+        return;
+    }
+    let folder = facts.folders.get(&item.part);
+    let Some(urls) = folder.and_then(|folder| urls_in(facts, folder)) else {
+        return;
+    };
+    item.text = Some(match item.text.as_deref().filter(|_| item.is_big()) {
+        // The names of the tables have no room beside it.
+        Some(text) => format!("{urls} · {}", text.split(": ").next().unwrap_or(text)),
+        None => urls,
+    });
+}
+
+/// Finds the outermost large boxes and open folders whose files declare URLs,
+/// and that hold neither the way in nor the code that answers: a request
+/// comes to them too (33a, D1074).
+fn find_arrivals(facts: &TreeFacts, item: &mut Item) {
+    if item.whole || !item.is_big() {
+        return;
+    }
+    let is_said = [Station::WayIn, Station::Answer];
+    if is_said.iter().any(|own| item.stations.contains(own)) {
+        for item in &mut item.items {
+            find_arrivals(facts, item);
+        }
+        return;
+    }
+    let folder = facts.folders.get(&item.part);
+    item.declares = folder.is_some_and(|folder| urls_in(facts, folder).is_some());
 }
 
 fn is_below(folder: &TopFolder, path: &str) -> bool {

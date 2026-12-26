@@ -1254,7 +1254,7 @@
       "facts": [
         {
           "name": "urls",
-          "value": "22"
+          "value": "21"
         }
       ],
       "tags": [],
@@ -1980,6 +1980,10 @@
         "path": "routes/web.php",
         "line": 34
       }
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
     },
     {
       "text": "services that the code reaches by an address from configuration or a variable",

@@ -4,6 +4,7 @@
 //! picture of 08a.
 
 mod alone;
+mod arrivals;
 mod changed;
 mod data;
 mod deeper;
@@ -23,6 +24,7 @@ mod router;
 mod shapes;
 #[cfg(test)]
 mod tests;
+mod urls;
 mod words;
 mod work;
 
@@ -37,9 +39,10 @@ pub(crate) use data::{Tables, tables, with_data};
 pub(crate) use deeper::{app_of, apps_that_answer};
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
-pub(crate) use numbers::{add_urls, files as kinds_of_files, paths_by_app};
+pub(crate) use numbers::files as kinds_of_files;
 pub(crate) use places::{decimal, path_of as drawn, places};
 pub(crate) use shapes::{Rect, on_grid, text_width};
+pub(crate) use urls::{Declared, add_urls, paths_by_app, urls_of_files};
 pub use work::Work;
 pub(crate) use work::work;
 
@@ -102,6 +105,9 @@ pub struct Item {
     pub calls: bool,
     /// True when an answer to a request shows a page in it (33f).
     pub answers: bool,
+    /// True when files in it declare URLs, as the plugins of an App do: a
+    /// request comes to it too (33a, D1074).
+    pub declares: bool,
     /// True for a folder that is its own routes: its frame shows its tree.
     pub whole: bool,
     /// The words of a row of such a frame.

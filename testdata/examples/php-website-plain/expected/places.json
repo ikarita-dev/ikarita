@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 751,
+      "width": 754,
       "height": 428,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 691,
+        "width": 694,
         "height": 264,
         "heightNow": 264
       },
@@ -56,7 +56,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 145,
+        "width": 148,
         "boxes": [
           [
             "lib",
@@ -86,13 +86,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 664,
+      "width": 667,
       "height": 428,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 603.8,
+        "width": 606.8,
         "height": 264,
         "heightNow": 264
       },
@@ -137,7 +137,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 145,
+        "width": 148,
         "boxes": [
           [
             "lib",
@@ -167,13 +167,13 @@
     },
     {
       "open": "php-app:.",
-      "width": 751,
+      "width": 754,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 691,
+        "width": 694,
         "height": 342,
         "heightNow": 342
       },
@@ -252,7 +252,7 @@
         }
       ],
       "quiet": {
-        "width": 145,
+        "width": 148,
         "boxes": [
           [
             "scripts",

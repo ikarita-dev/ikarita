@@ -22,9 +22,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::flow::source`](source.md) · approximate · `use` line · [`crates/core/src/flow/texts.rs:5`](../../../../../crates/core/src/flow/texts.rs#L5)
-
-Indirect: 1 more part, through the parts above.
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/flow/texts.rs:5`](../../../../../crates/core/src/flow/texts.rs#L5)
+- [module `ikarita-core::flow::source`](source.md) · approximate · `use` line · [`crates/core/src/flow/texts.rs:7`](../../../../../crates/core/src/flow/texts.rs#L7)
 
 ## Used by
 
@@ -40,6 +39,7 @@ Indirect: 9 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__flow__boxes["module boxes"]
   crate__ikarita_core__flow__facts["module facts"]
   crate__ikarita_core__flow__layout["module layout"]
@@ -52,6 +52,8 @@ flowchart TB
   crate__ikarita_core__flow__layout -.-> crate__ikarita_core__flow__texts
   crate__ikarita_core__flow__outside -.-> crate__ikarita_core__flow__texts
   crate__ikarita_core__flow__pages -.-> crate__ikarita_core__flow__texts
+  crate__ikarita_core__flow__texts -.-> crate__ikarita_model
   crate__ikarita_core__flow__texts -.-> crate__ikarita_core__flow__source
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

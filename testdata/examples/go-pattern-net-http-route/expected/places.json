@@ -110,7 +110,7 @@
           "height": 73,
           "look": "large",
           "name": "admin/",
-          "text": "9 URLs in 2 files\n/orders, /ping, /staff …",
+          "text": "6 URLs in 1 file\n/orders, /ping, /staff …",
           "kind": "routes"
         },
         {

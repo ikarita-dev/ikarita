@@ -1522,13 +1522,13 @@
     },
     {
       "open": "js-app:apps/web",
-      "width": 540,
+      "width": 552,
       "height": 414,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 432,
+        "width": 444,
         "height": 192,
         "heightNow": 192
       },
@@ -1543,7 +1543,7 @@
         {
           "name": null,
           "text": "content-cases-before",
-          "x": 157,
+          "x": 163,
           "y": 24,
           "width": 180,
           "height": 34
@@ -1551,13 +1551,13 @@
         {
           "name": "js-app:apps/web",
           "text": "web",
-          "x": 371,
+          "x": 377,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M407 58V84",
+      "contains": "M413 58V84",
       "boxes": [
         {
           "part": "js-folder:apps/web/app",
@@ -1594,7 +1594,7 @@
           "row": 0,
           "x": 360,
           "y": 132,
-          "width": 132,
+          "width": 144,
           "height": 42,
           "look": "small",
           "name": "lib/",
@@ -1606,7 +1606,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 204,
+          "x": 216,
           "y": 336,
           "width": 180,
           "height": 54

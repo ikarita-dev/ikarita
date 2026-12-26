@@ -269,9 +269,11 @@ fn drawing(picture: &LevelPicture, flow: &FlowPicture, all: bool) -> LevelPlaces
             let y = super::roads::into(own);
             let (path, arrow) = drawn(&[(12, y), (own.rect.x, y)]);
             RequestPlace {
+                part: None,
                 path,
                 arrow,
                 word: word_place("request", 12, y - 9),
+                others: Vec::new(),
             }
         }),
         flow: Some(FlowPlaces {

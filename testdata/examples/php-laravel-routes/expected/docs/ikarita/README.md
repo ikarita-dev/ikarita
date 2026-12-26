@@ -14,7 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 In [Laravel app `bakery`](php-app/@root.md):
 
-- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 22
+- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 21
 - The code that answers: [Laravel controllers `app/Http/Controllers`](php-app/@root/app/+h+ttp/+c+ontrollers.md)
 - The data: [Eloquent models `app/Models`](php-app/@root/app/+m+odels.md)
 - The pages: [folder `resources/js/Pages`](php-app/@root/resources/js/+p+ages.md)
@@ -45,6 +45,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
   - [`routes/web.php:35`](../../routes/web.php#L35)
 - routes whose path is not a fixed text
   - [`routes/web.php:34`](../../routes/web.php#L34)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates

@@ -35,6 +35,7 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:8`](../../../../../crates/core/src/tree/reasons.rs#L8)
 - [module `ikarita-core::not_read`](../not_read.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:14`](../../../../../crates/core/src/tree/reasons.rs#L14)
+- [module `ikarita-core::request`](../request.md) · approximate · path in the code · [`crates/core/src/tree/reasons.rs:122`](../../../../../crates/core/src/tree/reasons.rs#L122)
 - [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:15`](../../../../../crates/core/src/tree/reasons.rs#L15)
 - [module `ikarita-core::tree::words`](words.md) · approximate · `use` line · [`crates/core/src/tree/reasons.rs:12`](../../../../../crates/core/src/tree/reasons.rs#L12)
 
@@ -48,11 +49,13 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__not_Uread["module not_read"]:::outside
+  crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__run["module run"]:::outside
   crate__ikarita_core__tree__reasons["module reasons"]:::this
   crate__ikarita_core__tree__words["module words"]
   crate__ikarita_core__tree__reasons -.-> crate__ikarita_model
   crate__ikarita_core__tree__reasons -.-> crate__ikarita_core__not_Uread
+  crate__ikarita_core__tree__reasons -.-> crate__ikarita_core__request
   crate__ikarita_core__tree__reasons -.-> crate__ikarita_core__run
   crate__ikarita_core__tree__reasons -.-> crate__ikarita_core__tree__words
   classDef this stroke-width:3px

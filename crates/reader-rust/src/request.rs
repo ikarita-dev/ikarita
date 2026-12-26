@@ -70,18 +70,25 @@ pub(crate) struct RequestFacts {
 /// The crates that the reader follows: each one that uses axum, and the
 /// ones of the repository that they use.
 pub(crate) fn followed(crates: &[Crate]) -> Vec<bool> {
-    let by_folder = crate_folders(crates);
-    let mut followed = vec![false; crates.len()];
     let with_axum = |(at, item): (usize, &Crate)| item.normal.contains("axum").then_some(at);
-    let mut front: Vec<usize> = crates.iter().enumerate().filter_map(with_axum).collect();
+    reached_from(
+        crates,
+        crates.iter().enumerate().filter_map(with_axum).collect(),
+    )
+}
+
+/// These crates and the ones of the repository that they use, at any depth.
+fn reached_from(crates: &[Crate], mut front: Vec<usize>) -> Vec<bool> {
+    let by_folder = crate_folders(crates);
+    let mut reached = vec![false; crates.len()];
     while let Some(at) = front.pop() {
-        if std::mem::replace(&mut followed[at], true) {
+        if std::mem::replace(&mut reached[at], true) {
             continue;
         }
         let used = crates[at].path_dependencies.iter();
         front.extend(used.filter_map(|own| by_folder.get(own.folder.as_str()).copied()));
     }
-    followed
+    reached
 }
 
 /// The parts of the reader, and where the ones of each crate are.

@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 use ikarita_model::{StableName, Station};
 
+use super::arrivals::Arrival;
 use super::layout::Layout;
 use super::outside::{self, LEFT, MARGIN, TOP};
 use super::router::{End, Router};
@@ -33,8 +34,9 @@ pub(super) struct Routed {
     /// points of its route.
     pub routes: Vec<(usize, Vec<(i32, i32)>)>,
     pub words: BTreeMap<usize, Rect>,
-    /// The line of the request with its word.
-    pub request: Option<(Vec<(i32, i32)>, Rect)>,
+    /// The lines of the request with their words: to the way in, then to each
+    /// other box whose files declare URLs.
+    pub requests: Vec<Arrival>,
 }
 
 impl<'a> Drawing<'a> {
@@ -198,16 +200,22 @@ impl<'a> Drawing<'a> {
         let mut found = Routed {
             routes: Vec::new(),
             words: BTreeMap::new(),
-            request: self.request_line(),
+            requests: self.request_line().into_iter().collect(),
         };
         let mut lines: Vec<Vec<(i32, i32)>> = Vec::new();
-        if let Some((route, word)) = &found.request {
+        for Arrival { route, word, .. } in &found.requests {
             router.take(route);
             router.block(word);
             taken.push(*word);
             lines.push(route.clone());
         }
         let ends = self.ends();
+        for own in self.other_requests(&mut router, &ends, &taken) {
+            router.block(&own.word);
+            taken.push(own.word);
+            lines.push(own.route.clone());
+            found.requests.push(own);
+        }
         let look = |at: usize| self.request.lines.get(at);
         // The lines back to the folder of the routes are first: between two
         // columns with many lines, their word needs its place.
@@ -269,7 +277,7 @@ impl<'a> Drawing<'a> {
 
     /// The line from the left into the way in, with its word outside the
     /// frame of the App.
-    fn request_line(&self) -> Option<(Vec<(i32, i32)>, Rect)> {
+    fn request_line(&self) -> Option<Arrival> {
         let mut boxes = self.layout.boxes.iter();
         let large = boxes.find(|placed| {
             placed.item.look == Look::Large && placed.item.stations.contains(&Station::WayIn)
@@ -281,12 +289,20 @@ impl<'a> Drawing<'a> {
             Look::Frame => way_in.rect.y + HEAD / 3 * 2,
             _ => way_in.rect.y + way_in.rect.height / 2,
         };
-        let word = Rect {
-            x: GRID,
-            y: y - words::HEIGHT - 5,
-            width: text_width("request", 74),
-            height: words::HEIGHT,
-        };
-        Some((vec![(GRID, y), (way_in.rect.x, y)], word))
+        Some(Arrival {
+            part: None,
+            route: vec![(GRID, y), (way_in.rect.x, y)],
+            word: request_word(y),
+        })
+    }
+}
+
+/// The word on a line of the request that starts at this height.
+pub(super) fn request_word(y: i32) -> Rect {
+    Rect {
+        x: GRID,
+        y: y - words::HEIGHT - 5,
+        width: text_width("request", 74),
+        height: words::HEIGHT,
     }
 }

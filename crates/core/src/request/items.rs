@@ -127,6 +127,7 @@ impl<'m> Builder<'_, 'm> {
                 removed: true,
                 calls: false,
                 answers: false,
+                declares: false,
                 whole: false,
                 leaf: None,
                 opened: None,
@@ -176,6 +177,7 @@ impl<'m> Builder<'_, 'm> {
                 || inside.iter().any(|part| self.callers.contains(&part.name)),
             answers: self.shown.contains(&part.name)
                 || inside.iter().any(|part| self.shown.contains(&part.name)),
+            declares: false,
             whole: is_whole,
             leaf: None,
             opened: None,

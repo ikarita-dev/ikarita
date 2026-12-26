@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:22:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:57+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -157,7 +157,8 @@ or a link shows as written.
   page that it shows at the right (`—` for none). The field takes a complete
   address, a path or a part of one, and `{x}` and `*` stand for any text. A
   click on a route follows its address (35a), and the name of the file
-  selects the file.
+  selects the file. When other files of the App have routes too, the section
+  says how many of the URLs are in this one (D1071).
 - **The folder of the settings and a folder of templates** have the section
   `Inside`: their files, each with what it chooses (`chooses MySQL`) and how
   many files use it. Never a value.

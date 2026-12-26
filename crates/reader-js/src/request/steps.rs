@@ -257,6 +257,7 @@ pub(super) fn add(
         app: app.name.clone(),
         ending: String::new(),
         text: LIMITS.to_owned(),
+        gaps: Vec::new(),
     });
     facts.way_limits = Some(way::limits());
 }

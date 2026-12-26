@@ -123,7 +123,7 @@
           "height": 88,
           "look": "large",
           "name": "cmd/desk/",
-          "text": "16 URLs in 6 files\n/admin, /loans, /tools …\nshows 3 pages",
+          "text": "8 URLs in 3 files\n/admin, /loans, /tools …\nshows 3 pages",
           "kind": "routes"
         },
         {

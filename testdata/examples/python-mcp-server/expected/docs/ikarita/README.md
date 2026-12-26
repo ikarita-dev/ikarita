@@ -23,6 +23,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - resources and prompts of an MCP server
   - [`tide/server.py:30`](../../tide/server.py#L30)
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write

@@ -6,7 +6,8 @@ use ikarita_model::{Interface, Part};
 
 use super::changed::More;
 use super::items::{Builder, is_folder};
-use super::numbers::{count, path_of};
+use super::numbers::count;
+use super::urls::path_of;
 use super::{Item, Look, all_items};
 use crate::levels::Index;
 

@@ -47,13 +47,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 1029,
+      "width": 1033,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 969,
+        "width": 973,
         "height": 492,
         "heightNow": 492
       },
@@ -165,7 +165,7 @@
         }
       ],
       "quiet": {
-        "width": 185,
+        "width": 189,
         "boxes": [
           [
             "macos",

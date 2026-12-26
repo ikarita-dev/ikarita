@@ -58,13 +58,13 @@
     },
     {
       "open": "crate:notes",
-      "width": 756,
+      "width": 759,
       "height": 502,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 696,
+        "width": 699,
         "height": 366,
         "heightNow": 366
       },
@@ -155,7 +155,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 132,
+        "width": 135,
         "boxes": [
           [
             "tools/fmt",

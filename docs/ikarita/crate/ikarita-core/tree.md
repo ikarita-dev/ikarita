@@ -37,9 +37,10 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/tree.rs:20`](../../../../crates/core/src/tree.rs#L20)
 - [module `ikarita-core::build`](build.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/rows.rs:14`](../../../../crates/core/src/tree/rows.rs#L14)
 - [module `ikarita-core::not_read`](not_read.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:14`](../../../../crates/core/src/tree/reasons.rs#L14)
+- [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:122`](../../../../crates/core/src/tree/reasons.rs#L122)
 - [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:15`](../../../../crates/core/src/tree/reasons.rs#L15)
 
-Indirect: 27 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Used by
 
@@ -72,6 +73,7 @@ flowchart TB
   crate__ikarita_core__tree -.-> crate__ikarita_model
   crate__ikarita_core__tree -.-> crate__ikarita_core__build
   crate__ikarita_core__tree -.-> crate__ikarita_core__not_Uread
+  crate__ikarita_core__tree -.-> crate__ikarita_core__request
   crate__ikarita_core__tree -.-> crate__ikarita_core__run
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
@@ -79,7 +81,7 @@ flowchart TB
 
 ## Inside
 
-This part has 7 parts inside, 4 related parts outside and 16 relations.
+This part has 7 parts inside, 5 related parts outside and 17 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -87,7 +89,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::tree::reasons`](tree/reasons.md) · Says for each file why it has no part on the map: the reason of a reader, the part that has it, its folder or its name. · uses 4, used by 0
+- [module `ikarita-core::tree::reasons`](tree/reasons.md) · Says for each file why it has no part on the map: the reason of a reader, the part that has it, its folder or its name. · uses 5, used by 0
 - [module `ikarita-core::tree::rows`](tree/rows.md) · Makes the rows of the list "Parts" with their parts, reasons and signs, and counts the files of the deepest folders of a very large repository. · uses 6, used by 0
 - [module `ikarita-core::tree::tops`](tree/tops.md) · The folders at the top of an App or of the repository, as the rows of the list "Parts" have them (33a, D759): the picture shows a box for each one, with the name and the reason of its row. · uses 1, used by 0
 

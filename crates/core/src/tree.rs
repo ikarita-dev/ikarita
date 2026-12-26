@@ -15,7 +15,7 @@ mod words;
 #[cfg(test)]
 mod tests;
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{LeftOutReason, StableName};
 
@@ -32,6 +32,9 @@ pub struct TreeFacts {
     pub folders: BTreeMap<StableName, String>,
     /// Why each file has no box of its own.
     pub reasons: BTreeMap<String, Reason>,
+    /// The URLs that each file declares, for an App whose picture has the
+    /// path of a request (33a).
+    pub urls: BTreeMap<String, BTreeSet<String>>,
 }
 
 /// Why a file has no box of its own.

@@ -21,3 +21,13 @@ const isAt = (box, y) => box.y <= y && y <= box.end;
 const startsAt = (box, [x, y]) => Math.abs(box.x - x) < 4 && isAt(box, y);
 const endsAt = (box, [x, y]) => Math.abs(box.right - x) < 4 && isAt(box, y);
 const tipOf = (head) => head.getAttribute('d').match(/[\d.]+/g).slice(0, 2).map(Number);
+
+// Lights the lines of the request to these files: a plugin has its own line.
+// False when no file needs the line to the main routes.
+function lightRequest(main, lines, paths) {
+  const own = lines.filter(({ holds }) => paths.some(holds));
+  const isMain = paths.some((path) => !own.some(({ holds }) => holds(path)));
+  for (const { box } of own) box.classList.add('why-way');
+  main.classList.toggle('why-way', isMain);
+  return isMain;
+}

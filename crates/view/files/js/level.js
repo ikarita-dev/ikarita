@@ -203,7 +203,7 @@ function drawLevel(svg, view, entering) {
   }
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
   const words = svgElement('g', { class: 'words' }, [
-    places.request && requestNode(places.request),
+    requestLines(places).map(requestNode),
     places.flow && [places.flow.shared.map(requestNode), places.flow.captions.map(wordNode)],
     places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
     (places.rows || []).map((row) => {

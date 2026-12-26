@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- URLs: `22`
+- URLs: `21`
 
 ## Entry points and pages
 

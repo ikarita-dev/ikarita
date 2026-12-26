@@ -1033,7 +1033,7 @@
       "facts": [
         {
           "name": "urls",
-          "value": "11, 3 of them under /api"
+          "value": "10, 3 of them under /api"
         }
       ],
       "tags": [],
@@ -1730,6 +1730,10 @@
         "path": "config/routes.php",
         "line": 30
       }
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
     },
     {
       "text": "services that the code reaches by an address from configuration or a variable",

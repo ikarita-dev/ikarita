@@ -147,7 +147,7 @@ impl Reader for GoReader {
             let files = files.map(|(path, _)| path.clone()).collect();
             (module.name.clone(), files)
         });
-        let not_followed = request.not_followed(files);
+        let not_followed = request.not_followed(&packages, files);
         not_looked_for.extend(request.entries);
         let mut parts: Vec<_> = modules
             .iter()

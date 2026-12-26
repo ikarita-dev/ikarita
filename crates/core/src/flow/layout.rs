@@ -33,8 +33,10 @@ const NAME: i32 = 84;
 const SMALL_NAME: i32 = 76;
 pub(super) const TEXT: i32 = 66;
 /// A line of facts.
-const LINE: i32 = 68;
+pub(super) const LINE: i32 = 68;
 const WIDEST: i32 = 312;
+/// The border, the space and the sign of the button `5 URLs in 1 file ›`.
+const BUTTON: i32 = 26;
 
 /// One box of `src/`, with the lines that it has room for.
 pub(super) struct Placed<'a> {
@@ -117,11 +119,20 @@ pub(super) fn sizes(items: &[&FlowBox]) -> Vec<Option<usize>> {
     sizes
 }
 
-fn width(items: &[&FlowBox], least: i32) -> i32 {
+pub(super) fn width(items: &[&FlowBox], least: i32) -> i32 {
     let need = |item: &&FlowBox| {
         let small =
             22 + 21 + 14 + text_width(&item.name, SMALL_NAME) + text_width(&item.small, TEXT);
-        let lines = item.lines.iter().map(|line| text_width(line, LINE));
+        let button = if item.column == Column::WayIn {
+            BUTTON
+        } else {
+            0
+        };
+        let lines = item
+            .lines
+            .iter()
+            .zip([button].into_iter().chain(std::iter::repeat(0)));
+        let lines = lines.map(|(line, more)| text_width(line, LINE) + more);
         let large = 22 + text_width(&item.name, NAME).max(lines.max().unwrap_or(0));
         if item.column == Column::Helper {
             small

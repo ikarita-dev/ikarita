@@ -502,13 +502,13 @@
     },
     {
       "open": "php-app:.",
-      "width": 976,
+      "width": 979,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 916,
+        "width": 919,
         "height": 192,
         "heightNow": 192
       },
@@ -575,7 +575,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 132,
+        "width": 135,
         "boxes": [
           [
             "chat",

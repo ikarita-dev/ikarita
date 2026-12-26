@@ -26,7 +26,7 @@ In [Next.js app `apps/lessons`](js-app/apps-lessons.md):
 
 In [Next.js app `apps/menu`](js-app/apps-menu.md):
 
-- The way in: [folder `apps/menu/app`](js-app/apps-menu/app.md) · URLs: 2
+- The way in: [folder `apps/menu/app`](js-app/apps-menu/app.md) · URLs: 1
 - The code that answers: [folder `apps/menu/app`](js-app/apps-menu/app.md)
 - The pages: [folder `apps/menu/app`](js-app/apps-menu/app.md)
 
@@ -78,6 +78,7 @@ A page with the section "Addresses to check" names the addresses that use its fi
   - [`apps/paths/src/prices.ts:3`](../../apps/paths/src/prices.ts#L3)
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write

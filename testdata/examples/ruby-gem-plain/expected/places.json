@@ -47,13 +47,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 652,
+      "width": 654,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 592,
+        "width": 594,
         "height": 342,
         "heightNow": 342
       },
@@ -121,7 +121,7 @@
         }
       ],
       "quiet": {
-        "width": 126,
+        "width": 128,
         "boxes": [
           [
             "bin",

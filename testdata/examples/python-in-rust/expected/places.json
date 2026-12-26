@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 751,
+      "width": 754,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 691,
+        "width": 694,
         "height": 192,
         "heightNow": 192
       },
@@ -56,7 +56,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 145,
+        "width": 148,
         "boxes": [
           [
             "generate",
@@ -74,13 +74,13 @@
     },
     {
       "open": "python-app:.",
-      "width": 607,
+      "width": 610,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 546.2,
+        "width": 549.2,
         "height": 192,
         "heightNow": 192
       },
@@ -125,7 +125,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 145,
+        "width": 148,
         "boxes": [
           [
             "crates/quick",

@@ -26,6 +26,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`notutf8/bytes.go`](../../notutf8/bytes.go)
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
+- services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - static folders of Go code in a library other than net/http, Gin, Echo and Fiber
 - tests, examples, benchmarks and build scripts

@@ -23,9 +23,13 @@ pub struct RowPlace {
 /// The line of the request with its word.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RequestPlace {
+    /// The box at the end of one of the `others`.
+    pub part: Option<StableName>,
     pub path: String,
     pub arrow: Arrow,
     pub word: WordPlace,
+    /// The lines to the other boxes whose files declare URLs (D1074).
+    pub others: Vec<RequestPlace>,
 }
 
 /// The word of a line, with the start of its base line.

@@ -23,6 +23,7 @@ pub(super) fn not_followed(context: &Context<'_>) -> Result<Vec<NotFollowed>, Re
                 app: name(&RUBY_APP, &app.folder)?,
                 ending: ".rb".to_owned(),
                 text: TEXT.to_owned(),
+                gaps: Vec::new(),
             })
         })
         .collect()

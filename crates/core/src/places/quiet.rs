@@ -23,9 +23,13 @@ const MOST: i32 = 260;
 const MOST_REASON: i32 = 156;
 const SIDES: i32 = 46;
 const NAME: i32 = 74;
-const REASON: i32 = 66;
+const REASON: i32 = 68;
 /// The start of the reason of a folder that is only a folder of the open App.
 pub(crate) const PART_OF: &str = "part of the ";
+/// Between the reason of a folder and the number of its URLs.
+pub(crate) const BESIDE: &str = " · ";
+/// The most for a reason with this number.
+const MOST_BOTH: i32 = 300;
 
 /// The places of the quiet boxes: they have one size.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -79,15 +83,16 @@ fn wide(text: &str, step: i32) -> i32 {
 
 /// The width that a quiet box with this name and this text needs.
 pub(crate) fn quiet_width(name: &str, text: Option<&str>) -> i32 {
-    // `part of the Go module` is never cut (D874).
+    // `part of the Go module` is never cut (D874), and no number of URLs.
     let most = match text {
+        Some(text) if text.contains(BESIDE) => MOST_BOTH,
         Some(text) if text.starts_with(PART_OF) => MOST,
         _ => MOST_REASON,
     };
     let text = text.map_or(0, |text| wide(text, REASON));
     (wide(name, NAME) + SIDES)
         .max((text + SIDES).min(most))
-        .clamp(LEAST, MOST)
+        .clamp(LEAST, most.max(MOST))
 }
 
 /// The scale of a picture of this size in the stage of 20b.

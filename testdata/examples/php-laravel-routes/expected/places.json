@@ -625,14 +625,14 @@
     {
       "open": "php-app:.",
       "width": 1260,
-      "height": 900,
+      "height": 1032,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
         "width": 1152,
-        "height": 636,
-        "heightNow": 636
+        "height": 768,
+        "heightNow": 768
       },
       "head": {
         "x": 108,
@@ -673,7 +673,7 @@
           "height": 96,
           "look": "large",
           "name": "routes/",
-          "text": "22 URLs"
+          "text": "21 URLs"
         },
         {
           "part": "php-folder:app",
@@ -908,7 +908,7 @@
           "changeOnly": false,
           "row": 1,
           "x": 480,
-          "y": 780,
+          "y": 912,
           "width": 204,
           "height": 96,
           "text": "2 tables"
@@ -1079,23 +1079,23 @@
           "from": "php-folder:app/Models",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M576 552L576 773",
+          "path": "M576 552L576 905",
           "arrow": {
             "x": 576,
-            "y": 780,
+            "y": 912,
             "direction": "down"
           },
           "word": {
             "text": "reads and writes",
             "x": 584,
-            "y": 670
+            "y": 736
           }
         },
         {
           "from": "route-file:routes",
           "to": "js-folder:resources/js/Pages",
           "removed": false,
-          "path": "M336 312L364 312Q372 312 372 320L372 364Q372 372 380 372L796 372Q804 372 804 364L804 320Q804 312 812 312L869 312",
+          "path": "M324 324L324 364Q324 372 332 372L796 372Q804 372 804 364L804 320Q804 312 812 312L869 312",
           "arrow": {
             "x": 876,
             "y": 312,
@@ -1103,7 +1103,7 @@
           },
           "word": {
             "text": "shows",
-            "x": 570,
+            "x": 546,
             "y": 363
           }
         },
@@ -1127,7 +1127,7 @@
           "from": "route-file:routes",
           "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M336 300L352 300Q360 300 360 308L360 592Q360 600 368 600L845 600",
+          "path": "M312 324L312 592Q312 600 320 600L845 600",
           "arrow": {
             "x": 852,
             "y": 600,
@@ -1143,7 +1143,7 @@
           "from": "route-file:routes",
           "to": "template-folder:resources/views/pages",
           "removed": false,
-          "path": "M324 324L324 352Q324 360 332 360L340 360Q348 360 348 368L348 604Q348 612 356 612L858 612Q864 612 864 606L864 606Q864 600 870 600L869 600",
+          "path": "M300 324L300 604Q300 612 308 612L858 612Q864 612 864 606L864 606Q864 600 870 600L869 600",
           "arrow": {
             "x": 876,
             "y": 600,
@@ -1176,18 +1176,18 @@
         }
       },
       "quiet": {
-        "width": 228,
+        "width": 372,
         "boxes": [
           [
             "bootstrap",
-            108,
-            372,
-            "part of the Laravel app"
+            828,
+            720,
+            "part of the Laravel app · 1 URL"
           ],
           [
             "packages/loyalty",
-            108,
-            422,
+            828,
+            770,
             "3 parts inside"
           ]
         ]
@@ -1195,13 +1195,13 @@
     },
     {
       "open": "php-app:packages/loyalty",
-      "width": 757,
+      "width": 763,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 697,
+        "width": 703,
         "height": 192,
         "heightNow": 192
       },
@@ -1246,7 +1246,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 231,
+        "width": 237,
         "boxes": [
           [
             "packages/loyalty/routes",

@@ -3,7 +3,7 @@ type: Decision Log
 title: Initiatives of the lead
 description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
 tags: [ikarita, initiatives]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:43:41+09:00" }
 ---
 
 # Initiatives of the lead
@@ -57,3 +57,6 @@ The lead still asks the owner before it raises a limit that the owner set
 | I33 | 2026-12-27 | **The map that an agent opens says why the code changed.** A person who asked an agent for the map saw colours in Change, and no list of commits, no reason and no "Different now": only a command that the person typed in a terminal had them. Now the server of the page continues after the command and stops by itself ([23c](/spec/23c-open-for-an-agent.md), D1021). | Question 3: the reason of a change is in the map for each way to open it. | built, for `0.1.0-alpha.43`; nothing is published. The owner has not confirmed D1021. A sandbox that forbids a local server still gives a file. |
 | I34 | 2026-12-27 | **A table in a commit message reads as a table.** The card of a change shows a Markdown table of a message as its raw signs, for example the list of the packages in a commit of Dependabot. The reader of the text of a file (34a) shows tables already. | Question 3: the reason of a change is easy to read. | not built. Seen in the map of laravel.io on 2026-12-27. |
 | later | 2026-12-27 | **Read the PHP code of a Livewire component in a Blade file.** Livewire 4 puts the class and the template in one file. The map finds this file from a page or a route (D1060), but it does not read its code: a changed model misses the address. | Questions 1 and 4. In the public app larapaper, 33 components are such files and 2 are classes. | not started: it waits for the feedback of the first readers. |
+| I35 | 2026-12-27 | **ClickHouse of a JavaScript app on the map.** The catalog knows ClickHouse for Python, not the package `@clickhouse/client`. | Question 1: the map of umami does not show one of its databases. | not started: it waits for the feedback of the first readers | none |
+| I36 | 2026-12-27 | **The outside shop of `vercel/commerce`.** The app calls Shopify at an address from a setting, so its map has no box for it. | Questions 1 and 4: the map is correct, but it does not name the service that gives all the data. | not started: it waits for the feedback of the first readers | none |
+| I37 | 2026-12-27 | **The first picture of a workspace with several apps.** It shows the apps and the packages side by side, and no request. | Question 1: a person must select an app before the picture says how a request moves. | not started: it waits for the feedback of the first readers | none |

@@ -1836,7 +1836,7 @@
       "facts": [
         {
           "name": "urls",
-          "value": "2"
+          "value": "1"
         }
       ],
       "tags": [],
@@ -2821,6 +2821,10 @@
     },
     {
       "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
       "place": null
     },
     {

@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- URLs: `11, 3 of them under /api`
+- URLs: `10, 3 of them under /api`
 
 ## Entry points and pages
 

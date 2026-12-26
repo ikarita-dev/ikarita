@@ -41,10 +41,11 @@ function makeWhy(page) {
   // The boxes of this picture that can hold a file, one time for each draw:
   // a list of 200 commits asks each box.
   let boxes = [];
+  const partsOf = (query) => [...svg.querySelectorAll(query)].map((box) => ({ box, part: world.parts.get(box.dataset.part) }))
+    .filter(({ part }) => part).map((place) => ({ ...place, holds: holdsPath(place.part, world) }));
   const readBoxes = () => {
-    boxes = [...svg.querySelectorAll('.box:not(.path-box, .open-folder)')].map((box) => ({ box, part: world.parts.get(box.dataset.part) }))
-      .filter(({ part }) => part && part.role !== 'data' && part.role !== 'outside')
-      .map((place) => ({ ...place, name: nameOf(place), holds: holdsPath(place.part, world), quiet: QUIET_WORDS.test(place.part.quiet?.why || '') }));
+    boxes = partsOf('.box:not(.path-box, .open-folder)').filter(({ part }) => part.role !== 'data' && part.role !== 'outside')
+      .map((place) => ({ ...place, name: nameOf(place), quiet: QUIET_WORDS.test(place.part.quiet?.why || '') }));
   };
   // The ones that hold a file of the commit, with these files.
   const placesOf = ({ files }) => boxes.map((place) => ({ ...place, paths: files.filter(place.holds) })).filter(({ paths }) => paths.length > 0)
@@ -105,8 +106,7 @@ function makeWhy(page) {
   }
 
   // The open folders that hold one of these files: a line can start at one.
-  const framesOf = (paths) => [...svg.querySelectorAll('.open-folder')].map(({ dataset }) => world.parts.get(dataset.part))
-    .filter((part) => part && paths.some(holdsPath(part, world)));
+  const framesOf = (paths) => partsOf('.open-folder').filter(({ holds }) => paths.some(holds)).map(({ part }) => part);
 
   // The marked boxes of the picture of a request that no bright line
   // touches: the reader looks for their way, and must know why there is none.
@@ -157,7 +157,7 @@ function makeWhy(page) {
     const { reach } = only(commit);
     hiddenLines = [];
     const all = answersOf(reach);
-    const [request, ...shared] = svg.querySelectorAll('.request');
+    const [request, ...shared] = svg.querySelectorAll('.request:not([data-part])');
     if (!request || all.numbers.length === 0) return;
     const few = all.numbers.length <= FEW_ADDRESSES;
     const reached = reach.files.map(([path]) => path).filter((path) => reach.changed.has(path));
@@ -167,9 +167,9 @@ function makeWhy(page) {
     const tip = tipOf(request.querySelector('.head'));
     const routes = boxes.find((place) => starts(place, tip));
     if (!routes) return;
-    request.classList.add('why-way');
+    const isMain = lightRequest(request, partsOf('.request[data-part]'), all.paths);
     const marked = boxes.filter(({ holds }) => reached.some(holds));
-    const way = new Set([routes, ...marked, ...(few ? all.boxes : [])]);
+    const way = new Set([...(isMain ? [routes] : []), ...marked, ...(few ? all.boxes : [])]);
     // The pairs of boxes with a bright line, from the last column back.
     const lines = shared.map(sharedLine).filter(Boolean).reverse();
     const next = new Set(way);
@@ -203,7 +203,7 @@ function makeWhy(page) {
     // the routes goes to this row.
     const hidden = (few ? all.paths : reached.filter((path) => all.paths.includes(path))).filter((path) => !boxes.some(({ holds }) => holds(path)));
     const rows = [...svg.querySelectorAll('.more-row')].map((node) => ({ node, holds: holdsPath(world.parts.get(node.dataset.part) || { name: '', code: {} }, world) }))
-      .filter(({ holds }) => hidden.some(holds)).slice(-1);
+      .filter(({ holds }) => isMain && hidden.some(holds)).slice(-1);
     for (const { node } of rows) {
       const { x, y, height } = node.parentNode;
       const { right, y: top, end } = at.get(routes);

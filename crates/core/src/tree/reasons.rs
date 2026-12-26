@@ -119,6 +119,7 @@ pub(crate) fn facts(
             .iter()
             .map(|path| (path.clone(), reason(path)))
             .collect(),
+        urls: crate::request::urls_of_files(all),
     }
 }
 

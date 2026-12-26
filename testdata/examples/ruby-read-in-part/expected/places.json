@@ -58,13 +58,13 @@
     },
     {
       "open": "ruby-app:.",
-      "width": 976,
+      "width": 979,
       "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 916,
+        "width": 919,
         "height": 342,
         "heightNow": 342
       },
@@ -165,7 +165,7 @@
         }
       ],
       "quiet": {
-        "width": 132,
+        "width": 135,
         "boxes": [
           [
             "extra",

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:57+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -228,7 +228,8 @@ Fact { name, value }
 Only a part that is not code has facts. A code part has an empty list, with
 one exception: the Ruby reader gives a code file the fact `base-class` and a
 Rails app the fact `module` (D424, D426), and a static folder has the facts
-of its files ([28a](/spec/28a-content-and-static-folders.md), D503). A route file has the fact `urls`, the number of its URLs, and a folder of
+of its files ([28a](/spec/28a-content-and-static-folders.md), D503). A route file has the fact `urls`, the number of the URLs that its own files
+declare (D1071), and a folder of
 templates or of settings has the facts of its files
 ([33a](/spec/33a-request-map.md)). The facts of a data store
 describe it (D52). They have these names, in this order. Each value is a string.

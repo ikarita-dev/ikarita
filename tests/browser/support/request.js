@@ -9,6 +9,9 @@
 //   than a frame shows, and a change of two that it hides.
 // - `workshop` and `theatre`: the CakePHP and the Laravel app whose addresses
 //   a person can follow (35a); the ways are compared by hand.
+// - `seeds`: a CakePHP app with one more route file in a plugin.
+// - `packets`: the same app, whose plugin has a table too: its folder is a
+//   large box.
 // - `bikes`: the Rails app of a bike workshop (33f).
 // - `base`: the same app, whose database changes and not its description.
 // - `cycles`: the same workshop in Next.js (33g), with its committed map.
@@ -32,6 +35,8 @@ const ORDERS = {
 };
 
 const NESTED = { 'docs/guide.md': '# Guide\n', 'infra/server.yml': 'port: 80\n' };
+
+const PACKETS = { 'plugins/Seeds/src/Model/Table/PacketsTable.php': '<?php\n\nnamespace Seeds\\Model\\Table;\n\nuse Cake\\ORM\\Table;\n\nclass PacketsTable extends Table\n{\n}\n' };
 
 const LONG = 'templates/ReadingRoomMembershipRequests/index.php';
 const READING = {
@@ -113,10 +118,15 @@ function requestPages(scratch, out) {
   crowded.run(['open', '--out', pages.crowded, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
-  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop']]) {
+  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop'], ['seeds', 'php-cakephp-routes']]) {
     pages[name] = out(scratch, `${name}.html`);
     ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
   }
+  const packets = ScratchRepo.ofExample(scratch, 'packets', 'php-cakephp-routes', 'packets');
+  write(packets.root, PACKETS);
+  packets.commitAll();
+  pages.packets = out(scratch, 'packets.html');
+  packets.run(['open', '--out', pages.packets]);
   // The database changes, and its description says the same as before.
   const base = ScratchRepo.ofExample(scratch, 'base', 'ruby-rails-workshop', 'base');
   const settings = path.join(base.root, 'config/database.yml');
@@ -154,4 +164,4 @@ function requestPages(scratch, out) {
   return pages;
 }
 
-module.exports = { requestPages };
+module.exports = { requestPages, PACKETS };
