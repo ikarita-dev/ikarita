@@ -55,13 +55,18 @@ fn files(first: &str, count: usize) -> String {
     }
 }
 
-/// `1 description. Its part is`, `2 descriptions. Their parts are`.
+/// `1 description. Its part is not on the map now. Repair the file, and it
+/// shows again.`, or the same for more.
 fn kept_words(kept: usize) -> String {
-    if kept == 1 {
-        "1 description. Its part is".to_owned()
-    } else {
-        format!("{kept} descriptions. Their parts are")
-    }
+    let (count, parts, they) = match kept {
+        1 => ("1 description".to_owned(), "Its part is", "it shows"),
+        kept => (
+            format!("{kept} descriptions"),
+            "Their parts are",
+            "they show",
+        ),
+    };
+    format!("{count}. {parts} not on the map now. Repair the file, and {they} again.")
 }
 
 /// `descriptions-kept`: a manifest cannot be read, so the entries of no part
@@ -72,7 +77,7 @@ pub fn descriptions_kept(unread: &[String], kept: usize) -> Option<Notice> {
     Some(Notice {
         code: "descriptions-kept",
         message: format!(
-            "cannot read {}, so {NAME} keeps {} not on the map now. Repair the file, and the text shows again.",
+            "cannot read {}, so {NAME} keeps {}",
             files(first, unread.len()),
             kept_words(kept)
         ),
@@ -87,7 +92,7 @@ pub fn descriptions_kept_partly(partly: &BTreeSet<&str>, kept: usize) -> Option<
     Some(Notice {
         code: "descriptions-kept",
         message: format!(
-            "cannot read all of {}, so {NAME} keeps {} not on the map now. Repair the file, and the text shows again. If a part is really gone, run: {NAME} describe --prune",
+            "cannot read all of {}, so {NAME} keeps {} If a part is really gone, run: {NAME} describe --prune",
             files(first, partly.len()),
             kept_words(kept)
         ),
