@@ -28,7 +28,7 @@ None.
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:4`](../../../../../crates/core/src/request/places.rs#L4)
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/places.rs:5`](../../../../../crates/core/src/request/places.rs#L5)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 

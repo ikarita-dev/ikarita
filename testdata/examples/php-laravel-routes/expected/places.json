@@ -673,7 +673,7 @@
           "height": 96,
           "look": "large",
           "name": "routes/",
-          "text": "22 URLs"
+          "text": "21 URLs"
         },
         {
           "part": "php-folder:app",
@@ -1182,7 +1182,7 @@
             "bootstrap",
             108,
             372,
-            "part of the Laravel app"
+            "1 URL"
           ],
           [
             "packages/loyalty",

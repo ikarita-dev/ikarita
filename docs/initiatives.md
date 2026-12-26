@@ -3,7 +3,7 @@ type: Decision Log
 title: Initiatives of the lead
 description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
 tags: [ikarita, initiatives]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:27:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:57+09:00" }
 ---
 
 # Initiatives of the lead
@@ -54,3 +54,6 @@ The lead still asks the owner before it raises a limit that the owner set
 | later | 2026-12-26 | **More services on the map:** Axiom, Tinybird, Svix, Retraced, Vercel Edge Config, R2 through `aws4fetch`; and Redis on the way of one address. | Question 4: the end of a way names their packages now (D998), but no box and no step shows them. Seen in the comparison of I21. | not started. It is more than one line for each: Axiom, Svix and Retraced need a new word in the closed list of [21b](/spec/21b-catalog.md); `aws4fetch` signs a request for each service of AWS and proves no R2; Redis is known, but as a database, and the way of an address names only the tables of a database | none |
 | I28 | 2026-12-26 | **The setup of the browser tests cannot lose its port.** It took a free port, released it and gave it to `wrangler dev`; another program could take it between the two, and the CI job stopped after 90 seconds (fault F2 of the audit of December). Now wrangler takes each port itself, as in `tests/share.rs`, and a failed start says why at once ([16b](/spec/16b-tests-release.md)). | None directly: a check that fails with no fault in the code hides the real faults. | built on `fix/service-ports-of-the-tests`. The second start still asks for the port of the first one, because a printed link must open again | revert the commit |
 | later | 2026-12-27 | **Read the PHP code of a Livewire component in a Blade file.** Livewire 4 puts the class and the template in one file. The map finds this file from a page or a route (D1060), but it does not read its code: a changed model misses the address. | Questions 1 and 4. In the public app larapaper, 33 components are such files and 2 are classes. | not started: it waits for the feedback of the first readers. |
+| I34 | 2026-12-27 | **ClickHouse of a JavaScript app on the map.** The catalog knows ClickHouse for Python, not the package `@clickhouse/client`. | Question 1: the map of umami does not show one of its databases. | not started: it waits for the feedback of the first readers | none |
+| I35 | 2026-12-27 | **The outside shop of `vercel/commerce`.** The app calls Shopify at an address from a setting, so its map has no box for it. | Questions 1 and 4: the map is correct, but it does not name the service that gives all the data. | not started: it waits for the feedback of the first readers | none |
+| I36 | 2026-12-27 | **The first picture of a workspace with several apps.** It shows the apps and the packages side by side, and no request. | Question 1: a person must select an app before the picture says how a request moves. | not started: it waits for the feedback of the first readers | none |

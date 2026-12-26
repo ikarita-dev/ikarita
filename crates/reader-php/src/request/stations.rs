@@ -46,7 +46,9 @@ pub(crate) fn add(
             part.is_some_and(|part| !part.entry_points.is_empty())
         };
         let mut stations: Vec<(StableName, Station)> = Vec::new();
-        // The way in: where the most routes are.
+        // The way in: the main file of the routes, whatever the number of the
+        // ones in a plugin or a package; with no route there, where the most
+        // are.
         let mut places: BTreeMap<StableName, usize> = BTreeMap::new();
         for answer in answers() {
             let from = way_in(&folders[at], &answer.place.path);
@@ -55,11 +57,11 @@ pub(crate) fn add(
             }
             *places.entry(from).or_default() += 1;
         }
+        let own = folders[at].way_in.as_ref().map(|(_, name)| name);
+        let main = own.filter(|name| places.contains_key(name));
         let most = places.iter().rev().max_by_key(|(_, count)| **count);
-        let way_in = most.map(|(name, _)| name.clone()).or_else(|| {
-            let own = folders[at].way_in.as_ref().map(|(_, name)| name.clone());
-            own.filter(closures)
-        });
+        let most = most.map(|(name, _)| name);
+        let way_in = main.or(most).or(own.filter(|name| closures(name))).cloned();
         // The code that this way in runs: a plugin with routes of its own is
         // not the answer of the App.
         let of_way_in = |answer: &&Answer| {

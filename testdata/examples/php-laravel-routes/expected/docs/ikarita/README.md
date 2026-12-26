@@ -14,7 +14,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 In [Laravel app `bakery`](php-app/@root.md):
 
-- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 22
+- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 21
 - The code that answers: [Laravel controllers `app/Http/Controllers`](php-app/@root/app/+h+ttp/+c+ontrollers.md)
 - The data: [Eloquent models `app/Models`](php-app/@root/app/+m+odels.md)
 - The pages: [folder `resources/js/Pages`](php-app/@root/resources/js/+p+ages.md)

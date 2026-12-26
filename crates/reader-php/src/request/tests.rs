@@ -258,3 +258,4 @@ fn an_app_with_no_route_has_no_way_in_and_says_it() {
 }
 
 mod livewire;
+mod places;

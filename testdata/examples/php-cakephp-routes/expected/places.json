@@ -277,7 +277,7 @@
           "height": 96,
           "look": "large",
           "name": "routes.php",
-          "text": "11 URLs, 3 of them under `/api`"
+          "text": "10 URLs, 3 of them under `/api`"
         },
         {
           "part": "php-folder:src",
@@ -468,7 +468,7 @@
           "height": 42,
           "look": "small",
           "name": "plugins/Seeds/",
-          "text": "8 parts inside"
+          "text": "1 URL"
         }
       ],
       "lines": [

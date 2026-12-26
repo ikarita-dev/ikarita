@@ -22,7 +22,7 @@ use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
 use crate::not_read::{left_out, not_read};
 use crate::reach::{self, Reach};
-use crate::request::{add_urls, nest, shown};
+use crate::request::{Declared, add_urls, nest, shown};
 use crate::run::ReaderFacts;
 use crate::runs::runs_uses;
 use crate::served::served_uses;
@@ -166,7 +166,8 @@ pub fn build_map(
         not_read: not_read(&tree.files),
     };
     folder_parts::add_holders(&mut map);
-    add_urls(&mut map);
+    let starts = all.iter().flat_map(|facts| &facts.facts.starts);
+    add_urls(&mut map, &Declared::new(starts));
     add_shown_at(&mut map);
     map.sort();
     map.check().map_err(|problem| CoreError::Internal {

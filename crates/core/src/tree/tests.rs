@@ -35,6 +35,7 @@ fn core(map: Map, folders: &[(&str, &str)], reasons: &[(&str, Reason)]) -> CoreM
                 .iter()
                 .map(|(path, reason)| ((*path).to_owned(), reason.clone()))
                 .collect::<BTreeMap<_, _>>(),
+            urls: BTreeMap::new(),
         },
         reach: Default::default(),
         from_files: Vec::new(),

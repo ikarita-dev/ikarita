@@ -96,6 +96,7 @@ pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap>
         tree: TreeFacts {
             folders: file.folders,
             reasons: BTreeMap::new(),
+            urls: BTreeMap::new(),
         },
         unread: file.unread,
     })

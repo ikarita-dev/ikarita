@@ -30,7 +30,7 @@ None.
 - [module `ikarita-core::request::data`](data.md) · approximate · `use` line · [`crates/core/src/request/libraries.rs:11`](../../../../../crates/core/src/request/libraries.rs#L11)
 - [module `ikarita-core::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/core/src/request/libraries.rs:12`](../../../../../crates/core/src/request/libraries.rs#L12)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 

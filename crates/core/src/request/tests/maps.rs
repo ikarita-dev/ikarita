@@ -64,7 +64,8 @@ pub(super) fn made(parts: Vec<Part>, relations: Vec<Relation>) -> Map {
         left_out: Vec::new(),
         not_read: Vec::new(),
     };
-    crate::request::add_urls(&mut map);
+    let declared = crate::request::Declared::new([].iter());
+    crate::request::add_urls(&mut map, &declared);
     map.sort();
     map
 }

@@ -26,7 +26,7 @@ In [Next.js app `apps/lessons`](js-app/apps-lessons.md):
 
 In [Next.js app `apps/menu`](js-app/apps-menu.md):
 
-- The way in: [folder `apps/menu/app`](js-app/apps-menu/app.md) · URLs: 2
+- The way in: [folder `apps/menu/app`](js-app/apps-menu/app.md) · URLs: 1
 - The code that answers: [folder `apps/menu/app`](js-app/apps-menu/app.md)
 - The pages: [folder `apps/menu/app`](js-app/apps-menu/app.md)
 

@@ -9,6 +9,7 @@
 //   than a frame shows, and a change of two that it hides.
 // - `workshop` and `theatre`: the CakePHP and the Laravel app whose addresses
 //   a person can follow (35a); the ways are compared by hand.
+// - `seeds`: a CakePHP app with one more route file in a plugin.
 // - `bikes`: the Rails app of a bike workshop (33f).
 // - `base`: the same app, whose database changes and not its description.
 // - `cycles`: the same workshop in Next.js (33g), with its committed map.
@@ -113,7 +114,7 @@ function requestPages(scratch, out) {
   crowded.run(['open', '--out', pages.crowded, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
-  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop']]) {
+  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop'], ['seeds', 'php-cakephp-routes']]) {
     pages[name] = out(scratch, `${name}.html`);
     ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
   }

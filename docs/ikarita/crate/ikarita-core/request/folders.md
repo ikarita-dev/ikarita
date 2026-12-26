@@ -23,10 +23,11 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/folders.rs:5`](../../../../../crates/core/src/request/folders.rs#L5)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:11`](../../../../../crates/core/src/request/folders.rs#L11)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:12`](../../../../../crates/core/src/request/folders.rs#L12)
 - [module `ikarita-core::request::changed`](changed.md) · approximate · `use` line, path in the code · [`crates/core/src/request/folders.rs:7`](../../../../../crates/core/src/request/folders.rs#L7)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:8`](../../../../../crates/core/src/request/folders.rs#L8)
 - [module `ikarita-core::request::numbers`](numbers.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:9`](../../../../../crates/core/src/request/folders.rs#L9)
+- [module `ikarita-core::request::urls`](urls.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:10`](../../../../../crates/core/src/request/folders.rs#L10)
 
 Indirect: 20 more parts, through the parts above.
 
@@ -39,22 +40,4 @@ Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__levels["module levels"]:::outside
-  crate__ikarita_core__request__changed["module changed"]
-  crate__ikarita_core__request__folders["module folders"]:::this
-  crate__ikarita_core__request__items["module items"]
-  crate__ikarita_core__request__level["module level"]
-  crate__ikarita_core__request__numbers["module numbers"]
-  crate__ikarita_core__request__folders -.-> crate__ikarita_model
-  crate__ikarita_core__request__folders -.-> crate__ikarita_core__levels
-  crate__ikarita_core__request__folders -.-> crate__ikarita_core__request__changed
-  crate__ikarita_core__request__folders -.-> crate__ikarita_core__request__items
-  crate__ikarita_core__request__folders -.-> crate__ikarita_core__request__numbers
-  crate__ikarita_core__request__items -.-> crate__ikarita_core__request__folders
-  crate__ikarita_core__request__level -.-> crate__ikarita_core__request__folders
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

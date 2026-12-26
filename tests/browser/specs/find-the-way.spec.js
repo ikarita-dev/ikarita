@@ -93,6 +93,20 @@ test('the box of the routes has the green mark; a box that opens no list of all 
   await expect(marks).toHaveCount(0);
 });
 
+// D1071: the file of the routes does not have the number of the whole app.
+test('each place with routes shows its own number, and the list has all', async ({ page }) => {
+  await open(page, pages().seeds);
+  const routes = box(page, 'route-file:config/routes.php');
+  await expect(routes.locator('.inside')).toHaveText('10 URLs›');
+  await expect(page.locator('#map .box', { hasText: 'plugins' })).toContainText('1 URL');
+  await routes.locator('.inside').click();
+  await expect(card(page).locator('.routes .count-chip')).toHaveText('11');
+  await expect(card(page).locator('.routes .route-hint').first()).toHaveText('routes.php has 10 of them. 1 is in another file.');
+  await open(page, pages().workshop);
+  await box(page, 'route-file:config/routes.php').locator('.inside').click();
+  await expect(card(page).locator('.routes')).not.toContainText('of them');
+});
+
 test('from the first picture to the way of an address in two clicks', async ({ page }) => {
   await open(page, pages().workshop);
   await box(page, 'route-file:config/routes.php').locator('.inside').click();
