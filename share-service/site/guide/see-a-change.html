@@ -53,7 +53,15 @@
 <p>The messages never leave your computer. A shared map and the page of <code>{{NAME}} open --out</code> have no message, and show the change view without this list.</p>
 <h3>Different now</h3>
 <p>For a CakePHP, a Laravel or an Axum app, the card also says what each address does now that it did not do before, for example <strong>+ It can now write loans.</strong> The sign <strong>+</strong> is new, and <strong>−</strong> is no longer there. <strong>Changed, same way</strong> lists the addresses whose code changed, but that use the same tables, services and pages: a rule in this code can be different.</p>
-<p>Click the name of a table to see the file and the line that make it, the comment of its author, and the addresses that write it and read it. This stays on your computer too.</p>
+<h3>What a table is</h3>
+<p>Click the name of a table. For a CakePHP, a Laravel or an Axum app, its card shows the comment of its author first, then the file and the line that make it, and the addresses that write it and read it.</p>
+<p>For an Axum app whose code has SQL, the card also has:</p>
+<ul class="g-list">
+<li>the tables that a foreign key joins with it, for example <code>Points to releases</code>. Click a name to see that table.</li>
+<li>its columns with their types, as the migrations make them.</li>
+<li>the button <code>Copy query</code>. It copies a <code>SELECT</code> with these columns, for your own database program. {{NAME}} never connects to a database.</li>
+</ul>
+<p>When the map cannot read a migration for sure, the card says that the list can be incomplete. All of this stays on your computer too.</p>
 </section>
 <section aria-labelledby="review">
 <h2 id="review"><a href="#review">Use it in a review</a></h2>

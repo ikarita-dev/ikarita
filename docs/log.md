@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`; nothing is published. It has the card of a table with what the table is for first, its columns, the button `Copy query` and the tables that a foreign key joins with it (I14, I17, 36b), for Rust with SQL. The map data and the snapshot keep their versions: an update from `0.1.0-alpha.36` changes only the version of the map.
 - The card of a table says which tables a foreign key joins with it (I17, [36b](/spec/36b-address-before-after.md), D973), on `feat/table-relations`, for Rust. Nothing is published.
 - The card of a table has its columns of now and the button `Copy query` (I14, [36b](/spec/36b-address-before-after.md), D969), on `feat/table-columns`, for Rust. Nothing is published.
 - A repair of the published versions (36a): the card of a change said `no line here` at a part that its addresses use, when the picture hides the line or when more than 10 addresses use a Rails model. The line shows now, in each framework.

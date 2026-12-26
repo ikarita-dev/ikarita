@@ -4,7 +4,7 @@ title: "ikarita spec 36b — what an address does now that it did not do before"
 description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it, the words of its author, the tables that a foreign key joins with it, its columns and a query to copy. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
 tags: [ikarita, spec, page, local-server, request]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:41:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:31:13+09:00" }
 ---
 
 The view Change says where an agent changed the code and why
@@ -192,8 +192,8 @@ The words of an author go in as text, never as HTML.
 | What | Bytes | Limit |
 | --- | --- | --- |
 | `/differs.js` and `/differs.css` | 19 648 | 20 500 (D973) |
-| `/why.js` and `/why.css` | 20 173 | 21 000 |
-| the style and the script of the local page | 215 252 | 216 000 (D941) |
+| `/why.js` and `/why.css` | 20 750 | 21 000 |
+| the style and the script of the local page | 215 135 | 216 000 (D941) |
 
 # The limits
 

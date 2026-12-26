@@ -23,37 +23,29 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.36`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.37`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.35`: the map of a Ruby on Rails app says which addresses to check
-after a change.
+New since `0.1.0-alpha.36`: the card of a table says more, in an app in Rust with Axum
+whose code has SQL. Click the name of a table in `ikarita open` to see the card.
 
-- **Addresses to check for Rails.** The card of a model, a view, a helper, a job, an e-mail
-  or a script names the addresses that can use it. So does the card of a change, and the
-  picture shows the way of a request to it.
-  - The map follows the code from `config/routes.rb`: the controllers and their filters,
-    the callbacks of the models, the views and their layouts.
-  - A callback has only the addresses that cause it. For example, `after_create` has the
-    addresses that create a record.
-- **One closed row for `approximate`, for each framework.** An address is `approximate` when
-  the code does not say for sure that it uses the file. The title and the boxes count only
-  the other ones. Open the row to see the approximate ones.
-
-Fixed:
-
-- In `config/routes.rb`, the options of `with_options` count. Before, the map named
-  addresses that the app does not have.
-- In a Rails app, a file of `app/` with a name such as `test_mail_controller.rb` is on the
-  map. Rails loads it, and the map took it for a test.
-- In the card of a change, `no line here` could stand at a part that the addresses use,
-  because the picture hides the line. The line shows now, in each framework. In the
-  example app in Go, 9 of 23 files had this fault.
-- When ikarita stops because of a defect, it says so and names the place. Before, it could
-  stop with no message.
+- **What the table is for comes first.** The words of its author are directly below the
+  name. When there are none, the card says `The map found no comment about this table.`
+  ikarita writes no purpose itself. Laravel and CakePHP have this too.
+- **The tables that point to another one.** For example `Points to releases` and
+  `builds_logs points to it`. A click on a name shows the card of that table.
+- **The columns, with their types.** They are the ones of now, after each migration.
+- **`Copy query`** copies a `SELECT` with these columns and `LIMIT 20`. Put it into your own
+  database program. ikarita never connects to a database, asks for no password and shows no
+  data.
+- **The card says when it is not sure.** When the map cannot read a statement for sure, the
+  card says that the list can be incomplete. In four apps with 197 tables, no list that the
+  card gave as complete was different from PostgreSQL.
+- **Your computer keeps this.** A shared map and the page of `--out` have no column and no
+  such line.
 
 What each app has now:
 
@@ -65,11 +57,14 @@ What each app has now:
 | Where and why the code changed | yes | yes | yes | yes | yes | yes, without the way of a request |
 | Different now | yes | not yet | not yet | yes | not yet | no |
 | Where a table is made | yes, from the migrations and SQL files | not yet | not yet | yes, from SQL files and SQL text (not from Diesel or SeaORM) | not yet | no |
-| The columns of a table, and a query to copy | not yet | not yet | not yet | yes, from SQL files and SQL text | not yet | no |
-| The tables that a foreign key joins with a table | not yet | not yet | not yet | yes, from SQL files and SQL text | not yet | no |
+| The columns of a table, and a query to copy | not yet | not yet | not yet | yes, from SQL files and SQL text (not from Diesel or SeaORM) | not yet | no |
+| The tables that a foreign key joins with a table | not yet | not yet | not yet | yes, from SQL files and SQL text (not from Diesel or SeaORM) | not yet | no |
+
+**Not there yet for CakePHP and Laravel:** the columns of a table with the query to copy, and
+the tables that a foreign key joins with it.
 
 **Not there yet for Rails:** the way of one address and what is different for it, and the
-place that makes a table.
+place that makes a table, with its columns.
 
 **Not there yet for Next.js:** the way of one address and what is different for it, the tables of another library or
 of SQL text, and the addresses of `rewrites`, `redirects` or a custom server.
@@ -79,33 +74,25 @@ SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The m
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.35`
+### When you update from `0.1.0-alpha.36`
 
-The committed map changes one time:
+The committed map changes one time, and only its version:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.35` until you commit the new map.
-- With `0.1.0-alpha.36`, `ikarita check` fails until you run
+  `0.1.0-alpha.36` until you commit the new map.
+- With `0.1.0-alpha.37`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **With a Rails app,** the first page and the pages of the files get the section
-  "Addresses to check". A page comes for a file `test_<name>.rb` of `app/`. When the
-  routes use `with_options`, wrong addresses go away and missing ones come.
-- **With an app of another framework,** a line can change in "Addresses to check": the
-  limit of 16 is now one for the sure addresses and one for the approximate ones, so a line
-  that said `More than 16 routes` can name them.
-- **With other code,** only the version changes.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.36`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.37`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
-  own version. A link that you share now has a snapshot of version 19. The map data keeps
-  format 10 (`ikarita map --json`).
+  own version. The map data keeps format 10 (`ikarita map --json`).
 
-An update from `0.1.0-alpha.33` or older changes more, for example the pages of a
-Next.js app and the format of the map data: see the
-[README of 0.1.0-alpha.34](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.34/README.md#status).
+An update from `0.1.0-alpha.35` or older changes more, for example the pages of a
+Rails app: see the
+[README of 0.1.0-alpha.36](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.36/README.md#status).
 
 ### What ikarita reads
 
@@ -171,14 +158,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.36
+cargo install ikarita --locked --version 0.1.0-alpha.37
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.36
+cargo binstall ikarita@0.1.0-alpha.37
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -727,7 +714,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.36+source`). The first release
+with `+source` (for example `0.1.0-alpha.37+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
