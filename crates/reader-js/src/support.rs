@@ -67,7 +67,7 @@ pub(crate) fn facts(files: &[(&str, &str)]) -> ikarita_model::Facts {
     let root = std::path::PathBuf::from(".");
     let mut files = crate::child::JsFiles::new(root, Some(Box::new(channel)));
     let found = crate::run::run(&repo, &mut configs, &mut files).expect("a run");
-    crate::facts::facts(&repo, &found, &configs.unreadable).expect("the facts")
+    crate::facts::facts(&repo, &found, (&configs.unreadable, &configs.broken)).expect("the facts")
 }
 
 /// The parse child, with the files in memory.
