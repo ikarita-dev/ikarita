@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:09:00+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,32 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.44` is prepared on `release/0.1.0-alpha.44`, on
+2026-12-27; nothing is published. A Livewire component of a Laravel app has its addresses to check,
+and a route of a component has its page (D1060 to D1063, in `33b` and `31e`). The release adds no
+crate. The map data keeps format 10 and the snapshot keeps version 20.
+
+- **Two public apps**, with the programs of `0.1.0-alpha.43` and of this version. In laravel.io at
+  7c834a7, 0 of 9 components had addresses, now 9 of 9. In larapaper at 83229f6, 1 of 63 routes had
+  a page, now 24. Its `/dashboard` still has no page, and `DeviceDashboard.php` no address: a class
+  and a Blade file both have the code, and the map does not guess.
+- **The guide.** Each number of its pages about laravel.io was read again on the map of the two
+  versions: 59 URLs, 7 tables, 1 of 59 for the change, 7 of 59 for `Tag.php` with 3 parts and 22
+  more, and 27 `approximate`. They are the same. Only the end of the list is new: it names Livewire,
+  in the pictures and in one sentence of the page about the impact. On the way of
+  `GET /forum/{thread}`, the other files are 110 now, 66 before; the guide does not name this number.
+- **A repository on `0.1.0-alpha.43`.** Local builds of the two versions ran on each of the 195
+  examples. `0.1.0-alpha.43` can make the map of 194. `check` on the old map gives exit 1, and
+  `check` of `0.1.0-alpha.43` on the new map gives exit 2. After `map`, `check` gives exit 0 for 193;
+  `committed-map-safety` fails, as it must. In all 194 only the version changes. In an app with
+  Livewire more changes: 73 files of the map of laravel.io, and 50 of larapaper.
+- **An older share.** A share of `0.1.0-alpha.43` has the same keys as one of `0.1.0-alpha.39`, so
+  its test uses `snapshot-20.json` too.
+- **Not tested:** a public app with Livewire 2 or 3; only test examples have them.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 524 pass and 13 are
+  skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
+  last step, on the last commit itself.
 
 The release `0.1.0-alpha.43` is prepared on `release/0.1.0-alpha.43`, on
 2026-12-27; nothing is published. The map that an agent opens has the list of the commits (I33,
