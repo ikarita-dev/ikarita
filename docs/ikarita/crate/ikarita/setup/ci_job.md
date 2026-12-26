@@ -27,12 +27,16 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup/ci_job.rs:11`](../../../../../src/setup/ci_job.rs#L11)
 - [crate `ikarita-reader-go`](../../ikarita-reader-go.md) · approximate · `use` line · [`src/setup/ci_job.rs:12`](../../../../../src/setup/ci_job.rs#L12)
+- [module `ikarita::setup::comment_job`](comment_job.md) · approximate · `use` line, path in the code · [`src/setup/ci_job.rs:16`](../../../../../src/setup/ci_job.rs#L16)
 - [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/ci_job.rs:14`](../../../../../src/setup/ci_job.rs#L14)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 2 relations of parts inside · [`src/commands/first_map.rs:17`](../../../../../src/commands/first_map.rs#L17)
-- [module `ikarita::hook`](../hook.md) · approximate · 2 relations of parts inside · [`src/hook/job.rs:16`](../../../../../src/hook/job.rs#L16)
+- [module `ikarita::commands`](../commands.md) · approximate · 3 relations of parts inside · [`src/commands/comment.rs:21`](../../../../../src/commands/comment.rs#L21)
+- [module `ikarita::hook`](../hook.md) · approximate · 2 relations of parts inside · [`src/hook/job.rs:17`](../../../../../src/hook/job.rs#L17)
+- [module `ikarita::setup::comment_job`](comment_job.md) · approximate · `use` line · [`src/setup/comment_job.rs:9`](../../../../../src/setup/comment_job.rs#L9)
 
 Indirect: 8 more parts, through the parts above.
 
@@ -45,12 +49,15 @@ flowchart TB
   crate__ikarita__commands["module commands"]:::outside
   crate__ikarita__hook["module hook"]:::outside
   crate__ikarita__setup__ci_Ujob["module ci_job"]:::this
+  crate__ikarita__setup__comment_Ujob["module comment_job"]
   crate__ikarita__setup__safe_Uwrite["module safe_write"]
   crate__ikarita__commands -.-> crate__ikarita__setup__ci_Ujob
   crate__ikarita__hook -.-> crate__ikarita__setup__ci_Ujob
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita_model
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita_reader_go
+  crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__setup__comment_Ujob
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__setup__safe_Uwrite
+  crate__ikarita__setup__comment_Ujob -.-> crate__ikarita__setup__ci_Ujob
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

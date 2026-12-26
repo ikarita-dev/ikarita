@@ -6,6 +6,7 @@
 //! folder of hooks when a person runs it (see `shared`, D188 to D190).
 
 pub mod ci_job;
+pub mod comment_job;
 mod driver;
 mod install;
 pub mod kept;

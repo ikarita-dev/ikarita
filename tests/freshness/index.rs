@@ -10,7 +10,7 @@ use super::support::{Fresh, line_with, write_script};
 const EDIT: &str = "# my unfinished edit, not staged\n";
 
 /// The map and the CI job file of an older tool, committed with no hook.
-fn older(fresh: &Fresh) {
+pub fn older(fresh: &Fresh) {
     set_version(fresh, "0.0.1");
     let job = fresh.repo.read(JOB).replace(
         &job_version(&fresh.repo.read(JOB)),

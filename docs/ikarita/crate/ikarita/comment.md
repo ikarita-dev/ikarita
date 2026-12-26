@@ -29,8 +29,9 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/comment.rs:11`](../../../../src/commands/comment.rs#L11)
+- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:10`](../../../../src/setup/comment_job.rs#L10)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 
@@ -40,11 +41,13 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
   crate__ikarita__comment["module comment"]:::this
+  crate__ikarita__setup["module setup"]
   crate__ikarita__unread_Ujson["module unread_json"]
   crate__ikarita__commands -.-> crate__ikarita__comment
   crate__ikarita__comment -.-> crate__ikarita_core
   crate__ikarita__comment -.-> crate__ikarita_model
   crate__ikarita__comment -.-> crate__ikarita__unread_Ujson
+  crate__ikarita__setup -.-> crate__ikarita__comment
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

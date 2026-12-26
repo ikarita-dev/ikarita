@@ -14,6 +14,13 @@ use crate::unread_json::unread_words;
 /// GitHub refuses a comment with more than 65 536 characters.
 const LONGEST: usize = 60_000;
 
+/// The hidden first line. The CI job finds its own comment by it, also one of
+/// an older version, so these words never change (37b).
+#[must_use]
+pub fn mark() -> String {
+    format!("<!-- {NAME}: this comment is updated at each push -->")
+}
+
 /// The text of the comment; none when the change touches no part of the map.
 #[must_use]
 pub fn markdown(facts: &Facts, form: Form) -> Option<String> {
@@ -29,10 +36,7 @@ pub fn markdown(facts: &Facts, form: Form) -> Option<String> {
 }
 
 fn whole(facts: &Facts, form: Form) -> String {
-    let mut lines = vec![
-        format!("<!-- {NAME}: this comment is updated at each push -->"),
-        format!("**{}**", first_sentence(facts.touched)),
-    ];
+    let mut lines = vec![mark(), format!("**{}**", first_sentence(facts.touched))];
     for note in notes(facts.touched) {
         lines.extend([String::new(), note]);
     }

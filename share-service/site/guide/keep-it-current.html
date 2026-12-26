@@ -50,6 +50,26 @@ required = true</code></pre>
 <p>Only the parts that the change touches count, so an old part with no description never fails. A description whose code changed never fails: the map only says that the code changed after the text. The variable <code>{{NAME_UPPER}}_DESCRIPTIONS</code> in the settings of the GitHub repository (Settings, Secrets and variables, Actions, Variables), set to <code>warn</code> or <code>fail</code>, wins over the file. To run it yourself, use <code>{{NAME}} check --base HEAD~1</code>.</p>
 <p>At a new version of {{NAME}}, a job file that you did not change gets the new text. A job file that you changed gets only the new version, so it gives no base commit, and the check of the descriptions does not run. <a href="/guide/install-and-set-up#map">How to add the base</a>.</p>
 </section>
+<section aria-labelledby="pull-request">
+<h2 id="pull-request"><a href="#pull-request">A comment in each pull request</a></h2>
+<p>For the person who reads a pull request and does not have {{NAME}}: what changed, and which URLs to check. The comment is off. On GitHub, one line turns it on:</p>
+<div class="command"><code>{{NAME}} comment --on</code><button type="button" class="copy" data-copy="{{NAME}} comment --on" hidden>Copy</button></div>
+<p>It writes <code>.github/workflows/{{NAME}}-comment.yml</code>. Commit this file. Each pull request then gets one comment, which each push updates:</p>
+<pre class="g-out"><code>3 parts changed. 2 of 181 URLs use them.
+
+Changed part                       URLs that use it
+app/models/search.rb                              2
+app/models/search_parser.rb                       2
+app/views/search/index.html.erb                   2
+
+Check these URLs.
+- /search
+- /search/:q</code></pre>
+<p>The job that reads the code cannot write. The job that writes the comment never has the code. For a pull request from a fork, the text is in the summary of the job, not in a comment. To turn the comment off, delete the file.</p>
+<p><strong>This file is only for GitHub.</strong> On GitLab, Forgejo, Gitea, Bitbucket and each other host, {{NAME}} prints the text as Markdown, and your own job posts it. <code>--short</code> leaves out the closed lists, for a host that does not show them:</p>
+<div class="command"><code>{{NAME}} comment --since origin/main</code><button type="button" class="copy" data-copy="{{NAME}} comment --since origin/main" hidden>Copy</button></div>
+<p>A list can miss a URL. For Rails, Next.js and Go the number is each URL that uses a changed file, so it can be high. <a href="/guide/limits">What the map does not see</a>.</p>
+</section>
 <section aria-labelledby="repair">
 <h2 id="repair"><a href="#repair">When CI says that the map is old</a></h2>
 <p>The hooks do not run at a rebase, at a cherry-pick or a revert of several commits, at <code>git commit --no-verify</code>, or at a merge on GitHub. Then write the map yourself, and commit it:</p>

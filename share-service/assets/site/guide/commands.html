@@ -275,15 +275,16 @@ Examples:
 </section>
 <section aria-labelledby="comment">
 <h2 id="comment"><a href="#comment">ikarita comment</a></h2>
-<p>Prints what a change does, for the comment of a pull request. Your CI job sends the text.</p>
+<p>Prints what a change does, for the comment of a pull request. <a href="/guide/keep-it-current#pull-request">Turn the comment on</a> says how GitHub writes it.</p>
 <pre class="g-out g-help" tabindex="0" aria-label="The help of ikarita comment"><code>Print the comment of a pull request: what changed, and the URLs to check.
 
 Usage: ikarita comment [--since &lt;revision&gt;] [--short] [--json]
+       ikarita comment --on [--json]
 
 Reads the working folder of this git repository, also the changes that
 are not committed, and compares it with the commit before the change.
 Prints Markdown on standard output. It sends nothing and writes no file:
-your CI job posts the text. Each word comes from the code or from the
+a CI job posts the text. Each word comes from the code or from the
 descriptions of the map; no LLM writes it. When the change touches no
 part of the app (only tests or documents), it prints nothing.
 
@@ -293,6 +294,10 @@ Options:
                       the base in the CI job of a pull request)
   --short             Leave out the closed lists, for a host that does not
                       show &lt;details&gt;; their numbers stay
+  --on                Write .github/workflows/ikarita-comment.yml: from the
+                      next commit, GitHub Actions keeps one comment in each
+                      pull request, updated at each push. Another host has
+                      no such file: its job can post what this prints
   --json              Print the same facts as one JSON document
   -h, --help          Show this help
 
@@ -301,7 +306,7 @@ Exit codes: 0 the text is printed or there is nothing to say, 2 an error.
 Examples:
   ikarita comment --since origin/main
   ikarita comment &gt; comment.md
-  ikarita comment --json</code></pre>
+  ikarita comment --on</code></pre>
 </section>
 <section aria-labelledby="share">
 <h2 id="share"><a href="#share">ikarita share</a></h2>

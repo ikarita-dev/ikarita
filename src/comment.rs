@@ -14,7 +14,7 @@ use ikarita_core::{Touched, Url};
 use ikarita_model::Map;
 
 pub use json::comment_json;
-pub use text::markdown;
+pub use text::{mark, markdown};
 
 /// What the comment says.
 pub struct Facts<'a> {

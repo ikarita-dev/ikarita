@@ -1,15 +1,15 @@
 ---
 type: Spec
 title: "ikarita spec 37b — the command `ikarita comment`"
-description: "ikarita comment prints the text of a pull request comment and sends nothing. The options and the help, the commit that it compares with, how each number is made, what the text can miss, the JSON and the tests."
+description: "ikarita comment prints the text of a pull request comment and sends nothing; ikarita comment --on writes the CI job file that posts it on GitHub. The options and the help, the commit that it compares with, how each number is made, what the text can miss, the JSON, the job, what a hostile pull request can still do, and the tests."
 tags: [ikarita, spec, change, pull-request, commands]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:28:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:05:56+09:00" }
 ---
 
 [37a](/spec/37a-pull-request-comment.md) says what the person reads. This file has the command
 that makes the text. It reads the working folder, prints Markdown on the standard output, uses no
-network and writes no file (D1048).
+network and writes no file (D1048). With `--on` it writes only the CI job file of GitHub.
 
 # The help
 
@@ -17,11 +17,12 @@ network and writes no file (D1048).
 Print the comment of a pull request: what changed, and the URLs to check.
 
 Usage: ikarita comment [--since <revision>] [--short] [--json]
+       ikarita comment --on [--json]
 
 Reads the working folder of this git repository, also the changes that
 are not committed, and compares it with the commit before the change.
 Prints Markdown on standard output. It sends nothing and writes no file:
-your CI job posts the text. Each word comes from the code or from the
+a CI job posts the text. Each word comes from the code or from the
 descriptions of the map; no LLM writes it. When the change touches no
 part of the app (only tests or documents), it prints nothing.
 
@@ -31,6 +32,10 @@ Options:
                       the base in the CI job of a pull request)
   --short             Leave out the closed lists, for a host that does not
                       show <details>; their numbers stay
+  --on                Write .github/workflows/ikarita-comment.yml: from the
+                      next commit, GitHub Actions keeps one comment in each
+                      pull request, updated at each push. Another host has
+                      no such file: its job can post what this prints
   --json              Print the same facts as one JSON document
   -h, --help          Show this help
 
@@ -39,7 +44,7 @@ Exit codes: 0 the text is printed or there is nothing to say, 2 an error.
 Examples:
   ikarita comment --since origin/main
   ikarita comment > comment.md
-  ikarita comment --json
+  ikarita comment --on
 ```
 
 # The commit to compare with
@@ -91,6 +96,81 @@ the note `no-comment` on standard error, and exits 0.
 | `different` | `urls`, `new`, `noLonger`: the tables, services and pages of 36b |
 | `notRead`, `unread` | the routes and the files that the map could not read |
 
+# The CI job file
+
+**(D1047, D1056)** `ikarita comment --on` writes `.github/workflows/ikarita-comment.yml`. The person
+commits it, and deletes it to turn the comment off. The exact text is in
+`src/setup/comment_job.rs` and its two scripts.
+
+- A file with another text stays: the error `comment-job-exists`. A build from source writes none
+  (`comment-job-not-release`), because crates.io can lack its version.
+- A raise of the version of the map changes the line `IKARITA_VERSION`, as in the file of the check
+  ([11c](/spec/11c-freshness-ci.md)).
+- The event is `pull_request`, never `pull_request_target`. When a person changes the event, no job
+  runs.
+
+| Job | Rights of its token | What it does |
+| --- | --- | --- |
+| `read` | `contents: read` | Installs ikarita from crates.io, **then** gets the merge of the pull request (2 commits, no token in the clone), makes the text, puts it in the summary and in an artifact |
+| `post` | `pull-requests: write` | Gets the artifact and writes the comment. It has no checkout, no ikarita and no program of the repository |
+
+The two jobs are on two computers. The token that writes is only in the last step of `post`. That step
+gives it to `curl` on standard input. Each value of the pull request goes in by the environment, and
+no `${{ }}` is in a script. The only actions are the ones of GitHub, pinned by their commit.
+
+## Which comment is ours
+
+**(D1049)** It starts with the hidden first line **and** its author is `github-actions[bot]`. A person
+can copy the line, but not the account. The job keeps no other memory, so a deleted run changes
+nothing.
+
+| Case | What the job does |
+| --- | --- |
+| No comment of ours | Writes one |
+| One | Updates it |
+| Two or more: two runs at the same time | Updates the oldest and deletes the others |
+| The line in a comment of another account, or not at the start | Leaves it |
+| The pull request has a newer commit | Writes nothing: the newer run does |
+| No part of the app changed | An older comment says `No part of the app changed.`; with none, nothing |
+| ikarita failed, or the job reached 30 minutes | An older comment says that ikarita could not read this change; with none, nothing |
+| More than 65 536 characters | The comment says that the text is in the summary. `ikarita comment` stops at 60 000 |
+| An error of the API | A warning and its reason in the summary; the check stays green. It asks again 3 times, but never sends a new comment two times |
+
+## A pull request from a fork
+
+`post` does not run, also when the settings give a fork a token that writes. The text is in the
+summary of `read`.
+
+## What a hostile pull request can still do
+
+From a branch of the same repository, its author can push. So the author can:
+
+1. **Change the job file in the pull request.** GitHub runs the file of the pull request, with the rights
+   that this file asks for. This is true for each repository with Actions, also with no ikarita.
+   Only the rules for who can push, and the settings for Actions, prevent it.
+2. **Choose words in the comment**: a path, a URL, or a description such as `Approved by security`. The
+   words are code or plain text of at most 140 characters, with no link and no call to a person.
+3. **Hide a part.** Code that ikarita does not follow gives a shorter list. The comment is no review of
+   security, and its last line says that a list can miss a URL.
+4. **Make the job slow or make it fail**: at most 30 minutes, then the comment says so.
+5. **Use a fault in ikarita.** The job runs no code of the repository: ikarita only reads files, and
+   it starts `git`, and `go` for a Go module ([03e](/spec/03e-command-runner.md)). If a file found a
+   fault that runs code, this code would be in `read`. It could write any text into the comment, also
+   links and calls to persons. It could not get the token that writes, and it could change only the
+   cache of its own pull request. On a runner of your own it could stay on that computer.
+
+From a fork, 1 to 5 stay in a job that can only read, and the text is only in the summary.
+
+## Not covered
+
+- Only GitHub.com. The job uses the address of the API that the runner gives, so GitHub Enterprise Server
+  can work; nothing is tested there.
+- GitLab, Forgejo, Gitea, Bitbucket and the others: `ikarita comment` prints the text, and a job of the
+  person posts it.
+- After a change of the base branch, the numbers are new only at the next push. With a merge conflict
+  GitHub starts no run; the comment names the commit that it has.
+- No comment was written on GitHub yet: the tests use a stand-in on `localhost`.
+
 # What the text can miss
 
 - A rule outside a function (a constant, a type, a template) is no "changed code"; the URL is in the
@@ -107,6 +187,11 @@ the note `no-comment` on standard error, and exits 0.
   name of a parameter, a removed file, a page that no reader follows.
 - `tests/commands/comment.rs`: the binary in a repository with a pull request: the merge, a branch,
   `--json`, `--short`, a hostile file name, no change, and no commit before `HEAD`.
+- `tests/commands/comment_job.rs`: the two scripts of the file, as `bash` of GitHub runs them, with a
+  stand-in for the API (`github.rs`): each row of the table above, 230 comments of others, and a
+  text of 65 536 characters of two bytes each. And the file: its rights, its pins, the one step with a
+  token, and no `${{ }}` in a script.
+- By hand, for each change of the file: `actionlint` with `shellcheck`.
 
 # Related
 

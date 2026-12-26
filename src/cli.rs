@@ -125,7 +125,10 @@ pub fn run(context: Context) -> i32 {
                     };
                     (open(&mut run, &options), json)
                 }
-                Command::Comment { since, short, json } => {
+                Command::Comment { on: true, json, .. } => (comment::turn_on(&mut run, json), json),
+                Command::Comment {
+                    since, short, json, ..
+                } => {
                     let since = since.as_deref();
                     let options = comment::Options { since, short, json };
                     (comment(&mut run, &options), json)

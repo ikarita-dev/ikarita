@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:28:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:05:56+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -879,14 +879,16 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1045 | 2026-12-27 | **At most 25 lines are open: 6 parts, 4 differences, 6 addresses** (37a). The other rows are closed; the text has at most 60 000 characters. Decided by the lead; the owner has not confirmed it. |
 | D1046 | 2026-12-27 | **The comment has no picture and no Mermaid graph** (37a). With 2 addresses the graph repeats the lists; with 6 its lines cross. The number beside each part is faster to read. Decided by the lead; the owner has not confirmed it. |
 | D1047 | 2026-12-27 | **The comment is off, and `ikarita comment --on` turns it on** (37a). It writes one workflow file and asks no question. The rights are `contents: read` and `pull-requests: write`. Decided by the lead; the owner has not confirmed it. |
-| D1048 | 2026-12-27 | **`ikarita comment` only prints, and a small action sends the text** (37a). The program that reads the code of a stranger never has the token, and D84 stays. Decided by the lead; the owner has not confirmed it. |
-| D1049 | 2026-12-27 | **One comment for each pull request, updated in place** (37a). The action edits only a comment with its mark and of its own account, and it checks the head just before it writes. Decided by the lead; the owner has not confirmed it. |
+| D1048 | 2026-12-27 | **`ikarita comment` only prints, and another job sends the text** (37a). The program that reads the code of a stranger never has the token, and D84 stays. Decided by the lead; the owner has not confirmed it. |
+| D1049 | 2026-12-27 | **One comment for each pull request, updated in place** (37a, 37b). The job edits only a comment that starts with its mark and whose author is `github-actions[bot]`, so a person who copies the mark cannot take it over. It deletes only a second comment of its own. It checks the head just before it writes. Decided by the lead; the owner has not confirmed it. |
 | D1050 | 2026-12-27 | **The link to the shared map has its own yes and is not in the first release** (37a). Each reader of the pull request could open the map, and the runner forgets the key that deletes it. The lead asks the owner; nothing is built for it. |
 | D1051 | 2026-12-27 | **A pull request from a fork gets the text in the job summary, and `pull_request_target` is never used** (37a). The token of a fork can only read. Decided by the lead; the owner has not confirmed it. |
 | D1052 | 2026-12-27 | **A route call that the map does not know is named; `.route_with_tsr` of axum-extra is read** (04d, 33d). docs.rs writes 36 of its 68 routes with this method: the map did not have them and did not say it. The reader now reads it as `.route`. It cannot know each method of each library, so an unknown method of a router with a path and a second argument, `.typed_get` and the others of its family, and `Resource::named` get an entry with their place, and the card says that addresses can be missing. Decided by the lead; the owner has not confirmed it. |
 | D1053 | 2026-12-27 | **The comment says URL, and its last line says only what helps this reader** (37a). The reader has never seen the page, whose word is "address". `with no LLM`, a link to the site, and the number of the parts with no description only where the repository has a map with descriptions. Decided by the lead; the owner has not confirmed it. |
 | D1054 | 2026-12-27 | **For the comment, each function of a changed file counts, also one that uses no table and no service** (37b). The page names only the functions of the way (36b). A pull request that changes a small helper would else say that fewer URLs run the changed code, and this would be false. Decided by the worker; the owner has not confirmed it. |
 | D1055 | 2026-12-27 | **With no `--since`, `comment` compares with the first parent of `HEAD` and names the head of the pull request** (37b). A CI job has the merge of the pull request, a commit that no person sees. `--since main` compares with the commit where the branch left `main`, so the work of others is no change. Decided by the worker; the owner has not confirmed it. |
+| D1056 | 2026-12-27 | **Two jobs, and no action of ikarita** (37b). The job that reads the code has a token that can only read. The job that writes the comment has `pull-requests: write`, no checkout and no ikarita, and its script is in the file, where the person can read each line that has the token. This replaces the action of the draft of 37a: with one job, a fault in the reading could reach the token. Decided by the worker; the owner has not confirmed it. |
+| D1057 | 2026-12-27 | **A push with nothing to say, or that ikarita cannot read, changes the older comment** (37b). Else the comment keeps facts that are no longer true. With no older comment, the job writes nothing. Decided by the worker; the owner has not confirmed it. |
 
 # Notes
 

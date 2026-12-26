@@ -16,7 +16,8 @@ use super::{Run, map_of_tree, prefix, readme_path};
 use crate::agents::{AGENTS, CLAUDE, Merged, merged};
 use crate::code_tree::CodeTree;
 use crate::repository::Repository;
-use crate::setup::ci_job::{go_mod_of, job_path, job_text, raised_text};
+use crate::setup::ci_job::{go_mod_of, job_paths, job_text, raised_text};
+use crate::setup::comment_job::{comment_job_of, comment_job_path};
 
 /// What this run of `map` made.
 pub(super) struct Made<'a> {
@@ -161,7 +162,8 @@ fn waiting(run: &Run, repository: &Repository, made: &Made) -> Option<Waiting> {
     found.files.extend(of_map(pages.0, texts.0));
     found.add.extend(of_map(pages.1, texts.1));
     found.not_by_hook.extend(of_map(false, texts.1));
-    for name in [job_path(), AGENTS.to_owned(), CLAUDE.to_owned()] {
+    let blocks = [AGENTS.to_owned(), CLAUDE.to_owned()];
+    for name in job_paths().into_iter().chain(blocks) {
         if unstaged.contains(&name) {
             found.add.push(name.clone());
             found.not_by_hook.push(name.clone());
@@ -177,8 +179,8 @@ fn waiting(run: &Run, repository: &Repository, made: &Made) -> Option<Waiting> {
 /// tool writes. With an edit of the person in it, the file is theirs.
 fn is_of_tool(run: &Run, repository: &Repository, made: &Made, path: &str) -> bool {
     let root = &repository.root;
-    let job = job_path();
-    if path != job && path != AGENTS && path != CLAUDE {
+    let is_job = job_paths().iter().any(|job| job == path);
+    if !is_job && path != AGENTS && path != CLAUDE {
         return false;
     }
     let git = repository.git();
@@ -188,9 +190,10 @@ fn is_of_tool(run: &Run, repository: &Repository, made: &Made, path: &str) -> bo
         .flatten()
         .and_then(|hash| git.blob(root, &hash).ok())
         .and_then(|bytes| String::from_utf8(bytes).ok());
-    let written = if path == job {
+    let written = if is_job {
         match &head {
             Some(text) => raised_text(text, run.version),
+            None if path == comment_job_path() => Some(comment_job_of(root, run.version, made.map)),
             None => Some(job_text(run.version, go_mod_of(root, made.map).as_deref())),
         }
     } else {

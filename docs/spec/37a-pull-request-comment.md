@@ -4,7 +4,7 @@ title: "ikarita spec 37a — a comment in the pull request"
 description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map with its own yes, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
 tags: [ikarita, spec, change, pull-request, ci]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:28:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:05:56+09:00" }
 ---
 
 An engineer who never installed ikarita opens a pull request that an agent
@@ -14,8 +14,8 @@ wrote. In 30 seconds this person must know **what changed and what uses it**
 gives this answer only to a person who runs ikarita.
 
 The owner said yes to the feature on 2026-12-26. The lead decided the form below
-on 2026-12-27; the owner has not confirmed the decisions D1040 to D1055. The command that
-prints the text is built ([37b](/spec/37b-comment-command.md)). Nothing else is.
+on 2026-12-27; the owner has not confirmed the decisions D1040 to D1057. The command and the
+CI job of GitHub are built ([37b](/spec/37b-comment-command.md)). No comment was written on GitHub yet.
 
 The comment says **URL**, and not "address" as the page does: the reader has never seen
 ikarita (D1053).
@@ -149,47 +149,17 @@ It writes `.github/workflows/ikarita-comment.yml`, says what the file does, and 
 no question. The person commits the file. To turn it off, delete the file.
 ikarita never overwrites a file that a person changed.
 
-```yaml
-on: pull_request
-permissions:
-  contents: read
-  pull-requests: write
-concurrency:
-  group: ikarita-comment-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-jobs:
-  comment:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@<commit>
-        with: { fetch-depth: 2, persist-credentials: false }
-      - uses: ikarita-dev/ikarita/comment@<commit>
-```
+- **(D1048)** `ikarita comment` only prints, so D84 stays: only `share` and `unshare` use the
+  network.
+- **(D1056)** One job reads the code and can only read. Another job writes the comment and
+  has no code. No key and no secret is necessary.
+- **(D1049)** One comment, updated at each push. The job finds it by its hidden first
+  line and by its author. When a push takes the change away, the comment says
+  `No part of the app changed.`
+- An error of ikarita never makes the check red. The reason is in the job summary.
 
-- The checkout is the merge of the pull request. Its first parent is the base, so
-  2 commits are enough.
-- There is no `contents: write`, no key and no secret.
-- **(D1048)** `ikarita comment` only prints. The small action sends the text with `gh`,
-  which the runners of GitHub have. So the program that reads the code of the pull
-  request never has the token, and D84 stays: only `share` and `unshare` use the network.
-- The action takes one released version of ikarita and checks its SHA-256. It runs no
-  code of the repository.
-
-## One comment, updated in place
-
-**(D1049)**
-
-1. The first line is a hidden mark. The action edits only a comment that starts with
-   this mark **and** whose author is the account of its token
-   (`github-actions[bot]`). A person can copy the mark: that comment stays as it is.
-2. Just before it writes, the action asks for the head of the pull request. When
-   the head is not the commit that ikarita read, it writes nothing: a newer run
-   comes.
-3. When the text is the same, it writes nothing.
-4. When a later push takes the change away, the comment says
-   `No part of the app changed.`
-5. An error of ikarita never makes the check red. The reason is in the job summary.
+[37b](/spec/37b-comment-command.md) has the job, each case, and what a hostile pull request can
+still do.
 
 ## The link to the map
 
@@ -208,14 +178,12 @@ Two problems must have an answer first:
 
 # A pull request from a fork
 
-**(D1051)** The token of a fork can only read, so the action cannot write a comment. It
-writes the same text to the job summary (`$GITHUB_STEP_SUMMARY`). A person
-finds it with a click on the check. The same is true for Dependabot, and when the
-settings of an organization forbid the write.
+**(D1051)** The token of a fork can only read, so the job that writes does not run. The
+text is in the job summary (`$GITHUB_STEP_SUMMARY`). A person finds it with a click on the
+check. When the settings of an organization forbid the write, the text is there too.
 
 ikarita never uses `pull_request_target`: this event gives a token that can write
-to a job that reads the code of a stranger. `ikarita comment --on` never writes it, and
-the action stops when it finds this event.
+to a job that reads the code of a stranger.
 
 # The text of the repository
 
@@ -231,8 +199,7 @@ A name, a description or a URL can have any sign. An attacker can choose it.
   away.
 - A description that is only a link does not show. A sentence stops
   after 140 characters.
-- The commit message, the title and the branch are not in the comment. The action
-  gives values to its script only through the environment, never inside the script.
+- The commit message, the title and the branch are not in the comment.
 
 # Other hosts
 
@@ -242,7 +209,7 @@ A name, a description or a URL can have any sign. An attacker can choose it.
 | | Covered | Not covered |
 | --- | --- | --- |
 | GitHub.com | the file, the comment, the job summary | |
-| GitHub Enterprise Server | the text | the action is not tested there |
+| GitHub Enterprise Server | the text | the job is not tested there |
 | GitLab, Forgejo, Gitea | the text, with tables and `<details>` | no file, no update in place; nothing is tested yet |
 | Bitbucket, Azure DevOps | the text | `<details>` can show as text; nothing is tested |
 
@@ -266,8 +233,7 @@ lists and says their numbers.
 - Escaping: `@name`, `#12`, a link, HTML, a backtick, `|`, a line end, a sign that turns the
   text. A Markdown reader makes the HTML, and the test finds no link and no
   element that ikarita did not write.
-- The action against a local stand-in of the API: no comment, own comment, the mark in
-  the comment of another person, a newer head, the answer 403, the same text.
+- The job against a local stand-in of the API (37b).
 - One time by hand in a test repository: GitHub calls no person and makes no link, and a
   fork gives the job summary.
 
@@ -279,8 +245,8 @@ Each step can be released alone.
 | --- | --- | --- |
 | 1, built | Read `route_with_tsr` and the other route methods of axum-extra. Say it in a sentence when an app uses a form that is not read | small |
 | 2, built | `ikarita comment` prints the text: the facts, the order, the limits, the escaping, `--json`, `--short` | medium |
-| 3 | The action, `ikarita comment --on`, the job summary for forks, the stand-in of the API | medium |
-| 4 | Try it on ikarita itself and on one public Rails, Go and Rust repository. Then promote it | small |
+| 3, built | The job, `ikarita comment --on`, the job summary for forks, the stand-in of the API | medium |
+| 4, waits for the owner | The first real comment. Try it on ikarita itself and on one public Rails, Go and Rust repository. Then promote it | small |
 | 5, after feedback | The changed functions for Go, then Rails, then Next.js: the first sentence says `run the changed code` | large, one release for each |
 | 6, after feedback | `routes!(…)` of utoipa-axum | medium |
 | 7, when the owner says yes | The link to the map, when the two problems have an answer | medium |

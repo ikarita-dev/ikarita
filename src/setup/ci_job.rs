@@ -13,12 +13,21 @@ use ikarita_reader_go::GO_MODULE;
 
 use super::safe_write::{writable_place, write_file};
 
+use super::comment_job;
+
 mod older;
 
 /// The path of the CI job file, from the root.
 #[must_use]
 pub fn job_path() -> String {
     format!(".github/workflows/{NAME}.yml")
+}
+
+/// The two CI job files of the tool: the check, and the comment of a pull
+/// request (37b). A raise of the version changes both.
+#[must_use]
+pub fn job_paths() -> [String; 2] {
+    [job_path(), comment_job::comment_job_path()]
 }
 
 /// The first line of the file: the tool changes a file only when its
@@ -32,13 +41,13 @@ fn first_line() -> String {
 }
 
 /// The start of the line of the version, up to its value.
-fn version_key() -> String {
+pub(super) fn version_key() -> String {
     format!("      {}_VERSION: \"", NAME.to_ascii_uppercase())
 }
 
 /// The step `setup-go` for the `go.mod` (from the root), if any: the path
 /// is a YAML string in double quotes.
-fn go_step(go_mod: Option<&str>) -> String {
+pub(super) fn go_step(go_mod: Option<&str>) -> String {
     go_mod.map_or_else(String::new, |path| {
         let escaped = path.replace('\\', "\\\\").replace('"', "\\\"");
         format!(
@@ -170,41 +179,38 @@ pub enum JobFile {
     Same,
 }
 
-/// The CI job file at the first map: written only when no file has its
-/// path. With `dry_run`, nothing is written.
+/// Writes one of the two CI job files, only when no file has its path. With `dry_run`, nothing is written.
 ///
 /// # Errors
 ///
 /// The error of the write; a folder on the way that is a symbolic link
 /// or a file is an error too.
-pub fn write_job(root: &Path, text: &str, dry_run: bool) -> io::Result<JobFile> {
-    let path = job_path();
-    match fs::symlink_metadata(root.join(&path)) {
-        Ok(meta) if meta.is_file() && fs::read(root.join(&path))? == text.as_bytes() => {
+pub fn write_job(root: &Path, path: &str, text: &str, dry_run: bool) -> io::Result<JobFile> {
+    match fs::symlink_metadata(root.join(path)) {
+        Ok(meta) if meta.is_file() && fs::read(root.join(path))? == text.as_bytes() => {
             return Ok(JobFile::Same);
         }
         Ok(_) => return Ok(JobFile::NotWritten),
         Err(_) => {}
     }
     if !dry_run {
-        writable_place(root, &path)?;
-        write_file(root, &path, text.as_bytes(), 0o644)?;
+        writable_place(root, path)?;
+        write_file(root, path, text.as_bytes(), 0o644)?;
     }
     Ok(JobFile::Written)
 }
 
-/// Changes the value of the line of the version of the CI job file to the
+/// Changes the value of the line of the version of a CI job file to the
 /// version of the tool (11c), only when the file is a regular file whose
 /// first line is the first line of the tool. True when the file changed.
 ///
 /// # Errors
 ///
 /// The error of the write.
-pub fn raise_version(root: &Path, version: &str) -> io::Result<bool> {
-    let path = job_path();
-    let full = root.join(&path);
+pub fn raise_version(root: &Path, path: &str, version: &str) -> io::Result<bool> {
+    let full = root.join(path);
     if !fs::symlink_metadata(&full).is_ok_and(|meta| meta.is_file())
-        || writable_place(root, &path).is_err()
+        || writable_place(root, path).is_err()
     {
         return Ok(false);
     }
@@ -212,7 +218,7 @@ pub fn raise_version(root: &Path, version: &str) -> io::Result<bool> {
     let Some(changed) = raised_text(&text, version) else {
         return Ok(false);
     };
-    write_file(root, &path, changed.as_bytes(), 0o644)?;
+    write_file(root, path, changed.as_bytes(), 0o644)?;
     Ok(true)
 }
 
@@ -232,7 +238,7 @@ pub fn raised_text(text: &str, version: &str) -> Option<String> {
         if let Some(new) = older::upgraded(text, version) {
             return Some(new);
         }
-    } else if first != first_line() {
+    } else if first != first_line() && first != comment_job::first_line() {
         return None;
     }
     let key = version_key();

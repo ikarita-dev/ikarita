@@ -12,9 +12,14 @@ use crate::comment::{Facts, Form, comment_json, markdown};
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::history::{History, addresses_of_map};
-use crate::messages::{manifests_unread, no_comment, nothing_to_compare, of_git, read_from_files};
+use crate::messages::{
+    comment_job_exists, comment_job_not_release, manifests_unread, no_comment, nothing_to_compare,
+    of_git, read_from_files, write_failed,
+};
 use crate::output::json_document;
 use crate::repository::Repository;
+use crate::setup::ci_job::{JobFile, write_job};
+use crate::setup::comment_job::{comment_job_of, comment_job_path};
 use crate::snapshot::name_root_apps;
 
 /// The options of `comment`.
@@ -101,6 +106,50 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     if text.is_none() {
         run.output.note(no_comment());
     }
+    Ok(0)
+}
+
+/// Runs `comment --on`: writes the CI job file that posts the comment on
+/// GitHub (D1047). It never writes over a file.
+///
+/// # Errors
+///
+/// `comment-job-not-release`, `comment-job-exists`, `write-failed`, and the
+/// error of a reader.
+pub fn turn_on(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
+    let path = comment_job_path();
+    if !run.release {
+        return Err(comment_job_not_release(&path));
+    }
+    let repository = Repository::open(run.folder, run.env)?;
+    let code = CodeTree::working(&repository);
+    let map = code_map_of_tree(&code, run.var("PATH").cloned())?.map;
+    let root = &repository.root;
+    let text = comment_job_of(root, run.version, &map);
+    let done = write_job(root, &path, &text, false);
+    let is_new = match done.map_err(|error| write_failed(&path, &error))? {
+        JobFile::Written => true,
+        JobFile::Same => false,
+        JobFile::NotWritten => return Err(comment_job_exists(&path)),
+    };
+    let what = if is_new {
+        format!("Wrote {path}. Commit it to turn the comment on.")
+    } else {
+        format!("The comment is on already: {path} has this text.")
+    };
+    run.output.result(&if json {
+        let value = serde_json::json!({ "path": path, "written": is_new });
+        json_document("commentJob", &value)
+    } else {
+        format!(
+            "{what}
+On GitHub, each pull request gets one comment: what changed, and the URLs to check.
+The comment is updated at each push. For a fork, the text is in the summary of the job.
+The job that can write sees no code; the job that reads the code cannot write.
+To turn the comment off, delete the file.
+"
+        )
+    });
     Ok(0)
 }
 
