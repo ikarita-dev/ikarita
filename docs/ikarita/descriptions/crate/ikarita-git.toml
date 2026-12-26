@@ -7,6 +7,13 @@ at = 2026-12-26T10:35:24+09:00
 commit = "1e28fabf36f83e789068993cf75535b661206621"
 code = "sha256:0405c31afc207f62"
 
+["module:ikarita-git::history::first_parent"]
+text = "Lists the files that changed since an older commit, so that the ages of the other descriptions are used again after a commit."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T11:39:24+09:00
+commit = "7ed8f6b94a406a972b376f01a459e308975a4638"
+code = "sha256:051e5a4cf93823b6"
+
 ["module:ikarita-git::reasons"]
 text = "Reads the commits between two points from git, with the words that their authors wrote and the files of each one, so that the view Change can say why the code changed."
 by = "claude-code/claude-opus-5-6"
