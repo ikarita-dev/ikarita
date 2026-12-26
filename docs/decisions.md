@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:48:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -859,9 +859,11 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D998 | 2026-12-26 | **The end of a way names the packages that it does not follow** (35c): `It also uses packages that this way does not follow: @axiomhq/js and @upstash/redis.` Only a package that a `package.json` declares and that a call on the server gives a value of the environment, a key or an address. Without this rule a card had 9 to 20 names on average, for example `zod`; with it 0 to 4. The words are not "that the map does not know", because the map knows Redis. Asked by the lead; the owner has not confirmed it. |
 | D999 | 2026-12-26 | **On the way of one address, a line is dashed when each step that uses it says `Perhaps`, and solid when one step is sure** (35a), for each framework. The picture must say the same as the card. The normal picture keeps its rule: a dashed line is a relation that the map is not sure of. The legend has the words of the picture that shows. Asked by the lead; the owner has not confirmed it. |
 | D1000 | 2026-12-26 | **While a person follows an address, no lit part is under the card, and the picture is at 75 % or more when the way has the room for it** (35a, 12b; it amends D854 and D905, for each framework). D854, which the owner confirmed, allowed 75 % of the scale before, so 64 % at a start of 85 %, and it counted only the boxes: the end of a line could be under the card. When the two rules cannot both be true, the size gives way, down to 50 %. Decided by the lead; the owner has not confirmed it. |
+| D1030 | 2026-12-26 | **The callbacks of a Rails action follow the order of Ruby, and each form of a skip counts** (33h): a skip with no options, a method of the class that skips, a list of actions with a name, `with_options`, and the last callback with a name. A list that the map cannot read makes the callback approximate, in each direction. Reason: the map said that a sign-in check runs when the controller skips it, and a person can believe that an open address is closed. Asked by the lead; the details are a proposal. |
 
 # Notes
 
+- D1030 comes from the study of one address for Rails (I29) on 2026-12-26.
 - D960–D969, D972 and D973 come from the build of I12, I14 and I17 (what an address does now, the columns and the foreign keys of a table, 36b) on 2026-12-26. The owner accepted the form; the details are proposals.
 - D930–D939 come from the build of I10 (where and why, 36a) on 2026-12-25 and 2026-12-26. The owner accepted the form of the picture; the details are proposals.
 - D970 comes from I15 (the commit example) on 2026-12-26.

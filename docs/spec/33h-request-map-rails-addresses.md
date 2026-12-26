@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:01:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:48:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -51,6 +51,29 @@ An action has no view with its name when **each** way through it ends in a
 
 A constant leads to the file that has code for it. `Rails.configuration` does not lead
 to a file of the app with `module Rails` around its own module.
+
+## The callbacks that run for an action
+
+The reader goes through the calls of the classes in the order of Ruby: the class above
+first, then the modules in the order of `include`, then the class (D1030). A module that
+the class above has already does not run again.
+
+| The code | What the reader does |
+| --- | --- |
+| `skip_before_action :check` | the check does not run for any action of the class and of the classes below |
+| `only:` and `except:`, also a list with a name in the same file (`except: PUBLIC`) | the callback or the skip is only for these actions |
+| `allow_guests`, a method of the class that calls `skip_before_action` | the skip counts, with and without options. `**options` and `only: only` pass the options on, and the method can call another one |
+| `with_options only: :index do … end` | each call in the block has the options |
+| a second `before_action` with the same name | the last one wins, as in Rails |
+| `prepend_before_action` | as `before_action`, before the others |
+| `base.before_action` in `self.included(base)` | as in `included do` |
+| a skip with `if:` or `unless:`, or a list that the reader cannot read | the check runs perhaps: approximate |
+
+A skip that the reader misses is a serious fault: the map then says that a sign-in check
+protects an address that is open.
+
+A file can have more than one class. The class of the file is the one with the name of the
+file. `class LoginError < StandardError` before the controller does not take its layout away.
 
 ## What happens to a record
 
@@ -270,6 +293,29 @@ already, so its form did not change.
 | Next.js | an address with a hole, `error` and `not-found` | the same meaning; its one row for a folder stays for the exact ones |
 | Rails | a name that suggests a class, a method that a class replaces | about a quarter of the pairs in mastodon leave the list |
 
+# The check of the callbacks
+
+On 2026-12-26 the callbacks of the actions of seven public apps were compared before and after
+D1030: once-campfire, fizzy, gumroad, discourse, forem, mastodon and lobsters.
+
+| App | What was wrong before |
+| --- | --- |
+| once-campfire | the sign-in check for 15 actions that are open |
+| fizzy | the sign-in check for 31 open actions; 23 actions without the check that refuses the access of an outside app (OAuth) |
+| gumroad | the sign-in check for 33 actions and the check of the rights for 27, each with a list of actions that has a name, for example `PUBLIC_ACTIONS` |
+| discourse | two checks of the sign-in for 4 actions that skip them |
+| mastodon | one check for one action |
+| forem, lobsters | no callback was wrong; in lobsters 7 addresses had no layout |
+
+In mastodon 1 566 pairs of a file and an address are new, and all are approximate. A sample
+was followed step by step: a request can delete an account that is gone, and the reader now
+reads the records that go with it, in `with_options dependent: :destroy`.
+
+Then 20 controllers of six of these apps, drawn with a fixed seed, were read by hand, with one
+action each: 12 where the answer changed and 8 others, so it is no sample of all controllers.
+The code before was wrong for 11 of them. The new code is right for 19. For one, discourse
+makes the list of the actions when it runs, and two callbacks are approximate that do not run.
+
 # The tests
 
 - `crates/reader-ruby/src/tests/addresses.rs`: the callbacks with their options,
@@ -277,11 +323,12 @@ already, so its form did not change.
   and an engine that loads a file when it starts.
 - `crates/reader-ruby/src/tests/addresses/`: `not_reached.rs` has each rule that takes
   addresses away, `places.rs` an engine, `super` and the classes above and below,
-  `views.rs` the views that Rails finds by a rule, the redirects and the layouts.
+  `views.rs` the views that Rails finds by a rule, the redirects and the layouts,
+  `skips.rs` the callbacks that a class skips.
 - `crates/reader-ruby/src/routes/options_tests.rs`: `with_options` (27e).
 - The examples `ruby-rails-workshop` and the other Rails examples have the lists
   in their expected maps.
 
 # The decisions
 
-D950 to D959, in [the decisions](/decisions.md).
+D950 to D959 and D1030, in [the decisions](/decisions.md).
