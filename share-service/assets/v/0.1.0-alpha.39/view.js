@@ -2633,10 +2633,11 @@ function routesSection(part, world) {
   if (!hasFact(part, 'urls')) return null;
   const app = nearestApp(part, world.parts);
   const rows = routeGroups(world.reach.routes.filter(({ owner, left }) => !left && nearestApp(owner, world.parts) === app), world.ways);
-  const hint = element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
+  const paged = rows.some(({ page }) => page !== '—');
+  const hint = paged && element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
   return findSection('routes', 'All routes', hint, (finds) => {
     const found = rows.filter((row) => finds(row.path));
-    return [new Set(found.map((row) => row.path)).size, routeList(found, world)];
+    return [new Set(found.map((row) => row.path)).size, routeList(found, world, paged)];
   }, '.route');
 }
 
@@ -3251,10 +3252,12 @@ function paintFlow(svg, { boxes: all, request, flow }, says, world) {
 
 const waySays = ({ items }) => items.filter(({ kind }) => kind !== 'start').flatMap(({ kind, uses, to, names }) => uses.map(({ path, name, sure }) => ({ kind, path: to || path, name, sure: (kind === 'asks' ? names[0].sure : sure) !== false })));
 
+const ASKS = ['reads', 'writes', 'open'];
+
 function isSureLine(from, to, says, world) {
   const [start, end] = [from, to].map((name) => world.parts.get(name));
   const isStore = end.role === 'data';
-  let own = says.filter(({ kind, path, name }) => (end.role === 'outside' ? kind === 'calls' && name === to : isStore ? ['reads', 'writes', 'open'].includes(kind) : holdsPath(end, world)(path)));
+  let own = says.filter(({ kind, path, name }) => (end.role === 'outside' ? kind === 'calls' && name === to : isStore ? ASKS.includes(kind) : holdsPath(end, world)(path)));
   const near = own.filter(({ path }) => start && holdsPath(start, world)(path));
   if ((isStore || end.role === 'outside') && near.length > 0) own = near;
   return own.length > 0 ? own.some(({ sure }) => sure) : null;
@@ -3268,6 +3271,7 @@ function paintWay(svg, way, title, places, world) {
   const says = waySays(way);
   paintFlow(svg, places, says, world);
   for (const box of svg.querySelectorAll('.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
+  const frames = new Set([...svg.querySelectorAll('.open-folder')].map((box) => box.dataset.part));
   const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
   const sends = on.find(({ kinds }) => kinds.has('routes') && kinds.size === 1)?.part.name;
   const target = way.items.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
@@ -3275,6 +3279,7 @@ function paintWay(svg, way, title, places, world) {
     const { from, to } = node.dataset;
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
     if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), world)(target.uses[0].path)))) continue;
+    if (frames.has(from) && world.parts.get(to).role === 'data' && !says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path))) continue;
     node.classList.add('on-way');
     const isSure = node.matches('.line') ? isSureLine(from, to, says, world) : null;
     if (isSure !== null) {
