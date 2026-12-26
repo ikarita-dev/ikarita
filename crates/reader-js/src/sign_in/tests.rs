@@ -39,6 +39,10 @@ fn a_file_that_calls_a_sign_in_library_or_writes_its_options() {
             "import type { NextAuthConfig } from \"next-auth\";\nexport const config = {} satisfies NextAuthConfig;\n",
         ),
         (
+            "lib/zero.ts",
+            "import { Auth0Client } from \"@auth0/nextjs-auth0/server\";\nexport const auth0 = new Auth0Client();\n",
+        ),
+        (
             "proxy.ts",
             "import { clerkMiddleware } from \"@clerk/nextjs/server\";\nexport default clerkMiddleware();\n",
         ),
@@ -49,6 +53,7 @@ fn a_file_that_calls_a_sign_in_library_or_writes_its_options() {
             "lib/config.ts:2",
             "lib/login.ts:3",
             "lib/options.ts:2",
+            "lib/zero.ts:2",
             "proxy.ts:2"
         ]
     );

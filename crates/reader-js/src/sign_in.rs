@@ -16,13 +16,14 @@ use crate::run::Run;
 use crate::scan::Repo;
 
 /// The functions that set up the sign-in, by the module of their library.
-const CALLS: [(&str, &[&str]); 8] = [
+const CALLS: [(&str, &[&str]); 9] = [
     ("better-auth", &["betterAuth"]),
     ("better-auth/minimal", &["betterAuth"]),
     ("next-auth", &["default", "NextAuth"]),
     ("@clerk/nextjs/server", &["clerkMiddleware"]),
     ("@workos-inc/authkit-nextjs", &["authkitMiddleware"]),
     ("@auth0/nextjs-auth0", &["initAuth0"]),
+    ("@auth0/nextjs-auth0/server", &["Auth0Client"]),
     ("@auth/express", &["ExpressAuth"]),
     ("lucia", &["Lucia", "lucia"]),
 ];

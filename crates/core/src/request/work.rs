@@ -103,8 +103,8 @@ impl Opened {
 }
 
 /// Opens the one closed folder that hides a way from the sign-in to a
-/// service, or else the most files that ask one.
-pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) {
+/// service, or else the most files that ask one. False when it opens none.
+pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) -> bool {
     let closed = |item: &&Item| {
         let is_folder = item.look == Look::Large && item.name.ends_with('/');
         // The folder that asks the database is one of the helpers too.
@@ -115,7 +115,7 @@ pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) {
             && stations.all(|own| *own == ikarita_model::Station::Data)
     };
     if !all_items(items).iter().any(|item| item.whole) {
-        return;
+        return false;
     }
     let found = all_items(items)
         .into_iter()
@@ -126,7 +126,7 @@ pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) {
         });
     let Some((_, Reverse(part), files)) = found.max_by_key(|(weight, name, _)| (*weight, *name))
     else {
-        return;
+        return false;
     };
     let part = part.clone();
     let (rows, opened) = files.rows();
@@ -140,6 +140,7 @@ pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) {
         };
         item.opened = Some(opened);
     }
+    true
 }
 
 /// The rows of the open folder of a picture.

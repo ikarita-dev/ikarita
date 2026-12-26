@@ -9,6 +9,12 @@ use crate::request::layout::{Layout, len};
 use crate::request::outside::{self, GAP, Notes};
 use crate::request::shapes::{GRID, Rect};
 
+/// About the height of two rows of services: with no more, they stay below
+/// the folder.
+const TWO_ROWS: i32 = 250;
+/// How far the border between the two parts moves in one step.
+const MOVE: i32 = 5 * GRID;
+
 /// The two parts of the room below a frame with such a folder.
 pub(in crate::request) struct Below {
     /// The left side of the folder.
@@ -48,18 +54,37 @@ impl Below {
         self.services.contains(&item.part)
     }
 
-    /// The left and the right part of the room below a frame.
-    fn parts(&self, frame: &Rect) -> (Rect, Rect) {
-        let left = Rect {
-            width: self.x - GAP - frame.x,
-            ..*frame
+    /// The left and the right part of the room below a frame, and about the
+    /// height of their boxes. The right one starts at the folder, or more to
+    /// the left when this makes the picture less high.
+    fn parts(&self, boxes: &[PictureBox], frame: &Rect, notes: &Notes) -> (Rect, Rect, i32) {
+        let (services, others): (Vec<PictureBox>, Vec<PictureBox>) =
+            boxes.iter().cloned().partition(|item| self.has(item));
+        let at = |x: i32| {
+            let left = Rect {
+                width: x - GAP - frame.x,
+                ..*frame
+            };
+            let right = Rect {
+                x,
+                width: frame.right() - x,
+                ..*frame
+            };
+            let height = outside::height(&services, right.width, notes)
+                .max(outside::height(&others, left.width, notes));
+            (left, right, height)
         };
-        let right = Rect {
-            x: self.x,
-            width: frame.right() - self.x,
-            ..*frame
-        };
-        (left, right)
+        let mut best = at(self.x);
+        let mut x = self.x - MOVE;
+        let is_high = best.2 > TWO_ROWS;
+        while is_high && x > frame.x + MOVE {
+            let next = at(x);
+            if next.2 < best.2 {
+                best = next;
+            }
+            x -= MOVE;
+        }
+        best
     }
 
     /// Places the boxes of the two parts.
@@ -71,7 +96,8 @@ impl Below {
         frame: &Rect,
         notes: &Notes,
     ) -> Vec<(&'a PictureBox, Rect)> {
-        let (left, right) = self.parts(frame);
+        let all: Vec<PictureBox> = boxes.iter().map(|item| (*item).clone()).collect();
+        let (left, right, _) = self.parts(&all, frame, notes);
         let (services, others): (Vec<&PictureBox>, Vec<&PictureBox>) =
             boxes.iter().partition(|item| self.has(item));
         let mut placed = outside::place(picture, &others, middles, &left, notes);
@@ -149,9 +175,5 @@ pub(in crate::request) fn height(
     let Some(below) = below else {
         return outside::height(boxes, frame.width, notes);
     };
-    let (left, right) = below.parts(frame);
-    let (services, others): (Vec<PictureBox>, Vec<PictureBox>) =
-        boxes.iter().cloned().partition(|item| below.has(item));
-    let services = outside::height(&services, right.width, notes);
-    outside::height(&others, left.width, notes).max(services)
+    below.parts(boxes, frame, notes).2
 }

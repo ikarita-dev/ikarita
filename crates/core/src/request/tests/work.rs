@@ -181,7 +181,7 @@ fn a_file_that_asks_the_database_has_the_room_that_is_left() {
 }
 
 /// A sign-in that uses `count` files, each one with its own service, and each
-/// file uses the next one.
+/// file uses the next one. At most 8 services.
 fn many(count: usize) -> Map {
     let names: Vec<String> = (0..count).map(|at| format!("f{at:02}.ts")).collect();
     let services: Vec<String> = (0..count).map(|at| format!("service:s{at:02}")).collect();
@@ -190,7 +190,7 @@ fn many(count: usize) -> Map {
     let mut calls = Vec::new();
     for at in 0..count {
         calls.push(("auth.ts", names[at].as_str()));
-        calls.push((names[at].as_str(), services[at].as_str()));
+        calls.push((names[at].as_str(), services[at % 8].as_str()));
         if at + 1 < count {
             calls.push((names[at].as_str(), names[at + 1].as_str()));
         }
@@ -235,4 +235,26 @@ fn the_services_of_the_rows_are_below_the_folder_with_the_first_one_at_the_right
     assert!(x("service:post") > x("service:forge"));
     assert!(x("service:forge") >= x(LIB));
     assert!(x("database:postgresql") < x(LIB));
+}
+
+#[test]
+fn the_folder_stays_closed_when_the_open_one_makes_the_picture_too_small() {
+    let mut map = many(3);
+    let work = signs_in("auth.ts");
+    assert_eq!(lib(&level(&map, &work)).look, Look::Frame);
+    for at in 0..40 {
+        let own = format!("other{at:02}");
+        map.parts.push(part(&OTHER, &own, &own, None));
+        let service = format!("service:{own}");
+        let page = "js-file:app/rooms/page.tsx";
+        map.relations
+            .push(uses(page, &service, FactKind::Import, None));
+    }
+    map.sort();
+    let level = level(&map, &work);
+    let own = lib(&level);
+    assert_eq!(
+        (own.look, own.text.as_deref()),
+        (Look::Large, Some("4 files"))
+    );
 }
