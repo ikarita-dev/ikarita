@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.41 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Examples: ikarita</title>
+<meta name="description" content="Open the maps of public projects in Go, Rails, Laravel, Next.js and Rust. You install nothing. ikarita made each map from the public code of the project, at one commit.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.41">
+<script src="/site/site.js?v=0.1.0-alpha.41"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Examples: ikarita">
+<meta property="og:description" content="Open the maps of public projects in Go, Rails, Laravel, Next.js and Rust. You install nothing. ikarita made each map from the public code of the project, at one commit.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/">Guide</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<main id="main" class="page examples">
+<div class="in">
+<h1>Maps of public projects</h1>
+<p class="ex-lede">Open the map of a real app. You install nothing. Click a box to see what it does and what uses it, or click <code>Change</code> to see its last 10 commits.</p>
+<p class="ex-note"><strong>These projects have no relation to ikarita.</strong> ikarita 0.1.0-alpha.41 made these maps on 26 December 2026 from their public code. Nobody of a project asked for its map or checked it. Each map shows one commit and does not follow the project after it.</p>
+
+<section class="ex" aria-labelledby="miniflux">
+<div class="ex-text">
+<h2 id="miniflux"><a href="https://github.com/miniflux/v2">Miniflux</a></h2>
+<p class="ex-what">A feed reader in Go.</p>
+<p>145 of its 161 routes can use one folder, <code>internal/storage/</code>. This folder asks the 12 tables of PostgreSQL.</p>
+<p class="ex-not"><strong>Not on this map:</strong> some services that get an entry, for example Notion and Raindrop. A helper of the app makes these requests, and the map does not follow it yet.</p>
+<p class="ex-facts">Commit <a href="https://github.com/miniflux/v2/tree/a3a5bf320781422e50050c63875fe506bdb3344e"><code>a3a5bf3</code></a> of 2026-12-25<br>Licence <a href="https://github.com/miniflux/v2/blob/a3a5bf320781422e50050c63875fe506bdb3344e/LICENSE">Apache-2.0</a></p>
+<p><a class="btn" href="/examples/miniflux">Open the map<span class="sr-only"> of Miniflux</span></a></p>
+</div>
+<a class="shot" href="/examples/miniflux" tabindex="-1" aria-hidden="true"><img src="/site/img/project-miniflux.webp" width="1420" height="728" alt=""></a>
+</section>
+
+<section class="ex" aria-labelledby="campfire">
+<div class="ex-text">
+<h2 id="campfire"><a href="https://github.com/basecamp/once-campfire">Campfire</a></h2>
+<p class="ex-what">A chat app in Ruby on Rails, by 37signals.</p>
+<p>The complete chat has 98 routes and 15 tables in SQLite. A change in <code>message.rb</code> can reach 16 of the routes.</p>
+<p class="ex-not"><strong>Not on this map:</strong> what uses Redis. Only libraries and settings use it, so its box has no line.</p>
+<p class="ex-facts">Commit <a href="https://github.com/basecamp/once-campfire/tree/65bcfa81d577617249c24fb7c4edb8bfc7e12c3f"><code>65bcfa8</code></a> of 2026-12-24<br>Licence <a href="https://github.com/basecamp/once-campfire/blob/65bcfa81d577617249c24fb7c4edb8bfc7e12c3f/MIT-LICENSE">MIT</a></p>
+<p><a class="btn" href="/examples/once-campfire">Open the map<span class="sr-only"> of Campfire</span></a></p>
+</div>
+<a class="shot" href="/examples/once-campfire" tabindex="-1" aria-hidden="true"><img src="/site/img/project-once-campfire.webp" width="1081" height="727" loading="lazy" alt=""></a>
+</section>
+
+<section class="ex" aria-labelledby="laravel-io">
+<div class="ex-text">
+<h2 id="laravel-io"><a href="https://github.com/laravelio/laravel.io">Laravel.io</a></h2>
+<p class="ex-what">The forum of the Laravel community, in Laravel. The guide uses it too.</p>
+<p>The forum and the articles share 7 tables. A change in the model <code>Tag</code> can reach 7 of the 59 routes.</p>
+<p class="ex-not"><strong>Not on this map:</strong> the parts of a page that Livewire runs, for example the button Like.</p>
+<p class="ex-facts">Commit <a href="https://github.com/laravelio/laravel.io/tree/7c834a795754da66705e5a29a822efd07dc875fe"><code>7c834a7</code></a> of 2026-11-29<br>Licence <a href="https://github.com/laravelio/laravel.io/blob/7c834a795754da66705e5a29a822efd07dc875fe/LICENSE.md">MIT</a></p>
+<p><a class="btn" href="/examples/laravel-io">Open the map<span class="sr-only"> of Laravel.io</span></a></p>
+</div>
+<a class="shot" href="/examples/laravel-io" tabindex="-1" aria-hidden="true"><img src="/site/img/project-laravel-io.webp" width="988" height="731" loading="lazy" alt=""></a>
+</section>
+
+<section class="ex" aria-labelledby="saas-starter">
+<div class="ex-text">
+<h2 id="saas-starter"><a href="https://github.com/nextjs/saas-starter">Next.js SaaS Starter</a></h2>
+<p class="ex-what">A template for a paid app in Next.js, with sign-in, teams and payments.</p>
+<p>It is small, so you can read the complete way: the middleware, the pages, the 5 tables and Stripe. Each of its 12 routes can use <code>lib/db/</code>.</p>
+<p class="ex-not"><strong>Not on this map:</strong> which pages the middleware protects. The map only says that it runs before the routes.</p>
+<p class="ex-facts">Commit <a href="https://github.com/nextjs/saas-starter/tree/6e33e58b1e553a41fe22e6b941a7229a002de361"><code>6e33e58</code></a> of 2025-12-11<br>Licence <a href="https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/LICENSE">MIT</a></p>
+<p><a class="btn" href="/examples/saas-starter">Open the map<span class="sr-only"> of Next.js SaaS Starter</span></a></p>
+</div>
+<a class="shot" href="/examples/saas-starter" tabindex="-1" aria-hidden="true"><img src="/site/img/project-saas-starter.webp" width="1096" height="716" loading="lazy" alt=""></a>
+</section>
+
+<section class="ex" aria-labelledby="docs-rs">
+<div class="ex-text">
+<h2 id="docs-rs"><a href="https://github.com/rust-lang/docs.rs">docs.rs</a></h2>
+<p class="ex-what">The site with the documentation of each Rust crate, in Rust with Axum.</p>
+<p>The repository has many crates. The map opens at the one that answers the requests: 46 URLs that can reach 12 tables of PostgreSQL.</p>
+<p class="ex-not"><strong>Not on this map:</strong> two routes whose path is not a fixed text in the code.</p>
+<p class="ex-facts">Commit <a href="https://github.com/rust-lang/docs.rs/tree/e251aaca2239b6eae9900fdf7fadce94aea59e55"><code>e251aac</code></a> of 2026-12-24<br>Licence <a href="https://github.com/rust-lang/docs.rs/blob/e251aaca2239b6eae9900fdf7fadce94aea59e55/LICENSE">MIT</a></p>
+<p><a class="btn" href="/examples/docs-rs#open=crate:docs_rs_web">Open the map<span class="sr-only"> of docs.rs</span></a></p>
+</div>
+<a class="shot" href="/examples/docs-rs#open=crate:docs_rs_web" tabindex="-1" aria-hidden="true"><img src="/site/img/project-docs-rs.webp" width="954" height="751" loading="lazy" alt=""></a>
+</section>
+
+<section class="ex-end" aria-labelledby="yours">
+<h2 id="yours">The map of your own code</h2>
+<p>Many cards here say <code>No description yet.</code> In your own repository, your agent writes what each part does when it changes the part.</p>
+<p><a class="btn" href="/#install">Install ikarita</a></p>
+<p class="ex-not">Is a map wrong, or is a project yours and you do not want its map here? <a href="https://github.com/ikarita-dev/ikarita/issues">Write an issue</a>.</p>
+</section>
+</div>
+</main>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

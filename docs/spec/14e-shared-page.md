@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:30:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:01:28+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -149,7 +149,7 @@ The other answers have this policy with these differences only (D180):
 | --- | --- | --- |
 | a page of the site, an error page, `/site/<path>`, `/robots.txt` | `font-src 'self'` is added; `connect-src` is left out | the two fonts of the site; the site has no `fetch` |
 | `/` | as a page of the site, and `frame-src 'self'` | the live map in a frame |
-| `/example`, `/example/rails` | `frame-ancestors 'self'` in place of `'none'`; `connect-src` is left out | only a page of the same origin can show the live map in a frame |
+| `/example`, `/example/rails`, `/examples/<name>` | `frame-ancestors 'self'` in place of `'none'`; `connect-src` is left out | only a page of the same origin can show the live map in a frame |
 
 A shared map keeps `frame-ancestors 'none'`: no page, also of the same
 origin, can show it in a frame. `/example` and `/example/rails` hold only the made-up
@@ -218,8 +218,10 @@ the `Copy` buttons, which show only with the script.
 | `/guide/<page>` | the short pages `the-architecture-now`, `what-each-part-does`, `see-a-change` (`What changed`), `what-a-change-impacts`, `share-with-your-team`, `use-it-with-your-agent`; the reference `install-and-set-up`, `marks-and-words`, `languages-and-frameworks`, `keep-it-current`, `shared-links`, `agents-and-json`, `how-it-works`, `limits`, `commands`; and `read-the-map`, which has only the links to the new places |
 | `/example` | the live map: the view of this version with the snapshot of the bike workshop in Next.js (`js-next-workshop`) in its data block, in the mode `file` |
 | `/example/rails` | the same app in Rails (`ruby-rails-workshop`) (D925) |
-| `/robots.txt` | no search engine reads `/s/`, `/api/` and `/example`; it names the sitemap |
-| `/sitemap.xml` | the home page, the privacy page and the pages of the guide (30b, D696) |
+| `/examples` | a draft, not published: the page `Examples`, with a picture, the source, the licence, the commit and its date for each of five known public projects, what a person learns from its map and what is not on it. It says that the projects have no relation to ikarita |
+| `/examples/<name>` | the map of one project: `miniflux`, `once-campfire`, `laravel-io`, `saas-starter`, `docs-rs` |
+| `/robots.txt` | no search engine reads `/s/`, `/api/`, `/example` and the maps under `/examples/`; it names the sitemap |
+| `/sitemap.xml` | the home page, the page `Examples`, the privacy page and the pages of the guide (30b, D696) |
 | `/setup.md` | the runbook that a coding agent follows, as markdown (30b, D692) |
 | `/install.sh` | the install script, as text (30a, D531 to D534, D539) |
 | `/llms.txt` | the page for agents, as text (30a, D536) |
@@ -301,7 +303,14 @@ the `Copy` buttons, which show only with the script.
   when the help changes and the page does not.
 - **The pictures** and the snapshot of the live map come from one script
   (D182): `node tests/browser/pictures/make.js`. It writes
-  `site/example/next.json`, `site/example/rails.json` and the files of `site/img/`. The preview of a
+  `site/example/next.json`, `site/example/rails.json` and the files of `site/img/`.
+  Only with the word `projects` it makes the maps of the page `Examples`
+  (`site/examples/<name>.json`) and their pictures, from the public
+  repositories on GitHub; it runs nothing of a project. Each map is of one
+  fixed commit and stays as it is until someone makes it again. So its page
+  loads the view of the version that made it (`PROJECTS_VERSION` in
+  `xtask/src/site/projects.rs`), which the service keeps (D84), and a new
+  version of ikarita cannot break it. The preview of a
   link (`preview.png`, 1200 × 630) is the top of the home page.
   In the guide, a picture of the map is close (760 px wide, the width of
   the text column) and links to the picture of the complete window: it shows at its own size, so the text of a box is at
@@ -313,7 +322,7 @@ the `Copy` buttons, which show only with the script.
   link to its next page; `site.css`, the files of `css/` joined in a fixed
   order; `site.js`; the fonts with their licence texts, the pictures and the
   icon as they are; `install.sh`, `llms.txt`, `setup.md` and `robots.txt`
-  with their tokens replaced; `sitemap.xml`; and `example.html` and `example-rails.html`. Only the tokens
+  with their tokens replaced; `sitemap.xml`; `example.html` and `example-rails.html`; and `examples/<name>.html`. Only the tokens
   `{{DATE}}` and `{{REPORT}}` stay for the Worker
   ([The share service](/spec/14b-share-service.md)).
 

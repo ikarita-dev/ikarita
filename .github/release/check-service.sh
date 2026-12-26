@@ -14,7 +14,7 @@ set -euo pipefail
 assets=share-service/assets
 fetched=$(mktemp)
 files=$(cd "$assets" && find "v/$VERSION" site -type f ! -path 'site/*.html' | sort)
-pages="/ /privacy /example /guide/ /install.sh /llms.txt /setup.md /sitemap.xml"
+pages="/ /privacy /example /examples /guide/ /install.sh /llms.txt /setup.md /sitemap.xml"
 for page in "$assets"/site/guide/*.html; do
   name=$(basename "$page" .html)
   if [ "$name" != start ]; then pages="$pages /guide/$name"; fi
@@ -23,6 +23,10 @@ done
 code() {
   curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "$SERVICE$1" || true
 }
+
+for page in "$assets"/site/examples/*.html; do
+  pages="$pages /examples/$(basename "$page" .html)"
+done
 
 # A new deploy can take some seconds to reach each place.
 for attempt in $(seq 1 12); do

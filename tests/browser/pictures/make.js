@@ -8,6 +8,7 @@
 //   node tests/browser/pictures/make.js service   (only step 5)
 //   node tests/browser/pictures/make.js guide     (only step 6)
 //   node tests/browser/pictures/make.js app       (only step 7)
+//   node tests/browser/pictures/make.js projects  (only step 8)
 //
 // 1. A scratch copy of each bike workshop (workshops.js) gives the snapshot
 //    of the live map of the home page: `open --out --since HEAD~1`, its data
@@ -29,6 +30,9 @@
 // 6. Four pictures of the guide, with the local server: see guide.js.
 // 7. The pictures of one public app on the pages of the guide: see app.js.
 //    This step reads the app from GitHub.
+// 8. The maps and the pictures of the page Examples: see projects.js. Only
+//    with its name: these maps stay as they are until someone makes them
+//    again.
 
 const fs = require('node:fs');
 const os = require('node:os');
@@ -40,6 +44,7 @@ const { startService, stop } = require('../support/service');
 const { appPictures } = require('./app');
 const { guidePictures } = require('./guide');
 const { homePictures } = require('./home');
+const { projectPictures } = require('./projects');
 const { APPS, workshop } = require('./workshops');
 
 const SITE = path.join(ROOT, 'share-service', 'site');
@@ -278,6 +283,7 @@ async function main() {
     service: () => servicePicture(browser, scratch),
     guide: () => guidePictures(browser, scratch, tools),
     app: () => appPictures(browser, scratch, tools),
+    projects: () => projectPictures(browser, scratch, { ...tools, snapshotOf, SITE }),
   }[process.argv[2]];
   if (alone) {
     browser = await chromium.launch();

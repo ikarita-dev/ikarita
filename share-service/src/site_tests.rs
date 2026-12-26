@@ -68,6 +68,12 @@ fn the_pages_and_the_files_of_the_site_have_their_routes() {
         ),
         ("/example", "example page", "text/html; charset=utf-8"),
         ("/example/rails", "rails page", "text/html; charset=utf-8"),
+        ("/examples", "examples page", "text/html; charset=utf-8"),
+        (
+            "/examples/docs-rs",
+            "docs.rs page",
+            "text/html; charset=utf-8",
+        ),
         ("/site/fonts/dm-sans.woff2", "font", "font/woff2"),
         ("/robots.txt", "robots", "text/plain; charset=utf-8"),
         // The install script and the page for agents (30a, D539).
@@ -100,6 +106,8 @@ fn the_pages_and_the_files_of_the_site_have_their_routes() {
         "/guide/start",
         "/site/guide/start.html",
         "/site/example.html",
+        "/site/examples/docs-rs.html",
+        "/examples/none",
         "/site/fonts/../site.css",
         "/site/fonts/none.woff2",
         "/robots",

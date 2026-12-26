@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- A draft of the page `Examples` with the maps of five known public projects ([14e](/spec/14e-shared-page.md)), on `docs/examples-of-known-projects`; nothing is published, and the owner has not seen it. A person who does not know ikarita can open the map of a real app with no install.
 - The guide for new engineers ([30b](/spec/30b-agent-install.md)), on `docs/guide-for-new-engineers`; nothing is published. Seven short pages, a reference of nine pages, a README of less than 250 lines, `CHANGELOG.md`, `CONTRIBUTING.md` and the form `What stopped you?`.
 
 ## 2026-12-26

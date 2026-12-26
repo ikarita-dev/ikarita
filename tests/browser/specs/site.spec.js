@@ -16,6 +16,7 @@ async function openWay(page, inside) {
 }
 
 const at = (path) => `${service().origin}${path}`;
+const PROJECTS = ['miniflux', 'once-campfire', 'laravel-io', 'saas-starter', 'docs-rs'].map((name) => `/examples/${name}`);
 const WIDTHS = [360, 390, 768, 1024, 1440];
 
 const SITE = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
@@ -24,9 +25,10 @@ const POLICIES = {
   '/': SITE.replace("font-src 'self';", "font-src 'self'; frame-src 'self';"),
   '/example': EXAMPLE,
   '/example/rails': EXAMPLE,
+  ...Object.fromEntries(PROJECTS.map((path) => [path, EXAMPLE])),
 };
 
-for (const path of [...PAGES, '/example', '/example/rails']) {
+for (const path of [...PAGES, ...Object.keys(POLICIES).slice(1)]) {
   test(`${path} has its headers, no error and no other origin`, async ({ page }) => {
     const problems = await watch(page);
     const answer = await page.goto(at(path), { waitUntil: 'networkidle' });
@@ -36,7 +38,7 @@ for (const path of [...PAGES, '/example', '/example/rails']) {
     expect(headers['cache-control']).toBe('public, max-age=3600');
     expect(headers['referrer-policy']).toBe('no-referrer');
     expect(headers['set-cookie']).toBeUndefined();
-    if (!path.startsWith('/example')) {
+    if (PAGES.includes(path)) {
       await expect(page.locator('h1')).toHaveCount(1);
       // The two fonts of the site are loaded from this origin.
       const fonts = await page.evaluate(async () => {
@@ -81,7 +83,9 @@ test('each link inside the site opens, and its fragment exists', async ({ page, 
     const { hash } = new URL(link);
     const answer = await request.get(link);
     expect(answer.status(), link).toBe(200);
-    if (hash) expect(await answer.text(), link).toContain(`id="${hash.slice(1)}"`);
+    // On a live map the fragment is a position: the map has its part.
+    const inside = hash.startsWith('#open=') ? `"name":"${hash.slice(6)}"` : `id="${hash.slice(1)}"`;
+    if (hash) expect(await answer.text(), link).toContain(inside);
   }
 });
 
