@@ -179,9 +179,14 @@ pub fn style(version: &str) -> String {
 /// list (16a, D335), with no comment line (D785).
 #[must_use]
 pub fn script(version: &str, mode: Mode) -> String {
+    script_without(version, &[mode.left_out()])
+}
+
+/// The joined script without the files of `left_out`.
+fn script_without(version: &str, left_out: &[&[&str]]) -> String {
     let joined: String = SCRIPT
         .iter()
-        .filter(|(path, _)| !mode.left_out().contains(path))
+        .filter(|(path, _)| !left_out.iter().any(|all| all.contains(path)))
         .map(|(_, text)| *text)
         .collect();
     format!(
@@ -264,7 +269,13 @@ fn page(
     } else {
         Mode::File
     };
-    let script = policy::inline_text(&format!("\n{}", script(version, mode)));
+    // The local server sends the button `Share` next to its page.
+    let sent: &[&str] = match key {
+        Some(_) => &["js/lock.js", "js/sendshare.js"],
+        None => &[],
+    };
+    let script = script_without(version, &[mode.left_out(), sent]);
+    let script = policy::inline_text(&format!("\n{script}"));
     let connect = if key.is_some() {
         Some("'self'")
     } else {

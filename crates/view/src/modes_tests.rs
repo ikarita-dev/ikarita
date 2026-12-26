@@ -136,8 +136,17 @@ fn the_style_and_the_script_of_each_delivery_are_at_most_216_000_bytes() {
     let file = inline_code(&local_page(VERSION, "{}", None, None));
     let [_, ground, style, view] = service::files(VERSION);
     let shared = ground.1.len() + style.1.len() + view.1.len();
-    println!("style and script: local {local}, file {file}, shared {shared} bytes");
-    for (delivery, bytes) in [("local", local), ("file", file), ("shared", shared)] {
+    let key = "0".repeat(64);
+    let served = inline_code(&crate::served_page(VERSION, "{}", SERVICE, &key, None).0);
+    println!(
+        "style and script: served {served}, local {local}, file {file}, shared {shared} bytes"
+    );
+    for (delivery, bytes) in [
+        ("served", served),
+        ("local", local),
+        ("file", file),
+        ("shared", shared),
+    ] {
         assert!(
             bytes <= 216_000,
             "the style and the script of the page of the mode {delivery} have {bytes} bytes"

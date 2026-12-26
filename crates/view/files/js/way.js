@@ -19,7 +19,7 @@ function wayBoxes(svg, way, places, world) {
   // The lines that say the use of the store of the tables.
   const hasTables = (part) => part?.role === 'data' && (chooser(part) || places.boxes.some((place) => place.part === part.name && /^\d+ tables?$/.test(place.text)));
   const asks = places.lines.filter(({ word, quiet, to }) => word && !quiet && hasTables(world.parts.get(to)));
-  for (const { kind, uses, number, names = [] } of way.steps) {
+  for (const { kind, uses, number, names = [] } of way.items) {
     const tables = kind === 'reads' || kind === 'writes';
     const add = (own, name) => {
       own.steps.add(number);
@@ -51,7 +51,7 @@ const wayNumbers = (steps) => element('span', 'way-number', [...steps].join(' ')
 // `keep` says how important each one is.
 function boxWords({ box, files, names, kinds, asks }, way, title, room) {
   const [file, ...more] = files.map(fileName);
-  const sends = kinds.has('routes') || kinds.has('joins');
+  const sends = ['routes', 'joins', 'start'].some((kind) => kinds.has(kind));
   const isNamed = box.querySelector('.label').textContent === file;
   return [
     { keep: 3, text: sends && title },
@@ -157,12 +157,12 @@ function paintWay(svg, way, title, places, world) {
   for (const own of on) paintBox(own, way, title);
   paintHidden(svg, hidden);
   paintFlow(svg, places);
-  for (const box of svg.querySelectorAll('.open-folder')) if (way.steps.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
+  for (const box of svg.querySelectorAll('.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
   const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
   // A box that has only the routes sends the address to its code, or with no
   // code to its page.
   const sends = on.find(({ kinds }) => kinds.has('routes') && kinds.size === 1)?.part.name;
-  const target = way.steps.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
+  const target = way.items.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
   for (const node of svg.querySelectorAll('.line, .line-word[data-to]')) {
     const { from, to } = node.dataset;
     // A quiet line shows which box calls a service.

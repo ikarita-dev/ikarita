@@ -6,13 +6,13 @@
 
 /// The most bytes of the style and the script of each part, in the order of
 /// `FILES`: the edit, the text of a file, what is different for an address,
-/// the reasons of the changes.
-pub const LIMITS: [usize; 4] = [24_000, 16_000, 20_500, 21_000];
+/// the reasons of the changes, the button `Share`.
+pub const LIMITS: [usize; 5] = [24_000, 16_000, 20_500, 21_000, 16_000];
 
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";
 
-const FILES: [(&str, &str, &str); 8] = [
+const FILES: [(&str, &str, &str); 9] = [
     ("/edit.css", CSS, include_str!("../files/served/edit.css")),
     ("/edit.js", JS, include_str!("../files/served/edit.js")),
     ("/read.css", CSS, include_str!("../files/served/read.css")),
@@ -34,6 +34,15 @@ const FILES: [(&str, &str, &str); 8] = [
         concat!(
             include_str!("../files/served/why-lines.js"),
             include_str!("../files/served/why.js")
+        ),
+    ),
+    (
+        "/share.js",
+        JS,
+        concat!(
+            include_str!("../files/served/share.js"),
+            include_str!("../files/js/lock.js"),
+            include_str!("../files/js/sendshare.js")
         ),
     ),
 ];
@@ -97,11 +106,12 @@ mod tests {
     #[test]
     fn the_served_parts_are_in_no_delivery_and_have_their_limits() {
         let files = files("0.1.0");
-        assert_eq!(files.len(), 2 * LIMITS.len());
+        assert_eq!(files.len(), 2 * LIMITS.len() - 1);
         for (pair, limit) in files.chunks(2).zip(LIMITS) {
             let bytes: usize = pair.iter().map(|file| file.text.len()).sum();
-            println!("{} and {}: {bytes} bytes", pair[0].path, pair[1].path);
-            assert!(bytes <= limit, "{} has {bytes} bytes", pair[1].path);
+            let names: Vec<&str> = pair.iter().map(|file| file.path).collect();
+            println!("{names:?}: {bytes} bytes");
+            assert!(bytes <= limit, "{names:?} has {bytes} bytes");
         }
         let pages = [
             local_page("0.1.0", "{}", Some("https://share.example"), None),
@@ -140,14 +150,16 @@ mod tests {
         );
         assert!(page.contains("<link rel=\"stylesheet\" href=\"/edit.css\"><link rel=\"stylesheet\" href=\"/read.css\"><link rel=\"stylesheet\" href=\"/differs.css\"><link rel=\"stylesheet\" href=\"/why.css\">"));
         assert!(page.contains(
-            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script src=\"/differs.js\"></script>\n<script src=\"/why.js\"></script>\n<script>"
+            "<script src=\"/edit.js\"></script>\n<script src=\"/read.js\"></script>\n<script src=\"/differs.js\"></script>\n<script src=\"/why.js\"></script>\n<script src=\"/share.js\"></script>\n<script>"
         ));
         assert!(policy.contains("script-src 'self' 'sha256-"));
         assert!(policy.contains("style-src 'self' 'sha256-"));
         assert!(policy.contains("connect-src 'self';"));
         assert!(policy.starts_with("default-src 'none'; img-src data:;"));
         assert!(page.contains("<link rel=\"icon\" href=\"data:,\">"));
+        // The button `Share` comes from the server; a page in a file has it.
         let local = local_page("0.1.0", "{}", Some("https://share.example"), None);
+        assert!(!page.contains("function startShare(") && local.contains("function startShare("));
         assert!(
             !local.contains("/edit.js") && !local.contains("/read.js") && !local.contains("'self'")
         );

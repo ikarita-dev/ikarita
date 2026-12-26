@@ -250,27 +250,29 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   }
 
   // The names of the tables in the steps open their card.
-  function linkTables(steps) {
+  function linkTables(items) {
     const rows = document.querySelectorAll('.card .way-step');
-    steps.forEach(({ kind, names = [] }, at) => {
+    items.forEach(({ kind, names = [], number }) => {
       if (kind !== 'reads' && kind !== 'writes') return;
-      for (const node of rows[at].querySelectorAll('.way-words b')) if (names.some(({ name }) => name === node.textContent)) node.replaceWith(tableButton(node.textContent, [...node.childNodes]));
+      for (const node of rows[number - 1].querySelectorAll('.way-words b')) if (names.some(({ name }) => name === node.textContent)) node.replaceWith(tableButton(node.textContent, [...node.childNodes]));
     });
   }
 
   const language = (name) => name.split(':')[0];
+  const has = (app) => [...world.ways.limits.keys()].some((name) => language(name) === language(app.name) && !world.ways.starts.has(name));
   return {
     // True when the map has the way of an address for the Apps of this
-    // language (35a): not yet for Rails, Next.js and Go.
-    has: (app) => [...world.ways.limits.keys()].some((name) => language(name) === language(app.name)),
+    // language (35a): not yet for Rails and Go, and not for an App whose
+    // address only shows a page (35c): its tables are in the asked code.
+    has,
     // For the card of a change, before the addresses to check.
     section: (commit) => fill(waiting(), commit, (all) => (all ? sections(all) : [failed()])),
     // For the picture and the card of an address; no `commit` out of a
     // change.
-    follow(number, { steps }, commit) {
-      linkTables(steps);
-      if (!commit) return;
-      const kinds = new Map(steps.map((step) => [step.kind === 'page' ? 'shows' : step.kind, step]));
+    follow(number, { items, owner }, commit) {
+      linkTables(items);
+      if (!commit || !has(nearestApp(owner, world.parts))) return;
+      const kinds = new Map(items.map((step) => [step.kind === 'page' ? 'shows' : step.kind, step]));
       const uses = ({ kind, name }) => kind === 'open' ? kinds.has(kind) : Boolean(kinds.get(kind)?.uses.some((use) => (kind === 'shows' ? use.path : use.name) === name));
       const node = waiting();
       document.querySelector('.card .card-head').after(node);

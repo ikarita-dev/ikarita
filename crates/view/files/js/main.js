@@ -337,7 +337,8 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode); // sendshare.js or copy.js (D335)
+  // sendshare.js, which a local server sends, or copy.js (D335).
+  (data.served ? globalThis.{{NAME}}Share({ element, actionButton, keep, dataText }) : startShare)(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
