@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:06:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:32:50+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -97,7 +97,8 @@ inside the box: a line of its own under the description, which then shows
 one line at most (cut with `…`), 1 px below it, at the left. On an outside
 box, which has no description, it is the line under the label, and the
 text of that box then has a padding of 3 px at the top, 6 px at the sides
-and 2 px at the bottom. The words `description not updated`, 600 10px,
+and 2 px at the bottom. A database has the word too, under its first fact
+(D1017). The words `description not updated`, 600 10px,
 line height 12 px, padding 0 6 px, a 1 px border `--earth`, background
 `--box`, text `--earth`. It is a word and a colour, so it is not a colour
 only.
