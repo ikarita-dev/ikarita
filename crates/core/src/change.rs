@@ -196,6 +196,7 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
         Some(&folders),
         changed.as_ref(),
         &now.flows,
+        &now.work,
     );
     with_data(
         with_flows(levels, now, before, changed.as_ref()),
@@ -209,7 +210,14 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
 #[must_use]
 pub fn made_levels(now: &CoreMap, compared: Option<&Map>) -> Vec<Level> {
     let folders = folders(&now.map);
-    let levels = levels_with(&now.map, compared, Some(&folders), None, &now.flows);
+    let levels = levels_with(
+        &now.map,
+        compared,
+        Some(&folders),
+        None,
+        &now.flows,
+        &now.work,
+    );
     with_data(
         with_flows(levels, now, compared, None),
         &now.map,
@@ -230,10 +238,24 @@ fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Ch
         marks.insert(&counts.folder, *mark);
     }
     let stores = level::Stores::new(&now.map, &before.map);
-    let before_lines = level::lines_by_open(&levels_with(&before.map, None, folders, None, &[]));
+    let before_lines = level::lines_by_open(&levels_with(
+        &before.map,
+        None,
+        folders,
+        None,
+        &[],
+        &before.work,
+    ));
     let changed = Changed::of(&parts);
     let flows: &[Flow] = if folders.is_some() { &now.flows } else { &[] };
-    let mut levels = levels_with(&now.map, Some(&before.map), folders, Some(&changed), flows);
+    let mut levels = levels_with(
+        &now.map,
+        Some(&before.map),
+        folders,
+        Some(&changed),
+        flows,
+        &now.work,
+    );
     // The committed map keeps one picture for each part (33b).
     if folders.is_some() {
         levels = with_flows(levels, now, Some(&before.map), Some(&changed));

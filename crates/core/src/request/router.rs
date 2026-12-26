@@ -16,8 +16,12 @@ const ON_LINE: u32 = 160;
 const BESIDE_SAME: u32 = 1;
 const CROSSING: u32 = 14;
 const BORDER: u32 = 30;
+/// A step on a border, not over it.
+const ON_BORDER: u32 = 200;
 /// A step in the lane beside a border: a line there looks like the border.
 const NEAR: u32 = 2;
+/// A step between the small boxes at the side.
+const AVOIDED: u32 = 400;
 /// A port away from the middle of its side costs a little.
 const OFF_MIDDLE: u32 = 1;
 
@@ -41,6 +45,8 @@ pub(super) struct Router {
     blocked: Vec<bool>,
     border: Vec<bool>,
     near: Vec<bool>,
+    /// Where a line passes only when there is no other way.
+    avoided: Vec<bool>,
     /// The lines on each step to the right and down, by their two ends.
     used: [HashMap<usize, Vec<(usize, usize)>>; 2],
 }
@@ -56,6 +62,7 @@ impl Router {
             blocked: vec![false; count],
             border: vec![false; count],
             near: vec![false; count],
+            avoided: vec![false; count],
             used: Default::default(),
         }
     }
@@ -97,6 +104,13 @@ impl Router {
     pub(super) fn block(&mut self, rect: &Rect) {
         for (at, _, _) in self.cells(rect) {
             self.blocked[at] = true;
+        }
+    }
+
+    /// A line passes here only when there is no other way.
+    pub(super) fn avoid(&mut self, rect: &Rect) {
+        for (at, _, _) in self.cells(rect) {
+            self.avoided[at] = true;
         }
     }
 
@@ -222,6 +236,14 @@ impl Router {
                 let mut price = cost + STEP + if turn == 0 { 0 } else { CORNER };
                 if self.border[next] && !goal {
                     price += BORDER;
+                    // The step before was on the border too: the line would
+                    // look like the border.
+                    if self.border[at] {
+                        price += ON_BORDER;
+                    }
+                }
+                if self.avoided[next] {
+                    price += AVOIDED;
                 }
                 if self.near[next] && !goal {
                     price += NEAR;

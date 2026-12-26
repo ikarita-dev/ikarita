@@ -7,6 +7,7 @@ use super::{
     text_width,
 };
 use super::{Item, Look};
+use crate::request::all_items;
 
 pub(super) fn small_name(name: &str) -> i32 {
     text_width(name, 78).min(NAME_CHARS * 78 / 10)
@@ -32,10 +33,26 @@ pub(super) fn need(item: &Item) -> i32 {
                 text_width(&row.name, ROW) + 30 + note
             });
             let inside = needs(&item.items).max(rows.max().unwrap_or(0));
-            (inside + 2 * PAD).max(text_width(&item.name, NAME) + 172)
+            (inside + 2 * PAD + lane(item)).max(text_width(&item.name, NAME) + 172)
         }
     };
     on_grid(width)
+}
+
+/// The room at the left of the rows for the lines that pass a row.
+pub(super) fn lane(item: &Item) -> i32 {
+    let opened = item.opened.as_ref();
+    opened.map_or(0, |own| len(own.beside(&item.items)) * GRID)
+}
+
+/// The room at the right of the App for the lines from such rows to their
+/// services.
+pub(super) fn lanes(items: &[Item]) -> i32 {
+    let all = all_items(items).into_iter();
+    let opened = all.filter(|item| item.opened.is_some());
+    let rows = opened.flat_map(|item| &item.items);
+    let calls = rows.filter(|row| row.calls).count();
+    len(calls.saturating_sub(1)) * GRID
 }
 
 /// The boxes of a frame: the large ones above the small ones, the small
@@ -68,11 +85,12 @@ pub(super) fn is_way(item: &Item) -> bool {
     item.whole || item.stations.first() == Some(&Station::WayIn)
 }
 
-/// The order beside such a folder: the data, the code that it calls, the
+/// The order beside such a folder: the open one of the helpers, the data, the code that it calls, the
 /// pieces of the pages.
-pub(super) fn beside(item: &Item) -> (bool, Option<Station>) {
+pub(super) fn beside(item: &Item) -> (bool, bool, Option<Station>) {
     let station = item.stations.first().copied();
-    (station != Some(Station::Data), station)
+    let is_data = station == Some(Station::Data);
+    (item.opened.is_none(), !is_data, station)
 }
 
 pub(super) fn split(items: &[Item]) -> Split<'_> {
@@ -143,7 +161,7 @@ impl Split<'_> {
     }
 }
 
-pub(super) fn len(count: usize) -> i32 {
+pub(in crate::request) fn len(count: usize) -> i32 {
     i32::try_from(count).unwrap_or(i32::MAX / 1000)
 }
 

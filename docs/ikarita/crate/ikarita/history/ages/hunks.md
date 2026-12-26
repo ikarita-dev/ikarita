@@ -30,7 +30,7 @@ None.
 - [module `ikarita::descriptions`](../../descriptions.md) · approximate · `use` line, path in the code · [`src/descriptions.rs:22`](../../../../../../src/descriptions.rs#L22)
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line, path in the code · [`src/history/ages/prepare.rs:12`](../../../../../../src/history/ages/prepare.rs#L12)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

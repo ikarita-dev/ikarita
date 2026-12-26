@@ -46,12 +46,14 @@ mod parse;
 mod parts;
 mod paths;
 mod prisma;
+mod reaches;
 mod read_calls;
 mod reads;
 mod request;
 mod resolve;
 mod run;
 mod scan;
+mod sign_in;
 mod stack;
 mod stays_out;
 mod taken;
@@ -133,7 +135,7 @@ impl Reader for JsReader {
             let mut configs = Configs::new(&repo, &bytes);
             let mut files = JsFiles::new(root.clone(), channel);
             let found = run::run(&repo, &mut configs, &mut files)?;
-            facts::facts(&repo, &found, &configs.unreadable)
+            facts::facts(&repo, &found, (&configs.unreadable, &configs.broken))
         })?
     }
 }

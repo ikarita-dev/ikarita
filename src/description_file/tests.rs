@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 use ikarita_core::Entry;
 use ikarita_model::Map;
 
+use super::moves::tests::tree_of;
 use super::{DescriptionFile, EntryFiles, FileEntry, Gone, Homes, NotFound, find, settle};
 
 const FILE: &str = r#"# The descriptions of the parts of shop-api. Write them with: ikarita describe
@@ -208,7 +209,7 @@ fn an_entry_has_its_home_and_a_file_with_no_entry_goes() {
         "docs/ikarita/descriptions/crate/shop-cli.toml".to_owned(),
         file,
     );
-    assert!(settle(&mut other, &map, Gone::Remove, || None).is_empty());
+    assert!(settle(&mut other, tree_of(&map), Gone::Remove, || None).is_empty());
     assert_eq!(other, all);
 }
 

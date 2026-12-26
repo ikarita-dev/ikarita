@@ -1,5 +1,6 @@
 //! The description files of `docs/<name>/descriptions/` (29a, D513): descriptions of parts outside the code files, with who wrote each text, when, and for which code. This module reads and writes them, finds the entry of a part, and moves an entry with its part.
 
+mod conflict;
 mod edit;
 mod format;
 mod keep;
@@ -27,7 +28,7 @@ use crate::setup::safe_write::{writable_place, write_file};
 pub use edit::{Moment, Working, person};
 pub use format::{DescriptionFile, FileEntry, HEADER, by_rule};
 pub use keep::{Kept, keep, keep_commit, warn_orphans};
-pub use moves::{Gone, Head, Moved, settle};
+pub use moves::{Gone, Head, Moved, Now, is_partly, partly_read, settle};
 pub use part::{NotFound, argument_of, find, label_of};
 
 /// The folder of the description files, from the root, with a final `/`.

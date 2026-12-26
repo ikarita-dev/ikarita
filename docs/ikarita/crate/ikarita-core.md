@@ -27,13 +27,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 101 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 107 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 46 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 47 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 
 ## Neighbours
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 36 parts inside, 2 related parts outside and 164 relations.
+This part has 37 parts inside, 2 related parts outside and 167 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,11 +73,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::levels`](ikarita-core/levels.md) · The levels of the map (07b, D31, D41, D50): the parts of each level, its boxes and lines, the picture that the places need (08a), its counts, and where the page starts. · uses 5, used by 8
 - [module `ikarita-core::neighbours`](ikarita-core/neighbours.md) · The neighbours of each part, for the card and the committed map (07b, "The neighbours of a part", D40, D43, D48, D49): the direct parts that it uses and that use it, on the level that it is on, and the number of indirect parts. · uses 2, used by 2
-- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 6, used by 16
+- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 6, used by 17
 
 ### Row 5
 
-- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 25, used by 6
+- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 26, used by 6
 - [module `ikarita-core::flow`](ikarita-core/flow.md) · The picture of a request in an App whose folders have no fixed names (33c, 33d): the folders of `src/` by what a request reaches in them, with one shared line for each relation that several of them have. · uses 8, used by 6
 
 ### Row 6
@@ -120,3 +120,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 2
 - [module `ikarita-core::shown_at`](ikarita-core/shown_at.md) · Where the website shows a content folder (28a, "Where the content is shown"; D508): the pages and the REST routes that the relations of the map reach from the parts that read the folder. · uses 1, used by 1
 - [module `ikarita-core::source`](ikarita-core/source.md) · The bytes of the files of a tree. · uses 0, used by 5
+- [module `ikarita-core::unread`](ikarita-core/unread.md) · Names the manifests that ikarita cannot read or that are empty, so that no description goes with a part that is only hidden. · uses 2, used by 1

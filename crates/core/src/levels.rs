@@ -14,7 +14,7 @@ use std::collections::{BTreeSet, HashSet};
 use ikarita_model::{Map, Relation, StableName};
 
 use crate::flow::{Flow, FlowPicture};
-use crate::request::{Changed, Request, with_request};
+use crate::request::{Changed, Request, Work, with_request};
 use crate::tree::TopFolder;
 
 pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
@@ -247,7 +247,7 @@ impl Level {
 /// and the neighbours use them (20a, "The committed map").
 #[must_use]
 pub fn levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
-    levels_with(now, compared, None, None, &[])
+    levels_with(now, compared, None, None, &[], &Work::default())
 }
 
 /// The levels of the page (20a, D252): the levels of the map data, with
@@ -256,7 +256,7 @@ pub fn levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
 #[must_use]
 pub fn page_levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
     let folders = folders(now);
-    levels_with(now, compared, Some(&folders), None, &[])
+    levels_with(now, compared, Some(&folders), None, &[], &Work::default())
 }
 
 /// The levels of `levels` with the folders of now, or with no folder. Each
@@ -267,6 +267,7 @@ pub(crate) fn levels_with(
     folders: Option<&Folders>,
     changed: Option<&Changed>,
     flows: &[Flow],
+    work: &Work,
 ) -> Vec<Level> {
     let now = MapLevels::new(now, folders);
     let before = compared.map(|compared| MapLevels::new(compared, folders));
@@ -276,7 +277,7 @@ pub(crate) fn levels_with(
             let level = one_map::level(&now, before.as_ref(), open);
             // The committed map keeps one picture for each part (33b).
             if folders.is_some() {
-                with_request(&now, before.as_ref(), changed, level)
+                with_request(&now, before.as_ref(), changed, work, level)
             } else {
                 level
             }

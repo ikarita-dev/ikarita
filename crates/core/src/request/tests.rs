@@ -12,11 +12,13 @@ use super::Look;
 
 mod alone;
 mod changed;
+mod libraries;
 mod maps;
 mod next;
 mod rails;
 mod tops;
 mod words;
+mod work;
 
 use maps::{cake, laravel};
 

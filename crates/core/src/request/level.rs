@@ -9,9 +9,10 @@ use ikarita_model::{FactKind, Map, Relation, Role, StableName, Station};
 use super::changed::{Changed, More};
 use super::items::{Builder, Cut};
 use super::layout::{Layout, has_two_columns};
-use super::lines::Boxes;
+use super::lines::{Boxes, Pairs};
 use super::outside;
-use super::{Item, LineLook, Request, all_items, alone, data, folders};
+use super::work::{Below, Work};
+use super::{Item, LineLook, Request, all_items, alone, data, folders, libraries, work};
 use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
@@ -23,6 +24,9 @@ const HEIGHT: i32 = 930;
 /// The same with a folder that is its own routes: its rows are the URLs, so
 /// the picture has them at 75 %.
 const HEIGHT_OF_TREE: i32 = 1010;
+/// The most for a picture with the open folder of the helpers: a higher one
+/// is at less than 60 %, so the folder stays one box.
+const HEIGHT_OF_OPENED: i32 = 1300;
 
 /// The level as the picture of a request, when its open part is an App with
 /// a way in and an answer; else the level as it is.
@@ -34,6 +38,7 @@ pub(crate) fn with_request(
     now: &MapLevels,
     before: Option<&MapLevels>,
     changed: Option<&Changed>,
+    work: &Work,
     level: Level,
 ) -> Level {
     let Some(app) = level.open.clone() else {
@@ -57,12 +62,14 @@ pub(crate) fn with_request(
     }
     let mut all = builder.items(at);
     folders::show_callers(&mut all, index);
+    let closed = all.clone();
+    let opens = work::open(&mut all, index, work);
     let old = before.map(|before| &before.index);
     let uses = alone::uses(index.map, &app);
     let old = old.map(|old| (old, alone::uses(old.map, &app)));
     let old = old.as_ref().map(|(old, uses)| (*old, uses));
-    let cut = |(beside, most), changed| {
-        let mut items = all.clone();
+    let cut = |all: &[Item], (beside, most), changed| {
+        let mut items = all.to_vec();
         let cut = Cut {
             most,
             beside,
@@ -71,37 +78,51 @@ pub(crate) fn with_request(
         let more = cut.top(&mut items);
         (items, more)
     };
-    // The folders beside the pages leave last: the data goes there (33f).
-    let has_two = all_items(&all)
-        .iter()
-        .any(|item| has_two_columns(&item.items));
-    let tries: Vec<(usize, usize)> = if has_two {
-        let of = |beside: usize| MOST.map(|most| (beside, most));
-        MOST.into_iter().flat_map(of).collect()
-    } else {
-        MOST.map(|most| (most, most)).to_vec()
-    };
-    let has_whole = all_items(&all).iter().any(|item| item.whole);
-    let mut best = level.clone();
-    let mut chosen = tries[0];
-    for most in tries {
-        chosen = most;
-        let (items, more) = cut(most, None);
-        best = make((index, &uses), old, level.clone(), items, more);
-        let Some(request) = &best.request else {
-            break;
+    // The picture with the most items that is readable, or else the last one:
+    // with its cut and its height.
+    let fit = |all: &[Item]| {
+        // The folders beside the pages leave last: the data goes there (33f).
+        let has_two = all_items(all)
+            .iter()
+            .any(|item| has_two_columns(&item.items));
+        let tries: Vec<(usize, usize)> = if has_two {
+            let of = |beside: usize| MOST.map(|most| (beside, most));
+            MOST.into_iter().flat_map(of).collect()
+        } else {
+            MOST.map(|most| (most, most)).to_vec()
         };
-        let frame = Layout::new(&app, &request.items, more, 0, 0).frame;
-        let notes = data::notes_of(index.map, index.part(at), &best.boxes, 0);
-        let below = outside::height(&best.boxes, frame.width, &notes);
-        let height = if has_whole { HEIGHT_OF_TREE } else { HEIGHT };
-        if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= height
-        {
-            break;
+        let has_whole = all_items(all).iter().any(|item| item.whole);
+        let mut best = level.clone();
+        let mut chosen = tries[0];
+        let mut tall = 0;
+        for most in tries {
+            chosen = most;
+            let (items, more) = cut(all, most, None);
+            best = make((index, &uses), old, level.clone(), items, more);
+            let Some(request) = &best.request else {
+                break;
+            };
+            let layout = Layout::new(&app, &request.items, more, 0, 0);
+            let frame = layout.frame;
+            let notes = data::notes_of(index.map, index.part(at), &best.boxes, 0);
+            let lines = best.lines.iter().map(|line| (&line.from, &line.to));
+            let below = Below::of(&layout, &lines.collect::<Vec<_>>(), &best.boxes);
+            let below = work::height(below.as_ref(), &best.boxes, &frame, &notes);
+            tall = frame.height + below + outside::ABOVE;
+            let height = if has_whole { HEIGHT_OF_TREE } else { HEIGHT };
+            if frame.width + outside::SIDES <= WIDTH && tall <= height {
+                break;
+            }
         }
+        (best, chosen, tall)
+    };
+    let (mut best, mut chosen, tall) = fit(&all);
+    if opens && tall > HEIGHT_OF_OPENED {
+        all = closed;
+        (best, chosen, _) = fit(&all);
     }
     if changed.is_some() {
-        let (items, more) = cut(chosen, changed);
+        let (items, more) = cut(&all, chosen, changed);
         let shown = best.request.as_ref();
         if shown.is_some_and(|shown| shown.items != items || shown.more != more) {
             best.in_change = Some(Box::new(make((index, &uses), old, level, items, more)));
@@ -169,10 +190,20 @@ fn make(
         .clone()
         .unwrap_or_else(|| StableName::from_text(""));
     let boxes = Boxes::new(&app, &items);
-    let pairs = boxes.pairs(index, uses);
-    let looks = boxes.looks(index.map, &pairs);
+    let with_libraries = |index: &Index, own: Pairs, all: &Pairs| {
+        let needed = libraries::needed(&boxes, &own, all);
+        let mut pairs = own;
+        pairs.extend(needed.clone());
+        let mut looks = boxes.looks(index.map, &pairs);
+        libraries::show_one(&pairs, &needed, &mut looks);
+        work::show_lines(&boxes, index.map, &pairs, &mut looks);
+        (pairs, looks)
+    };
+    let own = boxes.pairs(index, uses);
+    let libraries = libraries::all(&boxes, index, uses, &own);
+    let (pairs, looks) = with_libraries(index, own, &libraries);
     let mut lines: BTreeMap<(StableName, StableName), (LevelLine, LineLook)> = BTreeMap::new();
-    let mut add = |map: &Map, pairs: super::lines::Pairs, looks: Vec<LineLook>, removed: bool| {
+    let mut add = |map: &Map, pairs: Pairs, looks: Vec<LineLook>, removed: bool| {
         for ((pair, behind), look) in pairs.into_iter().zip(looks) {
             lines
                 .entry(pair)
@@ -182,17 +213,25 @@ fn make(
     add(index.map, pairs, looks, false);
     let mut old = BTreeSet::new();
     if let Some((before, uses)) = before {
-        let pairs = boxes.pairs(before, uses);
-        old = pairs.keys().cloned().collect();
-        let looks = boxes.looks(before.map, &pairs);
+        let own = boxes.pairs(before, uses);
+        let all = libraries::all(&boxes, before, uses, &own);
+        old = own.keys().chain(all.keys()).cloned().collect();
+        // A library that still calls the service did not change.
+        let gone = all.into_iter();
+        let gone = gone.filter(|(pair, _)| !libraries.contains_key(pair));
+        let (pairs, looks) = with_libraries(before, own, &gone.collect());
         add(before.map, pairs, looks, true);
     }
     // The boxes outside the App: the ends that are no item.
     let mut outside: BTreeMap<StableName, PictureBox> = BTreeMap::new();
     let mut outside_now = 0;
-    let ends = lines
-        .values()
-        .flat_map(|(line, _)| [(&line.from, Band::UsesLevel), (&line.to, Band::UsedByLevel)]);
+    let is_item = |name: &StableName| boxes.items.contains_key(name);
+    let ends = lines.values().flat_map(|(line, _)| {
+        // The App uses a library with a line of its own.
+        let from = is_item(&line.from) || is_item(&line.to);
+        let from = from.then_some((&line.from, Band::UsesLevel));
+        from.into_iter().chain([(&line.to, Band::UsedByLevel)])
+    });
     // A service that only the App itself names has its box, with no line.
     let old_uses = before.iter().flat_map(|(_, uses)| *uses);
     let named = uses.iter().chain(old_uses);

@@ -11,12 +11,14 @@
 //   a person can follow (35a); the ways are compared by hand.
 // - `bikes`: the Rails app of a bike workshop (33f).
 // - `cycles`: the same workshop in Next.js (33g), with its committed map.
+// - `payments`: this workshop when the payments are new, as on the site.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { ScratchRepo } = require('./repo');
 const { write } = require('./write');
+const { workshop } = require('../pictures/workshops');
 
 const ORDERS = {
   '.github/workflows/checks.yml': 'on: push\n',
@@ -42,6 +44,18 @@ const CHANGED = ['templates/element/loans.php', 'templates/layout/default.php', 
 const CROWDED = Object.fromEntries(Array.from({ length: 20 }, (item, at) => String(at + 10)).flatMap((at) => [
   [`templates/Area${at}/index.php`, '<p>area</p>\n'], [`config/part${at}.ini`, 'a = 1\n']]));
 const HIDDEN = ['templates/Area27/index.php', 'config/part27.ini'];
+
+const LOGIN = {
+  'packages/sign-in/package.json': '{"name":"@bikes/sign-in","exports":{".":"./src/index.ts"}}\n',
+  'packages/sign-in/src/index.ts': 'export { signIn } from "./sign-in";\n',
+  'packages/sign-in/src/sign-in.ts': 'import { betterAuth } from "better-auth";\nexport function signIn(send: () => void) { return betterAuth({ send }); }\n',
+  'lib/login.ts': 'import { signIn } from "@bikes/sign-in";\nimport { sendCode } from "./letters";\nexport const login = signIn(sendCode);\n',
+  'lib/letters.ts': 'import { deliver } from "./post";\nexport const sendCode = () => deliver("code");\nexport const sendBill = () => deliver("bill");\n',
+  'lib/post.ts': 'import nodemailer from "nodemailer";\nexport const deliver = (text: string) => nodemailer.createTransport("").sendMail({ text });\n',
+  'app/api/login/route.ts': 'import { login } from "@/lib/login";\nexport const GET = () => Response.json(login);\n',
+  ...Object.fromEntries([...Array(10).keys()].map((at) => [`lib/notes/n${at}.ts`, `export const note = ${at};\n`])),
+  'app/notes/page.tsx': `${[...Array(10).keys()].map((at) => `import "@/lib/notes/n${at}";\n`).join('')}export default function Page() { return null; }\n`,
+};
 
 function requestPages(scratch, out) {
   const orders = ScratchRepo.ofExample(scratch, 'orders', 'php-laravel-shop', 'orders');
@@ -80,6 +94,18 @@ function requestPages(scratch, out) {
   paid.commitAll();
   pages.paid = out(scratch, 'paid.html');
   paid.run(['open', '--out', pages.paid, '--since', 'HEAD~1']);
+  pages.payments = out(scratch, 'payments.html');
+  fs.mkdirSync(path.join(scratch, 'paid-first'));
+  workshop(path.join(scratch, 'paid-first'), 'next').run(['open', '--out', pages.payments, '--since', 'HEAD~1']);
+  // The sign-in is a package of the repository, and the way from it to the
+  // e-mail is inside `lib/`, with more files than the frame has rows.
+  const login = ScratchRepo.ofExample(scratch, 'login', 'js-next-workshop', 'login');
+  write(login.root, LOGIN);
+  login.commitAll();
+  for (const file of ['lib/login.ts', 'lib/notes/n9.ts']) fs.appendFileSync(path.join(login.root, file), '\n// A change.\n');
+  login.commitAll();
+  pages.login = out(scratch, 'login.html');
+  login.run(['open', '--out', pages.login, '--since', 'HEAD~1']);
   return pages;
 }
 

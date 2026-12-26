@@ -14,6 +14,7 @@ fn a_word_is_not_beside_another_line() {
             rects: &[],
             routes,
             frames: &[],
+            width: 240,
         };
         place("asks", &own, &taken)
     };
@@ -27,4 +28,25 @@ fn a_word_is_not_beside_another_line() {
         .collect();
     let all: Vec<_> = close.into_iter().chain([own.clone()]).collect();
     assert!(word(&all).is_some());
+}
+
+#[test]
+fn a_word_that_the_edge_would_cut_goes_to_another_place() {
+    // The line is near the right edge: the first place, at its right, is
+    // outside the picture.
+    let own = vec![(228, 0), (228, 240)];
+    let taken = Taken {
+        rects: &[],
+        routes: std::slice::from_ref(&own),
+        frames: &[],
+        width: 240,
+    };
+    let word = place("sends e-mails", &own, &taken).expect("a place");
+    assert!(
+        word.x >= 0 && word.right() <= 228,
+        "at the left of its line"
+    );
+    // A picture with no room for the word at all has no word.
+    let narrow = Taken { width: 60, ..taken };
+    assert!(place("sends e-mails", &[(30, 0), (30, 240)], &narrow).is_none());
 }

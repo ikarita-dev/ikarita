@@ -72,8 +72,12 @@ pub(crate) struct JsFile {
     /// element of JSX.
     pub taken: Vec<crate::taken::Taken>,
     pub given: Vec<crate::taken::Given>,
+    /// Where it sets up a sign-in library.
+    pub signs_in: Vec<crate::sign_in::SetUp>,
     /// The names that the file exports at its top (22c).
     pub named: Vec<crate::named::Named>,
+    /// The functions at its top, exported or not.
+    pub functions: Vec<String>,
     /// The line of its first `export default`.
     pub default_export: Option<u32>,
     /// Its statements at the top, and the names that it gives from another
@@ -133,6 +137,11 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
             file.taken.iter().map(|own| own.local.as_str()).collect();
         file.given.retain(|own| taken.contains(own.local.as_str()));
         crate::blocks::blocks(&top, source, &mut file);
+        let functions = top
+            .iter()
+            .filter_map(|own| crate::named::function(*own, source));
+        file.functions = functions.map(str::to_owned).collect();
+        file.signs_in = crate::sign_in::set_ups(&top, source, &file);
         (file.named, file.default_export) = crate::named::named(&top, source);
     }
     file.side = crate::data_calls::side(&top, source);

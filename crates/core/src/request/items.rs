@@ -129,6 +129,7 @@ impl<'m> Builder<'_, 'm> {
                 answers: false,
                 whole: false,
                 leaf: None,
+                opened: None,
             })
             .collect()
     }
@@ -177,6 +178,7 @@ impl<'m> Builder<'_, 'm> {
                 || inside.iter().any(|part| self.shown.contains(&part.name)),
             whole: is_whole,
             leaf: None,
+            opened: None,
         }
     }
 
@@ -315,6 +317,11 @@ impl Cut<'_> {
             } else {
                 self.most
             };
+            if let Some(opened) = &item.opened {
+                let part = |name| self.changed.is_some_and(|all| all.part(name));
+                item.more.changed = opened.rest.iter().filter(|name| part(name)).count();
+                continue;
+            }
             if item.whole {
                 item.more = folders::open(&mut item.items, self.most);
                 continue;

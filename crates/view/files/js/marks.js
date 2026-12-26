@@ -101,8 +101,8 @@ function walkFrom(seeds, lines, forward) {
 }
 
 // The marks of the impact view on one level (07d), or null; a mark is
-// { uses, direct } (12c).
-function impactMarks(level, selected) {
+// { uses, direct } (12c). None inside the part.
+function impactMarks(level, selected, parts) {
   const places = level.places;
   const now = places.boxes.filter((place) => !place.changeOnly);
   let seeds;
@@ -127,6 +127,8 @@ function impactMarks(level, selected) {
   // The boxes in the open folder `src/` have the marks, not the folder (33c).
   const folder = places.flow && now.find((place) => place.look === 'frame' && place.text);
   for (const all of folder ? [boxes, uses, usedBy] : []) all.delete(folder.part);
+  const inside = (name) => isIn(parts, name, selected);
+  for (const name of boxes.keys()) if (inside(name)) boxes.delete(name);
   const own = new Set(seeds);
   const marks = new Map();
   for (const line of lines) {
@@ -135,7 +137,7 @@ function impactMarks(level, selected) {
     const direct = from || own.has(line.to);
     if (!both(own) && (direct || both(usedBy) || both(uses))) marks.set(lineKey(line.from, line.to), { uses: direct ? from : !both(usedBy), direct });
   }
-  return { seeds: own, boxes, lines: marks, usedBy, uses, walked: lines };
+  return { seeds: own, inside, boxes, lines: marks, usedBy, uses, walked: lines };
 }
 
 // The shortest ways from a marked box to the selected part: the names of

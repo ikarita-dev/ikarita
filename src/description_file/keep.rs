@@ -6,14 +6,16 @@ use std::path::Path;
 use ikarita_core::{CoreMap, MapFile, map_files};
 use ikarita_git::Side;
 
+use super::conflict::conflict;
 use super::renew::{self, Renewed};
-use super::{EntryFiles, Gone, Head, Homes, Moved, settle, write_changes};
+use super::{EntryFiles, Gone, Head, Homes, Moved, Now, partly_read, settle, write_changes};
 use crate::code_tree::CodeTree;
 use crate::commands::{Run, code_map_of_tree};
 use crate::errors::ErrorMessage;
 use crate::history::History;
 use crate::messages::{
-    description_moved, description_orphan, description_removed, descriptions_renewed, of_git,
+    description_moved, description_orphan, description_removed, descriptions_kept,
+    descriptions_kept_partly, descriptions_renewed, of_git,
 };
 use crate::output::Output;
 use crate::repository::Repository;
@@ -58,11 +60,16 @@ pub fn keep(
     let before = OnceCell::new();
     let head = || {
         before
-            .get_or_init(|| head(run, repository, &made, side))
+            .get_or_init(|| head(run, repository, (&made, code), side))
             .as_ref()
     };
-    let mut moved = settle(&mut all, &made.map, Gone::Remove, head);
-    let (local, more) = keep_ignored(repository, &made, head)?;
+    let now = Now {
+        map: &made.map,
+        unread: &made.unread,
+        files: &code.tree.files,
+    };
+    let mut moved = settle(&mut all, now, Gone::Remove, head);
+    let (local, more) = keep_ignored(repository, now, head)?;
     moved.extend(more);
     for item in &moved {
         run.output.note(match item {
@@ -78,7 +85,7 @@ pub fn keep(
         stamp,
         "HEAD",
     );
-    warn_orphans(&all, &made, run.output);
+    warn_orphans(&all, &made, code, run.output);
     all.put_into(&mut made, code)?;
     Ok(Kept {
         files: map_files(&made.map, &made.reach, &stamp.version),
@@ -147,12 +154,12 @@ fn renew(
 /// this branch can be on another one.
 fn keep_ignored<'h>(
     repository: &Repository,
-    made: &CoreMap,
+    now: Now,
     head: impl FnOnce() -> Option<&'h Head>,
 ) -> Result<(Changes, Vec<Moved>), ErrorMessage> {
     let (old, _) = EntryFiles::load_ignored(&repository.root, &repository.paths)?;
     let mut all = old.clone();
-    let moved = settle(&mut all, &made.map, Gone::Keep, head);
+    let moved = settle(&mut all, now, Gone::Keep, head);
     let changes = all.changes(&old);
     // The home of an entry can be a file that git tracks, when git ignores
     // only some files: then nothing moves, so no text is written over.
@@ -163,9 +170,23 @@ fn keep_ignored<'h>(
     Ok((changes, moved))
 }
 
-/// One warning for each entry of no part of the map.
-pub fn warn_orphans(all: &EntryFiles, made: &CoreMap, output: &mut Output) {
-    for (name, file) in all.orphans(&made.map) {
+/// One warning for each entry of no part of the map; or one for all of
+/// them, when a file cannot be read, or only in part: their parts can come
+/// back.
+pub fn warn_orphans(all: &EntryFiles, made: &CoreMap, code: &CodeTree, output: &mut Output) {
+    let orphans = all.orphans(&made.map);
+    if orphans.is_empty() {
+        return;
+    }
+    let mut partly = partly_read(&made.map);
+    partly.extend(conflict(&code.tree, &code.tree.files));
+    if let Some(warning) = descriptions_kept(&made.unread, orphans.len())
+        .or_else(|| descriptions_kept_partly(&partly, orphans.len()))
+    {
+        output.warning(warning);
+        return;
+    }
+    for (name, file) in orphans {
         output.warning(description_orphan(&name, &file));
     }
 }
@@ -173,15 +194,19 @@ pub fn warn_orphans(all: &EntryFiles, made: &CoreMap, output: &mut Output) {
 /// The map of `HEAD` and the renames of git from it; none in a repository
 /// with no commit, or when the map of `HEAD` cannot be made: then each
 /// entry stays.
-fn head(run: &Run, repository: &Repository, now: &CoreMap, side: Side) -> Option<Head> {
+fn head(
+    run: &Run,
+    repository: &Repository,
+    (now, code): (&CoreMap, &CodeTree),
+    side: Side,
+) -> Option<Head> {
     let git = repository.git();
     let root = &repository.root;
     let commit = git.commit_of(root, "HEAD").ok()??;
-    let map = History::new(repository, run.env, run.version)
+    let old = History::new(repository, run.env, run.version)
         .ok()?
         .old_map(&commit)
-        .ok()?
-        .map;
+        .ok()?;
     let mut paths: Vec<String> = now
         .map
         .parts
@@ -191,8 +216,12 @@ fn head(run: &Run, repository: &Repository, now: &CoreMap, side: Side) -> Option
         .collect();
     paths.sort();
     paths.dedup();
-    let renames = git.renames(root, side, &paths).ok()?;
-    Some(Head { map, renames })
+    let found = git.renames(root, side, &paths).ok()?;
+    Some(Head {
+        map: old.map,
+        renames: found.renames,
+        unread: !old.unread.is_empty() || conflict(&code.tree, &found.changed).is_some(),
+    })
 }
 
 impl Kept {
@@ -225,7 +254,12 @@ impl Kept {
         if let Ok((old, _)) = EntryFiles::load(root, &paths) {
             let homes = Homes::of(&self.made.map);
             let mut all = old.clone();
-            settle(&mut all, &self.made.map, Gone::Remove, || None);
+            let now = Now {
+                map: &self.made.map,
+                unread: &self.made.unread,
+                files: &paths,
+            };
+            settle(&mut all, now, Gone::Remove, || None);
             for item in &self.moved {
                 match item {
                     Moved::Removed { from } => {

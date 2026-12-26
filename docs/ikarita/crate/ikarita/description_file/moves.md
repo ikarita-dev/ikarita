@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The move of an entry with its part (29a, "Moves and removals"; D522, D549): when git renames the file of a part, or an App gets a new name in its manifest, the entry goes to the new stable name; the entry of a part that the change removes goes. A text of a part that `HEAD` never had stays.
+> The move of an entry with its part (29a, "Moves and removals"; D522, D549): when git renames the file of a part, or an App gets a new name in its manifest, the entry goes to the new stable name; the entry of a part that the change removes goes. A text of a part that `HEAD` never had stays. While a file that says which parts there are cannot be read, no entry goes (D985).
 
 ## Entry points and pages
 

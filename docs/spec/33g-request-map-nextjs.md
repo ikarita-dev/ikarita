@@ -4,7 +4,7 @@ title: "ikarita spec 33g — the path of a request in a Next.js app"
 description: "The first picture of a Next.js app: the folder that is its own addresses, the code that runs before it, the folders that it asks, the pieces of its pages and the way back from the browser; the facts of the JavaScript reader behind it, which apps it covers, what the map does not follow, the addresses to check after a change, the example js-next-workshop and the comparison with three public apps."
 tags: [ikarita, spec, reader, javascript, nextjs, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T05:54:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:19:32+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -52,6 +52,39 @@ has a box** (D913),
 with its number of files. In Next.js no folder name says where the data goes. So a blog shows `app/` that
 `runs` `lib/`, and `lib/` that `reads content`.
 
+**The folder of the helpers is open when it hides a way** (D977). `lib/` was one
+box, so a person did not see which file signs a person in, and which file
+sends the e-mail. Now it is an open frame when the code gives one of these two:
+
+- a way from a file that sets up a sign-in library to a file that calls a service, or
+- two or more files that call a service.
+
+Only one folder opens: one with such a way before one with no way, then the
+one with the most files that call a service. Else the folder stays one box.
+It also stays one box when the open picture is higher than 1 300 points: with very many boxes
+outside the app, a person could not read it (`formbricks/formbricks`).
+
+| Order of the rows | The words of the row |
+| --- | --- |
+| 1. The way: the file that sets up the sign-in library, then the files between it and the service, then the file that calls the service | `signs in`, `2 e-mail functions`, `sends e-mails` |
+| 2. The other files that call a service, by their path | `takes payments`, `asks GitHub` |
+| 3. The files that ask the database, while there is room | `asks orders +2`, or `asks the database` |
+| The rest | `+37 more`, which opens the folder |
+
+- The frame has at most 8 rows and at most 6 lines between them. With 12 rows,
+  the picture of a real app was too small to read.
+- A file is there because of what its code does, never because of its name. It
+  stays in its folder: the row `email/sendEmail.ts` has its path from `lib/`.
+- `2 e-mail functions` counts the exported functions that reach the file that sends.
+  When an export is no function, or when the file passes on another file, the count is not
+  certain: the row says `4 files use it`.
+- The line from the sign-in says what is at the end of its way: `sends e-mails`. The
+  line from a row to its service has no word, because the row says it.
+- The services of the rows stand below the open folder. The first row has the box
+  at the right: its line is the outer one, so the lines do not cross. The other boxes
+  outside the app are at the left (D978). When the services
+  need more than two rows there, their part of the room gets wider, to the left.
+
 **Browser or server** (D914). A file whose first line is `"use client"` runs in
 the browser. The box of the pieces says `4 files, 2 run in the browser`, and the row of
 a page says `browser`. The number is a minimum: a file with no such line also
@@ -73,6 +106,15 @@ runs in the browser when a file of the browser imports it.
 | `calls` | a component that gets a server action from a page | no |
 | `runs-in` of a file | `"use client"` gives `browser`, `"use server"` gives `server` | |
 | the tables | below | |
+
+Two more facts are only for the picture, and are not in the map data (D977):
+
+- **This file sets up a sign-in library.** It calls the function that sets it up, or it writes
+  the options with their type. The libraries are Better Auth, NextAuth (Auth.js),
+  Clerk, AuthKit of WorkOS, Auth0 and Lucia. A file that calls a function of a package of the
+  repository counts too, when this function sets up the library. A file that only asks for the
+  session, or that names a type of a parameter, does not count.
+- **How many exported functions of a file reach another file.**
 
 The new facts are `calls-route`, `calls-action` and `runs-in`. The format of the map data is
 `10` (02c).
@@ -168,6 +210,10 @@ on a server.
   the same file, so no relation shows it.
 - A route in a hidden folder (`.well-known/`), and a page that shows over another one
   (`@modal/(.)photo`): its address is already there.
+- A sign-in that the app writes by hand, or with a library that is not in the list above: the
+  row does not say `signs in`. The files that call a service have their rows.
+- What a sign-in library does with the functions in its options. A line between two rows says
+  that one file uses the other.
 - The way of one address (I4).
 
 # The addresses to check
@@ -213,6 +259,9 @@ a URL that the code makes from a variable, a rewrite or a job is not in this lis
 (`next.config`) and a file of styles are no code on the map, so they have no list.
 
 # The example
+
+In the example, `lib/` opens because two files call a service: `mail.ts` and `payments.ts`. The
+way from a sign-in is in tests of the reader and of the picture, with made files.
 
 `testdata/examples/js-next-workshop` is the bike workshop of 33f in Next.js: 10
 pages, 2 addresses with no page, 4 server actions, a `proxy.ts` with a
@@ -265,4 +314,4 @@ About the calls:
 
 # The decisions
 
-D910 to D924, in [the decisions](/decisions.md).
+D910 to D924, D977 and D978, in [the decisions](/decisions.md).

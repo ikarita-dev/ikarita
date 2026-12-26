@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:01:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:40:50+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -53,6 +53,14 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.38`** (prepared, not published): the page of `ikarita open` in a
+  terminal shows before the ages of the descriptions are ready (I18, D974,
+  [13b](/spec/13b-description-age.md)). `Share` waits for all of them.
+  The folder of the helpers of a Next.js app is open when it hides a way from the sign-in to a
+  service (I20, D977, D978, [33g](/spec/33g-request-map-nextjs.md)), with two repairs of the
+  picture (D975, D976) and two of the marks (D987, D988). A file that ikarita cannot read removes no description (I25, D985,
+  [29a](/spec/29a-description-file.md)). The owner accepted the form of D977 and has not confirmed the other
+  decisions. Map data format 10, snapshot 19.
 - **`0.1.0-alpha.37`** (run 51903586168): the card of a table says first what the
   table is for (D972), and has its columns with the button `Copy query` (D969) and the
   tables that a foreign key joins with it (D973,

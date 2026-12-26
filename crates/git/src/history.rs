@@ -28,6 +28,7 @@ use std::path::Path;
 use super::{Git, GitError, succeeded};
 
 mod ancestry;
+mod first_parent;
 mod links;
 #[cfg(test)]
 mod links_tests;

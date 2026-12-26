@@ -30,7 +30,7 @@ None.
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/impact.rs:11`](../../../../crates/core/src/impact.rs#L11)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line, path in the code · [`crates/core/src/impact.rs:12`](../../../../crates/core/src/impact.rs#L12)
 
-Indirect: 28 more parts, through the parts above.
+Indirect: 29 more parts, through the parts above.
 
 ## Used by
 

@@ -8,10 +8,10 @@ const { APPS } = require('./workshops');
 const PERCENT = 72;
 const EDGE = 14;
 
-// The place of the map in the window: the boxes, the frame and the words of
-// the lines.
+// The place of the map in the window: the boxes, the frame, the lines and
+// their words.
 function drawn() {
-  const all = [...document.querySelectorAll('#map .box:not(.path-box) .shape, #map .frame, #map .line-word')]
+  const all = [...document.querySelectorAll('#map .box:not(.path-box) .shape, #map .frame, #map .line-word, #map .lines path')]
     .map((e) => e.getBoundingClientRect()).filter((at) => at.width);
   const stage = document.getElementById('stage').getBoundingClientRect();
   return {

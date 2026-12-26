@@ -14,10 +14,16 @@ function directOf(line, relations) {
   return line && line.direct !== null ? relations[line.direct] : null;
 }
 
-// The folders at or inside `to` that the parts inside `from` read (28a).
-function folderReads(from, to, parts, relations) {
-  const inside = (name, holder) => name === holder || partsAbove(parts.get(name), parts).some((up) => up.name === holder);
-  return relations.flatMap((item) => item.found.filter((found) => found.fact === 'reads-folder' && inside(item.from, from) && inside(item.to, to)));
+// True for the part `holder` and for each part inside it; null holds all.
+const isIn = (parts, name, holder) => name === holder || (parts.has(name) && isIn(parts, parts.get(name).parent, holder));
+
+// True when a line or a relation is inside another line.
+const isWithin = (parts, a, b) => isIn(parts, a.from, b.from) && isIn(parts, a.to, b.to);
+
+// The folders at or inside the end of a line that the parts inside its start
+// read (28a).
+function folderReads(line, parts, relations) {
+  return relations.flatMap((item) => item.found.filter((found) => found.fact === 'reads-folder' && isWithin(parts, item, line)));
 }
 
 function lineGroup(place, line, parts, relations) {
@@ -29,7 +35,7 @@ function lineGroup(place, line, parts, relations) {
     title += ' — removed';
   } else {
     title += ` — ${exact ? 'exact' : 'approximate'}`;
-    const how = line ? foundWords(line, directOf(line, relations), folderReads(place.from, place.to, parts, relations)).split('`').join('') : '';
+    const how = line ? foundWords(line, directOf(line, relations), folderReads(place, parts, relations)).split('`').join('') : '';
     if (how) title += `, ${how}`;
   }
   return svgElement('g', {

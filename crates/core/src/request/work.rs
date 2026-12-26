@@ -1,0 +1,223 @@
+//! The open folder of the helpers in an App whose folders are its routes: when a closed folder such as `lib/` hides the way from the sign-in to a service, its frame shows the files of that way, then the files that ask a service.
+
+use std::cmp::Reverse;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+
+use ikarita_model::{Map, Role, StableName};
+
+use super::changed::More;
+use super::items::is_folder;
+use super::lines::{Boxes, Pairs};
+use super::{Item, LineLook, Look, all_items};
+use crate::levels::Index;
+use crate::run::ReaderFacts;
+
+mod below;
+mod files;
+mod routes;
+mod words;
+
+pub(super) use below::{Below, height};
+use files::Files;
+pub(super) use routes::on_lines;
+
+/// The most rows of such a frame, and the most lines between them.
+pub(super) const ROWS: usize = 8;
+pub(super) const LINES: usize = 6;
+
+/// What the readers say about the work of each file, by its path; never in
+/// the map data.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Work {
+    /// The files that set up a sign-in library.
+    pub sign_ins: BTreeSet<String>,
+    /// The number of the exported functions of a file that reach another one.
+    pub functions: BTreeMap<(String, String), usize>,
+    /// The tables that each file asks, the most asked first.
+    pub tables: BTreeMap<String, Vec<String>>,
+}
+
+/// The work of the files, from the facts of the readers.
+pub(crate) fn work(all: &[ReaderFacts]) -> Work {
+    let facts = || all.iter().map(|own| &own.facts);
+    let mut found = Work {
+        sign_ins: facts()
+            .flat_map(|own| &own.sign_ins)
+            .map(|own| own.path.clone())
+            .collect(),
+        ..Work::default()
+    };
+    if found.sign_ins.is_empty() {
+        return found;
+    }
+    for own in facts().flat_map(|own| &own.functions_to) {
+        let pair = (own.from.clone(), own.to.clone());
+        found.functions.insert(pair, own.count);
+    }
+    let mut asked: BTreeMap<&str, BTreeMap<&str, usize>> = BTreeMap::new();
+    for own in facts().flat_map(|own| &own.tables) {
+        let tables = asked.entry(&own.from.path).or_default();
+        *tables.entry(&own.table).or_default() += 1;
+    }
+    for (path, tables) in asked {
+        let mut tables: Vec<(&str, usize)> = tables.into_iter().collect();
+        tables.sort_by_key(|(name, count)| (Reverse(*count), *name));
+        let tables = tables.into_iter().map(|(name, _)| name.to_owned());
+        found.tables.insert(path.to_owned(), tables.collect());
+    }
+    found
+}
+
+/// One line between two rows, with its word.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RowLine {
+    pub from: StableName,
+    pub to: StableName,
+    pub word: Option<String>,
+}
+
+/// What such a frame has more than another one.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Opened {
+    pub lines: Vec<RowLine>,
+    /// The files of the folder with no row.
+    pub rest: Vec<StableName>,
+}
+
+impl Opened {
+    /// True when the picture has a line between two rows that are neighbours.
+    pub(super) fn joins(&self, a: &Item, b: &Item) -> bool {
+        let is_line = |from: &Item, to: &Item| {
+            let mut lines = self.lines.iter();
+            lines.any(|line| line.from == from.part && line.to == to.part)
+        };
+        is_line(a, b) || is_line(b, a)
+    }
+
+    /// The lines that pass beside a row.
+    pub(super) fn beside(&self, items: &[Item]) -> usize {
+        let pairs = items.windows(2);
+        let next = pairs.filter(|pair| self.joins(&pair[0], &pair[1])).count();
+        self.lines.len().saturating_sub(next)
+    }
+}
+
+/// Opens the one closed folder that hides a way from the sign-in to a
+/// service, or else the most files that ask one. False when it opens none.
+pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) -> bool {
+    let closed = |item: &&Item| {
+        let is_folder = item.look == Look::Large && item.name.ends_with('/');
+        // The folder that asks the database is one of the helpers too.
+        let mut stations = item.stations.iter();
+        is_folder
+            && item.calls
+            && !item.removed
+            && stations.all(|own| *own == ikarita_model::Station::Data)
+    };
+    if !all_items(items).iter().any(|item| item.whole) {
+        return false;
+    }
+    let found = all_items(items)
+        .into_iter()
+        .filter(closed)
+        .filter_map(|item| {
+            let files = Files::new(index, index.find(&item.part)?, work);
+            Some((files.weight()?, Reverse(&item.part), files))
+        });
+    let Some((_, Reverse(part), files)) = found.max_by_key(|(weight, name, _)| (*weight, *name))
+    else {
+        return false;
+    };
+    let part = part.clone();
+    let (rows, opened) = files.rows();
+    if let Some(item) = item_of(items, &part) {
+        item.look = Look::Frame;
+        item.text = None;
+        item.items = rows;
+        item.more = More {
+            count: opened.rest.len(),
+            changed: 0,
+        };
+        item.opened = Some(opened);
+    }
+    true
+}
+
+/// The rows of the open folder of a picture.
+pub(super) fn rows(items: &[Item]) -> BTreeSet<StableName> {
+    let all = all_items(items).into_iter();
+    let opened = all.filter(|item| item.opened.is_some());
+    opened
+        .flat_map(|item| &item.items)
+        .map(|item| item.part.clone())
+        .collect()
+}
+
+fn item_of<'a>(items: &'a mut [Item], name: &StableName) -> Option<&'a mut Item> {
+    for item in items {
+        if item.part == *name {
+            return Some(item);
+        }
+        if let Some(found) = item_of(&mut item.items, name) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+/// The lines of the rows: from one to the next on the way, and to the
+/// services. The line of the frame says only what no row says.
+pub(super) fn show_lines(boxes: &Boxes, map: &Map, pairs: &Pairs, looks: &mut [LineLook]) {
+    let frame = boxes.items.values().find(|item| item.opened.is_some());
+    let Some((frame, opened)) = frame.and_then(|item| Some((item, item.opened.as_ref()?))) else {
+        return;
+    };
+    let is_row = |name: &StableName| frame.items.iter().any(|item| item.part == *name);
+    let is_service = |name: &StableName| {
+        let part = super::data::find(map, name);
+        !boxes.items.contains_key(name) && part.is_some_and(|part| part.role == Role::Outside)
+    };
+    let mut said: BTreeSet<&StableName> = BTreeSet::new();
+    let lines: HashMap<(&StableName, &StableName), &RowLine> = opened
+        .lines
+        .iter()
+        .map(|line| ((&line.from, &line.to), line))
+        .collect();
+    for ((from, to), look) in pairs.keys().zip(&mut *looks) {
+        if !is_row(from) && !is_row(to) {
+            continue;
+        }
+        let line = lines.get(&(from, to));
+        let calls = is_row(from) && is_service(to);
+        if calls {
+            said.insert(to);
+        }
+        *look = LineLook {
+            word: line.and_then(|line| line.word.clone()),
+            quiet: line.is_none() && !calls,
+        };
+    }
+    for ((from, to), look) in pairs.keys().zip(looks) {
+        if *from == frame.part && said.contains(to) {
+            *look = LineLook {
+                word: None,
+                quiet: true,
+            };
+        }
+    }
+}
+
+/// The files of a folder, at any depth, that are no folder.
+fn files_in(index: &Index, at: usize) -> Vec<usize> {
+    let mut found = Vec::new();
+    let mut next = index.children[at].clone();
+    while let Some(at) = next.pop() {
+        if is_folder(index.part(at)) {
+            next.extend(&index.children[at]);
+        } else {
+            found.push(at);
+        }
+    }
+    found.sort_unstable();
+    found
+}

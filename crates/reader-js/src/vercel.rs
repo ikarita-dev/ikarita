@@ -81,6 +81,7 @@ pub(crate) fn add(repo: &Repo<'_>, apps: &Apps, facts: &mut Facts) -> Result<(),
             facts
                 .not_looked_for
                 .push(entry(VERCEL, Some(Place::file(file))));
+            facts.unread.push((*file).to_owned());
             continue;
         };
         let folder = folder_of(file);

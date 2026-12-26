@@ -38,9 +38,11 @@ fn core(map: Map, folders: &[(&str, &str)], reasons: &[(&str, Reason)]) -> CoreM
         },
         reach: Default::default(),
         from_files: Vec::new(),
+        unread: Vec::new(),
         flows: Vec::new(),
         tables: Default::default(),
         tables_made: Vec::new(),
+        work: Default::default(),
     }
 }
 

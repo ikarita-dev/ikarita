@@ -45,6 +45,10 @@ pub struct CoreMap {
     /// The manifests that a reader read with no answer of the command of
     /// the language (05a); never in the map data.
     pub from_files: Vec<FromFiles>,
+    /// The files that say which parts there are and that a reader could not
+    /// read, or that are empty (29a, D985), in byte order; never in the map
+    /// data.
+    pub unread: Vec<String>,
     /// The Apps whose picture has the columns of 33c; never in the map data.
     pub flows: Vec<Flow>,
     /// The tables of the models of each App (33f); never in the map data.
@@ -52,6 +56,27 @@ pub struct CoreMap {
     /// Where the code makes each table of a request, by name (36b); never in
     /// the map data.
     pub tables_made: Vec<TableMade>,
+    /// What the files of an App do (33g); never in the map data.
+    pub work: crate::request::Work,
+}
+
+impl CoreMap {
+    /// The map of an older commit, with only what the tool keeps of it.
+    #[must_use]
+    pub fn stored(map: Map, contents: Vec<PartContent>, tree: TreeFacts) -> Self {
+        CoreMap {
+            map,
+            contents,
+            tree,
+            reach: Reach::default(),
+            from_files: Vec::new(),
+            unread: Vec::new(),
+            flows: Vec::new(),
+            tables: Default::default(),
+            tables_made: Vec::new(),
+            work: Default::default(),
+        }
+    }
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -151,6 +176,8 @@ pub fn build_map(
     let flows = flows(&map, &all, &listed);
     let tables = crate::request::tables(&map, &all);
     let tables_made = tables_made(&all);
+    let work = crate::request::work(&all);
+    let unread = crate::unread::unread(tree, &all);
     Ok(CoreMap {
         map,
         contents,
@@ -160,9 +187,11 @@ pub fn build_map(
             .into_iter()
             .flat_map(|facts| facts.facts.from_files)
             .collect(),
+        unread,
         flows,
         tables,
         tables_made,
+        work,
     })
 }
 

@@ -45,6 +45,16 @@ pub(crate) struct Jobs {
     pub parts: Vec<PartFact>,
     pub uses: Vec<UsesFact>,
     pub entries: Vec<NotLookedFor>,
+    /// The schedule files that cannot be read.
+    pub unread: Vec<String>,
+}
+
+impl Jobs {
+    fn cannot_read(&mut self, path: &str) {
+        self.entries
+            .push(entry(UNREADABLE_JOBS, Some(Place::file(path))));
+        self.unread.push(path.to_owned());
+    }
 }
 
 /// The tasks of a mapping: each key whose mapping holds a key of `known`
@@ -108,13 +118,11 @@ fn yaml_tasks(
             continue;
         }
         let Read::Yaml(read) = files.read(&path, Kind::Yaml)? else {
-            out.entries
-                .push(entry(UNREADABLE_JOBS, Some(Place::file(&path))));
+            out.cannot_read(&path);
             continue;
         };
         let Some(top) = read else {
-            out.entries
-                .push(entry(UNREADABLE_JOBS, Some(Place::file(&path))));
+            out.cannot_read(&path);
             continue;
         };
         let mut list = Vec::new();
@@ -159,8 +167,7 @@ fn whenever_tasks(
     out: &mut Jobs,
 ) -> Result<Vec<(&'static PartKind, String, Task)>, ReaderError> {
     let Read::Dsl(file) = files.read(path, Kind::Dsl)? else {
-        out.entries
-            .push(entry(UNREADABLE_JOBS, Some(Place::file(path))));
+        out.cannot_read(path);
         return Ok(Vec::new());
     };
     let mut found = Vec::new();

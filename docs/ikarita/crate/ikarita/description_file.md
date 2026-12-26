@@ -22,27 +22,27 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 5 relations of parts inside · [`src/description_file.rs:17`](../../../../src/description_file.rs#L17)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 5 relations of parts inside · [`src/description_file.rs:18`](../../../../src/description_file.rs#L18)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · 3 relations of parts inside · [`src/description_file/edit.rs:7`](../../../../src/description_file/edit.rs#L7)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`src/description_file.rs:18`](../../../../src/description_file.rs#L18)
-- [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:20`](../../../../src/description_file.rs#L20)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`src/description_file.rs:19`](../../../../src/description_file.rs#L19)
+- [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:21`](../../../../src/description_file.rs#L21)
 - [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/description_file/edit.rs:13`](../../../../src/description_file/edit.rs#L13)
-- [module `ikarita::comment_reader`](comment_reader.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/description_file.rs:21`](../../../../src/description_file.rs#L21)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/description_file.rs:22`](../../../../src/description_file.rs#L22)
-- [module `ikarita::folder`](folder.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/description_file.rs:23`](../../../../src/description_file.rs#L23)
+- [module `ikarita::comment_reader`](comment_reader.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/description_file.rs:22`](../../../../src/description_file.rs#L22)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/description_file.rs:23`](../../../../src/description_file.rs#L23)
+- [module `ikarita::folder`](folder.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/description_file.rs:24`](../../../../src/description_file.rs#L24)
 - [module `ikarita::history`](history.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:16`](../../../../src/description_file/edit.rs#L16)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:24`](../../../../src/description_file.rs#L24)
-- [module `ikarita::output`](output.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:18`](../../../../src/description_file/keep.rs#L18)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:25`](../../../../src/description_file.rs#L25)
+- [module `ikarita::output`](output.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:20`](../../../../src/description_file/keep.rs#L20)
 - [module `ikarita::repository`](repository.md) · approximate · 3 relations of parts inside · [`src/description_file/edit.rs:18`](../../../../src/description_file/edit.rs#L18)
-- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/description_file.rs:25`](../../../../src/description_file.rs#L25)
-- [module `ikarita::shown`](shown.md) · approximate · path in the code · [`src/description_file.rs:69`](../../../../src/description_file.rs#L69)
-- [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/description_file/keep.rs:20`](../../../../src/description_file/keep.rs#L20)
+- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/description_file.rs:26`](../../../../src/description_file.rs#L26)
+- [module `ikarita::shown`](shown.md) · approximate · path in the code · [`src/description_file.rs:70`](../../../../src/description_file.rs#L70)
+- [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/description_file/keep.rs:22`](../../../../src/description_file/keep.rs#L22)
 
 Indirect: 30 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 7 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/descriptions.rs:21`](../../../../src/descriptions.rs#L21)
 - [module `ikarita::folder`](folder.md) · approximate · path in the code · [`src/folder.rs:141`](../../../../src/folder.rs#L141)
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
@@ -56,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 14 related parts outside and 40 relations.
+This part has 7 parts inside, 14 related parts outside and 42 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,11 +65,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita::description_file::edit`](description_file/edit.md) · The change of one entry in the working folder (29b, "The command"; 29c, "Save"): the map of the working folder, the hash of the code, the writer and the time, and the write of the one file. · uses 11, used by 0
-- [module `ikarita::description_file::keep`](description_file/keep.md) · The entries at `map` and at the hook (29a, "Moves and removals"): the map of a tree with each entry at its part, the notes of what moved, and the description files written into the working folder and the index of the commit. · uses 11, used by 2
+- [module `ikarita::description_file::keep`](description_file/keep.md) · The entries at `map` and at the hook (29a, "Moves and removals"): the map of a tree with each entry at its part, the notes of what moved, and the description files written into the working folder and the index of the commit. · uses 12, used by 2
 - [module `ikarita::description_file::moves`](description_file/moves.md) · The move of an entry with its part (29a, "Moves and removals"; D522, D549): when git renames the file of a part, or an App gets a new name in its manifest, the entry goes to the new stable name; the entry of a part that the change removes goes. · uses 1, used by 0
 - [module `ikarita::description_file::part`](description_file/part.md) · The part that a person or an agent names (29b, `<part>`): a stable name, or a path from the root of the repository. · uses 2, used by 0
 
 ### Row 2
 
+- [module `ikarita::description_file::conflict`](description_file/conflict.md) · Finds the conflict marks of git in the files of a repository, because a file with them can hide parts of the map. · uses 1, used by 1
 - [module `ikarita::description_file::format`](description_file/format.md) · The written form of a description file (29a, "The written form and the round trip"; D514): TOML that the tool reads, and writes in one form only, so that a write of a read gives the same bytes. · uses 4, used by 1
 - [module `ikarita::description_file::renew`](description_file/renew.md) · Keeps a description current when only the version of ikarita changed. · uses 9, used by 1

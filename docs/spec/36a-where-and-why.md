@@ -4,7 +4,7 @@ title: "ikarita spec 36a — where and why the code changed"
 description: "The view Change of the local page lists the commits since the compared point with the reason that their messages give. A person selects one and sees only its places, the way of a request to them and the addresses to check. What the page says when there is no reason, the work that is not committed, the address, the data that never leaves the computer, the rule for agents, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:33:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:57:36+09:00" }
 ---
 
 An agent changed the code, and a person wants to understand it. The view
@@ -64,7 +64,9 @@ A click on a row, or Enter:
   A reader looks for the way to each marked box, and must know that the map
   has none. A small box shows it when it has the room; its tooltip and the
   card always say it. A picture with no request does not say it, and a box of
-  an App that the map does not follow (Django) does not say it (D938).
+  an App that the map does not follow (Django) does not say it (D938). A file
+  behind the row `+1 more` of an open folder has no box: the row says `changed
+  inside`, and the card says that no address uses the change.
 - The card has the subject, the day, the short hash, `3 of 14`, the buttons
   `All changes`, `Newer` and `Older`, and then:
   1. **Why**: the reason.

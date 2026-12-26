@@ -113,6 +113,8 @@ impl Facts {
         sort_unique(&mut self.model_tables);
         sort_unique(&mut self.open_queries);
         sort_unique(&mut self.tables_made);
+        sort_unique(&mut self.sign_ins);
+        sort_unique(&mut self.functions_to);
         sort_unique(&mut self.functions);
         sort_unique(&mut self.runs);
         sort_unique(&mut self.mains);
@@ -131,6 +133,7 @@ impl Facts {
         sort_unique(&mut self.starts);
         sort_unique(&mut self.not_followed);
         sort_unique(&mut self.steps);
+        sort_unique(&mut self.unread);
     }
 }
 

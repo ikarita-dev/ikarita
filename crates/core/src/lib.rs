@@ -39,6 +39,7 @@ mod services;
 mod shown_at;
 mod source;
 mod tree;
+mod unread;
 
 use ikarita_model::{CommandRunner, Reader, Tree};
 
