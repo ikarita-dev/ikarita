@@ -32,7 +32,7 @@ Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:23`](../../../../src/commands/check.rs#L23)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:24`](../../../../src/commands/check.rs#L24)
 
 Indirect: 18 more parts, through the parts above.
 

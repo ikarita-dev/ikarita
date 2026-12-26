@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.36 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.37 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Read the map: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.36">
-<script src="/site/site.js?v=0.1.0-alpha.36"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.37">
+<script src="/site/site.js?v=0.1.0-alpha.37"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -118,7 +118,7 @@
 <li><strong>CakePHP and Laravel.</strong> See <a href="#php">an example</a>.</li>
 <li><strong>Ruby on Rails.</strong> The tables come from the models and from the schema in <code>db/</code>. The way of one address is not there yet.</li>
 <li><strong>Next.js.</strong> The folder <code>app/</code> or <code>pages/</code> is one frame, and each row has its address. The map on the <a href="/#map">home page</a> is an example. The way of one address is not there yet.</li>
-<li><strong>Rust with Axum.</strong> The tables come from the SQL in your code, the pages from Askama.</li>
+<li><strong>Rust with Axum.</strong> The tables come from the SQL in your code, the pages from Askama. A click on the name of a table shows <a href="/guide/see-a-change">its columns and the tables that point to it</a>.</li>
 <li><strong>Go with net/http, chi, Gin, Echo or gorilla/mux.</strong> The tables come from the SQL in your code and from GORM, the pages from <code>html/template</code> and templ.</li>
 </ul>
 <p>In a CakePHP, a Laravel or a Rails app, the box of the models names its tables, the most used first. A line to an outside service says what the app does with it, for example <code>takes payments</code> or <code>sends e-mails</code>. The card of the database names the file and the line that choose it.</p>

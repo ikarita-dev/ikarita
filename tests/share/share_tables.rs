@@ -15,10 +15,10 @@ fn a_share_has_no_place_and_no_words_of_a_table_and_no_difference() {
     let proxy = Fake::start(Reply::Forward(service.port));
     let repo = TestRepo::with_example("rust-request-library");
     let tables = repo.read("migrations/0001_books.sql");
-    let words = "-- What a member must read.\nCREATE TABLE notices";
+    let words = "-- What a member must read.\nCREATE TABLE notices (up bigint REFERENCES books, ";
     repo.write(
         "migrations/0001_books.sql",
-        &tables.replace("CREATE TABLE notices", words),
+        &tables.replace("CREATE TABLE notices (", words),
     );
     repo.commit_all();
     let address = proxy.origin();
@@ -39,7 +39,14 @@ fn a_share_has_no_place_and_no_words_of_a_table_and_no_difference() {
     let plain = ikarita_share::unlock(&seen(sent).body, &key_of(&key)).expect("the key opens it");
     let plain = String::from_utf8(plain).expect("UTF-8");
     assert!(plain.contains("notices"));
-    for own in ["must read", "inDatabase", "sameWay", "noLonger"] {
+    for own in [
+        "must read",
+        "inDatabase",
+        "LIMIT 20",
+        "foreignKeys",
+        "sameWay",
+        "noLonger",
+    ] {
         assert!(!plain.contains(own), "{own}");
     }
 }

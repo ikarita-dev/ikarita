@@ -5,6 +5,7 @@ use std::ffi::OsString;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use ikarita::code_tree::CodeTree;
 use ikarita::commands::map_of_tree_with;
 use ikarita::history::History;
 use ikarita::repository::Repository;
@@ -105,7 +106,7 @@ impl Hist {
     /// The map of now of the repository.
     pub fn map_now(&self, repository: &Repository) -> Map {
         let path = std::env::var_os("PATH");
-        map_of_tree_with(&repository.tree(), path, VERSION)
+        map_of_tree_with(&CodeTree::working(repository), path, VERSION)
             .expect("a map")
             .0
             .map

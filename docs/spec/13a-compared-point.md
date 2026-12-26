@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T17:52:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:14:22+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -287,7 +287,7 @@ path; it never sets or removes it for the index of the worktree.
    The name of a filter is the text between `filter.` and the last `.`.
 5. `GIT_INDEX_FILE=<tmp>/index GIT_LFS_SKIP_SMUDGE=1 git <off> checkout-index -z --stdin --prefix=<tmp>/tree/`,
    with the paths of step 3 on standard input, each ending with a NUL
-   byte. `<off>` is, for each filter name N of step 4,
+   byte, without the files that are not written (below). `<off>` is, for each filter name N of step 4,
    `-c filter.N.smudge= -c filter.N.process=`, and also
    `-c filter.N.required=false` when N is `lfs`.
 6. The tree is the root folder `<tmp>/tree` and the paths of step 3,
@@ -310,6 +310,39 @@ that is not required and that is turned off can give bytes that are not
 the bytes of the working folder (for example an encrypted file): such a
 file shows as changed.
 
+## The files that are not written
+
+A repository can have hundreds of megabytes of pictures, fonts and
+documents, and no reader opens them. So the export makes an **empty file**
+for each of them: its path stays in the list and in the tree, and the
+content stays in git (D971).
+
+1. The rule is the ending of the name, with no difference between upper and
+   lower case. The list is complete:
+   - pictures: `avif`, `bmp`, `gif`, `heic`, `ico`, `jpeg`, `jpg`, `png`,
+     `psd`, `tif`, `tiff`, `webp`;
+   - fonts: `eot`, `otf`, `ttf`, `woff`, `woff2`;
+   - sound: `aac`, `aif`, `aiff`, `flac`, `m4a`, `mp3`, `ogg`, `opus`, `wav`;
+   - video: `avi`, `m4v`, `mkv`, `mov`, `mp4`, `mpeg`, `mpg`, `ogv`, `webm`;
+   - documents: `doc`, `docx`, `odp`, `ods`, `odt`, `pdf`, `ppt`, `pptx`,
+     `xls`, `xlsx`;
+   - archives: `7z`, `bz2`, `gz`, `rar`, `tgz`, `xz`, `zip`.
+2. **Each other file is written**, also a large one and one with an ending
+   that ikarita does not know. An SVG is written: it is a text, and a page
+   can hold it as code. The size of a file is never a reason.
+3. A file of the list is still written when git would change its bytes at a
+   checkout, or could not write it: when `git check-attr` gives it an `eol`
+   that is not `lf`, `ident`, `working-tree-encoding`, or a `filter` that is
+   not `lfs`; and all of them when `core.autocrlf` or `core.eol` of the git
+   setting changes the line ends. For Git LFS, the pointer file is the
+   content in git.
+4. Only the hash of the code of a part with a description needs the content
+   of such a file (a folder part can hold pictures, `29a`). The tool reads it
+   then with `git cat-file --batch`, for the files of these parts only.
+
+To compare the content of these files in two maps, the tool uses the blob of
+git and reads nothing (`07a`, "The files that no reader reads").
+
 ## The cleanup
 
 - The tool deletes `<tmp>` and all files in it when it has the map of the
@@ -331,7 +364,7 @@ The core keeps the map of a commit in
 `<common>/ikarita/cache/<tool version>/<commit>.json`:
 
 ```text
-{ "cache": 2, "tool": "<tool version>", "commit": "<full commit>",
+{ "cache": 3, "tool": "<tool version>", "commit": "<full commit>",
   "map": <map data>, "content": [PartContent],
   "folders": { <stable name>: <folder> } }
 ```
@@ -339,9 +372,9 @@ The core keeps the map of a commit in
 - `map` is the map data of [The map data](/spec/02c-map-data.md).
   `content` is the list of `PartContent` of `07a`. `folders` is the folder
   of each part that has one, for the removed rows of the list "Parts"
-  (12d; `cache` 2, D751). These three are all that the change needs from
+  (12d; `cache` 2, D751). `cache` 3 has the blobs of `07a` (D971). These three are all that the change needs from
   the compared map.
-- The tool reads the file only when `cache` is 2, `tool` is its own
+- The tool reads the file only when `cache` is 3, `tool` is its own
   version, `commit` is the commit of the name, the JSON is valid, and its
   map has the `format` of this version (a build from source can have the
   version of an older format, D543).

@@ -174,7 +174,7 @@ impl Editor {
             return Ok(self.changed(&repository, name));
         }
         working.write()?;
-        working.all.put_into(&mut working.made, &repository.root)?;
+        working.all.put_into(&mut working.made, &working.code)?;
         Ok(Answer::json(
             200,
             &json!({

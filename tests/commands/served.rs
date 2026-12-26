@@ -181,10 +181,10 @@ const LENT: &str =
 fn library_that_writes_a_notice() -> TestRepo {
     let repo = TestRepo::with_example("rust-request-library");
     let tables = repo.read("migrations/0001_books.sql");
-    let words = "-- What a member must read.\nCREATE TABLE notices";
+    let words = "-- What a member must read.\nCREATE TABLE notices (up bigint REFERENCES books, ";
     repo.write(
         "migrations/0001_books.sql",
-        &tables.replace("CREATE TABLE notices", words),
+        &tables.replace("CREATE TABLE notices (", words),
     );
     repo.commit_all();
     let loans = repo.read("src/loans/mod.rs");
@@ -220,6 +220,8 @@ fn the_differences_and_the_tables_are_in_no_page_and_in_no_file() {
         for own in [
             "must read",
             "inDatabase",
+            "LIMIT 20",
+            "foreignKeys",
             "tables_made",
             "tablesMade",
             "sameWay",
@@ -235,6 +237,10 @@ fn the_differences_and_the_tables_are_in_no_page_and_in_no_file() {
     let tables = get("/tables", true);
     assert!(
         tables.contains("\"text\":\"What a member must read.\""),
+        "{tables}"
+    );
+    assert!(
+        tables.contains("\"foreignKeys\":{\"from\":[],\"open\":false,\"to\":[\"books\"]}"),
         "{tables}"
     );
     assert!(

@@ -149,7 +149,7 @@ fn a_path_with_no_cargo_stops_with_no_map() {
         .expect("a runner for the example");
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    let Err(error) = map_tree(&tree, &readers, &runner) else {
+    let Err(error) = map_tree(&tree, &readers, &runner, None) else {
         panic!("the run made a map with no cargo");
     };
     let message = ErrorMessage::of_core(&error);
@@ -197,9 +197,9 @@ fn a_path_with_no_go_gives_the_same_map_and_says_it() {
         .expect("a runner for the example");
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    let made = map_tree(&tree, &readers, &runner).expect("a map with no go");
+    let made = map_tree(&tree, &readers, &runner, None).expect("a map with no go");
     let with_go = LanguageRunner::new(&tree.root).expect("a runner for the example");
-    let expected = map_tree(&tree, &readers, &with_go).expect("a map with go");
+    let expected = map_tree(&tree, &readers, &with_go, None).expect("a map with go");
     assert_eq!(made.map, expected.map);
     assert_eq!(expected.from_files, []);
     let warning = read_from_files(&made.from_files).expect("a warning");

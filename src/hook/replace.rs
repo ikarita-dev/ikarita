@@ -5,12 +5,13 @@ use std::fs;
 
 use ikarita_core::{MapFile, map_folder};
 use ikarita_git::{ReplaceError, Source};
-use ikarita_model::{NAME, Tree};
+use ikarita_model::NAME;
 
 use super::agents::repair_blocks;
 use super::events::{Failure, State, merge_record, version_rule};
 use super::folder::map_into_folder;
 use super::job::{adopt_job, raise_in_index, repair_job_index};
+use crate::code_tree::CodeTree;
 use crate::commands::first_map::raise;
 use crate::commands::{Run, add_map};
 use crate::description_file::keep_commit;
@@ -96,30 +97,23 @@ pub fn post_commit(
     // of pre-commit is not printed a second time.
     let stamp = version_rule(root, run)?;
     let raised = stamp.raised.clone();
-    let export = git
-        .export(root, Source::Commit("HEAD"))
-        .map_err(git_error)?;
-    let tree = Tree {
-        root: export.tree.clone(),
-        files: export.files.clone(),
-    };
+    let code = CodeTree::export(git, root, Source::Commit("HEAD")).map_err(Failure::Map)?;
+    let index = code.index();
     // The older map of an update is the one of the commit before this one.
-    let kept = keep_commit(run, repository, &tree, &stamp, "HEAD^")?;
-    kept.put_in_index(repository, Some(&export.index))?;
+    let kept = keep_commit(run, repository, &code, &stamp, "HEAD^")?;
+    kept.put_in_index(repository, index)?;
     let made = (kept.made.clone(), kept.files.clone());
     let (files, actions, map) = map_into_folder(run, repository, made)?;
     state.files = actions;
-    add_map(repository, Some(&export.index), &files)?;
+    add_map(repository, index, &files)?;
     if let Some(old) = &raised {
         raise(repository, run.version, old, run.output)?;
-        raise_in_index(repository, Some(&export.index), run.version)?;
+        raise_in_index(repository, index, run.version)?;
     }
     if stamp.adopted {
         adopt_job(repository, run.version, &map, run.output);
     }
-    let tree = git
-        .write_tree(root, Some(&export.index))
-        .map_err(git_error)?;
+    let tree = git.write_tree(root, index).map_err(git_error)?;
     replace(run, repository, &tree, state)?;
     let after = kept
         .write_index(repository)

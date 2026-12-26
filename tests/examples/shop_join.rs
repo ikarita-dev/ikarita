@@ -37,7 +37,7 @@ fn the_join_gives_the_relations_of_example_shop_to_its_data_stores() {
     let runner = LanguageRunner::new(&tree.root).expect("a runner for example-shop");
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    let map = map_tree(&tree, &readers, &runner)
+    let map = map_tree(&tree, &readers, &runner, None)
         .expect("example-shop can be mapped")
         .map;
     // 32 parts: 30 code parts and 2 data stores (03f).

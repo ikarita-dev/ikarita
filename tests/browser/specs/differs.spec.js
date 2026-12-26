@@ -16,15 +16,15 @@ const LEND = '    change(&state.db, Change::Lend { member, book }).await?;\n';
 const WORDS = '-- What a member must read. <img src=x onerror="window.__hacked = 1">\n';
 
 // The page of a small library with one commit for each kind of difference.
-// `after` changes files that no commit has.
-async function shelf(page, run, after) {
+// `after` changes files that no commit has, `before` ones of the first commit.
+async function shelf(page, run, after, before) {
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'differs-')));
   const repo = ScratchRepo.ofExample(scratch, 'desk', 'rust-request-library', 'desk');
   const change = (file, from, to) => {
     const at = path.join(repo.root, file);
     const text = fs.readFileSync(at, 'utf8');
     expect(text).toContain(from);
-    fs.writeFileSync(at, text.replace(from, to));
+    fs.writeFileSync(at, text.replace(from, () => to));
   };
   const commit = (subject) => {
     repo.git(['add', '-A']);
@@ -32,7 +32,8 @@ async function shelf(page, run, after) {
     return repo.git(['rev-parse', 'HEAD']).trim();
   };
   const ids = {};
-  change('migrations/0001_books.sql', 'CREATE TABLE notices', `${WORDS}CREATE TABLE notices`);
+  change('migrations/0001_books.sql', 'CREATE TABLE notices (member_id bigint,', `${WORDS}CREATE TABLE notices (member_id bigint REFERENCES members,`);
+  if (before) before(change);
   change('src/loans/mod.rs', LEND, LEND + LENT);
   ids.writes = commit('A member gets a notice');
   change('src/loans/mod.rs', '    change(&state.db, Change::GiveBack { loan }).await?;', '    if loan > 0 { change(&state.db, Change::GiveBack { loan }).await?; }');
@@ -156,12 +157,26 @@ test('an address in a change: the signs are on the picture, and the position kee
 test('the name of a table shows where it is made, the words of its author, and who uses it', async ({ page }) => {
   await shelf(page, async ({ server, ids }) => {
     await page.goto(at(server, ids.writes));
-    const name = card(page).locator('.differs .table-link');
+    const name = card(page).locator('.differs .table-link').first();
     await name.click();
     const table = card(page).locator('.table-card');
-    await expect(table.locator('.table-made')).toHaveText('Made in migrations/0001_books.sql:6');
+    await expect(table.locator('p.table-made')).toHaveText('Made in migrations/0001_books.sql:6');
     await expect(table.locator('.table-words')).toContainText('What a member must read. <img');
     await expect(table.locator('.table-words')).toContainText('From the comment above it');
+    // First what the table is for, then where it is made.
+    await expect(table.locator('.table-name + .table-words + .table-keys + .table-made')).toHaveCount(1);
+    // The columns of the migrations, and a query that the person pastes.
+    await expect(table.locator('.table-column').first()).toHaveText('member_idbigint');
+    await expect(table.locator('.table-columns .none-here')).toHaveCount(0);
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.__copied = text; } } }));
+    await table.getByRole('button', { name: 'Copy query' }).click();
+    await expect(table.locator('.table-copy')).toHaveText('Copied');
+    expect(await page.evaluate(() => window.__copied)).toBe('SELECT member_id, body\nFROM notices\nLIMIT 20;');
+    await expect(table.locator('.table-copy')).toHaveText('Copy query', { timeout: 4000 });
+    // A browser that does not copy shows the query.
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }));
+    await table.locator('.table-copy').click();
+    await expect(table.locator('.table-query')).toContainText('FROM notices');
     await expect(table.locator('.table-users').nth(0)).toContainText('POST /members/{id}/remind');
     await expect(table.locator('.table-users').nth(1)).toContainText('The map found none.');
     await expect(name).toHaveAttribute('aria-expanded', 'true');
@@ -175,5 +190,52 @@ test('the name of a table shows where it is made, the words of its author, and w
     await expect(card(page).locator('.differs')).toHaveCount(0);
     await card(page).locator('.way-step .table-link').first().click();
     await expect(table).toContainText('Made in migrations/0001_books.sql');
+    await expect(table.locator('.table-name + .none-here')).toHaveText('The map found no comment about this table.');
+    await expect(table.locator('.table-words')).toHaveCount(0);
+  });
+});
+
+test('the card of a table leads to the tables that a foreign key joins with it', async ({ page }) => {
+  await shelf(page, async ({ server, ids }) => {
+    await page.goto(at(server, ids.writes));
+    const name = card(page).locator('.differs .table-link').first();
+    await name.click();
+    const table = card(page).locator('.table-card');
+    const keys = table.locator('.table-keys > div');
+    await expect(keys).toHaveText(['Points to members']);
+    // Under the words, over the place.
+    await expect(table.locator('.table-words + .table-keys + .table-made')).toHaveCount(1);
+    await table.getByRole('button', { name: 'members', exact: true }).click();
+    await expect(table).toHaveCount(1);
+    await expect(table).toBeFocused();
+    await expect(table.locator('.table-name')).toHaveText('members');
+    // The other table is said once, and the table itself is not in the count.
+    await expect(keys.nth(0)).toHaveText('Points to itself');
+    await expect(keys.nth(1)).toContainText('6 tables point to it: by_0, by_1, by_2, by_3');
+    await expect(table.locator('.table-keys .none-here')).toHaveCount(0);
+    await table.locator('.table-keys summary').click();
+    await expect(keys.nth(1).locator('details')).toHaveText('+2 moreby_4, notices');
+    // A table that no address uses has its card too.
+    await table.getByRole('button', { name: 'by_4', exact: true }).click();
+    await expect(table.locator('.table-name')).toHaveText('by_4');
+    await expect(keys).toHaveText(['Points to members']);
+    await expect(table.locator('.table-users').nth(0)).toContainText('The map found none.');
+    // The name that opened the card closes it.
+    await name.click();
+    await expect(table).toHaveCount(0);
+  }, null, (change) => {
+    const more = [0, 1, 2, 3, 4].map((at) => `CREATE TABLE by_${at} (member_id bigint REFERENCES members);\n`).join('');
+    change('migrations/0002_fines.sql', 'ALTER TABLE', `${more}ALTER TABLE members ADD COLUMN friend bigint REFERENCES members, ADD COLUMN best bigint REFERENCES members (id);\nALTER TABLE`);
+  });
+});
+
+test('a foreign key that is not certain is not in the card, and the card says it', async ({ page }) => {
+  await shelf(page, async ({ server, ids }) => {
+    await page.goto(at(server, ids.writes));
+    await card(page).locator('.differs .table-link').first().click();
+    const table = card(page).locator('.table-card');
+    await expect(table.locator('.table-keys')).toHaveText('The list of the tables that it points to, or that point to it, can be incomplete.');
+  }, null, (change) => {
+    change('migrations/0002_fines.sql', 'ALTER TABLE', 'DO $$ BEGIN IF true THEN ALTER TABLE notices DROP CONSTRAINT notices_member_id_fkey; END IF; END $$;\nALTER TABLE');
   });
 });

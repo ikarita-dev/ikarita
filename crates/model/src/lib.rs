@@ -76,7 +76,8 @@ pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
 pub use table_use::{
-    FunctionLines, ModelTable, OpenQuery, TableAccess, TableFact, TableMade, TableWords,
+    FunctionLines, ModelTable, OpenQuery, TableAccess, TableColumn, TableColumns, TableFact,
+    TableMade, TableRelations, TableWords,
 };
 pub use values::{
     Ecosystem, FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,

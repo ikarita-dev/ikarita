@@ -38,14 +38,14 @@ None.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 - [module `ikarita::skill`](skill.md) · approximate · `use` line · [`src/setup.rs:31`](../../../../src/setup.rs#L31)
 
-Indirect: 34 more parts, through the parts above.
+Indirect: 35 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::agents`](agents.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
-- [module `ikarita::commands`](commands.md) · approximate · 13 relations of parts inside · [`src/commands/check.rs:24`](../../../../src/commands/check.rs#L24)
-- [module `ikarita::description_file`](description_file.md) · approximate · 1 relation of a part inside · [`src/description_file.rs:24`](../../../../src/description_file.rs#L24)
-- [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:26`](../../../../src/hook/events.rs#L26)
+- [module `ikarita::commands`](commands.md) · approximate · 13 relations of parts inside · [`src/commands/check.rs:25`](../../../../src/commands/check.rs#L25)
+- [module `ikarita::description_file`](description_file.md) · approximate · 1 relation of a part inside · [`src/description_file.rs:25`](../../../../src/description_file.rs#L25)
+- [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:27`](../../../../src/hook/events.rs#L27)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/at_map.rs:17`](../../../../src/skill/at_map.rs#L17)
 
 Indirect: 13 more parts, through the parts above.
