@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:44:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:06:52+09:00" }
 ---
 
 ## Question
@@ -875,8 +875,18 @@ keeps format 9 and the snapshot has version 14 (D850):
 The release `0.1.0-alpha.38` is in preparation on `release/0.1.0-alpha.38`, on
 2026-12-26; nothing is published. Its first part is in: the page of `ikarita open` in a
 terminal shows before the ages of the descriptions are ready, and a new commit asks git only
-for the ages that it can change (I18, D974), in `13b`. This part adds no crate, and it
-changes neither the format of the map data nor the version of the snapshot.
+for the ages that it can change (I18, D974), in `13b`. The second part is in too: the folder
+of the helpers of a Next.js app is open when it hides a way (I20, D977, D978), in `33g`, with
+two repairs of the picture of a request (I19, D975, D976), in `33f`. The two parts add no
+crate. The map data keeps format 10 and the snapshot keeps version 19.
+
+- **The snapshot.** The new facts of the sign-in are only for the places of the picture. For
+  the example `js-next-workshop` and for `boxyhq/saas-starter-kit`, the snapshots of
+  `0.1.0-alpha.37` and of this version have the same keys with the same types. The view of each version
+  opened the data of the other one in Chromium: each of the three views and each card is the
+  same as in its own view, with no error. An older view shows the open folder too.
+- **The committed map.** Its 55 and 309 files are the same for these two apps, but for the
+  version.
 
 - **The time.** On a generated repository with 5 000 PHP files, each with a comment, the
   first `open` takes 2.0 s; it took 29.7 s. With 500 files it takes 0.5 to 0.9 s; it took
@@ -887,7 +897,7 @@ changes neither the format of the map data nor the version of the snapshot.
 - **The size.** `/age.js` and `/age.css` have 1 566 bytes, with a limit of 3 000.
 - **Texts.** The README and the guide say that the date comes after the rest of the card and
   that `Share` waits for all dates.
-- **Not done yet:** the two other parts, the view and the site of this version, the complete
+- **Not done yet:** the third part, the view and the site of this version, the complete
   browser tests, and the update of each example from `0.1.0-alpha.37`.
 
 The release `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`, on

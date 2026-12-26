@@ -29,8 +29,38 @@ interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.37`: `ikarita open` in a terminal shows the page before the dates of
-the descriptions are ready.
+New since `0.1.0-alpha.37`: in a Next.js app, the first picture shows which file signs people
+in, which one sends the e-mails and which one takes payments. And `ikarita open` in a terminal
+shows the page before the dates of the descriptions are ready.
+
+**The folder of the helpers of a Next.js app is open when it hides a way.** Before, `lib/` was
+one closed box. In [boxyhq/saas-starter-kit](https://github.com/boxyhq/saas-starter-kit) you
+now see inside it, with no click:
+
+- `nextAuth.ts` `signs in`. From there the lines go through `email/sendMagicLink.ts` and
+  `accountLock.ts` to `email/sendEmail.ts`, which `sends e-mails`.
+- `stripe.ts` `takes payments`, `recaptcha.ts` asks `www.google.com`, and `prisma.ts` and
+  `permissions.ts` ask the database. `+37 more` opens the complete folder.
+
+The rows come from what the code does, never from the name of a file. The folder opens in a
+Next.js app when one of these is in it:
+
+- a way from the file that sets up a sign-in library to a file that calls a service. The
+  libraries are Better Auth, NextAuth (Auth.js), Clerk, AuthKit of WorkOS, Auth0 and Lucia;
+- two or more files that call a service.
+
+Only one folder opens, with at most 8 rows. It stays one box when the picture would be too
+small to read. **A sign-in that you wrote by hand, or with another library, is not found:** no
+row says `signs in`. The files that call a service still have their rows.
+
+Fixed, for each framework whose path of a request is on the map:
+
+- A line to a service at the edge of the picture could have no word. Now it has it, for
+  example `sends e-mails`.
+- A service that only a library of the repository calls, for example the e-mail server behind
+  `packages/mail`, had a box with no line. Now the library has the line.
+
+**`ikarita open` is faster at the first time:**
 
 - **The page does not wait.** The card of a part says when the comment that describes it last
   changed. ikarita asks git for each of these dates. Before, the page waited for all of them,
@@ -660,6 +690,8 @@ boxes of its top folders. These limits stay:
   for the data. A CakePHP plugin with its own routes is a quiet box;
 - in Rails, a table counts only when the model names it with a fixed text, or when
   a schema in `db/` has it. An engine with its own routes has its own picture;
+- in Next.js, a sign-in that the app writes by hand, or with a library that is not in the list
+  of "Status", has no row that says `signs in`;
 - in Next.js, the tables come from Prisma and Drizzle, not from another library and not
   from SQL text. The address of a call that the code makes from a variable, a property or
   a function is not on the map, and a route of `rewrites`, `redirects` or a custom server
