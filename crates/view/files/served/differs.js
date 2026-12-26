@@ -82,9 +82,11 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     const { places = [], words, was, columns } = made.get(name) || {};
     return element('div', 'table-card', [
       element('b', 'table-name', breakable(name, /(?<=_)/)),
+      // First what the table is for, in the words of its author.
+      words ? element('div', 'table-words', [element('p', null, words.text), element('p', 'why-source', words.inDatabase ? ['From the comment in the database, ', link(words.place)] : 'From the comment above it')])
+        : places.length > 0 && element('p', 'none-here', 'The map found no comment about this table.'),
       places.length === 0 ? element('p', 'none-here', 'The map does not know where this table is made.')
         : element('p', 'table-made', [`Made in${places.length > 1 ? ' one of' : ''} `, places.map((place, at) => [at > 0 && element('br'), link(place)]), was && `, with the name ${was}`]),
-      words && element('div', 'table-words', [element('p', null, words.text), element('p', 'why-source', words.inDatabase ? ['From the comment in the database, ', link(words.place)] : 'From the comment above it')]),
       columns && columnRows(columns),
       list('Addresses that write it', users.writes), list('Addresses that read it', users.reads),
     ]);

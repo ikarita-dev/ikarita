@@ -162,6 +162,8 @@ test('the name of a table shows where it is made, the words of its author, and w
     await expect(table.locator('.table-made')).toHaveText('Made in migrations/0001_books.sql:6');
     await expect(table.locator('.table-words')).toContainText('What a member must read. <img');
     await expect(table.locator('.table-words')).toContainText('From the comment above it');
+    // First what the table is for, then where it is made.
+    await expect(table.locator('.table-name + .table-words + .table-made')).toHaveCount(1);
     // The columns of the migrations, and a query that the person pastes.
     await expect(table.locator('.table-column').first()).toHaveText('member_idbigint');
     await expect(table.locator('.table-columns .none-here')).toHaveCount(0);
@@ -187,5 +189,7 @@ test('the name of a table shows where it is made, the words of its author, and w
     await expect(card(page).locator('.differs')).toHaveCount(0);
     await card(page).locator('.way-step .table-link').first().click();
     await expect(table).toContainText('Made in migrations/0001_books.sql');
+    await expect(table.locator('.table-name + .none-here')).toHaveText('The map found no comment about this table.');
+    await expect(table.locator('.table-words')).toHaveCount(0);
   });
 });

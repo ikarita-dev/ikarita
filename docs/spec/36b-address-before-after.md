@@ -4,7 +4,7 @@ title: "ikarita spec 36b — what an address does now that it did not do before"
 description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it, the words of its author, its columns and a query to copy. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
 tags: [ikarita, spec, page, local-server, request]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:13:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:21:47+09:00" }
 ---
 
 The view Change says where an agent changed the code and why
@@ -64,11 +64,12 @@ shows the code of now.`
 an address. It opens a card under the line:
 
 1. The name.
-2. `Made in migrations/0001_books.sql:6`. A click opens the file at the line.
-   When the table had another name there, the card says it.
-3. The words of the author: a comment directly above the statement, or
+2. **(D972)** The words of the author: a comment directly above the statement, or
    `COMMENT ON TABLE`, with the source. ikarita writes no words. One word, a
-   line of a tool (`+goose Up`) and code in a comment do not show.
+   line of a tool (`+goose Up`) and code in a comment do not show. With no such
+   words: `The map found no comment about this table.`
+3. `Made in migrations/0001_books.sql:6`. A click opens the file at the line.
+   When the table had another name there, the card says it.
 4. **(D969)** `Columns`: each column with its type, as the code writes it. The
    first 12 show, the others open with a click. The button `Copy query` copies a
    `SELECT` with these columns and `LIMIT 20`. The person puts it into their own
@@ -165,7 +166,7 @@ The words of an author go in as text, never as HTML.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/differs.js` and `/differs.css` | 18 317 | 19 000 (D969) |
+| `/differs.js` and `/differs.css` | 18 417 | 19 000 (D969) |
 | `/why.js` and `/why.css` | 20 173 | 21 000 |
 | the style and the script of the local page | 215 252 | 216 000 (D941) |
 
@@ -193,7 +194,7 @@ The words of an author go in as text, never as HTML.
   `tests/share/share_tables.rs` (nothing in a share).
 - **The browser** (`differs.spec.js`; Chromium, Firefox and WebKit): each list,
   the card before the answer, a change that the reader passes, the signs on the
-  picture, the position, the card of a table, its columns and the copied query, a hostile comment and work that is
+  picture, the position, the card of a table (its words first, or that there are none), its columns and the copied query, a hostile comment and work that is
   not committed. `why-check.spec.js`: Rails and Next.js have no such part.
 
 # Out of scope

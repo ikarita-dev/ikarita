@@ -15,7 +15,7 @@ div.route:hover { background: none; }
 .table-card { margin: 8px 0 10px; padding: 9px 11px; border: 1px solid var(--line-bright); background: var(--panel-3); text-indent: 0; }
 .table-card p { margin: 3px 0 0; }
 .table-made { font-size: 12px; color: var(--soft); }
-.table-words { margin-top: 8px; padding-left: 8px; border-left: 2px solid var(--line-bright); }
+.table-words { margin: 8px 0; padding-left: 8px; border-left: 2px solid var(--line-bright); }
 .table-title { display: flex; align-items: center; gap: 6px; margin: 10px 0 2px; font: 500 11px var(--mono); color: var(--quiet); }
 /* The columns of a table: the names in one column, the types in the other. */
 .table-column { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 10px; padding: 1px 0; font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }

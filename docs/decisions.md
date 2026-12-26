@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:03:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:21:47+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -827,10 +827,11 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D968 | 2026-12-26 | **The differences of the work that is not committed are the ones of the start of the page, and the card says the time** (36b). The server reads the code of the working folder one time, directly after the map of now. Before, it read the files at the click, with the lines of the older map: when an agent worked while the page was open, a function could look changed that was not. Found by the lead on 2026-12-26; the owner has not confirmed it. |
 | D969 | 2026-12-26 | **The card of a table has its columns of now, with their types, and a button that copies a `SELECT` with them** (36b, I14). They come from the SQL of the migrations, for Rust first. When a statement cannot be read, the card says that the list can be incomplete. ikarita never connects to a database, asks for no password and shows no data. Only the local server gives the columns (D966). `/differs.js` and `/differs.css` have at most 19 000 bytes, not 18 000 (D967): 18 317 with the columns. The owner asked for the columns to query them; the lead decided the form on 2026-12-26. |
 | D970 | 2026-12-26 | **The last lines of `map` are a suggestion of the commit** (10b, "The lines for the commit"): the commands to copy, for only the files of ikarita that wait, also at a run that writes nothing. Other files of the person, staged or not, stay as they are. When the map shows code that is not in a commit, the lines say to commit the code with the map: measured, a commit of only the map fails `ikarita check` without the hooks and is empty with them. The owner asked for a suggestion that is safe with other files that are not committed (2026-12-26); the exact words are a choice of the lead. |
+| D972 | 2026-12-26 | **The card of a table says first what the table is for, in the words of its author, and then where it is made; with no words it says `The map found no comment about this table.`** (36b; it amends D965). A person who did not know a table read a long path first, and nothing said that a comment is missing. In three public Rust apps, 89 of 131 tables have such words. The map never makes a purpose from a name. Decided by the lead on 2026-12-26; the owner has not confirmed it. |
 
 # Notes
 
-- D960–D969 come from the build of I12 and I14 (what an address does now, and the columns of a table, 36b) on 2026-12-26. The owner accepted the form; the details are proposals.
+- D960–D969 and D972 come from the build of I12 and I14 (what an address does now, and the columns of a table, 36b) on 2026-12-26. The owner accepted the form; the details are proposals.
 - D930–D939 come from the build of I10 (where and why, 36a) on 2026-12-25 and 2026-12-26. The owner accepted the form of the picture; the details are proposals.
 - D970 comes from I15 (the commit example) on 2026-12-26.
 - D860–D870, D874 and D875 are the rules of the path of a request for a Go app (33e, initiative I6), on 2026-12-25, after a study of six public Go apps. The lead gave the first libraries and the proof of a GORM table; the details are proposals. The owner has not confirmed them.
