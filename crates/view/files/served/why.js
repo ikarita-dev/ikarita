@@ -93,19 +93,6 @@ function makeWhy(page) {
     return [kind && element('span', 'why-kind', kind), words];
   }
   const placeWords = (names) => names.slice(0, 3).join(' · ') + (names.length > 3 ? ` +${names.length - 3}` : '');
-  // The files with no box here, by their folder: a file of the top folder
-  // (`Cargo.lock`) by its name.
-  function otherFolders({ files }, places) {
-    const folders = new Map();
-    for (const path of files) {
-      if (places.some(({ holds }) => holds(path))) continue;
-      const steps = path.split('/');
-      const name = steps.length === 1 ? path : `${steps.slice(0, Math.min(2, steps.length - 1)).join('/')}/`;
-      folders.set(name, [...(folders.get(name) || []), path]);
-    }
-    return [...folders].map(([name, paths]) => ({ name, paths, quiet: !name.endsWith('/') || paths.every((path) => QUIET_FILE.test(path)) }));
-  }
-
   // The open folders that hold one of these files: a line can start at one.
   const framesOf = (paths) => partsOf('.open-folder').filter(({ holds }) => paths.some(holds)).map(({ part }) => part);
 

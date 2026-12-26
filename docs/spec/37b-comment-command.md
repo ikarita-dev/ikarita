@@ -4,7 +4,7 @@ title: "ikarita spec 37b — the command `ikarita comment`"
 description: "ikarita comment prints the text of a pull request comment and sends nothing; ikarita comment --on writes the CI job file that posts it on GitHub. The options and the help, the commit that it compares with, how each number is made, what the text can miss, the JSON, the job, what a hostile pull request can still do, and the tests."
 tags: [ikarita, spec, change, pull-request, commands]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:05:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:04:17+09:00" }
 ---
 
 [37a](/spec/37a-pull-request-comment.md) says what the person reads. This file has the command
@@ -188,7 +188,7 @@ From a fork, 1 to 5 stay in a job that can only read, and the text is only in th
   name of a parameter, a removed file, a page that no reader follows.
 - `tests/commands/comment.rs`: the binary in a repository with a pull request: the merge, a branch,
   `--json`, `--short`, a hostile file name, no change, and no commit before `HEAD`.
-- `tests/commands/comment_job.rs`: the two scripts of the file, as `bash` of GitHub runs them, with a
+- `tests/commands/comment_job.rs` and `comment_post.rs`: the two scripts of the file, as `bash` of GitHub runs them, with a
   stand-in for the API (`github.rs`): each row of the table above, 230 comments of others, and a
   text of 65 536 characters of two bytes each. And the file: its rights, its pins, the one step with a
   token, and no `${{ }}` in a script.

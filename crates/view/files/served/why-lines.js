@@ -1,5 +1,6 @@
 // Where the boxes and the lines of the picture are, for the way of a request
-// to a change (36a). It is a part of `/why.js`.
+// to a change (36a), and the folders of a change that have no box. It is a
+// part of `/why.js`.
 
 const NO_LINE = 'no line here';
 function placeOf(box) {
@@ -30,4 +31,17 @@ function lightRequest(main, lines, paths) {
   for (const { box } of own) box.classList.add('why-way');
   main.classList.toggle('why-way', isMain);
   return isMain;
+}
+
+// The files with no box here, by their folder: a file of the top folder
+// (`Cargo.lock`) by its name.
+function otherFolders({ files }, places) {
+  const folders = new Map();
+  for (const path of files) {
+    if (places.some(({ holds }) => holds(path))) continue;
+    const steps = path.split('/');
+    const name = steps.length === 1 ? path : `${steps.slice(0, Math.min(2, steps.length - 1)).join('/')}/`;
+    folders.set(name, [...(folders.get(name) || []), path]);
+  }
+  return [...folders].map(([name, paths]) => ({ name, paths, quiet: !name.endsWith('/') || paths.every((path) => QUIET_FILE.test(path)) }));
 }
