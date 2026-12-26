@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:09:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:54:43+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -23,8 +23,9 @@ and the newest entries of the [log](/log.md).
 - **Prepared after it, not published:** `0.1.0-alpha.40` on `release/0.1.0-alpha.40`: a file
   that ikarita cannot read never stops the map, Rust code needs no `cargo`, and the order of
   the members of a workspace does not change the map.
-- **In work:** the right addresses of nested Axum routers, on `fix/addresses-with-no-prefix`;
-  the callbacks and redirects of Rails, on `fix/rails-callbacks-and-redirects`; then follow one
+- **Prepared after that, not published:** `0.1.0-alpha.41` on `release/0.1.0-alpha.41`: the right
+  addresses of a Rust app with Axum (I30).
+- **In work:** the callbacks and redirects of Rails, on `fix/rails-callbacks-and-redirects`; then follow one
   address for Rails (I29), on `feat/rails-follow`.
 - **The second part of the audit** (a reader answers questions with only the map) waits: the
   owner chooses the moment.
@@ -39,7 +40,8 @@ and the newest entries of the [log](/log.md).
   the first prototype with the product; never delete it.
 - **Branches with work on them:** `release/0.1.0-alpha.39` (with `feat/next-follow`,
   `fix/service-ports-of-the-tests` and `fix/lines-with-no-route`), `release/0.1.0-alpha.40` (with
-  `fix/one-manifest-stops-the-map` and `fix/order-of-members`), the branches in work (above),
+  `fix/one-manifest-stops-the-map` and `fix/order-of-members`), `release/0.1.0-alpha.41` (with
+  `fix/addresses-with-no-prefix`), the branches in work (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.38`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
@@ -59,6 +61,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.41`** (prepared, not published): each router of a Rust app keeps its own prefix
+  (I30, D1018, [33d](/spec/33d-request-map-rust-work.md)), and an address says when the map does not
+  know its start (D1019, [35a](/spec/35a-follow-one-address.md)). A route behind `if T::CONSTANT`
+  still shows for each type. Snapshot 20, map data format 10. The owner has not confirmed the
+  decisions of the lead.
 - **`0.1.0-alpha.40`** (prepared, not published): the Rust reader reads each `Cargo.toml`
   itself and runs no `cargo` (I26, D986, [04a](/spec/04a-rust-reader.md)). One broken `Cargo.toml`,
   `go.mod` or Wrangler file takes only its own parts from the map, and the terminal and the page

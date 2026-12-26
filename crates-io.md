@@ -16,51 +16,38 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.40`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.41`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.39`: **a repository with Rust gets a map, also with no Rust on your
-computer.** And one broken file does not stop the map of the complete repository any more.
+New since `0.1.0-alpha.40`: **right addresses for Rust.** In an app with Axum, the map could
+show an address that the app does not have, or show an address without its first part. A person who
+follows a wrong address reads the wrong code.
 
-**Before,** ikarita asked `cargo` which crates there are. When `cargo` refused one `Cargo.toml`,
-you got no map at all: for example for a feature of a nightly Rust, or for a toolchain that is
-not installed. Of 22 public repositories with Rust that we tried, 9 had no map.
+We looked at two large public repositories:
 
-**Now ikarita reads each `Cargo.toml` itself.** All 22 have a map, for example
-[windmill](https://github.com/windmill-labs/windmill),
-[quickwit](https://github.com/quickwit-oss/quickwit) and
-[bevy](https://github.com/bevyengine/bevy). ikarita runs no `cargo` and installs nothing, and the map is
-the same on each computer.
+| | Addresses on the map before | Removed: wrong or without their start | Added | Now |
+| --- | --- | --- | --- | --- |
+| [windmill](https://github.com/windmill-labs/windmill) | 1 060 | 44 | 23 | 1 039 |
+| [openobserve](https://github.com/openobserve/openobserve) | 2 533 | 13 | 22 | 2 542 |
 
-**One broken `Cargo.toml`, `go.mod` or Wrangler file takes only its own parts from the map:**
+- **The first part is there.** The map of openobserve said `GET /dex_login`; the address is
+  `GET /config/dex_login`. The map of windmill said `GET /drive/files`; the address is
+  `GET /api/w/{workspace_id}/native_triggers/google/drive/files`.
+- **Addresses that do not exist are gone.** windmill has many kinds of triggers, and each kind has
+  its own routes. The map gave the routes of one kind to the others.
+- **When ikarita does not know the start of an address, it says so.** The map shows `GET /…` and
+  not `GET /`, and the card of the address says it in one sentence. "What the map did not look
+  for" names its place in the code.
 
-- The terminal names the file, the line and the reason, and what is missing. `ikarita check` does
-  not fail for it:
+The map now follows a router that comes from a trait, from a tuple, through `nest_service` or from
+a second version of a function with `cfg`. We compared 20 addresses of each of the two
+repositories with the code by hand, and all 40 were right.
 
-  ```text
-  ikarita: cannot read tools/gen/Cargo.toml:4 (a conflict of git), so its crate is not on the map. Repair the file, and it comes back.
-  ```
-
-- The page names the file too. In `Change`, the missing parts are not "removed", and after
-  the repair they are not "new". The list `Addresses to check` says that it can be incomplete.
-- The descriptions of the missing parts stay.
-
-A manifest that is broken in another way than its text, for example a dependency that does not
-exist, does not change the map: ikarita does not check your build.
-
-**Fixed:**
-
-- **The order of `members` in a `Cargo.toml` changes no address.** With another order, a route of
-  Axum could get a second address that the app does not have, or be in another app.
-- **The addresses of a Rust app with Axum have their complete path.** In the public repository
-  windmill, 44 addresses on the map did not exist, for example `/kafka_triggers/create_many`,
-  and 23 real ones were missing. The map now follows routers that come from a trait, a tuple,
-  `nest_service` or a second version of a function with `cfg`.
-- **An address says when ikarita does not know its start.** The map shows `GET /…` and not
-  `GET /`, and the card of the address says it.
+**Not right yet:** a route behind a condition on a type (`if T::CONSTANT`) shows for each type.
+In windmill, 7 addresses are wrong for this reason, and the map names the place of the condition.
 
 What each app has now:
 
@@ -89,23 +76,25 @@ SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The m
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.39`
+### When you update from `0.1.0-alpha.40`
 
-The committed map changes one time, and only its version. A repository that had no map before
-gets its first one.
+The committed map changes one time. For a repository with Axum, some addresses can change. For
+each other repository, only the version changes.
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.39` until you commit the new map.
-- With `0.1.0-alpha.40`, `ikarita check` fails until you run
+  `0.1.0-alpha.40` until you commit the new map.
+- With `0.1.0-alpha.41`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.40`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.41`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data keeps format 10 (`ikarita map --json`).
 
+An update from `0.1.0-alpha.39` can give a repository with Rust its first map: see the
+[README of 0.1.0-alpha.40](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.40/README.md#status).
 An update from `0.1.0-alpha.38` can change some lines of a Next.js app: see the
 [README of 0.1.0-alpha.39](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.39/README.md#status).
 An update from `0.1.0-alpha.35` or older changes more, for example the pages of a
@@ -176,14 +165,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.40
+cargo install ikarita --locked --version 0.1.0-alpha.41
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.40
+cargo binstall ikarita@0.1.0-alpha.41
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -749,7 +738,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.40+source`). The first release
+with `+source` (for example `0.1.0-alpha.41+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
