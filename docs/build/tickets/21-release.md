@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:31:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:46:02+09:00" }
 ---
 
 ## Question
@@ -950,8 +950,8 @@ and the snapshot keeps version 18: only the local server gives the differences (
 - **An older share.** The test of the older shares gives the view of `0.1.0-alpha.34` the
   file `snapshot-18.json`.
 
-The release `0.1.0-alpha.34` is prepared on `release/0.1.0-alpha.34`, on
-2026-12-26; nothing is published. It has the path of a request and the addresses to
+The release `0.1.0-alpha.34` is published on 2026-12-26 (run 51876373905, the tag
+on 4b0bac46). It has the path of a request and the addresses to
 check for Next.js (`33g`, D910 to D924) and the new home page (`14e`, `30b`, D925 to
 D929). It adds no crate. The map data has format 10 and the snapshot has version 18
 (D940).

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:31:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:46:02+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,13 +14,11 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.33` (2026-12-26, run 51852969635), tag
-  `v0.1.0-alpha.33` on `549f7b04`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.34` (2026-12-26, run 51876373905), tag
+  `v0.1.0-alpha.34` on `4b0bac46`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
-- **Prepared, not published:** `0.1.0-alpha.34` on `release/0.1.0-alpha.34`:
-  Next.js with the new home page (I9). The owner confirmed the home page on
-  2026-12-26 (D943).
-- **Prepared after it, not published:** `0.1.0-alpha.35` on `release/0.1.0-alpha.35`:
+  The new home page is live; the owner confirmed it on 2026-12-26 (D943).
+- **Prepared, not published:** `0.1.0-alpha.35` on `release/0.1.0-alpha.35`:
   what an address does now that it did not do before (I12), and the commit that
   `ikarita map` suggests (I15). The owner accepted the form of I12 on 2026-12-26.
 - **Prepared after it, not published:** `0.1.0-alpha.36` on `release/0.1.0-alpha.36`:
@@ -28,10 +26,10 @@ and the newest entries of the [log](/log.md).
   of each framework (D956).
 - **Prepared after it, not published:** `0.1.0-alpha.37` on `release/0.1.0-alpha.37`:
   the card of a table with its columns, a query to copy (I14) and the tables that point to
-  it (I17), for Rust with SQL.
-- **In work:** the speed of `ikarita open` in a large repository, on
-  `fix/export-only-what-is-read`. The columns and the foreign keys for Laravel and CakePHP
-  are not started.
+  it (I17), for Rust with SQL; and a map of a commit that does not copy the pictures and
+  other media of the repository (I16).
+- **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
+  (I14, I17).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
   `0.1.0-alpha.13` to `0.1.0-alpha.15`. PHP (issue #9, closed):
   `0.1.0-alpha.20` to `0.1.0-alpha.22`. Python (issue #10, closed):
@@ -39,13 +37,11 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.34` (with
-  `feat/home-page`, `feat/next-request` and `feat/next-addresses`),
-  `release/0.1.0-alpha.35` (with `feat/address-before-after`, its prototype
+- **Branches with work on them:** `release/0.1.0-alpha.35` (with `feat/address-before-after`, its prototype
   `proto/address-before-after`, and `feat/map-commit-example`), `release/0.1.0-alpha.36`
-  (with `feat/rails-addresses`), `release/0.1.0-alpha.37` (with `feat/table-columns` and
-  `feat/table-relations`), `fix/export-only-what-is-read`, and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.33`, for example
+  (with `feat/rails-addresses`), `release/0.1.0-alpha.37` (with `feat/table-columns`,
+  `feat/table-relations` and `fix/export-only-what-is-read`), and the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.34`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -66,7 +62,8 @@ and the newest entries of the [log](/log.md).
   table is for (D972), and has its columns with the button `Copy query` (D969) and the
   tables that a foreign key joins with it (D973,
   [36b](/spec/36b-address-before-after.md)). The columns and the foreign keys are for Rust
-  with SQL only. ikarita never connects to a database. Map data format 10, snapshot 19. No
+  with SQL only. A map of a commit does not copy pictures, fonts and other media (I16, D971,
+  [13a](/spec/13a-compared-point.md)). ikarita never connects to a database. Map data format 10, snapshot 19. No
   new crate. The owner asked for the columns and has not confirmed the decisions of the
   lead.
 - **`0.1.0-alpha.36`** (prepared, not published): the addresses to check for Rails
@@ -83,7 +80,7 @@ and the newest entries of the [log](/log.md).
   ([10b](/spec/10b-commands-map-check.md), D970). Only the local server gives the
   differences and the places. Map data format 10, snapshot 18. No new crate. The owner
   accepted the form (D960); the owner has not confirmed the decisions of the lead.
-- **`0.1.0-alpha.34`** (prepared, not published): the path of a request and the
+- **`0.1.0-alpha.34`** (run 51876373905): the path of a request and the
   addresses to check for Next.js ([33g](/spec/33g-request-map-nextjs.md), D910 to D924);
   the new home page with two bike workshops ([14e](/spec/14e-shared-page.md), D925 to
   D929); the way to a change through an open folder (D942). The style and the script
