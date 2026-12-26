@@ -89,10 +89,21 @@ pub struct TableColumn {
 }
 
 impl TableColumns {
-    /// The query that a person copies. None when no column is known.
+    /// The query that a person copies: one `SELECT`, with each name as the
+    /// migration writes it. A name with no quotes there needs none here, and
+    /// quotes would make another name of `userId` in PostgreSQL. None when no
+    /// column is known, or when a name has a sign that can end the query.
     #[must_use]
     pub fn query(&self) -> Option<String> {
-        let names: Vec<&str> = self.list.iter().map(|own| own.written.as_str()).collect();
+        let is_plain = |name: &str| {
+            let is_plain = |c: char| c.is_alphanumeric() || " _$.-\"`[]".contains(c);
+            name.chars().all(is_plain) && !name.contains("--")
+        };
+        let written = self.list.iter().map(|own| own.written.as_str());
+        if !written.clone().chain([self.table.as_str()]).all(is_plain) {
+            return None;
+        }
+        let names: Vec<String> = written.map(quoted_for_sqlite).collect();
         let (names, table) = (names.join(", "), &self.table);
         (!names.is_empty()).then(|| format!("SELECT {names}\nFROM {table}\nLIMIT 20;"))
     }
@@ -106,4 +117,15 @@ pub struct TableWords {
     /// True for `COMMENT ON TABLE`, false for a comment directly above the
     /// statement.
     pub in_database: bool,
+}
+
+/// SQLite lets a table have these names with no quotes, and gives them
+/// another meaning in a query: the date of today, not the column.
+fn quoted_for_sqlite(name: &str) -> String {
+    let own = ["cast", "current_date", "current_time", "current_timestamp"];
+    if own.iter().any(|own| name.eq_ignore_ascii_case(own)) {
+        format!("\"{name}\"")
+    } else {
+        name.to_owned()
+    }
 }

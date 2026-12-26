@@ -164,4 +164,22 @@ fn the_query_has_the_names_as_the_code_writes_them() {
         Some("SELECT id, \"order\", `Key`\nFROM shop.books\nLIMIT 20;")
     );
     assert_eq!(columns(&["CREATE TABLE books AS SELECT 1"]).query(), None);
+    // PostgreSQL writes `userId` with no quotes as `userid`.
+    let query = |text: &str| columns(&[text]).query();
+    assert_eq!(
+        query("CREATE TABLE books (userId INT, \"userName\" TEXT, current_date TEXT)").as_deref(),
+        Some("SELECT userId, \"userName\", \"current_date\"\nFROM books\nLIMIT 20;")
+    );
+}
+
+#[test]
+fn a_hostile_name_never_makes_more_than_one_select() {
+    for text in [
+        "CREATE TABLE books (id INT, `a; DROP TABLE loans; --` INT)",
+        "CREATE TABLE books (id INT, \"a\nb\" INT)",
+        "CREATE TABLE shop /*! ; DROP TABLE loans; */ . books (id INT)",
+        "CREATE TABLE books (id INT, [a -- b] INT)",
+    ] {
+        assert_eq!(columns(&[text]).query(), None, "{text}");
+    }
 }

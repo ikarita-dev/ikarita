@@ -53,6 +53,7 @@ What each app has now:
 | Where and why the code changed | yes | yes, without the way of a request | yes | yes | yes | yes, without the way of a request |
 | Different now | yes | not yet | not yet | yes | not yet | no |
 | Where a table is made | yes, from the migrations and SQL files | not yet | not yet | yes, from SQL files and SQL text (not from Diesel or SeaORM) | not yet | no |
+| The columns of a table, and a query to copy | not yet | not yet | not yet | yes, from SQL files and SQL text | not yet | no |
 
 **Not there yet for Next.js:** the way of one address and what is different for it, the tables of another library or
 of SQL text, and the addresses of `rewrites`, `redirects` or a custom server.

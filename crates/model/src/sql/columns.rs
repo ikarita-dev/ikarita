@@ -257,7 +257,7 @@ impl<'t> Statement<'t> {
                 let column = column.column()?;
                 match place(own, &column.name) {
                     None => own.list.push(column),
-                    Some(at) if start > 0 || own.list[at].kind == column.kind => {}
+                    Some(at) if start > 0 || own.list[at] == column => {}
                     Some(_) => return None,
                 }
             }
