@@ -81,7 +81,13 @@ TypeScript, JavaScript, Ruby, PHP and Python need nothing more.
 
 ## Your map
 
-In your repository:
+Ask your agent:
+
+```text
+Open the ikarita map of this repository.
+```
+
+Or in your terminal, in your repository:
 
 ```sh
 ikarita open
@@ -92,12 +98,21 @@ and click a box to see what it does, what it uses and what uses it.
 
 ## Understand one change
 
-In the open map, click **Change**, then click a change. Its card says why the code
-changed, which addresses to check, and which files changed. To see the last 20 commits:
+Ask your agent:
+
+```text
+What did the last 20 commits change, and which URLs must I check? Show me the map.
+```
+
+Or in your terminal:
 
 ```sh
 ikarita open view=change --since HEAD~20
 ```
+
+In an open map, click **Change**, then click a change. Its card says why the code
+changed, which addresses to check, and which files changed. The list of the commits is
+only in the map that you open in the terminal.
 
 ## Keep the map in your repository
 

@@ -90,8 +90,12 @@
 <p class="g-lede">What did your team or your agent change, and why?</p>
 <section aria-labelledby="since">
 <h2 id="since"><a href="#since">See the changes</a></h2>
+<p>Ask your agent:</p>
+<div class="command ask"><code>What did the last 20 commits change, and which URLs must I check? Show me the map.</code><button type="button" class="copy" data-copy="What did the last 20 commits change, and which URLs must I check? Show me the map." hidden>Copy</button></div>
+<p>Or in your terminal:</p>
 <div class="command"><code>ikarita open view=change <span class="nw">--since HEAD~20</span></code><button type="button" class="copy" data-copy="ikarita open view=change --since HEAD~20" hidden>Copy</button></div>
 <figure class="shot pan g-shot g-pic" data-pan-start="1"><a href="/site/img/app-changes-full.webp" title="Open the complete window"><img src="/site/img/app-changes.webp" width="760" height="690" loading="lazy" alt="The last 20 commits of laravel.io. The changed boxes are orange. The list at the right has each commit with its reason and its place, the newest first."></a></figure>
+<p>The list of the commits is only in the map that you open in the terminal.</p>
 <p>The colours say what happened to each part since that commit:</p>
 <ul class="g-list">
 <li><span class="g-key g-key-new"></span><strong>new</strong>: it was not there.</li>
@@ -112,7 +116,9 @@
 </section>
 <section aria-labelledby="review">
 <h2 id="review"><a href="#review">Before you review a pull request</a></h2>
-<p>Go to its branch, and compare it with the branch that will get it:</p>
+<p>Go to its branch. Ask your agent:</p>
+<div class="command ask"><code>Compare this branch with origin/main. What changed, and which URLs must I check? Show me the map.</code><button type="button" class="copy" data-copy="Compare this branch with origin/main. What changed, and which URLs must I check? Show me the map." hidden>Copy</button></div>
+<p>Or in your terminal:</p>
 <div class="command"><code>ikarita open view=change <span class="nw">--since origin/main</span></code><button type="button" class="copy" data-copy="ikarita open view=change --since origin/main" hidden>Copy</button></div>
 <p>When that branch has newer commits, merge them into yours first. If you do not, they also show as changes.</p>
 <p>Look at the marks first. Then read the diff of the parts that matter. The pages in <code>docs/ikarita/</code> change with the code, so the diff also shows each new relation.</p>

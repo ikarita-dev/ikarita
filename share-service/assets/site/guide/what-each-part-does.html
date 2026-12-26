@@ -105,13 +105,11 @@
 <h2 id="describe"><a href="#describe">When it says “No description yet”</a></h2>
 <p>ikarita never writes a description itself: it uses no LLM. So most boxes of a new map have none. You can add one in three ways:</p>
 <ol class="g-list">
+<li>Let your agent do it. It describes each part that it changes, after you <a href="/guide/install-and-set-up#map">add the map to your repository</a>.</li>
 <li>Click <strong>Add a description</strong> on the card, write one sentence, and click <code>Save</code>.</li>
 <li>Write it in the terminal, with the path of the file or the folder:</li>
 </ol>
 <div class="command"><code>ikarita describe app/Http/Controllers/ReplyController.php 'Saves and deletes the replies of the forum.'</code><button type="button" class="copy" data-copy="ikarita describe app/Http/Controllers/ReplyController.php &#x27;Saves and deletes the replies of the forum.&#x27;" hidden>Copy</button></div>
-<ol class="g-list" start="3">
-<li>Let your agent do it. It describes each part that it changes, after you <a href="/guide/install-and-set-up#map">add the map to your repository</a>.</li>
-</ol>
 <p>The text goes into <code>docs/ikarita/descriptions/</code>. No code file changes. When the code changes after the text, the card says so. A comment at the top of a file is a description too.</p>
 <p><a href="/guide/agents-and-json#describe">All details of the descriptions</a></p>
 </section>
