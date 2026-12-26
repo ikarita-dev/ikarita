@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:40:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:49:53+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -47,9 +47,10 @@ and the newest entries of the [log](/log.md).
   Keep these branches.
 - **CI:** the speed tests have their own test binary and run alone
   (D495); they compare work on one machine and have no limit in seconds but
-  a guard against a hang (D800, D801). The browser setup has a
-  flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
-  is on `fix/browser-service-ports`.
+  a guard against a hang (D800, D801). The flaky start of
+  `wrangler dev` in the browser setup (see the log of 2026-12-21) is repaired on
+  `fix/service-ports-of-the-tests` (I28), in a shorter form than on
+  `fix/browser-service-ports`.
 
 ## 2. The last releases
 

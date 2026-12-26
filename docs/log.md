@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The setup of the browser tests cannot lose its port to another program between two steps: `wrangler dev` takes each port itself (I28, fault F2 of the audit, [16b](/spec/16b-tests-release.md)), on `fix/service-ports-of-the-tests`.
 - The release `0.1.0-alpha.37` is published (run 51903586168, the tag on 20b38bcf): the card of a table says what the table is for, its columns and the tables that point to it, with a query to copy. The CI job `view` failed one time, because the lead pushed the merge before the tag of `0.1.0-alpha.36` existed; it passed after the tag.
 - The release `0.1.0-alpha.36` is published (run 51898786515, the tag on 620288ab): the map of a Rails app says which addresses to check.
 - `0.1.0-alpha.38` is prepared on `release/0.1.0-alpha.38`; nothing is published. It has three parts: the page of `ikarita open` in a terminal shows before the ages of the descriptions are ready (I18, 13b), the folder of the helpers of a Next.js app is open when it hides a way (I19, I20, 33f, 33g), and a file that ikarita cannot read removes no description (I25, 29a). The map data keeps format 10 and the snapshot version 19.
