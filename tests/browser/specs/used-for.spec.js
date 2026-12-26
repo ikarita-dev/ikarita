@@ -83,7 +83,7 @@ test('the card lists the first 30 items, and the rest behind and N more', async 
   const total = await entries.locator('.entry').count();
   expect(total).toBeGreaterThanOrEqual(NEXT_PAGES);
   await expect(entries.locator('.count-chip')).toHaveText(String(total));
-  await expect(entries.locator(':scope > .entry-list > .entry')).toHaveCount(30);
+  await expect(entries.locator('.entry:not(details .entry)')).toHaveCount(30);
   const more = entries.locator('details summary');
   await expect(more).toHaveText(`and ${total - 30} more`);
   await expect(entries.locator('details .entry').first()).toBeHidden();

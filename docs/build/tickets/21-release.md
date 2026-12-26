@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:40:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:20:00+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,15 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.39` is in preparation on `release/0.1.0-alpha.39`, on
+2026-12-26; nothing is published. A person can follow one address in a Next.js app (I21,
+D990 to D999), in `35c`. The release adds no crate. The map data keeps format 10 and the
+snapshot has version 20.
+
+- **Not done yet:** the size of a page in a file with the button `Share` is above the limit of
+  220 000 bytes; the complete browser tests; and the update of each example from
+  `0.1.0-alpha.38`.
 
 The release `0.1.0-alpha.38` is prepared on `release/0.1.0-alpha.38`, on
 2026-12-26; nothing is published. It has three parts. The first one: the page of `ikarita open` in a

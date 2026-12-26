@@ -154,12 +154,14 @@ function paintFlow(svg, { boxes: all, request, flow }, says, world) {
 // Each use of a step with its file, and false when the step says `Perhaps`.
 const waySays = ({ items }) => items.filter(({ kind }) => kind !== 'start').flatMap(({ kind, uses, to, names }) => uses.map(({ path, name, sure }) => ({ kind, path: to || path, name, sure: (kind === 'asks' ? names[0].sure : sure) !== false })));
 
+const ASKS = ['reads', 'writes', 'open'];
+
 // True when one step that uses a line is sure, false when each one says
 // `Perhaps`, null when no step names it.
 function isSureLine(from, to, says, world) {
   const [start, end] = [from, to].map((name) => world.parts.get(name));
   const isStore = end.role === 'data';
-  let own = says.filter(({ kind, path, name }) => (end.role === 'outside' ? kind === 'calls' && name === to : isStore ? ['reads', 'writes', 'open'].includes(kind) : holdsPath(end, world)(path)));
+  let own = says.filter(({ kind, path, name }) => (end.role === 'outside' ? kind === 'calls' && name === to : isStore ? ASKS.includes(kind) : holdsPath(end, world)(path)));
   const near = own.filter(({ path }) => start && holdsPath(start, world)(path));
   if ((isStore || end.role === 'outside') && near.length > 0) own = near;
   return own.length > 0 ? own.some(({ sure }) => sure) : null;
@@ -175,6 +177,7 @@ function paintWay(svg, way, title, places, world) {
   const says = waySays(way);
   paintFlow(svg, places, says, world);
   for (const box of svg.querySelectorAll('.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
+  const frames = new Set([...svg.querySelectorAll('.open-folder')].map((box) => box.dataset.part));
   const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
   // A box that has only the routes sends the address to its code, or with no
   // code to its page.
@@ -185,6 +188,8 @@ function paintWay(svg, way, title, places, world) {
     // A quiet line shows which box calls a service.
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
     if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), world)(target.uses[0].path)))) continue;
+    // An open folder asks only with a query of its own files.
+    if (frames.has(from) && world.parts.get(to).role === 'data' && !says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path))) continue;
     node.classList.add('on-way');
     const isSure = node.matches('.line') ? isSureLine(from, to, says, world) : null;
     if (isSure !== null) {

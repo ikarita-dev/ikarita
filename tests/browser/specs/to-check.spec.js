@@ -182,7 +182,8 @@ test('Next.js: a piece, a layout and the code before the routes name their addre
   await section(page).locator('.route').click();
   await expect(section(page).locator('.route')).toHaveCount(12);
   await section(page).locator('.route', { hasText: '/login' }).click();
-  await expect(page.locator('.card h2')).toHaveText('page.tsx');
+  // A click follows the address (35c).
+  await expect(page.locator('.card h2')).toHaveText('/login');
 });
 
 test('Next.js: a long list says a folder one time, and a row keeps its address under a mark', async ({ page }) => {

@@ -48,6 +48,23 @@ test('two actions of one page keep their own tables, and the library is only per
   await expect(page.locator(LIT, { hasText: 'SMTP' })).toHaveCount(1);
 });
 
+test('an open folder that calls a service has no line to the database when none of its files on the way asks it', async ({ page }) => {
+  await at(page, 'cycles', '/invoices/[id]');
+  const lit = (from) => page.locator(`#map .line.on-way[data-from="${from}"][data-to="database:postgresql"]`);
+  await expect(lit('js-folder:db')).toHaveCount(1);
+  await expect(page.locator('#map .line[data-from="js-folder:lib"][data-to="database:postgresql"]')).toHaveCount(1);
+  await expect(lit('js-folder:lib')).toHaveCount(0);
+  // The session file of lib/ asks the database.
+  await at(page, 'cycles', '/login');
+  await expect(lit('js-folder:lib')).toHaveCount(1);
+});
+
+test('the list of the addresses never says that a page is no page', async ({ page }) => {
+  await open(page, pages().cycles, 'sel=js-folder:app');
+  await expect(page.locator('.card .route').first()).toBeVisible();
+  await expect(page.locator('.card .route-hint, .card .route-page')).toHaveCount(0);
+});
+
 test('a page that only asks who is there never sends an e-mail', async ({ page }) => {
   await at(page, 'join', '/me');
   expect(await steps(page)).toEqual(['page.tsx shows the page.', 'The map finds no table. Perhaps it uses some.']);

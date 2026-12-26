@@ -70,6 +70,9 @@ The same first picture, with each box in the same place (D853).
   `+n more` of the nearest frame: `books/show.blade.php`, or its last name
   when there is no room.
 
+An open folder has its line to the database only when one of its own files asks the database on
+this way. A folder that is on the way because it calls a service has no such line.
+
 # The size
 
 The card is 380 px wide, and it must hide no part of the way (D854):
