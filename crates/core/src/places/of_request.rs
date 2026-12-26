@@ -26,6 +26,8 @@ pub struct RequestPlace {
     pub path: String,
     pub arrow: Arrow,
     pub word: WordPlace,
+    /// The lines to the other boxes whose files declare URLs (D1074).
+    pub others: Vec<RequestPlace>,
 }
 
 /// The word of a line, with the start of its base line.

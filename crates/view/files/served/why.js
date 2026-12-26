@@ -156,19 +156,19 @@ function makeWhy(page) {
     const { reach } = only(commit);
     hiddenLines = [];
     const all = answersOf(reach);
-    const [request, ...shared] = svg.querySelectorAll('.request');
-    if (!request || all.numbers.length === 0) return;
+    const shared = [...svg.querySelectorAll('.request.shared')];
+    const folders = [...svg.querySelectorAll('.open-folder')].map((box) => ({ box, part: world.parts.get(box.dataset.part) })).filter(({ part }) => part).map((place) => ({ ...place, holds: holdsPath(place.part, world) }));
+    const [first, ...others] = all.numbers.length === 0 ? [] : arrivalsOf(svg, boxes, folders, all.paths);
+    if (!first) return;
+    const { line: request, place: routes } = first;
     const few = all.numbers.length <= FEW_ADDRESSES;
     const reached = reach.files.map(([path]) => path).filter((path) => reach.changed.has(path));
-    const at = new Map(boxes.map((place) => [place, placeOf(place.box)]));
+    const at = new Map([...boxes, routes].map((place) => [place, placeOf(place.box)]));
     const starts = (place, tip) => startsAt(at.get(place), tip);
     const ends = (place, end) => endsAt(at.get(place), end);
-    const tip = tipOf(request.querySelector('.head'));
-    const routes = boxes.find((place) => starts(place, tip));
-    if (!routes) return;
-    request.classList.add('why-way');
+    for (const { line } of [first, ...others]) line.classList.add('why-way');
     const marked = boxes.filter(({ holds }) => reached.some(holds));
-    const way = new Set([routes, ...marked, ...(few ? all.boxes : [])]);
+    const way = new Set([routes, ...others.map(({ place }) => place), ...marked, ...(few ? all.boxes : [])]);
     // The pairs of boxes with a bright line, from the last column back.
     const lines = shared.map(sharedLine).filter(Boolean).reverse();
     const next = new Set(way);

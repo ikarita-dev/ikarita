@@ -186,12 +186,24 @@ pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
             routes.push((name.clone(), vec![*a, *b]));
         }
     }
-    if let Some(request) = &placed.request {
-        routes.push(("the line of the request".to_owned(), corners(&request.path)));
+    let first = placed.request.iter();
+    let requests: Vec<_> = first
+        .flat_map(|request| std::iter::once(request).chain(&request.others))
+        .collect();
+    for request in &requests {
+        let points = corners(&request.path);
+        for pair in points.windows(2) {
+            if let Some((other, _)) = solid.iter().find(|(_, r)| crosses(pair[0], pair[1], *r)) {
+                problems.push(format!(
+                    "a line of the request goes through the box {other}"
+                ));
+            }
+        }
+        routes.push(("a line of the request".to_owned(), points));
     }
     let mut words: Vec<(&str, Rect)> = Vec::new();
     let places = lines().filter_map(|line| line.word.as_ref());
-    let places = places.chain(placed.request.as_ref().map(|request| &request.word));
+    let places = places.chain(requests.iter().map(|request| &request.word));
     let flow = placed.flow.iter();
     let own = flow.flat_map(|flow| {
         flow.shared

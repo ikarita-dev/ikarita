@@ -239,6 +239,7 @@ impl<'a> Files<'a> {
             removed: false,
             calls: self.services.contains_key(&at),
             answers: false,
+            declares: false,
             whole: false,
             leaf: None,
             opened: None,

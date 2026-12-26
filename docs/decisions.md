@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:02:52+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -879,6 +879,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1071 | 2026-12-27 | **Each place shows the number of its own URLs** (33b, 33c). The way in no longer has the number of the whole App. A closed box of a folder with other route files says theirs (`plugins/`, `344 URLs`), and the card of the way in still lists all. In Go and Rust the box of the routes counts what it joins, and the line at the bottom counts all. The owner has not confirmed it yet. |
 | D1072 | 2026-12-27 | **The number says when more routes are not read** (33c, 33d): `5 URLs · more are not read`, in the box and at the bottom, when the App uses a router library that the reader does not read. The comment in a pull request says the same for such an app: `ikarita does not know which URLs use it`. An app of the same workspace with no such library does not say it. The owner has not confirmed it yet. |
 | D1073 | 2026-12-27 | **The map says that it does not follow an address through a function of the app** (22a). It has one more general entry: `services at an address that the code gives to a function of its own, which sends the request`. In miniflux, Notion, Raindrop and Readwise have no box for this reason, and the map did not say it. The map does not follow the function: this would be a new feature. The owner has not confirmed it yet. |
+| D1074 | 2026-12-27 | **A request comes to the plugins too** (33a, 33b). A large box or an open folder beside the way in, whose files declare URLs, has a line `request` of its own. It must hold neither the way in nor the code that answers. In cakephp-sandbox `plugins/` has 344 of the 376 URLs, and no line said how a request comes there. With one address or one commit, only the line to its place is bright. A quiet box has no line, as before. It keeps its reason beside its number: `part of the Laravel app · 1 URL`. The owner has not confirmed it yet. |
 
 # Notes
 

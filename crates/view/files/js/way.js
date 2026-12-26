@@ -208,9 +208,17 @@ function paintWay(svg, way, title, places, world) {
     node.textContent = use;
     if (x + width <= line.getBBox().x + 2) node.setAttribute('x', x + width - node.getBBox().width);
   }
-  // The request goes to a box that is not on the way: the proxy (33g).
-  const first = places.request && [...svg.querySelectorAll('.box:not(.path-box, .on-way)')].some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === places.request.arrow.x && places.request.arrow.y >= y && places.request.arrow.y <= y + height));
-  if (first) svg.querySelector('.request:not(.shared)').classList.add('off-way');
+  // The request goes to a box that is not on the way: the proxy (33g), or the
+  // routes of a plugin when the address is in the main file. A plugin whose
+  // tables only are on the way does not get the request.
+  const requests = svg.querySelectorAll('.request:not(.shared)');
+  const sentBy = way.items.filter(({ kind }) => kind === 'routes').flatMap(({ uses }) => uses.map(({ path }) => path));
+  requestLines(places).forEach(({ arrow }, index) => {
+    const ends = places.boxes.filter(({ look, x, y, height }) => (index > 0 || look !== 'frame') && x === arrow.x && arrow.y >= y && arrow.y <= y + height).map(({ part }) => part);
+    const isOff = index > 0 ? !ends.some((name) => sentBy.some(holdsPath(world.parts.get(name), world)))
+      : [...svg.querySelectorAll('.box:not(.path-box, .on-way)')].some((box) => ends.includes(box.dataset.part));
+    requests[index].classList.toggle('off-way', isOff);
+  });
   const all = (own) => [...svg.querySelectorAll(own)];
   return { boxes: all('.box.on-way:not(.open-folder), .more-row.on-way'), lines: all('.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }

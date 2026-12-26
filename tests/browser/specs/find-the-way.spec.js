@@ -180,3 +180,18 @@ for (const [name, app, answers, from] of [
     expect(await watched.all()).toEqual([]);
   });
 }
+
+test('the routes of a plugin: the request has a line to its folder, and only the line of the address stays', async ({ page }) => {
+  const lines = page.locator('#map .request');
+  const shown = (list) => list.evaluateAll((all) => all.map((line) => getComputedStyle(line).display !== 'none'));
+  await open(page, pages().packets);
+  await expect(lines).toHaveCount(2);
+  await expect(lines.locator('.line-word')).toHaveText(['request', 'request']);
+  for (const [address, own] of [['/seeds/packets', [false, true]], ['/garden-beds/edit', [true, false]]]) {
+    await open(page, pages().packets);
+    await box(page, 'route-file:config/routes.php').locator('.inside').click();
+    await card(page).locator('.route', { hasText: address }).first().click();
+    await expect(page.locator('#map.follows')).toHaveCount(1);
+    expect(await shown(lines), address).toEqual(own);
+  }
+});

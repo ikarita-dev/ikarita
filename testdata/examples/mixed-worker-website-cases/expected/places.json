@@ -235,13 +235,13 @@
     },
     {
       "open": "crate:css-worker",
-      "width": 608,
+      "width": 611,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 46.2,
         "y": 134,
-        "width": 531.4,
+        "width": 534.4,
         "height": 192,
         "heightNow": 192
       },
@@ -286,7 +286,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 159,
+        "width": 162,
         "boxes": [
           [
             "css/src",
@@ -724,13 +724,13 @@
     },
     {
       "open": "js-app:two",
-      "width": 608,
+      "width": 611,
       "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 547.4,
+        "width": 550.4,
         "height": 192,
         "heightNow": 192
       },
@@ -775,7 +775,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 139,
+        "width": 142,
         "boxes": [
           [
             "two/admin",

@@ -29,6 +29,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-core::request::arrivals`](arrivals.md) · approximate · `use` line · [`crates/core/src/request/arrivals.rs:9`](../../../../../crates/core/src/request/arrivals.rs#L9)
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:10`](../../../../../crates/core/src/request/drawing.rs#L10)
 
 Indirect: 16 more parts, through the parts above.
@@ -37,9 +38,11 @@ Indirect: 16 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_core__request__arrivals["module arrivals"]
   crate__ikarita_core__request__drawing["module drawing"]
   crate__ikarita_core__request__router["module router"]:::this
   crate__ikarita_core__request__shapes["module shapes"]
+  crate__ikarita_core__request__arrivals -.-> crate__ikarita_core__request__router
   crate__ikarita_core__request__drawing -.-> crate__ikarita_core__request__router
   crate__ikarita_core__request__router -.-> crate__ikarita_core__request__shapes
   classDef this stroke-width:3px

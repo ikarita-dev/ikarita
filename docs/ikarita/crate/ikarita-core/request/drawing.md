@@ -36,6 +36,7 @@ Indirect: 18 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-core::request::arrivals`](arrivals.md) · approximate · `use` line · [`crates/core/src/request/arrivals.rs:8`](../../../../../crates/core/src/request/arrivals.rs#L8)
 - [module `ikarita-core::request::places`](places.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:4`](../../../../../crates/core/src/request/places.rs#L4)
 - [module `ikarita-core::request::work`](work.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/routes.rs:5`](../../../../../crates/core/src/request/work/routes.rs#L5)
 

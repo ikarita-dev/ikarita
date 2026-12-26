@@ -40,7 +40,7 @@ None.
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/level.rs:9`](../../../../../crates/core/src/request/level.rs#L9)
 - [module `ikarita-core::request::work`](work.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/work.rs:8`](../../../../../crates/core/src/request/work.rs#L8)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 

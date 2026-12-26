@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 751,
+      "width": 754,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 691,
+        "width": 694,
         "height": 492,
         "heightNow": 492
       },
@@ -101,7 +101,7 @@
         }
       ],
       "quiet": {
-        "width": 145,
+        "width": 148,
         "boxes": [
           [
             "assets",
@@ -459,13 +459,13 @@
     },
     {
       "open": "js-app:.",
-      "width": 694,
+      "width": 697,
       "height": 352,
       "rowCount": 3,
       "frame": {
         "x": 52.5,
         "y": 134,
-        "width": 611,
+        "width": 614,
         "height": 216,
         "heightNow": 216
       },
@@ -523,7 +523,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 145,
+        "width": 148,
         "boxes": [
           [
             "src",

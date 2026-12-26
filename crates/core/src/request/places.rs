@@ -115,6 +115,15 @@ impl Drawing<'_> {
             format!("M{x} {}V{}", last.y.value() + last.height.value(), frame.y)
         });
         let rows = &self.layout.rows;
+        let mut requests = routed.requests.iter().map(|(route, rect)| {
+            let (path, arrow) = path_of(route);
+            RequestPlace {
+                path,
+                arrow,
+                word: word_place("request", rect),
+                others: Vec::new(),
+            }
+        });
         LevelPlaces {
             open: self.picture.open.clone(),
             width: u64::try_from(width).unwrap_or(0),
@@ -146,13 +155,9 @@ impl Drawing<'_> {
                     width: decimal(row.rect.width),
                 })
                 .collect(),
-            request: routed.request.as_ref().map(|(route, rect)| {
-                let (path, arrow) = path_of(route);
-                RequestPlace {
-                    path,
-                    arrow,
-                    word: word_place("request", rect),
-                }
+            request: requests.next().map(|first| RequestPlace {
+                others: requests.collect(),
+                ..first
             }),
             flow: None,
             now: None,

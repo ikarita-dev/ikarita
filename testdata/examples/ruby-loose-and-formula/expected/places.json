@@ -47,13 +47,13 @@
     },
     {
       "open": "go-module:.",
-      "width": 690,
+      "width": 694,
       "height": 378,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 629.4,
+        "width": 633.4,
         "height": 214,
         "heightNow": 214
       },
@@ -98,7 +98,7 @@
       ],
       "lines": [],
       "quiet": {
-        "width": 185,
+        "width": 189,
         "boxes": [
           [
             "Formula",

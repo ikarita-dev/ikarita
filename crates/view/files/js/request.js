@@ -95,6 +95,10 @@ function wordNode(word) {
   return svgElement('text', { class: 'line-word', x: word.x, y: word.y }, word.text);
 }
 
+// The lines of the request: into the way in, then into each other box whose
+// files declare URLs too.
+const requestLines = ({ request }) => (request ? [request, ...(request.others || [])] : []);
+
 // The line of the request into the way in, or one line that several boxes
 // share (33c, D833).
 function requestNode({ path, arrow, arrows = [arrow], word }) {

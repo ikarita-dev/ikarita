@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:02:52+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -166,6 +166,21 @@ package, an engine, or the settings of the framework.
   that its own files declare. A closed box of a folder with other route files
   says their number: `plugins/`, `344 URLs`. A URL that two places declare
   counts at both. A URL with no known file counts at the way in.
+- **Each large place has its line `request`** (D1074). The App loads a
+  plugin, and the plugin adds its own routes: such a request does not pass
+  the file of the main routes. The line needs only a fact that the map has,
+  the files that declare the URLs. The map has no line from `routes.php` to
+  `plugins/`, because no reader reads where the App loads a plugin. The line
+  goes to the outermost large box or open folder that holds neither the way
+  in nor the code that answers. When a person follows one address, or selects
+  one commit, only the line to its place is bright.
+- **A quiet box has no line.** It says the number beside its reason: `part of
+  the Laravel app · 1 URL`. The number replaces another number, such as `214
+  parts inside`.
+- **A page of a JavaScript library is no URL of the App.** Before D1071,
+  cakephp-sandbox had 377 URLs: the file `jquery.maxlength/index.html` in
+  the static folder of a plugin counted too. Now 32 and 344 are the 376 URLs
+  of the card.
 - The card of the way in still lists all routes of the App. When some are in
   other files, it says so: `routes.php has 32 of them. 344 are in other files.`
 

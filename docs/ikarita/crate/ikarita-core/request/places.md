@@ -34,7 +34,7 @@ Indirect: 22 more parts, through the parts above.
 
 - [module `ikarita-core::places`](../places.md) · approximate · path in the code · [`crates/core/src/places.rs:263`](../../../../../crates/core/src/places.rs#L263)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 

@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 599,
+      "width": 602,
       "height": 628,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 539,
+        "width": 542,
         "height": 492,
         "heightNow": 492
       },
@@ -101,7 +101,7 @@
         }
       ],
       "quiet": {
-        "width": 145,
+        "width": 148,
         "boxes": [
           [
             "migrations",
@@ -1160,7 +1160,7 @@
             "crates/ledger",
             1140,
             96,
-            "for admin.rs, loans/"
+            "for admin.rs"
           ],
           [
             "migrations",

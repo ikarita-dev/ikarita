@@ -107,12 +107,15 @@ impl<'a> RowData<'a> {
     }
 }
 
-/// `{ path, arrow, word }`.
+/// `{ path, arrow, word, others? }`: `others` has the lines to the other
+/// boxes whose files declare URLs.
 #[derive(Serialize)]
 struct ArrowLine<'a> {
     path: &'a str,
     arrow: ArrowData,
     word: WordData<'a>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    others: Vec<ArrowLine<'a>>,
 }
 
 impl<'a> ArrowLine<'a> {
@@ -121,6 +124,7 @@ impl<'a> ArrowLine<'a> {
             path: &request.path,
             arrow: ArrowData::of(&request.arrow),
             word: WordData::of(&request.word),
+            others: request.others.iter().map(ArrowLine::of).collect(),
         }
     }
 }

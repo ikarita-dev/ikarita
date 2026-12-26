@@ -9,7 +9,7 @@ use super::numbers::count;
 use super::{Item, Look};
 use crate::flow::FlowPicture;
 use crate::levels::{Band, FOLDER_PREFIX, Holder, LevelPicture, home_open};
-use crate::places::PART_OF;
+use crate::places::{BESIDE, PART_OF};
 use crate::tree::{PartTree, TopFolder, TreeFacts};
 
 impl LevelPicture {
@@ -65,6 +65,7 @@ impl LevelPicture {
         if let Some(request) = &mut self.request {
             for item in &mut request.items {
                 add_urls_in(facts, item);
+                find_arrivals(facts, item);
             }
         }
         // The picture of a module says itself which folders it shows (33e).
@@ -92,14 +93,7 @@ impl LevelPicture {
             .collect();
         if let Some(flow) = &self.flow {
             flow.name_tops(folder, &mut self.quiet);
-        } else if self.request.is_some() {
-            for folder in &mut self.quiet {
-                if let Some(urls) = urls_in(facts, &folder.path) {
-                    folder.text = urls;
-                    folder.is_counted = true;
-                }
-            }
-        } else {
+        } else if self.request.is_none() {
             self.holder = self.holder_of(&drawn, &top.folders);
             let holder = self.holder.as_ref().map(|holder| &holder.folder);
             self.quiet.retain(|folder| Some(folder) != holder);
@@ -110,6 +104,13 @@ impl LevelPicture {
             for folder in self.quiet.iter_mut().filter(|own| own.text == long) {
                 folder.text = format!("{PART_OF}{}", app.word);
                 folder.is_counted = true;
+            }
+        }
+        if self.request.is_some() {
+            for folder in &mut self.quiet {
+                if let Some(urls) = urls_in(facts, &folder.path) {
+                    add_urls_to(folder, &urls);
+                }
             }
         }
         if (self.request.is_some() || self.flow.is_some())
@@ -172,6 +173,17 @@ pub(super) fn urls_in(facts: &TreeFacts, folder: &str) -> Option<String> {
     (!urls.is_empty()).then(|| count(urls.len(), "URL", "URLs"))
 }
 
+/// Adds the number to the reason of a quiet folder: `part of the Laravel app
+/// · 1 URL`. It replaces another number, such as `214 parts inside`.
+pub(super) fn add_urls_to(folder: &mut TopFolder, urls: &str) {
+    let has_reason = !folder.is_counted || folder.text.starts_with(PART_OF);
+    folder.text = match has_reason && !folder.text.is_empty() {
+        true => format!("{}{BESIDE}{urls}", folder.text),
+        false => urls.to_owned(),
+    };
+    folder.is_counted = true;
+}
+
 /// Gives the number to each closed box with a folder that declares URLs. The
 /// way in and the code that answers have numbers of their own.
 fn add_urls_in(facts: &TreeFacts, item: &mut Item) {
@@ -194,6 +206,24 @@ fn add_urls_in(facts: &TreeFacts, item: &mut Item) {
         Some(text) => format!("{urls} · {}", text.split(": ").next().unwrap_or(text)),
         None => urls,
     });
+}
+
+/// Finds the outermost large boxes and open folders whose files declare URLs,
+/// and that hold neither the way in nor the code that answers: a request
+/// comes to them too (33a, D1074).
+fn find_arrivals(facts: &TreeFacts, item: &mut Item) {
+    if item.whole || !item.is_big() {
+        return;
+    }
+    let is_said = [Station::WayIn, Station::Answer];
+    if is_said.iter().any(|own| item.stations.contains(own)) {
+        for item in &mut item.items {
+            find_arrivals(facts, item);
+        }
+        return;
+    }
+    let folder = facts.folders.get(&item.part);
+    item.declares = folder.is_some_and(|folder| urls_in(facts, folder).is_some());
 }
 
 fn is_below(folder: &TopFolder, path: &str) -> bool {

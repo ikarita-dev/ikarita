@@ -272,6 +272,7 @@ fn drawing(picture: &LevelPicture, flow: &FlowPicture, all: bool) -> LevelPlaces
                 path,
                 arrow,
                 word: word_place("request", 12, y - 9),
+                others: Vec::new(),
             }
         }),
         flow: Some(FlowPlaces {

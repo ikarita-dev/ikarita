@@ -4,6 +4,7 @@
 //! picture of 08a.
 
 mod alone;
+mod arrivals;
 mod changed;
 mod data;
 mod deeper;
@@ -104,6 +105,9 @@ pub struct Item {
     pub calls: bool,
     /// True when an answer to a request shows a page in it (33f).
     pub answers: bool,
+    /// True when files in it declare URLs, as the plugins of an App do: a
+    /// request comes to it too (33a, D1074).
+    pub declares: bool,
     /// True for a folder that is its own routes: its frame shows its tree.
     pub whole: bool,
     /// The words of a row of such a frame.

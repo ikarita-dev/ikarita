@@ -8,6 +8,8 @@ const os = require('node:os');
 const path = require('node:path');
 const { test, expect } = require('../support/test');
 const { NAME, AUTHOR, ScratchRepo } = require('../support/repo');
+const { PACKETS } = require('../support/request');
+const { write } = require('../support/write');
 const { serve, stop, watch } = require('../support/serve');
 
 test.use({ offline: false, viewport: { width: 1440, height: 900 } });
@@ -217,4 +219,28 @@ test('no message leaves the computer: not in the page, not in a file, not in a s
     await expect(rows(page)).toHaveCount(0);
     expect(await hash(page)).toBe('#view=change');
   });
+});
+
+test('a commit in a plugin: the bright line of the request goes to the plugins', async ({ page }) => {
+  const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'why-')));
+  const repo = ScratchRepo.ofExample(scratch, 'seeds', 'php-cakephp-routes', 'seeds');
+  write(repo.root, PACKETS);
+  repo.commitAll();
+  for (const file of ['plugins/Seeds/src/Controller/PacketsController.php', 'src/Controller/GardenBedsController.php']) {
+    fs.appendFileSync(path.join(repo.root, file), '\n// one\n');
+    repo.git(['commit', '-q', '--no-verify', '-a', '-m', file.split('/')[0]]);
+  }
+  const server = await serve(repo, ['open', '--since', 'HEAD~2']);
+  try {
+    for (const [subject, own] of [['plugins', [false, true]], ['src', [true, false]]]) {
+      await page.goto('about:blank');
+      await page.goto(`${server.url}#view=change`);
+      await rows(page).filter({ hasText: subject }).first().click();
+      await expect(page.locator('#map .request.why-way')).toHaveCount(1);
+      expect(await page.locator('#map .request').evaluateAll((all) => all.map((line) => line.matches('.why-way'))), subject).toEqual(own);
+    }
+  } finally {
+    await stop(server);
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
 });

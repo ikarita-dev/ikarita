@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:02:52+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -82,6 +82,9 @@ for its path of a request (D782).
 
 - **One part can be two stations.** In Next.js the folder `app/` is the
   way in, the answer and the page. It is one box, with one line `request`.
+- **The line `request` also goes to the plugins** (D1074), and to each other
+  large box or open folder beside the way in whose files declare URLs
+  ([33b](/spec/33b-request-map-work.md)).
 - **A station that the reader does not find is not drawn.** The map never
   shows an empty station and never guesses one from the name of a folder
   only.
