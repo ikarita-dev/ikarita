@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-27
+
+- `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`; nothing is published. It has only repairs: the right checks of a Rails app (D1030), an action that gives data shows no page (D1031), and `cargo xtask ci` on a Mac also runs clippy for Linux.
+- A repair of the published versions: an address of a Rails app that always answers with JSON or a file had a page that it never shows, and a view for JSON hid the page or the stream of its action ([33h](/spec/33h-request-map-rails-addresses.md), D1031).
+
 ## 2026-12-26
 
 - `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018, D1019).

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:54:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:20:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -25,8 +25,11 @@ and the newest entries of the [log](/log.md).
   the members of a workspace does not change the map.
 - **Prepared after that, not published:** `0.1.0-alpha.41` on `release/0.1.0-alpha.41`: the right
   addresses of a Rust app with Axum (I30).
-- **In work:** the callbacks and redirects of Rails, on `fix/rails-callbacks-and-redirects`; then follow one
-  address for Rails (I29), on `feat/rails-follow`.
+- **Prepared after that, not published:** `0.1.0-alpha.42` on `release/0.1.0-alpha.42`: the right
+  checks of a Rails app, only repairs.
+- **Paused:** follow one address for Rails (I29), on `feat/rails-follow`. The owner stopped new
+  features on 2026-12-26 for promotion, the guide and feedback. `docs/TASKS.md` of that branch has
+  the state.
 - **The second part of the audit** (a reader answers questions with only the map) waits: the
   owner chooses the moment.
 - **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
@@ -41,7 +44,8 @@ and the newest entries of the [log](/log.md).
 - **Branches with work on them:** `release/0.1.0-alpha.39` (with `feat/next-follow`,
   `fix/service-ports-of-the-tests` and `fix/lines-with-no-route`), `release/0.1.0-alpha.40` (with
   `fix/one-manifest-stops-the-map` and `fix/order-of-members`), `release/0.1.0-alpha.41` (with
-  `fix/addresses-with-no-prefix`), the branches in work (above),
+  `fix/addresses-with-no-prefix`), `release/0.1.0-alpha.42` (with
+  `fix/rails-callbacks-and-redirects` and `fix/linux-dead-helper`), the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.38`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
@@ -61,6 +65,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.42`** (prepared, not published): repairs for Rails
+  ([33h](/spec/33h-request-map-rails-addresses.md)). A callback that a controller skips is not on its
+  addresses (D1030): older versions could show a sign-in check on an open address. An action that
+  always gives data shows no page (D1031). Snapshot 20, map data format 10. The owner has not
+  confirmed the decisions of the lead.
 - **`0.1.0-alpha.41`** (prepared, not published): each router of a Rust app keeps its own prefix
   (I30, D1018, [33d](/spec/33d-request-map-rust-work.md)), and an address says when the map does not
   know its start (D1019, [35a](/spec/35a-follow-one-address.md)). A route behind `if T::CONSTANT`

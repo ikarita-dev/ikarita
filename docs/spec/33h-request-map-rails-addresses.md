@@ -4,7 +4,7 @@ title: "ikarita spec 33h — the addresses to check in a Ruby on Rails app"
 description: "How the Ruby reader follows each route of a Rails app to the code, the views and the files for the browser that it can use, which steps are approximate, what gives no address, what the list can miss, and the comparison with five public apps."
 tags: [ikarita, spec, reader, ruby, rails, impact]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:48:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:20:00+09:00" }
 ---
 
 A person changes a model, a partial or a service of a Rails app and asks: which
@@ -46,7 +46,11 @@ too. A route whose action is in no class and that has no view has no addresses:
 Rails answers that there is no such page.
 
 An action has no view with its name when **each** way through it ends in a
-`redirect_to`, a `redirect_back` or a `head`. One way without it keeps the view.
+`redirect_to`, a `redirect_back`, a `head`, a file (`send_data`, `send_file`) or a `render`
+of data or of another view, for example `render json: @room` (D1031). One way without it keeps
+the view. `render locals: { … }`, `render layout: false` and `render status: :created` show the
+view with its name. `format.json { render "x" }` says nothing about the other formats, so the
+page or the stream with the name of the action stays.
 `render layout: false` gives no layout.
 
 A constant leads to the file that has code for it. `Rails.configuration` does not lead
@@ -316,6 +320,23 @@ action each: 12 where the answer changed and 8 others, so it is no sample of all
 The code before was wrong for 11 of them. The new code is right for 19. For one, discourse
 makes the list of the actions when it runs, and two callbacks are approximate that do not run.
 
+# The check of the views for data
+
+On 2026-12-27 the same seven apps and rails-realworld-example-app were compared before and after
+D1031.
+
+- **forem:** 6 addresses of `/api/listings` lose a view. The action answers `render json: []` or
+  `render json: {}`.
+- **discourse:** 2 addresses of `/session/otp/:token` get the page that they show, with its layout.
+- **fizzy:** 10 addresses, for example `PATCH /cards/:id`, get the stream with their name. A
+  view for JSON hid it.
+- The other apps have no difference.
+
+Ten actions with a `render` and a view of their name were drawn with a fixed seed, and their
+answer was written from the code before the comparison. All ten show this view. The first form
+of the rule was right for nine. The tenth is in fizzy, and it led to the rule about
+the other formats.
+
 # The tests
 
 - `crates/reader-ruby/src/tests/addresses.rs`: the callbacks with their options,
@@ -331,4 +352,4 @@ makes the list of the actions when it runs, and two callbacks are approximate th
 
 # The decisions
 
-D950 to D959 and D1030, in [the decisions](/decisions.md).
+D950 to D959, D1030 and D1031, in [the decisions](/decisions.md).

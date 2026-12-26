@@ -23,38 +23,36 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.41`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.42`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.40`: **right addresses for Rust.** In an app with Axum, the map could
-show an address that the app does not have, or show an address without its first part. A person who
-follows a wrong address reads the wrong code.
+New since `0.1.0-alpha.41`: **right checks for Ruby on Rails.** The older versions could show a
+sign-in check on an address that is open to all. A person could then believe that the address is
+protected.
 
-We looked at two large public repositories:
+**What was wrong:** in "Addresses to check", the map did not see each form in which a controller
+skips a callback. So it named the code of a check for addresses that never run it.
 
-| | Addresses on the map before | Removed: wrong or without their start | Added | Now |
-| --- | --- | --- | --- | --- |
-| [windmill](https://github.com/windmill-labs/windmill) | 1 060 | 44 | 23 | 1 039 |
-| [openobserve](https://github.com/openobserve/openobserve) | 2 533 | 13 | 22 | 2 542 |
+| Public app | Open actions with a sign-in check on the map before | The form that the map did not see |
+| --- | --- | --- |
+| [gumroad](https://github.com/antiwork/gumroad) | 33 | a list of actions with a name, for example `except: PUBLIC_ACTIONS` |
+| [fizzy](https://github.com/basecamp/fizzy) | 31 | `allow_unauthenticated_access` with no options |
+| [once-campfire](https://github.com/basecamp/once-campfire) | 15 | the same |
 
-- **The first part is there.** The map of openobserve said `GET /dex_login`; the address is
-  `GET /config/dex_login`. The map of windmill said `GET /drive/files`; the address is
-  `GET /api/w/{workspace_id}/native_triggers/google/drive/files`.
-- **Addresses that do not exist are gone.** windmill has many kinds of triggers, and each kind has
-  its own routes. The map gave the routes of one kind to the others.
-- **When ikarita does not know the start of an address, it says so.** The map shows `GET /…` and
-  not `GET /`, and the card of the address says it in one sentence. "What the map did not look
-  for" names its place in the code.
+In [discourse](https://github.com/discourse/discourse), 4 more open actions had such a check. The
+opposite was wrong too: in fizzy, 23 actions did not show the check that refuses an outside
+app.
 
-The map now follows a router that comes from a trait, from a tuple, through `nest_service` or from
-a second version of a function with `cfg`. We compared 20 addresses of each of the two
-repositories with the code by hand, and all 40 were right.
+**Two more repairs for Rails:**
 
-**Not right yet:** a route behind a condition on a type (`if T::CONSTANT`) shows for each type.
-In windmill, 7 addresses are wrong for this reason, and the map names the place of the condition.
+- An action that always answers with JSON or a file no longer shows a page that it never shows.
+- A view that is only for JSON no longer hides the page or the stream of its action.
+
+**What stays "approximate":** a skip with a condition (`if:`), and a list of actions that the app
+makes when it runs. The map cannot prove these, so it does not say that the check is there for sure.
 
 What each app has now:
 
@@ -83,23 +81,25 @@ SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The m
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.40`
+### When you update from `0.1.0-alpha.41`
 
-The committed map changes one time. For a repository with Axum, some addresses can change. For
-each other repository, only the version changes.
+The committed map changes one time. For a Rails app, some lines of the addresses to check
+can change. For each other repository, only the version changes.
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.40` until you commit the new map.
-- With `0.1.0-alpha.41`, `ikarita check` fails until you run
+  `0.1.0-alpha.41` until you commit the new map.
+- With `0.1.0-alpha.42`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - Your descriptions stay as they are.
-- Then each person of the team needs `0.1.0-alpha.41`: an older ikarita
+- Then each person of the team needs `0.1.0-alpha.42`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
 - A link that an older ikarita shared still opens, with the view of its
   own version. The map data keeps format 10 (`ikarita map --json`).
 
+An update from `0.1.0-alpha.40` can change some addresses of a Rust app with Axum: see the
+[README of 0.1.0-alpha.41](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.41/README.md#status).
 An update from `0.1.0-alpha.39` can give a repository with Rust its first map: see the
 [README of 0.1.0-alpha.40](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.40/README.md#status).
 An update from `0.1.0-alpha.38` can change some lines of a Next.js app: see the
@@ -172,14 +172,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.41
+cargo install ikarita --locked --version 0.1.0-alpha.42
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.41
+cargo binstall ikarita@0.1.0-alpha.42
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -745,7 +745,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.41+source`). The first release
+with `+source` (for example `0.1.0-alpha.42+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
