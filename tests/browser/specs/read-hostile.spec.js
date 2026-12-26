@@ -67,7 +67,12 @@ test('a hostile Markdown file is only text', async ({ page }) => {
   });
 });
 
-test('a very large and a very deep file open in a short time', async ({ page }) => {
+// A guard against a hang, and no limit of the speed (as D800): alone, this test
+// takes 3 to 4 s in Firefox, and with other work on the computer 27 s.
+const HANG = 40_000;
+
+test('a very large and a very deep file open', async ({ page }) => {
+  test.setTimeout(3 * HANG);
   await reading(page, {
     'package.json': '{ "name": "shop" }\n',
     'index.js': 'console.log(1);\n',
@@ -78,9 +83,9 @@ test('a very large and a very deep file open in a short time', async ({ page }) 
   }, async () => {
     const open = (name) => page.locator(`.tree [data-key="/${name}"]`).click();
     await open('lines.txt');
-    await expect(page.locator('.read-text')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.read-text')).toBeVisible({ timeout: HANG });
     await open('many.md');
-    await expect(page.locator('.read-document')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.read-document')).toBeVisible({ timeout: HANG });
     await open('deep.md');
     await expect(page.locator('.read-say')).toHaveText('This document has more than 64 levels inside each other, so here is its plain text.');
     await expect(page.locator('.read-text')).toBeVisible();
