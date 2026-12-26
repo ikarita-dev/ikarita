@@ -163,6 +163,22 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     const words = [before && `${before} before this change`, after && `${after} after this change`].filter(Boolean);
     return words.length > 0 && element('p', 'none-here differs-unread', `{{NAME}} could not read ${words.join(', and ')}. So it does not know all differences here.`);
   }
+  // The Apps with addresses: the map compares some, and not the others, for
+  // example the ones of a Next.js App, whose page only asks (35c).
+  function appsOf(isCompared) {
+    const all = new Set(world.reach.routes.map(({ owner }) => nearestApp(owner, world.parts)));
+    const names = [...all].filter((app) => app && has(app) === isCompared).map(({ label }) => label);
+    return names.length > 2 ? [`${names.length} apps`] : names;
+  }
+  const none = (words) => element('p', 'none-here', words);
+  const notCompared = () => appsOf(false).length > 0 && none(`The map does not compare the addresses of ${appsOf(false).join(' and ')} yet.`);
+  // With an App that is not compared, nobody may say that no address is
+  // different, and the card is not silent.
+  function sameLines() {
+    const compared = appsOf(true);
+    if (!notCompared()) return none('No address uses another table, service or page. A rule can be different.');
+    return [compared.length > 0 && none(`The map compared the addresses of ${compared.join(' and ')}: none uses another table, service or page. A rule can be different.`), notCompared()];
+  }
   function sections(all) {
     const { follows, changed, sameWay, new: fresh, notFound } = all;
     const unread = unreadLine(all);
@@ -175,10 +191,8 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
       notFound.length > 0 && section('differs-lost', 'The map no longer finds', notFound.length, notFound.map(({ label }) => element('div', 'route', breakable(label)))),
       sameWay.length > 0 && section('differs-same', 'Changed, same way', sameWay.length, [!unread && element('p', 'route-hint', 'The same tables, services and pages. A rule can be different.'),
         firstRows(groups(sameWay, (item) => item.functions.map(({ name }) => name).join(), functionLine), FIRST, 'more group')]),
-      isSame && unread && section('differs', 'Different now', null, unread),
-      // The addresses of an App whose page only asks are not compared (35c):
-      // then nobody may say that no address is different.
-      isSame && !unread && world.ways.starts.size === 0 && section('differs', 'Different now', null, element('p', 'none-here', 'No address uses another table, service or page. A rule can be different.')),
+      isSame && unread && section('differs', 'Different now', null, [unread, notCompared()]),
+      isSame && !unread && section('differs', 'Different now', null, sameLines()),
     ].filter(Boolean);
     if (unread && !isSame) said[0].querySelector('h3').after(unread);
     if (said.length > 0) append(said[0], timeLine(all));

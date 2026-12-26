@@ -297,7 +297,8 @@ function makeWhy(page) {
         element('div', 'card-buttons', [actionButton('card-button', 'All changes', () => choose(null)), step('Newer', commits[at - 1]), step('Older', commits[at + 1])]),
       ]),
       section('why', 'Why', null, reason(commit)),
-      codeOf(all).map(appOf).some((app) => follows(app) && differs.has(app)) && differs.section(commit.commit),
+      // The App of a file that cannot be read is gone from the map.
+      codeOf(all).map(appOf).some((app) => follows(app) && (unread || differs.has(app))) && differs.section(commit.commit),
       toCheck(commit, all),
       section('where', 'Where', plural(commit.files.length, 'file'), all.map(({ name, quiet, paths }) => place(name, quiet, paths))),
     ];

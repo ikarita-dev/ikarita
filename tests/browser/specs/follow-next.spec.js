@@ -159,17 +159,23 @@ test.describe('on the page of the local server', () => {
   const DESK = path.join(EXAMPLES, 'rust-request-library/repo');
   const desk = () => Object.fromEntries(fs.readdirSync(DESK, { recursive: true }).filter((name) => fs.statSync(path.join(DESK, name)).isFile()).map((name) => [`desk/${name}`, fs.readFileSync(path.join(DESK, name), 'utf8')]));
 
+  const NOT_COMPARED = 'The map does not compare the addresses of bike-workshop yet.';
+
   for (const inCommit of [true, false]) {
     const kind = inCommit ? 'a commit' : 'a change in no commit';
     const subject = inCommit ? 'A change' : 'Not committed yet';
 
-    test(`${kind} that also changes a Rust app: the card does not say that no address is different`, async ({ page }) => {
+    test(`${kind} that also changes a Rust app: the card says which addresses the map compared`, async ({ page }) => {
       const errors = [];
       page.on('pageerror', (error) => errors.push(String(error)));
       await changed(page, async () => {
         const card = page.locator('.card');
         await expect(card).toContainText(subject);
-        await page.waitForLoadState('networkidle');
+        await expect(card.locator('.differs .none-here')).toHaveText([
+          'The map compared the addresses of library-desk: none uses another table, service or page. A rule can be different.',
+          NOT_COMPARED,
+        ]);
+        await expect(card.locator('.differs .route-hint')).toHaveCount(inCommit ? 0 : 1);
         await expect(card).not.toContainText(/No address uses another|same way|The map compares/);
         expect(errors).toEqual([]);
       }, { ...OTHER_PAGE, add: desk(), longer: ['desk/src/loans/mod.rs'], inCommit });
@@ -179,7 +185,10 @@ test.describe('on the page of the local server', () => {
       await changed(page, async () => {
         const card = page.locator('.card');
         await expect(card).toContainText(subject);
-        await page.waitForLoadState('networkidle');
+        await expect(card.locator('.differs .none-here')).toHaveText([
+          `${NAME} could not read desk/Cargo.toml:1 after this change. So it does not know all differences here.`,
+          NOT_COMPARED,
+        ]);
         await expect(card.locator('.to-check')).toContainText(`${NAME} cannot read desk/Cargo.toml:1, so it does not know all addresses.`);
         await expect(card.locator('.differs-lost, .differs-new')).toHaveCount(0);
         await expect(card).not.toContainText(/No address uses another|no longer|The map found no address|The map compares/);
