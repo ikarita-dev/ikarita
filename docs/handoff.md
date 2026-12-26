@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:08:12+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,18 +14,20 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.37` (2026-12-26, run 51903586168), tag
-  `v0.1.0-alpha.37` on `20b38bcf`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.38` (2026-12-26, run 51932717692), tag
+  `v0.1.0-alpha.38` on `4040a98b`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943).
-- **Prepared, not published:** `0.1.0-alpha.38` on `release/0.1.0-alpha.38`: the open
-  folder of the helpers in a Next.js app (I20, the owner accepted its form on 2026-12-26), a
-  broken file never removes a description (I25), and the first `open` does not wait for the
-  dates of the descriptions (I18).
-- **Prepared after it, not published:** `0.1.0-alpha.39` on `release/0.1.0-alpha.39`: follow one address for
-  Next.js (I21).
-- **In work:** a manifest that
-  ikarita cannot read never stops the map, on `fix/one-manifest-stops-the-map`.
+- **Prepared, not published:** `0.1.0-alpha.39` on `release/0.1.0-alpha.39`: follow one
+  address for Next.js (I21), and a click on Change that opens in each app (D1016, D1017).
+- **Prepared after it, not published:** `0.1.0-alpha.40` on `release/0.1.0-alpha.40`: a file
+  that ikarita cannot read never stops the map, Rust code needs no `cargo`, and the order of
+  the members of a workspace does not change the map.
+- **In work:** the right addresses of nested Axum routers, on `fix/addresses-with-no-prefix`;
+  the callbacks and redirects of Rails, on `fix/rails-callbacks-and-redirects`; then follow one
+  address for Rails (I29), on `feat/rails-follow`.
+- **The second part of the audit** (a reader answers questions with only the map) waits: the
+  owner chooses the moment.
 - **Not started:** the columns and the foreign keys of a table for Laravel and CakePHP
   (I14, I17).
 - **Ruby, PHP and Python are complete as planned.** Ruby (issue #8, closed):
@@ -35,10 +37,11 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.38` (with `feat/work-in-folder`,
-  `fix/words-and-lines-outside`, `fix/keep-descriptions` and `fix/description-dates`),
-  `feat/next-follow`, `fix/one-manifest-stops-the-map`, and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.37`, for example
+- **Branches with work on them:** `release/0.1.0-alpha.39` (with `feat/next-follow`,
+  `fix/service-ports-of-the-tests` and `fix/lines-with-no-route`), `release/0.1.0-alpha.40` (with
+  `fix/one-manifest-stops-the-map` and `fix/order-of-members`), the branches in work (above),
+  and the branches of the audit (below).
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.38`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -61,7 +64,7 @@ and the newest entries of the [log](/log.md).
   actions, the sign-in library and the gaps. Snapshot 20, map data format 10. Tables in SQL
   text, Supabase, tRPC and the packages of the repository come later. The owner has not
   confirmed the decisions of the lead.
-- **`0.1.0-alpha.38`** (prepared, not published): the page of `ikarita open` in a
+- **`0.1.0-alpha.38`** (run 51932717692): the page of `ikarita open` in a
   terminal shows before the ages of the descriptions are ready (I18, D974,
   [13b](/spec/13b-description-age.md)). `Share` waits for all of them.
   The folder of the helpers of a Next.js app is open when it hides a way from the sign-in to a

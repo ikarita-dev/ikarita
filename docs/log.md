@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The release `0.1.0-alpha.38` is published (run 51932717692, the tag on 4040a98b): in a Next.js app the first picture shows the way from the sign-in to the e-mail, a broken file removes no description, and the first `open` does not wait for the dates.
 - A repair of the published versions from `0.1.0-alpha.30`: in a Rust or Go app with more than 12 helpers, a click on Change could do nothing (D1016, [33c](/spec/33c-request-map-rust.md)). It did nothing either when a database changed and its description did not (D1017, [12c](/spec/12c-page-views.md)). Both are on `fix/lines-with-no-route`; nothing is published. The measurement of the fault F3 of the audit found it.
 - On the page of `ikarita open`, the card of work in no commit that changes a Next.js app and a Rust app no longer waits without an end at `The map compares the addresses …` ([36b](/spec/36b-address-before-after.md)), on `release/0.1.0-alpha.39`; nothing is published.
 - `0.1.0-alpha.39` is prepared on `release/0.1.0-alpha.39`; nothing is published. It has follow one address for Next.js (I21, 35c). Two faults that the live map of the site showed are repaired: an open folder on the way of an address had a lit line to the database also when none of its files on this way asks it, and the list of the addresses said that a page of Next.js is no page.

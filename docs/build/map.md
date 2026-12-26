@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:08:12+09:00" }
 ---
 
 ## Destination
@@ -185,7 +185,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   with no new crate.
   `0.1.0-alpha.38` is a page that opens before the dates of the descriptions are ready
   (`13b`, D974), the open folder of the helpers of a Next.js app (`33g`, D975 to D978), and
-  the descriptions that stay while a file cannot be read (`29a`, D985): it is prepared, with
+  the descriptions that stay while a file cannot be read (`29a`, D985): it is released, with
   no new crate.
   `0.1.0-alpha.39` is follow one address for Next.js (`35c`, D990 to D1000), with snapshot 20:
   it is prepared, with no new crate.

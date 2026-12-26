@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:08:12+09:00" }
 ---
 
 ## Question
@@ -900,8 +900,8 @@ snapshot has version 20.
   work was in a Next.js app and in a Rust app, and no address was different. Now the wait ends.
   Only `/differs.js` of the local server changed.
 
-The release `0.1.0-alpha.38` is prepared on `release/0.1.0-alpha.38`, on
-2026-12-26; nothing is published. It has three parts. The first one: the page of `ikarita open` in a
+The release `0.1.0-alpha.38` is published on 2026-12-26 (run 51932717692, the tag
+on 4040a98b). It has three parts. The first one: the page of `ikarita open` in a
 terminal shows before the ages of the descriptions are ready, and a new commit asks git only
 for the ages that it can change (I18, D974), in `13b`. The second one: the folder
 of the helpers of a Next.js app is open when it hides a way (I20, D977, D978), in `33g`, with
