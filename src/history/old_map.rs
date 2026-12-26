@@ -9,7 +9,7 @@ use std::os::unix::fs::MetadataExt;
 use std::path::Path;
 use std::time::{Duration, SystemTime};
 
-use ikarita_core::{PartContent, TreeFacts};
+use ikarita_core::{CoreMap, PartContent, TreeFacts};
 use ikarita_git::{Git, Source};
 use ikarita_model::{FORMAT, Map, NAME};
 
@@ -28,6 +28,27 @@ pub struct OldMap {
     pub contents: Vec<PartContent>,
     /// The folders of its parts, for the removed rows of the list (12d).
     pub tree: TreeFacts,
+    /// The files that a reader could not read at this commit (29a).
+    pub unread: Vec<String>,
+}
+
+impl OldMap {
+    /// The map as the change reads it: what only the map of now needs is
+    /// empty.
+    #[must_use]
+    pub fn into_core(self) -> CoreMap {
+        CoreMap {
+            map: self.map,
+            contents: self.contents,
+            tree: self.tree,
+            unread: self.unread,
+            reach: Default::default(),
+            from_files: Vec::new(),
+            flows: Vec::new(),
+            tables: Default::default(),
+            tables_made: Vec::new(),
+        }
+    }
 }
 
 /// The map of a commit with no part: a commit with nothing to map.
@@ -43,6 +64,7 @@ fn empty() -> OldMap {
         },
         contents: Vec::new(),
         tree: TreeFacts::default(),
+        unread: Vec::new(),
     }
 }
 
@@ -75,6 +97,7 @@ pub(super) fn old_map(
                 map: made.map,
                 contents: made.contents,
                 tree: made.tree,
+                unread: made.unread,
             };
             map_cache::write(common, version, commit, &old);
             Ok(old)

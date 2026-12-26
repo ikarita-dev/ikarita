@@ -14,6 +14,13 @@ at = 2026-12-26T03:59:53+09:00
 commit = "0db05fe6062ba5e0f251ea8e42ec75e7416caf12"
 code = "sha256:f89179663f1000cd"
 
+["module:ikarita::commands::to_commit"]
+text = "Suggests the git commands that commit the files of ikarita after a map, and never takes a file of the person. When the map shows code that is not in a commit, it says to commit them together."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T08:23:00+09:00
+commit = "6db80090d4a9ed857c25af487993c65b698e3c2c"
+code = "sha256:1b0d11c341b57595"
+
 ["module:ikarita::defects"]
 text = "Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message."
 by = "claude-code/claude-opus-5-6"
@@ -21,12 +28,12 @@ at = 2026-12-26T04:47:10+09:00
 commit = "916fe2c0ca016c7273943c98bcb331a2ec5e7711"
 code = "sha256:985623e862a3995f"
 
-["module:ikarita::commands::to_commit"]
-text = "Suggests the git commands that commit the files of ikarita after a map, and never takes a file of the person. When the map shows code that is not in a commit, it says to commit them together."
+["module:ikarita::description_file::conflict"]
+text = "Finds the conflict marks of git in the files of a repository, because a file with them can hide parts of the map."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-26T08:23:00+09:00
-commit = "6db80090d4a9ed857c25af487993c65b698e3c2c"
-code = "sha256:1b0d11c341b57595"
+at = 2026-12-26T13:03:56+09:00
+commit = "05ae8072a0170974487dff38ae65ec71e5cbed40"
+code = "sha256:bc15bd73beecea61"
 
 ["module:ikarita::description_file::renew"]
 text = "Keeps a description current when only the version of ikarita changed. A newer version can find more in a part, so the part gets another hash with no change of its code. This module gives such an entry its new hash, with the page and the code of HEAD as the proof (29a, D760)."

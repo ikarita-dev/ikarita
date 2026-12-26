@@ -44,6 +44,7 @@ pub use error::GitError;
 pub use export::{Export, Source};
 pub use history::{Lines, StatusEntry};
 pub use reasons::Reason;
+pub use renames::Renames;
 pub use replace::{ReplaceError, Replaced};
 pub use temp::{TempFolder, remove_temporary_folders};
 pub use unwritten::ReadFile;

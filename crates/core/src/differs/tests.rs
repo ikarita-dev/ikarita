@@ -116,6 +116,7 @@ fn app(code: &str, labels: &[&str], tables: &[&str], service: bool) -> Addresses
         tree: Default::default(),
         reach,
         from_files: Vec::new(),
+        unread: Vec::new(),
         flows: Vec::new(),
         tables: Default::default(),
         tables_made: Vec::new(),

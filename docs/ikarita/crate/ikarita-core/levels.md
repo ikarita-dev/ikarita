@@ -30,7 +30,7 @@ None.
 - [module `ikarita-core::request`](request.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
 - [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
 
-Indirect: 25 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Used by
 
@@ -43,7 +43,7 @@ Indirect: 25 more parts, through the parts above.
 - [module `ikarita-core::request`](request.md) · approximate · 11 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Neighbours
 

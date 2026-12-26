@@ -33,7 +33,7 @@ None.
 - [module `ikarita-core::run`](run.md) · approximate · 2 relations of parts inside · [`crates/core/src/flow/apps.rs:11`](../../../../crates/core/src/flow/apps.rs#L11)
 - [module `ikarita-core::tree`](tree.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/flow.rs:31`](../../../../crates/core/src/flow.rs#L31)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Used by
 
@@ -44,7 +44,7 @@ Indirect: 22 more parts, through the parts above.
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
 - [module `ikarita-core::request`](request.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Neighbours
 

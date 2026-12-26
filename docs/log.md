@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- A repair of the published versions: a commit with a file that ikarita cannot read, for example a `package.json` with a conflict mark, removed the descriptions of its parts. Now they stay, and the parts have them again after the repair (I25, [29a](/spec/29a-description-file.md), D985), on `fix/keep-descriptions`; nothing is published. The guide says how to get back a text that an older version removed.
 - `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`; nothing is published. It has the card of a table with what the table is for first, its columns, the button `Copy query` and the tables that a foreign key joins with it (I14, I17, 36b), for Rust with SQL; and a map of a commit does not copy pictures, fonts and other media, so `Different now`, the hook and `check` are faster (I16, 13a). The map data and the snapshot keep their versions: an update from `0.1.0-alpha.36` changes only the version of the map.
 - The card of a table says which tables a foreign key joins with it (I17, [36b](/spec/36b-address-before-after.md), D973), on `feat/table-relations`, for Rust. Nothing is published.
 - The card of a table has its columns of now and the button `Copy query` (I14, [36b](/spec/36b-address-before-after.md), D969), on `feat/table-columns`, for Rust. Nothing is published.

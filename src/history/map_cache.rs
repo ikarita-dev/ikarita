@@ -15,8 +15,9 @@ use super::looks::{is_full_commit, tool_folder};
 use super::old_map::OldMap;
 
 /// The version of the form of a cache file: 2 since the folders of the
-/// parts (12d), 3 since the blob of the files that no reader reads (D971).
-const CACHE: u32 = 3;
+/// parts (12d), 3 since the blob of the files that no reader reads (D971),
+/// 4 since the files that a reader could not read (D985).
+const CACHE: u32 = 4;
 
 /// At most this many maps of commits, in all version folders.
 const MOST: usize = 50;
@@ -30,6 +31,7 @@ struct CacheFile {
     map: Map,
     content: Vec<ContentJson>,
     folders: BTreeMap<StableName, String>,
+    unread: Vec<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -95,6 +97,7 @@ pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap>
             folders: file.folders,
             reasons: BTreeMap::new(),
         },
+        unread: file.unread,
     })
 }
 
@@ -130,6 +133,7 @@ pub(super) fn write(common: &Path, version: &str, commit: &str, old: &OldMap) {
             })
             .collect(),
         folders: old.tree.folders.clone(),
+        unread: old.unread.clone(),
     };
     let Ok(bytes) = serde_json::to_vec(&file) else {
         return;

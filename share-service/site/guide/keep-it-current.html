@@ -18,6 +18,12 @@
 <p>Change the code and commit it as always. The hook writes the map and adds it to the same commit. It never stops a commit.</p>
 <p>When the commit changes a part that has no description, the hook names it, with the command that describes it. The commit passes:</p>
 <pre class="g-out"><code>{{NAME}}: no description: src/pay.ts. Run: {{NAME}} describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
+<p>When you remove a part, the hook removes its description too. When {{NAME}} cannot read a file, for example a <code>package.json</code> with a conflict mark of git, its parts are not on the map until you repair it. The hook says so and keeps their descriptions:</p>
+<pre class="g-out"><code>{{NAME}}: cannot read web/package.json, so {{NAME}} keeps 2 descriptions. Their parts are not on the map now. Repair the file, and the text shows again.</code></pre>
+<p>Versions before 0.1.0-alpha.38 removed them. To get them back, find the commit and the file:</p>
+<div class="command"><code>git log --stat -- docs/{{NAME}}/descriptions</code><button type="button" class="copy" data-copy="git log --stat -- docs/{{NAME}}/descriptions" hidden>Copy</button></div>
+<p>Take that file from the commit before it, then run <code>{{NAME}} map</code>:</p>
+<div class="command"><code>git restore --source=&lt;commit&gt;^ -- &lt;file&gt;</code><button type="button" class="copy" data-copy="git restore --source=&lt;commit&gt;^ -- &lt;file&gt;" hidden>Copy</button></div>
 </section>
 <section aria-labelledby="check">
 <h2 id="check"><a href="#check">Check it</a></h2>

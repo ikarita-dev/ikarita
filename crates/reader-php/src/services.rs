@@ -9,7 +9,7 @@ use ikarita_model::{
 use crate::apps::Source;
 use crate::child::PhpFiles;
 use crate::engine::{self, engine, is_yaml, yaml_variables};
-use crate::entries::{DEFAULT_ENGINE, ENV_DYNAMIC, NO_ENGINE, entry};
+use crate::entries::{DEFAULT_ENGINE, ENV_DYNAMIC, NO_ENGINE, PARTIAL, entry};
 use crate::kinds::PHP_FILE;
 use crate::parse::PhpFile;
 use crate::paths::{at_or_below, file_name, in_folder};
@@ -190,6 +190,9 @@ fn configuration(
         if let Some(file) = files.code(path) {
             variables(out, app, path, file);
             addresses(out, app, path, file);
+            if file.partial {
+                out.entries.push(entry(PARTIAL, Some(Place::file(path))));
+            }
         } else if run.apps.list[at].source == Source::Symfony && is_yaml(path) {
             let text = files.bytes(path, engine::LIMIT)?;
             let found = yaml_variables(&String::from_utf8_lossy(&text));

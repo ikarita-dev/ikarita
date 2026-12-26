@@ -133,7 +133,7 @@ impl Reader for JsReader {
             let mut configs = Configs::new(&repo, &bytes);
             let mut files = JsFiles::new(root.clone(), channel);
             let found = run::run(&repo, &mut configs, &mut files)?;
-            facts::facts(&repo, &found, &configs.unreadable)
+            facts::facts(&repo, &found, (&configs.unreadable, &configs.broken))
         })?
     }
 }

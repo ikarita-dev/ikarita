@@ -131,6 +131,7 @@ impl Facts {
         sort_unique(&mut self.starts);
         sort_unique(&mut self.not_followed);
         sort_unique(&mut self.steps);
+        sort_unique(&mut self.unread);
     }
 }
 

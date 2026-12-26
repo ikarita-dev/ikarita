@@ -101,7 +101,9 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         .iter()
         .filter_map(|path| Some((path.clone(), left_out(repo, run, path)?)))
         .collect();
+    let unread = run.apps.unreadable.clone();
     let mut facts = Facts {
+        unread,
         parts,
         hosts,
         left,

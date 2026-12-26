@@ -28,7 +28,8 @@ Options:
   --by <writer>    Who wrote the text: <tool>/<model> for an agent. In a
                    terminal, the default is human:<your name in git>;
                    with no terminal, it is required
-  --remove         Remove the description of the part
+  --remove         Remove the description of the part; also of a part
+                   that is not on the map, by its stable name
   --stale          List the texts whose code changed after them
   --import         Copy each doc comment of a part with no entry into the
                    description files; no code file changes

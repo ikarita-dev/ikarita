@@ -22,8 +22,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/messages/description_file.rs:3`](../../../../../src/messages/description_file.rs#L3)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/messages/description_file.rs:6`](../../../../../src/messages/description_file.rs#L6)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/messages/description_file.rs:5`](../../../../../src/messages/description_file.rs#L5)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/messages/description_file.rs:8`](../../../../../src/messages/description_file.rs#L8)
 
 ## Used by
 

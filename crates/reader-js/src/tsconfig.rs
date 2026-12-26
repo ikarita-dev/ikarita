@@ -45,6 +45,8 @@ pub(crate) struct Configs<'r, 'b> {
     of_folder: HashMap<String, Option<Rc<Config>>>,
     /// The files that cannot be read, or whose `paths` is over a limit.
     pub unreadable: BTreeSet<String>,
+    /// Those of them that are no JSON object.
+    pub broken: BTreeSet<String>,
 }
 
 impl<'r, 'b> Configs<'r, 'b> {
@@ -55,6 +57,7 @@ impl<'r, 'b> Configs<'r, 'b> {
             raws: HashMap::new(),
             of_folder: HashMap::new(),
             unreadable: BTreeSet::new(),
+            broken: BTreeSet::new(),
         }
     }
 
@@ -196,6 +199,7 @@ impl<'r, 'b> Configs<'r, 'b> {
         match &raw {
             None => {
                 self.unreadable.insert(file.to_owned());
+                self.broken.insert(file.to_owned());
             }
             Some(raw) if raw.paths.as_ref().is_some_and(|p| p.over_limit) => {
                 self.unreadable.insert(file.to_owned());

@@ -4,7 +4,7 @@ title: "ikarita spec 29b — the description file: the command ikarita describe,
 description: "No choice, the command ikarita describe and its options, the rule of the check and the hook, the block of AGENTS.md and the skill, and what happens when two branches change a description file. The second of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T23:52:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:30:13+09:00" }
 ---
 
 This file is the second of three files on the description file. It says how people and agents write the file. The owner accepted the
@@ -75,7 +75,8 @@ ikarita describe --prune [--dry-run] [--json]
   <label> in <file>. Commit it with your change.`
   For a file that git ignores, it says that the text stays on this
   computer (29a, D593).
-- **`--remove`** removes the entry of the part.
+- **`--remove`** removes the entry of the part. It also takes the stable name
+  of an entry whose part is not on the map (D985).
 - **`--stale`** lists each entry whose `code` is not the hash of the code
   now: the label, the file, `by` and `at`. Information only: exit 0, also
   when the list is not empty.
@@ -86,7 +87,9 @@ ikarita describe --prune [--dry-run] [--json]
   removing the comments stays the choice of the team. The hash leaves out
   comments (29a, D595), so the texts stay current when the comments go.
 - **`--prune`** removes each entry whose stable name is not a part of the
-  map now ("Moves and removals").
+  map now ("Moves and removals"). While ikarita cannot read a manifest, it
+  removes nothing, and the error `describe-prune-unread` (exit 2) lists the
+  names (D985).
 - **`--dry-run`** prints what the command would write and writes nothing.
   **`--json`** prints one object with `written`, `file`, `entries` (or
   `stale`) and the notes, as the other commands (10d).
