@@ -35,11 +35,10 @@ function showPath(node, data, parts, open, actions, flash) {
 
 // The button `Parts` hides or shows the aside (D81). The aside is closed
 // while the page follows an address (35a), until a person opens it:
-// `hold(on)`; `held()` is the width that it had.
+// `hold(on)`.
 function startPartsButton(button, main, aside, changed) {
   let shown = kept(TREE_KEY) !== 'hidden';
   let held = false;
-  let width = 0;
   const apply = () => {
     const on = shown && !held;
     aside.hidden = !on;
@@ -55,9 +54,7 @@ function startPartsButton(button, main, aside, changed) {
   });
   apply();
   return {
-    held: () => (held ? width : 0),
     hold(on) {
-      if (on && !held) width = aside.offsetWidth;
       held = on;
       apply();
     },

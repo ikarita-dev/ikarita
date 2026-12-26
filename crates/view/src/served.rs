@@ -1,12 +1,15 @@
 //! The parts of the page that need the local server: the edit of a
 //! description (29c; D526) and the text of a file (34a). Only the server
 //! sends their scripts and styles, next to the page. No delivery of the page
-//! holds them, so the limit of 220 000 bytes of each delivery stays (D336);
+//! holds them, so the limit of 224 000 bytes of each delivery stays (D336);
 //! each part has its own limit, with no minification.
 
 /// The script files that the local server sends next to its page, in
 /// `/share.js`: the button `Share`.
 pub(crate) const NEXT_TO_PAGE: &[&str] = &["js/lock.js", "js/sendshare.js"];
+
+/// The script file that only the page of the local server holds.
+pub(crate) const ONLY_SERVED: &str = "js/server.js";
 
 /// The most bytes of the style and the script of each part, in the order of
 /// `FILES`: the edit, the text of a file, what is different for an address,

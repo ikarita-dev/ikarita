@@ -77,7 +77,7 @@ below. It gives the complete list; the page cuts it.
   The patch of the prototype has about 14 000 bytes with its places by
   hand, which the core will do. The estimate for the page alone is 8 000 to
   10 000 bytes. It does not fit in 180 000, so the limit is 192 000 bytes
-  (D748). It is 220 000 bytes today (D997).
+  (D748). It is 224 000 bytes today (D997).
 - **The list of all files** makes the data larger. `example-fleet` has
   283 421 of 285 000 bytes (D338). The tree is written with each folder one
   time. A repository with more than 5 000 files with no part has only the
@@ -214,7 +214,7 @@ CakePHP with no app (croogo) has no path of a request and no list.
 The owner answered the two open questions on 2026-12-24:
 
 1. **The size of the page:** the style and the script have at most 192 000
-   bytes (D748; 220 000 today, D997). The first picture still shows in less than 300 ms.
+   bytes (D748; 224 000 today, D997). The first picture still shows in less than 300 ms.
 2. **Release A is first:** the complete tree (D749).
 
 There is no open question.

@@ -71,18 +71,27 @@ The same first picture, with each box in the same place (D853).
   when there is no room.
 
 An open folder has its line to the database only when one of its own files asks the database on
-this way. A folder that is on the way because it calls a service has no such line.
+this way. A folder that is on the way because it calls a service has no such line. When no
+other box of the way has a line to this database in the picture, the line stays, so that the
+way is connected.
 
 # The size
 
 The card is 380 px wide, and it must hide no part of the way (D854):
 
 1. The list "Parts" closes. The button `Parts` opens it again.
-2. When the way does not fit at the left of the card, the picture gets
-   smaller, but never below 75 % of the scale that it had with the list, and
-   never below 50 % (D905).
-3. When the way still does not fit, the picture moves, so that the most boxes
-   of the way show.
+2. Each lit part shows beside the card: the boxes, the lines and their words
+   (D1000). The picture has the scale of the complete picture, or 75 % when
+   that is more. What is not on the way can leave the window.
+3. When the lit parts do not fit at that scale, the picture gets smaller,
+   until they fit, but never below 50 % (D905). So a wide way can have less
+   than 75 %: no part under the card is more important than the size.
+4. When the way does not fit at 50 %, the picture moves, so that the most
+   boxes of the way show.
+
+The line of the request is on the way only when it goes to a box of the way. In
+a Next.js app it can go to the proxy, which no step names: then it does not
+show, and it does not make the way wider.
 
 Leaving the address brings the list and the scale back. **This is an
 exception to D331**, which never changes the scale for the card, because the
@@ -259,7 +268,8 @@ their file.
 - A class does not run its other functions; a use in a base class has the
   place of the base class.
 - No box moves; only lines of the first picture; no cut text in a box; the
-  way at the left of the card; the scale never below 75 %.
+  each lit part of the way at the left of the card, at 1440 × 900 and in the size of
+  the map of the home page; at 75 % or more when the way has the room.
 - Hostile addresses in the link are only text; an unknown one says so.
 - The keyboard, the names for a screen reader, 1024 px and 390 px, in the
   three engines.

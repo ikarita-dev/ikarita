@@ -93,6 +93,7 @@ const SCRIPT: &[(&str, &str)] = listed!(
     "js/copy.js",
     "js/shared.js",
     "js/sendshare.js",
+    "js/server.js",
     "js/start.js",
     "js/main.js",
 );
@@ -121,16 +122,22 @@ impl Mode {
     pub fn left_out(self) -> &'static [&'static str] {
         match self {
             // No shared page, and `Share` in place of the copy.
-            Self::Local => &["js/unlock.js", "js/shared.js", "js/copy.js"],
+            Self::Local => &[
+                "js/unlock.js",
+                "js/shared.js",
+                "js/copy.js",
+                served::ONLY_SERVED,
+            ],
             // No share service and no shared page: no lock and no unlock.
             Self::File => &[
                 "js/lock.js",
                 "js/unlock.js",
                 "js/shared.js",
                 "js/sendshare.js",
+                served::ONLY_SERVED,
             ],
             // Its own start, and the button `Share` is not active (D195).
-            Self::Shared => &["js/start.js", "js/sendshare.js"],
+            Self::Shared => &["js/start.js", "js/sendshare.js", served::ONLY_SERVED],
         }
     }
 }
@@ -179,14 +186,14 @@ pub fn style(version: &str) -> String {
 /// list (16a, D335), with no comment line (D785).
 #[must_use]
 pub fn script(version: &str, mode: Mode) -> String {
-    script_without(version, &[mode.left_out()])
+    script_without(version, |path| mode.left_out().contains(&path))
 }
 
-/// The joined script without the files of `left_out`.
-fn script_without(version: &str, left_out: &[&[&str]]) -> String {
+/// The joined script without the files that `is_left_out` names.
+fn script_without(version: &str, is_left_out: impl Fn(&str) -> bool) -> String {
     let joined: String = SCRIPT
         .iter()
-        .filter(|(path, _)| !left_out.iter().any(|all| all.contains(path)))
+        .filter(|(path, _)| !is_left_out(path))
         .map(|(_, text)| *text)
         .collect();
     format!(
@@ -269,8 +276,12 @@ fn page(
     } else {
         Mode::File
     };
-    let sent = key.map_or(&[][..], |_| served::NEXT_TO_PAGE);
-    let script = script_without(version, &[mode.left_out(), sent]);
+    let script = script_without(version, |path| {
+        if key.is_some() && path == served::ONLY_SERVED {
+            return false;
+        }
+        mode.left_out().contains(&path) || (key.is_some() && served::NEXT_TO_PAGE.contains(&path))
+    });
     let script = policy::inline_text(&format!("\n{script}"));
     let connect = if key.is_some() {
         Some("'self'")

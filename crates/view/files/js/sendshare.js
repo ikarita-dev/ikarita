@@ -76,24 +76,24 @@ async function lockShare(plain) {
   return { key, locked };
 }
 
+// The way of a request through the local server: `share.js` sets it (D349).
+let throughServer = null;
+
 // No cookie, cache, redirect or referrer; a stop after 60 s. Gives the
-// status and the JSON or null. A page of the local server sends through
-// its server, to `/share`, with its key (D349).
+// status and the JSON or null.
 async function askService(service, path, init) {
   const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(SEND_WAIT) : undefined;
-  const key = document.querySelector('meta[name="{{NAME}}-key"]');
-  const url = key ? path.replace(SHARES_ROUTE.slice(0, -1), '/share') : `${service}${path}`;
-  const headers = key ? { ...init.headers, 'X-{{NAME}}-Key': key.content } : init.headers;
+  const { url, headers, lost, failed } = throughServer?.(path, init) || { url: `${service}${path}`, headers: init.headers, lost: 'network' };
   let response;
   try {
     response = await fetch(url, {
       ...init, headers, credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', signal,
     });
   } catch (error) {
-    throw sendFailure(error?.name === 'TimeoutError' ? 'timeout' : key ? 'stopped' : 'network');
+    throw sendFailure(error?.name === 'TimeoutError' ? 'timeout' : lost);
   }
-  // The server names a failure of its own request with 502 or 504.
-  if (key && [502, 504].includes(response.status)) throw sendFailure(response.status === 504 ? 'timeout' : 'network');
+  const failure = failed?.[response.status];
+  if (failure) throw sendFailure(failure);
   const body = await response.json().catch(() => null);
   return { status: response.status, body };
 }

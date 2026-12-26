@@ -6,5 +6,13 @@ let [element, actionButton, keep, dataText] = [];
 
 globalThis.{{NAME}}Share = (page) => {
   ({ element, actionButton, keep, dataText } = page);
+  // The server sends the request, at `/share`, with its key (D349). It names
+  // a failure of its own request with 502 or 504.
+  throughServer = (path, { headers }) => ({
+    url: path.replace(SHARES_ROUTE.slice(0, -1), '/share'),
+    headers: { ...headers, 'X-{{NAME}}-Key': document.querySelector('meta[name="{{NAME}}-key"]').content },
+    lost: 'stopped',
+    failed: { 502: 'network', 504: 'timeout' },
+  });
   return startShare;
 };

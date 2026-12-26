@@ -51,6 +51,9 @@ it. The table in [Known limits](#known-limits) has each case.
 
 **Fixed:**
 
+- When you follow an address, each part of its way is beside the card. Before, the end of a line
+  could be under the card, and the picture was smaller than it had to be. This is for CakePHP,
+  Laravel and Axum too.
 - In a Next.js app, a call of another library was read as a query when its name was the one
   of a Drizzle table: `stripe.checkout.sessions.create` was a write to the table `sessions`.
   The picture had a line from this file to the database. Both are gone.

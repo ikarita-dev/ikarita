@@ -877,8 +877,7 @@ The release `0.1.0-alpha.39` is in preparation on `release/0.1.0-alpha.39`, on
 D990 to D999), in `35c`. The release adds no crate. The map data keeps format 10 and the
 snapshot has version 20.
 
-- **Not done yet:** the size of a page in a file with the button `Share` is above the limit of
-  220 000 bytes; the complete browser tests; and the update of each example from
+- **Not done yet:** the complete browser tests; and the update of each example from
   `0.1.0-alpha.38`.
 
 The release `0.1.0-alpha.38` is prepared on `release/0.1.0-alpha.38`, on

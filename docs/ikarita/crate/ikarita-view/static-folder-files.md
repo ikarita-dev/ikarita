@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "static folder crates/view/files"
-description: "Static folder: files `45 .js, 16 .css, 1 .html`."
+description: "Static folder: files `46 .js, 16 .css, 1 .html`."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- Files: `45 .js, 16 .css, 1 .html`
+- Files: `46 .js, 16 .css, 1 .html`
 - Folders: `css, js, served`
 
 ## Entry points and pages
@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-view::served`](served.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:44`](../../../../crates/view/src/served.rs#L44)
+- [module `ikarita-view::served`](served.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:47`](../../../../crates/view/src/served.rs#L47)
 
 Indirect: 1 more part, through the parts above.
 

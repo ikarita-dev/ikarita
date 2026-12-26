@@ -183,13 +183,16 @@ function paintWay(svg, way, title, places, world) {
   // code to its page.
   const sends = on.find(({ kinds }) => kinds.has('routes') && kinds.size === 1)?.part.name;
   const target = way.items.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
+  // An open folder asks a store only with a query of its own files. Its line
+  // stays when no other box shows its own one: the way must be connected.
+  const asksFrom = (from, to) => world.parts.get(to).role !== 'data' || says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path));
+  const lines = [...svg.querySelectorAll('.line:not(.quiet-line)')];
   for (const node of svg.querySelectorAll('.line, .line-word[data-to]')) {
     const { from, to } = node.dataset;
     // A quiet line shows which box calls a service.
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
     if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), world)(target.uses[0].path)))) continue;
-    // An open folder asks only with a query of its own files.
-    if (frames.has(from) && world.parts.get(to).role === 'data' && !says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path))) continue;
+    if (frames.has(from) && asksFrom(from, to) === false && lines.some(({ dataset: other }) => other.to === to && names.has(other.from) && asksFrom(other.from, to))) continue;
     node.classList.add('on-way');
     const isSure = node.matches('.line') ? isSureLine(from, to, says, world) : null;
     if (isSure !== null) {
@@ -205,5 +208,9 @@ function paintWay(svg, way, title, places, world) {
     node.textContent = use;
     if (x + width <= line.getBBox().x + 2) node.setAttribute('x', x + width - node.getBBox().width);
   }
-  return [...svg.querySelectorAll('.box.on-way, .more-row.on-way, .request:not(.off-way)')];
+  // The request goes to a box that is not on the way: the proxy (33g).
+  const first = places.request && [...svg.querySelectorAll('.box:not(.path-box, .on-way)')].some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === places.request.arrow.x && places.request.arrow.y >= y && places.request.arrow.y <= y + height));
+  if (first) svg.querySelector('.request:not(.shared)').classList.add('off-way');
+  const all = (own) => [...svg.querySelectorAll(own)];
+  return { boxes: all('.box.on-way:not(.open-folder), .more-row.on-way'), lines: all('.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }

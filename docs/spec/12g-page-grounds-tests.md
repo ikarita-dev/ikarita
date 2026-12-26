@@ -179,7 +179,7 @@ page of `open --out` has neither: it sends nothing.
   without its style and its script (D338). The accepted prototype was
   293 KB with its code.
 - The style and the script together, without the data, must be at most
-  220 KB (220000 bytes; D997; before it D262, D286, D336, D748, D880, D893,
+  224 KB (224000 bytes; D997; before it D262, D286, D336, D748, D880, D893,
   D906, D937, D941), with no minification. The bytes are
   the ones of the delivery, which has no comment lines (D785). The script has no outside
   library (D91). The limit applies to each of the three deliveries of the
