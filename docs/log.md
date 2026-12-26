@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- The release `0.1.0-alpha.34` is published (run 51876373905, the tag on 4b0bac46): the map of a Next.js app follows a request to the data, and the new home page is live. The publication stopped one time before the tag, because the release branch was not at the commit of `main`; the lead moved the branch forward, and nothing wrong went out.
 - `0.1.0-alpha.35` is prepared on `release/0.1.0-alpha.35`; nothing is published. It has what an address does now that it did not do before (I12, 36b), for Rust with Axum, Laravel and CakePHP, and the commit of the map that `ikarita map` suggests (I15, 10b). The map data and the snapshot keep their versions: an update from `0.1.0-alpha.34` changes only the version of the map.
 - What an address does now that it did not do before (I12, [36b](/spec/36b-address-before-after.md), D960 to D968) is built on `feat/address-before-after`, for Rust with Axum, Laravel and CakePHP. The card of a change has one line for each difference. The name of a table leads to the migration that makes it. Only the local server gives both.
 - The home page has three changes that the owner asked for (D943, [14e](/spec/14e-shared-page.md), [30b](/spec/30b-agent-install.md)), on `release/0.1.0-alpha.34`; nothing is published. The hero has no button, the choice between Next.js and Rails is in the frame of the map, and the two ways to install are `With your agent` and `In your terminal`. The smallest apps showed a fault of the bare map, now repaired: on a normal page the box of the open App disappeared after a change of the view.
