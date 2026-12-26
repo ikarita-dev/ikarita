@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:20:00+09:00" }
 ---
 
 ## Question
@@ -896,6 +896,9 @@ snapshot has version 20.
   is sure.
 - **The tests.** `cargo xtask ci` passes. The complete browser tests in Chromium, Firefox and
   WebKit pass: 1 424, with 13 skipped. The tests of the share service and of `share` pass.
+- **A repair after these checks.** The card of work in no commit waited without an end when the
+  work was in a Next.js app and in a Rust app, and no address was different. Now the wait ends.
+  Only `/differs.js` of the local server changed.
 
 The release `0.1.0-alpha.38` is prepared on `release/0.1.0-alpha.38`, on
 2026-12-26; nothing is published. It has three parts. The first one: the page of `ikarita open` in a

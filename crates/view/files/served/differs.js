@@ -172,7 +172,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
       // then nobody may say that no address is different.
       isSame && world.ways.starts.size === 0 && section('differs', 'Different now', null, element('p', 'none-here', 'No address uses another table, service or page. A rule can be different.')),
     ].filter(Boolean);
-    append(said[0], timeLine(all));
+    if (said.length > 0) append(said[0], timeLine(all));
     return said;
   }
   const waiting = () => section('differs waits', 'Different now', null, element('p', 'none-here', 'The map compares the addresses …'));
