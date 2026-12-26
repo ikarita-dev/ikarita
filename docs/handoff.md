@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:08:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:09:35+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -59,7 +59,7 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.40`** (in preparation, not published): the Rust reader reads each `Cargo.toml`
+- **`0.1.0-alpha.40`** (prepared, not published): the Rust reader reads each `Cargo.toml`
   itself and runs no `cargo` (I26, D986, [04a](/spec/04a-rust-reader.md)). One broken `Cargo.toml`,
   `go.mod` or Wrangler file takes only its own parts from the map, and the terminal and the page
   name it (D1010 to D1013). The order of the members of a workspace changes nothing (I27, D1014).

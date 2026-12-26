@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:59:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:10:08+09:00" }
 ---
 
 ## Question
@@ -889,7 +889,8 @@ keeps format 10 and the snapshot keeps version 20.
   others, 5 have a broken manifest and get their first map now.
 - **The size of the page.** The style and the script have 213 102 bytes from the local server,
   222 611 as a local page in a file, 212 541 in the mode `file` and 219 184 in the mode
-  `shared`, with a limit of 224 000 for each.
+  `shared`, with a limit of 224 000 for each. `/differs.js` and its style have 21 144 bytes, and
+  their limit is 21 500 now (D1020); `/why.js` and its style have 20 968, with a limit of 21 000.
 - **The first picture** of `example-fleet` shows in 247 ms on the normal machine (12g), and the
   served page in 133 ms. The limit is 300 ms.
 - **The work of `open --out`** is the same as in `0.1.0-alpha.39` for `dubinc/dub` and

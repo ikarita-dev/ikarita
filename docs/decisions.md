@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:08:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:09:35+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -868,6 +868,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1015 | 2026-12-26 | **When no compared address is different, the card of a change names the Apps that the map compared and the ones that it does not compare** (36b, 35c). With a Rust app and a Next.js app, `No address uses another table, service or page` said too much, and a card with no sentence said too little: a person could not know if the map had looked. Asked by the lead on 2026-12-26; the owner has not confirmed it. |
 | D1016 | 2026-12-26 | **A line with no route is never measured, and the view Change shows both ends of a new or removed line** (33c, 08a, 12b; it amends D848). A helper that `+N more` hides has no box, so its lines have an empty path in the snapshot. A mark or a motion on such a line stopped the page, and Change did not open. The page does not draw these lines, and in Change such a helper has its box. Each browser test fails now when a page throws an error. Decided by the worker; the owner has not confirmed it. |
 | D1017 | 2026-12-26 | **The box of a database has the words `description not updated` too** (12c; it amends D53). Its description can be older than its code, but its box had no place for the words. The page stopped with an error there, and the view Change did not open. Decided by the worker; the owner has not confirmed it. |
+| D1020 | 2026-12-26 | **`/differs.js` and `/differs.css` have at most 21 500 bytes together** (36b; it amends D973, which had 20 500). The sentences that say what the map did not compare (D1015) or could not read made them larger: 21 144 bytes. These sentences are not made shorter, because without them the card says less than the map knows. Only the page of the local server loads the two files. |
 
 # Notes
 
