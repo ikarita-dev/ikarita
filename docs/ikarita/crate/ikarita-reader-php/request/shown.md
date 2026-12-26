@@ -18,7 +18,7 @@ The description file:
 
 > Gives the steps from a method to the page that it shows, and from a template to the templates, scripts and styles that it names.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140. The code changed after this text.
 
 The doc comment:
 
@@ -37,14 +37,14 @@ None.
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-php/src/request/shown.rs:7`](../../../../../crates/reader-php/src/request/shown.rs#L7)
 - [module `ikarita-reader-php::request::templates`](templates.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/shown.rs:8`](../../../../../crates/reader-php/src/request/shown.rs#L8)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::facts`](../facts.md) · approximate · path in the code · [`crates/reader-php/src/facts.rs:179`](../../../../../crates/reader-php/src/facts.rs#L179)
+- [module `ikarita-reader-php::facts`](../facts.md) · approximate · path in the code · [`crates/reader-php/src/facts.rs:188`](../../../../../crates/reader-php/src/facts.rs#L188)
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-php/src/request/steps.rs:13`](../../../../../crates/reader-php/src/request/steps.rs#L13)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

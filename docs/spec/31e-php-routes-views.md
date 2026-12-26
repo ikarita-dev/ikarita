@@ -4,7 +4,7 @@ title: "ikarita spec 31e — the PHP reader, release B: routes, views and comman
 description: "How release B of the PHP reader reads the routes of Laravel (routes/*.php), Symfony (the attribute Route, routes.yaml, routes.php) and CakePHP (config/routes.php with its fallbacks) into REST entry points on the controller files, lists the Blade, Twig and CakePHP templates and the Inertia pages that a controller renders as its pages, and lists the commands of the three frameworks as CLI entry points; with the forms that give nothing and their entries. The fifth of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:27:19+09:00" }
 ---
 
 This file is the fifth of seven files on the PHP reader (release B,
@@ -77,7 +77,7 @@ the `api` file get the prefix `/api`, or the text of `apiPrefix`.
 | `Route::view('/about', 'about')`, `Route::inertia` | `GET /about` of the App, and the view as its page |
 | `Route::fallback(X)` | `GET /*` of its target |
 | `Route::prefix('x')->get(…)` with no group | the prefix goes before the one of the group, as Laravel does; before a `resource` it does nothing |
-| `Volt::route`, `Route::livewire` | `GET` of the App |
+| `Volt::route`, `Route::livewire` | `GET` of the class of the component, with its view; of the App when the component is a Blade file, or when the map does not find it ([33b](/spec/33b-request-map-work.md), D1060) |
 
 The parameter of a resource is the singular of its last word
 (`photos` → `{photo}`), with `-` as `_`. The reader uses the inflection

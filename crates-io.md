@@ -139,7 +139,8 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
   be related.
 - An address that the code makes when it runs has no line. A queue, an event or a
   relation of another model can hide an address to check.
-- In Laravel, a changed view of a Livewire component can give no address to check.
+- In Laravel, the PHP code of a Livewire component inside a Blade file is not read, so an
+  address to check can be missing.
 - ikarita writes no description by itself. A person or an agent writes them.
 - A shared link holds a map of one moment, and it stops after at most 90 days.
 

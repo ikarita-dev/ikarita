@@ -37,7 +37,7 @@ Indirect: 19 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-php::commands`](commands.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/commands.rs:6`](../../../../crates/reader-php/src/commands.rs#L6)
-- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/entry_points.rs:21`](../../../../crates/reader-php/src/entry_points.rs#L21)
+- [module `ikarita-reader-php::entry_points`](entry_points.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/entry_points.rs:23`](../../../../crates/reader-php/src/entry_points.rs#L23)
 
 Indirect: 1 more part, through the parts above.
 

@@ -2,7 +2,7 @@
 
 use ikarita_model::{NotFollowed, StableName};
 
-use super::Context;
+use super::{Context, livewire};
 use crate::apps::Source;
 use crate::parse::SiteKind;
 
@@ -22,7 +22,10 @@ const RELATIONS: [&str; 11] = [
     "morphtomany",
 ];
 
-/// One sentence for each App whose requests the map follows and that has
+/// What the reader does not follow in a component of Livewire.
+const LIVEWIRE: &str = " For Livewire, it can also miss an address: the map does not read the PHP code in a Blade file, a component name that the code makes, or the layout of a component.";
+
+/// One text for each App whose requests the map follows and that has
 /// such a way. `apps` are the names of the Apps, in their order.
 pub(crate) fn not_followed(context: &Context<'_>, apps: &[StableName]) -> Vec<NotFollowed> {
     let mut found = Vec::new();
@@ -43,10 +46,14 @@ pub(crate) fn not_followed(context: &Context<'_>, apps: &[StableName]) -> Vec<No
             (Source::Laravel, false) => "an event, a queue or a facade",
             _ => continue,
         };
+        let mut text = format!("An address that uses it only through {ways} is not in this list.");
+        if livewire::uses(context.run, at) {
+            text.push_str(LIVEWIRE);
+        }
         found.push(NotFollowed {
             app: apps[at].clone(),
             ending: ".php".to_owned(),
-            text: format!("An address that uses it only through {ways} is not in this list."),
+            text,
         });
     }
     found

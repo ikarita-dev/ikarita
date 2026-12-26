@@ -256,3 +256,5 @@ fn an_app_with_no_route_has_no_way_in_and_says_it() {
     let said = texts.filter(|entry| entry.text == ikarita_model::NO_WAY_IN);
     assert_eq!(said.count(), 1);
 }
+
+mod livewire;

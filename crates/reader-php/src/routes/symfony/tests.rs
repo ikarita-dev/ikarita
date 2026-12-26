@@ -32,7 +32,7 @@ fn lines(drawn: &Drawn) -> Vec<String> {
             let target = match &route.target {
                 Target::Class(class, Some(method)) => format!("{class}::{method}"),
                 Target::Class(class, None) => class.clone(),
-                Target::App => "-".to_owned(),
+                Target::App | Target::Component(_) => "-".to_owned(),
                 Target::Unknown => "?".to_owned(),
             };
             format!("{} {} {target}", route.method, route.path)

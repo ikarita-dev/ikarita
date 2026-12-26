@@ -219,7 +219,8 @@ impl Laravel<'_> {
             "Volt" if first.is("route") => {
                 let path = first.arg(0, "uri").map_or(HOLE.to_string(), Value::open);
                 let path = scope::joined(&scope.prefix, &path);
-                self.add(&["GET".to_owned()], &path, &Target::App, &place);
+                let target = registrar::component(first.arg(1, "componentName"));
+                self.add(&["GET".to_owned()], &path, &target, &place);
                 return Ok(());
             }
             "Artisan" if first.is("command") => {

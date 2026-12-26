@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:23:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:27:19+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -871,6 +871,10 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1018 | 2026-12-26 | **Each router of a Rust app keeps its own prefix** (33d, I30). In the public repository windmill, 44 addresses of the map did not exist: a method of a trait gave the routes of the first type for all types, the two places of a tuple mixed, `nest_service` and a second version of a function with `cfg` lost the prefix, and the fallback of one route was shown as the one of the app. A type that the code does not say is each type with the trait. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 | D1019 | 2026-12-26 | **An address says when the map does not know its start** (33d, 35a, I30). A function with routes that no code calls, and that a call gives to another function, can get a prefix there. Before, the map showed `GET /` as sure; now it is `GET /…`, the list of what is not read names the function, and the card says it in one sentence. In 28 repositories only 2 addresses change, and both were wrong. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 | D1020 | 2026-12-26 | **`/differs.js` and `/differs.css` have at most 21 500 bytes together** (36b; it amends D973, which had 20 500). The sentences that say what the map did not compare (D1015) or could not read made them larger: 21 144 bytes. These sentences are not made shorter, because without them the card says less than the map knows. Only the page of the local server loads the two files. |
+| D1060 | 2026-12-27 | **A name of a Livewire component leads to its class and its view** (33b). In a public forum in Laravel, 9 of 9 components gave no address to check, and a person could believe that nothing uses them. The reader follows the tag, `@livewire`, `Livewire::component`, and the usual names of Livewire 2, 3 and 4. The owner has not confirmed it yet. |
+| D1061 | 2026-12-27 | **The methods that a person starts in a component are `approximate`** (33b, 35a). A page always runs `render` and `mount`. It runs `like` only after a click, so the way of the address does not say that the page writes a like. The owner has not confirmed it yet. |
+| D1062 | 2026-12-27 | **A route of a component has its class and its page** (31e). `Route::livewire('/devices', 'devices.manage')` had no page: in a public app, 1 of 63 routes had a page, and now 24 have one. The owner has not confirmed it yet. |
+| D1063 | 2026-12-27 | **The list says what it misses for Livewire** (33a, 33b), only in an app with Livewire: the PHP code in a Blade file, a name that the code makes, and the layout of a component. The PHP code in a Blade file waits for the feedback of the first readers. The owner has not confirmed it yet. |
 
 # Notes
 

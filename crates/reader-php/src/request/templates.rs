@@ -1,3 +1,4 @@
+use super::livewire::Called;
 use crate::apps::{App, Source};
 use crate::paths::{folder_of, in_folder};
 
@@ -7,6 +8,16 @@ pub(super) enum Named {
     Template(String),
     /// The path that the browser asks for, from the static folder.
     Browser(String),
+    /// A component of Livewire.
+    Component(Called),
+}
+
+/// The component that a list of names is.
+pub(super) fn component(named: &[Named]) -> Option<&Called> {
+    match named {
+        [Named::Component(called)] => Some(called),
+        _ => None,
+    }
 }
 
 /// The words of Blade before the name of a template.
@@ -67,6 +78,9 @@ pub(super) fn of(app: &App, path: &str, text: &str) -> Vec<(u32, Vec<Named>)> {
                     add(number, names);
                 }
             }
+            for called in livewire(line) {
+                add(number, vec![Named::Component(called)]);
+            }
             for name in ASSETS
                 .iter()
                 .flat_map(|word| after(line, word))
@@ -115,6 +129,32 @@ pub(super) fn of(app: &App, path: &str, text: &str) -> Vec<(u32, Vec<Named>)> {
         }
     }
     found
+}
+
+/// The components of Livewire in a line: `<livewire:orders.row />`,
+/// `@livewire('orders.row')` and `@livewire(\App\Livewire\Row::class)`.
+fn livewire(line: &str) -> Vec<Called> {
+    let tags = after(line, "<livewire:").map(|rest| {
+        let end =
+            rest.find(|c: char| !(c.is_ascii_alphanumeric() || matches!(c, '-' | '.' | '_' | ':')));
+        rest[..end.unwrap_or(rest.len())].to_owned()
+    });
+    let tags = tags.filter(|name| !matches!(name.as_str(), "" | "dynamic-component" | "is"));
+    let calls = after(line, "@livewire(").filter_map(|rest| {
+        let end = rest.find([',', ')']).unwrap_or(rest.len());
+        let first = rest[..end].trim();
+        if let Some(class) = first.strip_suffix("::class") {
+            // A short name can be of any namespace.
+            let class = class.trim_start_matches('\\');
+            return class
+                .contains('\\')
+                .then(|| Called::Class(class.to_owned()));
+        }
+        // `'row' . $kind` is no fixed name.
+        let name = quoted(first).filter(|name| first.len() == name.len() + 2)?;
+        Some(Called::Name(name.to_owned()))
+    });
+    tags.map(Called::Name).chain(calls).collect()
 }
 
 /// The text after each place of a word in a line.

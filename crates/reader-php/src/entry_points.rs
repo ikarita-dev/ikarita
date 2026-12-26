@@ -15,10 +15,16 @@ use crate::jobs::{self, Jobs, Task};
 use crate::kinds::{PHP_APP, PHP_FILE};
 use crate::parse::{Decl, HOLE};
 use crate::parts::name;
-use crate::request::{Answer, Folders, Passes, RouteTo, Shows, is_mailer};
+use crate::request::{
+    Answer, Folders, Livewire, Passes, Registered, RouteTo, Shows, is_mailer, registered,
+};
 use crate::routes::{Drawn, Target, cake, laravel, symfony};
 use crate::run::Run;
 use crate::views::{self, Shown, Views};
+
+mod places;
+
+use places::{page_of, place_of};
 
 /// Adds each item one time to its part.
 struct Items<'p> {
@@ -59,60 +65,6 @@ impl Items<'_> {
     }
 }
 
-/// The line of a method of a class, else of the class (31e, D576).
-fn place_of(files: &PhpFiles, path: &str, class: &str, method: Option<&str>) -> Place {
-    let decls = files.code(path).map_or(&[][..], |file| &file.decls);
-    let decl = decls
-        .iter()
-        .find(|decl| decl.name.eq_ignore_ascii_case(class))
-        .or_else(|| decls.first());
-    let Some(decl) = decl else {
-        return Place::file(path);
-    };
-    let method = method.unwrap_or("__invoke");
-    let line = decl
-        .methods
-        .iter()
-        .find(|known| known.name.eq_ignore_ascii_case(method))
-        .map_or(decl.line, |known| known.line);
-    Place::line(path, line)
-}
-
-/// The page that a route shows (33a, "The routes"): the first view inside its
-/// method. A view that the method calls wins over the one of its name.
-fn page_of(
-    files: &PhpFiles,
-    path: &str,
-    class: &str,
-    method: Option<&str>,
-    shown: &[Shown],
-) -> Option<String> {
-    let decls = &files.code(path)?.decls;
-    let decl = decls
-        .iter()
-        .find(|decl| decl.name.eq_ignore_ascii_case(class))
-        .or_else(|| decls.first())?;
-    let method = method.unwrap_or("__invoke");
-    let start = decl
-        .methods
-        .iter()
-        .find(|known| known.name.eq_ignore_ascii_case(method))?
-        .line;
-    let lines = decls.iter().flat_map(|decl| {
-        decl.methods
-            .iter()
-            .map(|method| method.line)
-            .chain([decl.line])
-    });
-    let end = lines.filter(|line| *line > start).min().unwrap_or(u32::MAX);
-    let mut own: Vec<&Shown> = shown
-        .iter()
-        .filter(|shown| (start..end).contains(&shown.line))
-        .collect();
-    own.sort_by_key(|shown| (shown.line == start, shown.line));
-    own.first().map(|shown| shown.page.label.clone())
-}
-
 /// The packages that say what an App is for.
 struct Stack {
     laravel: bool,
@@ -141,6 +93,7 @@ pub(crate) struct Found {
     pub entries: Vec<NotLookedFor>,
     pub jobs: Jobs,
     pub passes: Passes,
+    pub registered: Registered,
 }
 
 /// Adds the routes, the views and the commands of each App to the parts that
@@ -178,6 +131,14 @@ pub(crate) fn add(
         });
     }
     let classes = Classes::new(repo, run, kept, files);
+    let registered = registered(run, kept, files)?;
+    let livewire = Livewire {
+        repo,
+        run,
+        files,
+        classes: &classes,
+        registered: &registered,
+    };
     let mut items = Items {
         at: parts
             .iter()
@@ -191,9 +152,10 @@ pub(crate) fn add(
     let mut tasks: Vec<(usize, Task)> = Vec::new();
     let mut names: HashMap<(usize, String), StableName> = HashMap::new();
     let mut passes = Passes::default();
-    for (at, (pattern, drawn)) in drawn.into_iter().enumerate() {
+    for (at, (pattern, mut drawn)) in drawn.into_iter().enumerate() {
         let app = &run.apps.list[at];
         let app_name = name(&PHP_APP, &app.folder)?;
+        livewire.routes(at, &mut drawn)?;
         list.extend(drawn.entries);
         tasks.extend(drawn.tasks.into_iter().map(|task| (at, task)));
         let unit = app.manifest.as_deref().unwrap_or(&app.folder);
@@ -237,7 +199,11 @@ pub(crate) fn add(
                 let Some(file) = files.code(path) else {
                     continue;
                 };
-                let (pages, open) = views.of_file(path, file);
+                let (mut pages, open) = views.of_file(path, file);
+                if let Some((names, line)) = livewire.views(at, path) {
+                    let page = names.iter().find_map(|name| views.of_name(name));
+                    pages.extend(page.map(|page| Shown { page, line }));
+                }
                 list.extend(open);
                 let part = name(&PHP_FILE, path)?;
                 let mail = is_mailer(app, files, path);
@@ -284,7 +250,7 @@ pub(crate) fn add(
             let label = format!("{} {}", route.method, route.path);
             let declared = route.place.clone();
             let (part, place, page, to) = match &route.target {
-                Target::App => {
+                Target::App | Target::Component(_) => {
                     let page = of_routes.iter().find(|(place, _)| *place == route.place);
                     let page = page.map(|(_, label)| label.clone());
                     let to = page.as_ref().and_then(|_| passes.page_at(at, &route.place));
@@ -304,6 +270,9 @@ pub(crate) fn add(
                     let place = place_of(files, &path, class, method);
                     let shown = of_files.get(path.as_str()).map_or(&[][..], Vec::as_slice);
                     let page = page_of(files, &path, class, method, shown);
+                    // The view of a component with no `render`.
+                    let own = shown.first().filter(|_| livewire.is_component(at, &path));
+                    let page = page.or_else(|| Some(own?.page.label.clone()));
                     let part = name(&PHP_FILE, &path)?;
                     let to = Stop::member(&path, method.unwrap_or("__invoke"));
                     passes.answers.push(Answer {
@@ -344,5 +313,6 @@ pub(crate) fn add(
         entries: list.into_iter().collect(),
         jobs,
         passes,
+        registered,
     })
 }

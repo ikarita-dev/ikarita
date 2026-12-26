@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The components of Livewire ([33b](/spec/33b-request-map-work.md), D1060 to D1063), on `fix/livewire-views`; nothing is published. In laravel.io the 9 components now have their addresses to check, and no file lost an address; in larapaper 24 of 63 routes have a page, before 1.
 - The guide for new engineers ([30b](/spec/30b-agent-install.md)), on `docs/guide-for-new-engineers`; nothing is published. Seven short pages, a reference of nine pages, a README of less than 250 lines, `CHANGELOG.md`, `CONTRIBUTING.md` and the form `What stopped you?`.
 
 ## 2026-12-26

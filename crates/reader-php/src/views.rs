@@ -4,7 +4,7 @@ use crate::apps::{App, Source};
 use crate::cake::delimited;
 use crate::entries::{VIEW_NOT_FIXED, entry};
 use crate::parse::{HOLE, PhpFile, argument};
-use crate::paths::{file_name, in_folder};
+use crate::paths::{below, file_name, in_folder};
 use crate::routes::ViewName;
 use crate::routes::cake::{actions, controller};
 
@@ -70,6 +70,10 @@ impl Views<'_> {
             ViewName::Twig(name) => ["templates", "app/Resources/views"]
                 .iter()
                 .find_map(|folder| self.page(in_folder(&root(folder), name), name, TWIG)),
+            ViewName::File(path) => {
+                let label = below(&root("resources/views"), path);
+                self.page(path.clone(), label, BLADE)
+            }
             ViewName::Blade(_) => None,
         }
     }
