@@ -9,6 +9,7 @@ use super::read;
 
 mod not_reached;
 mod places;
+mod skips;
 mod views;
 
 /// The code that starts each app of these tests.

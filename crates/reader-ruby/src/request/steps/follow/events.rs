@@ -30,7 +30,8 @@ impl<'f> Follow<'f> {
             sure: true,
             is_new: None,
         };
-        for (_, own) in self.classes.macros(path) {
+        let macros = self.classes.macros(path).into_iter();
+        for (_, own) in macros.filter(|(_, own)| own.within.is_none()) {
             for event in names::hooked(&own.name, own.option("on").unwrap_or_default()) {
                 let from = Stop::member(path, event);
                 for name in &own.args {

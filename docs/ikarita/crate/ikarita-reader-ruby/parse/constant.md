@@ -36,7 +36,7 @@ None.
 
 - [module `ikarita-reader-ruby::parse::chain`](chain.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/chain.rs:7`](../../../../../crates/reader-ruby/src/parse/chain.rs#L7)
 - [module `ikarita-reader-ruby::parse::dsl`](dsl.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/dsl.rs:13`](../../../../../crates/reader-ruby/src/parse/dsl.rs#L13)
-- [module `ikarita-reader-ruby::parse::inside`](inside.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:9`](../../../../../crates/reader-ruby/src/parse/inside.rs#L9)
+- [module `ikarita-reader-ruby::parse::inside`](inside.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/parse/inside.rs:11`](../../../../../crates/reader-ruby/src/parse/inside.rs#L11)
 - [module `ikarita-reader-ruby::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/walk.rs:11`](../../../../../crates/reader-ruby/src/parse/walk.rs#L11)
 
 ## Neighbours

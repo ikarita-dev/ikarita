@@ -140,7 +140,7 @@ pub(super) fn levels<'f>(
             prefix,
             file: Some(file),
         });
-        let decl = file.decls.iter().find(|decl| decl.superclass.is_some());
+        let decl = file.main(&own);
         let Some((decl, above)) = decl.and_then(|decl| Some((decl, decl.superclass.as_ref()?)))
         else {
             break;

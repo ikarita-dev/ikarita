@@ -27,6 +27,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 3 relations of parts inside · [`crates/reader-ruby/src/parse/address.rs:9`](../../../../crates/reader-ruby/src/parse/address.rs#L9)
+- [module `ikarita-reader-ruby::index`](~69ndex.md) · approximate · path in the code · [`crates/reader-ruby/src/parse.rs:151`](../../../../crates/reader-ruby/src/parse.rs#L151)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 

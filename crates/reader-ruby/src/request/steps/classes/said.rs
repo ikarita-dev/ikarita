@@ -28,7 +28,8 @@ impl<'f> Names<'f> {
         for member in &file.inside.members {
             names.members.entry(&member.name).or_insert(member);
         }
-        for own in &file.inside.macros {
+        let macros = file.inside.macros.iter();
+        for own in macros.filter(|own| own.within.is_none()) {
             let all = own.args.iter().map(String::as_str);
             match own.name.as_str() {
                 "attr_reader" | "attr_accessor" => names.attributes.extend(all),
