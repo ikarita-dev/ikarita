@@ -72,6 +72,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/setup/ci_job.rs:110`](../../src/setup/ci_job.rs#L110)
   - [`src/sharing/record.rs:120`](../../src/sharing/record.rs#L120)
   - [`src/write.rs:177`](../../src/write.rs#L177)
+  - [`xtask/src/ci/oldest.rs:15`](../../xtask/src/ci/oldest.rs#L15)
   - [`xtask/src/exceptions.rs:30`](../../xtask/src/exceptions.rs#L30)
   - [`xtask/src/files.rs:54`](../../xtask/src/files.rs#L54)
   - [`xtask/src/readme.rs:81`](../../xtask/src/readme.rs#L81)
@@ -102,7 +103,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 910 parts have no description.
+0 of 911 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
