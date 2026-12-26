@@ -143,6 +143,7 @@
 .owner, .indirect-count { font-size: 12px; color: var(--soft); }
 .places { display: flex; flex-direction: column; }
 .indirect-count, .none-here { margin: 6px 0 0; }
+.card-head + .none-here { margin-top: 14px; }
 .none-here { font-style: italic; color: var(--quiet); }
 
 /* A place in the code. */

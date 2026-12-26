@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:42:44+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -95,6 +95,8 @@ Other files that it passes 77
 What the map does not follow
 ```
 
+- An address with `…` has one sentence below its title: `The map does not know the part of this
+  address that it shows as “…”.` It is the same for each language (D1019).
 - The order is fixed: the routes, the code, reads, writes, queries with no
   known table, services, the page. It is the order of the kinds, not a promise
   about each line of code.

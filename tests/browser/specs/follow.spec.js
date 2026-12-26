@@ -255,4 +255,28 @@ test.describe('with the local server', () => {
       fs.rmSync(scratch, { recursive: true, force: true });
     }
   });
+
+  test('the card of an address with an open part says so, with the space of a section', async ({ page }) => {
+    const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'follow-')));
+    const server = await serve(ScratchRepo.ofExample(scratch, 'cakes', 'php-laravel-routes', 'cakes'), ['open']);
+    try {
+      await page.goto(`${server.url}#follow=${encode('GET /…/map')}`);
+      const said = page.locator('.card-head + p');
+      for (const theme of ['ink', 'paper']) {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.getByRole('button', { name: theme, exact: true }).click();
+        for (const width of [1280, 390]) {
+          await page.setViewportSize({ width, height: 800 });
+          await expect(said).toHaveText('The map does not know the part of this address that it shows as “…”.');
+          await expect(said).toBeInViewport();
+          await expect(said).toHaveCSS('margin-top', '14px');
+        }
+      }
+      await page.goto(`${server.url}#follow=${encode('GET /cakes')}`);
+      await expect(page.locator('.card-head + p')).toHaveCount(0);
+    } finally {
+      await stop(server);
+      fs.rmSync(scratch, { recursive: true, force: true });
+    }
+  });
 });

@@ -4,7 +4,7 @@ title: "ikarita spec 33d — the path of a request in a Rust app: the facts and 
 description: "The facts of the Rust reader for the picture of 33c: the routes of axum with their joined prefixes, the steps from a handler to each function, template, script and table, the rules to follow a call by its written types, the tables of the migrations, the example, the speed, the order of work and the decisions."
 tags: [ikarita, spec, reader, rust, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:26:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:42:44+09:00" }
 ---
 
 [33c](/spec/33c-request-map-rust.md) says what a person sees. This file has
@@ -61,21 +61,31 @@ of the entry points. It now follows the routers between functions (D836):
 | `.nest("/admin", admin::router())` | the routes of that function, each with the prefix; a function in two nests gives two URLs |
 | `let app = app.nest(...)` | the variable is followed in the function |
 | `with_state`, `layer`, `route_layer`, a function that takes a router and gives one | the same routes |
-| `.fallback(f)` | the entry point `ANY /*`, with the prefix of its nest |
+| `.fallback(f)` of a router | the entry point `ANY /*`, with the prefix of its nest; the one of a method router (`get(f).fallback(g)`) is no address |
+| `.nest_service("/admin", admin::router())` | as `nest`, when the service is a router of the repository |
+| `source.routes()` of a trait | the routes of the type that the call gives; a type that the code does not say is each type with the trait (D1018) |
+| `let (open, closed) = routers()` | each place of the tuple has its own router |
+| two functions with one name and a `cfg` condition | the routes of each one, with the same prefix |
 | `on(MethodFilter::GET, f)` | the method of the filter |
 
 - A prefix that the code gives only when it runs is `…` in the label, as in
   31e: `GET /…/orders`. The label is never a wrong path. The entry `Axum
   routes or prefixes that are not a string literal or a string constant`
   names the call.
+- **A function with routes that the code only passes as a value** (`serve(ui_routes)`) can get
+  a prefix in the other function. When no code calls it, its addresses start with `/…`:
+  `GET /…/{*path}` (D1019). The entry `Axum routes of a function that the code passes as a value:
+  the map cannot read the start of their address, and shows it as …` names the function.
+- **A route in an `if`** shows as each other route. A constant of a type that switches it off
+  (`if T::HAS_TEST`) is not read, so the map can show an address that one type does not have.
 - A router that no other function uses is a root. A route in a router that
   reaches no root keeps its own path. The reader decides both only after it read
   the routers of all crates (D1014): a function of another crate can use the
   router. Each route belongs to the App with the root.
 - The part of the route is the module of its handler, as today (D365), now
   also through a re-export (`pub use`).
-- `.route_service` and `.nest_service` are no code of the app: the reader
-  does not give them as a route. The static folders come from 28a.
+- `.route_service`, and `.nest_service` with no router of the repository, are no code of the
+  app: the reader does not give them as a route. The static folders come from 28a.
 
 # How a call is followed
 
@@ -262,6 +272,8 @@ card says it.
 | D871 | The addresses to check of an app that "can" reach a file |
 | D872 | A route passes each file that joins its routers |
 | D873 | What is approximate in a template, and the libraries of other routes |
+| D1018 | Each router keeps its own prefix: traits, tuples, services and `cfg` |
+| D1019 | A router that is passed as a value has an open start |
 | D844 | The static folder of the files that the program holds |
 
 # Related
