@@ -92,6 +92,23 @@ fn the_json_has_the_text_and_the_same_facts() {
     assert!(said.contains(&format!("{check} of {} URLs", own["urls"]["total"])));
 }
 
+/// The box of `routes/` in the picture has only the URLs of its own files
+/// (D1071): here 11. The comment has the number of the App.
+#[test]
+fn the_number_of_all_urls_is_the_number_of_the_app() {
+    let repo = TestRepo::with_example("php-laravel-theatre");
+    let app = repo.read("bootstrap/app.php");
+    let web = "web: __DIR__.'/../routes/web.php'";
+    let app = app.replace(web, &format!("{web}, health: '/up'"));
+    repo.write("bootstrap/app.php", &app);
+    repo.commit_all();
+    let show = "app/Http/Controllers/ShowController.php";
+    let text_of_show = repo.read(show).replace("'about'", "'other'");
+    repo.write(show, &text_of_show);
+    let ran = repo.run(&["comment", "--since", "HEAD"]);
+    assert!(text(&ran).contains(" of 12 URLs "), "{}", ran.stdout);
+}
+
 #[test]
 fn a_change_of_tests_and_documents_has_no_comment() {
     let repo = with_branch(|repo| {

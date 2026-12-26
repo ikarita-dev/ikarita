@@ -73,7 +73,8 @@ the note `no-comment` on standard error, and exits 0.
   URLs of before that are still there.
 - **A file that only lists URLs** (D1043): a URL has its route there, and no request runs its
   code. Its cell says `lists URLs`.
-- **All URLs** are the ones of the Apps with a URL in the lists. With more than one App, each URL has the
+- **All URLs** are the ones of the Apps with a URL in the lists. This is the number of the App, and not
+  of one box of the picture, which has only the URLs of its own files (D1071). With more than one App, each URL has the
   name of its App.
 - **`run the changed code`** (D1054): the code of a function on the way is different, with no
   comments. Each function of a changed file counts, also one that uses no table and no service.

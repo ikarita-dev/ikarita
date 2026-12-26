@@ -50,6 +50,8 @@ fn a_raise_of_the_hook_puts_it_in_the_commit_and_leaves_an_edit_out() {
 fn a_repository_with_no_comment_gets_no_file() {
     let fresh = Fresh::new();
     older(&fresh);
-    fresh.tool(&["map"]);
+    let ran = fresh.tool(&["map"]);
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    assert!(!(ran.stdout + &ran.stderr).contains("comment"));
     assert!(!fresh.repo.root.join(FILE).exists());
 }
