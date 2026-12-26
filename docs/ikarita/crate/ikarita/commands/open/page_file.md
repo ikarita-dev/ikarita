@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands::open::running`](running.md) · approximate · `use` line · [`src/commands/open/running.rs:15`](../../../../../../src/commands/open/running.rs#L15)
+- [module `ikarita::commands::open::running`](running.md) · approximate · `use` line · [`src/commands/open/running.rs:16`](../../../../../../src/commands/open/running.rs#L16)
 
 Indirect: 4 more parts, through the parts above.
 

@@ -76,7 +76,11 @@ pub fn handle(mut stream: TcpStream, site: &Site) {
         Err(_) => None,
     };
     match request {
-        Some(request) => send(&mut stream, &site.answer(&request)),
+        // A connection with no request is no sign of a page and has no answer
+        // to wait for: a browser opens some that it never uses.
+        Some(request) => site
+            .signs
+            .during(|| send(&mut stream, &site.answer(&request))),
         None => {
             let _ = stream.shutdown(std::net::Shutdown::Both);
         }
@@ -116,7 +120,7 @@ pub fn accept(listener: &TcpListener, site: &Site, closed: &AtomicBool) {
                 break;
             }
             if let Ok((stream, _)) = accepted {
-                scope.spawn(|| site.signs.during(|| handle(stream, site)));
+                scope.spawn(|| handle(stream, site));
             }
         }
     });

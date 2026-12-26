@@ -18,6 +18,11 @@ use super::served::{place_of, start, stop};
 /// The stand-in asks for the page, as a browser does.
 const ASKS: &str = "curl -s -L -o /dev/null \"$1\"";
 
+/// A port of the system for the servers of this test. The usual ports are the
+/// same for each test, so another test could take a port that is free for a
+/// moment, between the old server and the new one.
+const OWN_PORT: &str = "IKARITA_TEST_OWN_PORT";
+
 /// A server that continues. A test that fails leaves no process.
 struct Left {
     address: String,
@@ -38,7 +43,12 @@ impl Left {
     fn open(repo: &TestRepo, quiet: &str) -> (Left, Value) {
         let path = fake_browser(repo, ASKS);
         let quiet = OsString::from(quiet);
-        let env = [("PATH", &path), ("IKARITA_TEST_QUIET_MS", &quiet)];
+        let own = OsString::from("1");
+        let env = [
+            ("PATH", &path),
+            ("IKARITA_TEST_QUIET_MS", &quiet),
+            (OWN_PORT, &own),
+        ];
         // `output` waits for the end of both streams: the server has none.
         let ran = repo.run_with(&["open", "--json", "view=change"], &env);
         assert_eq!(ran.code, Some(0), "{}", ran.stderr);
@@ -173,7 +183,8 @@ fn a_new_open_replaces_the_server_of_its_repository_only() {
     let key = old.key();
     let (new, _) = Left::open(&one, "20000");
     assert!(old.ends(SOON), "the old server stays");
-    // The new map is on the same port: a page of before learns it.
+    // The new map is on the same port, and the system gives each other server
+    // another one: a page of before learns that a new map is there.
     assert_eq!(place(&new.address), place(&old.address));
     assert!(
         new.ask(&place_of(&old.address).1, "")
@@ -194,7 +205,12 @@ fn with_no_request_of_a_browser_nothing_continues() {
     let repo = TestRepo::with_example("rust-one-crate");
     let path = fake_browser(&repo, "exit 0");
     let wait = OsString::from("300");
-    let env = [("PATH", &path), ("IKARITA_TEST_BROWSER_MS", &wait)];
+    let own = OsString::from("1");
+    let env = [
+        ("PATH", &path),
+        ("IKARITA_TEST_BROWSER_MS", &wait),
+        (OWN_PORT, &own),
+    ];
     let ran = repo.run_with(&["open", "--json"], &env);
     let open = &serde_json::from_str::<Value>(&ran.stdout).expect("JSON")["open"];
     assert_eq!(

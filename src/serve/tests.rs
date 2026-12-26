@@ -2,6 +2,7 @@
 //! "Safety", the limits, an unknown stable name, the write by rename, and
 //! the steps of the port.
 
+use std::io::{Read, Write};
 use std::path::PathBuf;
 
 use super::http::{Request, answer_bytes};
@@ -308,4 +309,41 @@ fn a_load_of_the_page_makes_one_call_of_git() {
     assert_eq!(calls.lines().count(), 1, "{calls}");
     assert!(calls.contains("check-ignore"), "{calls}");
     let _ = std::fs::remove_dir_all(&root);
+}
+
+/// Ends `accept` also when the test fails: else the scope of its threads
+/// waits for ever, and the message of the failure never comes.
+struct Closes<'a>(u16, &'a std::sync::atomic::AtomicBool);
+
+impl Drop for Closes<'_> {
+    fn drop(&mut self) {
+        super::close(self.0, self.1);
+    }
+}
+
+/// A browser opens connections that it does not use. Before, each one held
+/// the old server for a second, and the new one could lose its port.
+#[test]
+fn a_connection_with_no_request_does_not_hold_a_server_that_ends() {
+    let (listener, port) = super::bind(0..=0).expect("a port");
+    let site = site(folder("idle"));
+    let closed = std::sync::atomic::AtomicBool::new(false);
+    let minute = std::time::Duration::from_secs(60);
+    std::thread::scope(|scope| {
+        let _closes = Closes(port, &closed);
+        scope.spawn(|| super::accept(&listener, &site, &closed));
+        let place = (std::net::Ipv4Addr::LOCALHOST, port);
+        let _idle = std::net::TcpStream::connect(place).expect("it listens");
+        // The answer to a later connection: the server knows the first one.
+        let mut next = std::net::TcpStream::connect(place).expect("it listens");
+        next.set_read_timeout(Some(minute)).expect("a limit");
+        next.write_all(b"GET / HTTP/1.1\r\n\r\n")
+            .expect("a request");
+        next.read_to_end(&mut Vec::new()).expect("an answer");
+        site.signs.end();
+        assert!(
+            site.signs.wait_for_end(minute),
+            "an open connection holds it"
+        );
+    });
 }

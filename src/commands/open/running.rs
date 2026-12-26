@@ -7,18 +7,24 @@
 use std::fs;
 use std::io::{self, Read, Write};
 use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
+use std::ops::RangeInclusive;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use ikarita_model::NAME;
 
 use super::page_file::write_private;
+use crate::serve::bind;
 use crate::serve::routes::stop_path;
-use crate::serve::{FIRST_PORT, LAST_PORT, bind};
 
-/// The longest wait for the old server.
+/// The longest wait for the answer of the old server.
 const WAIT: Duration = Duration::from_secs(1);
-const STEP: Duration = Duration::from_millis(20);
+/// The longest wait until it closed its port: longer than the time that it
+/// gives to its last answers (`serve::signs`).
+const CLOSES: Duration = Duration::from_secs(2);
+/// Short: between the end of the old server and the next try, another
+/// program can take the port.
+const STEP: Duration = Duration::from_millis(2);
 
 /// The file with the port and the key of the server of one repository.
 pub struct Running(PathBuf);
@@ -43,24 +49,25 @@ impl Running {
     }
 
     /// Stops the old server, then gives a listener: on its port when that is
-    /// free now, so a page of before says that a new map is there.
+    /// free now, so a page of before says that a new map is there. Else on
+    /// the first free one of `ports`.
     ///
     /// # Errors
     ///
     /// The error of the system when no port is free.
-    pub fn replace(&self) -> io::Result<(TcpListener, u16)> {
+    pub fn replace(&self, ports: RangeInclusive<u16>) -> io::Result<(TcpListener, u16)> {
         if let Some((port, key)) = self.read()
             && stop(port, &key).unwrap_or(false)
         {
-            let tries = WAIT.as_millis() / STEP.as_millis();
-            for _ in 0..tries {
+            let asked = Instant::now();
+            while asked.elapsed() < CLOSES {
                 if let Ok(listener) = TcpListener::bind((Ipv4Addr::LOCALHOST, port)) {
                     return Ok((listener, port));
                 }
                 std::thread::sleep(STEP);
             }
         }
-        bind(FIRST_PORT..=LAST_PORT)
+        bind(ports)
     }
 
     /// Keeps the port and the key. With no file, the next `open` starts one
@@ -96,7 +103,7 @@ fn stop(port: u16, key: &str) -> io::Result<bool> {
 #[cfg(test)]
 mod tests {
     use std::io::{Read, Write};
-    use std::net::{Ipv4Addr, TcpListener};
+    use std::net::{Ipv4Addr, TcpListener, TcpStream};
 
     use super::{Running, stop};
 
@@ -108,6 +115,16 @@ mod tests {
         let running = Running::beside(&folder, "shop-00.html");
         std::fs::write(&running.0, text).expect("a file");
         running
+    }
+
+    /// Wakes the program also when the test fails: else the scope waits for
+    /// ever for its `accept`, and the message of the failure never comes.
+    struct Wakes(u16);
+
+    impl Drop for Wakes {
+        fn drop(&mut self) {
+            let _ = TcpStream::connect((Ipv4Addr::LOCALHOST, self.0));
+        }
     }
 
     #[test]
@@ -125,8 +142,10 @@ mod tests {
                     .expect("an answer");
                 start
             });
-            let (_listener, own) = running.replace().expect("a listener");
+            let wakes = Wakes(port);
+            let (_listener, own) = running.replace(0..=0).expect("a listener");
             assert_ne!(own, port);
+            drop(wakes);
             assert_eq!(&program.join().expect("the program runs"), b"POST");
         });
     }
@@ -137,11 +156,15 @@ mod tests {
         let port = free.local_addr().expect("an address").port();
         drop(free);
         assert!(stop(port, KEY).is_err());
-        assert!(file("dead", &Running::text(port, KEY)).replace().is_ok());
+        assert!(
+            file("dead", &Running::text(port, KEY))
+                .replace(0..=0)
+                .is_ok()
+        );
         for text in ["", "4317", "x\ny\n", "4317\nshort\n", "99999\n"] {
             let running = file("damaged", text);
             assert!(running.read().is_none(), "{text}");
-            assert!(running.replace().is_ok());
+            assert!(running.replace(0..=0).is_ok());
         }
     }
 
