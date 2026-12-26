@@ -135,9 +135,11 @@ function routesSection(part, world) {
   if (!hasFact(part, 'urls')) return null;
   const app = nearestApp(part, world.parts);
   const rows = routeGroups(world.reach.routes.filter(({ owner, left }) => !left && nearestApp(owner, world.parts) === app), world.ways);
-  const hint = element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
+  // Only some frameworks name the page of a route.
+  const paged = rows.some(({ page }) => page !== '—');
+  const hint = paged && element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
   return findSection('routes', 'All routes', hint, (finds) => {
     const found = rows.filter((row) => finds(row.path));
-    return [new Set(found.map((row) => row.path)).size, routeList(found, world)];
+    return [new Set(found.map((row) => row.path)).size, routeList(found, world, paged)];
   }, '.route');
 }

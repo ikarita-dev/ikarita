@@ -6,7 +6,7 @@
 // button Delete link deletes it; with the service down, the page shows
 // the reason and the command.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { NAME } = require('../support/repo');
 const { pages, fileUrl, snapshot, shown } = require('../support/page');
 

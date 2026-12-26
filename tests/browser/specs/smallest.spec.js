@@ -2,7 +2,7 @@
 // an app of one file. In a Rust app with one file and a route, the page had
 // no picture to open, and it stayed empty.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, open } = require('../support/page');
 const { APPS } = require('../support/smallest');
 

@@ -272,8 +272,10 @@ function makeWhy(page) {
     if (code.length === 0) return null;
     const list = checkSection(only(commit), CARD_ADDRESSES);
     const apps = [...new Set(code.map(appOf))].filter((app) => follows(app) !== null);
-    const lines = apps.filter((app) => !list || !follows(app)).map((app) => element('p', 'none-here',
-      `${apps.length > 1 ? `${app.label}: ` : ''}${follows(app) ? unread ? `{{NAME}} cannot read ${unread}, so it does not know all addresses.` : 'The map found no address that uses this change.' : NO_ADDRESSES}`));
+    const word = (app) => (follows(app) ? !list && !unread && 'The map found no address that uses this change.' : NO_ADDRESSES);
+    const lines = apps.filter(word).map((app) => element('p', 'none-here', `${apps.length > 1 ? `${app.label}: ` : ''}${word(app)}`));
+    // An App can be gone from the map, so its name is on no line.
+    if (unread && (list || apps.length > 0)) lines.push(element('p', 'none-here', `{{NAME}} cannot read ${unread}, so it does not know all addresses.`));
     return list ? append(list, lines) : (lines.length > 0 && section('to-check', 'Addresses to check', null, lines));
   }
 
@@ -295,7 +297,8 @@ function makeWhy(page) {
         element('div', 'card-buttons', [actionButton('card-button', 'All changes', () => choose(null)), step('Newer', commits[at - 1]), step('Older', commits[at + 1])]),
       ]),
       section('why', 'Why', null, reason(commit)),
-      codeOf(all).map(appOf).some((app) => follows(app) && differs.has(app)) && differs.section(commit.commit),
+      // The App of a file that cannot be read is gone from the map.
+      codeOf(all).map(appOf).some((app) => follows(app) && (unread || differs.has(app))) && differs.section(commit.commit),
       toCheck(commit, all),
       section('where', 'Where', plural(commit.files.length, 'file'), all.map(({ name, quiet, paths }) => place(name, quiet, paths))),
     ];

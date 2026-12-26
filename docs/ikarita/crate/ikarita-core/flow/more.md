@@ -15,7 +15,8 @@ x-ikarita-format: "1"
 ## What it does
 
 > The helpers that the picture has room for (33c): the ones that the most
-> parts use, then `+N more`. The view Change shows each changed one.
+> parts use, then `+N more`. The view Change shows each changed one, and
+> each end of a new or removed line.
 
 ## Entry points and pages
 
@@ -23,13 +24,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:7`](../../../../../crates/core/src/flow/more.rs#L7)
-- [module `ikarita-core::flow::source`](source.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:9`](../../../../../crates/core/src/flow/more.rs#L9)
-- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/more.rs:11`](../../../../../crates/core/src/flow/more.rs#L11)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:8`](../../../../../crates/core/src/flow/more.rs#L8)
+- [module `ikarita-core::flow::source`](source.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:10`](../../../../../crates/core/src/flow/more.rs#L10)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/more.rs:12`](../../../../../crates/core/src/flow/more.rs#L12)
 
 ## Used by
 
-- [module `ikarita-core::flow::level`](level.md) · approximate · path in the code · [`crates/core/src/flow/level.rs:180`](../../../../../crates/core/src/flow/level.rs#L180)
+- [module `ikarita-core::flow::level`](level.md) · approximate · path in the code · [`crates/core/src/flow/level.rs:187`](../../../../../crates/core/src/flow/level.rs#L187)
 
 Indirect: 4 more parts, through the parts above.
 

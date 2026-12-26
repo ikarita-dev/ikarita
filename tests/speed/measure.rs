@@ -99,7 +99,11 @@ pub fn run(command: &Command, folder: &Path) -> Run {
 pub fn report(round: usize, lines: &[Line]) {
     let mut stderr = std::io::stderr().lock();
     for line in lines {
-        let mark = if line.over { "OVER " } else { "" };
+        let mark = match (line.over, line.near) {
+            (true, _) => "OVER ",
+            (false, true) => "NEAR ",
+            (false, false) => "",
+        };
         let _ = writeln!(
             stderr,
             "speed: round {round} of {ROUNDS}: {mark}{}",

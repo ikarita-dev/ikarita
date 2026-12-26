@@ -5,7 +5,7 @@
 // 30 items of `Entry points and pages` (D314); the zoom when the card opens
 // (D326, D331); and the grammar of the line of facts.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { inPage } = require('../support/checks');
 const { pages, snapshot, canonical, watch, open, goTo, selectBox } = require('../support/page');
 const { NEXT_PAGES } = require('../support/addresses');
@@ -83,7 +83,7 @@ test('the card lists the first 30 items, and the rest behind and N more', async 
   const total = await entries.locator('.entry').count();
   expect(total).toBeGreaterThanOrEqual(NEXT_PAGES);
   await expect(entries.locator('.count-chip')).toHaveText(String(total));
-  await expect(entries.locator(':scope > .entry-list > .entry')).toHaveCount(30);
+  await expect(entries.locator('.entry:not(details .entry)')).toHaveCount(30);
   const more = entries.locator('details summary');
   await expect(more).toHaveText(`and ${total - 30} more`);
   await expect(entries.locator('details .entry').first()).toBeHidden();

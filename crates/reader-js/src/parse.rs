@@ -74,6 +74,7 @@ pub(crate) struct JsFile {
     pub given: Vec<crate::taken::Given>,
     /// Where it sets up a sign-in library.
     pub signs_in: Vec<crate::sign_in::SetUp>,
+    pub adapter: Option<crate::sign_in::adapter::Adapter>,
     /// The names that the file exports at its top (22c).
     pub named: Vec<crate::named::Named>,
     /// The functions at its top, exported or not.
@@ -96,6 +97,12 @@ pub(crate) struct JsFile {
     /// The tables that the file declares, and the calls that can be queries.
     pub tables: Vec<crate::data_calls::TableOfCode>,
     pub queries: Vec<crate::data_calls::Query>,
+    pub relations: Vec<crate::relations::Relation>,
+    /// The lines of the queries whose table the reader does not read: a text
+    /// of SQL, or a name in a text.
+    pub open: Vec<u32>,
+    /// The lines that ask an address of a variable, with its name.
+    pub blind: Vec<(u32, String)>,
     /// The paths that the code before the routes says it runs for.
     pub matcher: Option<crate::data_calls::Matcher>,
 }
@@ -115,35 +122,41 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
     };
     let mut cursor = root.walk();
     let top: Vec<Node<'_>> = root.named_children(&mut cursor).collect();
+    let mut collector = Collector::new(root);
+    let mut good = top.clone();
     if file.partial {
-        // Only the statements at the top whose module name has no error.
+        // The statements with no error count, and the module name of the
+        // others.
         for node in &top {
-            if matches!(node.kind(), "import_statement" | "export_statement")
+            if !node.has_error() {
+                walk(*node, source, &mut file, &mut collector);
+            } else if matches!(node.kind(), "import_statement" | "export_statement")
                 && let Some(source_node) = source_of(*node)
                 && !source_node.has_error()
             {
                 add(&mut file, fixed_text(source_node, source), line_of(*node));
             }
         }
+        good.retain(|node| !node.has_error());
     } else {
-        let mut collector = Collector::new(root);
-        walk(tree, source, &mut file, &mut collector);
-        crate::read_calls::reads(&top, source, &collector, &mut file);
-        collector.finish(source, &mut file);
-        file.handlers = handlers(&top, source);
-        file.matcher = crate::data_calls::matcher(&top, source);
-        // Only a name of another file can be a server action of it.
-        let taken: std::collections::HashSet<&str> =
-            file.taken.iter().map(|own| own.local.as_str()).collect();
-        file.given.retain(|own| taken.contains(own.local.as_str()));
-        crate::blocks::blocks(&top, source, &mut file);
-        let functions = top
-            .iter()
-            .filter_map(|own| crate::named::function(*own, source));
-        file.functions = functions.map(str::to_owned).collect();
-        file.signs_in = crate::sign_in::set_ups(&top, source, &file);
-        (file.named, file.default_export) = crate::named::named(&top, source);
+        walk(root, source, &mut file, &mut collector);
     }
+    crate::read_calls::reads(&good, source, &collector, &mut file);
+    collector.finish(source, &mut file);
+    file.handlers = handlers(&good, source);
+    file.matcher = crate::data_calls::matcher(&good, source);
+    // Only a name of another file can be a server action of it.
+    let taken: std::collections::HashSet<&str> =
+        file.taken.iter().map(|own| own.local.as_str()).collect();
+    file.given.retain(|own| taken.contains(own.local.as_str()));
+    file.signs_in = crate::sign_in::set_ups(&good, source, &file);
+    file.adapter = crate::sign_in::adapter::adapter(&good, source, &file);
+    crate::blocks::blocks(&good, source, &mut file);
+    let functions = good
+        .iter()
+        .filter_map(|own| crate::named::function(*own, source));
+    file.functions = functions.map(str::to_owned).collect();
+    (file.named, file.default_export) = crate::named::named(&good, source);
     file.side = crate::data_calls::side(&top, source);
     file.doc = file_doc(&items(&top, source), error);
     file
@@ -189,9 +202,9 @@ pub(crate) fn source_of(node: Node<'_>) -> Option<Node<'_>> {
     })
 }
 
-/// Each node of a tree with no error, in the order of the file.
-fn walk<'t>(tree: &'t Tree, source: &'t str, file: &mut JsFile, collector: &mut Collector<'t>) {
-    let mut cursor = tree.walk();
+/// Each node below one with no error, in the order of the file.
+fn walk<'t>(from: Node<'t>, source: &'t str, file: &mut JsFile, collector: &mut Collector<'t>) {
+    let mut cursor = from.walk();
     loop {
         let node = cursor.node();
         match node.kind() {
@@ -204,7 +217,10 @@ fn walk<'t>(tree: &'t Tree, source: &'t str, file: &mut JsFile, collector: &mut 
             "jsx_attribute" => crate::taken::attribute(node, source, file),
             "call_expression" => {
                 call(node, source, file);
+                crate::data_calls::open(node, source, file);
+                crate::data_calls::blind(node, source, file);
                 crate::data_calls::node(node, source, file);
+                crate::relations::relations(node, source, file);
             }
             "new_expression" if is_new_url(node, source) => {
                 file.loads.get_or_insert(line_of(node));

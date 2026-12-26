@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:52:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:10:08+09:00" }
 ---
 
 ## Destination
@@ -178,15 +178,20 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   suggests (`10b`, D970): it is released, with no new crate.
   `0.1.0-alpha.36` is the addresses to check for Rails and one closed row for the
   approximate addresses of each framework (`33h`, D950 to D959), with snapshot 19: it is
-  prepared, with no new crate.
+  released, with no new crate.
   `0.1.0-alpha.37` is the card of a table with its columns, a query to copy and the
   tables that point to it (`36b`, D969, D972, D973), for Rust with SQL, and a map of a
-  commit that does not copy the media of the repository (`13a`, D971): it is prepared,
+  commit that does not copy the media of the repository (`13a`, D971): it is released,
   with no new crate.
   `0.1.0-alpha.38` is a page that opens before the dates of the descriptions are ready
   (`13b`, D974), the open folder of the helpers of a Next.js app (`33g`, D975 to D978), and
-  the descriptions that stay while a file cannot be read (`29a`, D985): it is prepared, with
+  the descriptions that stay while a file cannot be read (`29a`, D985): it is released, with
   no new crate.
+  `0.1.0-alpha.39` is follow one address for Next.js (`35c`, D990 to D1000), with snapshot 20:
+  it is prepared, with no new crate.
+  `0.1.0-alpha.40` is a map for each repository with Rust, with no `cargo`, and one broken
+  manifest that takes only its own parts from the map (`04a`, D986, D1010 to D1014): it is
+  prepared, with no new crate.
 
 ## Decisions so far
 

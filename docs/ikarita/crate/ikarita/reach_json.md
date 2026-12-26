@@ -30,11 +30,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/reach_json.rs:3`](../../../../src/reach_json.rs#L3)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/reach_json.rs:5`](../../../../src/reach_json.rs#L5)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/reach_json.rs:6`](../../../../src/reach_json.rs#L6)
 
 ## Used by
 
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line · [`src/snapshot.rs:22`](../../../../src/snapshot.rs#L22)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line · [`src/snapshot.rs:23`](../../../../src/snapshot.rs#L23)
 
 Indirect: 18 more parts, through the parts above.
 
@@ -43,9 +44,11 @@ Indirect: 18 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_core("crate ikarita-core · library"):::outside
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__reach_Ujson["module reach_json"]:::this
   crate__ikarita__snapshot["module snapshot"]
   crate__ikarita__reach_Ujson -.-> crate__ikarita_core
+  crate__ikarita__reach_Ujson -.-> crate__ikarita_model
   crate__ikarita__snapshot -.-> crate__ikarita__reach_Ujson
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

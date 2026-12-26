@@ -45,6 +45,11 @@ fn object(node: Node<'_>, source: &str) -> Option<Object> {
     }
 }
 
+/// True for an object of the variables.
+pub(crate) fn is_object(node: Node<'_>, source: &str) -> bool {
+    object(node, source).is_some()
+}
+
 /// True when a name counts for the object.
 fn counts(object: Object, name: &str) -> bool {
     object == Object::Proven

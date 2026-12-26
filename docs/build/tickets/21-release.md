@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:52:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:10:08+09:00" }
 ---
 
 ## Question
@@ -872,8 +872,68 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.38` is prepared on `release/0.1.0-alpha.38`, on
-2026-12-26; nothing is published. It has three parts. The first one: the page of `ikarita open` in a
+The release `0.1.0-alpha.40` is prepared on `release/0.1.0-alpha.40`, on
+2026-12-26; nothing is published. Each repository with Rust has a map (I26, D986, in `04a`), one
+broken manifest takes only its own parts from the map (D1010 to D1013), and the order of the
+members of a workspace changes nothing (I27, D1014). The release adds no crate. The map data
+keeps format 10 and the snapshot keeps version 20.
+
+- **The public repositories with Rust.** Of 22, 9 had no map in `0.1.0-alpha.39`, and all have
+  one now. The maps of the others were the same, byte for byte.
+- **A repository on `0.1.0-alpha.39`.** The local builds of the two versions ran on each of the
+  195 examples; the program of this version had the mark of a release, and the version in the old
+  map was written as a release writes it. `0.1.0-alpha.39` can make the map of 189. `check` on the
+  old map gives exit 1, and `check` of `0.1.0-alpha.39` on the new map gives exit 2. After `map`,
+  `check` gives exit 0 for 188; the example with a page that is not of ikarita
+  (`committed-map-safety`) fails, as it must. In all 189 only the version changes. Of the 6
+  others, 5 have a broken manifest and get their first map now.
+- **The size of the page.** The style and the script have 213 102 bytes from the local server,
+  222 611 as a local page in a file, 212 541 in the mode `file` and 219 184 in the mode
+  `shared`, with a limit of 224 000 for each. `/differs.js` and its style have 21 144 bytes, and
+  their limit is 21 500 now (D1020); `/why.js` and its style have 20 968, with a limit of 21 000.
+- **The first picture** of `example-fleet` shows in 247 ms on the normal machine (12g), and the
+  served page in 133 ms. The limit is 300 ms.
+- **The work of `open --out`** is the same as in `0.1.0-alpha.39` for `dubinc/dub` and
+  `formbricks/formbricks`, in instructions of the processor (less than 1 % of difference).
+- **An older share.** A share of `0.1.0-alpha.39` holds a snapshot 20, so the test of the older
+  shares has the file `snapshot-20.json`, which `0.1.0-alpha.39` made.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit, with the smallest app
+  of each language: 1 460 pass and 13 are skipped. One test failed, because another program took
+  the port of its stopped server; the test needs no free port now, and it passes in the three
+  browsers.
+  The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the last
+  step, on the last commit itself, after the merge of `0.1.0-alpha.39`.
+
+The release `0.1.0-alpha.39` is prepared on `release/0.1.0-alpha.39`, on
+2026-12-26; nothing is published. A person can follow one address in a Next.js app (I21,
+D990 to D999), in `35c`. The release adds no crate. The map data keeps format 10 and the
+snapshot has version 20.
+
+- **The way beside the card** (D1000). At 1440 × 900, no lit part of 438 addresses in 15 apps is
+  under the card or out of the window. In the size of the map of the home page, a part leaves
+  the window for 45 of them, in two wide apps, where 50 % is not small enough. `0.1.0-alpha.38` had the fault for Axum.
+- **The size of the page.** The style and the script have 213 060 bytes from the local server,
+  222 569 as a local page in a file, 212 499 in the mode `file` and 219 142 in the mode
+  `shared`, with a limit of 224 000 for each (D997).
+- **The first picture** of `example-fleet` shows in 256 ms on the normal machine (12g), and the
+  served page in 125 ms. The limit is 300 ms.
+- **The work of `open --out`** is 5 % more than in `0.1.0-alpha.38` for `dubinc/dub` and 10 %
+  more for `formbricks/formbricks`, in instructions of the processor.
+- **A repository on `0.1.0-alpha.38`.** The local builds of the two versions ran on each example
+  that `0.1.0-alpha.38` can read (189 of 195). `check` on the old map gives exit 1, and `check` of
+  `0.1.0-alpha.38` on the new map gives exit 2. After `map`, `check` gives exit 0. The example
+  with a page that is not of ikarita (`committed-map-safety`) fails, as it must. No page comes and
+  no page goes. In 187 examples only the version changes. In `js-next-workshop` the false line of
+  `lib/payments.ts` to the database goes (D995), and in `js-pattern-next` one approximate address
+  is sure.
+- **The tests.** `cargo xtask ci` passes. The complete browser tests in Chromium, Firefox and
+  WebKit pass: 1 424, with 13 skipped. The tests of the share service and of `share` pass.
+- **A repair after these checks.** The card of work in no commit waited without an end when the
+  work was in a Next.js app and in a Rust app, and no address was different. Now the wait ends.
+  Only `/differs.js` of the local server changed.
+
+The release `0.1.0-alpha.38` is published on 2026-12-26 (run 51932717692, the tag
+on 4040a98b). It has three parts. The first one: the page of `ikarita open` in a
 terminal shows before the ages of the descriptions are ready, and a new commit asks git only
 for the ages that it can change (I18, D974), in `13b`. The second one: the folder
 of the helpers of a Next.js app is open when it hides a way (I20, D977, D978), in `33g`, with
@@ -884,8 +944,8 @@ The release adds no crate. The map data keeps format 10 and the snapshot keeps v
 - **The snapshot.** The new facts of the sign-in are only for the places of the picture. For
   the example `js-next-workshop` and for `boxyhq/saas-starter-kit`, the snapshots of
   `0.1.0-alpha.37` and of this version have the same keys with the same types. The view of each version
-  opened the data of the other one in Chromium: each of the three views and each card is the
-  same as in its own view, with no error. An older view shows the open folder too.
+  opened the data of the other one in Chromium: each of the three pictures is the same as in
+  its own view, with no error. In the cards only the number of `Indirect` is different (D987). An older view shows the open folder too.
 - **The committed map.** Its 55 and 309 files are the same for these two apps, but for the
   version.
 - **The time.** On a generated repository with 5 000 PHP files, each with a comment, the
@@ -900,9 +960,26 @@ The release adds no crate. The map data keeps format 10 and the snapshot keeps v
 - **The site.** The home page keeps its look. The live map of the Next.js example is at 85 % at
   1440 × 900; it was at 82 % in `0.1.0-alpha.37`. The pictures of the site and the guide are
   new.
+- **The marks of an open folder.** In Impact its inside is not dim (D987), and in Change one new
+  relation has one line (D988). In 86 examples with two commits, 16 of 724 marked lines do not
+  show, and no relation is without its line.
+- **The size of the page.** The style and the script have 215 969 bytes in the mode `local`, with
+  a limit of 216 000. The next change of the page must first make room.
+- **The hook.** With the rules of the third part, a commit takes the same time as with
+  `0.1.0-alpha.37`: 3.4 s of processor time in the repository with 5 000 files, and 2.8 s in
+  this repository, for each of the two versions.
+- **A repository on `0.1.0-alpha.37`.** The local builds of the two versions, which act as
+  release builds (`IKARITA_TEST_RELEASE_BUILD`), ran on each example that `0.1.0-alpha.37` can
+  read (189 of 195).
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.37` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - Only the version changes. No page comes and no page goes.
+- **The tests.** `cargo xtask ci` passes. The complete browser tests in Chromium, Firefox and
+  WebKit pass: 1 382, with 13 skipped. The tests of the share service and of `share` pass.
 
-The release `0.1.0-alpha.37` is prepared on `release/0.1.0-alpha.37`, on
-2026-12-26; nothing is published. It has the card of a table with what the table is for
+The release `0.1.0-alpha.37` is published on 2026-12-26 (run 51903586168, the tag
+on 20b38bcf). It has the card of a table with what the table is for
 first (D972), its columns and a query to copy (D969), and the tables that a foreign key
 joins with it (D973), in `36b`, and a map of a commit that does not copy the media of the
 repository (D971), in `13a`. It adds no crate. The map data keeps format 10 and the
@@ -931,8 +1008,8 @@ snapshot keeps version 19: only the local server gives this data (D966).
 - **An older share.** The test of the older shares gives the view of `0.1.0-alpha.36` the
   file `snapshot-19.json`.
 
-The release `0.1.0-alpha.36` is prepared on `release/0.1.0-alpha.36`, on
-2026-12-26; nothing is published. It has the addresses to check for Rails and one closed
+The release `0.1.0-alpha.36` is published on 2026-12-26 (run 51898786515, the tag
+on 620288ab). It has the addresses to check for Rails and one closed
 row for the approximate addresses of each framework (`33h`, D950 to D959). It adds no
 crate. The map data keeps format 10 and the snapshot has version 19 (D959).
 

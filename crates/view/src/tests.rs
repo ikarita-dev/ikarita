@@ -206,7 +206,7 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0", Mode::File);
-    assert!(code.contains("const SNAPSHOT_VERSION = 19;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 20;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 
@@ -265,7 +265,10 @@ fn the_words_of_a_mark_are_inside_the_box() {
     }
     let code = read("js/box.js");
     assert!(code.contains("element('div', 'l1', [\n      markWord('mark-word'),"));
-    assert!(code.contains("isCode(part) && [markWord('stale-word'), element('div', 'l4', ["));
+    // Not only a part with code: a database can have a description too.
+    assert!(
+        code.contains("    markWord('stale-word'),\n    isCode(part) && element('div', 'l4', [")
+    );
     assert!(read("js/level.js").contains(
         "svgElement('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }"
     ));
@@ -310,12 +313,12 @@ fn the_card_keeps_the_zoom_and_the_move_to_a_box_uses_the_width_that_the_card_le
         camera.contains("const scale = (width, height) => Math.max(Math.min((width - 16) / W, height / H, LARGEST_FIT), 0.01);")
     );
     // The full width, but for the way of an address (D854), which has its
-    // own function and never goes below 75 % of the scale before, and for
+    // own function and shows each lit part (D1000), and for
     // the list of the changes, which stands beside the picture.
     assert!(camera.contains(
         "    else {\n      const k = scale(beside ? cw - fitRoom : cw, ah);\n      camera.k = k;"
     ));
-    assert!(camera.contains("scale(stage.clientWidth - way.list, height) * 0.75"));
+    assert!(camera.contains("Math.max(scale(stage.clientWidth, height), CLEAR)"));
     assert!(camera.contains("camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;"));
     assert!(camera.contains("Math.max(x, Math.min(camera.x + 8 / camera.k, end))"));
     assert!(read("js/level.js").contains(

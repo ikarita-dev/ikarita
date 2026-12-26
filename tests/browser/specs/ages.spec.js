@@ -2,7 +2,7 @@
 // card shows its text at once and asks for its age, and Share takes all
 // ages with it, in Chromium, Firefox and WebKit.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { reading } = require('../support/reading');
 const { serve, stop } = require('../support/serve');
 

@@ -24,6 +24,7 @@ mod examples {
     pub mod shop_pages;
     pub mod texts;
     pub mod tree_list;
+    pub mod way_js;
 }
 
 use examples::harness;

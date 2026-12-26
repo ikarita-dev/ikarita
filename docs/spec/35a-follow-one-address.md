@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:42:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:23:45+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -14,7 +14,8 @@ initiative I4 of the [initiatives](/initiatives.md). It answers questions 2
 and 4 of the brief for one address.
 
 It works for CakePHP and Laravel, and for Rust with Axum
-([35b](/spec/35b-follow-one-address-rust.md)). Go comes next.
+([35b](/spec/35b-follow-one-address-rust.md)), and for Next.js
+([35c](/spec/35c-follow-one-address-nextjs.md)). Go comes next.
 For each other framework an address stays as it was: a row selects the file of
 its code.
 
@@ -54,6 +55,11 @@ The same first picture, with each box in the same place (D853).
   the way. The routes have only the line to the code that answers; with no
   code, the line to the page. A line that the first picture hides stays
   hidden: a small box on the way has its number and no line.
+- **A line is dashed when each step that uses it says `Perhaps`**, and solid when
+  one step is sure (D999). For a line to a store or a service, the steps are the
+  ones whose code is in the box where the line starts, else each step that names
+  it. The normal picture does not change, and the legend has the words of the
+  picture that shows.
 - **The word of a line to a store is true for this address:** `reads`,
   `writes`, or `reads and writes`.
 - **The boxes say the real names:** the address, `BooksController::lend`,
@@ -64,16 +70,28 @@ The same first picture, with each box in the same place (D853).
   `+n more` of the nearest frame: `books/show.blade.php`, or its last name
   when there is no room.
 
+An open folder has its line to the database only when one of its own files asks the database on
+this way. A folder that is on the way because it calls a service has no such line. When no
+other box of the way has a line to this database in the picture, the line stays, so that the
+way is connected.
+
 # The size
 
 The card is 380 px wide, and it must hide no part of the way (D854):
 
 1. The list "Parts" closes. The button `Parts` opens it again.
-2. When the way does not fit at the left of the card, the picture gets
-   smaller, but never below 75 % of the scale that it had with the list, and
-   never below 50 % (D905).
-3. When the way still does not fit, the picture moves, so that the most boxes
-   of the way show.
+2. Each lit part shows beside the card: the boxes, the lines and their words
+   (D1000). The picture has the scale of the complete picture, or 75 % when
+   that is more. What is not on the way can leave the window.
+3. When the lit parts do not fit at that scale, the picture gets smaller,
+   until they fit, but never below 50 % (D905). So a wide way can have less
+   than 75 %: no part under the card is more important than the size.
+4. When the way does not fit at 50 %, the picture moves, so that the most
+   boxes of the way show.
+
+The line of the request is on the way only when it goes to a box of the way. In
+a Next.js app it can go to the proxy, which no step names: then it does not
+show, and it does not make the way wider.
 
 Leaving the address brings the list and the scale back. **This is an
 exception to D331**, which never changes the scale for the card, because the
@@ -239,7 +257,8 @@ their file.
 | A | the facts of the PHP reader | built |
 | B | the data, the picture, the card, the position | built |
 | C | the same for Rust ([35b](/spec/35b-follow-one-address-rust.md)) | built |
-| D | the same for Go | next |
+| D | the same for Next.js ([35c](/spec/35c-follow-one-address-nextjs.md)) | built |
+| E | the same for Go | next |
 | later | the view Change with an address: which files of the way changed | its own release |
 
 # The tests
@@ -251,7 +270,8 @@ their file.
 - A class does not run its other functions; a use in a base class has the
   place of the base class.
 - No box moves; only lines of the first picture; no cut text in a box; the
-  way at the left of the card; the scale never below 75 %.
+  each lit part of the way at the left of the card, at 1440 × 900 and in the size of
+  the map of the home page; at 75 % or more when the way has the room.
 - Hostile addresses in the link are only text; an unknown one says so.
 - The keyboard, the names for a screen reader, 1024 px and 390 px, in the
   three engines.

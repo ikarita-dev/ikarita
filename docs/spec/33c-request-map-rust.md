@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:19:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:28:42+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -134,7 +134,8 @@ helper, and a file that each folder uses but that asks nothing is one.
 - The helper with the most users is first. With the same number,
   the alphabet decides. There are at most 12 rows, and the last one is
   `+N more` (D848). A click on it shows the others in the picture.
-- The view Change never hides a changed helper: the list can then be longer.
+- The view Change never hides a changed helper, or a helper at an end of a new
+  or removed line (D1016): the list can then be longer.
   The view Impact shows them all when the selected part or a part with a
   direct relation to it is under `+N more`.
 - A part that no request reaches is not a helper of a request (a command, a

@@ -40,6 +40,8 @@ pub(crate) struct Model {
     pub name: String,
     pub table: String,
     pub line: u32,
+    /// Each field with its type: `members TeamMember[]`.
+    pub fields: Vec<(String, String)>,
 }
 
 /// The models of a schema, in the order of the file.
@@ -55,6 +57,7 @@ pub(crate) fn models(text: &str) -> Vec<Model> {
                 table: name.clone(),
                 name,
                 line: number,
+                fields: Vec::new(),
             });
         } else if line.starts_with('}') {
             inside = false;
@@ -64,6 +67,14 @@ pub(crate) fn models(text: &str) -> Vec<Model> {
             && let Some(last) = list.last_mut()
         {
             value.clone_into(&mut last.table);
+        } else if inside && line.starts_with(char::is_alphabetic) {
+            let mut words = line.split_whitespace();
+            if let (Some(name), Some(kind), Some(last)) =
+                (words.next(), words.next(), list.last_mut())
+            {
+                let kind = kind.trim_end_matches(['?', '[', ']']);
+                last.fields.push((name.to_owned(), kind.to_owned()));
+            }
         }
     }
     list

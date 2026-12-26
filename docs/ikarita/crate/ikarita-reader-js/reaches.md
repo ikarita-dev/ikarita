@@ -29,11 +29,11 @@ None.
 - [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/reaches.rs:10`](../../../../crates/reader-js/src/reaches.rs#L10)
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line · [`crates/reader-js/src/reaches.rs:11`](../../../../crates/reader-js/src/reaches.rs#L11)
 
-Indirect: 34 more parts, through the parts above.
+Indirect: 38 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:240`](../../../../crates/reader-js/src/facts.rs#L240)
+- [module `ikarita-reader-js::facts`](facts.md) · approximate · path in the code · [`crates/reader-js/src/facts.rs:241`](../../../../crates/reader-js/src/facts.rs#L241)
 
 ## Neighbours
 

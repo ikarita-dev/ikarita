@@ -141,7 +141,7 @@
 .line .path { fill: none; stroke: var(--lc); stroke-width: var(--lw); }
 .line .head { fill: var(--lc); stroke: none; }
 .line .hit { fill: none; stroke: transparent; stroke-width: 9; pointer-events: stroke; }
-.line.approximate .path { stroke-dasharray: 5 4; }
+.line.approximate .path, .request.approximate .path { stroke-dasharray: 5 4; }
 .line.lit { --lw: 2; opacity: 1; }
 .line.chosen { --lw: 2.8; opacity: 1; }
 

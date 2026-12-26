@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { NAME, ScratchRepo } = require('../support/repo');
 const { serve, stop, watch } = require('../support/serve');
 

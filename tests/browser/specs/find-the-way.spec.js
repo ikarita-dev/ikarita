@@ -2,7 +2,7 @@
 // a controller and of its folder in one click, from the first picture in
 // two, and from "Addresses to check".
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, encode } = require('../support/page');
 
 const APP = 'sel=php-app:.';

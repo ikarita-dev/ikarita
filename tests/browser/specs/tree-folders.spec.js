@@ -4,7 +4,7 @@
 // opens and closes or shows its reason, a closed folder shows that a row
 // inside has a mark, and the parts outside the folder.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, goTo, shown } = require('../support/page');
 
 const keys = (page) => page.locator('#aside .row').evaluateAll((nodes) => nodes.map((node) => node.dataset.key));

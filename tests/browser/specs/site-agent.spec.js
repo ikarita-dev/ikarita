@@ -3,7 +3,7 @@
 // its place before the way by hand, the size of its Copy button, the
 // runbook as text, and the ways for a robot to find the pages for agents.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { service, PAGES, GUIDE } = require('../support/site');
 
 // The service runs on localhost: the page needs its network.

@@ -1,6 +1,9 @@
 // The DOM helpers (12a): a text of the data is a text node or an
 // attribute value; the script never writes HTML.
 
+// What only the page of the local server can do: `server.js` sets it.
+let atServer = null;
+
 // The namespace of SVG elements: a name, not an address to load.
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 

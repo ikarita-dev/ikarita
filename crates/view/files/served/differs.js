@@ -163,6 +163,22 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     const words = [before && `${before} before this change`, after && `${after} after this change`].filter(Boolean);
     return words.length > 0 && element('p', 'none-here differs-unread', `{{NAME}} could not read ${words.join(', and ')}. So it does not know all differences here.`);
   }
+  // The Apps with addresses: the map compares some, and not the others, for
+  // example the ones of a Next.js App, whose page only asks (35c).
+  function appsOf(isCompared) {
+    const all = new Set(world.reach.routes.map(({ owner }) => nearestApp(owner, world.parts)));
+    const names = [...all].filter((app) => app && has(app) === isCompared).map(({ label }) => label);
+    return names.length > 2 ? [`${names.length} apps`] : names;
+  }
+  const none = (words) => element('p', 'none-here', words);
+  const notCompared = () => appsOf(false).length > 0 && none(`The map does not compare the addresses of ${appsOf(false).join(' and ')} yet.`);
+  // With an App that is not compared, nobody may say that no address is
+  // different, and the card is not silent.
+  function sameLines() {
+    const compared = appsOf(true);
+    if (!notCompared()) return none('No address uses another table, service or page. A rule can be different.');
+    return [compared.length > 0 && none(`The map compared the addresses of ${compared.join(' and ')}: none uses another table, service or page. A rule can be different.`), notCompared()];
+  }
   function sections(all) {
     const { follows, changed, sameWay, new: fresh, notFound } = all;
     const unread = unreadLine(all);
@@ -175,11 +191,11 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
       notFound.length > 0 && section('differs-lost', 'The map no longer finds', notFound.length, notFound.map(({ label }) => element('div', 'route', breakable(label)))),
       sameWay.length > 0 && section('differs-same', 'Changed, same way', sameWay.length, [!unread && element('p', 'route-hint', 'The same tables, services and pages. A rule can be different.'),
         firstRows(groups(sameWay, (item) => item.functions.map(({ name }) => name).join(), functionLine), FIRST, 'more group')]),
-      isSame && unread && section('differs', 'Different now', null, unread),
-      isSame && !unread && section('differs', 'Different now', null, element('p', 'none-here', 'No address uses another table, service or page. A rule can be different.')),
+      isSame && unread && section('differs', 'Different now', null, [unread, notCompared()]),
+      isSame && !unread && section('differs', 'Different now', null, sameLines()),
     ].filter(Boolean);
     if (unread && !isSame) said[0].querySelector('h3').after(unread);
-    append(said[0], timeLine(all));
+    if (said.length > 0) append(said[0], timeLine(all));
     return said;
   }
   const waiting = () => section('differs waits', 'Different now', null, element('p', 'none-here', 'The map compares the addresses …'));
@@ -259,27 +275,29 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   }
 
   // The names of the tables in the steps open their card.
-  function linkTables(steps) {
+  function linkTables(items) {
     const rows = document.querySelectorAll('.card .way-step');
-    steps.forEach(({ kind, names = [] }, at) => {
+    items.forEach(({ kind, names = [], number }) => {
       if (kind !== 'reads' && kind !== 'writes') return;
-      for (const node of rows[at].querySelectorAll('.way-words b')) if (names.some(({ name }) => name === node.textContent)) node.replaceWith(tableButton(node.textContent, [...node.childNodes]));
+      for (const node of rows[number - 1].querySelectorAll('.way-words b')) if (names.some(({ name }) => name === node.textContent)) node.replaceWith(tableButton(node.textContent, [...node.childNodes]));
     });
   }
 
   const language = (name) => name.split(':')[0];
+  const has = (app) => [...world.ways.limits.keys()].some((name) => language(name) === language(app.name) && !world.ways.starts.has(name));
   return {
     // True when the map has the way of an address for the Apps of this
-    // language (35a): not yet for Rails, Next.js and Go.
-    has: (app) => [...world.ways.limits.keys()].some((name) => language(name) === language(app.name)),
+    // language (35a): not yet for Rails and Go, and not for an App whose
+    // address only shows a page (35c): its tables are in the asked code.
+    has,
     // For the card of a change, before the addresses to check.
     section: (commit) => fill(waiting(), commit, (all) => (all ? sections(all) : [failed()])),
     // For the picture and the card of an address; no `commit` out of a
     // change.
-    follow(number, { steps }, commit) {
-      linkTables(steps);
-      if (!commit) return;
-      const kinds = new Map(steps.map((step) => [step.kind === 'page' ? 'shows' : step.kind, step]));
+    follow(number, { items, owner }, commit) {
+      linkTables(items);
+      if (!commit || !has(nearestApp(owner, world.parts))) return;
+      const kinds = new Map(items.map((step) => [step.kind === 'page' ? 'shows' : step.kind, step]));
       const uses = ({ kind, name }) => kind === 'open' ? kinds.has(kind) : Boolean(kinds.get(kind)?.uses.some((use) => (kind === 'shows' ? use.path : use.name) === name));
       const node = waiting();
       document.querySelector('.card .card-head').after(node);

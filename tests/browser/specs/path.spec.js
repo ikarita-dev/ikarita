@@ -2,7 +2,7 @@
 // the chips (D242), and the click that goes through a folder with only one
 // folder in it (19d, need 13; D243).
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, snapshot, canonical, open, goTo, selectBox, shown } = require('../support/page');
 const { NAME } = require('../support/repo');
 

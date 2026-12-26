@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [PostgreSQL database `PostgreSQL`](../../data-store/database-postgresql.md) · exact · 2 relations of parts inside · [`lib/payments.ts:7`](../../../../lib/payments.ts#L7)
+- [PostgreSQL database `PostgreSQL`](../../data-store/database-postgresql.md) · exact · 1 relation of a part inside · [`lib/session.ts:8`](../../../../lib/session.ts#L8)
 - [folder `db`](db.md) · exact · 4 relations of parts inside · [`lib/mail.ts:3`](../../../../lib/mail.ts#L3)
 - [e-mail server `SMTP`](../../outside-service/service-smtp.md) · exact · 1 relation of a part inside · [`lib/mail.ts:2`](../../../../lib/mail.ts#L2)
 - [payment service `Stripe`](../../outside-service/service-stripe.md) · exact · 1 relation of a part inside · [`lib/payments.ts:2`](../../../../lib/payments.ts#L2)
@@ -54,7 +54,7 @@ flowchart TB
 
 ## Inside
 
-This part has 3 parts inside, 5 related parts outside and 9 relations.
+This part has 3 parts inside, 5 related parts outside and 8 relations.
 
 ```mermaid
 flowchart TB
@@ -70,7 +70,6 @@ flowchart TB
   end
   js_app___Aroot__lib__mail_T2ets --> js_app___Aroot__db
   js_app___Aroot__lib__mail_T2ets --> outside_service__service_smtp
-  js_app___Aroot__lib__payments_T2ets --> data_store__database_postgresql
   js_app___Aroot__lib__payments_T2ets --> outside_service__service_stripe
   js_app___Aroot__lib__session_T2ets --> data_store__database_postgresql
   js_app___Aroot__lib__session_T2ets --> js_app___Aroot__db
@@ -85,5 +84,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [TypeScript file `lib/mail.ts`](lib/mail~2ets.md) · The e-mail that says that a bike is ready. · uses 2, used by 1
-- [TypeScript file `lib/payments.ts`](lib/payments~2ets.md) · The payment of an invoice with Stripe. · uses 2, used by 1
+- [TypeScript file `lib/payments.ts`](lib/payments~2ets.md) · The payment of an invoice with Stripe. · uses 1, used by 1
 - [TypeScript file `lib/session.ts`](lib/session~2ets.md) · The session of a mechanic. · uses 2, used by 1

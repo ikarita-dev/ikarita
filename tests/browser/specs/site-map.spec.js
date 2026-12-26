@@ -2,7 +2,7 @@
 // switch between the two example apps, with the mouse, the keyboard, a
 // screen reader, on a phone and with no script.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { service, watch } = require('../support/site');
 
 // The service runs on localhost: the page needs its network.

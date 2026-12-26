@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T04:24:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:28:42+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -397,6 +397,10 @@ LevelPlaces { flow: { shared: [{ path, arrows, word }],
                       captions: [{ text, x, y }], summary } }
 BoxPlace    { kind, aside? }
 ```
+
+In such a picture, a quiet line to or from a helper that `+N more` hides has the
+empty text as its `path`: the line has no route. The card still names the
+relation. The page draws no such line and never measures it (D1016).
 
 - `shared` are the lines that several boxes share, each with its arrow heads.
   The real pairs are in `lines`, and each one is `quiet`.

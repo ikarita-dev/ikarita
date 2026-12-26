@@ -1,7 +1,7 @@
 // The addresses to check of a Rust app (33c): the card of a file in the views
 // Impact and Change, the folder of the templates, and the numbers on the boxes.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open } = require('../support/page');
 
 const at = (page, position) => open(page, pages().check, position);

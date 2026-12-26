@@ -4,7 +4,7 @@
 // crate, in Chromium, Firefox and WebKit.
 
 const fs = require('node:fs');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { testPageUrl, vector, hexBytes, fleetLocked, unlockWithTool } = require('../support/lock');
 const { pages, snapshot } = require('../support/page');
 

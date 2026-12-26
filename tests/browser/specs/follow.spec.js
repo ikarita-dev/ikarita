@@ -1,7 +1,7 @@
 // Follow one address (35a): a click on an address shows only its way in
 // the first picture, and the card says it in words.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../support/test');
 const { pages, watch, open, encode } = require('../support/page');
 const { ScratchRepo } = require('../support/repo');
 const { serve, stop } = require('../support/serve');
@@ -82,9 +82,9 @@ test('a click on an address follows it: only its way is strong, with the real na
     expect(quiet).toBe(false);
     for (const part of [from, to]) await expect(box(page, part)).toHaveClass(/on-way/);
   }
-  // The list closes and the way is left of the card, at 75 % or more.
+  // The list closes and the way is left of the card (D1000).
   await expect(page.locator('#aside')).toBeHidden();
-  expect(await percent(page)).toBeGreaterThanOrEqual(Math.floor(before * 0.75));
+  expect(await percent(page)).toBeGreaterThanOrEqual(75);
   const card = await page.locator('.card').boundingBox();
   for (const own of await page.locator(`${ON} .shape`).all()) {
     const r = await own.boundingBox();

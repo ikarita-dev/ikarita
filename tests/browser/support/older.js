@@ -206,6 +206,13 @@ function snapshotNineteen() {
   return keptSnapshot('snapshot-19.json');
 }
 
+// A snapshot of version 20, as a share of 0.1.0-alpha.39 holds it: a page of
+// `open --out` of example-shop that 0.1.0-alpha.39 made. This version adds only
+// the optional key `unread` (D1013), so it keeps the number.
+function snapshotTwenty() {
+  return keptSnapshot('snapshot-20.json');
+}
+
 function keptSnapshot(file) {
   const text = fs.readFileSync(path.join(__dirname, file), 'utf8');
   return text.split('{{NAME}}').join(NAME);
@@ -223,7 +230,8 @@ function keptSnapshot(file) {
 // snapshot 13 in 0.1.0-alpha.28, a snapshot 14 in 0.1.0-alpha.29, a
 // snapshot 15 in 0.1.0-alpha.30, a snapshot 16 in 0.1.0-alpha.31, a snapshot 17 in
 // 0.1.0-alpha.32 and 0.1.0-alpha.33, a snapshot 18 in 0.1.0-alpha.34 and
-// 0.1.0-alpha.35, and a snapshot 19 in 0.1.0-alpha.36 and 0.1.0-alpha.37. A release that adds
+// 0.1.0-alpha.35, a snapshot 19 in 0.1.0-alpha.36 to 0.1.0-alpha.38, and a snapshot 20 in
+// 0.1.0-alpha.39. A release that adds
 // a view to share-service/assets/v/ adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
@@ -262,6 +270,8 @@ const OLDER_FORMS = {
   '0.1.0-alpha.35': 'older-eighteen',
   '0.1.0-alpha.36': 'older-nineteen',
   '0.1.0-alpha.37': 'older-nineteen',
+  '0.1.0-alpha.38': 'older-nineteen',
+  '0.1.0-alpha.39': 'older-twenty',
 };
 
 function olderForm(version) {
@@ -278,4 +288,4 @@ function hasVersionLine(version) {
   return !NO_VERSION_LINE.has(version);
 }
 
-module.exports = { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, snapshotTwelve, snapshotThirteen, snapshotFourteen, snapshotFifteen, snapshotSixteen, snapshotSeventeen, snapshotEighteen, snapshotNineteen, olderForm, hasVersionLine };
+module.exports = { formatOne, snapshotThree, snapshotFour, snapshotFive, snapshotSix, snapshotSeven, snapshotSevenBinary, snapshotSevenFormatFive, snapshotEight, snapshotNine, snapshotTen, snapshotTwelve, snapshotThirteen, snapshotFourteen, snapshotFifteen, snapshotSixteen, snapshotSeventeen, snapshotEighteen, snapshotNineteen, snapshotTwenty, olderForm, hasVersionLine };

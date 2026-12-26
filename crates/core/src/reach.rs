@@ -7,8 +7,10 @@ use ikarita_model::{Interface, Map, NotFollowed, RouteStart, StableName, Stop, W
 use crate::request::app_of;
 use crate::run::ReaderFacts;
 
-use ways::Uses;
+use asks::Asked;
+use ways::{One, Uses};
 
+mod asks;
 mod ways;
 
 pub use ways::{WayFile, WayFunction, WayUse, Ways};
@@ -22,6 +24,9 @@ pub struct Reached {
     pub sure: Vec<u32>,
     /// The code does not say that each one does.
     pub approximate: Vec<u32>,
+    /// The ones that have this name among their nearest ones, when a list of
+    /// names is long (35c).
+    pub nearest: Vec<u32>,
 }
 
 impl Reached {
@@ -46,6 +51,10 @@ pub struct Reach {
     pub can: BTreeSet<StableName>,
     /// What a person sees who follows one address (35a).
     pub ways: Ways,
+    /// The code with its own way that an address asks and that is no address
+    /// (35c). Its number comes after the ones of all routes: the library that
+    /// runs it.
+    pub pieces: Vec<Option<String>>,
     /// What the ways of an App leave out.
     pub way_limits: BTreeMap<StableName, WayLimits>,
 }
@@ -82,10 +91,7 @@ impl<'f> Graph<'f> {
     /// each step. A `way` goes from no class into its functions: the class
     /// around a function does not run the others (35a).
     fn walk(&self, start: usize, sure: bool, way: bool, seen: &mut Seen) -> Vec<usize> {
-        let whole = |at: usize| {
-            let member = self.stops[at].member.as_deref();
-            member.is_none_or(str::is_empty)
-        };
+        let whole = |at: usize| self.stops[at].is_whole();
         seen.walk += 1;
         let mut front = vec![start];
         let mut found = Vec::new();
@@ -98,6 +104,33 @@ impl<'f> Graph<'f> {
             let next = self.next[at].iter();
             let next = next.filter(|(to, own)| (*own || !sure) && !(inside && !whole(*to)));
             front.extend(next.map(|(to, _)| *to));
+        }
+        found
+    }
+}
+
+impl Graph<'_> {
+    /// Each stop of a way with the fewest steps to it, the nearest first.
+    /// `before` gets the stop before each one.
+    fn distances(
+        &self,
+        start: usize,
+        seen: &mut Seen,
+        before: &mut HashMap<usize, usize>,
+    ) -> Vec<(usize, usize)> {
+        seen.walk += 1;
+        seen.last[start] = seen.walk;
+        let mut found = vec![(start, 0)];
+        let mut next = 0;
+        while let Some((at, steps)) = found.get(next).copied() {
+            next += 1;
+            for (to, _) in &self.next[at] {
+                let is_group = self.stops[at].is_whole() && !self.stops[*to].is_whole();
+                if !is_group && std::mem::replace(&mut seen.last[*to], seen.walk) != seen.walk {
+                    found.push((*to, steps + 1));
+                    before.insert(*to, at);
+                }
+            }
         }
         found
     }
@@ -142,6 +175,11 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             let to = graph.stop(&step.to);
             graph.next[from].push((to, step.sure));
         }
+        // A function with no step can be asked too.
+        for own in &facts.asks {
+            graph.stop(&own.from);
+            graph.stop(&own.to);
+        }
         for start in &facts.starts {
             if let Some(to) = &start.to {
                 graph.stop(to);
@@ -157,6 +195,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     let mut reach: BTreeMap<&str, Reached> = BTreeMap::new();
     let mut ways = Ways::new();
     let mut way_limits = BTreeMap::new();
+    let mut asked = Asked::new(routes(map), &starts, all);
     for (number, route) in (0..).zip(routes(map)) {
         let Some((start, reader)) = starts.get(&route) else {
             continue;
@@ -197,9 +236,29 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         for (path, sure) in files {
             reach.entry(path).or_default().add(number, sure);
         }
-        if let (Some(to), Some(_)) = (to, limits) {
-            uses[*reader].follow(&graph, &mut seen, number, to, &mut ways);
+        if let (Some(to), Some(limits)) = (to, limits) {
+            let one = One {
+                number,
+                to: to.0,
+                start: to.1,
+                nearest: limits.nearest,
+            };
+            uses[*reader].follow(&graph, &mut seen, &one, &mut asked, &mut ways);
         }
+    }
+    // The pieces can ask other pieces.
+    while let Some((number, to, reader)) = asked.next() {
+        let Some(start) = graph.at.get(to) else {
+            continue;
+        };
+        let limits = all[reader].facts.way_limits.as_ref();
+        let one = One {
+            number,
+            to,
+            start: *start,
+            nearest: limits.is_some_and(|own| own.nearest),
+        };
+        uses[reader].follow(&graph, &mut seen, &one, &mut asked, &mut ways);
     }
     let limits = all.iter().flat_map(|reader| &reader.facts.not_followed);
     let can = all.iter().filter(|reader| reader.facts.can_reach);
@@ -213,6 +272,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             .map(|(path, reached)| (path.to_owned(), reached))
             .collect(),
         ways,
+        pieces: asked.words(),
         way_limits,
     }
 }

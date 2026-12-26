@@ -541,18 +541,6 @@
         },
         {
           "from": "js-file:lib/payments.ts",
-          "to": "database:postgresql",
-          "removed": false,
-          "path": "M1212 228L1218 228Q1224 228 1224 234L1224 328Q1224 336 1216 336L848 336Q840 336 840 344L840 761",
-          "arrow": {
-            "x": 840,
-            "y": 768,
-            "direction": "down"
-          },
-          "quiet": true
-        },
-        {
-          "from": "js-file:lib/payments.ts",
           "to": "service:stripe",
           "removed": false,
           "path": "M1212 228L1300 228Q1308 228 1308 236L1308 880Q1308 888 1300 888L1291 888",
@@ -578,9 +566,9 @@
           "from": "js-file:lib/session.ts",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M1080 279L1080 341",
+          "path": "M1092 279L1092 341",
           "arrow": {
-            "x": 1080,
+            "x": 1092,
             "y": 348,
             "direction": "down"
           },
@@ -4038,7 +4026,7 @@
           "height": 54
         },
         {
-          "part": "js-file:lib/payments.ts",
+          "part": "js-file:lib/session.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -4049,7 +4037,7 @@
           "height": 96
         },
         {
-          "part": "js-file:lib/session.ts",
+          "part": "js-file:lib/mail.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -4060,7 +4048,7 @@
           "height": 96
         },
         {
-          "part": "js-file:lib/mail.ts",
+          "part": "js-file:lib/payments.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -4071,23 +4059,12 @@
           "height": 96
         },
         {
-          "part": "service:stripe",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 30,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
           "part": "database:postgresql",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 236,
+          "x": 30,
           "y": 504,
           "width": 200.4,
           "height": 54
@@ -4098,13 +4075,24 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 470.4,
+          "x": 264.4,
           "y": 504,
           "width": 172,
           "height": 54
         },
         {
           "part": "service:smtp",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 470.4,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
@@ -4120,9 +4108,9 @@
           "from": "js-file:lib/mail.ts",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M638.4 406L638.4 426L638.4 442C638.4 469.5 589.1 469.5 589.1 497",
+          "path": "M400.4 406L400.4 426L400.4 442C400.4 469.5 383.1 469.5 383.1 497",
           "arrow": {
-            "x": 589.1,
+            "x": 383.1,
             "y": 504,
             "direction": "down"
           }
@@ -4131,20 +4119,9 @@
           "from": "js-file:lib/mail.ts",
           "to": "service:smtp",
           "removed": false,
-          "path": "M716 406L716 426L716 442C716 469.5 762.4 469.5 762.4 497",
+          "path": "M478 406L478 426L478 442C478 469.5 556.4 469.5 556.4 497",
           "arrow": {
-            "x": 762.4,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "js-file:lib/payments.ts",
-          "to": "database:postgresql",
-          "removed": false,
-          "path": "M162.4 406L162.4 426L162.4 442C162.4 469.5 298.1 469.5 298.1 497",
-          "arrow": {
-            "x": 298.1,
+            "x": 556.4,
             "y": 504,
             "direction": "down"
           }
@@ -4153,9 +4130,9 @@
           "from": "js-file:lib/payments.ts",
           "to": "service:stripe",
           "removed": false,
-          "path": "M240 406L240 426L240 442C240 469.5 116 469.5 116 497",
+          "path": "M677.2 406L677.2 426L677.2 442C677.2 469.5 762.4 469.5 762.4 497",
           "arrow": {
-            "x": 116,
+            "x": 762.4,
             "y": 504,
             "direction": "down"
           }
@@ -4164,9 +4141,9 @@
           "from": "js-file:lib/session.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M400.4 406L400.4 426L400.4 442C400.4 469.5 374.3 469.5 374.3 497",
+          "path": "M162.4 406L162.4 426L162.4 442C162.4 469.5 130.2 469.5 130.2 497",
           "arrow": {
-            "x": 374.3,
+            "x": 130.2,
             "y": 504,
             "direction": "down"
           }
@@ -4175,9 +4152,9 @@
           "from": "js-file:lib/session.ts",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M478 406L478 426L478 442C478 469.5 523.7 469.5 523.7 497",
+          "path": "M240 406L240 426L240 442C240 469.5 317.7 469.5 317.7 497",
           "arrow": {
-            "x": 523.7,
+            "x": 317.7,
             "y": 504,
             "direction": "down"
           }
@@ -4185,6 +4162,17 @@
         {
           "from": "js-folder:app",
           "to": "js-file:lib/mail.ts",
+          "removed": false,
+          "path": "M439.2 172L439.2 234L439.2 250L439.2 248L439.2 292L439.2 303",
+          "arrow": {
+            "x": 439.2,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app",
+          "to": "js-file:lib/payments.ts",
           "removed": false,
           "path": "M482.8 172C482.8 203 608.2 203 608.2 234L608.2 250L608.2 248L608.2 292C608.2 297.5 677.2 297.5 677.2 303",
           "arrow": {
@@ -4195,22 +4183,11 @@
         },
         {
           "from": "js-folder:app",
-          "to": "js-file:lib/payments.ts",
+          "to": "js-file:lib/session.ts",
           "removed": false,
           "path": "M395.6 172C395.6 203 270.2 203 270.2 234L270.2 250L270.2 248L270.2 292C270.2 297.5 201.2 297.5 201.2 303",
           "arrow": {
             "x": 201.2,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "js-folder:app",
-          "to": "js-file:lib/session.ts",
-          "removed": false,
-          "path": "M439.2 172L439.2 234L439.2 250L439.2 248L439.2 292L439.2 303",
-          "arrow": {
-            "x": 439.2,
             "y": 310,
             "direction": "down"
           }

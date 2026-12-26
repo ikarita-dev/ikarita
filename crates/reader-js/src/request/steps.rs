@@ -2,16 +2,17 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{Interface, NotFollowed, Place, RouteStart, StableName, StepFact, Stop};
+use ikarita_model::{Facts, Interface, NotFollowed, Place, RouteStart, StableName, StepFact, Stop};
 
-use crate::child::Read;
 use crate::kinds::JS_FILE;
 use crate::paths::{file_name, folder_of, in_folder};
-use crate::run::Run;
 
+mod library;
+mod links;
 mod names;
+mod way;
 
-use names::Code;
+pub(super) use names::Code;
 
 /// What the list can miss, for a person who reads it.
 const LIMITS: &str = "An address that uses it only through a URL that the code makes from a variable, a rewrite or a job is not in this list.";
@@ -28,8 +29,11 @@ pub(super) struct Asked {
     pub line: u32,
     pub to: String,
     pub exact: bool,
-    /// The name that the code calls: `post`.
-    pub name: String,
+    /// The code only gives the address to a function of the App: it is no
+    /// step of the lists of the addresses to check.
+    pub is_guess: bool,
+    /// The method in capitals; none when the code does not say it.
+    pub method: Option<String>,
 }
 
 /// One address: the file, its method (none for a page) and the path.
@@ -84,7 +88,7 @@ impl<'r> Code<'r> {
 }
 
 /// The addresses of the files below the folders of the routes.
-fn addresses(facts: &ikarita_model::Facts, in_routes: &dyn Fn(&str) -> bool) -> Vec<Address> {
+fn addresses(facts: &Facts, in_routes: &dyn Fn(&str) -> bool) -> Vec<Address> {
     let mut all = Vec::new();
     for part in &facts.parts {
         let is_file = part.kind.as_str() == JS_FILE.value;
@@ -112,24 +116,8 @@ fn addresses(facts: &ikarita_model::Facts, in_routes: &dyn Fn(&str) -> bool) -> 
     all
 }
 
-/// Adds the steps of one App.
-pub(super) fn add(
-    run: &Run,
-    kept: &BTreeSet<String>,
-    app: &StableName,
-    folder: &str,
-    roots: &[String],
-    asked: &[Asked],
-    facts: &mut ikarita_model::Facts,
-) {
-    let files = kept.iter().filter_map(|path| match run.reads.get(path) {
-        Some(Read::File { file, .. }) => Some((path.as_str(), &**file)),
-        _ => None,
-    });
-    let code = Code {
-        run,
-        files: files.collect(),
-    };
+/// Adds the steps and the functions of the files of all Apps, one time.
+pub(super) fn files(code: &Code<'_>, facts: &mut Facts) {
     let mut steps: BTreeSet<(Stop, Stop, bool)> = BTreeSet::new();
     let mut push = |from: Stop, to: Stop, sure: bool| {
         if from != to {
@@ -137,25 +125,84 @@ pub(super) fn add(
         }
     };
     for (path, file) in &code.files {
-        code.steps(path, file, &mut push);
+        code.steps(path, file, facts, &mut push);
+        code.functions(path, file, facts);
     }
-    for own in asked {
-        for (to, sure) in code.answers(own) {
-            push(code.at_line(&own.from, own.line), to, sure);
+    for table in &mut facts.tables {
+        // A stop with a name has its function already.
+        let is_file = table.from.member.is_none() && code.files.contains_key(&*table.from.path);
+        if let (true, Some(line)) = (is_file, table.place.line) {
+            table.from = code.innermost(&table.from.path, line);
         }
     }
-    let root_of = |path: &str| {
-        let own = roots
-            .iter()
-            .find(|root| crate::paths::at_or_below(root, path));
-        own.map(String::as_str)
+    for gap in &mut facts.gaps {
+        if let (super::tables::RELATION, Some(line)) = (&*gap.text, gap.place.line) {
+            gap.from = code.innermost(&gap.place.path, line);
+        }
+    }
+    let all = steps.into_iter();
+    facts
+        .steps
+        .extend(all.map(|(from, to, sure)| StepFact { from, to, sure }));
+}
+
+/// One App of Next.js.
+pub(super) struct App<'a> {
+    pub name: &'a StableName,
+    pub folder: &'a str,
+    /// The folders of its routes.
+    pub roots: &'a [String],
+}
+
+/// Adds the steps of one App.
+pub(super) fn add(
+    code: &Code<'_>,
+    app: &App<'_>,
+    asked: &[Asked],
+    missed: &[Place],
+    facts: &mut Facts,
+) {
+    let mut steps: BTreeSet<(Stop, Stop, bool)> = BTreeSet::new();
+    let mut push = |from: Stop, to: Stop, sure: bool| {
+        if from != to {
+            steps.insert((from, to, sure));
+        }
     };
+    let options = code.options(app.folder);
+    let own = code.files.iter();
+    for (path, file) in own.filter(|(path, _)| crate::paths::at_or_below(app.folder, path)) {
+        code.sign_in(path, file, &options, facts);
+    }
+    for place in missed {
+        code.missed(place, facts);
+    }
+    let root_of = |path: &str| {
+        let own = app.roots.iter();
+        let mut own = own.filter(|root| crate::paths::at_or_below(root, path));
+        own.next().map(String::as_str)
+    };
+    let all = addresses(facts, &|path| root_of(path).is_some());
+    let methods = all.iter().filter(|own| own.method.is_some());
+    let labels: Vec<(String, String)> = methods
+        .map(|own| (own.owner.key().to_owned(), own.label.clone()))
+        .collect();
+    for own in asked {
+        code.address(own, &labels, facts);
+        if own.is_guess {
+            continue;
+        }
+        let from = code.at_line(&own.from, own.line);
+        push(from.clone(), from.group(), true);
+        for (to, sure) in code.answers(own) {
+            push(from.group(), to, sure);
+        }
+    }
     let before = super::BEFORE.iter().find_map(|name| {
-        let own = code.named(folder, name)?;
+        let own = code.named(app.folder, name)?;
         Some((own, code.files.get(own)?))
     });
     let mut starts = Vec::new();
-    for own in addresses(facts, &|path| root_of(path).is_some()) {
+    for own in all {
         let path = own.owner.key();
         let Some((path, _)) = code.files.get_key_value(path) else {
             continue;
@@ -163,18 +210,27 @@ pub(super) fn add(
         // The address is no code of the file: a page that another file takes
         // does not bring its layouts with it.
         let from = Stop::member(path, &own.label);
-        let answer = own
-            .method
-            .as_ref()
-            .map_or_else(Vec::new, |own| code.find(path, own));
+        let answer = match &own.method {
+            Some(method) => code.find(path, method),
+            None => Vec::new(),
+        };
+        // An address of `pages/api` and a page run the function of the file.
+        let runs = match answer.is_empty() {
+            true => code.page(path),
+            false => answer.clone(),
+        };
+        code.answers_sign_in(&from, &runs, &options, facts);
+        if runs.is_empty() {
+            code.gap(&from, 1, path, "default", facts);
+        }
         if answer.is_empty() {
             push(from.clone(), Stop::file(path), true);
         }
-        for to in answer {
+        for to in runs {
             push(from.clone(), to, true);
         }
         if own.method.is_none() {
-            for (to, sure) in code.around(path, root_of(path).unwrap_or(folder)) {
+            for (to, sure) in code.around(path, root_of(path).unwrap_or(app.folder)) {
                 push(from.clone(), to, sure);
             }
         }
@@ -198,8 +254,12 @@ pub(super) fn add(
         .extend(all.map(|(from, to, sure)| StepFact { from, to, sure }));
     facts.starts.extend(starts);
     facts.not_followed.push(NotFollowed {
-        app: app.clone(),
+        app: app.name.clone(),
         ending: String::new(),
         text: LIMITS.to_owned(),
     });
+    facts.way_limits = Some(way::limits());
 }
+
+#[cfg(test)]
+mod tests;
