@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:21:27+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:30:55+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -228,7 +228,8 @@ and `describe --import` need all ages at once, and wait for them.
    work.
 4. The button Share asks `GET /ages` first: all ages of the map that leaves
    the computer, so a shared map has the same ages as the one of `share`. The
-   server then makes the missing ones with all calls of rule 2. After 0.7
+   server then makes the missing ones with all calls of rule 2, beside the
+   ones of the background that already run. After 0.7
    seconds the message says `Asking git when each description last changed. A
    large map can take a minute…`.
 5. The server keeps the ages in the cache after each 200 new ones and at the
