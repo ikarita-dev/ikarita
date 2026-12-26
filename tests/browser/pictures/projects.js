@@ -57,6 +57,8 @@ async function projectPictures(browser, scratch, { mapPage, openMap, save, snaps
     const page = await mapPage(browser, null, { width: 1440, height: 900 }, false);
     await openMap(page, `${pathToFileURL(file).href}#${project.at}`);
     await page.waitForTimeout(400);
+    // The way to the open part is above the map: a cut box says nothing.
+    await page.evaluate(() => { for (const e of document.querySelectorAll('.path-box, .contains')) e.style.visibility = 'hidden'; });
     const at = await page.evaluate(drawn);
     const [x, y] = [Math.floor(at.left - EDGE), Math.max(Math.ceil(at.stage.top), Math.floor(at.top - EDGE))];
     const bottom = Math.min(Math.floor(at.stage.bottom), Math.ceil(at.bottom + EDGE));

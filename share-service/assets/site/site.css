@@ -925,8 +925,8 @@ ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--mute
    picture of its map. On a narrow window the picture is below the text. */
 
 .page.examples .in > * { max-width: none; }
-.examples .ex-lede { max-width: 680px; font-size: 19px; }
-.examples .ex-note { max-width: 680px; margin-top: var(--s-3); padding: 16px 18px; border: 1px solid var(--line-bright); border-radius: 10px; background: var(--panel); font-size: 16px; }
+.page.examples .in > .ex-lede { max-width: 680px; font-size: 19px; }
+.page.examples .in > .ex-note { max-width: 680px; margin-top: var(--s-3); padding: 16px 18px; border: 1px solid var(--line-bright); border-radius: 10px; background: var(--panel); font-size: 16px; }
 .examples .ex {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
@@ -944,7 +944,7 @@ ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--mute
 .examples .ex-text .btn { margin-top: 4px; }
 .examples .ex .shot { display: block; border-radius: 10px; }
 .examples .ex .shot img { display: block; height: auto; }
-.examples .ex-end { max-width: 680px; }
+.page.examples .in > .ex-end { max-width: 680px; }
 
 @media (max-width: 900px) {
   .examples .ex { grid-template-columns: minmax(0, 1fr); margin-top: 48px; padding-top: 32px; }
