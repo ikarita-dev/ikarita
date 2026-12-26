@@ -58,29 +58,6 @@ fn reader_error(
     error: &ReaderError,
 ) -> fmt::Result {
     match error {
-        ReaderError::MissingCommand {
-            command,
-            needed_for,
-        } => write!(
-            formatter,
-            "the reader {reader} needs the command \"{command}\" for {needed_for}, and it was not found"
-        ),
-        ReaderError::BrokenManifest {
-            path,
-            line: Some(line),
-            message,
-        } => write!(
-            formatter,
-            "the reader {reader} cannot read {path}:{line}: {message}"
-        ),
-        ReaderError::BrokenManifest {
-            path,
-            line: None,
-            message,
-        } => write!(
-            formatter,
-            "the reader {reader} cannot read {path}: {message}"
-        ),
         ReaderError::ReadFailed { path, message } => write!(
             formatter,
             "the reader {reader} cannot read {path} ({message})"

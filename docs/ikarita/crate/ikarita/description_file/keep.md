@@ -23,19 +23,20 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/description_file/keep.rs:6`](../../../../../src/description_file/keep.rs#L6)
-- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/description_file/keep.rs:7`](../../../../../src/description_file/keep.rs#L7)
-- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line · [`src/description_file/keep.rs:12`](../../../../../src/description_file/keep.rs#L12)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/keep.rs:13`](../../../../../src/description_file/keep.rs#L13)
-- [module `ikarita::description_file::conflict`](conflict.md) · approximate · `use` line · [`src/description_file/keep.rs:9`](../../../../../src/description_file/keep.rs#L9)
-- [module `ikarita::description_file::renew`](renew.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:10`](../../../../../src/description_file/keep.rs#L10)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/description_file/keep.rs:14`](../../../../../src/description_file/keep.rs#L14)
-- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:15`](../../../../../src/description_file/keep.rs#L15)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/keep.rs:17`](../../../../../src/description_file/keep.rs#L17)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/description_file/keep.rs:20`](../../../../../src/description_file/keep.rs#L20)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/keep.rs:21`](../../../../../src/description_file/keep.rs#L21)
-- [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:22`](../../../../../src/description_file/keep.rs#L22)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:7`](../../../../../src/description_file/keep.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/keep.rs:8`](../../../../../src/description_file/keep.rs#L8)
+- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line · [`src/description_file/keep.rs:13`](../../../../../src/description_file/keep.rs#L13)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/keep.rs:14`](../../../../../src/description_file/keep.rs#L14)
+- [module `ikarita::description_file::conflict`](conflict.md) · approximate · `use` line · [`src/description_file/keep.rs:10`](../../../../../src/description_file/keep.rs#L10)
+- [module `ikarita::description_file::renew`](renew.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:11`](../../../../../src/description_file/keep.rs#L11)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/description_file/keep.rs:15`](../../../../../src/description_file/keep.rs#L15)
+- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:16`](../../../../../src/description_file/keep.rs#L16)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/keep.rs:18`](../../../../../src/description_file/keep.rs#L18)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/description_file/keep.rs:21`](../../../../../src/description_file/keep.rs#L21)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/keep.rs:22`](../../../../../src/description_file/keep.rs#L22)
+- [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:23`](../../../../../src/description_file/keep.rs#L23)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

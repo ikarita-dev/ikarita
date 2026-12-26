@@ -51,7 +51,28 @@ pub(crate) fn unread(tree: &Tree, all: &[ReaderFacts]) -> Vec<Unread> {
     for file in all.iter().flat_map(|own| &own.facts.unread) {
         files.entry(&file.path).or_insert_with(|| file.clone());
     }
-    files.into_values().collect()
+    let mut files: Vec<Unread> = files.into_values().collect();
+    for file in &mut files {
+        if let Ok(bytes) = fs::read(tree.root.join(&file.path)) {
+            explain(file, &String::from_utf8_lossy(&bytes));
+        }
+    }
+    files
+}
+
+/// A conflict of git is the most usual fault, and its line says more than
+/// the words of a parser. A file with `{{` or `<%` and no conflict is a
+/// template.
+fn explain(file: &mut Unread, text: &str) {
+    let conflict = (1..)
+        .zip(text.lines())
+        .find(|(_, line)| line.starts_with("<<<<<<< "));
+    if let Some((line, _)) = conflict {
+        file.line = Some(line);
+        file.reason = Some("a conflict of git".to_owned());
+    } else {
+        file.template = text.contains("{{") || text.contains("<%");
+    }
 }
 
 fn is_manifest(path: &str) -> bool {
@@ -88,6 +109,19 @@ mod tests {
         ] {
             assert!(!is_manifest(path), "{path}");
         }
+    }
+
+    #[test]
+    fn a_conflict_has_its_line_and_a_template_is_no_fault() {
+        let mut file = Unread::file("a/package.json");
+        explain(&mut file, "{\n<<<<<<< HEAD\n{{x}}\n");
+        assert_eq!(
+            file,
+            Unread::because("a/package.json", Some(2), "a conflict of git")
+        );
+        let mut file = Unread::file("a/package.json");
+        explain(&mut file, "{\"name\": \"{{name}}\"}");
+        assert!(file.template);
     }
 
     #[test]

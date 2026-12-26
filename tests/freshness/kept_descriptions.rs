@@ -7,96 +7,9 @@ use super::describe::describe;
 use super::support::{Fresh, line_with};
 use crate::harness::ONE_NAME;
 
-/// One app of the tests: its files, the file that breaks, and the parts with
-/// a text.
-struct Case {
-    files: &'static [(&'static str, &'static str)],
-    manifest: &'static str,
-    parts: &'static [&'static str],
-}
+mod cases;
 
-const JS: Case = Case {
-    files: &[
-        (
-            "web/package.json",
-            "{\"name\":\"web\",\"dependencies\":{\"express\":\"4\"}}\n",
-        ),
-        (
-            "web/src/index.js",
-            "const app = require(\"express\")();\napp.listen(3000);\n",
-        ),
-    ],
-    manifest: "web/package.json",
-    parts: &["web/package.json", "web/src/index.js"],
-};
-
-const VERCEL: Case = Case {
-    files: &[
-        (
-            "web/package.json",
-            "{\"name\":\"web\",\"dependencies\":{\"express\":\"4\"}}\n",
-        ),
-        (
-            "web/src/index.js",
-            "const app = require(\"express\")();\napp.listen(3000);\n",
-        ),
-        (
-            "web/vercel.json",
-            "{\"crons\":[{\"path\":\"/api/clean\",\"schedule\":\"0 5 * * *\"}]}\n",
-        ),
-    ],
-    manifest: "web/vercel.json",
-    parts: &["vercel-cron:/api/clean", "web/src/index.js"],
-};
-
-const PHP: Case = Case {
-    files: &[
-        (
-            "shop/composer.json",
-            "{\"name\":\"tests/shop\",\"autoload\":{\"psr-4\":{\"Shop\\\\\":\"src/\"}}}\n",
-        ),
-        (
-            "shop/src/Order.php",
-            "<?php\nnamespace Shop;\nclass Order {}\n",
-        ),
-    ],
-    manifest: "shop/composer.json",
-    parts: &["shop/composer.json", "shop/src/Order.php"],
-};
-
-const PYTHON: Case = Case {
-    files: &[
-        (
-            "api/pyproject.toml",
-            "[project]\nname = \"api\"\nversion = \"1\"\n",
-        ),
-        ("api/api/__init__.py", ""),
-        ("api/api/orders.py", "def orders():\n    return []\n"),
-    ],
-    manifest: "api/pyproject.toml",
-    parts: &["api/pyproject.toml", "api/api/orders.py"],
-};
-
-const RUBY: Case = Case {
-    files: &[
-        (
-            "pay/pay.gemspec",
-            "Gem::Specification.new do |s|\n  s.name = \"pay\"\n  s.files = [\"lib/pay.rb\"]\nend\n",
-        ),
-        ("pay/lib/pay.rb", "module Pay\n  def self.pay\n  end\nend\n"),
-    ],
-    manifest: "pay/pay.gemspec",
-    parts: &["pay/pay.gemspec", "pay/lib/pay.rb"],
-};
-
-const RUST: Case = Case {
-    files: &[
-        ("src/lib.rs", "pub mod orders;\npub fn start() {}\n"),
-        ("src/orders.rs", "pub fn orders() {}\n"),
-    ],
-    manifest: "src/lib.rs",
-    parts: &["src/orders.rs"],
-};
+use cases::{Case, GO, JS, MEMBER, PHP, PYTHON, RUBY, RUST, SHOP, VERCEL, WRANGLER};
 
 /// The case with its texts and its map, committed.
 fn described(case: &Case) -> Fresh {
@@ -187,11 +100,56 @@ fn a_broken_rust_file_keeps_the_descriptions_of_its_modules() {
 }
 
 #[test]
+fn a_broken_cargo_toml_keeps_the_descriptions() {
+    each_way_gives_the_first_map_again(&MEMBER);
+    // The root manifest hides no member, and each text stays.
+    each_way_gives_the_first_map_again(&Case {
+        manifest: "Cargo.toml",
+        ..MEMBER
+    });
+}
+
+#[test]
+fn a_broken_go_mod_keeps_the_descriptions() {
+    each_way_gives_the_first_map_again(&GO);
+}
+
+#[test]
+fn a_broken_wrangler_file_keeps_the_descriptions() {
+    each_way_gives_the_first_map_again(&WRANGLER);
+}
+
+/// The hook speaks at the commit that breaks the file, and not at each
+/// later commit; `map` and `check` always say it (D993).
+#[test]
+fn the_hook_names_a_broken_file_at_its_own_commit_only() {
+    let fresh = Fresh::new();
+    for (path, text) in MEMBER.files {
+        fresh.repo.write(path, text);
+    }
+    fresh.commit("app");
+    fresh
+        .repo
+        .write(MEMBER.manifest, &broken(MEMBER.manifest, SHOP)[0]);
+    fresh.git(&["add", "-A"]);
+    let commit = fresh.git_ran(&["commit", "-q", "-m", "broken"]);
+    let line = "ikarita: cannot read crates/shop/Cargo.toml:1 (a conflict of git), so its crate is not on the map. Repair the file, and it comes back.";
+    assert_eq!(line_with(&commit.stderr, "cannot read"), line);
+    fresh.repo.write("notes.txt", "a\n");
+    fresh.git(&["add", "-A"]);
+    let commit = fresh.git_ran(&["commit", "-q", "-m", "notes"]);
+    assert!(!commit.stderr.contains("cannot read"), "{commit:?}");
+    let check = fresh.tool(&["check"]);
+    assert_eq!(check.code, Some(0));
+    assert_eq!(line_with(&check.stderr, "cannot read"), line);
+}
+
+#[test]
 fn the_terminal_names_the_file_and_prune_removes_nothing() {
     let fresh = described(&JS);
     let good = fresh.repo.read(JS.manifest);
     fresh.repo.write(JS.manifest, "<<<<<<< HEAD\n");
-    let line = "ikarita: cannot read web/package.json, so ikarita keeps 2 descriptions. Their parts are not on the map now. Repair the file, and they show again.";
+    let line = "ikarita: cannot read web/package.json:1 (a conflict of git), so ikarita keeps 2 descriptions. Their parts are not on the map now. Repair the file, and they show again.";
     fresh.git(&["add", "-A"]);
     let commit = fresh.git_ran(&["commit", "-q", "-m", "broken"]);
     assert_eq!(line_with(&commit.stderr, "cannot read"), line);
@@ -206,7 +164,7 @@ fn the_terminal_names_the_file_and_prune_removes_nothing() {
     assert_eq!(prune.code, Some(2), "{prune:?}");
     assert_eq!(
         prune.stderr,
-        "ikarita: removed nothing: ikarita cannot read web/package.json, so these parts can come back. Repair the file first. To remove one text now, run \"ikarita describe <name> --remove\" with its name:\n  js-app:web\n  js-file:web/src/index.js\n"
+        "ikarita: removed nothing: ikarita cannot read web/package.json:1 (a conflict of git), so these parts can come back. Repair the file first. To remove one text now, run \"ikarita describe <name> --remove\" with its name:\n  js-app:web\n  js-file:web/src/index.js\n"
     );
     assert!(before == map_of(&fresh));
     // One text goes on purpose, by its name.
@@ -217,7 +175,7 @@ fn the_terminal_names_the_file_and_prune_removes_nothing() {
         "keeps 1 description. Its part is",
     )
     .to_owned();
-    assert!(line.starts_with("ikarita: cannot read web/package.json"));
+    assert!(line.starts_with("ikarita: cannot read web/package.json:1"));
     // A repaired file: a part that is really gone has the usual warning.
     fresh.repo.write(JS.manifest, &good);
     fs::remove_file(fresh.root().join("web/src/index.js")).expect("removed");
@@ -226,7 +184,7 @@ fn the_terminal_names_the_file_and_prune_removes_nothing() {
 }
 
 #[test]
-fn a_repository_with_a_broken_file_and_no_text_at_risk_has_no_line() {
+fn a_template_of_new_projects_has_no_line() {
     let fresh = Fresh::new();
     fresh
         .repo

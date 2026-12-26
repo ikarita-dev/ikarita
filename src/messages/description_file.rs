@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use ikarita_model::{NAME, Unread};
 
-use super::Notice;
+use super::{Notice, unread_place};
 use crate::errors::ErrorMessage;
 
 /// `<path>:<line>`, or the path alone.
@@ -78,7 +78,7 @@ pub fn descriptions_kept(unread: &[Unread], kept: usize) -> Option<Notice> {
         code: "descriptions-kept",
         message: format!(
             "cannot read {}, so {NAME} keeps {}",
-            files(&first.path, unread.len()),
+            files(&unread_place(first), unread.len()),
             kept_words(kept)
         ),
     })
@@ -103,7 +103,7 @@ pub fn descriptions_kept_partly(partly: &BTreeSet<&str>, kept: usize) -> Option<
 #[must_use]
 pub fn describe_prune_unread(unread: &[Unread], kept: Vec<String>) -> Option<ErrorMessage> {
     let first = unread.first().filter(|_| !kept.is_empty())?;
-    let files = files(&first.path, unread.len());
+    let files = files(&unread_place(first), unread.len());
     Some(ErrorMessage::new(
         "describe-prune-unread",
         &format!("removed nothing: {NAME} cannot read {files}, so these parts can come back"),

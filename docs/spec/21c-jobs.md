@@ -4,7 +4,7 @@ title: "ikarita spec — the jobs"
 description: "The jobs of 0.1.0-alpha.7, only from declared schedules: the cron triggers and the queue consumers of a Wrangler file, and the crons of vercel.json; their parts, names, labels and facts; how a job connects to the part that runs it and to the queue that it takes messages from; the handlers of a JavaScript Worker; what is not a job; and the tests. The third of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.7`. A job is code
@@ -54,7 +54,7 @@ reader reads"):
 - `triggers` is a key that an environment inherits in Wrangler, unlike a
   binding: an environment with no `triggers` has the crons of the top
   level. An environment with `triggers.crons = []` has none.
-- A value of the wrong type gives `BrokenManifest`, as each key that the
+- A value of the wrong type makes the file broken (06a, "Errors"), as each key that the
   reader reads (D134): `triggers must be a table`,
   `triggers.crons must be a list of strings`.
 - The entries `cron triggers` and `relations between a Worker and the
@@ -198,7 +198,7 @@ small change of the committed map of such a user, on purpose.
 
 - The Wrangler reader: crons at the top level, in an environment, inherited,
   and `[]`; two crons give one job; a consumer of two queues gives one job
-  and two `consumes`; the label and the qualifier; each `BrokenManifest`
+  and two `consumes`; the label and the qualifier; each broken file
   message; the two removed entries.
 - The join: `main` in the tree (a JavaScript file), `main` as build output
   (a Rust crate), one and two owners of a `scheduled` entry point, no part.

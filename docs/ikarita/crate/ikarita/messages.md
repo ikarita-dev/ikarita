@@ -27,7 +27,7 @@ None.
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code, and 1 relation of a part inside · [`src/messages.rs:143`](../../../../src/messages.rs#L143)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 10 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 11 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/messages/share.rs:5`](../../../../src/messages/share.rs#L5)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 9 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/messages/describe_words.rs:5`](../../../../src/messages/describe_words.rs#L5)
@@ -62,7 +62,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 11 parts inside, 6 related parts outside and 23 relations.
+This part has 12 parts inside, 6 related parts outside and 24 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -83,4 +83,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::messages::settings`](messages/settings.md) · The messages of the settings file `<name>.toml` (D346, D590, D594) and of the local server. · uses 2, used by 0
 - [module `ikarita::messages::share`](messages/share.md) · The messages of `share` and `unshare` (10d, "The messages of share and unshare"; 14c owns when each one happens). · uses 3, used by 0
 - [module `ikarita::messages::skill`](messages/skill.md) · The messages of `skill` (10d, "The messages of skill"), and the note `skill-outdated` of `map` and `open`. · uses 2, used by 0
+- [module `ikarita::messages::unread`](messages/unread.md) · The words for a file that says which parts there are, and that the tool could not read (10d, `manifest-unread`; D993). · uses 1, used by 0
 - [module `ikarita::messages::usage`](messages/usage.md) · The usage errors of the arguments (10a, "Options and usage errors"; 10d, "The common errors"): code `usage`, exit 2. · uses 2, used by 0

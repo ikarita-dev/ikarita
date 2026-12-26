@@ -56,22 +56,10 @@ pub enum RunError {
 /// An error that stops the tool (03a). The messages are in 10d.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ReaderError {
-    /// A reader needs `go`, and the command is not found. `needed_for` is
-    /// the `go.mod` that needs it.
-    MissingCommand {
-        command: Program,
-        needed_for: String,
-    },
-    /// A manifest cannot be read, so the list of parts would be wrong.
-    BrokenManifest {
-        path: String,
-        line: Option<u32>,
-        message: String,
-    },
     /// A file of the tree that the reader reads itself cannot be read;
     /// `message` is the message of the system.
     ReadFailed { path: String, message: String },
-    /// `go` fails for a reason that is not a broken manifest.
+    /// `go` fails for a reason that is not in a manifest.
     CommandFailed {
         command: String,
         folder: Folder,
@@ -84,29 +72,4 @@ pub enum ReaderError {
     },
     /// A defect of the tool.
     Internal { message: String },
-}
-
-impl ReaderError {
-    /// The reader error of a run error (03a): `MissingCommand` gets
-    /// `needed_for`, the manifest that needs the command; `CommandFailed`
-    /// and `Internal` stay as they are.
-    #[must_use]
-    pub fn from_run(error: RunError, needed_for: &str) -> Self {
-        match error {
-            RunError::MissingCommand { command } => ReaderError::MissingCommand {
-                command,
-                needed_for: needed_for.to_owned(),
-            },
-            RunError::CommandFailed {
-                command,
-                folder,
-                message,
-            } => ReaderError::CommandFailed {
-                command,
-                folder,
-                message,
-            },
-            RunError::Internal { message } => ReaderError::Internal { message },
-        }
-    }
 }

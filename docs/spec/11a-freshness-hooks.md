@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -320,8 +320,7 @@ of git often has one) is removed, so the line has one period. Examples:
 
 | Failure | The line |
 | --- | --- |
-| `go` is missing, and the `go.mod` can be broken (D59) | `ikarita: the map was not updated: the command "go" is needed for tools/go.mod and was not found. Run "ikarita map" for the details, then commit.` |
-| A broken Wrangler file | `ikarita: the map was not updated: workers/a/wrangler.toml:12: <message>. Run "ikarita map" for the details, then commit.` |
+| `go list` fails (D59) | `ikarita: the map was not updated: "go list" failed in tools/sync: <message>. Run "ikarita map" for the details, then commit.` |
 | The tool is older than the map | `ikarita: the map was not updated: the map was made by ikarita 0.3.0, and this is ikarita 0.2.1. Run "ikarita map" for the details, then commit.` |
 | No write access | `ikarita: the map was not updated: docs/ikarita/README.md cannot be written (<system message>). Run "ikarita map" for the details, then commit.` |
 | The replacement of a commit fails (`commit-not-replaced`) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` |

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -400,7 +400,7 @@ The old tree can need `go`, as the working folder does (D59).
 | Result in the old tree | What the tool does |
 | --- | --- |
 | `NothingToMap` (the commit has no Rust, Go or Wrangler file) | The map of the compared point is an empty map: each part of now is new. |
-| `MissingCommand`, `BrokenManifest`, `CommandFailed`, `SameStableName`, an internal error, or a failure of the export | No change data. The page shows the structure view and the impact view. The change view shows the case "the map of the compared point failed", with the message of the error, which names the commit. |
+| `CommandFailed`, `SameStableName`, an internal error, or a failure of the export | No change data. The page shows the structure view and the impact view. The change view shows the case "the map of the compared point failed", with the message of the error, which names the commit. |
 
 In each case, `open` and `share` do not stop and exit with 0. The tool
 writes the message also to standard error, in the line of

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -201,8 +201,8 @@ Each command takes `--json` (D57), also `hook`.
 ```json
 {
   "error": {
-    "code": "missing-command",
-    "message": "the command \"go\" is needed for tools/go.mod and was not found. Install Go from https://go.dev/dl, then run the command again.",
+    "code": "read-failed",
+    "message": "src/lib.rs cannot be read (Permission denied). Check the file and its permissions, then run the command again.",
     "details": []
   }
 }

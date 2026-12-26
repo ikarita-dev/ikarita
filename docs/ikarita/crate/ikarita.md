@@ -34,7 +34,7 @@ None.
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 46 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 8 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 29 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 91 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 93 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:83`](../../../Cargo.toml#L83)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency · [`Cargo.toml:85`](../../../Cargo.toml#L85)

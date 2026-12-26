@@ -15,9 +15,8 @@ fn facts_with(stable_name: &str, kind: &PartKind) -> Facts {
 }
 
 fn broken(path: &str) -> ReaderError {
-    ReaderError::BrokenManifest {
+    ReaderError::ReadFailed {
         path: path.to_owned(),
-        line: None,
         message: "broken".to_owned(),
     }
 }

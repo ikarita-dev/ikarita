@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments; and the parse child, in which the Rust and Go readers parse their files."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -38,11 +38,11 @@ enforces these rules (D59):
 
 - It starts only `go list` (with or without `-m`),
   with the permitted arguments below.
-- It finds `cargo` or `go` on the `PATH`. It skips each empty and each
+- It finds `go` on the `PATH`. It skips each empty and each
   relative entry of the `PATH`, because such an entry names the current
   folder, which can be a folder of the repository. When the command is
-  not found, it gives `MissingCommand { command }`. The reader adds
-  `neededFor` ([The reader boundary](/spec/03a-reader-boundary.md)). The
+  not found, it gives `MissingCommand { command }`. The Go
+  reader then reads the files ([The Go reader](/spec/05a-go-reader.md)). The
   command gets a `PATH` with only the absolute entries of the `PATH` of
   the person, in their order.
 - The root of the tree must be an absolute path of a folder. A call

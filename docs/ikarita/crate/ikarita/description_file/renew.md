@@ -38,7 +38,7 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::description_file::keep`](keep.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:10`](../../../../../src/description_file/keep.rs#L10)
+- [module `ikarita::description_file::keep`](keep.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:11`](../../../../../src/description_file/keep.rs#L11)
 
 Indirect: 3 more parts, through the parts above.
 

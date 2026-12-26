@@ -5,6 +5,7 @@ use std::path::Path;
 
 use ikarita_core::{CoreMap, MapFile, map_files};
 use ikarita_git::Side;
+use ikarita_model::Unread;
 
 use super::conflict::conflict;
 use super::renew::{self, Renewed};
@@ -15,7 +16,7 @@ use crate::errors::ErrorMessage;
 use crate::history::History;
 use crate::messages::{
     description_moved, description_orphan, description_removed, descriptions_kept,
-    descriptions_kept_partly, descriptions_renewed, of_git,
+    descriptions_kept_partly, descriptions_renewed, manifests_unread, of_git,
 };
 use crate::output::Output;
 use crate::repository::Repository;
@@ -85,7 +86,11 @@ pub fn keep(
         stamp,
         "HEAD",
     );
-    warn_orphans(&all, &made, code, run.output);
+    if !warn_orphans(&all, &made, code, run.output) {
+        for warning in manifests_unread(&to_say(repository, side, &made.unread)) {
+            run.output.warning(warning);
+        }
+    }
     all.put_into(&mut made, code)?;
     Ok(Kept {
         files: map_files(&made.map, &made.reach, &stamp.version),
@@ -148,6 +153,19 @@ fn renew(
     renewed
 }
 
+/// The files that the person must hear about: with `map`, each one that
+/// cannot be read; at a commit, only the ones that this commit changes, so
+/// that a broken file of a test does not speak at each commit (D993).
+fn to_say(repository: &Repository, side: Side, unread: &[Unread]) -> Vec<Unread> {
+    if side == Side::Working || unread.is_empty() {
+        return unread.to_vec();
+    }
+    let changed = repository.git().renames(&repository.root, side, &[]);
+    let changed = changed.map(|found| found.changed).unwrap_or_default();
+    let is_changed = |file: &&Unread| changed.contains(&file.path);
+    unread.iter().filter(is_changed).cloned().collect()
+}
+
 /// The moves in the files that git ignores (29a, D593): an entry follows
 /// its part, but the entry of a part that is gone stays. These texts are
 /// in no commit, so nobody could get one back, and a part that is gone on
@@ -172,11 +190,16 @@ fn keep_ignored<'h>(
 
 /// One warning for each entry of no part of the map; or one for all of
 /// them, when a file cannot be read, or only in part: their parts can come
-/// back.
-pub fn warn_orphans(all: &EntryFiles, made: &CoreMap, code: &CodeTree, output: &mut Output) {
+/// back. True when such a line names a file that cannot be read.
+pub fn warn_orphans(
+    all: &EntryFiles,
+    made: &CoreMap,
+    code: &CodeTree,
+    output: &mut Output,
+) -> bool {
     let orphans = all.orphans(&made.map);
     if orphans.is_empty() {
-        return;
+        return false;
     }
     let mut partly = partly_read(&made.map);
     partly.extend(conflict(&code.tree, &code.tree.files));
@@ -184,11 +207,12 @@ pub fn warn_orphans(all: &EntryFiles, made: &CoreMap, code: &CodeTree, output: &
         .or_else(|| descriptions_kept_partly(&partly, orphans.len()))
     {
         output.warning(warning);
-        return;
+        return !made.unread.is_empty();
     }
     for (name, file) in orphans {
         output.warning(description_orphan(&name, &file));
     }
+    false
 }
 
 /// The map of `HEAD` and the renames of git from it; none in a repository

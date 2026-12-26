@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:25:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -844,6 +844,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D986 | 2026-12-26 | **The Rust reader reads each `Cargo.toml` itself and never runs `cargo`** (04a, I26; it changes D59). One manifest stopped the map of a complete repository: 9 of 22 public repositories with Rust had no map, because `cargo` on this computer could not do what one file asks (a nightly feature, a toolchain that is not installed). Each value that the map uses is in the manifests and the names of the files. The map is then the same on each computer, a map of Rust code needs no Rust, and ikarita runs no program for Rust code. The other way, `cargo` first and the files only when it fails, can give two maps for one commit. The cost: ikarita must follow a new rule of `cargo`; tests compare both. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 | D991 | 2026-12-26 | **One broken `go.mod` takes only its own Go module from the map** (05a, I26; it changes D59). The map names the file, and the terminal gives the line and the reason of `go`. The line on the map comes from the reader of ikarita and never from `go`, so the map is the same on a computer with no `go`. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 | D992 | 2026-12-26 | **One broken Wrangler file takes only its own parts from the map** (06a, I26; it changes D59 and the end of D134). The reader takes nothing from such a file, also not its correct keys, because Wrangler refuses the file too. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
+| D993 | 2026-12-26 | **The terminal says what to repair and what is missing** (10d, `manifest-unread`): the file, the line, the reason, what is not on the map, and that it comes back. `map`, `check`, `open` and `share` always say it. The hook says it only at the commit that changes the file, because some repositories hold a broken file for a test for ever. `check` ends with exit 0: a file that ikarita cannot read never makes the check of a person red. Accepted by the lead on 2026-12-26; the owner has not confirmed it. |
 
 # Notes
 

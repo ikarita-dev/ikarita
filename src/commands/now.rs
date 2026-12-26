@@ -15,7 +15,7 @@ use crate::errors::ErrorMessage;
 use crate::history::{Compared, ComparedPoint, DescriptionAge, History};
 use crate::json_edits::edits;
 use crate::leaving::{hidden, is_in_no_commit, touches};
-use crate::messages::{compared_map_failed, read_from_files};
+use crate::messages::{compared_map_failed, manifests_unread, read_from_files};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, name_root_apps, snapshot_json};
@@ -78,6 +78,9 @@ impl<'a> Now<'a> {
         // files, so the version of the tool stands for it).
         let code = CodeTree::working(repository);
         let (mut now, _) = map_of_tree_with(&code, run.var("PATH").cloned(), run.version)?;
+        for warning in manifests_unread(&now.unread) {
+            run.output.warning(warning);
+        }
         if let Some(warning) = read_from_files(&now.from_files) {
             run.output.warning(warning);
         }

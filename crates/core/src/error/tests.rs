@@ -1,6 +1,6 @@
 //! The text of an error of the core.
 
-use ikarita_model::{Folder, Place, Program, ReaderError, ReaderId, StableName};
+use ikarita_model::{Folder, Place, ReaderError, ReaderId, StableName};
 
 use super::CoreError;
 
@@ -14,29 +14,6 @@ fn text(error: ReaderError) -> String {
 
 #[test]
 fn a_reader_error_is_plain_text() {
-    assert_eq!(
-        text(ReaderError::MissingCommand {
-            command: Program::Go,
-            needed_for: "go.mod".to_owned(),
-        }),
-        "the reader rust needs the command \"go\" for go.mod, and it was not found"
-    );
-    assert_eq!(
-        text(ReaderError::BrokenManifest {
-            path: "Cargo.toml".to_owned(),
-            line: Some(3),
-            message: "bad".to_owned(),
-        }),
-        "the reader rust cannot read Cargo.toml:3: bad"
-    );
-    assert_eq!(
-        text(ReaderError::BrokenManifest {
-            path: "go.mod".to_owned(),
-            line: None,
-            message: "bad".to_owned(),
-        }),
-        "the reader rust cannot read go.mod: bad"
-    );
     assert_eq!(
         text(ReaderError::CommandFailed {
             command: "go list".to_owned(),

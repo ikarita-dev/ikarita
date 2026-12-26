@@ -14,6 +14,8 @@ pub struct Unread {
     /// What is wrong, as a part of a sentence; none when only the file is
     /// known.
     pub reason: Option<String>,
+    /// True for a template of new projects, which nobody has to repair.
+    pub template: bool,
 }
 
 impl Unread {
@@ -24,6 +26,7 @@ impl Unread {
             path: path.to_owned(),
             line: None,
             reason: None,
+            template: false,
         }
     }
 
@@ -34,6 +37,7 @@ impl Unread {
             path: path.to_owned(),
             line,
             reason: Some(reason.to_owned()),
+            template: false,
         }
     }
 }

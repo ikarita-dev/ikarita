@@ -7,7 +7,7 @@ use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
 use super::executable::write_executable;
-use super::harness::{TestRepo, example};
+use super::harness::TestRepo;
 use super::messages::assert_error;
 
 /// A folder of the PATH with only a `git` that runs the real git, so that
@@ -31,18 +31,6 @@ fn both(repo: &TestRepo, env: &[(&str, &OsString)], code: &str, message: &str) {
         assert_error(&text, &json, code, message);
     }
     assert!(repo.map_folder().is_empty(), "a map file was written");
-}
-
-#[test]
-fn missing_command() {
-    let repo = TestRepo::with_example("go-broken-manifest");
-    let path = only_git(&repo);
-    both(
-        &repo,
-        &[("PATH", &path)],
-        "missing-command",
-        "the command \"go\" is needed for go.mod and was not found. Install Go from https://go.dev/dl, then run the command again.",
-    );
 }
 
 /// A map of Rust code needs no `cargo`, also not one that answers (04a).
@@ -74,15 +62,46 @@ fn a_newer_go_is_a_warning() {
     }
 }
 
+/// One file that cannot be read never stops a command, and never makes the
+/// check of a person red: the terminal says what to repair (D986, D991 to
+/// D993).
 #[test]
-fn broken_manifest() {
-    for name in ["go-broken-manifest", "wrangler-broken-file"] {
+fn a_manifest_that_cannot_be_read_is_a_warning() {
+    let cases = [
+        (
+            "rust-broken-manifest",
+            "Cargo.toml:5 (",
+            "), so its crate is not on the map. Repair the file, and it comes back.",
+        ),
+        (
+            "go-broken-manifest",
+            "go.mod:5 (unknown directive: requirez",
+            "), so its Go module is not on the map. Repair the file, and it comes back.",
+        ),
+        (
+            "wrangler-duplicate-binding",
+            "wrangler.toml:9 (the binding name DB is two times in d1_databases",
+            "), so its data stores and jobs are not on the map. Repair the file, and they come back.",
+        ),
+    ];
+    for (name, start, end) in cases {
         let repo = TestRepo::with_example(name);
-        let expected =
-            fs::read_to_string(example(name).join("expected/error.txt")).expect("error.txt");
-        let first = expected.lines().next().unwrap_or_default();
-        let message = first.strip_prefix("ikarita: ").unwrap_or(first);
-        both(&repo, &[], "broken-manifest", message);
+        for command in ["map", "check"] {
+            let output = repo.run_with(&[command], &[]);
+            assert_eq!(output.code, Some(0), "{name} {command}: {output:?}");
+            let line = output
+                .stderr
+                .lines()
+                .find(|line| line.contains("cannot read"))
+                .unwrap_or_default();
+            assert!(
+                line.starts_with(&format!("ikarita: cannot read {start}")),
+                "{name} {command}: {line}"
+            );
+            assert!(line.ends_with(end), "{name} {command}: {line}");
+        }
+        let json = repo.run_with(&["check", "--json"], &[]);
+        assert!(json.stdout.contains("\"code\": \"manifest-unread\""));
     }
 }
 

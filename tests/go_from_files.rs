@@ -58,7 +58,7 @@ mod support {
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use ikarita_model::{FromFiles, Program, ReaderError};
+use ikarita_model::{FromFiles, Program};
 use support::{read, same, tree};
 
 /// A new folder outside the repository, removed at the end.
@@ -188,16 +188,18 @@ fn a_go_mod_for_a_newer_go_is_read_from_the_files() {
 }
 
 #[test]
-fn a_broken_go_mod_still_stops_the_reader() {
+fn a_broken_go_mod_gives_the_same_facts_with_and_without_go() {
     let folder = Temporary::new();
-    write(&folder.0, &[("go.mod", "modul example.com/x\n")]);
+    let text = "module example.com/x\n\nrequirez example.com/y v1.0.0\n";
+    write(&folder.0, &[("go.mod", text), ("x.go", "package x\n")]);
     let tree = tree(&folder.0);
-    assert!(matches!(
-        read(&tree, true),
-        Err(ReaderError::BrokenManifest { .. })
-    ));
-    assert!(matches!(
-        read(&tree, false),
-        Err(ReaderError::MissingCommand { .. })
-    ));
+    let [with, without] = [true, false].map(|go| read(&tree, go).expect("the facts"));
+    assert!(with.parts.is_empty());
+    assert_eq!(with.not_looked_for, without.not_looked_for);
+    // Only the words for the person come from `go`.
+    for facts in [&with, &without] {
+        assert_eq!(facts.unread.len(), 1);
+        assert_eq!(facts.unread[0].path, "go.mod");
+        assert_eq!(facts.unread[0].line, Some(3));
+    }
 }

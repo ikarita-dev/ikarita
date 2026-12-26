@@ -2,7 +2,7 @@
 //! `expected/error.txt` of an example holds.
 
 use ikarita_core::CoreError;
-use ikarita_model::{Folder, NAME, Place, Program, ReaderError, ReaderId, StableName};
+use ikarita_model::{Folder, NAME, Place, ReaderError, ReaderId, StableName};
 
 use super::ErrorMessage;
 
@@ -10,14 +10,6 @@ fn reader(error: ReaderError) -> ErrorMessage {
     ErrorMessage::of_core(&CoreError::Reader {
         reader: ReaderId::Rust,
         error,
-    })
-}
-
-fn broken(path: &str, line: Option<u32>, message: &str) -> ErrorMessage {
-    reader(ReaderError::BrokenManifest {
-        path: path.to_owned(),
-        line,
-        message: message.to_owned(),
     })
 }
 
@@ -29,40 +21,6 @@ fn nothing_to_map() {
     assert!(message.message.ends_with(&format!(
         ". {NAME} v0 maps Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code."
     )));
-}
-
-#[test]
-fn missing_command() {
-    let message = reader(ReaderError::MissingCommand {
-        command: Program::Go,
-        needed_for: "tools/go.mod".to_owned(),
-    });
-    assert_eq!(message.code, "missing-command");
-    assert_eq!(
-        message.message,
-        "the command \"go\" is needed for tools/go.mod and was not found. Install Go from https://go.dev/dl, then run the command again."
-    );
-}
-
-#[test]
-fn broken_manifest_by_file() {
-    let go = broken("go.mod", None, "go: errors parsing go.mod");
-    assert_eq!(
-        go.message,
-        "go.mod: \"go list -m\" refused it. Repair the file, then run the command again."
-    );
-    assert_eq!(go.details, ["go: errors parsing go.mod"]);
-    let wrangler = broken("w/wrangler.toml", Some(4), "the binding is not a text");
-    assert_eq!(
-        wrangler.message,
-        "w/wrangler.toml:4: the binding is not a text. Repair the file, then run the command again."
-    );
-    let no_line = broken("wrangler.json", None, "it is not valid JSON");
-    assert!(
-        no_line
-            .message
-            .starts_with("wrangler.json: it is not valid JSON.")
-    );
 }
 
 #[test]
@@ -112,7 +70,11 @@ fn internal() {
 #[test]
 fn at_most_20_detail_lines() {
     let text: Vec<String> = (1..=23).map(|n| format!("line {n}")).collect();
-    let message = broken("go.mod", None, &text.join("\n"));
+    let message = reader(ReaderError::CommandFailed {
+        command: "go list".to_owned(),
+        folder: Folder::root(),
+        message: format!("first\n{}", text.join("\n")),
+    });
     let lines: Vec<String> = message
         .standard_error()
         .lines()

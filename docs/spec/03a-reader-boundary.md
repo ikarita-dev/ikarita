@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -169,17 +169,17 @@ RunError       = MissingCommand   { command: "go" }
                | CommandFailed    { command: string, folder: Path, message: string }
                | Internal         { message: string }
 
-ReaderError    = MissingCommand   { command: "go", neededFor: Path }
-               | BrokenManifest   { path: Path, line: int | null, message: string }
-               | ReadFailed       { path: Path, message: string }
+ReaderError    = ReadFailed       { path: Path, message: string }
                | CommandFailed    { command: string, folder: Path, message: string }
                | SameStableName   { name: StableName, places: [Place] }
                | Internal         { message: string }
 ```
 
-The reader turns a `RunError` into a `ReaderError`: it adds `neededFor`
-(the `Cargo.toml` or `go.mod` that needs the command) to
-`MissingCommand`, and it gives `CommandFailed` and `Internal` as they are.
+The Go reader answers a `MissingCommand` itself: it reads the files
+([The Go reader](/spec/05a-go-reader.md), D858). It gives `CommandFailed`
+and `Internal` as they are. A manifest that cannot be read is no error: it is
+in `Facts.unread`, with its line and its reason, and it gives an entry of
+`notLookedFor` (D986, D991, D992).
 The runner gives `CommandFailed` for a time-out and for a command that cannot
 start or be waited for, and `Internal` for a forbidden argument or a folder
 outside the tree ([The command runner](/spec/03e-command-runner.md)).
@@ -283,8 +283,6 @@ prints one line and lets the commit pass with the old map (D73).
 
 | Error | When |
 | --- | --- |
-| `MissingCommand` | A reader needs `go`, and the command is not found (D59). `neededFor` names the `go.mod` that needs it. The Go reader gives it only when it cannot read the `go.mod` itself ([The Go reader](/spec/05a-go-reader.md), D858): else its `Facts` name the `go.mod` in `fromFiles`, which is never in the map data. |
-| `BrokenManifest` | A `go.mod` or a Wrangler file cannot be parsed or used: it is not valid, `go list -m` refuses it, or a Wrangler file has a value that the reader cannot use (see [The Wrangler reader](/spec/06a-wrangler-reader.md)). The list of parts would be wrong. |
 | `ReadFailed` | A file of the tree that the reader reads itself cannot be read (for example its permissions). `message` is the message of the system. The tool gives the error `read-failed` of [The commands: output and messages](/spec/10d-commands-output.md). |
 | `CommandFailed` | `go` fails for a different reason: its output is not valid JSON, it does not stop in 60 seconds, it cannot start or be waited for, or a call after the first fails. `command` is exactly `go list -m` or `go list`. `folder` is the folder of the run, relative to the root (`.` for the root). |
 | `SameStableName` | Two parts get the same stable name (see [The stable names](/spec/02d-stable-names.md)). `places` holds the `code` place of each of these parts, sorted. |

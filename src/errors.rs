@@ -3,7 +3,7 @@
 //! error"): the code, the line `<reason>. <repair>`, and the detail lines.
 
 use ikarita_core::CoreError;
-use ikarita_model::{NAME, Place, Program, ReaderError};
+use ikarita_model::{NAME, Place, ReaderError};
 
 use crate::shown::{shown, shown_detail};
 
@@ -73,27 +73,6 @@ impl ErrorMessage {
 
     fn of_reader(error: &ReaderError) -> Self {
         match error {
-            ReaderError::MissingCommand {
-                command,
-                needed_for,
-            } => {
-                let install = match command {
-                    Program::Go => "Install Go from https://go.dev/dl",
-                };
-                ErrorMessage::new(
-                    "missing-command",
-                    &format!(
-                        "the command \"{command}\" is needed for {needed_for} and was not found"
-                    ),
-                    &format!("{install}, then run the command again."),
-                    Vec::new(),
-                )
-            }
-            ReaderError::BrokenManifest {
-                path,
-                line,
-                message,
-            } => broken_manifest(path, *line, message),
             ReaderError::CommandFailed {
                 command,
                 folder,
@@ -167,33 +146,6 @@ fn internal(message: &str) -> ErrorMessage {
         ),
         Vec::new(),
     )
-}
-
-/// The rows of `broken-manifest`, by the file: a `go.mod` or a
-/// Wrangler file.
-fn broken_manifest(path: &str, line: Option<u32>, message: &str) -> ErrorMessage {
-    const REPAIR: &str = "Repair the file, then run the command again.";
-    let file = path.rsplit('/').next().unwrap_or(path);
-    match file {
-        "go.mod" => ErrorMessage::new(
-            "broken-manifest",
-            &format!("{path}: \"go list -m\" refused it"),
-            REPAIR,
-            detail_lines(message),
-        ),
-        _ => {
-            let place = match line {
-                Some(line) => format!("{path}:{line}"),
-                None => path.to_owned(),
-            };
-            ErrorMessage::new(
-                "broken-manifest",
-                &format!("{place}: {message}"),
-                REPAIR,
-                Vec::new(),
-            )
-        }
-    }
 }
 
 /// The lines of a text, without the empty lines at its end.

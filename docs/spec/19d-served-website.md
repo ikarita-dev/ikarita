@@ -4,7 +4,7 @@ title: "ikarita spec — the website that a Worker serves"
 description: "How the map gets the line from a Cloudflare Worker to the website that it serves, from assets.directory of the Wrangler file and with no build, and what the TypeScript and JavaScript reader needs from the model, the core and the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T16:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 ---
 
 This file is the fourth of five files on the TypeScript and JavaScript
@@ -45,7 +45,7 @@ it. For each scope of a Wrangler file (the top level and each environment,
   leaves the repository gives no fact.
 - An environment with no `main` or no `assets` takes the one of the top
   level, because Wrangler lets an environment inherit these keys.
-- A value that is not a string gives `BrokenManifest`, as each other key
+- A value that is not a string makes the file broken (06a, "Errors"), as each other key
   that the reader reads (D134).
 - A Wrangler file with no `main` has only files to serve. There is no code
   of a Worker, so there is no line.

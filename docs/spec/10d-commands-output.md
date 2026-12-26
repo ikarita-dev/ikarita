@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -261,26 +261,18 @@ gives them as `hook-failed`.
 
 | Code | When | Reason | Repair |
 | --- | --- | --- | --- |
-| `missing-command` | `MissingCommand`, `go`, and the `go.mod` can be broken | `the command "go" is needed for <neededFor> and was not found` | `Install Go from https://go.dev/dl, then run the command again.` |
-| `broken-manifest` | `go list -m` refuses a `go.mod` ([The Go reader](/spec/05a-go-reader.md)) | `<path>: "go list -m" refused it` | `Repair the file, then run the command again.` Detail: the standard error of `go`. |
-| `broken-manifest` | a Wrangler file ([The Wrangler reader](/spec/06a-wrangler-reader.md)) | `<path>:<line>: <message of 06a>`, or `<path>: <message of 06a>` when the line is null | `Repair the file, then run the command again.` |
 | `command-failed` | `CommandFailed` | `"<command>" failed in <folder>: <first line of its message>` (`<folder>` is `the root of the repository` for `.`; a time-out gives the message of [The command runner](/spec/03e-command-runner.md); output that is not JSON gives `its output is not valid JSON`) | `Run the command again; if it fails again, run "<command>" in that folder to see why.` Detail: the other lines. |
 | `same-stable-name` | `SameStableName` ([The stable names](/spec/02d-stable-names.md)) | `two parts have the stable name <name>: <place> and <place>` (each place `<path>:<line>`, or `<path>` when its line is null; more than two joined with `, ` and a last ` and `) | `Rename the folder or the file of one of them, then run the command again.` |
 | `nothing-to-map` | `NothingToMap` ([The core](/spec/07a-core-map.md)) | `found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript, Ruby, PHP or Python app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with ".")` | `ikarita v0 maps Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code.` |
 
-The row of `broken-manifest` comes from the `BrokenManifest` of the
-reader: its `path` and its `message`. A `go.mod`
-gives the row of `go list -m`, with `message` as detail lines. A Wrangler
-file gives the row of the Wrangler file, with `message` in the reason,
-for example `<key> is not a Worker name` or `it is larger than 10000000
-bytes (10 MB)` (the messages of `06a`).
-
-Example, with the detail lines:
+A `Cargo.toml`, a `go.mod` or a Wrangler file that cannot be read is no
+error (D986, D991, D992): the map names it, and the commands print the
+warning `manifest-unread` below. An example of an error, with its detail
+lines:
 
 ```text
-ikarita: tools/go.mod: "go list -m" refused it. Repair the file, then run the command again.
-  go: errors parsing go.mod:
-  go.mod:3: unknown directive: requires
+ikarita: "go list" failed in tools/sync: its output is not valid JSON. Run the command again; if it fails again, run "go list" in that folder to see why.
+  expected value at line 1 column 1
 ```
 
 ## The messages of map and check
@@ -343,7 +335,8 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 | `descriptions-bad` | error (each command that reads the map) | a description file of 29a cannot be read or breaks a rule | `ikarita: <file>:<line>: <reason>. Repair the file, then run the command again.` |
 | `descriptions-key-unknown` | warning | an entry has a key that this version does not know; it stays | `ikarita: <file>:<line>: this version of ikarita does not know the key '<key>'. It stays as it is.` |
 | `description-orphan` | warning (`map`, `check`, the hook) | an entry is no part of the map | `ikarita: <file> describes <stable name>, which is no part of the map. Run: ikarita describe --prune` |
-| `descriptions-kept` | warning (`map`, `check`, the hook) | a manifest cannot be read, or a code file only in part, and entries are no part of the map (29a, D985); it takes the place of `description-orphan` | `ikarita: cannot read <file>, so ikarita keeps <n> descriptions. Their parts are not on the map now. Repair the file, and they show again.` (for one: `1 description. Its part is … Repair the file, and it shows again.`; `<file> (and <n> more)`). For a code file that the map reads only in part: `cannot read all of <file>, …` with a last sentence, `If a part is really gone, run: ikarita describe --prune` |
+| `manifest-unread` | warning (`map`, `check`, `open`, `share`; the hook only at the commit that changes the file, D993) | a file that says which parts there are cannot be read, and no description is at risk (then `descriptions-kept` names it) | `ikarita: cannot read <path>:<line> (<reason>), so <what> not on the map. Repair the file, and it comes back.` The line and the reason stay out when they are not known. `<what>` comes from the name of the file: `its crate is`, `its Go module is`, `its app is`, `its gem is`, `its data stores and jobs are`, `its jobs are`, `some of its imports are` or `its parts are`; after `are`, `they come back`. At most 5 files; then one line `cannot read <n> more files. docs/ikarita/README.md names them.` A template of new projects (`{{` or `<%` in it, and no conflict of git) has no line. |
+| `descriptions-kept` | warning (`map`, `check`, the hook) | a manifest cannot be read, or a code file only in part, and entries are no part of the map (29a, D985); it takes the place of `description-orphan` | `ikarita: cannot read <file>:<line> (<reason>), so ikarita keeps <n> descriptions. Their parts are not on the map now. Repair the file, and they show again.` (for one: `1 description. Its part is … Repair the file, and it shows again.`; `<file> (and <n> more)`). For a code file that the map reads only in part: `cannot read all of <file>, …` with a last sentence, `If a part is really gone, run: ikarita describe --prune` |
 | `describe-prune-unread` | error (`describe --prune`) | the same | `ikarita: removed nothing: ikarita cannot read <file>, so these parts can come back. Repair the file first. To remove one text now, run "ikarita describe <name> --remove" with its name:`, then each name on its line |
 | `description-moved` | warning (`map`, the hook) | an entry followed its part | `ikarita: the description of <stable name> is now the description of <stable name>.` |
 | `description-removed` | warning (`map`, the hook) | an entry went with its part | `ikarita: removed the description of <stable name>: the part is gone.` |

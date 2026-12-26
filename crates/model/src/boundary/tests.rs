@@ -196,50 +196,6 @@ fn two_parts_with_the_same_stable_name_give_same_stable_name() {
     );
 }
 
-#[test]
-fn a_run_error_becomes_a_reader_error() {
-    let folder = Folder::new("tools/sync").expect("a folder");
-    assert_eq!(
-        ReaderError::from_run(
-            RunError::MissingCommand {
-                command: Program::Go
-            },
-            "tools/sync/go.mod"
-        ),
-        ReaderError::MissingCommand {
-            command: Program::Go,
-            needed_for: "tools/sync/go.mod".to_owned(),
-        }
-    );
-    let message = "\"go list\" did not stop in 60 seconds".to_owned();
-    assert_eq!(
-        ReaderError::from_run(
-            RunError::CommandFailed {
-                command: "go list".to_owned(),
-                folder: folder.clone(),
-                message: message.clone(),
-            },
-            "tools/sync/go.mod"
-        ),
-        ReaderError::CommandFailed {
-            command: "go list".to_owned(),
-            folder,
-            message,
-        }
-    );
-    assert_eq!(
-        ReaderError::from_run(
-            RunError::Internal {
-                message: "forbidden argument -export for go list".to_owned()
-            },
-            "go.mod"
-        ),
-        ReaderError::Internal {
-            message: "forbidden argument -export for go list".to_owned()
-        }
-    );
-}
-
 /// A runner that answers each run with fixed output.
 struct FixedRunner;
 
@@ -272,7 +228,9 @@ impl Reader for OneCrateReader {
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         let output = run
             .run(Program::Go, &["list"], &Folder::root())
-            .map_err(|error| ReaderError::from_run(error, "go.mod"))?;
+            .map_err(|error| ReaderError::Internal {
+                message: format!("{error:?}"),
+            })?;
         let label = String::from_utf8_lossy(&output.stdout).into_owned();
         let mut crate_part = part("crate:a", "src/lib.rs");
         crate_part.label = label;
