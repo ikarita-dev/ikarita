@@ -108,6 +108,31 @@ fn an_action_that_always_redirects_or_gives_data_has_no_view() {
     }
 }
 
+/// The view that JSON names is not the one of the page.
+#[test]
+fn a_view_for_data_keeps_the_view_of_the_page() {
+    let facts = app(&[
+        (
+            "config/routes.rb",
+            "Rails.application.routes.draw do\n  resources :rooms, only: :show\nend\n",
+        ),
+        (
+            "app/controllers/rooms_controller.rb",
+            "class RoomsController < ApplicationController\n  def show\n    respond_to do |format|\n      format.html\n      format.json { render \"rooms/one\" }\n    end\n  end\nend\n",
+        ),
+        ("app/views/rooms/show.html.erb", "<p>Room</p>\n"),
+        ("app/views/rooms/one.json.jbuilder", "json.id 1\n"),
+    ]);
+    let address = "GET /rooms/:id";
+    check(
+        &facts,
+        &[
+            (address, "app/views/rooms/show.html.erb", "exact"),
+            (address, "app/views/rooms/one.json.jbuilder", "exact"),
+        ],
+    );
+}
+
 /// Two actions show one view, and only one of them has the layout.
 #[test]
 fn a_call_or_a_class_can_leave_the_layout_out() {
