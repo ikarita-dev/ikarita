@@ -49,7 +49,7 @@ None.
 - [module `ikarita-reader-ruby::views`](views.md) · approximate · `use` line · [`crates/reader-ruby/src/views.rs:11`](../../../../crates/reader-ruby/src/views.rs#L11)
 - [module `ikarita-reader-ruby::word`](word.md) · approximate · `use` line · [`crates/reader-ruby/src/word.rs:10`](../../../../crates/reader-ruby/src/word.rs#L10)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

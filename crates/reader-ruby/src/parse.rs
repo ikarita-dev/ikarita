@@ -138,6 +138,22 @@ pub(crate) struct RbFile {
     pub over: bool,
 }
 
+impl RbFile {
+    /// The class of a file: the one with the name of the file, else the first
+    /// one below another class. `LoginError < StandardError` can stand before
+    /// the controller.
+    pub(crate) fn main(&self, path: &str) -> Option<&Decl> {
+        let file = path.rsplit('/').next().unwrap_or(path);
+        let stem = file.strip_suffix(".rb").unwrap_or(file);
+        let mut own = self.decls.iter().filter(|decl| decl.superclass.is_some());
+        let named = |decl: &&Decl| {
+            let last = decl.name.rsplit("::").next().unwrap_or_default();
+            crate::index::underscore(last) == stem
+        };
+        own.clone().find(named).or_else(|| own.next())
+    }
+}
+
 /// The parser of the reader; one for each run.
 pub(crate) struct RbParser {
     parser: Parser,

@@ -12,8 +12,10 @@
 //!   (D202), the same on the home page and on the page `Start`.
 //! - `{{PROMPT}}` is the part `prompt.html`: the line to paste into an
 //!   agent (D691), the same on the home page and in the guide.
+//! - `{{AGENT_STEPS}}` is the part `agent-steps.html`: what the agent does
+//!   with that line, the same on the home page and on the page `Start`.
 //! - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
-//!   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
+//!   link to the next page (`{{GUIDE_NEXT}}`), from `site/guide.rs`.
 //! - `site.css` is the style files of `css/` in the order of `STYLES`;
 //!   `site.js` is the licence comment and `site.js`.
 //! - The fonts with their licence texts, the pictures and the icon are
@@ -36,6 +38,10 @@ use ikarita_view::{data_block, named, service};
 
 use crate::error::Error;
 
+mod guide;
+
+use guide::{GUIDE, MOVED, REFERENCE, guide_address, guide_menu, guide_next};
+
 /// The folder of the sources of the site, from the root.
 pub const SITE: &str = "share-service/site";
 
@@ -47,18 +53,6 @@ const PAGES: [&str; 6] = [
     "no-page.html",
     "stopped.html",
     "service-error.html",
-];
-
-/// The pages of the guide in their order: the name of the file and of the
-/// address (`/guide/<name>`; the first is `/guide/`), and the title.
-pub const GUIDE: [(&str, &str); 7] = [
-    ("start", "Start"),
-    ("read-the-map", "Read the map"),
-    ("see-a-change", "See a change"),
-    ("keep-it-current", "Keep it current"),
-    ("share-with-your-team", "Share with your team"),
-    ("use-it-with-your-agent", "Use it with your agent"),
-    ("commands", "Commands"),
 ];
 
 /// The style files of `css/`, joined in this order into `site.css`.
@@ -109,50 +103,6 @@ pub fn licence_line(version: &str) -> String {
     )
 }
 
-/// The address of a page of the guide.
-fn guide_address(name: &str) -> String {
-    if name == GUIDE[0].0 {
-        "/guide/".to_owned()
-    } else {
-        format!("/guide/{name}")
-    }
-}
-
-/// The menu of the guide for the page `current`: a `details` element for
-/// a narrow window and a `nav` for a wide one, with the same list.
-fn guide_menu(current: usize) -> String {
-    let items: String = GUIDE
-        .iter()
-        .enumerate()
-        .map(|(at, (name, title))| {
-            let mark = if at == current {
-                " aria-current=\"page\""
-            } else {
-                ""
-            };
-            format!(
-                "<li><a href=\"{}\"{mark}>{title}</a></li>\n",
-                guide_address(name)
-            )
-        })
-        .collect();
-    format!(
-        "<details class=\"g-menu-small\">\n<summary>Guide <span>{}. {}</span></summary>\n<ol class=\"g-pages\">\n{items}</ol>\n</details>\n<nav class=\"g-menu\" aria-label=\"Guide\">\n<p class=\"g-menu-title\">Guide</p>\n<ol class=\"g-pages\">\n{items}</ol>\n</nav>",
-        current + 1,
-        GUIDE[current].1
-    )
-}
-
-/// The link to the page after `current`, or nothing on the last page.
-fn guide_next(current: usize) -> String {
-    GUIDE.get(current + 1).map_or_else(String::new, |(name, title)| {
-        format!(
-            "<a class=\"g-next\" href=\"{}\"><span class=\"g-next-label\">Next</span><span class=\"g-next-name\">{title} <span class=\"arrow\" aria-hidden=\"true\">&rarr;</span></span></a>",
-            guide_address(name)
-        )
-    })
-}
-
 /// The text between `start` and `end` after the first `start`.
 fn between<'a>(text: &'a str, start: &str, end: &str) -> Option<&'a str> {
     let rest = &text[text.find(start)? + start.len()..];
@@ -175,9 +125,9 @@ fn head(part: &str, page: &str) -> String {
     head
 }
 
-/// One page with its parts and tokens. `guide` is the place of a page of
+/// One page with its parts and tokens. `guide` is the name of a page of
 /// the guide.
-fn page(root: &Path, version: &str, source: &str, guide: Option<usize>) -> Result<String, Error> {
+fn page(root: &Path, version: &str, source: &str, guide: Option<&str>) -> Result<String, Error> {
     let source = source_text(root, source)?;
     let current = if guide.is_some() {
         " aria-current=\"page\""
@@ -205,11 +155,15 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<usize>) -> Resul
             "{{PROMPT}}",
             source_text(root, "parts/prompt.html")?.trim_end(),
         )
+        .replace(
+            "{{AGENT_STEPS}}",
+            source_text(root, "parts/agent-steps.html")?.trim_end(),
+        )
         .replace("{{LICENCE}}", &licence_line(version));
-    if let Some(at) = guide {
+    if let Some(name) = guide {
         text = text
-            .replace("{{GUIDE_MENU}}", &guide_menu(at))
-            .replace("{{GUIDE_NEXT}}", &guide_next(at));
+            .replace("{{GUIDE_MENU}}", &guide_menu(name))
+            .replace("{{GUIDE_NEXT}}", &guide_next(name));
     }
     let text = text.replace("{{NAME_UPPER}}", &NAME.to_ascii_uppercase());
     Ok(named(&text, version))
@@ -234,7 +188,10 @@ fn example(root: &Path, version: &str, data: &str, framework: &str) -> Result<St
 /// The sitemap: the pages of the site for a search engine (D696). The
 /// error pages, the live map and the shared maps are not in it.
 fn sitemap() -> String {
-    let guide = GUIDE.iter().map(|(name, _)| guide_address(name));
+    let guide = GUIDE
+        .iter()
+        .chain(&REFERENCE)
+        .map(|(name, _)| guide_address(name));
     let urls: String = ["/".to_owned(), "/privacy".to_owned()]
         .into_iter()
         .chain(guide)
@@ -274,11 +231,11 @@ pub fn site_files(root: &Path, version: &str) -> Result<Vec<(String, Vec<u8>)>, 
             page(root, version, name, None)?.into_bytes(),
         ));
     }
-    for (at, (name, _)) in GUIDE.iter().enumerate() {
+    for (name, _) in GUIDE.iter().chain(&REFERENCE).chain(&MOVED) {
         let source = format!("guide/{name}.html");
         files.push((
             format!("site/{source}"),
-            page(root, version, &source, Some(at))?.into_bytes(),
+            page(root, version, &source, Some(name))?.into_bytes(),
         ));
     }
     let mut style = String::new();

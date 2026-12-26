@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.42 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Shared links: the reference of ikarita</title>
+<meta name="description" content="Everything about a shared map: what the link holds, how long it lives, who can read it, and how to host your own service.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.42">
+<script src="/site/site.js?v=0.1.0-alpha.42"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Shared links: the reference of ikarita">
+<meta property="og:description" content="Everything about a shared map: what the link holds, how long it lives, who can read it, and how to host your own service.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/" aria-current="page">Guide</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Reference <span>Shared links</span></summary>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links" aria-current="page">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</details>
+<nav class="g-menu" aria-label="Guide">
+<p class="g-menu-title">Guide</p>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/the-architecture-now">The architecture now</a></li>
+<li><a href="/guide/what-each-part-does">What each part does</a></li>
+<li><a href="/guide/see-a-change">What changed</a></li>
+<li><a href="/guide/what-a-change-impacts">What a change impacts</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+</ol>
+<p class="g-menu-title">Reference</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install and set up</a></li>
+<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
+<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/shared-links" aria-current="page">Shared links</a></li>
+<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/guide/limits">Limits</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>Shared links</h1>
+<p class="g-lede">What a link holds, how long it lives, who can read it, and how to host your own service.</p>
+<section aria-labelledby="click">
+<h2 id="click"><a href="#click">Make a link with one click</a></h2>
+<p>In the map of <code>ikarita open</code>, click <code>Share</code>. The page locks the map in your browser, sends only the locked map to the share service, and copies the link. The message says when the link stops, and its button <code>Delete link</code> deletes the link at once.</p>
+<p>A shared map says when each description last changed. Directly after the first <code>ikarita open</code> of a very large repository, <code>Share</code> can wait for these dates, and the message says so.</p>
+<p>The page contacts the share service only after this click, and no other address. With no network, the message gives the command below.</p>
+</section>
+<section aria-labelledby="share">
+<h2 id="share"><a href="#share">Make a link from the terminal</a></h2>
+<div class="command"><code>ikarita share</code><button type="button" class="copy" data-copy="ikarita share" hidden>Copy</button></div>
+<p class="g-see">You see (the line with the size is left out):</p>
+<pre class="g-out"><code>Shared the map of bike-workshop at commit 944ec9b.
+https://ikarita.dev/s/&lt;id&gt;#k=&lt;key&gt;
+The link stops on &lt;date&gt; (UTC). To delete it before: ikarita unshare &lt;id&gt;
+Each person who has the complete link can open the map and read the names of the files.</code></pre>
+<p>Send the complete link. The part after <code>#</code> is the key: without it, the map does not open.</p>
+</section>
+<section aria-labelledby="position">
+<h2 id="position"><a href="#position">Share what you look at</a></h2>
+<p>A link can open at a view and a part. In the map, choose both, then click <code>Share</code>: the link opens there. The command takes the same position, the text after <code>#</code> in the address of the map:</p>
+<div class="command"><code>ikarita share 'view=impact&amp;sel=js-folder:lib'</code><button type="button" class="copy" data-copy="ikarita share &#x27;view=impact&amp;sel=js-folder:lib&#x27;" hidden>Copy</button></div>
+<p>In a map that somebody shared with you, the button <code>Share position</code> copies a complete link to the place that you see.</p>
+<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/link.webp" width="1240" height="760" loading="lazy" alt="A shared map of a bike workshop, opened with the folder lib/ selected and its card open. The line under the bar shows the commit, the date of the snapshot and the date when the link stops."></figure>
+</section>
+<section aria-labelledby="snapshot">
+<h2 id="snapshot"><a href="#snapshot">What your teammate sees</a></h2>
+<p>The map as it was when you ran the command, also with your changes that are not committed. The map names the files of your commits, new code that has its own box, and a new manifest such as <code>package.json</code>. It names no other file that is in no commit. A link that <code>0.1.0-alpha.18</code> to <code>0.1.0-alpha.26</code> made can name such files of a content folder or a static folder. Delete such a link when that is a problem, and share again. A line at the top gives the commit and the dates. The link does not follow the code: share again to show a newer map.</p>
+<p>The page needs Chrome or Edge 103, Firefox 113, Safari 16.4, or a newer version.</p>
+</section>
+<section aria-labelledby="time">
+<h2 id="time"><a href="#time">How long a link lives</a></h2>
+<p>A link stops after 30 days. With the command, choose 1 to 90 days:</p>
+<div class="command"><code>ikarita share <span class="nw">--days</span> 7</code><button type="button" class="copy" data-copy="ikarita share --days 7" hidden>Copy</button></div>
+<p>See the links that the command made on this computer:</p>
+<div class="command"><code>ikarita share <span class="nw">--list</span></code><button type="button" class="copy" data-copy="ikarita share --list" hidden>Copy</button></div>
+<p>Delete one now with <code>ikarita unshare &lt;id&gt;</code>, or with its complete link in quotes. Only the computer that made a link can delete it early. A link of the button <code>Share</code> is not in this list: delete it with <code>Delete link</code> in its message.</p>
+</section>
+<section aria-labelledby="private">
+<h2 id="private"><a href="#private">Who can read it</a></h2>
+<p>ikarita locks the map on your computer, in the command or in your browser. The key is only in the link, and a browser never sends that part to a server. So the share service cannot read the map. Each person who has the complete link can. A shared map also hides the name of a person who wrote a description: it says "a person". <a href="/privacy">Read more on the privacy page</a>.</p>
+<p>A company can host its own service: see <a href="#host">Host your own service</a>.</p>
+</section>
+<section aria-labelledby="file">
+<h2 id="file"><a href="#file">Send a file in place of a link</a></h2>
+<p>This writes the map as one page, with no network. The page is not locked: each person who has the file can read it. It also says "a person" in place of a name.</p>
+<div class="command"><code>ikarita open <span class="nw">--out</span> map.html</code><button type="button" class="copy" data-copy="ikarita open --out map.html" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="service">
+<h2 id="service"><a href="#service">The share service</a></h2>
+<p><code>ikarita share</code>, and the button <code>Share</code> of the page of <code>ikarita open</code>, lock the snapshot on your computer (AES-256-GCM, with a new key for each share) and send only the locked bytes to a share service. The key is in the part of the link after <code>#</code>, which a browser never sends, so the service cannot read the map. The service keeps each share until it stops (at most 90 days) and serves the view of each released version at <code>/v/&lt;version&gt;/</code>, so an old link still opens.</p>
+<p>The service of the project is <code>https://ikarita.dev</code>. Each release deploys it before the tool of that version is published, so the service can always show a share of a published version.</p>
+</section>
+<section aria-labelledby="host">
+<h2 id="host"><a href="#host">Host your own service</a></h2>
+<p>The service is one Cloudflare Worker with one R2 bucket, in <code>share-service/</code> of <a href="https://github.com/ikarita-dev/ikarita/tree/main/share-service">the repository</a>, with the same licence. A company can host its own:</p>
+<ol class="g-list">
+<li>Deploy the Worker of the commit of a release with its own bucket, its own domain and its own report address (<code class="g-long">npx wrangler deploy --domain &lt;domain&gt; --var REPORT_ADDRESS:&lt;address&gt;</code> in <code>share-service/</code>, after <code>npm ci</code>), and add the rule that deletes old shares: <code class="g-long">npx wrangler r2 bucket lifecycle add ikarita-shares expire-shares shares/ --expire-days 91</code>.</li>
+<li>Put the routes <code>/s/*</code> and <code>GET /api/v1/shares/*</code> behind its own sign-in. <code>POST /api/v1/shares</code> and <code>DELETE /api/v1/shares/*</code> stay open to the network of the company: the tool sends no sign-in header, and they carry only locked bytes.</li>
+<li>Set <code class="g-long">IKARITA_SHARE_SERVICE=https://&lt;domain&gt;</code> on the computers of the developers, or use <code class="g-long">ikarita share --service https://&lt;domain&gt;</code> and <code class="g-long">ikarita open --service https://&lt;domain&gt;</code>.</li>
+<li>The button <code>Share</code> of the local page posts from a page of a file (<code>Origin: null</code>), so the service answers it with CORS on its two write routes while its variable <code>LOCAL_PAGES</code> is <code>on</code>. Any web page can send the same requests, so a service whose upload is open to the network of the company can set <code>LOCAL_PAGES</code> to <code>off</code>: then the page shows the <code>ikarita share</code> command.</li>
+</ol>
+<p>The details are in <a href="https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/14f-share-service-safety.md">the spec of the service</a>.</p>
+</section>
+
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

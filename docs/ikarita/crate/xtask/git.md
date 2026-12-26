@@ -33,7 +33,7 @@ None.
 
 ## Used by
 
-- [module `xtask::ci`](ci.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:16`](../../../../xtask/src/ci.rs#L16)
+- [module `xtask::ci`](ci.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
 - [module `xtask::files`](files.md) · approximate · `use` line · [`xtask/src/files.rs:13`](../../../../xtask/src/files.rs#L13)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/lines.rs:16`](../../../../xtask/src/lines.rs#L16)
 - [module `xtask::mark`](mark.md) · approximate · `use` line · [`xtask/src/mark.rs:14`](../../../../xtask/src/mark.rs#L14)

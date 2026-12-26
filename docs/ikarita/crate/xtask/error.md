@@ -27,14 +27,14 @@ None.
 
 ## Used by
 
-- [module `xtask::ci`](ci.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:15`](../../../../xtask/src/ci.rs#L15)
+- [module `xtask::ci`](ci.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:16`](../../../../xtask/src/ci.rs#L16)
 - [module `xtask::exceptions`](exceptions.md) · approximate · `use` line, path in the code · [`xtask/src/exceptions.rs:14`](../../../../xtask/src/exceptions.rs#L14)
 - [module `xtask::files`](files.md) · approximate · `use` line, path in the code · [`xtask/src/files.rs:12`](../../../../xtask/src/files.rs#L12)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/lines.rs:13`](../../../../xtask/src/lines.rs#L13)
 - [module `xtask::mark`](mark.md) · approximate · `use` line · [`xtask/src/mark.rs:12`](../../../../xtask/src/mark.rs#L12)
 - [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/name.rs:19`](../../../../xtask/src/name.rs#L19)
 - [module `xtask::readme`](readme.md) · approximate · `use` line, path in the code · [`xtask/src/readme.rs:16`](../../../../xtask/src/readme.rs#L16)
-- [module `xtask::site`](site.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:37`](../../../../xtask/src/site.rs#L37)
+- [module `xtask::site`](site.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:39`](../../../../xtask/src/site.rs#L39)
 - [module `xtask::view`](view.md) · approximate · `use` line, path in the code · [`xtask/src/view.rs:26`](../../../../xtask/src/view.rs#L26)
 
 ## Neighbours

@@ -1,6 +1,6 @@
 use std::fs;
 
-use super::{PACKAGE_TARGET, Step, package_target, remove_folder, steps};
+use super::{PACKAGE_TARGET, Step, linux, package_target, remove_folder, steps};
 use crate::test_repo::TestRepo;
 
 #[test]
@@ -51,4 +51,27 @@ fn the_removal_removes_the_folder_and_accepts_a_missing_folder() {
     remove_folder(repo.root(), "target/package-check").expect("the removal");
     assert!(!folder.exists());
     remove_folder(repo.root(), "target/package-check").expect("no folder is not an error");
+}
+
+#[test]
+fn a_mac_runs_the_clippy_of_the_ci_for_linux_too() {
+    let steps = steps("target/package-check/7");
+    let Step::Cargo(clippy) = &steps[1] else {
+        panic!("the second step is clippy");
+    };
+    let own = "clippy --workspace --all-targets --locked --target x86_64-unknown-linux-musl -- -D warnings";
+    assert_eq!(linux::args(clippy).join(" "), own);
+    let is_next = matches!(&steps[2], Step::Linux(args) if args.join(" ") == own);
+    assert_eq!(is_next, cfg!(target_os = "macos"));
+}
+
+#[test]
+fn one_line_names_each_missing_tool_of_the_clippy_for_linux() {
+    assert_eq!(linux::skipped(|_| true), None);
+    let line = linux::skipped(|name| name == "zig").expect("a line");
+    assert!(
+        line.contains("SKIPPED") && line.ends_with(": x86_64-unknown-linux-musl, cargo-zigbuild"),
+        "{line}"
+    );
+    assert_eq!(line.lines().count(), 1);
 }

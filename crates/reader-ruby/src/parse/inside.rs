@@ -2,6 +2,8 @@
 //! chains of calls (`Repair.finished.find`), what each name holds, and the
 //! macros of a class (`before_action :set_repair`). Nothing runs.
 
+use std::collections::{HashMap, HashSet};
+
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Node, Tree};
 
@@ -44,7 +46,8 @@ pub(crate) struct Macro {
     pub args: Vec<String>,
     pub options: Vec<(String, Vec<String>)>,
     pub nesting: u32,
-    /// The method of the class that has the call: a class gives its options.
+    /// The method of the class that has the call: a class gives its options
+    /// (`**` is the key of the ones that the call passes on).
     pub within: Option<String>,
 }
 
@@ -82,6 +85,10 @@ struct Walk<'s> {
     source: &'s str,
     out: Inside,
     items: usize,
+    /// `OPEN = %i[index]`: the lists with a name.
+    lists: HashMap<String, Vec<String>>,
+    /// The options of the `with_options` around a call.
+    around: Vec<(String, Vec<String>)>,
 }
 
 /// What the methods of a tree do.
@@ -94,6 +101,8 @@ pub(super) fn inside(tree: &Tree, source: &str) -> Inside {
             nestings: vec![Vec::new()],
         },
         items: 0,
+        lists: HashMap::new(),
+        around: Vec::new(),
     };
     let at = At {
         member: 0,
@@ -103,9 +112,10 @@ pub(super) fn inside(tree: &Tree, source: &str) -> Inside {
         depth: 0,
     };
     walk.visit(tree.root_node(), at);
+    walk.name_lists();
     let mut out = walk.out;
     for member in &mut out.members {
-        let mut seen = std::collections::HashSet::new();
+        let mut seen = HashSet::new();
         member.chains.retain(|chain| seen.insert(chain.clone()));
     }
     out
@@ -154,14 +164,21 @@ impl Walk<'_> {
                         let name = text(left, self.source).to_owned();
                         let held = value(right, self.source);
                         self.hold(at, name, held);
+                    } else if left.kind() == "constant" {
+                        self.list(left, right);
+                        self.visit(left, at);
                     } else if left.kind() != "left_assignment_list" {
                         self.visit(left, at);
                     }
                     self.visit(right, at);
                 }
             }
+            "identifier" => {
+                self.bare(node, at);
+                self.chain(at, chain(node, self.source));
+            }
             // `super` with no arguments is no call.
-            "identifier" | "instance_variable" | "constant" | "scope_resolution" | "super" => {
+            "instance_variable" | "constant" | "scope_resolution" | "super" => {
                 self.chain(at, chain(node, self.source));
             }
             "pair" => self.field(node, "value", at),
@@ -265,7 +282,7 @@ impl Walk<'_> {
     fn call(&mut self, node: Node<'_>, at: At) {
         let mut current = node;
         let is_plain = node.kind() == "call" && node.child_by_field_name("receiver").is_none();
-        if is_plain && self.is_macro(node, at) {
+        if (is_plain || self.is_of_base(node, at)) && self.is_macro(node, at) {
             return;
         }
         self.chain(at, chain(node, self.source));

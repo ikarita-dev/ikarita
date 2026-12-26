@@ -28,8 +28,10 @@ x-ikarita-format: "1"
 >   (D202), the same on the home page and on the page `Start`.
 > - `{{PROMPT}}` is the part `prompt.html`: the line to paste into an
 >   agent (D691), the same on the home page and in the guide.
+> - `{{AGENT_STEPS}}` is the part `agent-steps.html`: what the agent does
+>   with that line, the same on the home page and on the page `Start`.
 > - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
->   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
+>   link to the next page (`{{GUIDE_NEXT}}`), from `site/guide.rs`.
 > - `site.css` is the style files of `css/` in the order of `STYLES`;
 >   `site.js` is the licence comment and `site.js`.
 > - The fonts with their licence texts, the pictures and the icon are
@@ -50,9 +52,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:34`](../../../../xtask/src/site.rs#L34)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:35`](../../../../xtask/src/site.rs#L35)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:37`](../../../../xtask/src/site.rs#L37)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:36`](../../../../xtask/src/site.rs#L36)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:37`](../../../../xtask/src/site.rs#L37)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:39`](../../../../xtask/src/site.rs#L39)
 
 ## Used by
 
@@ -74,3 +76,20 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__xtask__site ["module site"]
+    crate__xtask__site__guide["module guide"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `xtask::site::guide`](site/guide.md) · Keeps the order of the pages of the guide and of the reference, and makes their menu and the link to the next page. · uses 0, used by 0

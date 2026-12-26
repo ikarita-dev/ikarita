@@ -207,8 +207,8 @@ function snapshotNineteen() {
 }
 
 // A snapshot of version 20, as a share of 0.1.0-alpha.39 holds it: a page of
-// `open --out` of example-shop that 0.1.0-alpha.39 made. 0.1.0-alpha.40 and this
-// version add only the optional key `unread` (D1013), so they keep the number.
+// `open --out` of example-shop that 0.1.0-alpha.39 made. 0.1.0-alpha.40, 0.1.0-alpha.41
+// and this version add only the optional key `unread` (D1013), so they keep the number.
 function snapshotTwenty() {
   return keptSnapshot('snapshot-20.json');
 }
@@ -231,7 +231,7 @@ function keptSnapshot(file) {
 // snapshot 15 in 0.1.0-alpha.30, a snapshot 16 in 0.1.0-alpha.31, a snapshot 17 in
 // 0.1.0-alpha.32 and 0.1.0-alpha.33, a snapshot 18 in 0.1.0-alpha.34 and
 // 0.1.0-alpha.35, a snapshot 19 in 0.1.0-alpha.36 to 0.1.0-alpha.38, and a snapshot 20 in
-// 0.1.0-alpha.39 and 0.1.0-alpha.40. A release that adds
+// 0.1.0-alpha.39 to 0.1.0-alpha.41. A release that adds
 // a view to share-service/assets/v/ adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
@@ -273,6 +273,7 @@ const OLDER_FORMS = {
   '0.1.0-alpha.38': 'older-nineteen',
   '0.1.0-alpha.39': 'older-twenty',
   '0.1.0-alpha.40': 'older-twenty',
+  '0.1.0-alpha.41': 'older-twenty',
 };
 
 function olderForm(version) {

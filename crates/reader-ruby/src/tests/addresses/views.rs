@@ -74,34 +74,61 @@ fn a_rich_text_has_its_layout() {
     );
 }
 
-/// `show` always redirects; `edit` can show its view.
+/// `show` always redirects or gives data; `edit` can show its view.
 #[test]
-fn an_action_that_always_redirects_has_no_view() {
+fn an_action_that_always_redirects_or_gives_data_has_no_view() {
+    for answer in ["redirect_to \"/\"", "render json: Room.new"] {
+        let code = format!(
+            "class RoomsController < ApplicationController\n  def show\n    {answer}\n  end\n\n  def edit\n    redirect_to \"/\" if closed?\n  end\nend\n"
+        );
+        let facts = app(&[
+            (
+                "config/routes.rb",
+                "Rails.application.routes.draw do\n  resources :rooms, only: %i[show edit]\nend\n",
+            ),
+            ("app/controllers/rooms_controller.rb", &code),
+            ("app/views/rooms/show.html.erb", "<p>Room</p>\n"),
+            ("app/views/rooms/edit.html.erb", "<p>Room</p>\n"),
+            ("app/views/layouts/application.html.erb", "<%= yield %>\n"),
+        ]);
+        let layout = "app/views/layouts/application.html.erb";
+        check(
+            &facts,
+            &[
+                ("GET /rooms/:id", "app/views/rooms/show.html.erb", "none"),
+                ("GET /rooms/:id", layout, "none"),
+                (
+                    "GET /rooms/:id/edit",
+                    "app/views/rooms/edit.html.erb",
+                    "exact",
+                ),
+                ("GET /rooms/:id/edit", layout, "exact"),
+            ],
+        );
+    }
+}
+
+/// The view that JSON names is not the one of the page.
+#[test]
+fn a_view_for_data_keeps_the_view_of_the_page() {
     let facts = app(&[
         (
             "config/routes.rb",
-            "Rails.application.routes.draw do\n  resources :rooms, only: %i[show edit]\nend\n",
+            "Rails.application.routes.draw do\n  resources :rooms, only: :show\nend\n",
         ),
         (
             "app/controllers/rooms_controller.rb",
-            "class RoomsController < ApplicationController\n  def show\n    redirect_to \"/\"\n  end\n\n  def edit\n    redirect_to \"/\" if closed?\n  end\nend\n",
+            "class RoomsController < ApplicationController\n  def show\n    respond_to do |format|\n      format.html\n      format.json { render \"rooms/one\" }\n    end\n  end\nend\n",
         ),
         ("app/views/rooms/show.html.erb", "<p>Room</p>\n"),
-        ("app/views/rooms/edit.html.erb", "<p>Room</p>\n"),
-        ("app/views/layouts/application.html.erb", "<%= yield %>\n"),
+        ("app/views/rooms/one.json.jbuilder", "json.id 1\n"),
     ]);
-    let layout = "app/views/layouts/application.html.erb";
+    let address = "GET /rooms/:id";
     check(
         &facts,
         &[
-            ("GET /rooms/:id", "app/views/rooms/show.html.erb", "none"),
-            ("GET /rooms/:id", layout, "none"),
-            (
-                "GET /rooms/:id/edit",
-                "app/views/rooms/edit.html.erb",
-                "exact",
-            ),
-            ("GET /rooms/:id/edit", layout, "exact"),
+            (address, "app/views/rooms/show.html.erb", "exact"),
+            (address, "app/views/rooms/one.json.jbuilder", "exact"),
         ],
     );
 }

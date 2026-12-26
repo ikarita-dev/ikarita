@@ -41,7 +41,8 @@ pub(crate) struct Def {
     pub name: String,
     pub line: u32,
     pub last: u32,
-    /// True when each way through it ends in a redirect or a head.
+    /// True when each way through it ends in a redirect, a head,
+    /// data or another view: never in the view with its name.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub redirects: bool,
 }

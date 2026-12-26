@@ -7,6 +7,7 @@
 //   node tests/browser/pictures/make.js
 //   node tests/browser/pictures/make.js service   (only step 5)
 //   node tests/browser/pictures/make.js guide     (only step 6)
+//   node tests/browser/pictures/make.js app       (only step 7)
 //
 // 1. A scratch copy of each bike workshop (workshops.js) gives the snapshot
 //    of the live map of the home page: `open --out --since HEAD~1`, its data
@@ -26,6 +27,8 @@
 //    for` (22d, D322), from a page of `open --out`: the view of this
 //    build, so a branch can make it before a release.
 // 6. Four pictures of the guide, with the local server: see guide.js.
+// 7. The pictures of one public app on the pages of the guide: see app.js.
+//    This step reads the app from GitHub.
 
 const fs = require('node:fs');
 const os = require('node:os');
@@ -34,6 +37,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('@playwright/test');
 const { NAME, BINARY, ROOT, ScratchRepo } = require('../support/repo');
 const { startService, stop } = require('../support/service');
+const { appPictures } = require('./app');
 const { guidePictures } = require('./guide');
 const { homePictures } = require('./home');
 const { APPS, workshop } = require('./workshops');
@@ -269,10 +273,11 @@ async function main() {
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'site-pictures-')));
   let service = null;
   let browser = null;
-  const tools = { mapPage, openMap, save };
+  const tools = { mapPage, openMap, moveTo, scaleTo, save };
   const alone = {
     service: () => servicePicture(browser, scratch),
     guide: () => guidePictures(browser, scratch, tools),
+    app: () => appPictures(browser, scratch, tools),
   }[process.argv[2]];
   if (alone) {
     browser = await chromium.launch();
@@ -307,6 +312,7 @@ async function main() {
     await requestPicture(browser, scratch);
     await servicePicture(browser, scratch);
     await guidePictures(browser, scratch, tools);
+    await appPictures(browser, scratch, tools);
   } finally {
     if (browser) await browser.close();
     if (service) await stop(service.child);

@@ -11,29 +11,69 @@ use super::classes::Classes;
 use super::follow::Follow;
 use crate::parse::Macro;
 
-/// The kind of a callback of an action.
-fn is_callback(name: &str) -> bool {
-    let name = name.strip_prefix("prepend_").unwrap_or(name);
-    let name = name.strip_prefix("append_").unwrap_or(name);
-    matches!(name, "before_action" | "after_action" | "around_action")
+/// The most methods of a class that call each other.
+const DEPTH: usize = 5;
+
+/// The kind of a callback, or of the skip of one: `before_action`.
+fn kind(name: &str) -> Option<&str> {
+    let ends = ["prepend_", "append_", "skip_"];
+    let kind = ends.iter().find_map(|start| name.strip_prefix(start));
+    let kind = kind.unwrap_or(name);
+    matches!(kind, "before_action" | "after_action" | "around_action").then_some(kind)
 }
 
-fn is_skip(name: &str) -> bool {
-    name.starts_with("skip_") && name.ends_with("_action")
+/// The actions of `only:` or `except:`.
+#[derive(Clone, Copy, Default)]
+enum Named<'m> {
+    /// The call has no such option.
+    #[default]
+    All,
+    These(&'m [String]),
+    /// The code has a list that the map does not know.
+    Unknown,
 }
 
-/// True when the options of a callback let it run for an action.
-fn covers(own: &Macro, action: &str) -> bool {
-    let has = |key: &str| {
-        let names = own.option(key)?;
-        // A list that is no fixed text can have each action.
-        (!names.is_empty()).then(|| names.iter().any(|name| name == action))
-    };
-    has("only").unwrap_or(true) && !has("except").unwrap_or(false)
+/// The options that a call gives to a method of the class.
+#[derive(Clone, Copy, Default)]
+struct Given<'m> {
+    only: Named<'m>,
+    except: Named<'m>,
+    conditional: bool,
 }
 
-fn is_conditional(own: &Macro) -> bool {
-    own.option("if").is_some() || own.option("unless").is_some()
+impl<'m> Given<'m> {
+    /// The options of a call; the ones around it count when the method
+    /// passes them on (`**options`, `only: only`).
+    fn of(own: &'m Macro, around: Given<'m>, is_inner: bool) -> Self {
+        let passes = own.option("**").is_some();
+        let named = |key: &str, around: Named<'m>| match own.option(key) {
+            Some([]) if is_inner => around,
+            Some([]) => Named::Unknown,
+            Some(names) => Named::These(names),
+            None if passes => around,
+            None => Named::All,
+        };
+        let is_conditional = own.option("if").is_some() || own.option("unless").is_some();
+        Given {
+            only: named("only", around.only),
+            except: named("except", around.except),
+            conditional: is_conditional || (passes && around.conditional),
+        }
+    }
+
+    /// Whether the options have an action; none when the map cannot say it.
+    fn covers(self, action: &str) -> Option<bool> {
+        let has = |names: Named<'_>| match names {
+            Named::All => None,
+            Named::These(names) => Some(Some(names.iter().any(|name| name == action))),
+            Named::Unknown => Some(None),
+        };
+        match (has(self.only).unwrap_or(Some(true)), has(self.except)) {
+            (Some(false), _) | (_, Some(Some(true))) => Some(false),
+            (None, _) | (_, Some(None)) => None,
+            _ => Some(true),
+        }
+    }
 }
 
 /// The steps from each action of a route to its callbacks.
@@ -47,51 +87,89 @@ pub(super) fn of_routes(follow: &Follow<'_>, answers: &[&Answer], steps: &mut St
     }
 }
 
-/// The callbacks that run around an action, each with `false` when a
-/// condition can skip it.
+/// One callback of an action, with `false` when a condition can skip it.
+struct Runs<'f> {
+    kind: &'f str,
+    name: &'f str,
+    sure: bool,
+}
+
+/// The callbacks that run around an action, each with `false` when the code
+/// does not prove it.
 pub(super) fn running<'f>(classes: &Classes<'f>, path: &str, action: &str) -> Vec<(&'f str, bool)> {
-    let macros = classes.macros(path);
-    let mut run: Vec<(&'f str, bool)> = Vec::new();
-    let skip = |own: &Macro, given: &Macro, run: &mut Vec<(&'f str, bool)>| {
-        if !covers(given, action) {
-            return;
+    let mut run = Vec::new();
+    for (_, own) in classes.macros(path) {
+        // A module of the older form adds its callbacks when a class takes
+        // it in.
+        if own.within.is_none() || own.within.as_deref() == Some("self.included") {
+            let given = Given::of(own, Given::default(), false);
+            step(classes, path, action, (own, given), &mut run, 0);
         }
-        for name in &own.args {
-            if is_conditional(given) {
-                // The skip does not always apply.
-                run.iter_mut()
-                    .filter(|(own, _)| own == name)
-                    .for_each(|own| own.1 = false);
-            } else {
-                run.retain(|(own, _)| own != name);
-            }
-        }
-    };
-    for (_, own) in macros.iter().filter(|(_, own)| own.within.is_none()) {
-        if is_callback(&own.name) && covers(own, action) {
-            run.extend(own.args.iter().map(|name| (name.as_str(), true)));
-        } else if own.name == "rescue_from" {
-            let with = own.option("with").unwrap_or_default();
-            run.extend(with.iter().map(|name| (name.as_str(), true)));
-        } else if is_skip(&own.name) {
-            skip(own, own, &mut run);
-        } else {
-            // `allow_unauthenticated_access only: :new` skips a callback in
-            // its method, with the options of the class.
-            let method = format!("self.{}", own.name);
-            for (_, inner) in macros
-                .iter()
-                .filter(|(_, own)| own.within.as_ref() == Some(&method))
-            {
-                if is_skip(&inner.name) {
-                    skip(inner, own, &mut run);
-                } else if is_callback(&inner.name) && covers(own, action) {
-                    run.extend(inner.args.iter().map(|name| (name.as_str(), true)));
+    }
+    run.into_iter().map(|own| (own.name, own.sure)).collect()
+}
+
+/// What one call in a class does to the callbacks, in the order of the code.
+fn step<'f>(
+    classes: &Classes<'f>,
+    path: &str,
+    action: &str,
+    (own, given): (&'f Macro, Given<'f>),
+    run: &mut Vec<Runs<'f>>,
+    depth: usize,
+) {
+    if own.name == "rescue_from" {
+        let with = own.option("with").unwrap_or_default();
+        run.extend(with.iter().map(|name| Runs {
+            kind: "rescue_from",
+            name,
+            sure: true,
+        }));
+        return;
+    }
+    let covers = given.covers(action);
+    let Some(kind) = kind(&own.name) else {
+        // `allow_unauthenticated_access only: :new` skips a callback in its
+        // method, with the options of the class.
+        let method = format!("self.{}", own.name);
+        if depth < DEPTH
+            && let Some((owner, _)) = classes.method(path, &method)
+            && let Some(class) = classes.get(owner)
+        {
+            for inner in &class.file.inside.macros {
+                if inner.within.as_ref() == Some(&method) {
+                    let given = Given::of(inner, given, true);
+                    step(classes, path, action, (inner, given), run, depth + 1);
                 }
             }
         }
+        return;
+    };
+    for name in &own.args {
+        let is_own = |own: &Runs<'_>| own.kind == kind && own.name == name;
+        if own.name.starts_with("skip_") {
+            match covers {
+                Some(false) => {}
+                Some(true) if !given.conditional => run.retain(|own| !is_own(own)),
+                // The skip does not always apply.
+                _ => run
+                    .iter_mut()
+                    .filter(|own| is_own(own))
+                    .for_each(|own| own.sure = false),
+            }
+            continue;
+        }
+        // Rails keeps only the last callback with a name.
+        run.retain(|own| !is_own(own));
+        if covers != Some(false) {
+            let own = Runs {
+                kind,
+                name,
+                sure: covers.is_some(),
+            };
+            run.push(own);
+        }
     }
-    run
 }
 
 fn of_action(follow: &Follow<'_>, path: &str, action: &str, steps: &mut Steps) {

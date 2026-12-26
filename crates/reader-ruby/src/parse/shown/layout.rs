@@ -20,7 +20,16 @@ pub(super) fn asked_layout(arguments: Node<'_>, source: &str) -> Option<String> 
 pub(super) fn own_view(call: Node<'_>, arguments: Node<'_>, source: &str) -> Option<String> {
     let mut cursor = arguments.walk();
     let mut all = arguments.named_children(&mut cursor);
-    let how = ["layout", "status", "formats", "content_type"];
+    let how = [
+        "layout",
+        "status",
+        "formats",
+        "content_type",
+        "locals",
+        "variants",
+        "handlers",
+        "assigns",
+    ];
     let is_how = |own: Node<'_>| {
         let key = own.child_by_field_name("key");
         key.is_some_and(|key| how.contains(&text(key, source).trim_matches(':')))

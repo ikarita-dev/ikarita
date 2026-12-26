@@ -80,8 +80,11 @@ impl<'a> Pages<'a> {
             mail_path.as_ref().map_or(&folders, std::slice::from_ref),
         );
         let mut found = Vec::new();
-        let always = |shown: &&&ShownName| shown.kind == ShownKind::Template && shown.always;
-        // An action that always redirects never shows the view of its name.
+        // `format.json { render "x" }` says nothing about the other formats.
+        let always = |shown: &&&ShownName| {
+            shown.kind == ShownKind::Template && shown.always && shown.format.is_none()
+        };
+        // An action that always redirects or gives data never shows the view of its name.
         if !def.redirects && !named.iter().any(|shown| always(&shown)) {
             found.extend(by_name.iter().map(|view| Found {
                 rank: Rank::ByName,

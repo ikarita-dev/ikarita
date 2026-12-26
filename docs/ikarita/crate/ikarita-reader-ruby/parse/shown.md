@@ -28,14 +28,19 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-ruby::parse::redirects`](redirects.md) · approximate · `use` line · [`crates/reader-ruby/src/parse/redirects.rs:7`](../../../../../crates/reader-ruby/src/parse/redirects.rs#L7)
 - [module `ikarita-reader-ruby::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-ruby/src/parse/walk.rs:248`](../../../../../crates/reader-ruby/src/parse/walk.rs#L248)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_ruby__parse__redirects["module redirects"]
   crate__ikarita_reader_ruby__parse__shown["module shown"]:::this
   crate__ikarita_reader_ruby__parse__walk["module walk"]
+  crate__ikarita_reader_ruby__parse__redirects -.-> crate__ikarita_reader_ruby__parse__shown
   crate__ikarita_reader_ruby__parse__walk -.-> crate__ikarita_reader_ruby__parse__shown
   classDef this stroke-width:3px
 ```

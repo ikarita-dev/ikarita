@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:03:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:30:08+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -215,7 +215,7 @@ the `Copy` buttons, which show only with the script.
 | `/` | the home page: what ikarita is, the live map of an example app with four questions as tabs, the sharing of a map, the install, what is on the map, and what is not on the map yet |
 | `/privacy` | that the service cannot read a shared map, what Cloudflare records, how long a link lives, how to report a shared map, the licence |
 | `/guide/` | the guide, page 1 `Start`; `/guide` goes there with `301` |
-| `/guide/<page>` | `read-the-map`, `see-a-change`, `keep-it-current`, `share-with-your-team`, `use-it-with-your-agent`, `commands` |
+| `/guide/<page>` | the short pages `the-architecture-now`, `what-each-part-does`, `see-a-change` (`What changed`), `what-a-change-impacts`, `share-with-your-team`, `use-it-with-your-agent`; the reference `install-and-set-up`, `marks-and-words`, `languages-and-frameworks`, `keep-it-current`, `shared-links`, `agents-and-json`, `how-it-works`, `limits`, `commands`; and `read-the-map`, which has only the links to the new places |
 | `/example` | the live map: the view of this version with the snapshot of the bike workshop in Next.js (`js-next-workshop`) in its data block, in the mode `file` |
 | `/example/rails` | the same app in Rails (`ruby-rails-workshop`) (D925) |
 | `/robots.txt` | no search engine reads `/s/`, `/api/` and `/example`; it names the sitemap |
@@ -303,8 +303,8 @@ the `Copy` buttons, which show only with the script.
   (D182): `node tests/browser/pictures/make.js`. It writes
   `site/example/next.json`, `site/example/rails.json` and the files of `site/img/`. The preview of a
   link (`preview.png`, 1200 × 630) is the top of the home page.
-  In the guide, a picture of the map is close (768 px wide, the width of
-  the text column): it shows at its own size, so the text of a box is at
+  In the guide, a picture of the map is close (760 px wide, the width of
+  the text column) and links to the picture of the complete window: it shows at its own size, so the text of a box is at
   least 11 px. In a narrower column it keeps its size and moves sideways
   in its frame.
 - The sources are in `share-service/site/`. `cargo xtask view` writes

@@ -90,7 +90,7 @@ fn is_model(files: &RbFiles, index: &Index, path: &str) -> bool {
         if file.references.iter().any(|found| document(&found.name)) {
             return true;
         }
-        let Some(decl) = file.decls.iter().find(|decl| decl.superclass.is_some()) else {
+        let Some(decl) = file.main(own) else {
             return false;
         };
         let base = decl.superclass.as_deref().unwrap_or_default();

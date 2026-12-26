@@ -14,7 +14,7 @@ const LINE = /^Read https:\/\/[a-z]+\.dev\/setup\.md and follow it\.$/;
 const PROMISE = 'Nothing is installed or changed until you say yes.';
 
 test('the line for an agent is the same in each place, and is shown as it is copied', async ({ page }) => {
-  for (const [path, count] of [['/', 1], ['/guide/', 1], ['/guide/use-it-with-your-agent', 0]]) {
+  for (const [path, count] of [['/', 1], ['/guide/', 1], ['/guide/use-it-with-your-agent', 1]]) {
     await page.goto(at(path));
     const lines = page.locator('.agent-ask');
     await expect(lines, path).toHaveCount(count);
@@ -61,13 +61,18 @@ test('the site says in each place that the tool itself uses no LLM', async ({ pa
   for (const path of ['/llms.txt', '/setup.md']) expect(await (await request.get(at(path))).text(), path).toMatch(words);
 });
 
-test('Start has the way with the agent, then the way by hand', async ({ page }) => {
-  await page.goto(at('/guide/'));
-  expect(await page.locator('main h2').evaluateAll((all) => all.map((h) => h.id))).toEqual(['agent', 'by-hand']);
-  expect(await page.locator('main h2').allTextContents()).toEqual(['With your agent', 'In your terminal']);
-  expect(await page.locator('main h3[id]').evaluateAll((all) => all.map((h) => h.id))).toEqual(['agent-list', 'install', 'map', 'commit', 'open']);
-  await expect(page.locator('#agent-list + pre')).toContainText('I INSTALL WHEN YOU SAY YES');
-  for (const file of ['/setup.md', '/install.sh']) await expect(page.locator(`section[aria-labelledby="agent"] a[href="${file}"]`)).toHaveCount(1);
+test('Start and the home page say the same about the way with the agent', async ({ page }) => {
+  const words = {};
+  for (const path of ['/', '/guide/']) {
+    await page.goto(at(path));
+    const way = page.locator(path === '/' ? '.agent-way' : '#agent');
+    words[path] = [await way.locator('.agent-steps').innerText(), await way.locator('.agent-promise').innerText(), await way.locator('p').first().innerText()];
+  }
+  expect(words['/guide/']).toEqual(words['/']);
+  expect(await page.locator('main h2').allTextContents()).toEqual(['Install', 'Your map', 'Understand one change', 'What works for your framework']);
+  await page.goto(at('/guide/agents-and-json'));
+  await expect(page.locator('#list + pre')).toContainText('I INSTALL WHEN YOU SAY YES');
+  for (const file of ['/setup.md', '/install.sh']) await expect(page.locator(`section[aria-labelledby="install"] a[href="${file}"]`)).toHaveCount(1);
 });
 
 test('no page breaks the address in the line, and Copy moves nothing', async ({ page }) => {
@@ -121,7 +126,7 @@ test('no Copy button of the site changes its size with its text, also with wider
         }
         return { count: buttons.length, moved };
       });
-      if (!['/guide/read-the-map', '/guide/commands'].includes(path)) expect(count, path).toBeGreaterThan(0);
+      if (GUIDE.indexOf(path) < 7) expect(count, path).toBeGreaterThan(0);
       expect(moved, `${path} at ${width}`).toEqual([]);
     }
   }
@@ -132,8 +137,8 @@ test('no Copy button of the site changes its size with its text, also with wider
 test('no line of the list breaks on a phone', async ({ page }) => {
   for (const width of [360, 390]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto(at('/guide/'));
-    const list = page.locator('#agent-list + pre code');
+    await page.goto(at('/guide/agents-and-json'));
+    const list = page.locator('#list + pre code');
     const [lines, rows] = await list.evaluate((code) => {
       const height = Number.parseFloat(getComputedStyle(code.parentElement).lineHeight);
       const range = document.createRange();
