@@ -20,6 +20,26 @@ function snapshotLine(data) {
   ]);
 }
 
+// The files that the map could not read (07c, D994): each with its line.
+function unreadFiles(files) {
+  const [[path, line]] = files;
+  return `${path}${line ? `:${line}` : ''}${files.length > 1 ? ` and ${plural(files.length - 1, 'more file')}` : ''}`;
+}
+
+// What the map does not know because of them, in the words of the view.
+function unreadLines({ unread, compared }, view) {
+  const { now, before } = unread || { now: [], before: [] };
+  const lost = {
+    structure: 'so its parts are not on the map.',
+    impact: 'so the map does not know what its parts use.',
+    change: 'so the map does not know what changed there.',
+  }[view];
+  return [
+    now.length > 0 && `{{NAME}} cannot read ${unreadFiles(now)}, ${lost}`,
+    view === 'change' && before.length > 0 && `{{NAME}} could not read ${unreadFiles(before)} at ${(compared.commit || '').slice(0, 7)}, ${lost}`,
+  ].filter(Boolean);
+}
+
 // Four counts, then the words of the compared point (12c, D99).
 function changeSummary(data, levelChange) {
   const words = element('span', 'compared', comparedWords(data.compared, data.uncommitted));
@@ -58,7 +78,7 @@ function showNote(node, data, change, state, notices, impact, label, routes) {
     state.view === 'impact' && state.sel === null && help('Select a part to see what can break if you change it.'),
     state.view === 'impact' && impact && impactLine(label, impact, routes),
     state.view !== 'impact' && byId('map').matches('.many-lines') && help('Select a part to see its lines.'),
-    notices.map((text) => element('span', 'notice', text)),
+    [...unreadLines(data, state.view), ...notices].map((text) => element('span', 'notice', text)),
   ]);
   node.hidden = node.childNodes.length === 0;
 }

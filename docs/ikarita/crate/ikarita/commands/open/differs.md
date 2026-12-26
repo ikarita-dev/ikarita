@@ -28,6 +28,7 @@ None.
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`src/commands/open/differs.rs:10`](../../../../../../src/commands/open/differs.rs#L10)
 - [module `ikarita::commands::now`](../now.md) · approximate · `use` line · [`src/commands/open/differs.rs:13`](../../../../../../src/commands/open/differs.rs#L13)
 - [module `ikarita::history`](../../history.md) · approximate · `use` line · [`src/commands/open/differs.rs:14`](../../../../../../src/commands/open/differs.rs#L14)
+- [module `ikarita::unread_json`](../../unread_json.md) · approximate · `use` line · [`src/commands/open/differs.rs:15`](../../../../../../src/commands/open/differs.rs#L15)
 
 ## Used by
 
@@ -43,10 +44,12 @@ flowchart TB
   crate__ikarita__commands__open__differs["module differs"]:::this
   crate__ikarita__commands__open__served["module served"]
   crate__ikarita__history["module history"]:::outside
+  crate__ikarita__unread_Ujson["module unread_json"]:::outside
   crate__ikarita__commands__open__differs -.-> crate__ikarita_core
   crate__ikarita__commands__open__differs -.-> crate__ikarita_model
   crate__ikarita__commands__open__differs -.-> crate__ikarita__commands__now
   crate__ikarita__commands__open__differs -.-> crate__ikarita__history
+  crate__ikarita__commands__open__differs -.-> crate__ikarita__unread_Ujson
   crate__ikarita__commands__open__served -.-> crate__ikarita__commands__open__differs
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

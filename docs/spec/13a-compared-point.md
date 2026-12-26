@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:20:23+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -364,10 +364,10 @@ The core keeps the map of a commit in
 `<common>/ikarita/cache/<tool version>/<commit>.json`:
 
 ```text
-{ "cache": 4, "tool": "<tool version>", "commit": "<full commit>",
+{ "cache": 5, "tool": "<tool version>", "commit": "<full commit>",
   "map": <map data>, "content": [PartContent],
   "folders": { <stable name>: <folder> },
-  "unread": [<path>] }
+  "unread": [Unread] }
 ```
 
 - `map` is the map data of [The map data](/spec/02c-map-data.md).
@@ -375,8 +375,9 @@ The core keeps the map of a commit in
   of each part that has one, for the removed rows of the list "Parts"
   (12d; `cache` 2, D751). `cache` 3 has the blobs of `07a` (D971). These three are all that the change needs from
   the compared map. `unread` has the manifests that cannot be read, for the
-  entries of the description files (`cache` 4, 29a, D985).
-- The tool reads the file only when `cache` is 4, `tool` is its own
+  entries of the description files (`cache` 4, 29a, D985), with the line and the
+  reason (`cache` 5, D993); the change needs them too (07c, D994).
+- The tool reads the file only when `cache` is 5, `tool` is its own
   version, `commit` is the commit of the name, the JSON is valid, and its
   map has the `format` of this version (a build from source can have the
   version of an older format, D543).
@@ -395,7 +396,9 @@ The core keeps the map of a commit in
 
 ## When the old tree cannot be read
 
-The old tree can need `go`, as the working folder does (D59).
+The old tree can need `go`, as the working folder does (D59). A manifest that
+cannot be read is not such a case: the map is there, and the change view says
+what it does not know (07c, D994).
 
 | Result in the old tree | What the tool does |
 | --- | --- |

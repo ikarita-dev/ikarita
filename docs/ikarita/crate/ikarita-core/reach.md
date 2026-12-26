@@ -39,7 +39,7 @@ Indirect: 28 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:24`](../../../../crates/core/src/build.rs#L24)
-- [module `ikarita-core::differs`](differs.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:14`](../../../../crates/core/src/differs.rs#L14)
+- [module `ikarita-core::differs`](differs.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:15`](../../../../crates/core/src/differs.rs#L15)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
 
 Indirect: 24 more parts, through the parts above.

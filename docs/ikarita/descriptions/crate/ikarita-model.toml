@@ -42,6 +42,13 @@ at = 2026-12-24T00:29:56+09:00
 commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
 code = "sha256:f3b61cca0cb52924"
 
+["module:ikarita-model::unread"]
+text = "Says which file could not be read, at which line and why. Each view and each message about missing parts uses it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T17:20:30+09:00
+commit = "9625c8f11b513670e5571ce76eeec291e5e19b9a"
+code = "sha256:171ed6a0c8d8253a"
+
 ["module:ikarita-model::values::station"]
 text = "The stations of a request: the way in, the code that answers, the data, the pages and the files for the browser. The picture of an App gives each station a large box or a frame."
 by = "claude-code/claude-opus-5-6"

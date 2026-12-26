@@ -1,0 +1,8 @@
+# The descriptions of the parts of ikarita-reader-wrangler. Write them with: ikarita describe
+
+["module:ikarita-reader-wrangler::broken"]
+text = "Says what is wrong in a Wrangler file and at which line, so one broken file takes only its own parts from the map."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T17:20:32+09:00
+commit = "9625c8f11b513670e5571ce76eeec291e5e19b9a"
+code = "sha256:ff52311a1ea23a8e"

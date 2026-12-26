@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 107 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 108 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 37 parts inside, 2 related parts outside and 167 relations.
+This part has 37 parts inside, 2 related parts outside and 168 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -57,7 +57,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::differs`](ikarita-core/differs.md) · What each address does now that it did not do before (36b): the ways of the addresses at two points of the code, and what is different between them. · uses 8, used by 1
+- [module `ikarita-core::differs`](ikarita-core/differs.md) · What each address does now that it did not do before (36b): the ways of the addresses at two points of the code, and what is different between them. · uses 9, used by 1
 - [module `ikarita-core::impact`](ikarita-core/impact.md) · The reference walk of the impact view (07d, D47, D49, D140). · uses 4, used by 0
 
 ### Row 2
@@ -91,7 +91,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 7
 
-- [module `ikarita-core::change`](ikarita-core/change.md) · The change between the compared map and now (07c, D44, D50, D51, D53, D99): the change of each part, of its entry points and pages, the marks and lines of each level, and the counts. · uses 6, used by 1
+- [module `ikarita-core::change`](ikarita-core/change.md) · The change between the compared map and now (07c, D44, D50, D51, D53, D99): the change of each part, of its entry points and pages, the marks and lines of each level, and the counts. · uses 6, used by 2
 - [module `ikarita-core::content`](ikarita-core/content.md) · The content of each part (07a, "The content of a part"): the hash of each of its files and of its span. · uses 4, used by 2
 - [module `ikarita-core::folder_parts`](ikarita-core/folder_parts.md) · The content folders and the static folders (28a, 28b): one part for each folder that the code reads, the line of each read, the files and facts of the folder parts, and the folders with nothing in them, which are no part. · uses 5, used by 6
 - [module `ikarita-core::join`](ikarita-core/join.md) · The join by a shared name (07e, D78): each binding fact of the code becomes zero, one or more facts with `to`, by the candidates of its name, the top parts that run its code (D136), the Wrangler files whose Worker they are (D361), and else their Wrangler folders. · uses 4, used by 2

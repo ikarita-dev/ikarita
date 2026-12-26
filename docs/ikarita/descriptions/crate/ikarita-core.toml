@@ -1,5 +1,12 @@
 # The descriptions of the parts of ikarita-core. Write them with: ikarita describe
 
+["module:ikarita-core::change::comparable"]
+text = "Keeps the changes that only a broken manifest makes out of the view Change. It gives the compared map the parts that a file that cannot be read hides in one of the two maps."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T17:20:27+09:00
+commit = "9625c8f11b513670e5571ce76eeec291e5e19b9a"
+code = "sha256:32b10dc49e6f0490"
+
 ["module:ikarita-core::flow::browser"]
 text = "Finds the folders of scripts, styles and pictures that a request picture shows beside the pages. It gives one box for each folder that the app serves, and never one that holds code of the picture."
 by = "claude-code/claude-opus-5-6"

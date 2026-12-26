@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::messages::unread"
-description: "The words for a file that says which parts there are, and that the tool could not read (10d, `manifest-unread`; D993)."
+description: "Tells the person in the terminal which file to repair, what is missing on the map because of it, and that it comes back."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`src/messages/unread.rs`](../../../../../src/messages/unread.rs)
 
 ## What it does
+
+The description file:
+
+> Tells the person in the terminal which file to repair, what is missing on the map because of it, and that it comes back.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 9625c8f.
+
+The doc comment:
 
 > The words for a file that says which parts there are, and that the tool
 > could not read (10d, `manifest-unread`; D993).

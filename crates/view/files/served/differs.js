@@ -157,19 +157,28 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   }
   // The page keeps the code of its start: an agent can change it after that.
   const timeLine = ({ made: time }) => time && element('p', 'route-hint', `This is the code of ${new Date(time * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}, when the map was made.`);
+  // A file that one of the two maps could not read hides addresses and
+  // tables: the map says so, and never that they are gone or new.
+  function unreadLine({ unread: { before, after } }) {
+    const words = [before.length > 0 && `${world.unreadFiles(before)} before this change`, after.length > 0 && `${world.unreadFiles(after)} after this change`].filter(Boolean);
+    return words.length > 0 && element('p', 'none-here differs-unread', `{{NAME}} could not read ${words.join(', and ')}. So it does not know all differences here.`);
+  }
   function sections(all) {
     const { follows, changed, sameWay, new: fresh, notFound } = all;
-    if (!follows) return [];
+    const unread = unreadLine(all);
+    if (!follows && !unread) return [];
     const uses = (list) => list.map(({ kind, name, sure }) => `${kind} ${name} ${sure}`);
     const isSame = changed.length + sameWay.length + fresh.length + notFound.length === 0;
     const said = [
       changed.length > 0 && section('differs', 'Different now', changed.length, groups(changed, (item) => JSON.stringify([uses(item.new), uses(item.noLonger)]), usesOf)),
       fresh.length > 0 && section('differs-new', 'New on the map', fresh.length, addressRows(fresh)),
       notFound.length > 0 && section('differs-lost', 'The map no longer finds', notFound.length, notFound.map(({ label }) => element('div', 'route', breakable(label)))),
-      sameWay.length > 0 && section('differs-same', 'Changed, same way', sameWay.length, [element('p', 'route-hint', 'The same tables, services and pages. A rule can be different.'),
+      sameWay.length > 0 && section('differs-same', 'Changed, same way', sameWay.length, [!unread && element('p', 'route-hint', 'The same tables, services and pages. A rule can be different.'),
         firstRows(groups(sameWay, (item) => item.functions.map(({ name }) => name).join(), functionLine), FIRST, 'more group')]),
-      isSame && section('differs', 'Different now', null, element('p', 'none-here', 'No address uses another table, service or page. A rule can be different.')),
+      isSame && unread && section('differs', 'Different now', null, unread),
+      isSame && !unread && section('differs', 'Different now', null, element('p', 'none-here', 'No address uses another table, service or page. A rule can be different.')),
     ].filter(Boolean);
+    if (unread && !isSame) said[0].querySelector('h3').after(unread);
     append(said[0], timeLine(all));
     return said;
   }
@@ -191,7 +200,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     const isNew = all.new.some(({ label, app }) => label === labelOf(number) && app === appOf(number));
     return section('differs', 'Different now', null, [
       isNew ? line('m-new', '+', 'This address is new on the map.') : item && item.new.length + item.noLonger.length > 0 ? usesOf(item)
-        : [item && functionLine(item), element('p', 'none-here', SAME_WAY)],
+        : [item && functionLine(item), unreadLine(all) || element('p', 'none-here', SAME_WAY)],
       isLater && element('p', 'none-here', 'A later change is different again. The picture shows the code of now.'),
     ]);
   }

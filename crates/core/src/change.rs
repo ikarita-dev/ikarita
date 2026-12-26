@@ -3,6 +3,7 @@
 //! marks and lines of each level, and the counts. The tool calculates all
 //! of it; the page only shows it (D91).
 
+mod comparable;
 mod folders;
 mod level;
 mod parts;
@@ -17,6 +18,8 @@ use crate::levels::{Folders, Level, folders, levels_with};
 use crate::request::Changed;
 use crate::request::with_data;
 
+pub use comparable::comparable;
+pub(crate) use comparable::only_unread;
 pub use folders::FolderChange;
 
 /// The change of a part.

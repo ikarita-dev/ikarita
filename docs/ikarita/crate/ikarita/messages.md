@@ -83,5 +83,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::messages::settings`](messages/settings.md) · The messages of the settings file `<name>.toml` (D346, D590, D594) and of the local server. · uses 2, used by 0
 - [module `ikarita::messages::share`](messages/share.md) · The messages of `share` and `unshare` (10d, "The messages of share and unshare"; 14c owns when each one happens). · uses 3, used by 0
 - [module `ikarita::messages::skill`](messages/skill.md) · The messages of `skill` (10d, "The messages of skill"), and the note `skill-outdated` of `map` and `open`. · uses 2, used by 0
-- [module `ikarita::messages::unread`](messages/unread.md) · The words for a file that says which parts there are, and that the tool could not read (10d, `manifest-unread`; D993). · uses 1, used by 0
+- [module `ikarita::messages::unread`](messages/unread.md) · Tells the person in the terminal which file to repair, what is missing on the map because of it, and that it comes back. · uses 1, used by 0
 - [module `ikarita::messages::usage`](messages/usage.md) · The usage errors of the arguments (10a, "Options and usage errors"; 10d, "The common errors"): code `usage`, exit 2. · uses 2, used by 0

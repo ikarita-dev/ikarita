@@ -32,8 +32,8 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 94 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 107 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 95 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 108 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 33 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 33 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
@@ -75,7 +75,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::route`](ikarita-model/route.md) · The match of a path with a route (22c, "The match of a path"): segment by segment, with the dynamic and the catch-all segments of the frameworks, and an open path whose end is not known. · uses 0, used by 0
 - [module `ikarita-model::sql`](ikarita-model/sql.md) · The tables of an SQL text (33d, "The tables"): the names that a statement reads and writes, and the tables that `CREATE TABLE` makes. · uses 1, used by 3
 - [module `ikarita-model::stack`](ikarita-model/stack.md) · The thread with a large stack on which a reader parses and walks its files (04b, 05a). · uses 1, used by 0
-- [module `ikarita-model::unread`](ikarita-model/unread.md) · A file that says which parts there are, and that a reader could not read (29a, D985, D986). · uses 0, used by 0
+- [module `ikarita-model::unread`](ikarita-model/unread.md) · Says which file could not be read, at which line and why. · uses 0, used by 0
 
 ### Row 3
 

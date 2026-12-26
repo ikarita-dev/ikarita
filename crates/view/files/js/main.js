@@ -116,7 +116,7 @@ function startMap(data) {
     get view() { return state.view; },
     get commit() { return state.commit; },
     nodes: models.plain.nodes,
-    parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
+    parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared, unread: data.unread, unreadFiles,
     ages: new Map(data.ages.map((age) => [age.part, age])),
     get reach() { return reach(); },
     ways: readWays(data),

@@ -35,7 +35,7 @@ None.
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line · [`src/tree_json.rs:9`](../../../../src/tree_json.rs#L9)
 - [module `ikarita::leaving`](leaving.md) · approximate · `use` line · [`src/tree_json.rs:13`](../../../../src/tree_json.rs#L13)
 
-Indirect: 42 more parts, through the parts above.
+Indirect: 43 more parts, through the parts above.
 
 ## Used by
 

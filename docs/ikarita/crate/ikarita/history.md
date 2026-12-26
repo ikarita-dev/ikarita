@@ -48,7 +48,7 @@ None.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/history.rs:38`](../../../../src/history.rs#L38)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:17`](../../../../src/history/links.rs#L17)
 
-Indirect: 35 more parts, through the parts above.
+Indirect: 36 more parts, through the parts above.
 
 ## Used by
 

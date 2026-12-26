@@ -42,6 +42,7 @@ None.
 - [module `ikarita::shown`](../shown.md) · approximate · 2 relations of parts inside · [`src/commands/open/result.rs:11`](../../../../../src/commands/open/result.rs#L11)
 - [module `ikarita::skill`](../skill.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open.rs:128`](../../../../../src/commands/open.rs#L128)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:23`](../../../../../src/commands/open.rs#L23)
+- [module `ikarita::unread_json`](../unread_json.md) · approximate · 1 relation of a part inside · [`src/commands/open/differs.rs:15`](../../../../../src/commands/open/differs.rs#L15)
 - [module `ikarita::write`](../write.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:19`](../../../../../src/commands/open/page_file.rs#L19)
 
 Indirect: 5 more parts, through the parts above.
@@ -58,7 +59,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 18 related parts outside and 33 relations.
+This part has 6 parts inside, 19 related parts outside and 34 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,5 +74,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita::commands::open::browser`](open/browser.md) · The browser (10c, "The browser"): `open` on macOS, `xdg-open` on Linux, with the absolute path of the page and no `#`. · uses 2, used by 1
-- [module `ikarita::commands::open::differs`](open/differs.md) · What each address does now that it did not do before, for one change of the page of the local server (36b): made when the person selects the change, and kept while the server runs. · uses 4, used by 1
+- [module `ikarita::commands::open::differs`](open/differs.md) · What each address does now that it did not do before, for one change of the page of the local server (36b): made when the person selects the change, and kept while the server runs. · uses 5, used by 1
 - [module `ikarita::commands::open::reasons`](open/reasons.md) · Gives the page of the local server the reasons of the changes: the commits since the compared point with the words of their messages, and the files that are not committed. · uses 4, used by 1

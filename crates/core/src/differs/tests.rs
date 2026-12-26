@@ -1,6 +1,6 @@
 use ikarita_model::{
     Comments, EntryPoint, FactKind, Facts, FunctionLines, Interface, Place, ReaderId, Role,
-    RouteStart, StepFact, Stop, TableAccess, TableFact, WayLimits,
+    RouteStart, StepFact, Stop, TableAccess, TableFact, Unread, WayLimits,
 };
 
 use super::{Addresses, Differs, addresses, differs, plain};
@@ -221,4 +221,22 @@ fn an_address_has_no_names_of_its_parameters() {
     ] {
         assert_eq!(plain(label), own);
     }
+}
+
+/// A broken manifest hides addresses and tables at one point (D994).
+#[test]
+fn an_address_or_a_table_of_a_file_that_cannot_be_read_is_not_gone_and_not_new() {
+    let whole = app(CODE, &["POST /in", "GET /old"], &["users", "books"], false);
+    let mut broken = app(CODE, &["POST /in"], &["users"], false);
+    broken.unread = vec![Unread::because("books/Cargo.toml", Some(3), "x")];
+    let broke = between(&whole, &broken);
+    assert!(broke.changed.is_empty() && broke.not_found.is_empty());
+    assert_eq!(broke.unread_after, broken.unread);
+    let repaired = between(&broken, &whole);
+    assert!(repaired.changed.is_empty() && repaired.new.is_empty());
+    assert_eq!(repaired.unread_before, broken.unread);
+    // What the point with the file has, and the other one has not, is sure.
+    assert_eq!(between(&app(CODE, &[], &[], false), &broken).new.len(), 1);
+    let both = between(&broken, &broken);
+    assert!(both.unread_before.is_empty() && both.unread_after.is_empty());
 }

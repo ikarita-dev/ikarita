@@ -55,6 +55,7 @@ None.
 - [module `ikarita::skill`](skill.md) · approximate · 8 relations of parts inside · [`src/commands/first_map.rs:20`](../../../../src/commands/first_map.rs#L20)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 7 relations of parts inside · [`src/commands/now.rs:22`](../../../../src/commands/now.rs#L22)
 - [module `ikarita::tree_json`](tree_json.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:23`](../../../../src/commands/now.rs#L23)
+- [module `ikarita::unread_json`](unread_json.md) · approximate · 1 relation of a part inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
 - [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:35`](../../../../src/commands.rs#L35)
 - [module `ikarita::write`](write.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:32`](../../../../src/commands/map.rs#L32)
 
@@ -76,7 +77,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 12 parts inside, 32 related parts outside and 144 relations.
+This part has 12 parts inside, 33 related parts outside and 145 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -88,12 +89,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::commands::describe`](commands/describe.md) · `<name> describe` (29b, D521): writes, removes, lists, imports and prunes the entries of the description files. · uses 10, used by 1
 - [module `ikarita::commands::hooks`](commands/hooks.md) · `<name> hooks` (11b, "The command hooks", D188 to D190): makes the git hooks that git uses in this repository run the tool. · uses 8, used by 1
 - [module `ikarita::commands::map`](commands/map.md) · `<name> map` (10b): writes the committed map of the working folder in `docs/<name>/`, or with `--dry-run` only says what it would write. · uses 21, used by 1
-- [module `ikarita::commands::open`](commands/open.md) · `<name> open` (10c): writes the interactive page of the working folder, with the changes that are not committed, as one file, and opens it in the browser (D61, D89). · uses 19, used by 1
+- [module `ikarita::commands::open`](commands/open.md) · `<name> open` (10c): writes the interactive page of the working folder, with the changes that are not committed, as one file, and opens it in the browser (D61, D89). · uses 20, used by 1
 - [module `ikarita::commands::share`](commands/share.md) · `<name> share` (14c, 10c): makes the snapshot of now with the code of `open`, locks it on this computer, sends the locked bytes to the share service, records the delete token, and prints the link with the key after `#`. · uses 13, used by 1
+- [module `ikarita::commands::skill`](commands/skill.md) · `<name> skill` (15, 10c): installs the skill text that is inside the binary in each target, or prints it with `--print`. · uses 6, used by 1
 
 ### Row 2
 
-- [module `ikarita::commands::skill`](commands/skill.md) · `<name> skill` (15, 10c): installs the skill text that is inside the binary in each target, or prints it with `--print`. · uses 6, used by 1
 - [module `ikarita::commands::unshare`](commands/unshare.md) · `<name> unshare <link or identifier>` (14c, "unshare"): deletes a share now with the delete token of the record. · uses 5, used by 1
 
 ### Row 3

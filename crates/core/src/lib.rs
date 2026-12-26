@@ -46,7 +46,7 @@ use ikarita_model::{CommandRunner, Reader, Tree};
 pub use build::{CoreMap, build_map};
 pub use change::{
     BoxMark, Change, Counts, FolderChange, ItemChange, LevelChange, LineChange, Mark, NewOrRemoved,
-    PartChange, PartChangeKind, change, made_levels, page_change, view_levels,
+    PartChange, PartChangeKind, change, comparable, made_levels, page_change, view_levels,
 };
 pub use code_text::{CommentReader, NoComments};
 pub use content::{FileHash, PartContent};

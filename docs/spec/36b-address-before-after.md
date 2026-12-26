@@ -4,7 +4,7 @@ title: "ikarita spec 36b — what an address does now that it did not do before"
 description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it, the words of its author, the tables that a foreign key joins with it, its columns and a query to copy. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
 tags: [ikarita, spec, page, local-server, request]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:31:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:20:23+09:00" }
 ---
 
 The view Change says where an agent changed the code and why
@@ -37,6 +37,13 @@ POST /loans
 - **(D961) Changed, same way**: the addresses whose code changed and that use
   the same things, with the names of the changed functions (`~ loans::give_back`)
   and the sentence `A rule can be different.`
+- **(D994)** When only one of the two maps could not read a manifest, addresses
+  and tables are missing in it that the app has. The part then says
+  `ikarita could not read <file>:<line> after this change. So it does not know all
+  differences here.` (`before this change` for the earlier map). After such a
+  change, nothing is in "The map no longer finds" and no line says "no longer";
+  before it, nothing is new. The other differences still show. The same sentence is in
+  the card of an address.
 - With no address in a list: `No address uses another table, service or page. A
   rule can be different.` The card never says that nothing changed.
 - A change of only documents or tests, and a change in an App whose addresses have
@@ -220,7 +227,8 @@ The words of an author go in as text, never as HTML.
 - **The browser** (`differs.spec.js`; Chromium, Firefox and WebKit): each list,
   the card before the answer, a change that the reader passes, the signs on the
   picture, the position, the card of a table (its words first, or that there are none), its foreign keys and a click on one, its columns and the copied query, a hostile comment and work that is
-  not committed. `why-check.spec.js`: Rails and Next.js have no such part.
+  not committed. `unread.spec.js`: a manifest that is broken in one commit and repaired in the next.
+  `why-check.spec.js`: Rails and Next.js have no such part.
 
 # Out of scope
 

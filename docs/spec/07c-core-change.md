@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T19:15:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T17:20:23+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -34,6 +34,24 @@ or the colours, signs and words of the marks (see
 - With no compared point, or when the map of the compared point cannot be
   made, there is no change data. The change view then shows no mark and
   says why.
+- **(D994) A file that only one of the two maps could not read makes no
+  change.** `Unread` of [the description files](/spec/29a-description-file.md)
+  names these files. The compared map gets, before the comparison:
+  - the parts that it lacks because of its own file, with their contents, and it
+    loses the parts that now lacks because of a file of now. Such a part has its
+    code in the folder of the file (the root folder for a file at the root), or
+    it is a data store or a service. A part that holds only such parts goes and
+    comes with them;
+  - for a data store or a service of both maps, the fields of now;
+  - for each other part of both maps, the addresses and the pages that only the
+    map with the file lacks;
+  - for a part in such a folder, the relations of now.
+
+  So no part, address or relation is new or removed because of the file. A real
+  change in another folder, and changed code in a part of both maps, still show.
+  A file that both maps could not read hides the same in both, and a template of
+  new projects hides nothing: neither counts. The page says which file it is
+  ([12a](/spec/12a-interactive-page.md), "The note").
 - The tool calculates all the data of this file. The script in the page
   only shows it (D91).
 - A snapshot holds the same change data as the page of the developer, so
@@ -307,6 +325,7 @@ must cover.
 | Decision | Where in this file |
 | --- | --- |
 | D34 | The change of a part |
+| D994 | The two maps |
 | D38, D80, D89 | The two maps |
 | D44 | The change of a part; The mark of a part |
 | D50 | The change of a relation and of a line |

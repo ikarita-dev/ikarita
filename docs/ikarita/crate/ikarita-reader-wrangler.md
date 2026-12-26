@@ -80,7 +80,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita-reader-wrangler::broken`](ikarita-reader-wrangler/broken.md) · Why one Wrangler file cannot be read (06a, "Errors"): it takes only its own data stores, jobs and folders from the map. · uses 1, used by 3
+- [module `ikarita-reader-wrangler::broken`](ikarita-reader-wrangler/broken.md) · Says what is wrong in a Wrangler file and at which line, so one broken file takes only its own parts from the map. · uses 1, used by 3
 - [module `ikarita-reader-wrangler::entry`](ikarita-reader-wrangler/entry.md) · The entries of a Wrangler file (06a, "The keys that the reader reads"): one item of one list of a kind, in one scope, and the lists with their fields. · uses 3, used by 4
 - [module `ikarita-reader-wrangler::files`](ikarita-reader-wrangler/files.md) · How the reader finds its files (06a): the candidates, the skipped folders, and the one Wrangler file of each folder. · uses 0, used by 2
 - [module `ikarita-reader-wrangler::kinds`](ikarita-reader-wrangler/kinds.md) · The kinds of the parts of the Wrangler reader (02a, D204): each data store, with the role data and its word, and the two jobs (21c). · uses 1, used by 2

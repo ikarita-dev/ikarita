@@ -27,14 +27,15 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/core/src/differs.rs:8`](../../../../crates/core/src/differs.rs#L8)
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/differs.rs:10`](../../../../crates/core/src/differs.rs#L10)
-- [module `ikarita-core::code_text`](code_text.md) · approximate · `use` line · [`crates/core/src/differs.rs:11`](../../../../crates/core/src/differs.rs#L11)
-- [module `ikarita-core::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:12`](../../../../crates/core/src/differs.rs#L12)
-- [module `ikarita-core::error`](error.md) · approximate · `use` line · [`crates/core/src/differs.rs:13`](../../../../crates/core/src/differs.rs#L13)
-- [module `ikarita-core::reach`](reach.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:14`](../../../../crates/core/src/differs.rs#L14)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/differs.rs:15`](../../../../crates/core/src/differs.rs#L15)
-- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/differs.rs:16`](../../../../crates/core/src/differs.rs#L16)
+- [module `ikarita-core::change`](change.md) · approximate · `use` line · [`crates/core/src/differs.rs:11`](../../../../crates/core/src/differs.rs#L11)
+- [module `ikarita-core::code_text`](code_text.md) · approximate · `use` line · [`crates/core/src/differs.rs:12`](../../../../crates/core/src/differs.rs#L12)
+- [module `ikarita-core::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:13`](../../../../crates/core/src/differs.rs#L13)
+- [module `ikarita-core::error`](error.md) · approximate · `use` line · [`crates/core/src/differs.rs:14`](../../../../crates/core/src/differs.rs#L14)
+- [module `ikarita-core::reach`](reach.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:15`](../../../../crates/core/src/differs.rs#L15)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/differs.rs:16`](../../../../crates/core/src/differs.rs#L16)
+- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/differs.rs:17`](../../../../crates/core/src/differs.rs#L17)
 
-Indirect: 28 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Used by
 

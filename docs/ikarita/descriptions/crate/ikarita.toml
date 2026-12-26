@@ -70,6 +70,13 @@ at = 2026-12-24T21:30:39+09:00
 commit = "4871be2e24b268a52c545d6c819c68047e6afa1b"
 code = "sha256:00015ca31ea0d8fa"
 
+["module:ikarita::messages::unread"]
+text = "Tells the person in the terminal which file to repair, what is missing on the map because of it, and that it comes back."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T17:20:33+09:00
+commit = "9625c8f11b513670e5571ce76eeec291e5e19b9a"
+code = "sha256:2da2cd305af886ac"
+
 ["module:ikarita::reach_json"]
 text = "Writes, in the data of the page, the routes that reach each file. The page reads it for the list Addresses to check. Each file has the exact routes first, then the approximate ones, as runs of numbers."
 by = "claude-code/claude-opus-5-6"
@@ -125,3 +132,10 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-24T21:30:40+09:00
 commit = "4871be2e24b268a52c545d6c819c68047e6afa1b"
 code = "sha256:ee37c44554974a04"
+
+["module:ikarita::unread_json"]
+text = "Gives the page the files that a map could not read, with their line, so the person knows what is missing and why."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-26T17:20:29+09:00
+commit = "9625c8f11b513670e5571ce76eeec291e5e19b9a"
+code = "sha256:b181e5dc7e22baca"

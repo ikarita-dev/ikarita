@@ -4,7 +4,7 @@
 //! and the values of the top level. So `share` sends what `open` shows at
 //! that moment.
 
-use ikarita_core::{CoreMap, PartTree, TreeEntry, TreeInput, tree_rows};
+use ikarita_core::{CoreMap, PartTree, TreeEntry, TreeInput, comparable, tree_rows};
 use ikarita_model::Map;
 
 mod leaving;
@@ -279,9 +279,11 @@ impl<'a> Now<'a> {
 
     /// The rows of the list "Parts" for the mode of the page.
     fn tree(&self, leaves: bool, now: &CoreMap, views: &Views) -> PartTree {
+        let before = self.before.as_ref();
+        let before = before.map(|before| comparable(now, before));
         tree_rows(&TreeInput {
             now,
-            before: self.before.as_ref(),
+            before: before.as_deref(),
             removed: views
                 .change
                 .as_ref()

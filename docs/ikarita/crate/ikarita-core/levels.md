@@ -34,7 +34,7 @@ Indirect: 26 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::change`](change.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/change.rs:16`](../../../../crates/core/src/change.rs#L16)
+- [module `ikarita-core::change`](change.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/change.rs:17`](../../../../crates/core/src/change.rs#L17)
 - [module `ikarita-core::flow`](flow.md) · approximate · 5 relations of parts inside · [`crates/core/src/flow/around.rs:10`](../../../../crates/core/src/flow/around.rs#L10)
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:11`](../../../../crates/core/src/impact.rs#L11)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)

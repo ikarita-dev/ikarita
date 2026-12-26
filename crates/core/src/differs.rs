@@ -5,9 +5,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::StableName;
+use ikarita_model::{StableName, Unread};
 
 use crate::build::CoreMap;
+use crate::change::only_unread;
 use crate::code_text::CommentReader;
 use crate::entries::Code;
 use crate::error::CoreError;
@@ -51,6 +52,8 @@ pub struct Addresses {
     ways: BTreeMap<Key, Way>,
     /// The words of each service.
     labels: BTreeMap<StableName, String>,
+    /// The files that hide parts at this point, and with them addresses.
+    unread: Vec<Unread>,
 }
 
 /// One use that an address has at only one of the two points.
@@ -91,6 +94,12 @@ pub struct Differs {
     /// The addresses that only the earlier map has. The map can have lost one
     /// that the app still answers, so nobody may say that it is gone.
     pub not_found: Vec<(StableName, String)>,
+    /// The files that only the earlier map could not read: what is new since
+    /// then is not known.
+    pub unread_before: Vec<Unread>,
+    /// The files that only the later map could not read: what it no longer
+    /// finds is not known.
+    pub unread_after: Vec<Unread>,
 }
 
 /// The address with no names of its parameters: the names of `{id}`, of
@@ -141,7 +150,10 @@ pub fn addresses(
             Some(((app, plain(label)), label))
         })
         .collect();
-    let mut found = Addresses::default();
+    let mut found = Addresses {
+        unread: made.unread.clone(),
+        ..Addresses::default()
+    };
     // Two routes can have one address: a page and an API, each with GET.
     let way = |ways: &mut BTreeMap<Key, Way>, number: u32, act: &mut dyn FnMut(&mut Way)| {
         let route = usize::try_from(number).ok().and_then(|at| all.get(at));
@@ -251,12 +263,28 @@ fn changed_functions(before: &Way, after: &Way) -> Vec<ChangedFunction> {
 /// What is different for the addresses between two points.
 #[must_use]
 pub fn differs(before: &Addresses, after: &Addresses) -> Differs {
+    let unread = |one: &Addresses, other: &Addresses| -> Vec<Unread> {
+        let files = only_unread(&one.unread, &other.unread);
+        files.into_iter().cloned().collect()
+    };
     let mut found = Differs {
         follows: !before.ways.is_empty() || !after.ways.is_empty(),
-        new: after.missing_in(before),
-        not_found: before.missing_in(after),
+        unread_before: unread(before, after),
+        unread_after: unread(after, before),
         ..Differs::default()
     };
+    // A map with a file that it could not read lacks addresses and tables
+    // that the app has: it proves nothing about them (D994).
+    let (knows_before, knows_after) = (
+        found.unread_before.is_empty(),
+        found.unread_after.is_empty(),
+    );
+    if knows_before {
+        found.new = after.missing_in(before);
+    }
+    if knows_after {
+        found.not_found = before.missing_in(after);
+    }
     for (key, now) in &after.ways {
         let Some(old) = before.ways.get(key) else {
             continue;
@@ -264,8 +292,16 @@ pub fn differs(before: &Addresses, after: &Addresses) -> Differs {
         let change = AddressChange {
             app: key.0.clone(),
             label: now.label.clone(),
-            new: after.only(now, old),
-            no_longer: before.only(old, now),
+            new: if knows_before {
+                after.only(now, old)
+            } else {
+                Vec::new()
+            },
+            no_longer: if knows_after {
+                before.only(old, now)
+            } else {
+                Vec::new()
+            },
             functions: changed_functions(old, now),
         };
         if !change.new.is_empty() || !change.no_longer.is_empty() {

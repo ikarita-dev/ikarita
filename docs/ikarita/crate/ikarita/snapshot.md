@@ -33,6 +33,7 @@ None.
 - [module `ikarita::reach_json`](reach_json.md) · approximate · `use` line · [`src/snapshot.rs:21`](../../../../src/snapshot.rs#L21)
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:22`](../../../../src/snapshot.rs#L22)
 - [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:23`](../../../../src/snapshot.rs#L23)
+- [module `ikarita::unread_json`](unread_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:24`](../../../../src/snapshot.rs#L24)
 
 Indirect: 36 more parts, through the parts above.
 

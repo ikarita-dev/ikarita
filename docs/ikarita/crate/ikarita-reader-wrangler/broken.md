@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-wrangler::broken"
-description: "Why one Wrangler file cannot be read (06a, \"Errors\"): it takes only its own data stores, jobs and folders from the map."
+description: "Says what is wrong in a Wrangler file and at which line, so one broken file takes only its own parts from the map."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-wrangler/src/broken.rs`](../../../../crates/reader-wrangler/src/broken.rs)
 
 ## What it does
+
+The description file:
+
+> Says what is wrong in a Wrangler file and at which line, so one broken file takes only its own parts from the map.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 9625c8f.
+
+The doc comment:
 
 > Why one Wrangler file cannot be read (06a, "Errors"): it takes only its
 > own data stores, jobs and folders from the map.

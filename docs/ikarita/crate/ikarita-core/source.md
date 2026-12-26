@@ -29,7 +29,7 @@ None.
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:31`](../../../../crates/core/src/build.rs#L31)
 - [module `ikarita-core::content`](content.md) · approximate · `use` line · [`crates/core/src/content.rs:12`](../../../../crates/core/src/content.rs#L12)
-- [module `ikarita-core::differs`](differs.md) · approximate · `use` line · [`crates/core/src/differs.rs:16`](../../../../crates/core/src/differs.rs#L16)
+- [module `ikarita-core::differs`](differs.md) · approximate · `use` line · [`crates/core/src/differs.rs:17`](../../../../crates/core/src/differs.rs#L17)
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:15`](../../../../crates/core/src/entries.rs#L15)
 - [module `ikarita-core::error`](error.md) · approximate · `use` line · [`crates/core/src/error.rs:9`](../../../../crates/core/src/error.rs#L9)
 

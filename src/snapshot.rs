@@ -10,10 +10,10 @@ use serde_json::Value;
 use levels::{Placed, SnapshotLevel};
 
 use ikarita_core::{
-    Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, folders, page_change,
-    page_home, part_folder, view_levels,
+    Change, CoreMap, Folder, Folders, Level, LevelPlaces, PartTree, comparable, folders,
+    page_change, page_home, part_folder, view_levels,
 };
-use ikarita_model::{Map, Part, Role, StableName};
+use ikarita_model::{Map, Part, Role, StableName, Unread};
 
 use crate::change_json::ChangeData;
 use crate::history::time::utc_time;
@@ -21,6 +21,7 @@ use crate::history::{Compared, DescriptionAge};
 use crate::reach_json::{ReachData, WayData, not_followed_data, reach_data, ways_data};
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
+use crate::unread_json::UnreadData;
 
 /// The version of the snapshot document (14a): 19 since the approximate
 /// addresses are in one closed row and a Rails app has its addresses to
@@ -83,6 +84,8 @@ pub struct Views {
     pub home_open: Option<StableName>,
     /// The folders of the map of now (20a).
     pub folders: Folders,
+    /// The files that the map of the compared point could not read.
+    pub unread_before: Vec<Unread>,
 }
 
 impl Views {
@@ -90,10 +93,14 @@ impl Views {
     /// when there is one and it could be made, and the changed files.
     #[must_use]
     pub fn of(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> Views {
-        let mut all = view_levels(now, before, files);
+        // A file that one of the maps could not read makes no change (D994).
+        let made = before.map(|before| comparable(now, before));
+        let compared = made.as_deref();
+        let mut all = view_levels(now, compared, files);
         all.sort_by(|a, b| a.open.cmp(&b.open));
         Views {
-            change: before.map(|before| page_change(now, before)),
+            unread_before: before.map_or(Vec::new(), |before| before.unread.clone()),
+            change: compared.map(|before| page_change(now, before)),
             levels: all,
             home_open: page_home(now),
             folders: folders(&now.map),
@@ -186,6 +193,10 @@ struct Snapshot<'a> {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     can_reach: Vec<&'a StableName>,
     compared: &'a Compared,
+    /// The files that hide parts (07c, D994); not there when each file was
+    /// read.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    unread: Option<UnreadData<'a>>,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
     ages: &'a [DescriptionAge],
@@ -264,6 +275,7 @@ pub fn snapshot_json(
     leaving: &[Value],
 ) -> String {
     let placed = Placed::of(now, views, header.repository, tree);
+    let unread = UnreadData::of(&now.unread, &views.unread_before);
     let (now, reach) = (&now.map, &now.reach);
     // A share and a page in a file leave the computer (D596).
     let people = match header.mode {
@@ -297,6 +309,7 @@ pub fn snapshot_json(
         not_followed: not_followed_data(reach),
         can_reach: reach.can.iter().collect(),
         compared: &header.compared,
+        unread,
         change: views
             .change
             .as_ref()

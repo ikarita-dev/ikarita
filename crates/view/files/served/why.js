@@ -272,7 +272,7 @@ function makeWhy(page) {
     const list = checkSection(only(commit), CARD_ADDRESSES);
     const apps = [...new Set(code.map(appOf))].filter((app) => follows(app) !== null);
     const lines = apps.filter((app) => !list || !follows(app)).map((app) => element('p', 'none-here',
-      `${apps.length > 1 ? `${app.label}: ` : ''}${follows(app) ? 'The map found no address that uses this change.' : NO_ADDRESSES}`));
+      `${apps.length > 1 ? `${app.label}: ` : ''}${follows(app) ? world.unread?.now.length > 0 ? `{{NAME}} cannot read ${world.unreadFiles(world.unread.now)}, so it does not know all addresses.` : 'The map found no address that uses this change.' : NO_ADDRESSES}`));
     return list ? append(list, lines) : (lines.length > 0 && section('to-check', 'Addresses to check', null, lines));
   }
 

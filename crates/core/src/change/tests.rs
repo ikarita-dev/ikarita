@@ -89,6 +89,7 @@ pub(super) fn line_changes(data: &Change, open: Option<&str>) -> Vec<String> {
 use PartChangeKind::{Changed, New, Removed};
 
 mod levels;
+mod unread;
 
 #[test]
 fn new_removed_changed_and_changed_inside() {
