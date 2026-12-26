@@ -39,7 +39,8 @@ Check these URLs.
 - For Axum, CakePHP and Laravel, the first sentence counts the URLs that run the changed code. For the
   other frameworks it counts each URL that uses a changed file, so the number can be high.
 - When ikarita does not know the URLs, the comment says so. It never says that a change is safe.
-- No LLM writes it. Each word comes from the code or from your descriptions.
+- ikarita uses no LLM for it: each word comes from the code or from the descriptions that you or your
+  agent wrote.
 
 **How to turn it on and off:**
 

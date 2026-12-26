@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:23:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:28:31+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -876,7 +876,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1023 | 2026-12-27 | **`/why.js` and `/why.css` have at most 21 500 bytes together** (36a; it amends D967, which had 21 000), as D1020 did for `/differs.*`. They have 20 996 bytes, and no sentence goes away for bytes. Decided by the lead. |
 | D1030 | 2026-12-26 | **The callbacks of a Rails action follow the order of Ruby, and each form of a skip counts** (33h): a skip with no options, a method of the class that skips, a list of actions with a name, `with_options`, and the last callback with a name. A list that the map cannot read makes the callback approximate, in each direction. Reason: the map said that a sign-in check runs when the controller skips it, and a person can believe that an open address is closed. Asked by the lead; the details are a proposal. |
 | D1031 | 2026-12-27 | **An action of Rails that always gives data shows no page, and a view for JSON takes no page away** (33h). Before, `render json: []` kept the page with the name of the action, and `format.json { render "x" }` hid the stream or the page of the other formats. In 8 public apps, 18 addresses change: 6 lose a page that they never show, and 12 get the one that they show. Asked by the lead; the owner has not confirmed it. |
-| D1040 | 2026-12-27 | **The comment in a pull request has only facts of the map, in a fixed order** (37a). The first sentence with two numbers, the changed parts, new and lost addresses, what an address does now, the addresses to check, one small line. No language model writes it. Decided by the lead; the owner has not confirmed it. |
+| D1040 | 2026-12-27 | **The comment in a pull request has only facts of the map, in a fixed order** (37a). The first sentence with two numbers, the changed parts, new and lost addresses, what an address does now, the addresses to check, one small line. ikarita uses no LLM for it: each word comes from the code or from the descriptions that a person or an agent wrote. Decided by the lead; the owner has not confirmed it. |
 | D1041 | 2026-12-27 | **The first sentence is a fact and no alarm** (37a): `4 parts changed. 50 of 158 URLs use them.`, and where the map compares functions `1 part changed. 6 of 106 URLs run the changed code.` Never `can break`: the map does not know it, and a reader who sees an alarm in each pull request stops to read. Decided by the lead; the owner has not confirmed it. |
 | D1042 | 2026-12-27 | **The addresses to check start with the ones that run a changed function, then the ones that use the most changed files** (37a). With 151 addresses, a list by name helps nobody. Decided by the lead; the owner has not confirmed it. |
 | D1043 | 2026-12-27 | **A file that only lists the addresses does not make each address changed** (37a). In lobsters this file alone gave 177 of 178. A part with no changed file, a test and a document do not count. Decided by the lead; the owner has not confirmed it. |

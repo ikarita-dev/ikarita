@@ -4,7 +4,7 @@ title: "ikarita spec 37a — a comment in the pull request"
 description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map with its own yes, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
 tags: [ikarita, spec, change, pull-request, ci]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:37:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:27:38+09:00" }
 ---
 
 An engineer who never installed ikarita opens a pull request that an agent
@@ -22,8 +22,8 @@ ikarita (D1053).
 
 # What the person reads
 
-**(D1040)** The comment has only facts of the map, in this order. No language
-model writes a word of it.
+**(D1040)** The comment has only facts of the map, in this order. ikarita uses no
+LLM for it: each word comes from the code or from the descriptions that a person or an agent wrote.
 
 1. **The first sentence**: `3 parts changed. 2 of 181 URLs use them.`
 2. **The changed parts**, with the first sentence of their description below the

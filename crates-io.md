@@ -149,8 +149,9 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 ## New since `0.1.0-alpha.45`
 
 **A comment in each pull request, for a person who does not have ikarita.** It says what
-changed and which URLs to check, for example `3 parts changed. 2 of 181 URLs use them.` No
-LLM writes it: each word comes from the code or from your descriptions.
+changed and which URLs to check, for example `3 parts changed. 2 of 181 URLs use them.`
+ikarita uses no LLM for it: each word comes from the code or from the descriptions that you
+or your agent wrote.
 
 The comment is **off**. On GitHub, one line turns it on:
 

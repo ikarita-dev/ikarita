@@ -4,7 +4,7 @@ title: "ikarita spec 37b — the command `ikarita comment`"
 description: "ikarita comment prints the text of a pull request comment and sends nothing; ikarita comment --on writes the CI job file that posts it on GitHub. The options and the help, the commit that it compares with, how each number is made, what the text can miss, the JSON, the job, what a hostile pull request can still do, and the tests."
 tags: [ikarita, spec, change, pull-request, commands]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:04:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:27:38+09:00" }
 ---
 
 [37a](/spec/37a-pull-request-comment.md) says what the person reads. This file has the command
@@ -22,9 +22,10 @@ Usage: ikarita comment [--since <revision>] [--short] [--json]
 Reads the working folder of this git repository, also the changes that
 are not committed, and compares it with the commit before the change.
 Prints Markdown on standard output. It sends nothing and writes no file:
-a CI job posts the text. Each word comes from the code or from the
-descriptions of the map; no LLM writes it. When the change touches no
-part of the app (only tests or documents), it prints nothing.
+a CI job posts the text. ikarita uses no LLM for it: each word comes
+from the code or from the descriptions that you or your agent wrote.
+When the change touches no part of the app (only tests or documents), it
+prints nothing.
 
 Options:
   --since <revision>  Compare with the commit where your work left this
