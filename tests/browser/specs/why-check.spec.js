@@ -80,7 +80,8 @@ test('the map follows the App: a change that no address uses says so', async ({ 
     expect(await lines(page)).toEqual([NONE]);
     await expect(section(page).locator('.route')).toHaveCount(0);
     // The picture has the way of the requests, and none goes to this file.
-    await expect(page.locator('.card .why-alone')).toHaveCount(1);
+    await expect(page.locator('.card .where .why-alone')).toHaveText('no line here');
+    await expect(page.locator('#map .box[data-part="module:library-desk::report"] > title')).toHaveText(/: no line here$/);
   });
 });
 
@@ -101,15 +102,28 @@ test('the map does not follow the App yet: the card says that it does not know, 
 
 // The map follows the requests of Rails, and it has no way of one address yet.
 test('a Rails app: the card has the addresses to check, and no part Different now', async ({ page }) => {
-  const [model, view, unused] = [['app/models/bike.rb'], ['app/views/bikes/show.html.erb'], ['app/models/unused.rb']];
-  await changes(page, { '.': RAILS }, [model, view, unused], async (choose) => {
+  const [model, view, service, unused] = [['app/models/bike.rb'], ['app/views/bikes/show.html.erb'], ['app/services/take_payment.rb'], ['app/models/unused.rb']];
+  const line = (from, to) => page.locator(`#map .line[data-from="${from}"][data-to="${to}"]`);
+  await changes(page, { '.': RAILS }, [model, view, service, unused], async (choose) => {
     const none = await hasNoDifferences(page);
     for (const files of [model, view]) {
       await choose(files);
       await expect(section(page).locator('.route').first()).toBeVisible();
       expect(await lines(page)).toEqual([]);
       await expect(section(page).locator('.count-chip')).toHaveText(/^\d+ of 27 routes$/);
+      // The way goes to the change, with few addresses and with many.
+      await expect(page.locator('.why-alone')).toHaveCount(0);
+      await expect(line('route-file:config/routes.rb', 'ruby-folder:app/controllers')).toBeVisible();
     }
+    await expect(line('ruby-folder:app/controllers', 'template-folder:app/views')).toBeVisible();
+    // One line to views/, and not one more to bikes/ in it.
+    await expect(line('ruby-folder:app/controllers', 'template-folder:app/views/bikes')).toBeHidden();
+    await choose(model);
+    await expect(line('ruby-folder:app/controllers', 'ruby-folder:app/models')).toBeVisible();
+    await expect(line('ruby-folder:app/controllers', 'template-folder:app/views')).toBeHidden();
+    await choose(service);
+    await expect(line('ruby-folder:app/controllers', 'ruby-folder:app/services')).toBeVisible();
+    await expect(page.locator('.why-alone')).toHaveCount(0);
     await choose(unused);
     expect(await lines(page)).toEqual([NONE]);
     await expect(page.locator('.card')).not.toContainText('does not know the addresses');

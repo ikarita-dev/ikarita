@@ -105,11 +105,12 @@ test('one commit: only its places have a mark, the way to them is bright, and th
   });
 });
 
-test('a changed box with no line to it says so', async ({ page }) => {
+test('a line that the picture hides shows on the way to the change', async ({ page }) => {
   await shelf(page, async ({ server, ids }) => {
     await page.goto(`${server.url}#view=change&commit=${key(ids.clock)}`);
-    await expect(card(page).locator('.where .why-alone')).toHaveText('no line here');
-    await expect(page.locator('#map .box[data-part="module:library-desk::clock"] > title')).toHaveText(/: no line here$/);
+    await expect(page.locator('#map .line.why-near[data-to="module:library-desk::clock"]')).toHaveCount(2);
+    await expect(page.locator('#map .line.why-near[data-to="module:library-desk::clock"]').first()).toBeVisible();
+    await expect(page.locator('.why-alone')).toHaveCount(0);
     await page.goto(`${server.url}#view=change&commit=${key(ids.loans)}`);
     await expect(card(page).locator('.where')).toContainText('loans/');
     await expect(page.locator('.why-alone')).toHaveCount(0);

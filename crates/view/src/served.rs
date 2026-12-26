@@ -28,7 +28,14 @@ const FILES: [(&str, &str, &str); 8] = [
         include_str!("../files/served/differs.js"),
     ),
     ("/why.css", CSS, include_str!("../files/served/why.css")),
-    ("/why.js", JS, include_str!("../files/served/why.js")),
+    (
+        "/why.js",
+        JS,
+        concat!(
+            include_str!("../files/served/why-lines.js"),
+            include_str!("../files/served/why.js")
+        ),
+    ),
 ];
 
 /// One file that only the local server sends.
