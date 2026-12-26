@@ -26,7 +26,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/now.rs:7`](../../../../../src/commands/now.rs#L7)
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/now.rs:7`](../../../../../src/commands/now.rs#L7)
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/commands/now/leaving.rs:5`](../../../../../src/commands/now/leaving.rs#L5)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/now.rs:8`](../../../../../src/commands/now.rs#L8)
 - [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/now.rs:13`](../../../../../src/commands/now.rs#L13)

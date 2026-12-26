@@ -29,7 +29,7 @@ None.
 - [module `ikarita-core::places`](../places.md) · approximate · `use` line · [`crates/core/src/request/head.rs:8`](../../../../../crates/core/src/request/head.rs#L8)
 - [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/request/head.rs:9`](../../../../../crates/core/src/request/head.rs#L9)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 

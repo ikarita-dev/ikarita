@@ -182,7 +182,9 @@ test('an App whose folders are its addresses: the card has the addresses, and th
     await expect(page.locator('.why-alone')).toHaveCount(0);
     await choose(unused);
     expect(await lines(page)).toEqual([NONE]);
-    await expect(page.locator('.card .why-alone')).toHaveCount(1);
+    // lib/ is open, and the file is behind its last row: the row says it.
+    await expect(page.locator('#map .more-row')).toHaveText('+1 more, changed inside');
+    await expect(page.locator('.card .where')).toContainText('lib/unused.ts');
   });
 });
 

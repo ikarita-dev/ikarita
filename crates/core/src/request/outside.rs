@@ -11,11 +11,11 @@ use crate::levels::{Band, LevelPicture, PictureBox};
 use crate::places::outside_size;
 
 /// The words on the boxes outside the App.
-type Notes = BTreeMap<StableName, String>;
+pub(super) type Notes = BTreeMap<StableName, String>;
 
 /// The space between the frame of the App and the boxes below it.
 const BELOW: i32 = 60;
-const GAP: i32 = 36;
+pub(super) const GAP: i32 = 36;
 const ROW_GAP: i32 = 36;
 /// The room of the sides of the frame, and of the path above it with the
 /// last margin.
@@ -93,6 +93,30 @@ fn mean(xs: &[i32]) -> Option<i32> {
     Some(xs.iter().sum::<i32>() / count)
 }
 
+/// The width and the height of a box outside the App.
+pub(super) fn size(picture: &LevelPicture, item: &PictureBox, notes: &Notes) -> (i32, i32) {
+    let (width, height) = outside_size(picture, item);
+    // A whole number: the sizes are far below the limit.
+    #[allow(clippy::cast_possible_truncation)]
+    let (width, height) = (
+        width.ceil() as i32,
+        height.ceil() as i32 + note(item, notes),
+    );
+    // The name of the file is not cut: `package in composer.json`.
+    let words = notes.get(&item.part).filter(|_| item.outside);
+    let words = words.map_or(0, |words| text_width(words, NOTE_LETTERS) + NOTE_SIDES);
+    (on_grid(width.max(words)), height)
+}
+
+/// The top of the first row below a frame, and of the row after another one.
+pub(super) fn top(frame: &Rect) -> i32 {
+    frame.bottom() + BELOW
+}
+
+pub(super) fn next_row(y: i32, height: i32) -> i32 {
+    on_grid(y + height) + ROW_GAP
+}
+
 /// Places the boxes that are in no frame. `middles` are the x of the boxes
 /// that each one has a line with; the nearest row goes first.
 pub(super) fn place<'a>(
@@ -102,16 +126,6 @@ pub(super) fn place<'a>(
     frame: &Rect,
     notes: &Notes,
 ) -> Vec<(&'a PictureBox, Rect)> {
-    // A whole number: the sizes are far below the limit.
-    #[allow(clippy::cast_possible_truncation)]
-    let sized = |item: &PictureBox| {
-        let (width, height) = outside_size(picture, item);
-        let height = height.ceil() as i32 + note(item, notes);
-        // The name of the file is not cut: `package in composer.json`.
-        let words = notes.get(&item.part).filter(|_| item.outside);
-        let words = words.map_or(0, |words| text_width(words, NOTE_LETTERS) + NOTE_SIDES);
-        (on_grid((width.ceil() as i32).max(words)), height)
-    };
     let mut list: Vec<(bool, i32, &PictureBox)> = boxes
         .iter()
         .map(|item| {
@@ -122,12 +136,12 @@ pub(super) fn place<'a>(
         .collect();
     list.sort_by(|a, b| (a.0, a.1, &a.2.part).cmp(&(b.0, b.1, &b.2.part)));
     let list = list.into_iter().map(|(small, middle, item)| {
-        let (width, height) = sized(item);
+        let (width, height) = size(picture, item, notes);
         (small, middle, width, height, item)
     });
     let rows = in_rows(list.collect(), frame.width, |item| (item.0, item.2));
     let mut placed = Vec::new();
-    let mut y = frame.bottom() + BELOW;
+    let mut y = top(frame);
     for mut row in rows {
         // A store beside the services is near the box that asks it too.
         row.sort_by_key(|item| item.1);
@@ -155,7 +169,7 @@ pub(super) fn place<'a>(
             x += width + GAP;
             height = height.max(tall);
         }
-        y = on_grid(y + height) + ROW_GAP;
+        y = next_row(y, height);
     }
     placed
 }

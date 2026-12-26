@@ -529,6 +529,11 @@
             "x": 552,
             "y": 336,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads apps/lessons/content",
+            "x": 351,
+            "y": 292
           }
         }
       ],
@@ -4811,6 +4816,11 @@
             "x": 552,
             "y": 336,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads apps/lessons/content",
+            "x": 351,
+            "y": 292
           }
         }
       ],

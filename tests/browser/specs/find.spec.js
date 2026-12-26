@@ -89,8 +89,8 @@ const QUESTIONS = {
     'What does the browser ask later?': [word('requests'), line('js-folder:components', 'js-folder:app')],
     'Where is the data?': [word('asks'), inPicture('js-folder:db', 'db/', '6 tables: repairs, bikes, invoices +3')],
     'Which database?': [word('reads and writes'), inPicture('database:postgresql', 'PostgreSQL', '6 tables')],
-    'Which code takes a payment, and with which service?': [word('takes payments'), inPicture('js-folder:lib', 'lib/', '3 files'), line('js-folder:lib', 'service:stripe')],
-    'Which code sends the e-mails, and where?': [word('sends e-mails'), inPicture('service:smtp', 'SMTP', 'host in the settings'), line('js-folder:lib', 'service:smtp')],
+    'Which code takes a payment, and with which service?': [inPicture('js-file:lib/payments.ts', 'payments.ts', 'takes payments'), inPicture('service:stripe', 'Stripe', 'payment service'), line('js-file:lib/payments.ts', 'service:stripe')],
+    'Which code sends the e-mails, and where?': [inPicture('js-file:lib/mail.ts', 'mail.ts', 'sends e-mails'), inPicture('service:smtp', 'SMTP', 'host in the settings'), line('js-file:lib/mail.ts', 'service:smtp')],
     'Where are the files that each person can open?': [inPicture('static-folder:public', 'public/', '1 file')],
     'Is the folder of the map a part of the app?': [async (page) => {
       await expect(page.locator('#map .box', { hasText: 'docs/' })).toHaveCount(0);

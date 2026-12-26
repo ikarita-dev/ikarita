@@ -186,6 +186,8 @@ fn is_below(map: &Map, part: &StableName, folder: &StableName) -> bool {
 /// not the code that calls it: their line shows only when no other box has
 /// one.
 fn name_services(request: &mut Request, lines: &[(&StableName, &StableName)], map: &Map) {
+    // The words of a row say it already.
+    let rows = super::work::rows(&request.items);
     let service = |name: &StableName| find(map, name).filter(|part| part.role == Role::Outside);
     let is_settings = |name: &StableName| {
         find(map, name).is_some_and(|part| part.kind.as_str() == CONFIG_FOLDER.value)
@@ -203,7 +205,7 @@ fn name_services(request: &mut Request, lines: &[(&StableName, &StableName)], ma
         if is_settings(from) && code.is_some() {
             look.quiet = true;
             look.word = None;
-        } else if !look.quiet && look.word.is_none() {
+        } else if !look.quiet && look.word.is_none() && !rows.contains(from) {
             look.word = service_word(&part.word).map(str::to_owned);
         }
     }

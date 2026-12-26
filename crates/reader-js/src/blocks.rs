@@ -130,7 +130,7 @@ fn member<'s>(node: Node<'_>, source: &'s str) -> Option<&'s str> {
 }
 
 /// Each node of a statement that is no type.
-fn walk<'t>(node: Node<'t>, act: &mut dyn FnMut(Node<'t>)) {
+pub(crate) fn walk<'t>(node: Node<'t>, act: &mut dyn FnMut(Node<'t>)) {
     let mut cursor = node.walk();
     loop {
         let own = cursor.node();

@@ -10,6 +10,7 @@ use super::outside::{self, LEFT, MARGIN, TOP};
 use super::router::{End, Router};
 use super::shapes::{GRID, Rect, text_width};
 use super::words::{self, Taken};
+use super::work::{self, Below};
 use super::{Item, Look, Request};
 use crate::levels::{Band, LevelPicture, PictureBox};
 
@@ -48,8 +49,17 @@ impl<'a> Drawing<'a> {
             Some(app) => Layout::new(app, items, request.more, LEFT, TOP),
             None => Layout::default(),
         };
-        let below = outside::height(&picture.boxes, layout.frame.width, &request.notes);
+        let lines = picture.lines.iter().map(|line| (&line.from, &line.to));
+        let lines: Vec<_> = lines.collect();
+        let below = Below::of(&layout, &lines, &picture.boxes);
+        let first = layout.frame;
         layout.quiet(items, &picture.quiet, |width, height| {
+            // Two parts are wider with the frame; one row is as before.
+            let frame = Rect {
+                width: if below.is_some() { width } else { first.width },
+                ..first
+            };
+            let below = work::height(below.as_ref(), &picture.boxes, &frame, &request.notes);
             (
                 f64::from(width + outside::SIDES),
                 f64::from(height + outside::ABOVE + below),
@@ -84,22 +94,26 @@ impl<'a> Drawing<'a> {
             .filter(|item| (all || !item.removed) && known(&item.part).is_none())
             .filter(|item| item.band != Band::Code)
             .collect();
-        drawing.outside = outside::place(
-            picture,
-            &boxes,
-            &middles,
-            &drawing.layout.frame,
-            &request.notes,
-        );
+        let (frame, notes) = (&drawing.layout.frame, &request.notes);
+        drawing.outside = match &below {
+            Some(below) => below.place(picture, &boxes, &middles, frame, notes),
+            None => outside::place(picture, &boxes, &middles, frame, notes),
+        };
         drawing
     }
 
     /// Each box that a line can start or end at.
     fn ends(&self) -> BTreeMap<&StableName, End> {
+        let rows = self.rows();
         let inside = self.layout.boxes.iter().map(|placed| {
+            let is_row = rows.contains(&&placed.item.part);
             (
                 &placed.item.part,
-                placed.rect,
+                if is_row {
+                    work::on_lines(&placed.rect)
+                } else {
+                    placed.rect
+                },
                 placed.item.look == Look::Frame,
             )
         });
@@ -172,6 +186,15 @@ impl<'a> Drawing<'a> {
         for frame in &frames {
             router.frame(frame);
         }
+        if let Some(aside) = self.aside() {
+            // A line beside a border looks like the border.
+            router.avoid(&Rect {
+                x: aside.x - GRID,
+                y: aside.y - GRID,
+                width: aside.width + 2 * GRID,
+                height: aside.height + 2 * GRID,
+            });
+        }
         let mut found = Routed {
             routes: Vec::new(),
             words: BTreeMap::new(),
@@ -215,6 +238,7 @@ impl<'a> Drawing<'a> {
                     .zip(ends.get(&line.to))
                     .and_then(|(from, to)| router.route(from, to))
                     .unwrap_or_default();
+                let route = self.to_borders(route, &line.from, &line.to);
                 lines.push(route.clone());
                 found.routes.push((at, route));
             }
@@ -229,10 +253,10 @@ impl<'a> Drawing<'a> {
                         rects: &taken,
                         routes: &lines,
                         frames: &frames,
+                        width,
                     },
                 );
-                // A word outside the picture would be cut.
-                if let Some(rect) = place.filter(|rect| rect.right() <= width) {
+                if let Some(rect) = place {
                     router.block(&rect);
                     taken.push(rect);
                     found.words.insert(at, rect);

@@ -12,7 +12,8 @@ mod quiet;
 mod sizes;
 
 pub(super) use sizes::has_two_columns;
-use sizes::{beside, is_way, len, need, rows, split};
+pub(super) use sizes::len;
+use sizes::{beside, is_way, lane, lanes, need, rows, split};
 
 /// A large box: the kind word, the name, the facts and the button.
 pub(super) const LARGE_HEIGHT: i32 = 96;
@@ -20,6 +21,8 @@ const LARGE_WIDTH: i32 = 228;
 /// A small box, on a step of three lines of the grid: its middle is on one.
 const SMALL_HEIGHT: i32 = 30;
 const SMALL_STEP: i32 = 36;
+/// The space more between two rows with a line between them.
+const LINE_GAP: i32 = 24;
 /// A file with no box of its own.
 const ROW_STEP: i32 = 24;
 /// The head of a frame, and the space inside its other sides.
@@ -138,7 +141,7 @@ impl<'a> Layout<'a> {
         layout.frame = Rect {
             x,
             y,
-            width: left - gap + APP_RIGHT - x,
+            width: left - gap + APP_RIGHT + lanes(items) - x,
             height: bottom + APP_BOTTOM - y,
         };
         layout
@@ -195,7 +198,8 @@ impl<'a> Layout<'a> {
         });
         let split = split(&item.items);
         let right = split.right_width();
-        let (left, inner) = (x + PAD, width - 2 * PAD - right);
+        let lane = lane(item);
+        let (left, inner) = (x + PAD + lane, width - 2 * PAD - right - lane);
         let mut next = y + HEAD;
         for big in &split.right {
             let x = left + inner + INNER_GAP;
@@ -216,6 +220,7 @@ impl<'a> Layout<'a> {
             let room = inner - lane_left - lane_right;
             next = self.small(&split.small, split.columns(), left + lane_left, start, room);
             debug_assert_eq!(next, start + split.small_rows() * SMALL_STEP);
+            next += self.space_rows(item);
             next += GAP - GRID;
         }
         for big in &split.below {
@@ -245,6 +250,23 @@ impl<'a> Layout<'a> {
             height: bottom - y,
         };
         bottom
+    }
+
+    /// The space between two rows with a line between them, for its arrow
+    /// and its word; gives how much lower the last row is.
+    fn space_rows(&mut self, frame: &Item) -> i32 {
+        let Some(opened) = &frame.opened else {
+            return 0;
+        };
+        let first = self.boxes.len() - frame.items.len();
+        let mut lower = 0;
+        for (at, placed) in self.boxes[first..].iter_mut().enumerate() {
+            if at > 0 && opened.joins(&frame.items[at - 1], &frame.items[at]) {
+                lower += LINE_GAP;
+            }
+            placed.rect.y += lower;
+        }
+        lower
     }
 
     fn more(&mut self, holder: &'a StableName, more: More, x: i32, y: i32, width: i32) -> i32 {

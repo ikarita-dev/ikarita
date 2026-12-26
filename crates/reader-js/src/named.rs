@@ -52,6 +52,22 @@ pub(crate) fn named(top: &[Node<'_>], source: &str) -> (Vec<Named>, Option<u32>)
     (names, default)
 }
 
+/// The name of a function that a statement at the top declares.
+pub(crate) fn function<'s>(node: Node<'_>, source: &'s str) -> Option<&'s str> {
+    let own = node.child_by_field_name("declaration").unwrap_or(node);
+    let name = match own.kind() {
+        "function_declaration" => own.child_by_field_name("name")?,
+        "lexical_declaration" => {
+            let own = own.named_child(0)?;
+            let value = own.child_by_field_name("value")?;
+            let is_function = matches!(value.kind(), "arrow_function" | "function_expression");
+            own.child_by_field_name("name").filter(|_| is_function)?
+        }
+        _ => return None,
+    };
+    Some(text(name, source))
+}
+
 /// The names of a declaration after `export`.
 pub(crate) fn declared(declaration: Node<'_>, source: &str, push: &mut dyn FnMut(&str)) {
     match declaration.kind() {

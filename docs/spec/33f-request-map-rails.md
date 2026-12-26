@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:02:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:24:00+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -46,6 +46,9 @@ text of the e-mails has no box and no line to a mail service shows, the line
 `sends e-mails` goes to the folder of the views: data that leaves the app always
 shows.
 
+**A word that the edge of the picture would cut goes to the next free place**
+(D976).
+
 **A word is near no other line** (33b). When it can, the word of a line keeps
 two steps of the grid from each other line, then one step, then none.
 
@@ -72,6 +75,12 @@ picture of each framework:
 | a caller that `+N more` hides | a line from the frame of the caller |
 | only settings | a line from the settings |
 | only a package | a box with no line: `package in Gemfile`; it is after the others |
+
+When a library of the repository calls this service, and no box of the App
+does, the library has the line (D975): `packages/mail` → SMTP `sends
+e-mails`. Of several libraries, only the one with the most relations has its
+line at rest; the others show theirs when a person selects them. A service that
+the App does not name gets no new box.
 
 For Rust and Go, a service with only a package has a line from the folder of the
 code, as in 33c. A folder of content is no store outside: it has its box in the

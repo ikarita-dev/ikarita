@@ -99,6 +99,7 @@ fn made() -> CoreMap {
         from_files: Vec::new(),
         tables: Default::default(),
         tables_made: Vec::new(),
+        work: Default::default(),
     }
 }
 

@@ -120,6 +120,7 @@ fn core(modules: &[&str]) -> CoreMap {
         flows,
         tables: Default::default(),
         tables_made: Vec::new(),
+        work: Default::default(),
     }
 }
 
