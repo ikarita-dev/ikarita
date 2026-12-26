@@ -49,9 +49,10 @@ and the newest entries of the [log](/log.md).
   Keep these branches.
 - **CI:** the speed tests have their own test binary and run alone
   (D495); they compare work on one machine and have no limit in seconds but
-  a guard against a hang (D800, D801). The browser setup has a
-  flaky start of `wrangler dev` (see the log of 2026-12-21); its repair
-  is on `fix/browser-service-ports`.
+  a guard against a hang (D800, D801). The flaky start of
+  `wrangler dev` in the browser setup (see the log of 2026-12-21) is repaired on
+  `fix/service-ports-of-the-tests` (I28), in a shorter form than on
+  `fix/browser-service-ports`.
 
 ## 2. The last releases
 
