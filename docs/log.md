@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The local server of `open` gives the map only at an address with a secret (D1022, [23c](/spec/23c-open-for-an-agent.md)), on `fix/agent-opens-the-list`; nothing is published. Before, also in the published versions, another account of the same computer could read the map and the files while `open` ran in a terminal.
 - The map that an agent opens has the list of the commits, with the reason and what is different now (I33, [23c](/spec/23c-open-for-an-agent.md), D1021), on `fix/agent-opens-the-list`; nothing is published. `ikarita open` with no terminal starts the local server and returns; the server stops by itself 30 minutes after the last page closed. The tests cannot open the browser of a person any more.
 - `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`; nothing is published. It has only repairs: the right checks of a Rails app (D1030), an action that gives data shows no page (D1031), and `cargo xtask ci` on a Mac also runs clippy for Linux.
 - A repair of the published versions: an address of a Rails app that always answers with JSON or a file had a page that it never shows, and a view for JSON hid the page or the stream of its action ([33h](/spec/33h-request-map-rails-addresses.md), D1031).

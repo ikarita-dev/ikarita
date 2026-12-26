@@ -48,7 +48,7 @@ function makeEditor({ element, describe }, data, refresh) {
     } catch (error) {
       throw new Error('The map server stopped. Run {{NAME}} open again to save.');
     }
-    if (answer.status === 403) throw new Error('The map server started again. Reload the page to save.');
+    if (answer.status === 403) throw new Error('This page is from an older map. Run {{NAME}} open again to save.');
     const found = await answer.json().catch(() => ({}));
     if (answer.ok) return found;
     const { message, lines } = found.error || {};

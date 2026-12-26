@@ -15,6 +15,7 @@ use super::browser::open_address;
 use super::running::Running;
 use super::served::{Page, address, with_site};
 use crate::commands::Run;
+use crate::serve::door::Door;
 use crate::serve::signs::QUIET;
 use crate::serve::{accept, close, is_serving_now, new_key};
 use crate::setup::in_ci;
@@ -75,22 +76,24 @@ pub fn serve_and_leave(
     running: &Running,
     print: impl FnOnce(&mut Run, &Server),
 ) {
-    let (Ok((listener, port)), Ok(key)) = (running.replace(), new_key()) else {
+    let (Ok((listener, port)), Ok(key), Ok(door)) = (running.replace(), new_key(), Door::new())
+    else {
         return;
     };
     let (env, version) = (run.env, run.version);
     let time = |name: &str, usual: Duration| test_time(env, name).unwrap_or(usual);
     let closed = AtomicBool::new(false);
-    let own = (port, key.clone());
+    let ticket = address(port, &door.ticket_path());
+    let own = (port, key.clone(), door);
     with_site((env, version), page, own, true, |site, later| {
         std::thread::scope(|scope| {
             scope.spawn(|| accept(&listener, site, &closed));
             let server = Server {
-                address: address(port),
+                address: address(port, &site.door.path()),
                 pid: std::process::id(),
             };
             let is_open = waiting.is_there()
-                && open_address(&server.address, env)
+                && open_address(&ticket, env)
                 && site
                     .signs
                     .wait_for_page(time("TEST_BROWSER_MS", FIRST_PAGE));

@@ -13,10 +13,10 @@ use serde_json::Value;
 
 use super::harness::TestRepo;
 use super::open::{browser_log, fake_browser, pages_folder};
-use super::served::{start, stop};
+use super::served::{place_of, start, stop};
 
 /// The stand-in asks for the page, as a browser does.
-const ASKS: &str = "curl -s -o /dev/null \"$1\"";
+const ASKS: &str = "curl -s -L -o /dev/null \"$1\"";
 
 /// A server that continues. A test that fails leaves no process.
 struct Left {
@@ -79,11 +79,8 @@ impl Left {
 
     /// The answer to a request with these headers.
     fn ask(&self, path: &str, headers: &str) -> String {
-        let place = self
-            .address
-            .trim_start_matches("http://")
-            .trim_end_matches('/');
-        let mut stream = TcpStream::connect(place).expect("the server listens");
+        let place = place(&self.address);
+        let mut stream = TcpStream::connect(&place).expect("the server listens");
         write!(
             stream,
             "GET {path} HTTP/1.1\r\nHost: {place}\r\n{headers}\r\n"
@@ -96,10 +93,15 @@ impl Left {
 
     /// The header with the key of the page.
     fn key(&self) -> String {
-        let page = self.ask("/", "");
+        let page = self.ask(&place_of(&self.address).1, "");
         let key = page.split("name=\"ikarita-key\" content=\"").nth(1);
         format!("X-Ikarita-Key: {}\r\n", &key.expect("the key")[..64])
     }
+}
+
+/// The host and the port of an address.
+fn place(address: &str) -> String {
+    format!("127.0.0.1:{}", place_of(address).0)
 }
 
 const SOON: Duration = Duration::from_secs(10);
@@ -151,7 +153,8 @@ fn the_words_say_where_it_is_and_how_to_stop_it() {
         page: String::new(),
     };
     assert_eq!(lines.len(), 3);
-    assert_eq!(browser_log(&repo), Some(format!("{}\n", left.address)));
+    let log = browser_log(&repo).expect("the browser started");
+    assert_eq!(place(&log), place(&left.address));
     assert!(left.signal("-TERM"));
     assert!(left.ends(SOON), "the server stays");
 }
@@ -171,11 +174,14 @@ fn a_new_open_replaces_the_server_of_its_repository_only() {
     let (new, _) = Left::open(&one, "20000");
     assert!(old.ends(SOON), "the old server stays");
     // The new map is on the same port: a page of before learns it.
-    assert_eq!(new.address, old.address);
+    assert_eq!(place(&new.address), place(&old.address));
+    assert!(
+        new.ask(&place_of(&old.address).1, "")
+            .starts_with("HTTP/1.1 403")
+    );
     assert!(new.ask("/here", &key).starts_with("HTTP/1.1 403"));
     assert!(other.runs() && new.runs());
-    let port = first.trim_end().trim_end_matches('/').rsplit(':').next();
-    TcpStream::connect(format!("127.0.0.1:{}", port.expect("a port"))).expect("it stays");
+    TcpStream::connect(place(&first)).expect("it stays");
     assert_eq!(stop(person), Some(0));
     for left in [new, other] {
         assert!(left.signal("-TERM"));
@@ -199,8 +205,8 @@ fn with_no_request_of_a_browser_nothing_continues() {
     // The browser got the address, then the file.
     let log = browser_log(&repo).expect("the browser started");
     let address = log.lines().next().expect("an address");
-    let place = address.trim_start_matches("http://").trim_end_matches('/');
-    assert!(TcpListener::bind(place).is_ok(), "{place} has a server");
+    let place = place(address);
+    assert!(TcpListener::bind(&place).is_ok(), "{place} has a server");
     let names = std::fs::read_dir(pages_folder(&repo)).expect("the pages");
     assert_eq!(names.count(), 1);
 }
@@ -225,11 +231,8 @@ fn a_command_that_is_stopped_leaves_nothing() {
     };
     child.kill().expect("it stops");
     child.wait().expect("it stops");
-    let place = address
-        .trim()
-        .trim_start_matches("http://")
-        .trim_end_matches('/');
-    while TcpListener::bind(place).is_err() {
+    let place = place(&address);
+    while TcpListener::bind(&place).is_err() {
         assert!(started.elapsed() < Duration::from_secs(20), "it stays");
         std::thread::sleep(Duration::from_millis(50));
     }

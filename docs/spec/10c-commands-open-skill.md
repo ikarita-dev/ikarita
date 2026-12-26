@@ -177,7 +177,7 @@ These are the lines for a page in a file. With the server that continues
 (D1021):
 
 ```text
-Opened the map of example-shop in the browser: http://127.0.0.1:4317/
+Opened the map of example-shop in the browser: http://127.0.0.1:4317/map/5b1f…
 Compared with 3f2a9c1, your last look on 2026-12-10.
 Its server continues after this command. It stops by itself 30 minutes after the last page closed. To stop it now: kill 4242
 ```

@@ -147,7 +147,7 @@ function makeReader({ element, paths }) {
     let found;
     try {
       const answer = await fetch('/read', { method: 'POST', credentials: 'omit', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-{{NAME}}-Key': key }, body: JSON.stringify({ file }) });
-      if (answer.status === 403) found = { message: 'The map server started again. Reload the page to read a file.' };
+      if (answer.status === 403) found = { message: 'This page is from an older map. Run {{NAME}} open again to read a file.' };
       else {
         found = await answer.json();
         if (!answer.ok) found = { message: found.error.message };

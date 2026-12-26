@@ -30,10 +30,10 @@ None.
 - [module `ikarita::commands::open::browser`](browser.md) · approximate · `use` line · [`src/commands/open/background.rs:14`](../../../../../../src/commands/open/background.rs#L14)
 - [module `ikarita::commands::open::running`](running.md) · approximate · `use` line · [`src/commands/open/background.rs:15`](../../../../../../src/commands/open/background.rs#L15)
 - [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/background.rs:16`](../../../../../../src/commands/open/background.rs#L16)
-- [module `ikarita::parse_child`](../../parse_child.md) · approximate · path in the code · [`src/commands/open/background.rs:47`](../../../../../../src/commands/open/background.rs#L47)
-- [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/open/background.rs:19`](../../../../../../src/commands/open/background.rs#L19)
-- [module `ikarita::setup`](../../setup.md) · approximate · `use` line · [`src/commands/open/background.rs:20`](../../../../../../src/commands/open/background.rs#L20)
-- [module `ikarita::write`](../../write.md) · approximate · path in the code · [`src/commands/open/background.rs:101`](../../../../../../src/commands/open/background.rs#L101)
+- [module `ikarita::parse_child`](../../parse_child.md) · approximate · path in the code · [`src/commands/open/background.rs:48`](../../../../../../src/commands/open/background.rs#L48)
+- [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands/open/background.rs:20`](../../../../../../src/commands/open/background.rs#L20)
+- [module `ikarita::setup`](../../setup.md) · approximate · `use` line · [`src/commands/open/background.rs:21`](../../../../../../src/commands/open/background.rs#L21)
+- [module `ikarita::write`](../../write.md) · approximate · path in the code · [`src/commands/open/background.rs:104`](../../../../../../src/commands/open/background.rs#L104)
 
 Indirect: 16 more parts, through the parts above.
 

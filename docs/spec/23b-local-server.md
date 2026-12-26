@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open, its safety, the size and the 
 description: "How ikarita open serves the page from 127.0.0.1 in a terminal, so that a person can edit and commit a description: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:40:00+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
@@ -75,7 +75,9 @@ removed with its route (D350, D397).
 
 | Route | Answer |
 | --- | --- |
-| `GET /` | the page (`text/html; charset=utf-8`, `Cache-Control: no-store`) |
+| `GET /map/<secret>` | the page (`text/html; charset=utf-8`, `Cache-Control: no-store`); the secret is in the printed address (D1022) |
+| `GET /map/<ticket>` | the first time 303 to the address of the page, then 403 (`23c`, D1022) |
+| `GET /`, `GET /map/<other text>` | 403, with a short page that has no data |
 | `GET /edit.js` | the script of the edit part (`text/javascript; charset=utf-8`), public |
 | `GET /edit.css` | the style of the edit part (`text/css; charset=utf-8`), public |
 | `GET /read.js`, `GET /read.css` | the script and the style of the text of a file (34a), public |
@@ -104,7 +106,7 @@ removed with its route (D350, D397).
    This stops a site that points its own name at `127.0.0.1` (DNS
    rebinding).
 2. **Key**: the server makes a random key of 32 bytes (OS random) at its
-   start and writes it in the page. Each request but `GET /` and the
+   start and writes it in the page. Each request but the one for the page and the
    files of the edit part and of the text of a file (they hold no data) must send it
    in the header `X-Ikarita-Key`, else 403. A page of another origin
    cannot read our page, and a custom header from another origin needs a
@@ -125,7 +127,11 @@ removed with its route (D350, D397).
    its folder and renamed over the old file. The server checks the text
    with the same rules as `ikarita describe` (a bad text gives 400 with
    the message). git gets its arguments as a list, never through a shell.
-7. The answers have `X-Content-Type-Options: nosniff`, `Referrer-Policy:
+7. **The secret of the address** (D1022): the page has the key, so only an
+   address with 32 random bytes gives it. The server compares each secret in a
+   time that does not depend on the text. The rules are in
+   [23c](/spec/23c-open-for-an-agent.md), "Who can open the map".
+8. The answers have `X-Content-Type-Options: nosniff`, `Referrer-Policy:
    no-referrer` and a `Content-Security-Policy`. The policy of the page
    allows its inline style and script by hash, `'self'` for the style
    and the script of the edit part and of the text of a file, `img-src data:` for its empty
@@ -155,7 +161,8 @@ work. Only the calls to the server fail: Save says `The map server
 stopped. Run ikarita open again to save.` and the field keeps the text,
 and Share says `The map server stopped. Run ikarita open again to
 share.` The list of the changes and the card of an address say it in the
-same way ([23c](/spec/23c-open-for-an-agent.md), "When the server stopped"). When another server answers on the port, the page says to reload.
+same way ([23c](/spec/23c-open-for-an-agent.md), "When the server stopped"). When another server answers on the
+port, the page says `This page is from an older map. Run ikarita open again to …`.
 After a Save, the server puts the new text in the page that it serves, so
 a reload shows it (29c).
 

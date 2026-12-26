@@ -37,14 +37,14 @@ None.
 - [module `ikarita::serve::http`](http.md) · approximate · `use` line, path in the code · [`src/serve/read.rs:25`](../../../../../src/serve/read.rs#L25)
 - [module `ikarita::serve::routes`](routes.md) · approximate · `use` line · [`src/serve/read.rs:26`](../../../../../src/serve/read.rs#L26)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:20`](../../../../../src/commands/open/served.rs#L20)
-- [module `ikarita::serve::routes`](routes.md) · approximate · `use` line · [`src/serve/routes.rs:10`](../../../../../src/serve/routes.rs#L10)
+- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:21`](../../../../../src/commands/open/served.rs#L21)
+- [module `ikarita::serve::routes`](routes.md) · approximate · `use` line · [`src/serve/routes.rs:11`](../../../../../src/serve/routes.rs#L11)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

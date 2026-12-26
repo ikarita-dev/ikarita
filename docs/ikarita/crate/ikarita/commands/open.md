@@ -34,17 +34,17 @@ None.
 - [module `ikarita::history`](../history.md) · approximate · 5 relations of parts inside · [`src/commands/open.rs:21`](../../../../../src/commands/open.rs#L21)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line, and 3 relations of parts inside · [`src/commands/open.rs:22`](../../../../../src/commands/open.rs#L22)
 - [module `ikarita::output`](../output.md) · approximate · 1 relation of a part inside · [`src/commands/open/result.rs:12`](../../../../../src/commands/open/result.rs#L12)
-- [module `ikarita::parse_child`](../parse_child.md) · approximate · 1 relation of a part inside · [`src/commands/open/background.rs:47`](../../../../../src/commands/open/background.rs#L47)
+- [module `ikarita::parse_child`](../parse_child.md) · approximate · 1 relation of a part inside · [`src/commands/open/background.rs:48`](../../../../../src/commands/open/background.rs#L48)
 - [module `ikarita::position`](../position.md) · approximate · `use` line, path in the code · [`src/commands/open.rs:23`](../../../../../src/commands/open.rs#L23)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:24`](../../../../../src/commands/open.rs#L24)
-- [module `ikarita::serve`](../serve.md) · approximate · 10 relations of parts inside · [`src/commands/open/background.rs:19`](../../../../../src/commands/open/background.rs#L19)
+- [module `ikarita::serve`](../serve.md) · approximate · 12 relations of parts inside · [`src/commands/open/background.rs:20`](../../../../../src/commands/open/background.rs#L20)
 - [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:25`](../../../../../src/commands/open.rs#L25)
 - [module `ikarita::sharing`](../sharing.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:26`](../../../../../src/commands/open.rs#L26)
 - [module `ikarita::shown`](../shown.md) · approximate · 2 relations of parts inside · [`src/commands/open/result.rs:14`](../../../../../src/commands/open/result.rs#L14)
 - [module `ikarita::skill`](../skill.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open.rs:184`](../../../../../src/commands/open.rs#L184)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:27`](../../../../../src/commands/open.rs#L27)
 - [module `ikarita::unread_json`](../unread_json.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:15`](../../../../../src/commands/open/differs.rs#L15)
-- [module `ikarita::write`](../write.md) · approximate · 2 relations of parts inside · [`src/commands/open/background.rs:101`](../../../../../src/commands/open/background.rs#L101)
+- [module `ikarita::write`](../write.md) · approximate · 2 relations of parts inside · [`src/commands/open/background.rs:104`](../../../../../src/commands/open/background.rs#L104)
 
 Indirect: 5 more parts, through the parts above.
 

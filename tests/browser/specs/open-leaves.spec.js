@@ -9,7 +9,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { test, expect } = require('../support/test');
 const { NAME, BINARY, ScratchRepo } = require('../support/repo');
-const { openForAgent, watch } = require('../support/serve');
+const { openForAgent, serve, stop, watch } = require('../support/serve');
 
 test.use({ offline: false, viewport: { width: 1440, height: 900 } });
 
@@ -70,19 +70,52 @@ test('a list that does not come says why', async ({ page }) => {
   }));
 });
 
-test('after a new open, the page of before says to reload', async ({ page }) => {
+test('after a new open, the page of before says so, and its reload shows no data', async ({ page }) => {
   await library(page, (repo) => opened(repo, async (before) => {
     await page.goto(`${before.result.address}#view=change`);
     await expect(rows(page)).toHaveCount(1);
     await opened(repo, async (after) => {
-      expect(after.result.address).toBe(before.result.address);
+      expect(new URL(after.result.address).port).toBe(new URL(before.result.address).port);
       await rows(page).click();
-      await expect(card(page)).toContainText('The map server started again. Reload the page to see what is different.');
+      await expect(card(page)).toContainText(`This page is from an older map. Run ${NAME} open again to see what is different.`);
       await page.reload();
-      await expect(card(page)).not.toContainText('Reload the page');
-      await expect(card(page).locator('.why')).toContainText(REASON);
+      await expect(page.locator('h1')).toHaveText('This address does not open a map');
+      await expect(page.locator('p')).toContainText(`Use the page that opened last, or run ${NAME} open again.`);
+      expect(await page.content()).not.toContain('desk');
+      // The address of now works again and again, also as a copy.
+      for (let time = 0; time < 2; time += 1) {
+        await page.goto('about:blank');
+        await page.goto(`${after.result.address}#view=change`);
+        await page.reload();
+        await expect(rows(page)).toHaveCount(1);
+      }
     });
   }));
+});
+
+test('the address that the browser gets works one time and leads to the one of the page', async ({ page }) => {
+  await library(page, async (repo) => {
+    // The stand-in of this test does not ask: the page of the test does.
+    const bin = path.join(repo.folder, 'stand-in');
+    fs.mkdirSync(bin, { recursive: true });
+    const log = path.join(repo.folder, 'asked.txt');
+    for (const program of ['open', 'xdg-open']) {
+      fs.writeFileSync(path.join(bin, program), `#!/bin/sh\n# A stand-in for the browser.\necho "$1" > '${log}'\n`, { mode: 0o755 });
+    }
+    const server = await serve(repo, ['open', '--since', 'HEAD~1', 'view=change'], { CI: '', PATH: `${bin}:${repo.env.PATH}` });
+    try {
+      const ticket = fs.readFileSync(log, 'utf8').trim();
+      expect(ticket).not.toBe(server.url);
+      await page.goto(ticket);
+      await expect(rows(page)).toHaveCount(1);
+      expect(page.url().split('#')[0]).toBe(server.url);
+      await page.reload();
+      await expect(rows(page)).toHaveCount(1);
+      expect((await fetch(ticket, { redirect: 'manual' })).status).toBe(403);
+    } finally {
+      await stop(server);
+    }
+  });
 });
 
 test('the page in a file says that it has no list', async ({ page }) => {

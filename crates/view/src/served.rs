@@ -15,7 +15,7 @@ pub(crate) const ONLY_SERVED: &str = "js/server.js";
 /// `FILES`: the edit, the text of a file, what is different for an address,
 /// the reasons of the changes, the ages of the descriptions,
 /// the button `Share`, the questions of the page.
-pub const LIMITS: [usize; 7] = [24_000, 16_000, 21_500, 21_000, 3_000, 16_000, 2_000];
+pub const LIMITS: [usize; 7] = [24_000, 16_000, 21_500, 21_500, 3_000, 16_000, 2_000];
 
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";

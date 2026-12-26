@@ -41,6 +41,16 @@ pub fn start(repo: &TestRepo, args: &[&str], env: &[(&str, &str)]) -> (Server, S
     (child, first, second)
 }
 
+/// The port and the path of the page in a text that ends with its address.
+pub fn place_of(text: &str) -> (String, String) {
+    let (_, rest) = text
+        .trim_end()
+        .rsplit_once("127.0.0.1:")
+        .expect("an address");
+    let (port, path) = rest.split_once('/').expect("a path");
+    (port.to_owned(), format!("/{path}"))
+}
+
 /// One request to the server; gives the whole answer.
 fn ask(port: &str, request: &str) -> String {
     let mut stream = TcpStream::connect(format!("127.0.0.1:{port}")).expect("connect");
@@ -79,16 +89,10 @@ fn open_in_a_terminal_serves_the_page_and_saves_a_description() {
         second,
         "The page can save the descriptions that you edit. Stop with Ctrl+C.\n"
     );
-    let port = first
-        .trim_end()
-        .rsplit(':')
-        .next()
-        .expect("a port")
-        .trim_end_matches('/')
-        .to_owned();
+    let (port, own) = place_of(&first);
     let page = ask(
         &port,
-        &format!("GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"),
+        &format!("GET {own} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"),
     );
     assert!(
         page.starts_with("HTTP/1.1 200 OK\r\n"),
@@ -145,15 +149,14 @@ fn the_reasons_need_the_key_and_are_in_no_page() {
     assert_eq!(ran.code, Some(0), "{ran:?}");
     let file = repo.read("out.html");
     let (child, first, _) = start(&repo, &["open", "--since", "HEAD~1", start_at], &[]);
-    let port = first.trim_end().rsplit(':').next().expect("a port");
-    let port = port.trim_end_matches('/');
+    let (port, own) = place_of(&first);
     let get = |path: &str, more: &str| {
         ask(
-            port,
+            &port,
             &format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n{more}\r\n"),
         )
     };
-    let page = get("/", "");
+    let page = get(&own, "");
     for text in [&file, &page] {
         assert!(!text.contains("Keep the cart") && !text.contains("empty after a reload"));
     }
@@ -282,9 +285,9 @@ fn a_change_after_the_start_is_not_mixed_with_the_map_of_the_start() {
 /// A request for a path of the served page, with its key or with
 /// none.
 pub fn page_of(first: &str) -> impl Fn(&str, bool) -> String {
-    let port = first.trim_end().rsplit(':').next().expect("a port");
-    let port = port.trim_end_matches('/').to_owned();
+    let (port, own) = place_of(first);
     let get = move |path: &str, more: &str| {
+        let path = if path == "/" { &own } else { path };
         ask(
             &port,
             &format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n{more}\r\n"),
@@ -330,11 +333,10 @@ fn the_served_page_of_an_older_map_names_its_version_and_the_note_is_printed() {
     BufReader::new(child.0.stdout.take().expect("stdout"))
         .read_line(&mut first)
         .expect("a line");
-    let port = first.trim_end().rsplit(':').next().expect("a port");
-    let port = port.trim_end_matches('/');
+    let (port, own) = place_of(&first);
     let page = ask(
-        port,
-        &format!("GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"),
+        &port,
+        &format!("GET {own} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"),
     );
     assert!(page.contains("<meta name=\"ikarita-map-older\" content=\"0.0.1\">"));
     let mut stderr = child.0.stderr.take().expect("stderr");

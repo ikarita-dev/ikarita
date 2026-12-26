@@ -43,7 +43,7 @@ function openForAgent(repo, args) {
   const bin = path.join(repo.folder, 'stand-in');
   fs.mkdirSync(bin, { recursive: true });
   for (const program of ['open', 'xdg-open']) {
-    fs.writeFileSync(path.join(bin, program), '#!/bin/sh\n# A stand-in for the browser.\ncurl -s -o /dev/null "$1"\n', { mode: 0o755 });
+    fs.writeFileSync(path.join(bin, program), '#!/bin/sh\n# A stand-in for the browser.\ncurl -s -L -o /dev/null "$1"\n', { mode: 0o755 });
   }
   const env = { ...repo.env, CI: '', PATH: `${bin}:${repo.env.PATH}`, [`${NAME.toUpperCase()}_TEST_QUIET_MS`]: '60000' };
   const text = execFileSync(BINARY, ['open', '--json', ...args], { cwd: repo.root, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

@@ -151,7 +151,7 @@ request.
   (texts with their source, `by`, `at`, `commit`, old or not).
 - `GET /edit.js` and `GET /edit.css` are the edit part of the page: public,
   because they hold no data; only the Host check.
-- `GET /` makes the page again when a description file changed on the disk,
+- A request for the page makes it again when a description file changed on the disk,
   with the same map of the code and the same compared point. So a reload
   shows the text of an agent or of a Save.
   The person waits for this check at each load, so it makes one call of

@@ -16,6 +16,7 @@ const BIG: usize = 16 * 1024;
 struct Page {
     child: Child,
     port: String,
+    path: String,
     key: String,
 }
 
@@ -54,11 +55,13 @@ impl Page {
         BufReader::new(child.stdout.take().expect("stdout"))
             .read_line(&mut first)
             .expect("a line");
-        let port = first.trim_end().trim_end_matches('/');
-        let port = port.rsplit(':').next().expect("a port").to_owned();
+        let (_, rest) = first.trim_end().rsplit_once(':').expect("a port");
+        let (port, path) = rest.split_once('/').expect("a path");
+        let (port, path) = (port.to_owned(), format!("/{path}"));
         let mut page = Page {
             child,
             port,
+            path,
             key: String::new(),
         };
         let text = page.html();
@@ -85,7 +88,7 @@ impl Page {
     }
 
     fn html(&self) -> String {
-        self.ask("GET /", "").1
+        self.ask(&format!("GET {}", self.path), "").1
     }
 
     /// The data of the page now.

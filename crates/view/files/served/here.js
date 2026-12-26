@@ -13,8 +13,8 @@ globalThis.{{NAME}}Ask = async (path) => {
   } catch (error) {
     gone = 'The map server stopped. Run {{NAME}} open again';
   }
-  // Another map has the port now.
-  if (answer?.status === 403) gone = 'The map server started again. Reload the page';
+  // Another map has the port now, with another address.
+  if (answer?.status === 403) gone = 'This page is from an older map. Run {{NAME}} open again';
   if (gone) throw new Error(gone);
   if (!answer.ok) throw new Error(`The server answered ${answer.status}.`);
   return answer.status === 204 ? null : answer.json();

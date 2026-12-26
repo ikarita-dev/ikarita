@@ -26,6 +26,7 @@ mod commands {
     pub mod open_leaves;
     pub mod open_links;
     pub mod open_map_older;
+    pub mod open_secret;
     pub mod open_service;
     pub mod open_snapshot;
     pub mod open_tree;

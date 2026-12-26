@@ -205,7 +205,7 @@ test('no message leaves the computer: not in the page, not in a file, not in a s
     const served = await (await fetch(server.url)).text();
     for (const text of [fs.readFileSync(file, 'utf8'), served]) for (const secret of secrets) expect(text).not.toContain(secret);
     // Only the page has the key of the reasons.
-    expect((await fetch(`${server.url}reasons`)).status).toBe(403);
+    expect((await fetch(new URL('/reasons', server.url))).status).toBe(403);
     await page.goto(`${server.url}#view=change`);
     await expect(rows(page)).toHaveCount(5);
     await rows(page).nth(4).click();

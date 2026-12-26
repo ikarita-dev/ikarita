@@ -5,6 +5,7 @@
 //! terminal also stops some time after the last page closed.
 
 pub mod describe;
+pub mod door;
 pub mod http;
 #[cfg(test)]
 mod limits_tests;

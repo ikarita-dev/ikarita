@@ -130,6 +130,8 @@ pub struct Answer {
     pub body: Vec<u8>,
     /// The content policy of the answer.
     pub policy: String,
+    /// The path where the browser goes next (`303`).
+    pub next: Option<String>,
 }
 
 impl Answer {
@@ -141,6 +143,7 @@ impl Answer {
             kind: "",
             body: Vec::new(),
             policy: "default-src 'none'".to_owned(),
+            next: None,
         }
     }
 
@@ -152,6 +155,7 @@ impl Answer {
             kind: "application/json",
             body: value.to_string().into_bytes(),
             policy: "default-src 'none'".to_owned(),
+            next: None,
         }
     }
 }
@@ -162,6 +166,7 @@ fn reason(status: u16) -> &'static str {
         200 => "OK",
         201 => "Created",
         204 => "No Content",
+        303 => "See Other",
         400 => "Bad Request",
         403 => "Forbidden",
         404 => "Not Found",
@@ -184,6 +189,9 @@ pub fn answer_bytes(answer: &Answer) -> Vec<u8> {
     let mut head = format!("HTTP/1.1 {} {}\r\n", answer.status, reason(answer.status));
     if !answer.kind.is_empty() {
         head.push_str(&format!("Content-Type: {}\r\n", answer.kind));
+    }
+    if let Some(next) = &answer.next {
+        head.push_str(&format!("Location: {next}\r\n"));
     }
     head.push_str(&format!(
         "Content-Length: {}\r\nConnection: close\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nContent-Security-Policy: {}\r\n\r\n",

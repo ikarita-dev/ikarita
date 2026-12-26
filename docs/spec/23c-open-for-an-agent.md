@@ -4,7 +4,7 @@ title: "ikarita spec — open for an agent: the server that continues after the 
 description: "How ikarita open with no terminal, or with --json, shows the page from the local server and returns: the start, when the page is a file, when the server stops, one server for each repository, what the page says when the server stopped, the output, what a sandbox can refuse and the tests."
 tags: [ikarita, spec, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:40:00+09:00" }
 ---
 
 A person asks a coding agent to show the map. Before `0.1.0-alpha.43` this
@@ -56,8 +56,9 @@ ikarita open in a terminal to see it.`
   seconds, and a step counts for at most 10 seconds. So a person can close
   the computer in the evening and use the same map in the morning.
 - **A new `open` of the same repository** with no terminal stops the old server
-  and takes its port. The open page of before then says `The map server started
-  again. Reload the page to …`.
+  and takes its port. The open page of before then says `This page is from
+  an older map. Run ikarita open again to …`, and its reload shows a page with
+  no data that says the same.
 - **Now**: the output has the command, `kill <process>`. There is no command of
   ikarita only for this.
 
@@ -76,6 +77,35 @@ the repository. A worktree has its own page file, so it has its own server.
   no harm: no answer comes, and the new run replaces the file.
 - A server that a person started in a terminal has no such file and refuses this
   request, so an agent never stops it.
+
+# Who can open the map
+
+**(D1022)** This is for each local server, also the one of a terminal. Only
+`127.0.0.1` reaches the server, but each account of the computer can ask it. The
+page has the key, so the page is only at an address with a secret:
+`http://127.0.0.1:4317/map/<64 digits>`.
+
+- **`GET /` and each wrong address** give 403 and a short page with no data and
+  no name.
+- **The program that opens the browser** (`open`, `xdg-open`) gets a ticket:
+  another address, which works one time and leads to the address of the page. On
+  most systems each account can see the arguments of a program, and on Linux the
+  browser can keep them for hours.
+- **A reload and a copy of the address** work while the server runs.
+- **Each server has a new secret.** The secret of the old server is not kept: a
+  program that takes the port of a dead server gets it when an old page reloads.
+- **The secret goes nowhere else.** The page sends no `Referer`, a shared link has
+  the address of the share service, and there is no cookie: a browser sends a
+  cookie of `127.0.0.1` to each port. The browser keeps the address in its
+  history, as each address.
+- **The text and `--json` give the address with the secret**, so that the person
+  can click it. An agent can write it in its answer. It opens the map only on this
+  computer and only while this server runs.
+
+What it does not stop: a program of the same person, which can read the
+repository; the administrator; and another account that sees the ticket and is
+faster than the browser. Then the browser of the person shows the page with no
+data. Run `kill` and `ikarita open` again.
 
 # When the server stopped
 
@@ -120,9 +150,12 @@ and `server` are in [10d](/spec/10d-commands-output.md).
 - **`tests/commands/open_leaves.rs`**, with a stand-in for the browser: the
   command returns and the list of the commits is there; the mode of the file; the
   stop after the last sign; the words and `kill`; two repositories at one time;
-  a new `open` that replaces the old server and keeps its port; a server in a
+  a new `open` that replaces the old server and keeps its port, not its secret; a server in a
   terminal that stays; no request of a browser, so no process; a command that is
   stopped.
+- **`tests/commands/open_secret.rs`** and **`src/serve/door.rs`**: no data with no
+  secret, for both servers; a reload; the ticket works one time and the address of
+  the page is not in the arguments of a program.
 - **`src/commands/open/running.rs`**: another program on the port, a dead server,
   a damaged file. **`src/serve/signs.rs`**: a sleep does not count.
 - **`tests/browser/open-leaves.spec.js`**: the list, and each line when the server

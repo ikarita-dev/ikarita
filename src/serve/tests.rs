@@ -47,6 +47,7 @@ fn site(root: PathBuf) -> Site<'static> {
     Site {
         port: 4400,
         key: KEY.to_owned(),
+        door: super::door::Door::new().expect("random bytes"),
         page: std::sync::Mutex::new("<!doctype html>{\"served\":true}".to_owned()),
         policy: "default-src 'none'; connect-src 'self'".to_owned(),
         view: ikarita_view::served::files("0.1.0"),
@@ -109,25 +110,29 @@ const WITH_KEY: (&str, &str) = ("x-ikarita-key", KEY);
 #[test]
 fn the_host_must_be_the_address_of_the_server() {
     let site = site(folder("host"));
-    assert_eq!(site.answer(&request("GET", "/", &[HOST], b"")).status, 200);
+    let page = site.door.path();
+    assert_eq!(
+        site.answer(&request("GET", &page, &[HOST], b"")).status,
+        200
+    );
     for host in [
         "evil.example:4400",
         "127.0.0.1:4401",
         "localhost:4400",
         "127.0.0.1",
     ] {
-        let answer = site.answer(&request("GET", "/", &[("host", host)], b""));
+        let answer = site.answer(&request("GET", &page, &[("host", host)], b""));
         assert_eq!(answer.status, 421, "{host}");
     }
-    assert_eq!(site.answer(&request("GET", "/", &[], b"")).status, 421);
+    assert_eq!(site.answer(&request("GET", &page, &[], b"")).status, 421);
     let two = [HOST, HOST];
-    assert_eq!(site.answer(&request("GET", "/", &two, b"")).status, 421);
+    assert_eq!(site.answer(&request("GET", &page, &two, b"")).status, 421);
 }
 
 #[test]
 fn each_call_but_the_page_needs_the_key() {
     let site = site(folder("key"));
-    let page = site.answer(&request("GET", "/?x", &[HOST], b""));
+    let page = site.answer(&request("GET", &(site.door.path() + "?x"), &[HOST], b""));
     assert_eq!((page.status, page.kind), (200, "text/html; charset=utf-8"));
     assert_eq!(page.policy, "default-src 'none'; connect-src 'self'");
     for key in [None, Some("00"), Some(&KEY.replace('0', "1")[..])] {
@@ -282,6 +287,7 @@ fn a_slow_request_is_closed_and_a_real_one_is_answered() {
     let (listener, port) = bind(4500..=4500).expect("bind");
     let mut site = site(folder("socket"));
     site.port = port;
+    let page = site.door.path();
     let site = Arc::new(site);
     let served = Arc::clone(&site);
     let thread = std::thread::spawn(move || {
@@ -291,7 +297,11 @@ fn a_slow_request_is_closed_and_a_real_one_is_answered() {
         }
     });
     let mut stream = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).expect("connect");
-    write!(stream, "GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n").expect("write");
+    write!(
+        stream,
+        "GET {page} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n"
+    )
+    .expect("write");
     let mut text = String::new();
     stream.read_to_string(&mut text).expect("read");
     assert!(text.starts_with("HTTP/1.1 200 OK\r\n"), "{text}");

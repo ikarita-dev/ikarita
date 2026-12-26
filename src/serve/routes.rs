@@ -6,6 +6,7 @@ use std::sync::Mutex;
 use serde_json::json;
 
 use super::describe::{BODY as DESCRIPTION_BODY, Editor};
+use super::door::{Door, Opens, closed};
 use super::http::{Answer, Request};
 use super::read::Reader;
 use super::signs::Signs;
@@ -50,6 +51,8 @@ pub struct Site<'a> {
     pub port: u16,
     /// The key of the page: 64 hexadecimal digits.
     pub key: String,
+    /// The address of the page (23c).
+    pub door: Door,
     /// The page, with the descriptions of `files`.
     pub page: Mutex<String>,
     /// The description files of the page (29c).
@@ -101,7 +104,7 @@ pub fn body_limit(method: &str, path: &str) -> usize {
 
 /// True when the two texts are equal, in a time that does not depend on
 /// where they differ.
-fn same(a: &str, b: &str) -> bool {
+pub(super) fn same(a: &str, b: &str) -> bool {
     a.len() == b.len()
         && a.bytes()
             .zip(b.bytes())
@@ -132,24 +135,26 @@ impl Site<'_> {
         if request.method == "OPTIONS" {
             return Answer::empty(405);
         }
-        if request.method == "GET" && (request.path == "/" || request.path.starts_with("/?")) {
-            self.refresh();
-            self.signs.open();
-            return Answer {
-                status: 200,
-                kind: "text/html; charset=utf-8",
-                body: lock(&self.page).clone().into_bytes(),
-                policy: self.policy.clone(),
-            };
+        if request.method == "GET" {
+            match self.door.opens(&request.path) {
+                Opens::Page => return self.page(),
+                Opens::Next(path) => {
+                    return Answer {
+                        next: Some(path),
+                        ..Answer::empty(303)
+                    };
+                }
+                Opens::Nothing => return closed(),
+                Opens::Other => {}
+            }
         }
         // These files hold no data: no key (D391, D526).
         let file = self.view.iter().find(|file| file.path == request.path);
         if let (Some(file), "GET") = (file, request.method.as_str()) {
             return Answer {
-                status: 200,
                 kind: file.kind,
                 body: file.text.clone().into_bytes(),
-                policy: "default-src 'none'".to_owned(),
+                ..Answer::empty(200)
             };
         }
         if !request
@@ -201,6 +206,18 @@ impl Site<'_> {
                 self.share_delete(&path["/share/".len()..], request)
             }
             _ => Answer::empty(404),
+        }
+    }
+
+    /// The page, with the description files of now.
+    fn page(&self) -> Answer {
+        self.refresh();
+        self.signs.open();
+        Answer {
+            kind: "text/html; charset=utf-8",
+            body: lock(&self.page).clone().into_bytes(),
+            policy: self.policy.clone(),
+            ..Answer::empty(200)
         }
     }
 
@@ -272,10 +289,9 @@ fn header(words: &str) -> String {
 fn relay(result: Result<client::Answer, Failure>) -> Answer {
     match result {
         Ok(answer) => Answer {
-            status: answer.status,
             kind: "application/json",
             body: answer.body,
-            policy: "default-src 'none'".to_owned(),
+            ..Answer::empty(answer.status)
         },
         Err(Failure::Timeout) => error(504, "timeout", "The share service did not answer."),
         Err(Failure::Network(reason)) => error(502, "network", &reason),

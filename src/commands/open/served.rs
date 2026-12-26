@@ -17,6 +17,7 @@ use crate::history::time;
 use crate::messages::{look_not_recorded, served_lines, server_failed};
 use crate::repository::Repository;
 use crate::serve::describe::Editor;
+use crate::serve::door::Door;
 use crate::serve::read::Reader;
 use crate::serve::routes::{Call, Site};
 use crate::serve::signs::Signs;
@@ -49,12 +50,13 @@ pub fn serve_page(run: &mut Run, page: Page) -> Result<i32, ErrorMessage> {
     if let Err(reason) = page.now.history.record_look() {
         run.output.warning(look_not_recorded(&reason));
     }
-    let address = address(port);
-    let opened = open_address(&address, run.env);
+    let door = Door::new().map_err(failed)?;
+    let opened = open_address(&address(port, &door.ticket_path()), run.env);
     let repository_name = crate::shown::shown(&page.now.repository);
-    let words = served_lines(&repository_name, &address, opened);
+    let words = served_lines(&repository_name, &address(port, &door.path()), opened);
     let (env, version) = (run.env, run.version);
-    with_site((env, version), page, (port, key), false, |site, later| {
+    let own = (port, key, door);
+    with_site((env, version), page, own, false, |site, later| {
         std::thread::scope(|scope| {
             scope.spawn(later);
             serve(&listener, site, || run.output.result(&words))
@@ -62,9 +64,9 @@ pub fn serve_page(run: &mut Run, page: Page) -> Result<i32, ErrorMessage> {
     })
 }
 
-/// The address of a server.
-pub fn address(port: u16) -> String {
-    format!("http://127.0.0.1:{port}/")
+/// The address of a path of a server.
+pub fn address(port: u16, path: &str) -> String {
+    format!("http://127.0.0.1:{port}{path}")
 }
 
 /// Makes the site of the page for `act`. `stops` is true for a server with
@@ -73,7 +75,7 @@ pub fn address(port: u16) -> String {
 pub fn with_site<T>(
     (env, version): (&[(OsString, OsString)], &str),
     options: Page,
-    (port, key): (u16, String),
+    (port, key, door): (u16, String, Door),
     stops: bool,
     act: impl FnOnce(&Site, &(dyn Fn() + Sync)) -> T,
 ) -> T {
@@ -123,6 +125,7 @@ pub fn with_site<T>(
         differs: Box::new(|commit| answer(now, &repository.root, &made_differs, made, commit)),
         signs: Signs::default(),
         stops,
+        door,
     };
     act(&site, &|| {
         std::thread::scope(|scope| {

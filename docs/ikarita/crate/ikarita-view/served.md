@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:107`](../../../../src/commands/open/served.rs#L107)
+- [crate `ikarita`](../ikarita.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:109`](../../../../src/commands/open/served.rs#L109)
 - [module `ikarita-view::modes`](modes.md) · approximate · `use` line, path in the code · [`crates/view/src/modes.rs:3`](../../../../crates/view/src/modes.rs#L3)
 
 ## Neighbours

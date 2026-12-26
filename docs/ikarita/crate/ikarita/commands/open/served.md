@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-view`](../../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open/served.rs:92`](../../../../../../src/commands/open/served.rs#L92)
+- [crate `ikarita-view`](../../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open/served.rs:94`](../../../../../../src/commands/open/served.rs#L94)
 - [module `ikarita::commands::now`](../now.md) · approximate · `use` line · [`src/commands/open/served.rs:14`](../../../../../../src/commands/open/served.rs#L14)
 - [module `ikarita::commands::open::browser`](browser.md) · approximate · `use` line · [`src/commands/open/served.rs:10`](../../../../../../src/commands/open/served.rs#L10)
 - [module `ikarita::commands::open::differs`](differs.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:11`](../../../../../../src/commands/open/served.rs#L11)
@@ -34,10 +34,10 @@ None.
 - [module `ikarita::history`](../../history.md) · approximate · 1 relation of a part inside · [`src/commands/open/served.rs:16`](../../../../../../src/commands/open/served.rs#L16)
 - [module `ikarita::messages`](../../messages.md) · approximate · `use` line · [`src/commands/open/served.rs:17`](../../../../../../src/commands/open/served.rs#L17)
 - [module `ikarita::repository`](../../repository.md) · approximate · `use` line · [`src/commands/open/served.rs:18`](../../../../../../src/commands/open/served.rs#L18)
-- [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands/open/served.rs:23`](../../../../../../src/commands/open/served.rs#L23)
-- [module `ikarita::sharing`](../../sharing.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:24`](../../../../../../src/commands/open/served.rs#L24)
-- [module `ikarita::shown`](../../shown.md) · approximate · path in the code · [`src/commands/open/served.rs:54`](../../../../../../src/commands/open/served.rs#L54)
-- [module `ikarita::snapshot`](../../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:26`](../../../../../../src/commands/open/served.rs#L26)
+- [module `ikarita::serve`](../../serve.md) · approximate · `use` line, and 5 relations of parts inside · [`src/commands/open/served.rs:24`](../../../../../../src/commands/open/served.rs#L24)
+- [module `ikarita::sharing`](../../sharing.md) · approximate · 2 relations of parts inside · [`src/commands/open/served.rs:25`](../../../../../../src/commands/open/served.rs#L25)
+- [module `ikarita::shown`](../../shown.md) · approximate · path in the code · [`src/commands/open/served.rs:55`](../../../../../../src/commands/open/served.rs#L55)
+- [module `ikarita::snapshot`](../../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:27`](../../../../../../src/commands/open/served.rs#L27)
 
 Indirect: 6 more parts, through the parts above.
 
