@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T01:23:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:24:09+09:00" }
 ---
 
 ## Question
@@ -900,8 +900,8 @@ crate. The map data keeps format 10 and the snapshot keeps version 20.
   tool. The tests of the site, the guide, the view and a shared page ran again after it.
   `cargo xtask ci` runs as the last step, on the last commit itself.
 
-The release `0.1.0-alpha.41` is prepared on `release/0.1.0-alpha.41`, on
-2026-12-26; nothing is published. It has the right addresses of a Rust app with Axum (I30, D1018,
+The release `0.1.0-alpha.41` is published on 2026-12-27 (run 51986524706, the tag
+on 5158fbe7d). It has the right addresses of a Rust app with Axum (I30, D1018,
 D1019, in `33d` and `35a`). The release adds no crate. The map data keeps format 10 and the
 snapshot keeps version 20.
 
@@ -927,8 +927,8 @@ snapshot keeps version 20.
   of each language: 1 467 pass and 13 are skipped. The tests of the share service (34) and of
   `share` (29) pass. `cargo xtask ci` runs as the last step, on the last commit itself.
 
-The release `0.1.0-alpha.40` is prepared on `release/0.1.0-alpha.40`, on
-2026-12-26; nothing is published. Each repository with Rust has a map (I26, D986, in `04a`), one
+The release `0.1.0-alpha.40` is published on 2026-12-27 (run 51971298279, the tag
+on e24e97a9d). Each repository with Rust has a map (I26, D986, in `04a`), one
 broken manifest takes only its own parts from the map (D1010 to D1013), and the order of the
 members of a workspace changes nothing (I27, D1014). The release adds no crate. The map data
 keeps format 10 and the snapshot keeps version 20.

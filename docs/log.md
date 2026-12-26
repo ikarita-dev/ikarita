@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- The release `0.1.0-alpha.41` is published (run 51986524706, the tag on 5158fbe7d): the right addresses of a Rust app, and the new guide.
+- The release `0.1.0-alpha.40` is published (run 51971298279, the tag on e24e97a9d): a map for each repository with Rust, and one broken file does not stop it.
 - `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`; nothing is published. It has only repairs: the right checks of a Rails app (D1030), an action that gives data shows no page (D1031), and `cargo xtask ci` on a Mac also runs clippy for Linux.
 - A repair of the published versions: an address of a Rails app that always answers with JSON or a file had a page that it never shows, and a view for JSON hid the page or the stream of its action ([33h](/spec/33h-request-map-rails-addresses.md), D1031).
 - The guide for new engineers ([30b](/spec/30b-agent-install.md)), on `docs/guide-for-new-engineers`; nothing is published. Seven short pages, a reference of nine pages, a README of less than 250 lines, `CHANGELOG.md`, `CONTRIBUTING.md` and the form `What stopped you?`.
