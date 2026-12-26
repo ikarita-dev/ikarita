@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:09:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:15:00+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,34 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.45` is prepared on `release/0.1.0-alpha.45`, on
+2026-12-27; nothing is published. The first picture starts at the main file of the routes, and each
+box says only the URLs of its own files (D1070 to D1074, in `33a`, `33b` and `33c`). The release adds
+no crate. The map data keeps format 10 and the snapshot keeps version 20, with one new optional key,
+`request.others`.
+
+- **Public apps**, with the programs of `0.1.0-alpha.44` and of this version. cakephp-sandbox: 377
+  URLs on the class of a plugin before, now 32 on `config/routes.php` and 344 on `plugins/`; the
+  other one was a page of a JavaScript library, not an address. foodcoopshop: 146, now 76 and 70.
+  passbolt_api: 217, now 47 and 170. crates.io and memos: the same 5 and 10 URLs, now with `more are
+  not read`.
+- **The guide.** Its pictures were made again. On the map of laravel.io the box of `routes/` says 58
+  URLs, before 59: `/up` is in `bootstrap/`. The app still has 59 addresses. The numbers 1 of 59, 7 of
+  59, 3 parts, 22 more and 27 `approximate` are the same.
+- **A repository on `0.1.0-alpha.44`.** Local builds of the two versions, with the mark of a release,
+  ran on each of the 195 examples. `0.1.0-alpha.44` can make the map of 194. `check` on the old map
+  gives exit 1, and `check` of `0.1.0-alpha.44` on the new map gives exit 2. After `map`, `check` gives
+  exit 0 for 193; `committed-map-safety` fails, as it must. In all 194 the version and one line of the
+  limits change. In 4 of them 2 pages change more. In public apps, 4 of 373 pages of cakephp-sandbox
+  change, and 2 pages of foodcoopshop, passbolt_api and laravel.io.
+- **An older share.** A share of `0.1.0-alpha.44` has no `request.others`. Its test uses
+  `snapshot-20.json` too.
+- **What stays.** A folder of plugins that is a small box at the side has its number and no arrow: so
+  in foodcoopshop and passbolt_api.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 536 pass and 13 are
+  skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
+  last step, on the last commit itself.
 
 The release `0.1.0-alpha.44` is prepared on `release/0.1.0-alpha.44`, on
 2026-12-27; nothing is published. A Livewire component of a Laravel app has its addresses to check,
