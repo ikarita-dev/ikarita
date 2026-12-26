@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.31 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.34 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>When you share a map: ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.31">
-<script src="/site/site.js?v=0.1.0-alpha.31"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.34">
+<script src="/site/site.js?v=0.1.0-alpha.34"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -39,7 +39,7 @@
 <main id="main" class="page">
 <div class="in">
 <h1>When you share a map</h1>
-<section aria-labelledby="locked"><h2 id="locked">This service cannot read a shared map</h2><p>The tool locks each snapshot on the computer of the developer before it sends it. The key is only in the link, after <code>#</code>, and a browser never sends that part of a link to a server. So this service stores only locked bytes. It cannot read a map, the name of its repository or its key. Each person who has the complete link can open the map. A map holds the names of the files and folders of the repository, also of the hidden files. A file that is in no commit is not named, with two exceptions: new code that has its own box on the map, for example a new class, and a new manifest, for example <code>package.json</code>. New settings, templates, contents, pictures and other files are not named and not counted. A link that <code>0.1.0-alpha.18</code> to <code>0.1.0-alpha.26</code> made can name new files of a content folder or a static folder. It never holds the content of these files.</p></section>
+<section aria-labelledby="locked"><h2 id="locked">This service cannot read a shared map</h2><p>The tool locks each snapshot on the computer of the developer before it sends it. The key is only in the link, after <code>#</code>, and a browser never sends that part of a link to a server. So this service stores only locked bytes. It cannot read a map, the name of its repository or its key. Each person who has the complete link can open the map. A map holds the names of the files and folders of the repository, also of the hidden files. A file that is in no commit is not named, with two exceptions: new code that has its own box on the map, for example a new class, and a new manifest, for example <code>package.json</code>. New settings, templates, contents, pictures and other files are not named and not counted. A link that <code>0.1.0-alpha.18</code> to <code>0.1.0-alpha.26</code> made can name new files of a content folder or a static folder. It never holds the content of these files, and it holds no commit message.</p></section>
 <section aria-labelledby="page"><h2 id="page">The map on your computer</h2><p>The page of <code>ikarita open</code> contacts this service only after you click <code>Share</code>, and no other address. Then it locks the map in your browser and sends only the locked map. The key stays in your browser and in the link. The page keeps the delete key of the link in the storage of your browser, never the key of the map.</p></section>
 <section aria-labelledby="cloudflare"><h2 id="cloudflare">What Cloudflare records</h2><p>This service runs on Cloudflare Workers. Cloudflare can record the address and the headers of each request, as for each site on its network. The service itself writes no log line with an address, a header or the identifier of a share.</p></section>
 <section aria-labelledby="time"><h2 id="time">How long a link lives</h2><p>A link stops after 30 days, or after 1 to 90 days as the developer chooses. The developer can stop it earlier with <code>ikarita unshare</code>, or with <code>Delete link</code> in the page that made it. After its time, the service deletes the locked snapshot.</p></section>

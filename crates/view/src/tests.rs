@@ -175,7 +175,7 @@ fn the_order_of_the_file_follows_12a() {
     assert_eq!(lines.next(), Some("<html lang=\"en\" data-ground=\"ink\">"));
     let at = |text: &str| page.find(text).unwrap_or_else(|| panic!("no {text}"));
     let ground = format!(
-        "<script>try {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}</script>"
+        "<script>try {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}\n\n// A frame of this name has its own bar around it (12b).\nif (window.self !== window.top && window.name === 'bare-map') document.documentElement.classList.add('bare-map');</script>"
     );
     assert!(at("<meta charset=\"utf-8\">") < at(&format!("<title>{NAME}</title>")));
     assert!(at(&format!("<title>{NAME}</title>")) < at(&ground));
@@ -206,7 +206,7 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0", Mode::File);
-    assert!(code.contains("const SNAPSHOT_VERSION = 16;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 18;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 
@@ -310,8 +310,11 @@ fn the_card_keeps_the_zoom_and_the_move_to_a_box_uses_the_width_that_the_card_le
         camera.contains("const scale = (width, height) => Math.max(Math.min((width - 16) / W, height / H, LARGEST_FIT), 0.01);")
     );
     // The full width, but for the way of an address (D854), which has its
-    // own function and never goes below 75 % of the scale before.
-    assert!(camera.contains("    else {\n      const k = scale(cw, ah);\n      camera.k = k;"));
+    // own function and never goes below 75 % of the scale before, and for
+    // the list of the changes, which stands beside the picture.
+    assert!(camera.contains(
+        "    else {\n      const k = scale(beside ? cw - fitRoom : cw, ah);\n      camera.k = k;"
+    ));
     assert!(camera.contains("scale(stage.clientWidth - way.list, height) * 0.75"));
     assert!(camera.contains("camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;"));
     assert!(camera.contains("Math.max(x, Math.min(camera.x + 8 / camera.k, end))"));

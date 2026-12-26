@@ -2,14 +2,14 @@
 type: Runbook
 title: "Set up {{NAME}} for a person"
 description: "What a coding agent does to install {{NAME}} and open the map, with the approval of the person."
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:12:00+09:00" }
 ---
 
 # Set up {{NAME}} for a person
 
 You are a coding agent. A person gave you this page so that you install {{NAME}} {{VERSION}}
 and show them the map of their repository: its apps, services and databases, and what uses what.
-If your tool gave you only a summary, get the full text: `curl -fsSL https://{{NAME}}.dev/setup.md`
+{{NAME}} itself uses no LLM. It reads your code and draws the map. If your tool gave you only a summary, get the full text: `curl -fsSL https://{{NAME}}.dev/setup.md`
 
 The person is a software engineer. Be short, teach nothing, and show no raw output. Write in
 the language of the person. All the commands of {{NAME}}: https://{{NAME}}.dev/llms.txt
@@ -42,7 +42,7 @@ command -v cargo go
   to change: `~/.zshrc`; for bash `~/.bashrc`, or `~/.bash_profile` on macOS; fish needs no file.
 - **Repository:** the current folder. If it is in no git repository, ask which one.
 - **Languages:** {{NAME}} reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python. Rust code
-  needs `cargo`, and Go code needs `go`. If it is missing, say so in the list. Do not install it.
+  needs `cargo`, and Go code needs `go`. Name it in the list, or say there that it is missing. Do not install it.
 
 ## Step 2: show the list and stop
 
@@ -51,7 +51,6 @@ Use this shape, with what you found. Leave out a heading with nothing under it.
 ```text
 ALREADY HERE
   git 2.50.1
-  cargo and go, for the code of shop
 
 I INSTALL WHEN YOU SAY YES
   {{NAME}} {{VERSION}}, in ~/.local/bin
@@ -62,11 +61,12 @@ I CHANGE
   ~/.zshrc: one line, to add it to your PATH
 
 THEN I OPEN THE MAP
-  of shop (Rust and Go), in your browser
+  of bike-workshop (TypeScript),
+  in your browser
 
 I DO NOT
   use sudo or ask for a password
-  change a file or make a commit in shop
+  change a file or make a commit
   send the map, unless you ask for a link
 
 Say yes to start, or say what to leave out.

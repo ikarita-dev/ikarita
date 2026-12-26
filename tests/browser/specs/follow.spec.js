@@ -10,7 +10,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
-const steps = (page) => page.locator('.card .way-step p').allTextContents();
+const steps = (page) => page.locator('.card .way-words').allTextContents();
 const at = (page, name, label) => open(page, pages()[name], `follow=${encode(label)}`);
 const hash = (page) => page.evaluate(() => window.location.hash);
 const percent = async (page) => parseInt(await page.locator('#percent').textContent(), 10);

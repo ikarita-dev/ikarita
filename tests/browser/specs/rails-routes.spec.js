@@ -17,12 +17,12 @@ test('a controller card lists its routes and its views', async ({ page }) => {
     'GET /patients/new', 'PATCH /patients/:id', 'POST /patients', 'PUT /patients/:id',
     'patients/edit.html.erb', 'patients/index.html.erb', 'patients/show.html.erb',
   ]);
-  // A long route breaks after a `/`, never inside a name: a break after
-  // each piece.
-  await expect(labels.nth(3).locator('wbr')).toHaveCount(4);
+  // A long route breaks after a `/`, never inside a name: a break
+  // between two pieces.
+  await expect(labels.nth(3).locator('wbr')).toHaveCount(3);
   const place = page.locator('.card .entry-place .place').nth(3);
   await expect(place).toHaveText('app/controllers/patients_controller.rb:15');
-  await expect(place.locator('wbr')).toHaveCount(3);
+  await expect(place.locator('wbr')).toHaveCount(2);
 });
 
 test('an association line says its call on one line', async ({ page }) => {

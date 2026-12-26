@@ -26,6 +26,12 @@ fn the_block_has_its_markers_and_the_version() {
     assert!(text.contains("`ikarita describe <path> \"<what it does>\" --by <your tool/model>`"));
     assert!(text.contains("Never add description comments to code files."));
     assert!(!text.contains("template"), "{text}");
+    // The view Change shows the reason that the commit gives (D936).
+    assert!(
+        text.contains("4. In the body of each commit, say what was wrong or missing for the user,")
+    );
+    // The repository can have its own rules for a message.
+    assert!(text.contains("the style of the repository for the subject."));
 }
 
 #[test]

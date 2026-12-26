@@ -3,8 +3,10 @@
 > ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
 > Ruby, PHP and Python code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.31, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.34, for
 > macOS and Linux. Windows is not supported yet.
+
+ikarita itself uses no LLM. It reads your code and draws the map.
 
 To install ikarita and open the map for a person, follow
 https://ikarita.dev/setup.md. It says what to show the person first, and when
@@ -14,7 +16,7 @@ to wait for a yes. This page is the reference of the commands.
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.31 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.34 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -22,10 +24,10 @@ to wait for a yes. This page is the reference of the commands.
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.31` builds
+- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.34` builds
   ikarita in one to two minutes. It needs Rust 1.89 or later and a C
   compiler. With cargo-binstall, an extra tool of cargo, there is no build:
-  `cargo binstall ikarita@0.1.0-alpha.31`.
+  `cargo binstall ikarita@0.1.0-alpha.34`.
 
 ## What the map shows
 
@@ -34,16 +36,20 @@ to wait for a yes. This page is the reference of the commands.
 - The list "Parts": the folders and files of the repository in the order of
   GitHub, also the hidden ones, and why a folder is no part.
 - A box for each folder at the top of an app.
-- For Laravel, CakePHP, Rails, Rust with Axum, and Go with net/http, chi, Gin, Echo or
-  gorilla/mux: the first picture follows a request (the routes, the code that
+- For Laravel, CakePHP, Rails, Next.js, Rust with Axum, and Go with net/http, chi, Gin, Echo or
+  gorilla/mux: the first picture follows a request (the routes or the pages, the code that
   answers, the code that asks the database, the templates, the files for the
   browser, the database). Not yet for another framework.
 - For the same apps, but not yet for Rails: `Addresses to check`, the addresses that use a file.
   Read this section on the page of a part before you change it, and check the
   addresses after. Not yet for another framework.
-- For Laravel and CakePHP: the way of one address in the page of `ikarita open`:
+- For Laravel, CakePHP and Rust with Axum: the way of one address in the page of `ikarita open`:
   the route, the code, the tables that it can read and write, and the page. The
   card says what the map does not follow. Not yet for another framework.
+- In the change view of `ikarita open` in a terminal: the commits since the
+  compared commit, each with the reason from its message, its places and its
+  addresses to check. ikarita writes no reason itself: write it in the body of
+  each commit. A shared map never holds a message.
 - The text of a file, at a click, only in `ikarita open` in a terminal. A
   shared map never holds it.
 - For TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust: each content folder that the code
@@ -104,6 +110,8 @@ Run each command in a folder of the git repository.
 ## More
 
 - [Set up ikarita for a person](https://ikarita.dev/setup.md): the steps for an agent
+- [An example map](https://ikarita.dev/example): a bike workshop in Next.js; the
+  same app in Rails is at https://ikarita.dev/example/rails
 - [The guide](https://ikarita.dev/guide/): for a person, each step with its output
 - [Use it with your agent](https://ikarita.dev/guide/use-it-with-your-agent): what to ask
 - [The source](https://github.com/ikarita-dev/ikarita)

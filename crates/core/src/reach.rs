@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use ikarita_model::{Interface, Map, NotFollowed, RouteStart, StableName, Stop};
+use ikarita_model::{Interface, Map, NotFollowed, RouteStart, StableName, Stop, WayLimits};
 
 use crate::request::app_of;
 use crate::run::ReaderFacts;
@@ -46,6 +46,8 @@ pub struct Reach {
     pub can: BTreeSet<StableName>,
     /// What a person sees who follows one address (35a).
     pub ways: Ways,
+    /// What the ways of an App leave out.
+    pub way_limits: BTreeMap<StableName, WayLimits>,
 }
 
 impl Reach {
@@ -108,13 +110,19 @@ struct Seen {
     last: Vec<usize>,
 }
 
-/// The routes of a map, in the order of their numbers.
+/// The routes of a map, in the order of their numbers: the entry points
+/// `rest` of each part, then the pages of each part.
 pub(crate) fn routes(map: &Map) -> impl Iterator<Item = (&StableName, &str)> {
-    map.parts.iter().flat_map(|part| {
+    let pages = map.parts.iter().flat_map(|part| {
+        let own = part.pages.iter();
+        own.map(|page| (&part.name, page.label.as_str()))
+    });
+    let rest = map.parts.iter().flat_map(|part| {
         let own = part.entry_points.iter();
         own.filter(|entry| entry.interface == Interface::Rest)
             .map(|entry| (&part.name, entry.label.as_str()))
-    })
+    });
+    rest.chain(pages)
 }
 
 /// Follows each route of the map to the files that it reaches.
@@ -148,17 +156,33 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
     };
     let mut reach: BTreeMap<&str, Reached> = BTreeMap::new();
     let mut ways = Ways::new();
+    let mut way_limits = BTreeMap::new();
     for (number, route) in (0..).zip(routes(map)) {
         let Some((start, reader)) = starts.get(&route) else {
             continue;
         };
         let declared = &start.place;
-        // The card of an address does not have the words of 33c yet.
-        let is_followed = !all[*reader].facts.can_reach;
-        if is_followed {
+        // Only a reader that says what its ways leave out has ways.
+        let limits = all[*reader].facts.way_limits.as_ref();
+        if let Some(limits) = limits {
             let own = ways.entry(declared.path.clone()).or_default();
             let line = own.routes.entry(declared.line.unwrap_or(1));
             line.or_default().push(number);
+            if start.way_in != declared.path {
+                let own = ways.entry(start.way_in.clone()).or_default();
+                own.way_in.push(number);
+            }
+            let through: BTreeSet<&String> = start.through.iter().collect();
+            for path in through {
+                if *path != declared.path && *path != start.way_in {
+                    let own = ways.entry(path.clone()).or_default();
+                    own.through.push(number);
+                }
+            }
+            if let Some(app) = app_of(map, &start.owner) {
+                let own = way_limits.entry(app.name.clone());
+                own.or_insert_with(|| limits.clone());
+            }
         }
         // The best answer of each file: first the files with the route and with each router that it passes.
         let routers = [&start.place.path, &start.way_in];
@@ -173,7 +197,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         for (path, sure) in files {
             reach.entry(path).or_default().add(number, sure);
         }
-        if let Some(to) = to.filter(|_| is_followed) {
+        if let (Some(to), Some(_)) = (to, limits) {
             uses[*reader].follow(&graph, &mut seen, number, to, &mut ways);
         }
     }
@@ -189,6 +213,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
             .map(|(path, reached)| (path.to_owned(), reached))
             .collect(),
         ways,
+        way_limits,
     }
 }
 

@@ -13,11 +13,18 @@ function inPage() {
     const where = box ? `box ${box.dataset.part}` : (node.id ? `#${node.id}` : node.className && node.className.baseVal === undefined ? `.${String(node.className).split(' ')[0]}` : node.tagName);
     return `${where} "${(node.textContent || '').trim().slice(0, 40)}"`;
   };
+  // The shape without its border: Firefox gives a rectangle that adds up to
+  // four times the border that it draws, so two near rows seem to overlap.
+  const drawn = (shape) => {
+    const [own, to] = [shape.getBBox(), shape.getScreenCTM()];
+    const [left, top] = [own.x * to.a + to.e, own.y * to.d + to.f];
+    return { left, top, right: left + own.width * to.a, bottom: top + own.height * to.d };
+  };
   const boxes = [...document.querySelectorAll('#map .box')];
 
   // 3. No box overlaps another box or the box of the open part. A box can be
   // completely in the frame of an open folder (33a).
-  const shapes = boxes.map((box) => ({ part: box.dataset.part, frame: box.classList.contains('open-folder'), r: box.querySelector('.shape').getBoundingClientRect() }));
+  const shapes = boxes.map((box) => ({ part: box.dataset.part, frame: box.classList.contains('open-folder'), r: drawn(box.querySelector('.shape')) }));
   for (let i = 0; i < shapes.length; i += 1) {
     for (let j = i + 1; j < shapes.length; j += 1) {
       const [a, b] = [shapes[i].r, shapes[j].r];

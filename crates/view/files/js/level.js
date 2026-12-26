@@ -172,7 +172,7 @@ function drawLevel(svg, view, entering) {
   shown.sort((a, b) => a.y - b.y || a.x - b.x);
   const boxes = svgElement('g', { class: 'boxes' });
   const frames = svgElement('g', { class: 'frames' });
-  const readers = userReaders(parts, relations);
+  const readers = userReaders(parts, relations, new Set(shown.map((place) => place.part)));
   for (const place of shown) {
     const part = parts.get(place.part);
     if (!part) continue;
@@ -181,6 +181,7 @@ function drawLevel(svg, view, entering) {
       insideCount: place.part === data.open ? 0 : insideOf(levels.get(place.part), all),
       open: () => view.open(place.part),
       readers: readers.get(place.part),
+      routes: place.kind === 'routes' && view.routes,
     };
     if (place.look && place.look !== 'large') {
       (place.look === 'frame' ? frames : boxes).appendChild(itemGroup(place, part, look));

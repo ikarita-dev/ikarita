@@ -44,6 +44,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "runs",
             "address",
             "calls",
+            "calls-route",
+            "calls-action",
             "constant",
             "class-name",
             "reads-folder",
@@ -90,7 +92,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "folders",
             "shown-at",
             "served-at",
-            "urls"
+            "urls",
+            "runs-in"
         ]
     );
     assert_eq!(
@@ -191,6 +194,8 @@ fn a_manifest_an_import_and_a_binding_are_exact() {
             FactKind::Package,
             FactKind::Consumes,
             FactKind::Runs,
+            FactKind::CallsRoute,
+            FactKind::CallsAction,
             FactKind::ClassName,
             FactKind::RunsRoute,
             FactKind::ShowsPage,
@@ -219,6 +224,8 @@ fn the_facts_with_a_name() {
             FactKind::Runs,
             FactKind::Address,
             FactKind::Calls,
+            FactKind::CallsRoute,
+            FactKind::CallsAction,
             FactKind::Constant,
             FactKind::ClassName,
             FactKind::ReadsFolder,

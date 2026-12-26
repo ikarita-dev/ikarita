@@ -27,7 +27,7 @@
 </section>
 <section aria-labelledby="marks">
 <h2 id="marks"><a href="#marks">Read the marks</a></h2>
-<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="489" loading="lazy" alt="A part of the change view of example-shop: shop-notify is new, shop-core and shop-production changed, shop-store changed inside, shop-files may be affected, and shop-legacy-export is removed."></figure>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="568" loading="lazy" alt="A part of the change view of a bike workshop, after a commit that adds the payments: the folders app/ and lib/ changed inside, and the pages that use lib/ may be affected."></figure>
 <p>The line at the top of the page counts the marks and names the commit that the map is compared with.</p>
 <ul class="g-list">
 <li><span class="g-key g-key-new"></span><strong>new</strong>: the part was not there.</li>
@@ -37,8 +37,20 @@
 <li><strong>description not updated</strong>: the code of the part changed, and its description did not. Read whether the text is still true.</li>
 </ul>
 <p>A <a href="/guide/read-the-map#folders">content folder or a static folder</a> is changed when a file in it changed. Its card lists the changed files: the first 5, then for example <code>+2 more</code>. The parts that read the folder may be affected.</p>
-<p>For a CakePHP, a Laravel, a Rust or a Go app, the card of a changed file also lists the <a href="/guide/read-the-map#to-check">addresses to check</a>.</p>
+<p>For a CakePHP, a Laravel, a Next.js, a Rust or a Go app, the card of a changed file also lists the <a href="/guide/read-the-map#to-check">addresses to check</a>.</p>
 <p>A line can be new or removed too. Open a part that changed to see which part inside it changed.</p>
+</section>
+<section aria-labelledby="why">
+<h2 id="why"><a href="#why">Where and why</a></h2>
+<p>When you run <code>{{NAME}} open</code> in a terminal, the change view also lists the changes: one row for each commit since the compared commit, the newest first. Each row has the reason and the places that it changed. The work that is not committed yet is the first row.</p>
+<figure class="shot pan g-shot" data-pan-start="1"><img src="/site/img/why.webp" width="1440" height="820" loading="lazy" alt="The change view of a bike workshop in Next.js. At the right, the list of five changes, each with its reason and its places, for example: pay an invoice online, customers had to come back to the shop only to pay. The first row is the work that is not committed yet."></figure>
+<ul class="g-list">
+<li>Click a change. The picture marks only its places. The card has the reason, the addresses to check and the files.</li>
+<li>For a CakePHP, a Laravel, a Next.js, an Axum or a Go app, the picture also shows the way of a request to these places. <strong>no line here</strong>: the map has no way to this place.</li>
+<li>The buttons <code>Newer</code> and <code>Older</code> go through the changes. <code>All changes</code>, or Escape, goes back to the list.</li>
+</ul>
+<p>The words come from the commit messages: {{NAME}} writes none of them. When a message has no reason, the card says <code>The commit gives no reason.</code> The <a href="/guide/use-it-with-your-agent#skill">rules for your agent</a> ask it to write the reason in each commit.</p>
+<p>The messages never leave your computer. A shared map and the page of <code>{{NAME}} open --out</code> have no message, and show the change view without this list.</p>
 </section>
 <section aria-labelledby="review">
 <h2 id="review"><a href="#review">Use it in a review</a></h2>

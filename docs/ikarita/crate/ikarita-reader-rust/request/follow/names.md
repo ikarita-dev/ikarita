@@ -34,7 +34,7 @@ Indirect: 4 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-rust::request::follow::index`](~69ndex.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/follow/index.rs:8`](../../../../../../crates/reader-rust/src/request/follow/index.rs#L8)
-- [module `ikarita-reader-rust::request::follow::values`](values.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/request/follow/values.rs:12`](../../../../../../crates/reader-rust/src/request/follow/values.rs#L12)
+- [module `ikarita-reader-rust::request::follow::values`](values.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-rust/src/request/follow/values.rs:12`](../../../../../../crates/reader-rust/src/request/follow/values.rs#L12)
 
 Indirect: 1 more part, through the parts above.
 

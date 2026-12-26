@@ -8,6 +8,7 @@ mod changed;
 mod data;
 mod deeper;
 mod drawing;
+mod folders;
 mod head;
 mod items;
 mod join;
@@ -34,7 +35,7 @@ pub(crate) use data::{Tables, tables, with_data};
 pub(crate) use deeper::{app_of, apps_that_answer};
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
-pub(crate) use numbers::{add_urls, files as kinds_of_files};
+pub(crate) use numbers::{add_urls, files as kinds_of_files, paths_by_app};
 pub(crate) use places::{decimal, path_of as drawn, places};
 pub(crate) use shapes::{Rect, on_grid, text_width};
 
@@ -97,6 +98,10 @@ pub struct Item {
     pub calls: bool,
     /// True when an answer to a request shows a page in it (33f).
     pub answers: bool,
+    /// True for a folder that is its own routes: its frame shows its tree.
+    pub whole: bool,
+    /// The words of a row of such a frame.
+    pub leaf: Option<folders::Leaf>,
 }
 
 /// One file or folder of a frame that needs no box of its own.

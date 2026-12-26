@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::reach"
-description: "Finds the routes that reach each file of an app, thus the pages that a person must check after a change."
+description: "Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow."
 x-ikarita-format: "1"
 ---
 
@@ -16,9 +16,9 @@ x-ikarita-format: "1"
 
 The description file:
 
-> Finds the routes that reach each file of an app, thus the pages that a person must check after a change. It follows the steps of the readers from each route, first the sure steps and then all.
+> Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 57fb140. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit 67dca00. The code changed after this text.
 
 The doc comment:
 

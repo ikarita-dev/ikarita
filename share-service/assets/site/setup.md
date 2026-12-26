@@ -2,14 +2,14 @@
 type: Runbook
 title: "Set up ikarita for a person"
 description: "What a coding agent does to install ikarita and open the map, with the approval of the person."
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T10:27:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:12:00+09:00" }
 ---
 
 # Set up ikarita for a person
 
-You are a coding agent. A person gave you this page so that you install ikarita 0.1.0-alpha.31
+You are a coding agent. A person gave you this page so that you install ikarita 0.1.0-alpha.34
 and show them the map of their repository: its apps, services and databases, and what uses what.
-If your tool gave you only a summary, get the full text: `curl -fsSL https://ikarita.dev/setup.md`
+ikarita itself uses no LLM. It reads your code and draws the map. If your tool gave you only a summary, get the full text: `curl -fsSL https://ikarita.dev/setup.md`
 
 The person is a software engineer. Be short, teach nothing, and show no raw output. Write in
 the language of the person. All the commands of ikarita: https://ikarita.dev/llms.txt
@@ -37,12 +37,12 @@ command -v cargo go
 ```
 
 - **System:** macOS or Linux, on arm64 or x86-64, with git 2.31 or later. If not, see the end.
-- **ikarita:** 0.1.0-alpha.31 or newer: install nothing. Older: update it in the folder where it is.
+- **ikarita:** 0.1.0-alpha.34 or newer: install nothing. Older: update it in the folder where it is.
 - **`PATH`:** the second line shows what a new terminal finds. Your own shell can differ. The file
   to change: `~/.zshrc`; for bash `~/.bashrc`, or `~/.bash_profile` on macOS; fish needs no file.
 - **Repository:** the current folder. If it is in no git repository, ask which one.
 - **Languages:** ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python. Rust code
-  needs `cargo`, and Go code needs `go`. If it is missing, say so in the list. Do not install it.
+  needs `cargo`, and Go code needs `go`. Name it in the list, or say there that it is missing. Do not install it.
 
 ## Step 2: show the list and stop
 
@@ -51,10 +51,9 @@ Use this shape, with what you found. Leave out a heading with nothing under it.
 ```text
 ALREADY HERE
   git 2.50.1
-  cargo and go, for the code of shop
 
 I INSTALL WHEN YOU SAY YES
-  ikarita 0.1.0-alpha.31, in ~/.local/bin
+  ikarita 0.1.0-alpha.34, in ~/.local/bin
   its skill for agents, in ~/.claude/skills
   and ~/.agents/skills
 
@@ -62,11 +61,12 @@ I CHANGE
   ~/.zshrc: one line, to add it to your PATH
 
 THEN I OPEN THE MAP
-  of shop (Rust and Go), in your browser
+  of bike-workshop (TypeScript),
+  in your browser
 
 I DO NOT
   use sudo or ask for a password
-  change a file or make a commit in shop
+  change a file or make a commit
   send the map, unless you ask for a link
 
 Say yes to start, or say what to leave out.
@@ -83,7 +83,7 @@ Run `curl -fsSL https://ikarita.dev/install.sh | sh`
 
 - Another folder: end with `| IKARITA_INSTALL_DIR=<folder> sh`. No skill: end with
   `| IKARITA_NO_SKILL=1 sh`. Only the skill is missing: run `ikarita skill`, not the script.
-- Check that `~/.local/bin/ikarita --version` prints `ikarita 0.1.0-alpha.31`. Use this full path in
+- Check that `~/.local/bin/ikarita --version` prints `ikarita 0.1.0-alpha.34`. Use this full path in
   the next steps, because your shell keeps its old `PATH`.
 - When the script prints a `PATH` line and the list had it, add it as a new last line of the file
   that the script names (with fish, run it). Then run the second line of step 1 again: it must find `ikarita`.

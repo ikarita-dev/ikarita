@@ -39,7 +39,7 @@ pub use address::{
 };
 pub use boundary::{
     Facts, FolderWord, FromFiles, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact,
-    UsesTarget,
+    UsesTarget, WayLimits,
 };
 pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;

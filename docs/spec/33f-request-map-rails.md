@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:02:00+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -93,6 +93,14 @@ repository has other Apps (D887). This is the rule of I6 for each framework. A
 library, and an engine or another App that this App has as a package, answer only
 inside an App: they do not count (D899).
 
+When several Apps answer, the App in the root folder is the first picture when it
+answers more than half of the addresses of the repository (D909). An example is a
+Rails app, and beside it a command line program in `cli/` with a small local
+server. The other App stays in the picture as the box of its folder. The addresses
+of a library, or of an App that another App has as a package, do not count. With
+half of the addresses or less, and with no App in the root folder, level 1 shows
+all the Apps first.
+
 # The facts of the Ruby reader
 
 The core reads the facts of 33b and 33d. Only the table of a model is new.
@@ -173,8 +181,8 @@ The catalog has the names (21b).
 - The scripts that a helper of the app loads.
 - The delivery of the e-mails when the code chooses it at run time, or when no
   setting names it: Rails then uses a server on the same computer.
-- Django, Symfony, FastAPI, Flask and Next.js have no such picture yet. The
-  general entry of D782 says it (D889).
+- Django, Symfony, FastAPI and Flask have no such picture yet. The general entry
+  of D782 says it (D889). Next.js has its own file, [33g](/spec/33g-request-map-nextjs.md).
 
 The names of the tables on the box of the models show for Rails, CakePHP and
 Laravel. The core does it for each reader that gives the tables of models.

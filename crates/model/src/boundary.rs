@@ -148,6 +148,9 @@ pub struct Facts {
     pub steps: Vec<StepFact>,
     /// The ways of a request that the steps leave out (33b).
     pub not_followed: Vec<NotFollowed>,
+    /// What the way of an address leaves out (35a); none when the reader does
+    /// not follow one address.
+    pub way_limits: Option<WayLimits>,
     /// True when the steps say what the code can reach, and not what each
     /// request does (33c, D835).
     pub can_reach: bool,
@@ -166,6 +169,15 @@ pub struct FromFiles {
     pub missing: bool,
     /// The version of the language that the manifest asks for.
     pub version: Option<String>,
+}
+
+/// What the way of an address leaves out (35a).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct WayLimits {
+    /// One short text for each thing, the most important first.
+    pub left_out: Vec<String>,
+    /// The libraries of the App that write queries with no text of SQL.
+    pub builders: Vec<String>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for

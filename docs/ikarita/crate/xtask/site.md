@@ -39,9 +39,10 @@ x-ikarita-format: "1"
 >   installs the version of the site by default (D531).
 > - `sitemap.xml` has the address of each page that a search engine may
 >   read: the home page, the privacy page and the guide (D696).
-> - `example.html` is the view of this version with the snapshot of
->   example-shop in its data block (`example/shop.json`), for the live
->   map of the home page.
+> - `example.html` and `example-rails.html` are the view of this version
+>   with the snapshot of a bike workshop in its data block
+>   (`example/next.json`, `example/rails.json`), for the live map of the
+>   home page.
 
 ## Entry points and pages
 
@@ -49,9 +50,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:33`](../../../../xtask/src/site.rs#L33)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:34`](../../../../xtask/src/site.rs#L34)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:36`](../../../../xtask/src/site.rs#L36)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:34`](../../../../xtask/src/site.rs#L34)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:35`](../../../../xtask/src/site.rs#L35)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:37`](../../../../xtask/src/site.rs#L37)
 
 ## Used by
 

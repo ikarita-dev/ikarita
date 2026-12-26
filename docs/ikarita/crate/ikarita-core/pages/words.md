@@ -25,9 +25,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/words.rs:5`](../../../../../crates/core/src/pages/words.rs#L5)
-- [module `ikarita-core::addresses`](../addresses.md) · approximate · path in the code · [`crates/core/src/pages/words.rs:213`](../../../../../crates/core/src/pages/words.rs#L213)
+- [module `ikarita-core::addresses`](../addresses.md) · approximate · path in the code · [`crates/core/src/pages/words.rs:216`](../../../../../crates/core/src/pages/words.rs#L216)
 - [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/words.rs:7`](../../../../../crates/core/src/pages/words.rs#L7)
-- [module `ikarita-core::services`](../services.md) · approximate · path in the code · [`crates/core/src/pages/words.rs:213`](../../../../../crates/core/src/pages/words.rs#L213)
+- [module `ikarita-core::services`](../services.md) · approximate · path in the code · [`crates/core/src/pages/words.rs:216`](../../../../../crates/core/src/pages/words.rs#L216)
 
 ## Used by
 

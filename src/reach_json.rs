@@ -44,7 +44,7 @@ fn both(reached: &Reached) -> [Vec<u32>; 2] {
 }
 
 /// `[line, kind, name, sure, approximate]`: what a function does at a line
-/// and for which routes. The name is a table or a stable name; it is empty
+/// and for which routes. The name is a table, a page or a stable name; it is empty
 /// for a query whose table the code does not name. No value of a query.
 type UseData<'a> = (u32, &'static str, &'a str, Vec<u32>, Vec<u32>);
 
@@ -52,8 +52,14 @@ type UseData<'a> = (u32, &'static str, &'a str, Vec<u32>, Vec<u32>);
 type FunctionData<'a> = (&'a str, u32, Vec<u32>, Vec<UseData<'a>>);
 
 /// One row for each file: its path, `[line, routes]` for each line that
-/// sends routes to the code, and its functions. A list, as `ReachData`.
-pub type WayData<'a> = (&'a str, Vec<(u32, Vec<u32>)>, Vec<FunctionData<'a>>);
+/// sends routes to the code, its functions, and the routes that it only
+/// joins: first the ones that come in there. A list, as `ReachData`.
+pub type WayData<'a> = (
+    &'a str,
+    Vec<(u32, Vec<u32>)>,
+    Vec<FunctionData<'a>>,
+    [Vec<u32>; 2],
+);
 
 #[must_use]
 pub fn ways_data(reach: &Reach) -> Vec<WayData<'_>> {
@@ -67,6 +73,7 @@ pub fn ways_data(reach: &Reach) -> Vec<WayData<'_>> {
                         WayUse::Reads(table) => ("reads", table.as_str()),
                         WayUse::Writes(table) => ("writes", table.as_str()),
                         WayUse::Open => ("open", ""),
+                        WayUse::Shows(page) => ("shows", page.as_str()),
                         WayUse::Calls(service) => ("calls", service.as_str()),
                     };
                     let [sure, approximate] = both(reached);
@@ -74,7 +81,8 @@ pub fn ways_data(reach: &Reach) -> Vec<WayData<'_>> {
                 });
                 (name.as_str(), *line, runs(&own.answers), uses.collect())
             });
-            (path.as_str(), routes.collect(), functions.collect())
+            let joins = [runs(&file.way_in), runs(&file.through)];
+            (path.as_str(), routes.collect(), functions.collect(), joins)
         })
         .collect()
 }

@@ -60,6 +60,12 @@
 }
 .platform:hover .platform-tip, .platform:focus-visible .platform-tip { display: block; }
 
+/* At Install, on the line of the title: it is true for the two ways. */
+.install-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 32px; }
+.install-head .platforms { margin: 0; }
+/* The last one is at the right side of the page. */
+.install-head .platforms li:last-child .platform-tip { right: 0; left: auto; }
+
 .g-text .platforms { gap: 8px 28px; margin-top: 12px; font-size: 15px; line-height: 22px; }
 .g-text .platform svg { width: 18px; height: 18px; }
 

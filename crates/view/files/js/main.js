@@ -1,24 +1,8 @@
 // The page: the position, the actions that change it, and the start
 // (12f). Each change goes through `go`, which draws each area.
 
-// The switch of the ground (12g): `data-ground`, kept when the browser can.
-function startGround() {
-  const root = document.documentElement;
-  const buttons = [...document.querySelectorAll('#ground button')];
-  const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.ground === root.dataset.ground));
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      root.dataset.ground = button.dataset.ground;
-      keep('{{NAME}}.ground', button.dataset.ground);
-      show();
-    });
-  }
-  show();
-}
-
 function startMap(data) {
-  // First: the list gives some parts the path of their code (12d).
-  const models = { plain: treeModel(data, false), change: treeModel(data, true) };
+  const models = treeModels(data);
   nameFrames(data, models.plain);
   // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
@@ -43,12 +27,12 @@ function startMap(data) {
   const camera = makeCamera(stage, svg, byId('percent'), () => card.room());
   const card = makeCard(stage, ['map', 'facts', 'size', 'legend'].map(byId), cardSized);
   const links = readLinks(data);
-  const state = { view: 'structure', open: data.homeOpen, sel: null, follow: null };
+  const state = { view: 'structure', open: data.homeOpen, sel: null, commit: null, follow: null };
   const inChange = () => state.view === 'change';
-  const address = () => canonical({ ...state, follow: state.follow === null ? null : world.reach.routes[state.follow].item.label }, data.homeOpen);
+  const address = (more) => canonical({ ...state, follow: state.follow === null ? null : world.reach.routes[state.follow].item.label, ...more }, data.homeOpen);
   let impact = null;
   // `list`: the button `Parts`.
-  let [list, hovered, pendingFit] = [null, null, false];
+  let [list, hovered, pendingFit, notices] = [null, null, false, []];
   // The box that the last click opened: Escape goes back to it (D243).
   let clicked = null;
 
@@ -61,6 +45,7 @@ function startMap(data) {
   }
   const map = {
     homeOpen: data.homeOpen,
+    hasCommits: data.served,
     isPart: (name) => parts.has(name),
     isRemoved: (name) => removed.has(name),
     hasLevel: (name) => levels.has(name),
@@ -130,12 +115,14 @@ function startMap(data) {
   }
   const levelOne = () => go({ ...state, open: null, sel: null });
 
+  const reach = once(() => readReach(data, parts, models.change));
   const world = {
     get view() { return state.view; },
+    get commit() { return state.commit; },
     nodes: models.plain.nodes,
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
-    reach: readReach(data, parts, models.change),
+    get reach() { return reach(); },
     ways: readWays(data),
     limits: limitsOf(data.now.notLookedFor, models.plain, parts),
     leftOut: (data.now.leftOut || []).reduce((all, item) => all.set(item.app, [...(all.get(item.app) || []), item]), new Map()),
@@ -158,6 +145,9 @@ function startMap(data) {
     ? editor({ element, describe }, data, () => go({ ...state }, { replace: true })) : (part, texts) => texts;
   // And the text of a file (`read.js`, 34a).
   world.read = data.served ? globalThis.{{NAME}}Reader?.({ element, paths: models.plain.paths }) : null;
+  // And the reasons of the changes (`why.js`).
+  const why = data.served ? globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths: models.plain.paths,
+    move: (next, how) => go({ ...state, ...next }, how) }) : null;
   const tree = makeTree(byId('aside'), {
     models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
@@ -175,23 +165,24 @@ function startMap(data) {
     const focused = document.activeElement?.closest?.('.box');
     const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
     drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go,
-      // The rows of the templates, and the ones of the helpers.
+      routes: world.ways.limits.has(state.open) && (() => select(state.open)),
       unfold: (name) => (pictures.opensAll(state.open, name) ? showAll(name) : tree.unfold(name)) }, entering);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
     // A part that does not show is not selected (12f), but a helper is (33c).
     const hidden = level.places.flow && drawn.get(state.sel)?.parent === state.open;
     if (state.sel !== null && !hidden && boxesOf(svg, state.sel).length === 0) state.sel = null;
-    if (inChange()) {
+    const isOne = Boolean(inChange() && why?.paint());
+    if (inChange() && !isOne) {
       const marks = changeMarks(change, level, parts, levels);
       for (const { part } of quietPlaces(level.places, models.plain)) marks.boxes.set(part, quietMark(models.plain.nodes.get(part), models.plain.nodes));
       paintChange(svg, marks, frameOf(level.places, true));
       markRows(svg, world.reach);
     }
-    paintReach(svg, world, null);
+    if (!isOne) paintReach(svg, world, null);
     drawFacts();
     showLegendFor();
     const picture = pictureOf(placesOf(level, inChange()), inChange());
-    camera.setPicture(picture.width, picture.height);
+    camera.setPicture(...bareHome(svg, level.places, picture));
     if (focused) focusBox(focused.dataset.part);
   }
 
@@ -217,24 +208,28 @@ function startMap(data) {
   }
 
   // Each change of the position. `how`: { notices, replace (the same entry
-  // of the history), first (the start), follow (the number of an address:
+  // of the history), redraw (the same position again), first (the start), follow (the number of an address:
   // each other change leaves it, 35a), keyboard }.
   function go(next, how = {}) {
     const follow = how.follow ?? null;
-    let other = follow !== state.follow;
+    const commit = next.commit ?? null;
+    let other = how.redraw || follow !== state.follow || commit !== state.commit;
     const level = next.open !== state.open || how.first;
     const view = next.view !== state.view;
     const chosen = next.sel !== state.sel;
     const drawnPlaces = level ? null : levelOf(state.open).places;
     const before = level || view ? motionBefore(svg) : null;
-    Object.assign(state, next, { follow });
+    Object.assign(state, next, { commit, follow });
     other ||= !level && !view && levelOf(state.open).places !== drawnPlaces;
     if (level) clicked = how.clicked || null;
     world.read?.(null);
     if (level || view || other) drawMap(level && !how.first);
     showTabs(state.view);
+    // The list of the changes is in the place of the card.
+    const reasons = Boolean(inChange() && why?.ready());
+    camera.setBeside(reasons);
     if (follow === null) {
-      list.hold(false);
+      list.hold(reasons);
       camera.setWay(null);
     }
     impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
@@ -244,10 +239,12 @@ function startMap(data) {
     }
     showSelection(svg, state.sel, state.view !== 'impact');
     lightPart(svg, hovered, hovered !== null, impact);
-    showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label, impact && drawn.get(state.sel)?.quiet && routeCount(models.plain.nodes.get(state.sel), world));
+    notices = (how.redraw ? notices : []).concat(how.notices || []);
+    showNote(note, data, change, state, notices, impact, state.sel === null ? '' : drawn.get(state.sel).label, impact && drawn.get(state.sel)?.quiet && routeCount(models.plain.nodes.get(state.sel), world));
     tree.show({ ...state });
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     if (follow !== null) showWay(how.keyboard);
+    else if (reasons && state.sel === null) why.show(card);
     else card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);
     if (level && !how.first) byId('live').textContent = levelWords(data, parts, levelOf(state.open), state.open);
     // At the automatic fit, a new view and a card that opens or closes fit
@@ -278,7 +275,7 @@ function startMap(data) {
     // A shared page starts at the position of the address only (12f).
     const start = data.mode === 'shared' ? '' : data.start;
     const { position, notices } = resolvePosition(readText(text === null ? start : text), map);
-    go({ view: position.view, open: position.open, sel: position.sel }, { notices, replace: true, first, follow: position.follow });
+    go({ view: position.view, open: position.open, sel: position.sel, commit: position.commit }, { notices, replace: true, first, follow: position.follow });
   }
 
   // Escape: the first step that applies (12f, "The keys").
@@ -286,6 +283,7 @@ function startMap(data) {
     if (!legend.hidden) legendButton.click();
     else if (card.isLarge()) card.makeSmall();
     else if (state.sel !== null || state.follow !== null) select(null);
+    else if (inChange() && state.commit !== null) why.choose(null);
     else if (state.open !== null) {
       const before = boxAbove();
       const parent = parts.get(before) ? parts.get(before).parent : null;
@@ -338,7 +336,7 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  startShare(byId('share'), byId('tip'), address, data.mode); // sendshare.js or copy.js (D335)
+  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode); // sendshare.js or copy.js (D335)
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);

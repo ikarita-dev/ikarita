@@ -84,15 +84,40 @@
         "part": "js-app:packages/money",
         "boxes": [
           {
+            "part": "js-file:apps/web/app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "js-folder:apps/web/app",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-folder:apps/web/app",
             "to": "js-app:packages/money",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:apps/web/app/page.tsx",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
           }
         ]
       },

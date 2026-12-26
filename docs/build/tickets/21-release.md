@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T07:34:02+09:00" }
 ---
 
 ## Question
@@ -872,8 +872,76 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.31` is prepared on `release/0.1.0-alpha.31`, on
-2026-12-25; nothing is published. It has the path of a request for Rails (`33f`,
+The release `0.1.0-alpha.34` is prepared on `release/0.1.0-alpha.34`, on
+2026-12-26; nothing is published. It has the path of a request and the addresses to
+check for Next.js (`33g`, D910 to D924) and the new home page (`14e`, `30b`, D925 to
+D929). It adds no crate. The map data has format 10 and the snapshot has version 18
+(D940).
+
+- **The size.** The style and the script have 215 079 bytes in the mode `local`. The
+  limit is 216 000 bytes (D941).
+- **The site.** The home page has the live maps of two bike workshops, in Next.js and in
+  Rails. The owner said yes to it, with its first sentence as it is, on 2026-12-26, and
+  asked for three changes before it goes live (D943). The
+  guide "See a change" has a picture of the list of the changes, from
+  `js-next-workshop`.
+- **A repository on `0.1.0-alpha.33`.** The local builds of the two versions, which act as release
+  builds (`IKARITA_TEST_RELEASE_BUILD`), ran on each example that `0.1.0-alpha.33` can
+  read (189 of 195).
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.33` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - In the 9 examples with a Next.js app, the pages get the path of a request, the
+    addresses to check and the new relations. In the others only the version changes,
+    and one line of the first page that names the frameworks. No page comes and no page
+    goes.
+- **An older share.** The test of the older shares gives the views of
+  `0.1.0-alpha.32` and `0.1.0-alpha.33` the file `snapshot-17.json`.
+
+The release `0.1.0-alpha.33` is published on 2026-12-26 (run 51852969635, the tag
+on 549f7b04). It has where and why the code changed (`36a`, D930
+to D939). It adds no crate. The map data keeps format 9 and the snapshot keeps
+version 17: the messages of the commits are in no snapshot (D935).
+
+- **The size.** The style and the script have 211 267 bytes in the mode `local`. The
+  limit is 211 500 bytes (D937).
+- **Texts.** The README and the guide "See a change" say that the words come from the
+  commit messages and never leave the computer. The guide "Use it with your agent"
+  names the new rule. The page about sharing says that a map holds no commit message.
+- **A repository on `0.1.0-alpha.32`.** A release build of `0.1.0-alpha.32` made the
+  map of each example that it can read (188 of 194). A release build of this branch
+  then ran on each.
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.32` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - Only the version changes in the maps. No page comes and no page goes. In
+    `AGENTS.md` only the version and the three lines of rule 4 change.
+- **An older share.** The test of the older shares gives the view of
+  `0.1.0-alpha.32` the file `snapshot-17.json`, the live map that this version made
+  for its site.
+
+The release `0.1.0-alpha.32` is published on 2026-12-26 (run 51840106662, the tag
+on a8c97e1f). It has the way of one address for Rust with Axum
+(`35b`, D900 to D905), the first picture when several Apps answer (`33f`, D909), a
+faster first picture (`12g`) and the words about an LLM (`30b`). It adds no crate.
+The map data keeps format 9 and the snapshot has version 17 (D900):
+
+- **The size.** The style and the script have 208 909 bytes in the mode `local`. The
+  limit is 209 000 bytes (D906).
+- **Texts.** The table of the README and the guide "Read the map" say that Rust with
+  Axum has the way of one address. The home page says that ikarita itself uses no
+  LLM.
+- **A repository on `0.1.0-alpha.31`.** A release build of `0.1.0-alpha.31` made the
+  map of each example that it can read (188 of 194). A release build of this branch
+  then ran on each.
+  - `check` on the old map gives exit 1, and `check` of `0.1.0-alpha.31` on the
+    new map gives exit 2. After `map`, `check` gives exit 0. The example with a
+    page that is not of ikarita (`committed-map-safety`) fails, as it must.
+  - Only the version changes in the maps. No page comes, no page goes, and no text
+    of a description is lost.
+
+The release `0.1.0-alpha.31` is published on 2026-12-26 (run 51810857086, the tag
+on 806d79dc). It has the path of a request for Rails (`33f`,
 D881 to D889), the names of the tables and the words of the services for CakePHP
 and Laravel (D894), the line of the file that chooses a database (D896), and two
 valid forms that stopped the Ruby reader (`27a`, D895). It also has a box for each
@@ -907,8 +975,11 @@ data keeps format 9 and the snapshot has version 16 (D897):
   The first picture of ikarita itself takes 190 ms and not 517 ms, and the one of
   `ruby-rails-workshop` 75 ms and not 178 ms.
 
-The release `0.1.0-alpha.30` is prepared on `release/0.1.0-alpha.30`, on
-2026-12-25; nothing is published. It has the path of a request and the addresses
+The release `0.1.0-alpha.30` is published on 2026-12-26 (run 51802895703, the tag
+on 1cb4f78b). The first commit of `main` was 454c43e1: its browser job reached the
+limit of 30 minutes two times, and a Rust app with one source file showed an empty
+page. Both were repaired before the tag. Before each release, open the smallest app
+of each language (`tests/browser/specs/smallest.spec.js`). It has the path of a request and the addresses
 to check for Rust with Axum (`33c`, `33d`) and for Go with net/http, chi, Gin,
 Echo and gorilla/mux (`33e`), and the way of an address from each card (`35a`,
 D890 to D892). It adds no crate. The map data keeps format 9 and the snapshot has

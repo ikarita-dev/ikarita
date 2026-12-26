@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 4 relations of parts inside · [`src/commands/open.rs:20`](../../../../../src/commands/open.rs#L20)
+- [module `ikarita::commands`](../commands.md) · approximate · 4 relations of parts inside · [`src/commands/open.rs:21`](../../../../../src/commands/open.rs#L21)
 - [module `ikarita::sharing::answer`](answer.md) · approximate · `use` line · [`src/sharing/answer.rs:6`](../../../../../src/sharing/answer.rs#L6)
 - [module `ikarita::sharing::client`](client.md) · approximate · `use` line · [`src/sharing/client.rs:17`](../../../../../src/sharing/client.rs#L17)
 - [module `ikarita::sharing::record`](record.md) · approximate · `use` line, path in the code · [`src/sharing/record.rs:17`](../../../../../src/sharing/record.rs#L17)

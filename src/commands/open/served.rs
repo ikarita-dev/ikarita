@@ -6,6 +6,7 @@
 use std::ffi::OsString;
 
 use super::browser::open_address;
+use super::reasons::reasons;
 use crate::commands::Run;
 use crate::commands::now::Now;
 use crate::errors::ErrorMessage;
@@ -74,6 +75,7 @@ pub fn serve_page(
         reader: Reader::new(repository.root.clone(), &repository.paths),
         map: now.map().clone(),
         remake: Box::new(again),
+        reasons: Box::new(|| reasons(now)),
     };
     let repository_name = crate::shown::shown(&now.repository);
     serve(&listener, &site, || {

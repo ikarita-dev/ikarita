@@ -12,93 +12,85 @@ repository and writes a map of its architecture into the repository, in
 relations to the other parts. The map is made from the code, so it is
 always current. CI checks that the committed map is the map of the code.
 
+**ikarita itself uses no LLM.** It reads your code and draws the map.
+
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.31`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.34`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.30`: a Rails app shows how a request moves through it, and
-the map names the tables of your models.
+New since `0.1.0-alpha.33`: the first picture of a Next.js app follows a request.
 
-- **The path of a request, for Ruby on Rails.** The first picture goes from the
-  left to the right: `config/routes.rb`, the controllers, the views and the files
-  for the browser. The models and the database are below them. The boxes have the
-  names of your folders.
-  - The box of the routes says how many URLs the app has. A click opens all
-    routes, each with the page that it shows.
-  - A line says what the app does with an outside service: `takes payments`,
-    `sends e-mails`, `keeps files`, `signs in`. It starts at the code that calls
-    the service. When only the settings name it, the line starts there.
-- **The names of the tables, for Rails, CakePHP and Laravel.** The box of the models
-  says `7 tables: repairs, bikes, customers +4`, the most used first. The box of
-  the database says how many tables the app has.
-- **What the app does with a service, for CakePHP and Laravel too.**
-- **Each outside service, database and store of the app has its box** in the
-  picture of a request. A service that no code calls has no line, and says why it is
-  there: `package in Gemfile`.
-- **The card of a database names the line that chooses it,** for example
-  `config/database.yml:2`.
-- **The page of `ikarita open` opens sooner.** For the repository of ikarita, the
-  first picture shows after 0.2 seconds, not after 0.5.
+- **The path of a request for Next.js.** The folder `app/` or `pages/` is one frame, and
+  each row in it has its address, for example `/repairs/[id]`. The lines go from the
+  request to the data: `proxy.ts` or `middleware.ts`, the pages, the folder that asks
+  the database, the pieces of the pages and the outside services.
+  - The line `requests` shows a call from the browser to an address or to a server
+    action of the app.
+  - The box of the pieces says how many of its files run in the browser.
+  - The map names the tables of Prisma and Drizzle.
+- **Addresses to check for Next.js.** The card of a file names the pages and the other
+  addresses that use it, also through a layout, a server action or a call from the
+  browser. When each address in a folder uses the file, the folder is one row.
+- **Where and why, for Next.js too.** The card of a change has its addresses to check,
+  and the picture shows the way of a request to it.
+- **A new home page.** On [ikarita.dev](https://ikarita.dev) you can use the map of one
+  bike workshop, in Next.js and in Rails.
 
 Fixed:
 
-- Two correct forms of new Ruby stopped the reader in the middle of a file:
-  `tag.div id: 1, &` and `def index = render json: notes`. The map lost the code
-  after them, also a call to a service.
-- After a zoom to the complete picture, a change of the view could stop the page.
-  All older versions have this fault.
-- An app in the root folder with its own engine or library in the repository opened
-  at the level of the repository. Now the path of its requests is the first picture.
-- In the view Change, a changed Go package also named addresses of a file that did
-  not change. The list of the addresses to check is shorter now.
+- In a repository with a Rust app too, the card of a change that no Rust address uses
+  does not say "can use" any more.
 
 What each app has now:
 
-| | CakePHP, Laravel | Ruby on Rails | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |
-| --- | --- | --- | --- | --- | --- |
-| The path of a request | yes | yes | yes | yes | no: a box for each top folder |
-| Addresses to check | yes | yes | yes | yes | no |
-| Follow one address | yes | not yet | not yet | not yet | no |
+| | CakePHP, Laravel | Ruby on Rails | Next.js | Rust: Axum | Go: net/http, chi, Gin, Echo, gorilla/mux | Another framework |
+| --- | --- | --- | --- | --- | --- | --- |
+| The path of a request | yes | yes | yes, with the tables of Prisma and Drizzle | yes | yes | no: a box for each top folder |
+| Addresses to check | yes | yes | yes | yes | yes | no |
+| Follow one address | yes | not yet | not yet | yes, with the tables of SQL text (not of Diesel or SeaORM) | not yet | no |
+| Where and why the code changed | yes | yes | yes | yes | yes | yes, without the way of a request |
 
-**Another framework** is, for example, Symfony, Django, FastAPI, Flask, Next.js,
-Nuxt, SvelteKit, Astro, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The map
+**Not there yet for Next.js:** the way of one address, the tables of another library or
+of SQL text, and the addresses of `rewrites`, `redirects` or a custom server.
+
+**Another framework** is, for example, Symfony, Django, FastAPI, Flask, Nuxt,
+SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The map
 says in "What the map did not look for" that it does not have the path of a request
 for them.
 
-### When you update from `0.1.0-alpha.30`
+### When you update from `0.1.0-alpha.33`
 
 The committed map changes one time:
 
 - CI installs the version that the CI job file names. So CI stays on
-  `0.1.0-alpha.30` until you commit the new map.
-- With `0.1.0-alpha.31`, `ikarita check` fails until you run
+  `0.1.0-alpha.33` until you commit the new map.
+- With `0.1.0-alpha.34`, `ikarita check` fails until you run
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
-- **In each map,** one line of "What the map did not look for" names Rails too.
-- **With Rails,** the routes, the settings and the folders of the views get their
-  own pages, and the pages of the controllers and of the models have more lines. A
-  service that only `config/` names (OmniAuth, `config/storage.yml`) has a line
-  from there.
-- **With a database that a settings file chooses,** its page names the line.
-- Your descriptions stay as they are. The text of an app can say "The code
-  changed after this text" when this version finds a new box inside the app: read
-  this text again. Two other kinds of text can say it with no change of the code: a
-  text in a folder that git ignores, and a text that comes
-  later from a branch of an older version. Write such a text again.
-- Then each person of the team needs `0.1.0-alpha.31`: an older ikarita
+- **With a Next.js app,** the first page gets the sections "The path of a request" and
+  "Addresses to check". The pages of the files name their addresses and new relations:
+  the calls of an address, the server actions, the tables and the folders that
+  `proxy.ts` runs before. No page comes and no page goes.
+- **With other code,** only the version changes, and one line in "What the map
+  did not look for" names Next.js too.
+- Your descriptions stay as they are.
+- Then each person of the team needs `0.1.0-alpha.34`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says
   which version to install.
-- A link that an older ikarita shared still opens, with the view of its
-  own version. The map data keeps format 9 (`ikarita map --json`).
+- **A shared link still opens,** with the view of its own version. You do not have to
+  share again. A link that you share now has a snapshot of version 18.
+- **When a program of yours reads `ikarita map --json`,** the map data has format 10 now,
+  not 9. No key goes away. New values are the fact `runs-in` of a file (`browser` or
+  `server`) and the facts `calls-route` and `calls-action` of a relation. A program that
+  accepts only format 9 must accept 10.
 
-An update from `0.1.0-alpha.29` or older changes more, and a link that
-`0.1.0-alpha.18` to `0.1.0-alpha.26` made can name files that you never
-committed: see the
-[README of 0.1.0-alpha.30](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.30/README.md#status).
+An update from `0.1.0-alpha.32` or older changes more, for example the block of rules
+in `AGENTS.md`: see the
+[README of 0.1.0-alpha.33](https://github.com/ikarita-dev/ikarita/blob/v0.1.0-alpha.33/README.md#status).
 
 ### What ikarita reads
 
@@ -127,7 +119,7 @@ What ikarita does not find yet is in "Known limits".
 ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
-### Let your agent do it
+### With your agent
 
 Paste this line into Claude Code, Codex or another coding agent, in your
 repository:
@@ -142,7 +134,7 @@ until you say yes: no `sudo`, no password, and no change in your code. The
 [guide](https://ikarita.dev/guide/#agent) shows an example of the list, and
 you can read [setup.md](https://ikarita.dev/setup.md) before you paste it.
 
-### Or do it yourself
+### In your terminal
 
 On macOS and Linux, with no Rust:
 
@@ -164,14 +156,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.31
+cargo install ikarita --locked --version 0.1.0-alpha.34
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.31
+cargo binstall ikarita@0.1.0-alpha.34
 ```
 
 Each version is a pre-release for now, so both cargo commands name it.
@@ -240,6 +232,8 @@ button `Share`. One click locks the map in the browser,
 sends only the locked map to the share service, copies the link and
 shows when the link stops, with a button to delete it. With no network,
 the page shows the command to run instead.
+In a terminal, the view `Change` also lists the commits with the reason from
+their messages. Only this server gives the messages, and only to its own page.
 `ikarita share` sends the same snapshot to a share service, locked on
 your computer, and prints a link. In both ways the key is only in the
 part of the link after `#`, so the service cannot read the map. Each
@@ -326,8 +320,8 @@ to miss:
 - Each `ikarita map` writes a short block of rules for any agent into
   `AGENTS.md` at the root, between `<!-- ikarita:start … -->` and
   `<!-- ikarita:end -->`, and keeps it current: read `docs/ikarita/`
-  before you change code, and write the description of each part that you
-  change and that has none. It makes
+  before you change code, write the description of each part that you
+  change and that has none, and write the reason in the body of each commit. It makes
   `AGENTS.md` when there is none, and never changes a line outside the
   block. It writes the block into
   `CLAUDE.md` too, only when that file exists and does not import
@@ -655,14 +649,18 @@ and the wheel. In a window of 1024 × 768 the text is small: the first picture
 of a small CakePHP app opens at about 66 %. The page needs a window at least
 1024 px wide; a narrower window scrolls it sideways.
 
-The path of a request is on the map for CakePHP, Laravel, Rails, Axum, and Go with
-net/http, chi, Gin, Echo or gorilla/mux. An app of another framework has the
+The path of a request is on the map for CakePHP, Laravel, Rails, Next.js, Axum, and Go
+with net/http, chi, Gin, Echo or gorilla/mux. An app of another framework has the
 boxes of its top folders. These limits stay:
 
 - in a Laravel app with its models directly in `app/`, the picture shows no box
   for the data. A CakePHP plugin with its own routes is a quiet box;
 - in Rails, a table counts only when the model names it with a fixed text, or when
   a schema in `db/` has it. An engine with its own routes has its own picture;
+- in Next.js, the tables come from Prisma and Drizzle, not from another library and not
+  from SQL text. The address of a call that the code makes from a variable, a property or
+  a function is not on the map, and a route of `rewrites`, `redirects` or a custom server
+  is not read;
 - in Rust, the tables come from SQL text (sqlx, rusqlite, tokio-postgres and
   others), not from Diesel and SeaORM, and the pages only from Askama;
 - in Go, the tables come from SQL text and GORM, not from ent, Bun, XORM and
@@ -673,7 +671,7 @@ boxes of its top folders. These limits stay:
 - in an app with many packages that answer, the picture is high, so it opens
   small.
 
-The way of one address is only for CakePHP and Laravel. It does not have:
+The way of one address is only for CakePHP, Laravel and Axum. It does not have:
 
 - the code before the address: the sign-in, the permissions and the middleware;
 - the events and the jobs that its code starts;
@@ -688,6 +686,7 @@ not have an address that uses the file only through:
   a facade, an event, a queue, or a name that the code makes when it runs;
 - in Rails, a gem, an object that the code does not name, or the code that starts
   the app or an engine;
+- in Next.js, a URL that the code makes from a variable, a rewrite or a job;
 - in Rust, a layer, a job, a function that a template calls or a trait of a
   library;
 - in Go, the middleware of a router, an interface of a library, a function that a
@@ -709,7 +708,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.31+source`). The first release
+with `+source` (for example `0.1.0-alpha.34+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

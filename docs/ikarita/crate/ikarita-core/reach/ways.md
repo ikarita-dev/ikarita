@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/reach/ways.rs:5`](../../../../../crates/core/src/reach/ways.rs#L5)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/reach/ways.rs:6`](../../../../../crates/core/src/reach/ways.rs#L6)
 
 ## Used by
 

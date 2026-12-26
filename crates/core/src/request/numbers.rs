@@ -64,6 +64,24 @@ pub(super) fn app_of<'a>(
     None
 }
 
+/// The paths of the routes of each App.
+pub(crate) fn paths_by_app(map: &Map) -> HashMap<&StableName, BTreeSet<&str>> {
+    let parts: HashMap<&StableName, &Part> =
+        map.parts.iter().map(|part| (&part.name, part)).collect();
+    let mut paths: HashMap<&StableName, BTreeSet<&str>> = HashMap::new();
+    for part in &map.parts {
+        if let Some(app) = app_of(&parts, part) {
+            let own = paths.entry(app).or_default();
+            own.extend(routes(part));
+            // The page of another framework is the name of a template.
+            if part.name.as_str().starts_with("js-") {
+                own.extend(part.pages.iter().map(|page| page.label.as_str()));
+            }
+        }
+    }
+    paths
+}
+
 /// Gives each way in its fact `urls`: the paths of its App.
 pub(crate) fn add_urls(map: &mut Map) {
     let is_way_in = |part: &Part| part.stations.contains(&Station::WayIn);
@@ -73,16 +91,13 @@ pub(crate) fn add_urls(map: &mut Map) {
     let facts: Vec<(usize, String)> = {
         let parts: HashMap<&StableName, &Part> =
             map.parts.iter().map(|part| (&part.name, part)).collect();
-        let mut paths: HashMap<&StableName, BTreeSet<&str>> = HashMap::new();
-        for part in &map.parts {
-            if let Some(app) = app_of(&parts, part) {
-                paths.entry(app).or_default().extend(routes(part));
-            }
-        }
+        let paths = paths_by_app(map);
         map.parts
             .iter()
             .enumerate()
             .filter(|(_, part)| is_way_in(part))
+            // The code before the routes knows no URL.
+            .filter(|(_, part)| part.stations.len() > 1 || !has_whole(&parts, part))
             .filter_map(|(at, part)| Some((at, urls(paths.get(app_of(&parts, part)?)?))))
             .collect()
     };
@@ -92,6 +107,14 @@ pub(crate) fn add_urls(map: &mut Map) {
             value,
         });
     }
+}
+
+/// True when the App of a part has a folder that is its own routes.
+fn has_whole(parts: &HashMap<&StableName, &Part>, part: &Part) -> bool {
+    let app = app_of(parts, part);
+    let whole = [Station::WayIn, Station::Answer, Station::Page];
+    let mut own = parts.values().filter(|own| own.stations == whole);
+    own.any(|own| app_of(parts, own) == app)
 }
 
 /// `153, 118 of them under /admins`.
@@ -118,11 +141,28 @@ pub(super) fn line_of(part: &Part, inside: &[&Part]) -> Option<String> {
             None => format!("{all} {word}"),
         });
     }
+    if part.stations == [Station::WayIn]
+        && !part.is_folder_part()
+        && part.name.as_str().starts_with("js-")
+    {
+        return Some("runs before the routes".to_owned());
+    }
     if part.stations.contains(&Station::Answer) {
         return answer(part, inside);
     }
     if part.stations.contains(&Station::Data) {
         return data(part, inside);
+    }
+    if part.stations.contains(&Station::Page) {
+        let files = inside.iter().filter(|own| own.name.key() == own.code.path);
+        let (browser, all) = files.fold((0, 0), |(browser, all), own| {
+            (browser + usize::from(own.runs_in_browser()), all + 1)
+        });
+        let all = count(all, "file", "files");
+        return Some(match browser {
+            0 => all,
+            some => format!("{all}, {some} run in the browser"),
+        });
     }
     if part.stations.contains(&Station::Browser) {
         // The code of the reader of JavaScript has a box for each file.

@@ -25,3 +25,18 @@ function makeLegendButton(panel, draw) {
   }
   return button;
 }
+
+// The switch of the ground (12g): `data-ground`, kept when the browser can.
+function startGround() {
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll('#ground button')];
+  const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.ground === root.dataset.ground));
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      root.dataset.ground = button.dataset.ground;
+      keep('{{NAME}}.ground', button.dataset.ground);
+      show();
+    });
+  }
+  show();
+}

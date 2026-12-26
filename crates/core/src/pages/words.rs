@@ -129,6 +129,8 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
         | FactKind::Runs
         | FactKind::Address
         | FactKind::Calls
+        | FactKind::CallsRoute
+        | FactKind::CallsAction
         | FactKind::Constant
         | FactKind::ClassName => {
             let word = match fact {
@@ -137,7 +139,7 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
                 // 22d, "The words": "address `api.nasa.gov`".
                 FactKind::Address => "address",
                 // 22d, "The words": "calls `/api/forecast`".
-                FactKind::Calls => "calls",
+                FactKind::Calls | FactKind::CallsRoute | FactKind::CallsAction => "calls",
                 // 27c: "constant `Billing::Refund`".
                 FactKind::Constant => "constant",
                 // 31c: "class `App\Models\Order`".
@@ -191,6 +193,7 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::ShownAt => "Shown at (approximate)",
         FactName::ServedAt => "Served at",
         FactName::Urls => "URLs",
+        FactName::RunsIn => "Runs in",
     }
 }
 

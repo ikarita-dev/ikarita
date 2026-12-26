@@ -14,11 +14,13 @@
 mod address;
 mod alias;
 mod apps;
+mod blocks;
 mod browser;
 mod calls;
 mod child;
 mod comments;
 mod component;
+mod data_calls;
 mod doc;
 mod entries;
 mod entry;
@@ -46,11 +48,13 @@ mod paths;
 mod prisma;
 mod read_calls;
 mod reads;
+mod request;
 mod resolve;
 mod run;
 mod scan;
 mod stack;
 mod stays_out;
+mod taken;
 #[cfg(test)]
 mod token_tests;
 mod tsconfig;

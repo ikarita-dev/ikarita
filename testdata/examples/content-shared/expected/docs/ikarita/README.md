@@ -12,6 +12,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## The path of a request
 
+In [Next.js app `apps/web`](js-app/apps-web.md):
+
+- The way in: [folder `apps/web/app`](js-app/apps-web/app.md) · URLs: 1
+- The code that answers: [folder `apps/web/app`](js-app/apps-web/app.md)
+- The pages: [folder `apps/web/app`](js-app/apps-web/app.md)
+
 In [Rails app `apps/help`](ruby-app/apps-help.md):
 
 - The way in: [routes `apps/help/config/routes.rb`](ruby-app/apps-help/config/routes~2erb.md) · URLs: 1
@@ -19,7 +25,7 @@ In [Rails app `apps/help`](ruby-app/apps-help.md):
 
 ## Addresses to check
 
-A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. An address that uses it only through a gem, or through an object that the code does not name, is not in this list.
+A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. An address that uses it only through a URL that the code makes from a variable, a rewrite or a job is not in this list. An address that uses it only through a gem, or through an object that the code does not name, is not in this list.
 
 ## What the map did not look for
 
@@ -27,6 +33,7 @@ A page with the section "Addresses to check" names the addresses that can use it
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
+- calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function
 - constants that Ruby finds through an ancestor or by a name in a string
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
@@ -34,16 +41,15 @@ A page with the section "Addresses to check" names the addresses that can use it
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 
-6 of 12 parts have no description.
+5 of 11 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [JavaScript file `packages/lessons/index.js`](js-app/packages-lessons/index~2ejs.md) · [`packages/lessons/index.js`](../../packages/lessons/index.js)
-- [folder `apps/web/app`](js-app/apps-web/app.md) · [`apps/web/app/learn/page.tsx`](../../apps/web/app/learn/page.tsx)
 - [folder `apps/web/app/learn`](js-app/apps-web/app/learn.md) · [`apps/web/app/learn/page.tsx`](../../apps/web/app/learn/page.tsx)
 - [folder `apps/help/app`](ruby-app/apps-help/app.md) · [`apps/help/app/controllers/faqs_controller.rb`](../../apps/help/app/controllers/faqs_controller.rb)
 - [Rails controllers `apps/help/app/controllers`](ruby-app/apps-help/app/controllers.md) · [`apps/help/app/controllers/faqs_controller.rb`](../../apps/help/app/controllers/faqs_controller.rb)

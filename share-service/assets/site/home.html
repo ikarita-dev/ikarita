@@ -1,17 +1,17 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.31 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.34 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>ikarita: the map of your code</title>
-<meta name="description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.">
+<meta name="description" content="See the parts of your app, and how a request moves from the address to the code and the data. ikarita itself uses no LLM. It reads your code and draws the map: Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.31">
-<script src="/site/site.js?v=0.1.0-alpha.31"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.34">
+<script src="/site/site.js?v=0.1.0-alpha.34"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="ikarita: the map of your code">
-<meta property="og:description" content="ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.">
+<meta property="og:description" content="See the parts of your app, and how a request moves from the address to the code and the data. ikarita itself uses no LLM. It reads your code and draws the map: Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -39,61 +39,53 @@
 <main id="main">
 <section class="hero" aria-labelledby="title">
 <div class="in">
-<div>
 <h1 id="title">Understand any codebase at a glance.</h1>
 <p class="subtitle">The map of your code</p>
-<p class="lede">ikarita is a CLI tool. It reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code and draws a map of its parts. Git hooks and CI keep it current.</p>
-<p class="lede-note"><span class="nw">For macOS and Linux.</span> <span class="nw">Windows is not supported yet.</span></p>
-<div class="hero-agent">
-<h2>Let your agent do it</h2>
-<div class="command ask agent-ask"><code>Read <span class="nw">https://ikarita.dev/setup.md</span> <span class="nw">and follow it.</span></code><button type="button" class="copy" data-copy="Read https://ikarita.dev/setup.md and follow it." hidden>Copy</button></div>
-<p>Paste this line into Claude Code, Codex or another coding agent. Nothing is installed or changed until you say yes.</p>
-</div>
-<div class="actions">
-<a class="btn btn-quiet" href="#install">What it will do</a>
-<a class="btn btn-quiet" href="#by-hand">Do it yourself</a>
-</div>
-</div>
-<div class="term" role="figure" aria-label="The main commands">
-<div class="term-top" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-label">ikarita.dev</span></div>
-<ol>
-<li><code>ikarita map</code><span class="help">write the map</span></li>
-<li><code>ikarita open</code><span class="help">open it in the browser</span></li>
-<li><code>ikarita check</code><span class="help">fail in CI when it is old</span></li>
-<li><code>ikarita share --days 7</code><span class="help">make a locked link</span></li>
-<li><code>ikarita skill</code><span class="help">teach your agent to read it</span></li>
-</ol>
-</div>
+<p class="lede">See the parts of your app, and how a request moves from the address to the code and the data. The map updates at each commit.</p>
+<p class="no-llm">ikarita itself uses no LLM. It reads your code and draws the map.</p>
+<p class="lede-note languages">Languages: Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.</p>
 </div>
 </section>
 
 <section class="map" id="map" aria-labelledby="map-title">
 <div class="in">
-<h2 class="sr-only" id="map-title">The live map of an example repository</h2>
+<h2 class="sr-only" id="map-title">The live map of an example app</h2>
 <div class="tabs" role="tablist" aria-label="Four questions">
-<button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-position="open=dir:crates">What is the architecture now?</button>
-<button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-position="sel=crate:shop-core">What does each part do?</button>
-<button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-position="view=change&amp;open=dir:crates">What changed?</button>
-<button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-position="view=impact&amp;sel=crate:shop-store">What uses what?</button>
+<button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-next="view=structure" data-rails="view=structure">What is the architecture now?</button>
+<button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-next="sel=js-folder:lib" data-rails="sel=ruby-folder:app/services">What does each part do?</button>
+<button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-next="view=change" data-rails="view=change">What changed?</button>
+<button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-next="view=impact&amp;sel=js-folder:lib" data-rails="view=impact&amp;sel=ruby-folder:app/services">What uses what?</button>
 </div>
+<div class="map-top">
 <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
-<p>Each box is a part of the app. Open one to go deeper.</p>
-<figure class="shot pan small" data-pan-start="0"><img src="/site/img/structure.webp" width="1040" height="590" loading="lazy" alt="The structure view of example-shop with the folder crates/ open: its six crates, the relations between them, and the two data stores that they use."></figure>
+<p>A request comes in at the left. Follow the lines to the code and to the data.</p>
 </div>
 <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
 <p>Click a box to read what the part does.</p>
-<figure class="shot small card"><img src="/site/img/card.webp" width="380" height="564" loading="lazy" alt="The card of shop-core: what it does, and the parts that use it."></figure>
 </div>
 <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
-<p>See what is new, changed or removed since a commit.</p>
-<figure class="shot pan small small-close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="489" loading="lazy" alt="A part of the change view of example-shop: shop-notify is new, shop-core and shop-production changed, shop-store changed inside, shop-files may be affected, and shop-legacy-export is removed."></figure>
+<p>See what is new, changed or removed since a commit. Here, the payments are new.</p>
 </div>
 <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
 <p>Select a part to see what it uses and what uses it.</p>
-<figure class="shot pan small" data-pan-start="0.1"><img src="/site/img/impact.webp" width="1040" height="590" loading="lazy" alt="The impact view with shop-store selected: three parts use it, and it uses three parts."></figure>
 </div>
-<div class="frame"><iframe src="/example#open=dir:crates" title="The live map of example-shop"></iframe></div>
-<p class="caption">The live map of example-shop, an example repository. <a href="/example">Open it full size</a></p>
+</div>
+<div class="frame">
+<div class="same-app" role="radiogroup" aria-label="The same app in">
+<label><input type="radio" name="app" value="next" checked><span>Next.js</span></label>
+<label><input type="radio" name="app" value="rails"><span>Rails</span></label>
+</div>
+<iframe name="bare-map" title="The live map of a bike workshop in Next.js"></iframe>
+<figure class="shot small pan" data-app="next" data-tab="tab-1" data-pan-start="0"><img src="/site/img/next-structure.webp" width="995" height="669" loading="lazy" alt="The bike workshop in Next.js: a request goes from proxy.ts to the pages in app/, then to components/, db/ and lib/, to the database PostgreSQL, the e-mail server and Stripe."></figure>
+<figure class="shot small card" data-app="next" data-tab="tab-2" hidden><img src="/site/img/next-card.webp" width="380" height="624" loading="lazy" alt="The bike workshop in Next.js: the card of the folder lib/: what it does, and the parts that it uses and that use it."></figure>
+<figure class="shot small pan" data-app="next" data-tab="tab-3" data-pan-start="0.276" hidden><img src="/site/img/next-change.webp" width="995" height="669" loading="lazy" alt="The bike workshop in Next.js: the payments are new: Stripe, lib/ and the pages of an invoice have a mark."></figure>
+<figure class="shot small pan" data-app="next" data-tab="tab-4" data-pan-start="0.276" hidden><img src="/site/img/next-impact.webp" width="994" height="669" loading="lazy" alt="The bike workshop in Next.js: the folder lib/ is selected, with the parts that use it and the parts that it uses."></figure>
+<figure class="shot small pan" data-app="rails" data-tab="tab-1" data-pan-start="0" hidden><img src="/site/img/rails-structure.webp" width="895" height="606" loading="lazy" alt="The bike workshop in Rails: a request goes from the routes to the controllers, then to the models, the views and the services, to the database PostgreSQL, the e-mail server and Stripe."></figure>
+<figure class="shot small card" data-app="rails" data-tab="tab-2" hidden><img src="/site/img/rails-card.webp" width="380" height="624" loading="lazy" alt="The bike workshop in Rails: the card of the folder services/: what it does, and the parts that it uses and that use it."></figure>
+<figure class="shot small pan" data-app="rails" data-tab="tab-3" data-pan-start="0" hidden><img src="/site/img/rails-change.webp" width="895" height="606" loading="lazy" alt="The bike workshop in Rails: the payments are new: Stripe, the routes, controllers/ and services/ have a mark."></figure>
+<figure class="shot small pan" data-app="rails" data-tab="tab-4" data-pan-start="0" hidden><img src="/site/img/rails-impact.webp" width="894" height="606" loading="lazy" alt="The bike workshop in Rails: the folder services/ is selected, with the parts that use it and the parts that it uses."></figure>
+</div>
+<p class="caption">The live map of a bike workshop, an example app in <span class="app-name">Next.js</span>. <a href="/example">Open it full size</a></p>
 </div>
 </section>
 
@@ -106,9 +98,9 @@
 <div class="share-flow">
 <div class="term term-out" role="figure" aria-label="ikarita share and its output, shortened">
 <div class="term-top" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-label">your computer</span></div>
-<pre><code><span class="prompt">$</span> ikarita share 'sel=crate:shop-store'
-<span class="out">Shared the map of shop at commit 0214011.</span>
-<span class="url">https://ikarita.dev/s/<i>&lt;id&gt;</i>#k=<i>&lt;key&gt;</i>&amp;sel=crate:shop-store</span>
+<pre><code><span class="prompt">$</span> ikarita share 'sel=js-folder:lib'
+<span class="out">Shared the map of bike-workshop at commit 944ec9b.</span>
+<span class="url">https://ikarita.dev/s/<i>&lt;id&gt;</i>#k=<i>&lt;key&gt;</i>&amp;sel=js-folder:lib</span>
 <span class="out">The link stops on <i>&lt;date&gt;</i> (UTC). …</span>
 <span class="out">Each person who has the complete link can open the map and read the names of the files.</span></code></pre>
 </div>
@@ -117,8 +109,8 @@
 <p><a href="/privacy">How a shared map stays private</a></p>
 </div>
 <div class="browser" role="figure" aria-label="The browser of the teammate">
-<div class="browser-top" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="address">https://ikarita.dev/s/<i>&lt;id&gt;</i>#k=<i>&lt;key&gt;</i>&amp;sel=crate:shop-store</span></div>
-<figure class="shot pan browser-shot" data-pan-start="0.13"><img src="/site/img/shared.webp" width="1440" height="720" loading="lazy" alt="The shared page of example-shop in the browser, opened with shop-store selected: the three parts that use it, the three parts that it uses, and its card: Reads and writes orders, products and files."></figure>
+<div class="browser-top" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="address">https://ikarita.dev/s/<i>&lt;id&gt;</i>#k=<i>&lt;key&gt;</i>&amp;sel=js-folder:lib</span></div>
+<figure class="shot pan browser-shot" data-pan-start="0.13"><img src="/site/img/shared.webp" width="1440" height="720" loading="lazy" alt="The shared page of the bike workshop in the browser, opened with the folder lib/ selected: the lines to what uses it and to what it uses, and its card: the e-mails, the payments and the session of a mechanic."></figure>
 </div>
 </div>
 </div>
@@ -126,24 +118,8 @@
 
 <section class="install" id="install" aria-labelledby="install-title">
 <div class="in">
+<div class="install-head">
 <h2 class="section-title" id="install-title">Install</h2>
-<div class="agent-way" id="prompt">
-<h3 class="way-title">Let your agent do it</h3>
-<p class="agent-lede">Open Claude Code, Codex or another coding agent in your repository, and paste this line:</p>
-<div class="command ask agent-ask"><code>Read <span class="nw">https://ikarita.dev/setup.md</span> <span class="nw">and follow it.</span></code><button type="button" class="copy" data-copy="Read https://ikarita.dev/setup.md and follow it." hidden>Copy</button></div>
-<h4 id="agent-steps">What your agent will do</h4>
-<ol class="agent-steps" aria-labelledby="agent-steps">
-<li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
-<li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/#agent-list">See an example</a></li>
-<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.31</span> and its skill for agents, with the official script.</li>
-<li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
-</ol>
-<p class="agent-promise">Nothing is installed or changed until you say yes.</p>
-<p class="agent-never">No <code>sudo</code>, no password, no change in your code. ikarita sends nothing unless you ask for a link.</p>
-<p class="agent-read">You can read all of it before you paste: <a href="/setup.md">setup.md</a>, the instructions, and <a href="/install.sh">install.sh</a>, the script.</p>
-</div>
-<div class="by-hand" id="by-hand">
-<h3 class="way-title">Or do it yourself</h3>
 <ul class="platforms" aria-label="Platforms">
 <li><span class="platform" role="group" tabindex="0" aria-label="macOS: Supported" aria-describedby="platform-macos">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M12.6 3c-1.6 3.4-2.1 6.6-1.6 9.6h1.8c-.1 2.9.3 5.7 1 8.4"/><path d="M8 8.2v1.6M16 8.2v1.6"/><path d="M7.6 15.4c2.7 1.8 6.1 1.8 8.8 0"/></svg>
@@ -161,16 +137,34 @@
 <span class="platform-tip" role="tooltip" id="platform-windows">Windows is not supported yet</span>
 </span></li>
 </ul>
-<p class="needs">It needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript, Ruby, PHP and Python need nothing more.</p>
+</div>
+<div class="agent-way" id="prompt">
+<h3 class="way-title">With your agent</h3>
+<p class="agent-lede">Open Claude Code, Codex or another coding agent in your repository, and paste this line:</p>
+<div class="command ask agent-ask"><code>Read <span class="nw">https://ikarita.dev/setup.md</span> <span class="nw">and follow it.</span></code><button type="button" class="copy" data-copy="Read https://ikarita.dev/setup.md and follow it." hidden>Copy</button></div>
+<p class="agent-promise">Nothing is installed or changed until you say yes.</p>
+<h4 id="agent-steps">What your agent will do</h4>
+<ol class="agent-steps" aria-labelledby="agent-steps">
+<li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
+<li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/#agent-list">See an example</a></li>
+<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.34</span> and its skill for agents, with the official script.</li>
+<li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
+</ol>
+<p class="agent-never">No <code>sudo</code>, no password, no change in your code. ikarita sends nothing unless you ask for a link.</p>
+<p class="agent-read">You can read all of it before you paste: <a href="/setup.md">setup.md</a>, the instructions, and <a href="/install.sh">install.sh</a>, the script.</p>
+</div>
+<div class="by-hand" id="by-hand">
+<h3 class="way-title">In your terminal</h3>
+<p class="needs">ikarita needs git 2.31 or later. Rust code also needs <code>cargo</code>, and Go code needs <code>go</code>. TypeScript, JavaScript, Ruby, PHP and Python need nothing more.</p>
 <div class="options">
 <div class="option">
 <h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.31</span> and the skill for your agents. No Rust needed.</p>
+<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.34</span> and the skill for your agents. No Rust needed.</p>
 </div>
 <div class="option">
 <h4>With Rust</h4>
-<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.31</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.31" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.34</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.34" hidden>Copy</button></div>
 <p class="option-note">It builds ikarita in one to two minutes. It needs Rust 1.89 or later and a <span class="nw">C compiler.</span> <a class="nw" href="/guide/#install">The way with no build</a></p>
 </div>
 </div>

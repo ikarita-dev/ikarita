@@ -10,6 +10,18 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## The path of a request
+
+In [Next.js app `apps/web`](js-app/apps-web.md):
+
+- The way in: [folder `apps/web/app`](js-app/apps-web/app.md) · URLs: 1
+- The code that answers: [folder `apps/web/app`](js-app/apps-web/app.md)
+- The pages: [folder `apps/web/app`](js-app/apps-web/app.md)
+
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that use its file: check them after a change of it. An address that uses it only through a URL that the code makes from a variable, a rewrite or a job is not in this list.
+
 ## What the map did not look for
 
 - JavaScript and TypeScript files outside a package and a website
@@ -18,17 +30,18 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
+- calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 
-9 of 9 parts have no description.
+8 of 8 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
@@ -39,7 +52,6 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [TypeScript file `packages/money/src/index.ts`](js-app/packages-money/src/index~2ets.md) · [`packages/money/src/index.ts`](../../packages/money/src/index.ts)
 - [TypeScript file `packages/money/src/types.ts`](js-app/packages-money/src/types~2ets.md) · [`packages/money/src/types.ts`](../../packages/money/src/types.ts)
 - [JavaScript file `tools/report/main.mjs`](js-app/tools-report/main~2emjs.md) · [`tools/report/main.mjs`](../../tools/report/main.mjs)
-- [folder `apps/web/app`](js-app/apps-web/app.md) · [`apps/web/app/page.tsx`](../../apps/web/app/page.tsx)
 - [folder `packages/money/src`](js-app/packages-money/src.md) · [`packages/money/src/index.ts`](../../packages/money/src/index.ts)
 
 ## The top of the repository

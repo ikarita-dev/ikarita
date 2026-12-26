@@ -64,4 +64,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `apps/web/app`](apps-web/app.md) · No description yet. · uses 0, used by 2
+- [folder `apps/web/app`](apps-web/app.md) · Folder. · uses 0, used by 2

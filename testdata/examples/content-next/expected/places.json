@@ -70,86 +70,163 @@
     },
     {
       "open": "js-app:.",
-      "width": 582,
-      "height": 630,
-      "rowCount": 5,
+      "width": 804,
+      "height": 600,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 696,
+        "height": 336,
+        "heightNow": 336
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 257.6,
+        "x": 108,
+        "y": 94,
+        "width": 335,
         "height": 28,
-        "text": "Next.js app school-web · 3 inside"
+        "text": "Next.js app school-web · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "content-next",
-          "x": 155.2,
-          "y": 30,
+          "x": 296.2,
+          "y": 24,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "js-app:.",
           "text": "school-web",
-          "x": 306.8,
-          "y": 30,
+          "x": 447.8,
+          "y": 24,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M366.8 64C366.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
+      "contains": "M507.8 58V84",
       "boxes": [
         {
           "part": "js-folder:app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 288,
+          "height": 240,
+          "look": "frame",
+          "name": "app/"
         },
         {
-          "part": "static-folder:public",
+          "part": "js-folder:app/api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 132,
+          "y": 177,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "api/"
+        },
+        {
+          "part": "js-folder:app/api/search",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 213,
+          "width": 222,
+          "height": 30,
+          "look": "small",
+          "name": "search/",
+          "text": "GET /api/search"
+        },
+        {
+          "part": "js-folder:app/learn",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 249,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "learn/",
+          "text": "/learn"
+        },
+        {
+          "part": "js-folder:app/learn/[slug]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 285,
+          "width": 222,
+          "height": 30,
+          "look": "small",
+          "name": "[slug]/",
+          "text": "/learn/[slug]"
+        },
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 321,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/"
         },
         {
           "part": "js-folder:lib",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 189,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 132,
+          "width": 228,
+          "height": 96,
+          "look": "large",
+          "name": "lib/",
+          "text": "1 file"
+        },
+        {
+          "part": "static-folder:public",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 276,
+          "width": 228,
+          "height": 42,
+          "look": "small",
+          "name": "public/",
+          "text": "5 files"
         },
         {
           "part": "content-folder:content",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 205,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 528,
+          "y": 480,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
@@ -157,25 +234,84 @@
           "from": "js-folder:app",
           "to": "js-folder:lib",
           "removed": false,
-          "path": "M172 298C172 321.5 291 321.5 291 345",
+          "path": "M396 216L509 216",
           "arrow": {
-            "x": 291,
-            "y": 352,
-            "direction": "down"
+            "x": 516,
+            "y": 216,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 441,
+            "y": 207
           }
+        },
+        {
+          "from": "js-folder:app/api/search",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M372 216L509 216",
+          "arrow": {
+            "x": 516,
+            "y": 216,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/learn",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M372 252L520 252Q528 252 528 244L528 235",
+          "arrow": {
+            "x": 528,
+            "y": 228,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/learn/[slug]",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M372 288L496 288Q504 288 504 280L504 272Q504 264 512 264L532 264Q540 264 540 256L540 235",
+          "arrow": {
+            "x": 540,
+            "y": 228,
+            "direction": "up"
+          },
+          "quiet": true
         },
         {
           "from": "js-folder:lib",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M291 448L291 468L291 484L291 539",
+          "path": "M744 216L750 216Q756 216 756 222L756 484Q756 492 748 492L739 492",
           "arrow": {
-            "x": 291,
-            "y": 546,
-            "direction": "down"
+            "x": 732,
+            "y": 492,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads content",
+            "x": 651,
+            "y": 358
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
     },
     {
       "open": "js-folder:app",

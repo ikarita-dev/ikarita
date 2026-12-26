@@ -97,20 +97,15 @@ fn words(source: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-/// The site says where the program runs in the hero and at Install, the
-/// guide says it at Install, and the README says the same (D108, D202).
+/// The site says where the program runs at Install, on the home page and in
+/// the guide, and the README says the same (D108, D202, D943).
 #[test]
 fn each_place_to_install_says_that_windows_is_not_supported() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let source = |file: &str| std::fs::read_to_string(root.join(file)).expect(file);
     let home = source("share-service/site/home.html");
-    let (hero, rest) = home.split_once("id=\"map\"").expect("the live map");
-    assert!(
-        words(hero).contains("For macOS and Linux. Windows is not supported yet."),
-        "the hero"
-    );
     let start = source("share-service/site/guide/start.html");
-    for (page, text) in [("home", rest), ("start", start.as_str())] {
+    for (page, text) in [("home", home.as_str()), ("start", start.as_str())] {
         let (_, install) = text.split_once("id=\"install\"").expect("Install");
         let (install, _) = install.split_once("</section>").expect("its end");
         assert_eq!(install.matches("{{PLATFORMS}}").count(), 1, "{page}");

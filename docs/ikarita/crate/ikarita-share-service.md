@@ -71,13 +71,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-share-service::cloudflare`](ikarita-share-service/cloudflare.md) · The real platform: the bindings of `wrangler.toml` in the Workers runtime (14b, "The parts of the service"), and the request and the answer of the runtime. · uses 3, used by 0
 - [module `ikarita-share-service::route`](ikarita-share-service/route.md) · The routes of the service (14b, "The API, version 1"), with no other route: each request goes through `answer`, which gives each header of the answer in one place (14e). · uses 7, used by 0
 - [module `ikarita-share-service::sweep`](ikarita-share-service/sweep.md) · The scheduled handler (14b, "Expiry", guard 2): it lists `shares/` page by page and deletes each share whose `expires` is not after the time of the run, with at most 40 calls to the bucket in one run. · uses 2, used by 0
-- [static folder `share-service/assets`](ikarita-share-service/static-folder-assets.md) · Static folder: files `61 .js, 44 .html, 31 .css, 23 other`. · uses 0, used by 0
+- [static folder `share-service/assets`](ikarita-share-service/static-folder-assets.md) · Static folder: files `67 .js, 48 .html, 34 .css, 29 other`. · uses 0, used by 0
 
 ### Row 2
 
 - [module `ikarita-share-service::api`](ikarita-share-service/api.md) · The API version 1 (14b): `POST /api/v1/shares`, and `GET` and `DELETE` of `/api/v1/shares/<id>`. · uses 6, used by 1
 - [module `ikarita-share-service::pages`](ikarita-share-service/pages.md) · The pages and the files of the service (14b, 14e): `GET /s/<id>`, the files of a view at `/v/<version>/<file>`, and the pages `not-found`, `no-page`, `stopped` and `service-error`. · uses 5, used by 2
-- [module `ikarita-share-service::site`](ikarita-share-service/site.md) · The pages and the files of the site (D180, 14e "The pages of the service"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the live map at `/example`, `/robots.txt`, `/sitemap.xml`, the install script at `/install.sh`, the pages for agents at `/llms.txt` and `/setup.md`, and the files at `/site/<path>`. · uses 3, used by 1
+- [module `ikarita-share-service::site`](ikarita-share-service/site.md) · The pages and the files of the site (D180, 14e "The pages of the service"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the live maps at `/example` and `/example/rails`, `/robots.txt`, `/sitemap.xml`, the install script at `/install.sh`, the pages for agents at `/llms.txt` and `/setup.md`, and the files at `/site/<path>`. · uses 3, used by 1
 
 ### Row 3
 

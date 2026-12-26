@@ -114,22 +114,21 @@ fn the_guide_shows_the_list_of_the_runbook() {
     assert!(start.contains(&format!("<pre class=\"g-out\"><code>{list}</code></pre>")));
 }
 
-/// The way with the agent comes before the way by hand, with the one line
+/// The way with the agent comes before the way in the terminal, with the one line
 /// and the promise, in each place to install.
 #[test]
 fn each_place_to_install_shows_the_way_with_the_agent_first() {
     let promise = "Nothing is installed or changed until you say yes";
-    for (file, line, times) in [
-        ("share-service/site/home.html", "{{PROMPT}}", 2),
-        ("share-service/site/guide/start.html", "{{PROMPT}}", 1),
+    for (file, line) in [
+        ("share-service/site/home.html", "{{PROMPT}}"),
+        ("share-service/site/guide/start.html", "{{PROMPT}}"),
         (
             "README.md",
             "\nRead https://ikarita.dev/setup.md and follow it.\n",
-            1,
         ),
     ] {
         let text = source(file);
-        assert_eq!(text.matches(line).count(), times, "{file}");
+        assert_eq!(text.matches(line).count(), 1, "{file}");
         let agent = text.find(line).expect("the line");
         let hand = text.find("/install.sh | sh").expect("the script");
         assert!(agent < hand, "{file}");
@@ -146,8 +145,8 @@ fn each_place_to_install_shows_the_way_with_the_agent_first() {
 #[test]
 fn the_runbook_names_the_languages_of_the_home_page() {
     let home = source("share-service/site/home.html");
-    let (_, rest) = home.split_once("It reads ").expect("the languages");
-    let (languages, _) = rest.split_once(" code and draws").expect("their end");
+    let (_, rest) = home.split_once("Languages: ").expect("the languages");
+    let (languages, _) = rest.split_once('.').expect("their end");
     let setup = setup();
     let setup = setup.split_whitespace().collect::<Vec<_>>().join(" ");
     assert!(

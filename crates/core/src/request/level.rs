@@ -4,14 +4,14 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-use ikarita_model::{FactKind, Map, Relation, Role, StableName};
+use ikarita_model::{FactKind, Map, Relation, Role, StableName, Station};
 
 use super::changed::{Changed, More};
 use super::items::{Builder, Cut};
 use super::layout::{Layout, has_two_columns};
 use super::lines::Boxes;
 use super::outside;
-use super::{Item, LineLook, Request, all_items, alone, data};
+use super::{Item, LineLook, Request, all_items, alone, data, folders};
 use crate::addresses;
 use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, RelationKey};
 
@@ -20,6 +20,9 @@ use crate::levels::{Band, Index, Level, LevelLine, MapLevels, PictureBox, Relati
 const MOST: [usize; 5] = [12, 10, 8, 6, 4];
 const WIDTH: i32 = 1460;
 const HEIGHT: i32 = 930;
+/// The same with a folder that is its own routes: its rows are the URLs, so
+/// the picture has them at 75 %.
+const HEIGHT_OF_TREE: i32 = 1010;
 
 /// The level as the picture of a request, when its open part is an App with
 /// a way in and an answer; else the level as it is.
@@ -52,7 +55,8 @@ pub(crate) fn with_request(
     if !builder.has_request(at) {
         return level;
     }
-    let all = builder.items(at);
+    let mut all = builder.items(at);
+    folders::show_callers(&mut all, index);
     let old = before.map(|before| &before.index);
     let uses = alone::uses(index.map, &app);
     let old = old.map(|old| (old, alone::uses(old.map, &app)));
@@ -77,6 +81,7 @@ pub(crate) fn with_request(
     } else {
         MOST.map(|most| (most, most)).to_vec()
     };
+    let has_whole = all_items(&all).iter().any(|item| item.whole);
     let mut best = level.clone();
     let mut chosen = tries[0];
     for most in tries {
@@ -89,7 +94,8 @@ pub(crate) fn with_request(
         let frame = Layout::new(&app, &request.items, more, 0, 0).frame;
         let notes = data::notes_of(index.map, index.part(at), &best.boxes, 0);
         let below = outside::height(&best.boxes, frame.width, &notes);
-        if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= HEIGHT
+        let height = if has_whole { HEIGHT_OF_TREE } else { HEIGHT };
+        if frame.width + outside::SIDES <= WIDTH && frame.height + below + outside::ABOVE <= height
         {
             break;
         }
@@ -105,8 +111,16 @@ pub(crate) fn with_request(
 }
 
 /// The parts that call an outside service with a name, or that send e-mails:
-/// a web address says less than a folder of the App.
+/// a web address says less than a folder of the App. In an App whose folders
+/// are its routes, also the ones that read a content folder: no folder name
+/// says it there (33g).
 fn callers(map: &Map) -> HashSet<&StableName> {
+    let whole = [Station::WayIn, Station::Answer, Station::Page];
+    let has_whole = map.parts.iter().any(|part| part.stations == whole);
+    let is_content = |name: &StableName| {
+        let found = map.parts.binary_search_by(|part| part.name.cmp(name));
+        found.is_ok_and(|at| map.parts[at].role == Role::Data && map.parts[at].is_folder_part())
+    };
     let is_service = |name: &StableName| {
         let found = map.parts.binary_search_by(|part| part.name.cmp(name));
         found.is_ok_and(|at| {
@@ -121,7 +135,7 @@ fn callers(map: &Map) -> HashSet<&StableName> {
     let calls = map
         .relations
         .iter()
-        .filter(|r| is_service(&r.to) || sends(r));
+        .filter(|r| is_service(&r.to) || sends(r) || has_whole && is_content(&r.to));
     calls.map(|relation| &relation.from).collect()
 }
 

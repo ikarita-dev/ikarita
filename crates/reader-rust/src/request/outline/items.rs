@@ -3,18 +3,17 @@
 
 use std::collections::HashMap;
 
-use syn::{
-    Expr, Fields, File, FnArg, GenericParam, Generics, ImplItem, Item, Path, ReturnType, Signature,
-    TraitItem, Type, TypeParamBound, WherePredicate,
-};
+use syn::{Expr, Fields, File, FnArg, ImplItem, Item, ReturnType, Signature, TraitItem};
 
+use super::around::{Around, bounds_of, names_of};
 use super::body::Body;
 use super::macros::macro_item;
 use super::text::{has_sql, text_of};
 use super::{
-    Constant, Function, Names, Outline, STEPS, TextPart, TraitOf, TypeItem, TypeKind, TypeText,
+    Constant, Function, Names, Outline, STEPS, TextPart, TraitOf, TypeInside, TypeItem, TypeKind,
+    TypeText,
 };
-use crate::patterns::template_of;
+use crate::patterns::{line_of, template_of};
 use crate::source::unraw;
 
 /// The longest text of a constant that is not SQL.
@@ -38,15 +37,6 @@ pub(super) struct Items {
     pub module: Names,
     /// The steps that the file can still have.
     pub left: usize,
-}
-
-/// The type and the trait around a function, and its type parameters.
-#[derive(Clone, Default)]
-pub(super) struct Around {
-    pub owner: Option<TypeText>,
-    pub of_trait: Option<Names>,
-    /// The trait of each type parameter.
-    pub bounds: HashMap<String, TypeText>,
 }
 
 impl Items {
@@ -95,6 +85,10 @@ impl Items {
                             let name = item.ident.to_string();
                             self.constant(&name, &item.expr, around.owner.clone());
                         }
+                        ImplItem::Type(item) => {
+                            let ty = around.type_text(&item.ty);
+                            self.type_inside(&item.ident, &around, ty);
+                        }
                         _ => {}
                     }
                 }
@@ -108,22 +102,27 @@ impl Items {
                 };
                 self.named(name, TypeKind::Trait, None);
                 for inside in &item.items {
-                    if let TraitItem::Fn(item) = inside {
-                        self.function(&item.sig, item.default.as_ref(), &around);
+                    match inside {
+                        TraitItem::Fn(item) => {
+                            self.function(&item.sig, item.default.as_ref(), &around);
+                        }
+                        TraitItem::Const(item) => {
+                            if let Some((_, value)) = &item.default {
+                                let name = item.ident.to_string();
+                                self.constant(&name, value, around.owner.clone());
+                            }
+                        }
+                        TraitItem::Type(item) => {
+                            let ty = around.bound(item.bounds.iter());
+                            self.type_inside(&item.ident, &around, ty);
+                        }
+                        _ => {}
                     }
                 }
             }
             Item::Struct(item) => {
                 let around = Around::of(&item.generics);
-                let field = |(at, field): (usize, &syn::Field)| {
-                    let name = field.ident.as_ref();
-                    let name = name.map_or_else(|| at.to_string(), unraw);
-                    (name, around.type_text(&field.ty))
-                };
-                let fields = match &item.fields {
-                    Fields::Unit => Vec::new(),
-                    fields => fields.iter().enumerate().map(field).collect(),
-                };
+                let fields = fields_of(&around, "", &item.fields).collect();
                 let name = unraw(&item.ident);
                 let template = template_of(&item.attrs).map(|(path, _)| path);
                 self.named(name, TypeKind::Fields(fields), template);
@@ -131,7 +130,14 @@ impl Items {
             Item::Enum(item) => {
                 let name = unraw(&item.ident);
                 let template = template_of(&item.attrs).map(|(path, _)| path);
-                self.named(name, TypeKind::Fields(Vec::new()), template);
+                let around = Around::of(&item.generics);
+                let fields = item.variants.iter().flat_map(|own| {
+                    let variant = format!("{}.", unraw(&own.ident));
+                    fields_of(&around, &variant, &own.fields)
+                });
+                // Most enums hold no value of the repository.
+                let fields = fields.filter(|(_, ty)| *ty != TypeText::Unknown);
+                self.named(name, TypeKind::Fields(fields.collect()), template);
             }
             Item::Type(item) => {
                 let alias = Around::of(&item.generics).type_text(&item.ty);
@@ -157,6 +163,17 @@ impl Items {
         });
     }
 
+    fn type_inside(&mut self, name: &syn::Ident, around: &Around, ty: TypeText) {
+        if let Some(owner) = around.owner.clone().filter(|_| ty != TypeText::Unknown) {
+            self.outline.inside.push(TypeInside {
+                module: self.module.clone(),
+                owner,
+                name: unraw(name),
+                ty,
+            });
+        }
+    }
+
     fn constant(&mut self, name: &str, value: &Expr, owner: Option<TypeText>) {
         let Some(text) = text_of(value, true) else {
             return;
@@ -165,7 +182,13 @@ impl Items {
             TextPart::Fixed(text) => text.len(),
             _ => 0,
         };
-        if !has_sql(&text) && text.iter().map(bytes).sum::<usize>() > SHORT {
+        // `(SELECT …) recent`: a part of a longer text.
+        let is_part = |part: &TextPart| match part {
+            TextPart::Fixed(text) => text.contains("SELECT ") || text.contains("select "),
+            _ => false,
+        };
+        let is_long = text.iter().map(bytes).sum::<usize>() > SHORT;
+        if is_long && !has_sql(&text) && !text.iter().any(is_part) {
             return;
         }
         self.outline.constants.push(Constant {
@@ -214,126 +237,23 @@ impl Items {
         }
         body.whole(block);
         (made.steps, made.gives) = body.done();
+        let last = block.brace_token.span.close();
+        made.lines = Some((line_of(sig.fn_token.span), line_of(last)));
         self.outline.functions.push(made);
     }
 }
 
-impl Around {
-    fn of(generics: &Generics) -> Self {
-        Around {
-            bounds: bounds_of(generics, HashMap::new()),
-            ..Around::default()
-        }
-    }
-
-    /// The type as a text: `Self` is the type of the `impl` block, and a
-    /// type parameter is its first trait.
-    pub(super) fn type_text(&self, ty: &Type) -> TypeText {
-        match ty {
-            Type::Path(path) if path.qself.is_none() => {
-                let names = names_of(&path.path);
-                if let [one] = names.as_slice() {
-                    if one == "Self" {
-                        return self.owner.clone().unwrap_or_default();
-                    }
-                    if let Some(bound) = self.bounds.get(one) {
-                        return bound.clone();
-                    }
-                }
-                let args = path.path.segments.last().map(|last| &last.arguments);
-                let args = match args {
-                    Some(syn::PathArguments::AngleBracketed(args)) => args
-                        .args
-                        .iter()
-                        .filter_map(|arg| match arg {
-                            syn::GenericArgument::Type(ty) => Some(self.type_text(ty)),
-                            _ => None,
-                        })
-                        .collect(),
-                    _ => Vec::new(),
-                };
-                TypeText::Path(names, args)
-            }
-            Type::Reference(reference) => self.type_text(&reference.elem),
-            Type::Paren(paren) => self.type_text(&paren.elem),
-            Type::Group(group) => self.type_text(&group.elem),
-            Type::Slice(slice) => self.type_text(&slice.elem),
-            Type::Array(array) => self.type_text(&array.elem),
-            Type::Tuple(tuple) if !tuple.elems.is_empty() => {
-                TypeText::Tuple(tuple.elems.iter().map(|ty| self.type_text(ty)).collect())
-            }
-            Type::ImplTrait(ty) => self.bound(ty.bounds.iter()),
-            Type::TraitObject(ty) => self.bound(ty.bounds.iter()),
-            _ => TypeText::Unknown,
-        }
-    }
-
-    /// The first trait that is not a marker; `impl Future<Output = T>` and
-    /// `impl Iterator<Item = T>` give `T`.
-    fn bound<'b>(&self, bounds: impl Iterator<Item = &'b TypeParamBound>) -> TypeText {
-        for bound in bounds {
-            let TypeParamBound::Trait(bound) = bound else {
-                continue;
-            };
-            let Some(last) = bound.path.segments.last() else {
-                continue;
-            };
-            if ["Send", "Sync", "Clone", "Copy", "Debug", "Unpin", "Sized"]
-                .iter()
-                .any(|marker| last.ident == marker)
-            {
-                continue;
-            }
-            if let syn::PathArguments::AngleBracketed(args) = &last.arguments {
-                let inner = args.args.iter().find_map(|arg| match arg {
-                    syn::GenericArgument::AssocType(pair) => Some(self.type_text(&pair.ty)),
-                    _ => None,
-                });
-                if let Some(inner) = inner {
-                    return inner;
-                }
-            }
-            return TypeText::Path(names_of(&bound.path), Vec::new());
-        }
-        TypeText::Unknown
-    }
-}
-
-/// The trait of each type parameter, over the ones of the code around it.
-fn bounds_of(
-    generics: &Generics,
-    mut bounds: HashMap<String, TypeText>,
-) -> HashMap<String, TypeText> {
-    let around = Around::default();
-    for param in &generics.params {
-        if let GenericParam::Type(param) = param {
-            let bound = around.bound(param.bounds.iter());
-            bounds.insert(param.ident.to_string(), bound);
-        }
-    }
-    let predicates = generics.where_clause.iter().flat_map(|own| &own.predicates);
-    for predicate in predicates {
-        if let WherePredicate::Type(predicate) = predicate
-            && let Type::Path(path) = &predicate.bounded_ty
-            && let Some(name) = path.path.get_ident()
-        {
-            let bound = around.bound(predicate.bounds.iter());
-            if bound != TypeText::Unknown {
-                bounds.insert(name.to_string(), bound);
-            }
-        }
-    }
-    bounds
-}
-
-/// The names of a path; an empty first name for a path that starts with
-/// `::`.
-pub(super) fn names_of(path: &Path) -> Names {
-    let mut names = Vec::with_capacity(path.segments.len() + 1);
-    if path.leading_colon.is_some() {
-        names.push(String::new());
-    }
-    let segments = path.segments.iter();
-    names.extend(segments.map(|segment| unraw(&segment.ident)));
-    names
+/// The fields with their types; a field with no name has its number.
+/// `variant` is the text in front of each name.
+fn fields_of<'f>(
+    around: &'f Around,
+    variant: &str,
+    fields: &'f Fields,
+) -> impl Iterator<Item = (String, TypeText)> + use<'f> {
+    let variant = variant.to_owned();
+    fields.iter().enumerate().map(move |(at, field)| {
+        let name = field.ident.as_ref();
+        let name = name.map_or_else(|| at.to_string(), unraw);
+        (format!("{variant}{name}"), around.type_text(&field.ty))
+    })
 }

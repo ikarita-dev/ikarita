@@ -17,6 +17,9 @@ pub struct Position {
     pub view: Option<String>,
     pub open: Option<String>,
     pub sel: Option<String>,
+    /// The commit whose places the change view marks (36a): only the page of
+    /// the local server has the commits.
+    pub commit: Option<String>,
     /// The label of an address that the page follows (35a).
     pub follow: Option<String>,
 }
@@ -45,10 +48,11 @@ impl Position {
                 "view" => &mut position.view,
                 "open" => &mut position.open,
                 "sel" => &mut position.sel,
+                "commit" => &mut position.commit,
                 "follow" => &mut position.follow,
                 _ => {
                     return Err(bad(format!(
-                        "'{key}' is not a key of a position (view, open, sel, follow)"
+                        "'{key}' is not a key of a position (view, open, sel, commit, follow)"
                     )));
                 }
             };
@@ -70,6 +74,9 @@ impl Position {
             return Err(bad(
                 "'follow' cannot be together with 'sel' or 'view'".to_owned()
             ));
+        }
+        if position.commit.is_some() && position.view.as_deref() != Some("change") {
+            return Err(bad("'commit' needs 'view=change'".to_owned()));
         }
         Ok(position)
     }
@@ -109,8 +116,17 @@ impl Position {
         Ok(())
     }
 
+    /// The position for a map that leaves the computer: it has no commits.
+    #[must_use]
+    pub fn leaving(&self) -> Position {
+        Position {
+            commit: None,
+            ..self.clone()
+        }
+    }
+
     /// The canonical text (12f): the keys in the order `view`, `open`,
-    /// `sel`, `follow`, each value encoded, with each key that has its default left
+    /// `sel`, `commit`, `follow`, each value encoded, with each key that has its default left
     /// out. `home_open` is the open part of home (07b).
     #[must_use]
     pub fn canonical(&self, home_open: Option<&str>) -> String {
@@ -129,6 +145,9 @@ impl Position {
         }
         if let Some(sel) = &self.sel {
             items.push(format!("sel={}", encode(sel)));
+        }
+        if let Some(commit) = &self.commit {
+            items.push(format!("commit={}", encode(commit)));
         }
         if let Some(follow) = &self.follow {
             items.push(format!("follow={}", encode(follow)));

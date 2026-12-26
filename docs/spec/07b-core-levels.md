@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:50:00+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -253,7 +253,9 @@ counts and the entries of `notLookedFor` (see
 
 Example: in `rust-one-crate`, level 1 has one crate and no data store. When
 that crate has modules, home has it open; else home is level 1. `example-shop` has 7 code parts on level 1, so
-home is level 1 with nothing open.
+home is level 1 with nothing open. When one App answers the requests of the
+repository, home has that App open: the rule and its exceptions are in
+[33f](/spec/33f-request-map-rails.md), "The first picture" (D887, D899, D909).
 
 # The neighbours of a part
 

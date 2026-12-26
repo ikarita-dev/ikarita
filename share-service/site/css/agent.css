@@ -1,31 +1,32 @@
-/* The install by an agent (30b): the line to paste, in the hero, at
-   Install and in the guide, and what the agent does with it. The line is
-   the clearest thing of its place by its size. */
+/* The install by an agent (30b): the line to paste, at Install
+   and in the guide, and what the agent does with it. The line is
+   as high as a button: its place says that it comes first. */
 
-.agent-ask { border-color: var(--strong); background: var(--bg); }
-.agent-ask code { color: var(--strong); font-weight: 500; }
+.command.agent-ask { align-items: center; min-height: 44px; background: var(--bg); }
+.command.agent-ask code { padding: 9px 6px 9px 14px; color: var(--strong); font-size: 15.5px; letter-spacing: -0.005em; font-weight: 500; line-height: 1.5; }
 .agent-ask .copy {
-  min-width: 100px;
-  border-left-color: var(--strong);
-  background: var(--strong);
-  color: var(--bg);
-  font-size: 15px;
+  min-width: 0;
+  min-height: 32px;
+  margin-right: 5px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--panel-3);
+  color: var(--strong);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
 }
-.agent-ask .copy:hover, .agent-ask .copy[data-done] { background: var(--soft); color: var(--bg); }
-.agent-ask .copy:focus-visible { outline-offset: -5px; }
+.agent-ask .copy:hover { background: var(--line-bright); }
+.agent-ask .copy[data-done] { background: var(--panel-3); color: var(--accent-strong); }
+.agent-ask .copy:focus-visible { outline: 2px solid var(--strong); outline-offset: 1px; }
 
-.hero-agent { margin-top: var(--s-4); }
-.hero-agent h2 { font-size: 20px; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
-.hero-agent .command { min-height: 60px; margin-top: 12px; }
-.hero-agent .command code { font-size: 18px; }
-.hero-agent p { margin-top: 12px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+.no-llm strong { color: var(--strong); font-weight: 600; }
 
 .way-title { font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
 .agent-way { margin-top: var(--s-4); }
 .agent-lede { margin-top: 12px; color: var(--soft); font-size: 18px; }
-.agent-way .command { min-height: 80px; margin-top: var(--s-3); }
-.agent-way .command code { padding: 16px 24px; font-size: clamp(20px, 2vw, 25px); letter-spacing: -0.01em; }
-.agent-way .agent-ask .copy { min-width: 128px; font-size: 17px; }
+.agent-way .command { max-width: 464px; margin-top: var(--s-2); }
 .agent-way h4 { margin-top: var(--s-4); font-size: 17px; font-weight: 650; }
 .agent-steps {
   display: grid;
@@ -39,29 +40,29 @@
 .agent-steps li { padding-top: 14px; border-top: 1px solid var(--line-bright); color: var(--soft); font-size: 16px; line-height: 1.5; counter-increment: step; }
 .agent-steps strong { display: block; margin-bottom: 4px; color: var(--strong); font-weight: 650; }
 .agent-steps strong::before { content: counter(step) ". "; color: var(--accent-strong); }
-.agent-promise { margin-top: var(--s-4); color: var(--strong); font-size: 20px; font-weight: 650; line-height: 1.35; }
-.agent-never, .agent-read { margin-top: 8px; color: var(--soft); }
+.agent-promise { margin-top: 12px; color: var(--strong); font-weight: 600; }
+.agent-never { margin-top: var(--s-4); color: var(--soft); }
+.agent-read { margin-top: 8px; color: var(--soft); }
 .by-hand { margin-top: 64px; padding-top: var(--s-4); border-top: 1px solid var(--line); }
 
 /* The guide: the same line, then what happens next. */
-.g-text .agent-ask { min-height: 64px; }
-.g-text .agent-ask code { padding-inline: 18px; font-size: 19px; }
+.g-text .agent-ask { max-width: 464px; }
 .g-steps { display: grid; gap: var(--s-2); margin: var(--s-2) 0 0; padding-left: 1.4em; color: var(--soft); }
 .g-steps li { padding-left: 4px; }
 .g-steps li::marker { color: var(--accent-strong); font-weight: 650; }
 .g-steps strong { color: var(--strong); font-weight: 650; }
 .g-does { margin-top: 10px; }
 
+/* Two lines: the address, then the rest beside the same small button. */
+@media (max-width: 1100px) {
+  .command.agent-ask code { padding: 8px 2px 8px 12px; font-size: min(15px, 4vw); }
+  .command.agent-ask .copy { margin-right: 4px; padding: 0 6px; font-size: 13.5px; }
+}
 @media (max-width: 1023px) {
   .agent-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .agent-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .hero-agent .command code, .g-text .agent-ask code { padding: 12px 14px; font-size: 17px; }
-  .agent-way .command code { padding: 14px 16px; font-size: 19px; }
-  /* Copy goes under the line, so that the address never breaks. */
-  .agent-ask { flex-direction: column; }
-  .agent-ask code { align-self: stretch; }
-  .agent-ask .copy { min-height: 48px; border-left: 0; }
+  .command.agent-ask .copy { min-height: 38px; }
   .agent-lede { font-size: 17px; }
 }

@@ -4,6 +4,8 @@
 const SMALLEST = 0.25;
 const LARGEST = 3;
 const LARGEST_FIT = 1.5;
+// The numbers of a way must be readable; a small window shows its way.
+const READABLE = 0.5;
 
 // The dot grid of the stage moves with the picture: one dot each 20
 // points, a step of 12 to 48 px on the screen, so that the dots never
@@ -21,10 +23,11 @@ const factsHeight = (stage) => stage.querySelector('.facts')?.offsetHeight ?? 0;
 
 // `room()`: the room of the small card at the right of the stage, or 0.
 function makeCamera(stage, svg, percent, room) {
-  const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
+  const camera = { k: 1, x: 0, y: 0, width: 0, height: 0, start: 0 };
   // The top of the stage at the last view, and whether a fit was ever
-  // applied (the first layout).
-  let top = stage.getBoundingClientRect().top;
+  // applied. Before the first fit nothing asks for a size: the browser then
+  // lays out the page one time for the first picture (12g).
+  let top = 0;
   let fitted = false;
   // True from a fit to a move or a size of the reader (D171, D191).
   let automatic = false;
@@ -33,6 +36,8 @@ function makeCamera(stage, svg, percent, room) {
   // While the page follows an address (35a): the boxes of its way, the width
   // of the list that closed, and the height over the card.
   let way = null;
+  // While a list stands beside the picture: the picture is left of it.
+  let beside = false;
 
   function size() {
     return { cw: stage.clientWidth, ch: stage.clientHeight };
@@ -58,7 +63,7 @@ function makeCamera(stage, svg, percent, room) {
   function fit(after) {
     const { cw, ch } = size();
     const W = camera.width;
-    const H = camera.height;
+    const H = camera.height - camera.start;
     if (cw === 0 || ch === 0 || W === 0 || H === 0) return;
     // The line of facts lies over the bottom of the stage.
     const ah = ch - factsHeight(stage) - 8;
@@ -68,10 +73,10 @@ function makeCamera(stage, svg, percent, room) {
     const scale = (width, height) => Math.max(Math.min((width - 16) / W, height / H, LARGEST_FIT), 0.01);
     if (way) fitWay(Math.min(cw - fitRoom, window.innerWidth), Math.min(ah, way.height()), scale);
     else {
-      const k = scale(cw, ah);
+      const k = scale(beside ? cw - fitRoom : cw, ah);
       camera.k = k;
       camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;
-      camera.y = -Math.max(0, ah / k - H) * 0.35;
+      camera.y = camera.start - Math.max(0, ah / k - H) * 0.35;
     }
     fitted = true;
     apply();
@@ -81,7 +86,7 @@ function makeCamera(stage, svg, percent, room) {
 
   // The way of an address left of the card: at the scale of the wide stage
   // when it fits, else smaller, but never below 75 % of the scale with the
-  // list; then the most of its boxes show (35a).
+  // list and never too small to read; then the most of its boxes show (35a).
   function fitWay(width, height, scale) {
     // The stage has a new width: first the picture at its scale.
     apply();
@@ -94,7 +99,7 @@ function makeCamera(stage, svg, percent, room) {
       const own = boxes.map((box) => box[at]).sort((a, b) => a[0] - b[0]);
       return { room: room - 24, whole, part, own, length: Math.max(...own.map(([from, size]) => from + size)) - own[0][0] };
     });
-    const k = Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length))));
+    const k = Math.max(window.innerWidth > 760 ? READABLE : 0, Math.min(scale(stage.clientWidth, height), Math.max(scale(stage.clientWidth - way.list, height) * 0.75, Math.min(...sides.map(({ room, length }) => room / length)))));
     camera.k = k;
     [camera.x, camera.y] = sides.map(({ room, whole, part, own, length }) => {
       if (whole * k <= room) return (whole - (room + 24) / k) * part;
@@ -189,12 +194,16 @@ function makeCamera(stage, svg, percent, room) {
     setWay(next) {
       way = next;
     },
+    setBeside(on) {
+      beside = on;
+    },
     moveBy,
     shift,
-    setPicture(width, height) {
+    setPicture(width, height, start) {
+      camera.start = start;
       camera.width = width;
       camera.height = height;
-      apply();
+      if (fitted) apply();
     },
   };
 }
@@ -212,6 +221,13 @@ function revealBox(stage, box, camera, room) {
   const dx = by(r.left, r.right, s.left, s.right - room);
   const dy = by(r.top, r.bottom, s.top, bottom);
   if (dx !== 0 || dy !== 0) camera.shift(dx, dy);
+}
+
+// The size and the start of the picture: a bare map has no box of home (12b).
+function bareHome(svg, { path, frame }, { width, height }) {
+  const alone = document.querySelector('.bare-map') && path.length === 1 && frame;
+  svg.classList.toggle('no-path', !!alone);
+  return alone ? [width, height - 10, frame.y - 14] : [width, height, 0];
 }
 
 // The move with the main button on the empty stage (12b); less than 3 px
