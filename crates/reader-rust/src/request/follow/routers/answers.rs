@@ -4,7 +4,7 @@
 
 use super::Routers;
 use crate::request::follow::values::Value;
-use crate::request::outline::{At, Step};
+use crate::request::outline::{At, MethodCall, Step};
 use crate::request::words::verb;
 
 /// How many functions a method router can pass.
@@ -43,6 +43,31 @@ impl Routers<'_, '_> {
         known.then(|| found.collect())
     }
 
+    /// True for a `.fallback` that is not one of a router: the one of a
+    /// method router, or of a type with another name, as `ServeDir`.
+    pub(super) fn is_other(&self, function: usize, call: &MethodCall) -> bool {
+        let Some(on) = call.on else {
+            return false;
+        };
+        let steps = &self.follower.index.functions[function].item.steps;
+        let mut at = on;
+        while let Some(Step::Method(call)) = steps.get(at as usize) {
+            let Some(on) = call.on else {
+                return false;
+            };
+            at = on;
+        }
+        let of_type = if let Some(Step::Call(to, ..)) = steps.get(at as usize)
+            && let Some(Step::Path(names)) = steps.get(*to as usize)
+            && let [.., ty, _] = names.as_slice()
+        {
+            ty.starts_with(char::is_uppercase) && !ty.ends_with("Router")
+        } else {
+            false
+        };
+        of_type || self.methods(function, on).is_some()
+    }
+
     fn chain(&self, function: usize, mut at: At, deep: usize, found: &mut Targets) -> bool {
         let steps = &self.follower.index.functions[function].item.steps;
         let followed = self.follower.follow(function);
@@ -60,6 +85,10 @@ impl Routers<'_, '_> {
                         };
                         let answer = call.args.get(1).copied().flatten();
                         later.push((word, self.target(function, answer)));
+                    }
+                    // `get(list).fallback(other)`: each other method.
+                    if call.name == "fallback" {
+                        later.push(("ANY", self.target(function, first)));
                     }
                     let Some(on) = call.on else {
                         return false;

@@ -6,6 +6,7 @@ use crate::source::Sources;
 use crate::uses::tests::{a_crate, target};
 
 mod calls;
+mod prefixes;
 mod queries;
 mod routes;
 

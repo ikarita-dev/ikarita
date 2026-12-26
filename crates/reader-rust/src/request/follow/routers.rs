@@ -290,7 +290,7 @@ impl<'f, 'a> Routers<'f, 'a> {
                         joined(on.into_iter().chain([own]).collect())
                     }
                     ("merge", [inner]) => joined(on.into_iter().chain(router(*inner)).collect()),
-                    ("fallback", [_]) => {
+                    ("fallback", [_]) if on.is_some() || !self.is_other(function, call) => {
                         let own = At::try_from(at).ok()?;
                         self.calls.insert((function, own));
                         let own = Rc::new(Router::Route(function, own));
