@@ -148,7 +148,6 @@ fn code_map(
     contents: Option<&dyn FileBytes>,
 ) -> Result<CoreMap, ErrorMessage> {
     let runner = LanguageRunner::with_path(&tree.root, path)
-        .map(|runner| runner.with_files(&tree.files))
         .map(|runner| match crate::parse_child::program() {
             Some(program) => runner.with_parse_children(program),
             None => runner,

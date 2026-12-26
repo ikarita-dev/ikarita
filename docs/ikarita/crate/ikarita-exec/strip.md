@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-exec::strip"
-description: "The removal of the root of the tree from a text (03a, 03e): each occurrence of the root followed by `/`, and of the root after its symbolic links are resolved; and the same roots without their first `/` at the start of a path, as `cargo` prints a path from its folder `/` (` --> tmp/x/Cargo.toml:1:9`)."
+description: "The removal of the root of the tree from a text (03a, 03e): each occurrence of the root followed by `/`, and of the root after its symbolic links are resolved."
 x-ikarita-format: "1"
 ---
 
@@ -16,9 +16,7 @@ x-ikarita-format: "1"
 
 > The removal of the root of the tree from a text (03a, 03e): each
 > occurrence of the root followed by `/`, and of the root after its
-> symbolic links are resolved; and the same roots without their first
-> `/` at the start of a path, as `cargo` prints a path from its folder
-> `/` (` --> tmp/x/Cargo.toml:1:9`).
+> symbolic links are resolved.
 
 ## Entry points and pages
 
@@ -30,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-exec::language`](language.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:18`](../../../../crates/exec/src/language.rs#L18)
+- [module `ikarita-exec::language`](language.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:15`](../../../../crates/exec/src/language.rs#L15)
 
 ## Neighbours
 

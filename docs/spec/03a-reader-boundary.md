@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:59:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -155,7 +155,7 @@ FactKind       = "cargo-dependency" | "go-import" | "package-dependency" | "impo
                | "binding" | "served-folder" | "served-folder-above" | "use-line" | "path"
 
 CommandRunner
-  run(command: "cargo" | "go", args: [string], folder: Path) -> Output | RunError
+  run(command: "go", args: [string], folder: Path) -> Output | RunError
   parseChannel(reader: ReaderId) -> ParseChannel | null   // null: the reader serves its requests itself
 ParseChannel
   ask(request: bytes, limit: Duration) -> bytes | ParseStop
@@ -165,11 +165,11 @@ ParseServer
   stack() -> int                         // the stack of the thread that serves
   serve(request: bytes) -> { reply: bytes, work: int }  // work: the tokens parsed
 Output         { stdout: bytes, stderr: bytes, success: bool }  // stderr without the root
-RunError       = MissingCommand   { command: "cargo" | "go" }
+RunError       = MissingCommand   { command: "go" }
                | CommandFailed    { command: string, folder: Path, message: string }
                | Internal         { message: string }
 
-ReaderError    = MissingCommand   { command: "cargo" | "go", neededFor: Path }
+ReaderError    = MissingCommand   { command: "go", neededFor: Path }
                | BrokenManifest   { path: Path, line: int | null, message: string }
                | ReadFailed       { path: Path, message: string }
                | CommandFailed    { command: string, folder: Path, message: string }
@@ -283,10 +283,10 @@ prints one line and lets the commit pass with the old map (D73).
 
 | Error | When |
 | --- | --- |
-| `MissingCommand` | A reader needs `cargo` or `go`, and the command is not found (D59). `neededFor` names the `Cargo.toml` or `go.mod` that needs it. The Go reader gives it only when it cannot read the `go.mod` itself ([The Go reader](/spec/05a-go-reader.md), D858): else its `Facts` name the `go.mod` in `fromFiles`, which is never in the map data. |
-| `BrokenManifest` | A `Cargo.toml`, a `go.mod` or a Wrangler file cannot be parsed or used: it is not valid, `cargo metadata` or `go list -m` refuses it, or a Wrangler file has a value that the reader cannot use (see [The Wrangler reader](/spec/06a-wrangler-reader.md)). The list of parts would be wrong. |
+| `MissingCommand` | A reader needs `go`, and the command is not found (D59). `neededFor` names the `go.mod` that needs it. The Go reader gives it only when it cannot read the `go.mod` itself ([The Go reader](/spec/05a-go-reader.md), D858): else its `Facts` name the `go.mod` in `fromFiles`, which is never in the map data. |
+| `BrokenManifest` | A `go.mod` or a Wrangler file cannot be parsed or used: it is not valid, `go list -m` refuses it, or a Wrangler file has a value that the reader cannot use (see [The Wrangler reader](/spec/06a-wrangler-reader.md)). The list of parts would be wrong. |
 | `ReadFailed` | A file of the tree that the reader reads itself cannot be read (for example its permissions). `message` is the message of the system. The tool gives the error `read-failed` of [The commands: output and messages](/spec/10d-commands-output.md). |
-| `CommandFailed` | `cargo` or `go` fails for a different reason: its output is not valid JSON, it does not stop in 60 seconds, it cannot start or be waited for, or a call after the first fails. `command` is exactly `cargo metadata`, `go list -m` or `go list`. `folder` is the folder of the run, relative to the root (`.` for the root). |
+| `CommandFailed` | `go` fails for a different reason: its output is not valid JSON, it does not stop in 60 seconds, it cannot start or be waited for, or a call after the first fails. `command` is exactly `go list -m` or `go list`. `folder` is the folder of the run, relative to the root (`.` for the root). |
 | `SameStableName` | Two parts get the same stable name (see [The stable names](/spec/02d-stable-names.md)). `places` holds the `code` place of each of these parts, sorted. |
 | `Internal` | A defect of the tool: for example a reader asks the runner for a forbidden argument. The tool stops with the error `internal` of [The commands: output and messages](/spec/10d-commands-output.md). |
 | `NothingToMap` | No reader recognises a file, or none gives a part or an entry. The core gives this error, not a reader; it has no field. |
@@ -357,7 +357,7 @@ the licence.
 
 # Outside commands
 
-A reader can run only `cargo metadata`, `go list` and `go list -m`,
+A reader can run only `go list` and `go list -m`,
 through the `CommandRunner` of the core (D59, D75).
 [The command runner](/spec/03e-command-runner.md) lists them and gives
 the rules of each run.

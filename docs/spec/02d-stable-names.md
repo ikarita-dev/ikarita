@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the stable names"
 description: "Specifies the stable name of each part: the grammar, the crate key, the modules of a crate with several targets, the Go modules and packages, the data stores, and the error when two parts get the same stable name."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:48:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file is the fourth of five files on the model of ikarita v0. It
@@ -202,7 +202,7 @@ data store, it is possible only with a folder name that is equal to a
 
 - [The parts](/spec/02a-parts.md)
 - [The reader boundary](/spec/03a-reader-boundary.md)
-- [The Rust reader: files, cargo, crates and tags](/spec/04a-rust-reader.md)
+- [The Rust reader: files, manifests, crates and tags](/spec/04a-rust-reader.md)
 - [The Rust reader: modules](/spec/04b-rust-modules.md)
 - [The Wrangler reader: data stores](/spec/06b-wrangler-stores.md)
 - [The interactive page](/spec/12a-interactive-page.md)

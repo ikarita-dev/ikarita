@@ -34,7 +34,7 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/defects.rs:7`](../../../../src/defects.rs#L7)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code · [`src/defects.rs:9`](../../../../src/defects.rs#L9)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

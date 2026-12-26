@@ -1,4 +1,4 @@
-//! The `CommandRunner` of `cargo` and `go` with fake programs on the PATH
+//! The `CommandRunner` of `go` with fake programs on the PATH
 //! (03e).
 
 use std::ffi::OsString;
@@ -29,9 +29,7 @@ impl Setup {
     }
 
     pub(super) fn runner(&self) -> LanguageRunner {
-        LanguageRunner::with_path(self.tree.path(), Some(self.path()))
-            .expect("a runner")
-            .with_files(&["rust-toolchain.toml".to_owned()])
+        LanguageRunner::with_path(self.tree.path(), Some(self.path())).expect("a runner")
     }
 
     /// The folder of the fake programs, and the folders of the system
@@ -61,36 +59,6 @@ pub(super) fn run(
     runner.run(program, args, &Folder::new(folder).expect("a folder"))
 }
 
-pub(super) const CARGO: &[&str] = &[
-    "metadata",
-    "--format-version",
-    "1",
-    "--no-deps",
-    "--offline",
-];
-
-#[test]
-fn cargo_gets_the_environment_of_03e() {
-    let setup = Setup::new();
-    setup.program("cargo", "env");
-    let output = run(&setup.runner(), Program::Cargo, CARGO, ".").expect("an output");
-    let env = lines(&output.stdout);
-    for variable in [
-        "LC_ALL=C",
-        "CARGO_NET_OFFLINE=true",
-        "RUSTUP_AUTO_INSTALL=0",
-        "RUSTC_WRAPPER=",
-        "RUSTC_WORKSPACE_WRAPPER=",
-        "CARGO_TERM_COLOR=never",
-    ] {
-        assert!(
-            env.iter().any(|line| line == variable),
-            "{variable}: {env:?}"
-        );
-    }
-    assert!(!env.iter().any(|line| line.starts_with("GOPROXY=")));
-}
-
 #[test]
 fn go_gets_the_environment_of_03e() {
     let setup = Setup::new();
@@ -116,10 +84,6 @@ fn go_gets_the_environment_of_03e() {
             "{variable}: {env:?}"
         );
     }
-    assert!(
-        !env.iter()
-            .any(|line| line.starts_with("CARGO_NET_OFFLINE="))
-    );
 }
 
 #[test]
@@ -152,8 +116,8 @@ fn runs_in_the_folder_of_the_tree_with_the_arguments_and_an_empty_input() {
 #[test]
 fn a_command_that_fails_gives_its_output() {
     let setup = Setup::new();
-    setup.program("cargo", "echo out; echo bad manifest >&2; exit 101");
-    let output = run(&setup.runner(), Program::Cargo, CARGO, ".").expect("an output");
+    setup.program("go", "echo out; echo bad manifest >&2; exit 101");
+    let output = run(&setup.runner(), Program::Go, &["list"], ".").expect("an output");
     assert_eq!(
         output,
         RunOutput {
@@ -171,10 +135,10 @@ fn a_missing_command_is_missing_command() {
     let only_bin = LanguageRunner::with_path(setup.tree.path(), only_bin).expect("a runner");
     let no_path = LanguageRunner::with_path(setup.tree.path(), None).expect("a runner");
     for runner in [only_bin, no_path] {
-        for (command, args) in [(Program::Cargo, CARGO), (Program::Go, &["list"][..])] {
-            let missing = Err(RunError::MissingCommand { command });
-            assert_eq!(run(&runner, command, args, "."), missing);
-        }
+        let missing = Err(RunError::MissingCommand {
+            command: Program::Go,
+        });
+        assert_eq!(run(&runner, Program::Go, &["list"], "."), missing);
     }
 }
 
@@ -201,22 +165,6 @@ fn a_forbidden_argument_of_go_list_is_internal_and_starts_nothing() {
 }
 
 #[test]
-fn a_missing_argument_of_cargo_metadata_is_internal_and_starts_nothing() {
-    let setup = Setup::new();
-    setup.program("cargo", &setup.mark());
-    assert_eq!(
-        run(
-            &setup.runner(),
-            Program::Cargo,
-            &["metadata", "--no-deps"],
-            "."
-        ),
-        internal("missing argument --offline for cargo metadata")
-    );
-    assert!(!setup.started());
-}
-
-#[test]
 fn a_forbidden_argument_is_internal_also_when_the_command_is_missing() {
     let setup = Setup::new();
     assert_eq!(
@@ -230,7 +178,6 @@ fn the_time_limit_gives_command_failed_with_the_name_of_the_call_and_the_folder(
     let setup = Setup::new();
     std::fs::create_dir_all(setup.tree.path().join("tools")).expect("a folder");
     setup.program("go", "exec sleep 2");
-    setup.program("cargo", "exec sleep 2");
     let mut runner = setup.runner();
     // The full text of the message needs a limit of whole seconds.
     runner.limit = Duration::from_secs(1);
@@ -244,19 +191,14 @@ fn the_time_limit_gives_command_failed_with_the_name_of_the_call_and_the_folder(
     );
     runner.limit = Duration::from_millis(200);
     let start = Instant::now();
-    for (program, args, name) in [
-        (Program::Go, &["list", "./..."][..], "go list"),
-        (Program::Cargo, CARGO, "cargo metadata"),
-    ] {
-        let result = run(&runner, program, args, ".");
-        let Err(RunError::CommandFailed {
-            command, folder, ..
-        }) = result
-        else {
-            panic!("not CommandFailed: {result:?}");
-        };
-        assert_eq!((command.as_str(), folder), (name, Folder::root()));
-    }
+    let result = run(&runner, Program::Go, &["list", "./..."], ".");
+    let Err(RunError::CommandFailed {
+        command, folder, ..
+    }) = result
+    else {
+        panic!("not CommandFailed: {result:?}");
+    };
+    assert_eq!((command.as_str(), folder), ("go list", Folder::root()));
     assert!(start.elapsed() < Duration::from_secs(2));
 }
 
@@ -265,11 +207,9 @@ fn the_time_limit_is_60_seconds_with_the_message_of_03e() {
     let runner = LanguageRunner::with_path(Path::new("/"), None).expect("a runner");
     assert_eq!(runner.limit, Duration::from_secs(60));
     assert_eq!(
-        super::time_out_message("cargo metadata", runner.limit),
-        "\"cargo metadata\" did not stop in 60 seconds"
+        super::time_out_message("go list", runner.limit),
+        "\"go list\" did not stop in 60 seconds"
     );
 }
 
-mod channel;
-mod toolchain;
 mod tree;

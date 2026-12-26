@@ -66,7 +66,7 @@ it never keeps facts for `serde` or `react`.
 | `name` | npm: the module name of the import as the code writes it, up to the first `?` (`stripe`, `@sentry/node`, `drizzle-orm/pg-core`), or the package name of the manifest key; crates: the package name of the dependency (`sqlx`, also when the manifest renames it); go: the import path (`github.com/stripe/stripe-go/v82/customer`) |
 | `package` | the package as its manifest names it (D290): npm, the package of the module name (`drizzle-orm` for `drizzle-orm/pg-core`, `@sentry/node` for `@sentry/node/x`); crates, the package name; go, the module path of the `require` line of `go.mod` that holds the import path, or the import path when no line holds it |
 | `variants` | crates: the features of the dependency that the manifest writes, in byte order; npm: for `@prisma/client`, the provider of the Prisma schema of the App (below); else empty |
-| `version` | the version as the manifest writes it: `^14.2.0` (npm), the `req` of `cargo metadata` (`^0.8`), the version of the `require` line of `go.mod` (`v82.1.0`); null when the manifest gives none |
+| `version` | the version as the manifest writes it: `^14.2.0` (npm), the requirement in the form of `cargo` (`^0.8`), the version of the `require` line of `go.mod` (`v82.1.0`); null when the manifest gives none |
 | `manifest` | the path of the manifest that declares the package: the nearest `package.json` that names it, the `Cargo.toml` of the crate, the `go.mod` of the Go module |
 | `schema` | npm: for `@prisma/client`, the path of the first Prisma schema that gives the provider of `variants` (D290); a configuration file has its line when one line names the engine (D896); else null |
 | `declared` | true: the fact comes from the manifest, and `place` is the line of its key; false: the fact comes from the code, and `place` is the line of the import or the path |
@@ -81,7 +81,7 @@ then `ecosystem`, `name`, `declared` (false first), path, line.
 | Reader | Declared (`declared: true`) | Used (`declared: false`) |
 | --- | --- | --- |
 | JavaScript (`js`) | each key of `dependencies` and `optionalDependencies` of the `package.json` of an App (19a) | each import of a kept file (19c) whose module name is not a path of the repository, whose package the nearest `package.json` above declares in one of its four lists (19c, the rule of `declared`), and that the catalog names |
-| Rust (`rust`) | each normal dependency of a crate (`kind` null in `cargo metadata`, also an optional one and one of a `target` table), with the line of its key in `Cargo.toml` (the line of `name.workspace = true` for an inherited one) | each module and crate root whose code has a `use` line or a path (04c) whose first segment is the **extern name** of such a dependency |
+| Rust (`rust`) | each normal dependency of a crate (`[dependencies]`, also an optional one and one of a `target` table), with the line of its key in `Cargo.toml` (the line of `name.workspace = true` for an inherited one) | each module and crate root whose code has a `use` line or a path (04c) whose first segment is the **extern name** of such a dependency |
 | Go (`go`) | none: a `go.mod` lists the modules of the tests and the indirect modules too | each import of a built file of a Go package (05a), with the version and `go.mod` of its Go module |
 
 - **The extern name** of a Rust dependency is its `rename` when the

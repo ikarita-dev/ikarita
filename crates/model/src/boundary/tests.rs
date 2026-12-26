@@ -271,8 +271,8 @@ impl Reader for OneCrateReader {
 
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         let output = run
-            .run(Program::Cargo, &["metadata"], &Folder::root())
-            .map_err(|error| ReaderError::from_run(error, "Cargo.toml"))?;
+            .run(Program::Go, &["list"], &Folder::root())
+            .map_err(|error| ReaderError::from_run(error, "go.mod"))?;
         let label = String::from_utf8_lossy(&output.stdout).into_owned();
         let mut crate_part = part("crate:a", "src/lib.rs");
         crate_part.label = label;
@@ -304,7 +304,7 @@ fn a_reader_runs_through_the_boundary_from_threads() {
             .collect()
     });
     let facts = results[0].as_ref().expect("facts");
-    assert_eq!(facts.parts[0].label, "cargo metadata in .");
+    assert_eq!(facts.parts[0].label, "go list in .");
     assert_eq!(facts.parts[0].own_files, tree.files);
     assert_eq!(readers[0].id(), ReaderId::Rust);
 }

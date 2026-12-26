@@ -1,7 +1,7 @@
 //! The read of a small regular file that can be hostile: a symbolic link,
 //! a FIFO, a socket or a device at its path is not read, the read never
-//! waits, and it stops after the limit. The runner reads a toolchain file
-//! with it, and the tool reads a `SKILL.md` with it (15).
+//! waits, and it stops after the limit. The tool reads a `SKILL.md` with it
+//! (15).
 
 use std::fs::File;
 use std::io::{self, Read};

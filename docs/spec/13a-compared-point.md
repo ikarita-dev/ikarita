@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:30:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -395,7 +395,7 @@ The core keeps the map of a commit in
 
 ## When the old tree cannot be read
 
-The old tree can need `cargo` or `go`, as the working folder does (D59).
+The old tree can need `go`, as the working folder does (D59).
 
 | Result in the old tree | What the tool does |
 | --- | --- |

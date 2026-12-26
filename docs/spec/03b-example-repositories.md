@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:53:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -82,7 +82,7 @@ subject adds the expected files of that subject to the examples
 which).
 
 The root `Cargo.toml` of ikarita excludes `testdata` from its workspace, so
-that `cargo metadata` reads an example as a repository of its own.
+that `cargo` never sees an example as a member of this workspace.
 
 ## How the test compares
 
@@ -330,7 +330,7 @@ what it proves.
 - [The patterns](/spec/03c-patterns.md)
 - [The parts](/spec/02a-parts.md)
 - [The stable names](/spec/02d-stable-names.md)
-- [The Rust reader: files, cargo, crates and tags](/spec/04a-rust-reader.md)
+- [The Rust reader: files, manifests, crates and tags](/spec/04a-rust-reader.md)
 - [The example repository example-shop](/spec/03f-example-shop.md)
 - [The core: the change](/spec/07c-core-change.md)
 - [The places: boxes and rows](/spec/08a-places-rows.md)

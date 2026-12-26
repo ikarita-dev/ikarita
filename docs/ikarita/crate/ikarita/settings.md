@@ -28,7 +28,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/settings.rs:16`](../../../../src/settings.rs#L16)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/settings.rs:18`](../../../../src/settings.rs#L18)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

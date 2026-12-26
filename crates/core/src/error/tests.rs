@@ -16,10 +16,10 @@ fn text(error: ReaderError) -> String {
 fn a_reader_error_is_plain_text() {
     assert_eq!(
         text(ReaderError::MissingCommand {
-            command: Program::Cargo,
-            needed_for: "Cargo.toml".to_owned(),
+            command: Program::Go,
+            needed_for: "go.mod".to_owned(),
         }),
-        "the reader rust needs the command \"cargo\" for Cargo.toml, and it was not found"
+        "the reader rust needs the command \"go\" for go.mod, and it was not found"
     );
     assert_eq!(
         text(ReaderError::BrokenManifest {
@@ -39,11 +39,11 @@ fn a_reader_error_is_plain_text() {
     );
     assert_eq!(
         text(ReaderError::CommandFailed {
-            command: "cargo metadata".to_owned(),
+            command: "go list".to_owned(),
             folder: Folder::root(),
             message: "late".to_owned(),
         }),
-        "the reader rust: \"cargo metadata\" failed in .: late"
+        "the reader rust: \"go list\" failed in .: late"
     );
     assert_eq!(
         text(ReaderError::SameStableName {

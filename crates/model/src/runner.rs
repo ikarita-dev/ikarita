@@ -7,7 +7,7 @@ use crate::parse::ParseChannel;
 use crate::stable_name::{Folder, StableName};
 use crate::values::{Program, ReaderId};
 
-/// Runs `cargo` or `go` for a reader, in a folder of the tree (03a, 03e).
+/// Runs `go` for a reader, in a folder of the tree (03a, 03e).
 /// The runner knows the root of the tree, so `folder` is relative to it.
 /// The readers run at the same time, so a runner can be shared between
 /// threads.
@@ -43,7 +43,7 @@ pub enum RunError {
     MissingCommand { command: Program },
     /// The run did not stop in its time limit, or the command could not
     /// start or be waited for (03e). `command` is the name of the call
-    /// (`cargo metadata`, `go list -m` or `go list`).
+    /// (`go list -m` or `go list`).
     CommandFailed {
         command: String,
         folder: Folder,
@@ -56,8 +56,8 @@ pub enum RunError {
 /// An error that stops the tool (03a). The messages are in 10d.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ReaderError {
-    /// A reader needs `cargo` or `go`, and the command is not found.
-    /// `needed_for` is the `Cargo.toml` or `go.mod` that needs it.
+    /// A reader needs `go`, and the command is not found. `needed_for` is
+    /// the `go.mod` that needs it.
     MissingCommand {
         command: Program,
         needed_for: String,
@@ -71,7 +71,7 @@ pub enum ReaderError {
     /// A file of the tree that the reader reads itself cannot be read;
     /// `message` is the message of the system.
     ReadFailed { path: String, message: String },
-    /// `cargo` or `go` fails for a reason that is not a broken manifest.
+    /// `go` fails for a reason that is not a broken manifest.
     CommandFailed {
         command: String,
         folder: Folder,

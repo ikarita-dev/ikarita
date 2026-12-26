@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -30,8 +30,8 @@ The repository is one Cargo workspace. All things in it have the licence
   `ikarita` (D108). The package has a library target `src/lib.rs` (the
   list of readers, the messages, the commands) and the binary
   `src/main.rs`, which calls the library; the tests use the library.
-- `[workspace] exclude = ["testdata"]`, so that `cargo metadata` reads an
-  example repository as a repository of its own
+- `[workspace] exclude = ["testdata"]`, so that `cargo` never sees an
+  example repository as a member of this workspace
   ([Example repositories](/spec/03b-example-repositories.md)).
 - `[workspace.package]` holds `version`, `edition`, `rust-version`,
   `license = "MIT OR Apache-2.0"` and `repository`. Each crate takes them
@@ -70,7 +70,7 @@ responsibility (D152):
 | `ikarita-reader-php` | `crates/reader-php` | The PHP reader (`31a`–`31f`) | model, jsonc |
 | `ikarita-reader-python` | `crates/reader-python` | The Python reader (`32a`–`32g`) | model |
 | `ikarita-core` | `crates/core` | From the facts to the map data, the join, the levels, the change and the impact (`07a`–`07f`); the reference walk of `07d`, only for the tests; the places (`08a`, `08b`); the bytes of each page of the committed map (`09a`–`09c`). It reads the files of a tree. It writes no file and runs no program. It has no `serde`: the JSON of the change data is made in `ikarita`, and the JSON of `expected/impact.json` in the test harness. | model |
-| `ikarita-exec` | `crates/exec` | The only code that starts an outside program: the `CommandRunner` of `cargo` and `go` (`03e`), `git`, and the program that opens the browser; the time limits of `10a` | model |
+| `ikarita-exec` | `crates/exec` | The only code that starts an outside program: the `CommandRunner` of `go` (`03e`), `git`, and the program that opens the browser; the time limits of `10a` | model |
 | `ikarita-git` | `crates/git` | Each call of `git`, as a typed function (list the files, the export of a tree of `13a`, the hooks folder, `log`, `rev-list`, `add`, the replacement of a commit of D120). The tool reads git only with the `git` command. | exec |
 | `ikarita-view` | `crates/view` | The view: the HTML, the style and the script of the page, without data (`12a`–`12g`, `14e`); it gives the local page and the four files of the view of the service (its module `service`); the test page of the lock (`14d`), only in the tests | model |
 | `ikarita-share` | `crates/share` | The share format: the API version 1 (routes, headers, codes, limits, the form of an identifier; its module `api`) and the layout `IKS1` of the locked bytes (`14b`, `14d`). With its feature `lock`, also the lock itself. | model |

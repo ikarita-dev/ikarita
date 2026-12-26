@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:59:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -237,7 +237,7 @@ version, so the expected text would depend on the computer.
 
 - [Example repositories](/spec/03b-example-repositories.md)
 - [The patterns](/spec/03c-patterns.md)
-- [The Rust reader: files, cargo, crates and tags](/spec/04a-rust-reader.md)
+- [The Rust reader: files, manifests, crates and tags](/spec/04a-rust-reader.md)
 - [The Go reader: patterns](/spec/05c-go-patterns.md)
 - [The Wrangler reader](/spec/06a-wrangler-reader.md)
 - [The examples of the TypeScript and JavaScript reader](/spec/19e-js-examples.md)

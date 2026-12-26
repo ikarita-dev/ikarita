@@ -14,7 +14,7 @@ pub fn shown(text: &str) -> String {
     escaped(text, false)
 }
 
-/// The same rule for a detail line: a tab stays, because `cargo` and `go`
+/// The same rule for a detail line: a tab stays, because `go`
 /// indent their messages with it.
 #[must_use]
 pub fn shown_detail(text: &str) -> String {

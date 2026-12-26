@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T13:57:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -406,7 +406,7 @@ case" is given one time for each place.
 - [The content of a part](/spec/02b-part-content.md)
 - [The reader boundary](/spec/03a-reader-boundary.md)
 - [The patterns](/spec/03c-patterns.md)
-- [The Rust reader: files, cargo, crates](/spec/04a-rust-reader.md)
+- [The Rust reader: files, manifests, crates](/spec/04a-rust-reader.md)
 - [The Rust reader: modules](/spec/04b-rust-modules.md)
 - [The Rust reader: relations](/spec/04c-rust-relations.md)
 - [The core](/spec/07a-core-map.md)

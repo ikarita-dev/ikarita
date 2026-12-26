@@ -314,7 +314,6 @@ machine_values! {
 machine_values! {
     /// An outside command that a reader can run (03a, 03e).
     Program {
-        Cargo = "cargo",
         Go = "go",
     }
 }

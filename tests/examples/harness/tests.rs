@@ -185,12 +185,10 @@ fn update_1_follows_a_change_from_a_map_to_an_error_and_back() {
 #[test]
 fn the_runs_use_the_command_runner_of_ikarita_exec_in_repo() {
     let (_temporary, example) = example("src/lib.rs");
-    put(
-        &example.join("repo/Cargo.toml"),
-        "[package]\nname = \"one\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
-    );
+    put(&example.join("repo/go.mod"), "module one\n");
+    put(&example.join("repo/Cargo.toml"), "");
     let reader = OneCrate {
-        asks_cargo: true,
+        asks_go: true,
         ..OneCrate::default()
     };
     assert_eq!(check(&example, &reader, Update::No), Ok(()));
@@ -198,20 +196,12 @@ fn the_runs_use_the_command_runner_of_ikarita_exec_in_repo() {
 }
 
 #[test]
-fn the_runs_use_a_copy_of_repo_outside_each_cargo_project() {
+fn the_runs_use_a_copy_of_repo_outside_each_project() {
     let (temporary, example) = example("src/lib.rs");
-    // An outer workspace that does not include the example: cargo refuses
-    // the package of repo/ in place, but not its copy (03b).
-    put(
-        &temporary.0.join("Cargo.toml"),
-        "[workspace]\nmembers = []\n",
-    );
-    put(
-        &example.join("repo/Cargo.toml"),
-        "[package]\nname = \"one\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
-    );
+    put(&example.join("repo/go.mod"), "module one\n");
+    put(&example.join("repo/Cargo.toml"), "");
     let reader = OneCrate {
-        asks_cargo: true,
+        asks_go: true,
         ..OneCrate::default()
     };
     assert_eq!(check(&example, &reader, Update::No), Ok(()));
@@ -238,11 +228,11 @@ fn the_difference_shows_the_different_lines_with_their_numbers() {
 }
 
 #[test]
-fn error_txt_compares_the_lines_of_ikarita_and_not_the_text_of_cargo() {
-    let expected = "x: Cargo.toml: refused. Repair.\n  error: one text\n   --> Cargo.toml:5\n";
-    let other_details = "x: Cargo.toml: refused. Repair.\n  error: another text\n";
+fn error_txt_compares_the_lines_of_ikarita_and_not_the_text_of_the_command() {
+    let expected = "x: a/go.mod: refused. Repair.\n  error: one text\n   --> a/go.mod:5\n";
+    let other_details = "x: a/go.mod: refused. Repair.\n  error: another text\n";
     assert!(same_result("error.txt", expected, other_details));
-    let no_details = "x: Cargo.toml: refused. Repair.\n";
+    let no_details = "x: a/go.mod: refused. Repair.\n";
     assert!(!same_result("error.txt", expected, no_details));
     assert!(same_result("error.txt", no_details, no_details));
     let other_line = "x: go.mod: refused. Repair.\n  error: one text\n";

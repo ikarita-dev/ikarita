@@ -44,12 +44,12 @@ pub fn put(path: &Path, text: &str) {
 
 /// A stand-in Rust reader: one crate for the `Cargo.toml` at the root.
 /// It can also change a file of the tree, give different facts at each
-/// run, or ask the runner for `cargo metadata` of the root.
+/// run, or ask the runner for `go list -m` of the root.
 #[derive(Default)]
 pub struct OneCrate {
     pub writes: bool,
     pub changes: bool,
-    pub asks_cargo: bool,
+    pub asks_go: bool,
     pub runs: AtomicUsize,
     /// The root of the tree of each run.
     pub roots: std::sync::Mutex<Vec<PathBuf>>,
@@ -73,20 +73,13 @@ impl Reader for OneCrate {
         if let Ok(mut roots) = self.roots.lock() {
             roots.push(tree.root.clone());
         }
-        if self.asks_cargo {
-            let args = [
-                "metadata",
-                "--format-version",
-                "1",
-                "--no-deps",
-                "--offline",
-            ];
+        if self.asks_go {
             let output = runner
-                .run(Program::Cargo, &args, &Folder::root())
+                .run(Program::Go, &["list", "-m"], &Folder::root())
                 .map_err(|error| ReaderError::Internal {
                     message: format!("{error:?}"),
                 })?;
-            if !output.success || !String::from_utf8_lossy(&output.stdout).contains("\"one\"") {
+            if !output.success || !String::from_utf8_lossy(&output.stdout).contains("one") {
                 return Err(ReaderError::Internal {
                     message: String::from_utf8_lossy(&output.stderr).into_owned(),
                 });

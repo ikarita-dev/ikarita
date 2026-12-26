@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:30:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -261,25 +261,15 @@ gives them as `hook-failed`.
 
 | Code | When | Reason | Repair |
 | --- | --- | --- | --- |
-| `missing-command` | `MissingCommand`, `cargo` | `the command "cargo" is needed for <neededFor> and was not found` | `Install Rust from https://rustup.rs, then run the command again.` |
 | `missing-command` | `MissingCommand`, `go`, and the `go.mod` can be broken | `the command "go" is needed for <neededFor> and was not found` | `Install Go from https://go.dev/dl, then run the command again.` |
-| `broken-manifest` | `cargo metadata` refuses a `Cargo.toml` ([The Rust reader](/spec/04a-rust-reader.md)) | `<path>: "cargo metadata" refused it` | `Repair the file, then run the command again.` Detail: the standard error of `cargo`. |
-| `broken-manifest` | a Cargo workspace outside the repository (`04a`) | `<path> belongs to a Cargo workspace outside the repository` | `Run the command in the repository of that workspace: one map shows one repository.` |
 | `broken-manifest` | `go list -m` refuses a `go.mod` ([The Go reader](/spec/05a-go-reader.md)) | `<path>: "go list -m" refused it` | `Repair the file, then run the command again.` Detail: the standard error of `go`. |
 | `broken-manifest` | a Wrangler file ([The Wrangler reader](/spec/06a-wrangler-reader.md)) | `<path>:<line>: <message of 06a>`, or `<path>: <message of 06a>` when the line is null | `Repair the file, then run the command again.` |
 | `command-failed` | `CommandFailed` | `"<command>" failed in <folder>: <first line of its message>` (`<folder>` is `the root of the repository` for `.`; a time-out gives the message of [The command runner](/spec/03e-command-runner.md); output that is not JSON gives `its output is not valid JSON`) | `Run the command again; if it fails again, run "<command>" in that folder to see why.` Detail: the other lines. |
-| `toolchain-missing` | `CommandFailed` of `cargo metadata` when the Rust toolchain of the toolchain file of the repository is not installed ([The command runner](/spec/03e-command-runner.md)) | `"<command>" needs the Rust toolchain <channel> in <folder>, and it is not installed` (`<folder>` as for `command-failed`) | `Install it with "rustup toolchain install <channel>", then run the command again.` |
-| `root-not-utf8` | `CommandFailed` of `cargo metadata` when the path of the repository is not UTF-8 (only on Linux; [The command runner](/spec/03e-command-runner.md)) | `the path of the repository is not valid UTF-8, and "<command>" takes only UTF-8 paths` | `Move the repository to a path that is valid UTF-8, then run the command again.` |
 | `same-stable-name` | `SameStableName` ([The stable names](/spec/02d-stable-names.md)) | `two parts have the stable name <name>: <place> and <place>` (each place `<path>:<line>`, or `<path>` when its line is null; more than two joined with `, ` and a last ` and `) | `Rename the folder or the file of one of them, then run the command again.` |
 | `nothing-to-map` | `NothingToMap` ([The core](/spec/07a-core-map.md)) | `found no Cargo.toml, go.mod or Wrangler file and no TypeScript, JavaScript, Ruby, PHP or Python app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with ".")` | `ikarita v0 maps Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python code.` |
 
 The row of `broken-manifest` comes from the `BrokenManifest` of the
-reader: its `path` and its `message`. For a `Cargo.toml`, the `message`
-`belongs to a Cargo workspace outside the repository` (the fixed text of
-[The Rust reader](/spec/04a-rust-reader.md)) gives the row of the
-workspace outside the repository, with no detail line; each other
-`message` is the refusal of `cargo metadata`: the first row of
-`Cargo.toml`, with the lines of `message` as detail lines. A `go.mod`
+reader: its `path` and its `message`. A `go.mod`
 gives the row of `go list -m`, with `message` as detail lines. A Wrangler
 file gives the row of the Wrangler file, with `message` in the reason,
 for example `<key> is not a Worker name` or `it is larger than 10000000
@@ -288,10 +278,9 @@ bytes (10 MB)` (the messages of `06a`).
 Example, with the detail lines:
 
 ```text
-ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the file, then run the command again.
-  error: failed to parse manifest at `crates/shop-api/Cargo.toml`
-  Caused by:
-    TOML parse error at line 12, column 1
+ikarita: tools/go.mod: "go list -m" refused it. Repair the file, then run the command again.
+  go: errors parsing go.mod:
+  go.mod:3: unknown directive: requires
 ```
 
 ## The messages of map and check

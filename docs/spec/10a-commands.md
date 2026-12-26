@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:14:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -145,8 +145,8 @@ Before its first other git call, a command that needs a repository runs
   person sees the same messages, and an agent reads only standard output.
 - **An error** is one line: what happened, and what to do, in one or two
   short sentences in plain words. After it, a command can print detail
-  lines, each with two spaces at the start: the standard error of `cargo`,
-  `go` or `git`, at most 20 lines, then `  … <n> more lines` when there
+  lines, each with two spaces at the start: the standard error of `go`
+  or `git`, at most 20 lines, then `  … <n> more lines` when there
   are more. A warning is one line, and the command goes on.
 - **Escapes.** In each line on standard error, each `message` and detail
   of JSON and each path of a line of the text output, the C0 and C1
@@ -202,7 +202,7 @@ Each command takes `--json` (D57), also `hook`.
 {
   "error": {
     "code": "missing-command",
-    "message": "the command \"cargo\" is needed for crates/shop-api/Cargo.toml and was not found. Install Rust from https://rustup.rs, then run the command again.",
+    "message": "the command \"go\" is needed for tools/go.mod and was not found. Install Go from https://go.dev/dl, then run the command again.",
     "details": []
   }
 }
@@ -339,7 +339,7 @@ A command has no time limit of its own. Each outside call has one:
 
 | Call | Limit | File that owns it |
 | --- | --- | --- |
-| each run of `cargo` or `go` | 60 seconds, then `CommandFailed` | [The command runner](/spec/03e-command-runner.md) |
+| each run of `go` | 60 seconds, then `CommandFailed` | [The command runner](/spec/03e-command-runner.md) |
 | each call of `git` | 60 seconds, then the error `git-failed`, except the calls of the age of a description | this file; [Freshness: the hooks](/spec/11a-freshness-hooks.md) |
 | each call of `git` for the age of a description | 10 seconds; the age is then not known | [The age of a description](/spec/13b-description-age.md) |
 | the lock of the looks | 2 seconds | [The compared point](/spec/13a-compared-point.md) |

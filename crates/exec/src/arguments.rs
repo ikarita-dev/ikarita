@@ -9,86 +9,22 @@ const GO_FORBIDDEN: &[&str] = &["export", "compiled", "toolexec"];
 /// `go.mod` or read a `vendor` folder.
 const GO_MOD: &str = "readonly";
 
-/// A call that the runner may start.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Checked<'a> {
-    /// The name of the call: `cargo metadata`, `go list -m` (the arguments
-    /// hold `-m`) or `go list`.
-    pub command: &'static str,
-    /// The value of `--manifest-path` of `cargo metadata`. The runner
-    /// checks that it is a file of the tree.
-    pub manifest_path: Option<&'a str>,
-}
-
-/// Checks the arguments of a call.
+/// Checks the arguments of a call, and gives the name of the call: `go list
+/// -m` (the arguments hold `-m`) or `go list`.
 ///
 /// # Errors
 ///
 /// `Internal` for a call that the runner does not start: a command other
-/// than `cargo metadata` and `go list`, an argument of `cargo metadata`
-/// that is not in its list, a forbidden argument of `go list`, or a
-/// missing argument.
-pub fn check<'a>(program: Program, args: &[&'a str]) -> Result<Checked<'a>, RunError> {
+/// than `go list`, a forbidden argument of it, or a missing argument.
+pub fn check(program: Program, args: &[&str]) -> Result<&'static str, RunError> {
     match program {
-        Program::Cargo => cargo_metadata(subcommand(program, args, "metadata")?),
         Program::Go => go_list(subcommand(program, args, "list")?),
     }
 }
 
-/// `cargo metadata` gets only `--format-version 1`, `--no-deps`,
-/// `--offline` and one `--manifest-path`, and always `--no-deps` and
-/// `--offline`: a full resolve can need the network.
-fn cargo_metadata<'a>(args: &[&'a str]) -> Result<Checked<'a>, RunError> {
-    let command = "cargo metadata";
-    let forbidden =
-        |argument: String| internal(format!("forbidden argument {argument} for {command}"));
-    let mut manifest_path = None;
-    let mut index = 0;
-    while let Some(&arg) = args.get(index) {
-        index += 1;
-        let (name, value) = match arg.split_once('=') {
-            Some((name, value)) => (name, Some((value, arg.to_owned()))),
-            None => (arg, None),
-        };
-        match name {
-            "--no-deps" | "--offline" if value.is_none() => {}
-            "--format-version" | "--manifest-path" => {
-                let (value, written) = match value {
-                    Some(value) => value,
-                    None => {
-                        let Some(&next) = args.get(index) else {
-                            return Err(forbidden(arg.to_owned()));
-                        };
-                        index += 1;
-                        (next, format!("{arg} {next}"))
-                    }
-                };
-                let permitted = if name == "--format-version" {
-                    value == "1"
-                } else {
-                    manifest_path.replace(value).is_none()
-                };
-                if !permitted {
-                    return Err(forbidden(written));
-                }
-            }
-            _ => return Err(forbidden(arg.to_owned())),
-        }
-    }
-    for needed in ["--no-deps", "--offline"] {
-        if !args.contains(&needed) {
-            return Err(internal(format!("missing argument {needed} for {command}")));
-        }
-    }
-    Ok(Checked {
-        command,
-        manifest_path,
-    })
-}
-
 /// `go list` must not get a flag that builds code or runs a program, or a
 /// module mode other than `readonly`.
-fn go_list<'a>(args: &[&'a str]) -> Result<Checked<'a>, RunError> {
+fn go_list(args: &[&str]) -> Result<&'static str, RunError> {
     let command = if args.iter().any(|arg| flag(arg) == Some(("m", None))) {
         "go list -m"
     } else {
@@ -112,10 +48,7 @@ fn go_list<'a>(args: &[&'a str]) -> Result<Checked<'a>, RunError> {
             _ => {}
         }
     }
-    Ok(Checked {
-        command,
-        manifest_path: None,
-    })
+    Ok(command)
 }
 
 /// The arguments after the one permitted subcommand.

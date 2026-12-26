@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -260,7 +260,7 @@ The same code gives the same map data, byte for byte, on each computer
 - an absolute path, the name of the clone folder or of a temporary folder,
   a user name or a host name;
 - the name of the repository or of its remote;
-- the version of ikarita, of `cargo`, of `go` or of a system;
+- the version of ikarita, of `go` or of a system;
 - the value of an environment variable;
 - a value that depends on the order of the file system, on a hash order or
   on a random number;
@@ -295,7 +295,7 @@ other folder. The pages encode it as each other byte (09a, 09c).
 - [The map data](/spec/02c-map-data.md)
 - [The stable names](/spec/02d-stable-names.md)
 - [The reader boundary](/spec/03a-reader-boundary.md)
-- [The Rust reader: files, cargo, crates and tags](/spec/04a-rust-reader.md)
+- [The Rust reader: files, manifests, crates and tags](/spec/04a-rust-reader.md)
 - [The Rust reader: modules](/spec/04b-rust-modules.md)
 - [The Go reader](/spec/05a-go-reader.md)
 - [The Go reader: descriptions, relations and tags](/spec/05b-go-content.md)

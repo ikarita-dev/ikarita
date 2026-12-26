@@ -78,7 +78,6 @@ impl ErrorMessage {
                 needed_for,
             } => {
                 let install = match command {
-                    Program::Cargo => "Install Rust from https://rustup.rs",
                     Program::Go => "Install Go from https://go.dev/dl",
                 };
                 ErrorMessage::new(
@@ -106,28 +105,6 @@ impl ErrorMessage {
                     "." => "the root of the repository",
                     other => other,
                 };
-                if message == ikarita_exec::ROOT_NOT_UTF8 {
-                    return ErrorMessage::new(
-                        "root-not-utf8",
-                        &format!(
-                            "the path of the repository is not valid UTF-8, and \"{command}\" takes only UTF-8 paths"
-                        ),
-                        "Move the repository to a path that is valid UTF-8, then run the command again.",
-                        Vec::new(),
-                    );
-                }
-                if let Some(channel) = ikarita_exec::missing_toolchain(message) {
-                    return ErrorMessage::new(
-                        "toolchain-missing",
-                        &format!(
-                            "\"{command}\" needs the Rust toolchain {channel} in {folder}, and it is not installed"
-                        ),
-                        &format!(
-                            "Install it with \"rustup toolchain install {channel}\", then run the command again."
-                        ),
-                        Vec::new(),
-                    );
-                }
                 ErrorMessage::new(
                     "command-failed",
                     &format!("\"{command}\" failed in {folder}: {first}"),
@@ -192,25 +169,12 @@ fn internal(message: &str) -> ErrorMessage {
     )
 }
 
-/// The rows of `broken-manifest`, by the file: a `Cargo.toml`, a `go.mod`
-/// or a Wrangler file.
+/// The rows of `broken-manifest`, by the file: a `go.mod` or a
+/// Wrangler file.
 fn broken_manifest(path: &str, line: Option<u32>, message: &str) -> ErrorMessage {
     const REPAIR: &str = "Repair the file, then run the command again.";
-    const OUTSIDE: &str = "belongs to a Cargo workspace outside the repository";
     let file = path.rsplit('/').next().unwrap_or(path);
     match file {
-        "Cargo.toml" if message == OUTSIDE => ErrorMessage::new(
-            "broken-manifest",
-            &format!("{path} {OUTSIDE}"),
-            "Run the command in the repository of that workspace: one map shows one repository.",
-            Vec::new(),
-        ),
-        "Cargo.toml" => ErrorMessage::new(
-            "broken-manifest",
-            &format!("{path}: \"cargo metadata\" refused it"),
-            REPAIR,
-            detail_lines(message),
-        ),
         "go.mod" => ErrorMessage::new(
             "broken-manifest",
             &format!("{path}: \"go list -m\" refused it"),

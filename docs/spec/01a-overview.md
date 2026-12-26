@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -97,8 +97,9 @@ door.
 Each spec file obeys these rules. A rule in a later file never weakens
 one of them.
 
-- **One binary, no runtime.** The tool is one binary. It needs the `cargo`
-  command for a Rust repository and `git` (D56, D59). For a Go repository
+- **One binary, no runtime.** The tool is one binary. It needs
+  `git` (D56). It reads a Rust repository from its files, with no `cargo`
+  and no Rust on the computer (D986). For a Go repository
   it uses the `go` command, and reads the files alone when `go` is missing
   or too old (D858).
 - **No configuration file.** The tool finds the structure itself (D18,
@@ -162,10 +163,10 @@ one of them.
 | [03b](/spec/03b-example-repositories.md) | Readers | How to add a reader; the example repositories and their test |
 | [03c](/spec/03c-patterns.md) | Readers | The boundary of a pattern and the patterns of v0 |
 | [03d](/spec/03d-small-examples.md) | Readers | The smaller example repositories |
-| [03e](/spec/03e-command-runner.md) | Readers | How the core runs `cargo` and `go` |
+| [03e](/spec/03e-command-runner.md) | Readers | How the core runs `go` |
 | [03f](/spec/03f-example-shop.md) | Readers | The example repository `example-shop` and `example-shop-before` |
 | [03g](/spec/03g-reader-rules.md) | Readers | The rules that each reader obeys |
-| [04a](/spec/04a-rust-reader.md) | Rust reader | Files, `cargo metadata`, crates, outputs, tags |
+| [04a](/spec/04a-rust-reader.md) | Rust reader | Files, manifests, crates, outputs, tags |
 | [04b](/spec/04b-rust-modules.md) | Rust reader | The module tree, descriptions, files |
 | [04c](/spec/04c-rust-relations.md) | Rust reader | Relations |
 | [04d](/spec/04d-rust-patterns.md) | Rust reader | The six patterns; what it did not look for |

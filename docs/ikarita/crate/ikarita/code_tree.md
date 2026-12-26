@@ -41,7 +41,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/code_tree.rs:16`](../../../../src/code_tree.rs#L16)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/code_tree.rs:17`](../../../../src/code_tree.rs#L17)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

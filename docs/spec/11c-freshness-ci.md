@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, a release build and a build from source, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-20T09:47:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -114,8 +114,8 @@ The reasons:
   runs `go` with `GOTOOLCHAIN=local`
   ([The command runner](/spec/03e-command-runner.md)).
   `RUSTUP_TOOLCHAIN: stable` makes a `rust-toolchain.toml` that names a
-  toolchain that is not installed harmless: `check` runs only
-  `cargo metadata`.
+  toolchain that is not installed harmless: only `cargo install` runs
+  there. `check` runs no `cargo` (D986).
 - CI does not repair (D68): the job has no write permission.
 
 When the tool writes the file again: only when the file exists, is a

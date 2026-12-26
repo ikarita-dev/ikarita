@@ -46,27 +46,6 @@ fn missing_command() {
 
 #[test]
 fn broken_manifest_by_file() {
-    let cargo = broken(
-        "crates/a/Cargo.toml",
-        None,
-        "error: bad\nCaused by:\n  x\n\n",
-    );
-    assert_eq!(
-        cargo.standard_error(),
-        format!(
-            "{NAME}: crates/a/Cargo.toml: \"cargo metadata\" refused it. Repair the file, then run the command again.\n  error: bad\n  Caused by:\n    x\n"
-        )
-    );
-    let outside = broken(
-        "Cargo.toml",
-        None,
-        "belongs to a Cargo workspace outside the repository",
-    );
-    assert_eq!(
-        outside.message,
-        "Cargo.toml belongs to a Cargo workspace outside the repository. Run the command in the repository of that workspace: one map shows one repository."
-    );
-    assert!(outside.details.is_empty());
     let go = broken("go.mod", None, "go: errors parsing go.mod");
     assert_eq!(
         go.message,
@@ -89,13 +68,13 @@ fn broken_manifest_by_file() {
 #[test]
 fn command_failed() {
     let message = reader(ReaderError::CommandFailed {
-        command: "cargo metadata".to_owned(),
+        command: "go list".to_owned(),
         folder: Folder::root(),
-        message: "\"cargo metadata\" did not stop in 60 seconds\nmore".to_owned(),
+        message: "\"go list\" did not stop in 60 seconds\nmore".to_owned(),
     });
     assert_eq!(
         message.message,
-        "\"cargo metadata\" failed in the root of the repository: \"cargo metadata\" did not stop in 60 seconds. Run the command again; if it fails again, run \"cargo metadata\" in that folder to see why."
+        "\"go list\" failed in the root of the repository: \"go list\" did not stop in 60 seconds. Run the command again; if it fails again, run \"go list\" in that folder to see why."
     );
     assert_eq!(message.details, ["more"]);
 }
@@ -133,7 +112,7 @@ fn internal() {
 #[test]
 fn at_most_20_detail_lines() {
     let text: Vec<String> = (1..=23).map(|n| format!("line {n}")).collect();
-    let message = broken("Cargo.toml", None, &text.join("\n"));
+    let message = broken("go.mod", None, &text.join("\n"));
     let lines: Vec<String> = message
         .standard_error()
         .lines()

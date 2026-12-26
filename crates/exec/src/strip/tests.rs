@@ -54,28 +54,3 @@ fn keeps_bytes_that_are_not_utf_8() {
     let root = RootText::new(Path::new("/work"), None);
     assert_eq!(root.remove(b"\xff/work/a\xfe"), b"\xffa\xfe");
 }
-
-#[test]
-fn removes_the_root_without_its_first_slash_at_the_start_of_a_path() {
-    // cargo runs in `/` and prints the manifest from there (the
-    // verification of the audit fixes, item 4).
-    assert_eq!(
-        removed(
-            "/tmp/x",
-            Some("/private/tmp/x"),
-            "error\n --> tmp/x/Cargo.toml:1:9\n --> private/tmp/x/sub/Cargo.toml:2:1\n\
-             tmp/x/a `tmp/x/b` (tmp/x/c) \"tmp/x/d\""
-        ),
-        "error\n --> Cargo.toml:1:9\n --> sub/Cargo.toml:2:1\na `b` (c) \"d\""
-    );
-}
-
-#[test]
-fn keeps_the_root_without_its_first_slash_inside_a_name() {
-    assert_eq!(
-        removed("/tmp/x", None, "a-tmp/x/b xtmp/x/c tmp/xy/d tmp/x"),
-        "a-tmp/x/b xtmp/x/c tmp/xy/d tmp/x"
-    );
-    // A path of the tree that starts with the name of the root keeps it.
-    assert_eq!(removed("/tmp/x", None, " /tmp/x/tmp/x/a"), " tmp/x/a");
-}

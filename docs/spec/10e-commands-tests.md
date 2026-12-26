@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-23T16:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -37,8 +37,8 @@ folder, and deletes the folder at the end.
 2. **Each message.** Each row of each table of messages of `10d` has one test that makes
    the case and checks the line on standard error, the exit code, and
    `code` and `message` of the JSON. Examples of the cases: a `PATH` with
-   no `cargo`, `go` or `git`; a fake `git` that prints `git version
-   2.30.0`; a temporary folder with no git; a broken `Cargo.toml`; a
+   no `go` or `git`; a fake `git` that prints `git version
+   2.30.0`; a temporary folder with no git; a broken Wrangler file; a
    foreign file in `docs/ikarita/`; a read-only folder; `HOME` not set; a
    current folder that was deleted (`not-a-repository`). `same-stable-name`
    comes from a folder name equal to a `script_name` (`02d`). `internal`
@@ -81,8 +81,8 @@ folder, and deletes the folder at the end.
    `example-fleet`: the folder is the old map or the new map, and no
    temporary file stays. The runs use four copies of the example at the
    same time; a moment is at most two times the shortest full map, and a
-   run that ends before its moment gets no signal. `SIGTERM` while a fake `cargo` sleeps: the tool
-   exits 143, and the fake `cargo` stops.
+   run that ends before its moment gets no signal. `SIGTERM` while a fake `go` sleeps: the tool
+   exits 143, and the fake `go` stops.
 7. **check.** Exit 0 on a fresh map; exit 1 for each group and for "no
    map yet"; exit 2 for a reader error, for `tool-older` and for
    `version-unreadable` (single quotes, no quotes, a comment, the key two

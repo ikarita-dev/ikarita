@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::parse_child"
-description: "The parse child of the tool (03e, \"The parse child\"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language."
+description: "The parse child of the tool (03e, \"The parse child\"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `go` then starts the tool again as a child for the parse of the files of a language."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The parse child of the tool (03e, "The parse child"; D156, D163): the
 > binary turns it on with the path of its own executable, and the
-> runner of `cargo` and `go` then starts the tool again as a child for
+> runner of `go` then starts the tool again as a child for
 > the parse of the files of a language. A library caller and the tests that
 > call the library do not turn it on: each reader then parses in its own
 > process, with the same code.
@@ -37,7 +37,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:14`](../../../../src/main.rs#L14)
-- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:152`](../../../../src/commands.rs#L152)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:151`](../../../../src/commands.rs#L151)
 - [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:57`](../../../../src/comment_reader.rs#L57)
 
 Indirect: 17 more parts, through the parts above.
