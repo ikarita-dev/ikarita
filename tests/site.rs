@@ -68,8 +68,7 @@ fn assert_shown(page: &str, help: &str, command: &str) {
 /// where a reader finds them.
 #[test]
 fn the_page_limits_lists_each_general_limit() {
-    let source =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("share-service/site/guide/limits.html");
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("share-service/site/guide/limits.html");
     let page = std::fs::read_to_string(source).expect("the page");
     let start = page.find("id=\"not-there\"").expect("the section");
     let section = &page[start..start + page[start..].find("</section>").expect("its end")];
