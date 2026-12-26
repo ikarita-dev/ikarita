@@ -17,10 +17,9 @@ and CI runs `{{NAME}} check`. It does not show changes that are not committed.
 When the person asks to see the map of a repository (no `docs/{{NAME}}/`
 needed):
 
-- The person is at this computer: run `{{NAME}} open`. It opens the map
-  in the browser and ends. Its server stops by itself 30 minutes after the
-  last page closed. When it fails or names a file and no address, your sandbox
-  perhaps blocks it: ask the person to allow the command, and run it again.
+- The person is at this computer: run `{{NAME}} open`. It opens the browser and
+  ends; its server stops 30 minutes after the last page closed. If it fails or
+  gives only a file, a sandbox perhaps blocks it: ask to allow the command.
 - The person wants a link to copy, is somewhere else, or you run in the
   cloud: also run `{{NAME}} share --days 7 --json`, and write its `link` in
   your reply. Give the link only to the person who asked: each person
