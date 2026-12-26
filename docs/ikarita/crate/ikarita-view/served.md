@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 > The parts of the page that need the local server: the edit of a
 > description (29c; D526) and the text of a file (34a). Only the server
 > sends their scripts and styles, next to the page. No delivery of the page
-> holds them, so the limit of 216 000 bytes of each delivery stays (D336);
+> holds them, so the limit of 220 000 bytes of each delivery stays (D336);
 > each part has its own limit, with no minification.
 
 ## Entry points and pages

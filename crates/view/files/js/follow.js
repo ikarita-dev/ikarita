@@ -37,8 +37,8 @@ function wayNames(uses, answer, address) {
 
 // What the code of an address or of a piece does, by kind. `isSure` is false
 // when the code does not say that it runs.
-function usesOf(number, ways, isSure) {
-  const uses = { reads: [], writes: [], open: [], calls: [], through: [], gap: [], shows: [], asks: [] };
+function usesOf(number, ways, isSure, told) {
+  const uses = { reads: [], writes: [], open: [], calls: [], through: [], gap: [], shows: [], asks: [], once: [] };
   for (const [path, , functions] of ways) {
     for (const [code, , , items] of functions) {
       for (const [line, kind, name, sure, unsure, near = []] of items) {
@@ -47,7 +47,10 @@ function usesOf(number, ways, isSure) {
       }
     }
   }
-  const { shows, asks, ...own } = uses;
+  // A gap of the whole way is only at its first step.
+  const { shows, asks, once, ...own } = uses;
+  own.gap.push(...once.filter(({ name }) => !told.has(name)));
+  for (const { name } of once) told.add(name);
   return { shows, asks, own };
 }
 
@@ -64,7 +67,8 @@ function wayOf(number, { ways: { ways, routes, joinsOf, code, limits, starts, pi
   const app = nearestApp(owner, parts).name;
   const start = starts.get(app);
   const answer = code.get(number) || {};
-  const { own: uses, shows, asks } = usesOf(number, ways, true);
+  const told = new Set();
+  const { own: uses, shows, asks } = usesOf(number, ways, true, told);
   const items = (all, from) => Object.entries(all).filter(([, own]) => own.length > 0).map(([kind, own]) => ({ kind, uses: own, answer: from, names: wayNames(own, from, item.label) })).map(start ? isBoth : (own) => own);
   const reached = new Map(reach.files.map(([path, runs]) => [path, sureOf(runs, number)]).filter(([, sure]) => sure !== null));
   // The page of the route, or each page that the code makes.
@@ -81,7 +85,7 @@ function wayOf(number, { ways: { ways, routes, joinsOf, code, limits, starts, pi
       seen.add(to);
       const route = reach.routes[to];
       const from = code.get(to) || {};
-      const next = usesOf(to, ways, sure);
+      const next = usesOf(to, ways, sure, told);
       const head = { kind: 'asks', uses: [route ? { path, line } : from], names: [{ name: route ? route.item.label : from.name, sure }], library: pieces[to - reach.routes.length], route };
       asked.push([head, ...items(next.own, from)]);
       follow(next.asks);
@@ -166,7 +170,7 @@ function stepWords(step, { answer: first, builders, items }, world) {
   }
   if (kind === 'asks') {
     const [{ name, sure }] = names;
-    const [can, end] = step.library ? [`${step.library} then runs`, '.'] : step.route ? ['it can ask', '.'] : ['it can run', ' on the server.'];
+    const [can, end] = step.library ? step.library.split(/ ?\{\}/) : step.route ? ['it can ask', '.'] : ['it can run', ' on the server.'];
     const words = [sure ? can.replace('it', 'It') : `Perhaps ${can}`, ' ', strongNames([name]), end];
     return sure ? words : element('div', 'perhaps', words);
   }

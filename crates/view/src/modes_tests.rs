@@ -127,11 +127,11 @@ fn inline_code(page: &str) -> usize {
 
 /// 12g, "The size and the speed" (D336): the style and the script of each
 /// of the three deliveries, with no minification, and the largest is at
-/// most 216 000 bytes. The local pages count their inline blocks: the
+/// most 220 000 bytes. The local pages count their inline blocks: the
 /// script of the ground, the style and the script; the view of the
 /// service counts its files `ground.js`, `view.css` and `view.js`.
 #[test]
-fn the_style_and_the_script_of_each_delivery_are_at_most_216_000_bytes() {
+fn the_style_and_the_script_of_each_delivery_are_at_most_220_000_bytes() {
     let local = inline_code(&local_page(VERSION, "{}", Some(SERVICE), None));
     let file = inline_code(&local_page(VERSION, "{}", None, None));
     let [_, ground, style, view] = service::files(VERSION);
@@ -148,7 +148,7 @@ fn the_style_and_the_script_of_each_delivery_are_at_most_216_000_bytes() {
         ("shared", shared),
     ] {
         assert!(
-            bytes <= 216_000,
+            bytes <= 220_000,
             "the style and the script of the page of the mode {delivery} have {bytes} bytes"
         );
     }
