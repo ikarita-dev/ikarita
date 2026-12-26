@@ -28,10 +28,10 @@ None.
 ## Used by
 
 - [module `ikarita-reader-js::address`](address.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/address/head.rs:139`](../../../../crates/reader-js/src/address/head.rs#L139)
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:309`](../../../../crates/reader-js/src/parse.rs#L309)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:321`](../../../../crates/reader-js/src/parse.rs#L321)
 - [module `ikarita-reader-js::read_calls`](read_calls.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/read_calls/path.rs:158`](../../../../crates/reader-js/src/read_calls/path.rs#L158)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Neighbours
 

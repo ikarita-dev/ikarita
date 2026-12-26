@@ -30,9 +30,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/core/src/reach.rs:5`](../../../../crates/core/src/reach.rs#L5)
 - [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/reach.rs:7`](../../../../crates/core/src/reach.rs#L7)
-- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/reach.rs:8`](../../../../crates/core/src/reach.rs#L8)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/reach.rs:8`](../../../../crates/core/src/reach.rs#L8)
 
 Indirect: 27 more parts, through the parts above.
 
@@ -67,15 +67,20 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 2 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__run["module run"]:::outside
   subgraph crate__ikarita_core__reach ["module reach"]
+    crate__ikarita_core__reach__asks["module asks"]
     crate__ikarita_core__reach__ways["module ways"]
   end
+  crate__ikarita_core__reach__asks -.-> crate__ikarita_model
+  crate__ikarita_core__reach__asks -.-> crate__ikarita_core__run
   crate__ikarita_core__reach__ways -.-> crate__ikarita_model
+  crate__ikarita_core__reach__ways -.-> crate__ikarita_core__reach__asks
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -83,4 +88,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::reach::ways`](reach/ways.md) · The way of each address (35a): the line of the routes, the function that answers, and the tables and the services that the code of this address can use, each with its place. · uses 1, used by 0
+- [module `ikarita-core::reach::ways`](reach/ways.md) · The way of each address (35a): the line of the routes, the function that answers, and the tables and the services that the code of this address can use, each with its place. · uses 2, used by 0
+
+### Row 2
+
+- [module `ikarita-core::reach::asks`](reach/asks.md) · The code with its own way that an address asks (35c): another address, a server action, or a function that a library runs. · uses 2, used by 1

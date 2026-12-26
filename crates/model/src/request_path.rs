@@ -32,6 +32,65 @@ impl Stop {
     }
 }
 
+/// The end of the name of a member that is a group: a list of files to check
+/// passes each step of it, the way of one address does not (35c). So a page
+/// that only asks who is there does not say that it sends the e-mails of the
+/// sign-in. No name of code and no address has this sign.
+pub const GROUP: &str = "\u{2026}";
+
+impl Stop {
+    /// The group of a member.
+    #[must_use]
+    pub fn group(&self) -> Self {
+        let member = self.member.as_deref().unwrap_or_default();
+        Stop::member(&self.path, &format!("{member}{GROUP}"))
+    }
+
+    /// True for a file, for its code in no method and for a group.
+    #[must_use]
+    pub fn is_whole(&self) -> bool {
+        let member = self.member.as_deref();
+        member.is_none_or(|own| own.is_empty() || own.ends_with(GROUP))
+    }
+}
+
+/// Code on the way asks other code that has its own way (35c): an address, a
+/// server action, or a function in the options of a library.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct AskFact {
+    pub from: Stop,
+    /// The first place of an address, or a function of `functions`.
+    pub to: Stop,
+    pub sure: bool,
+    /// The call.
+    pub place: Place,
+    /// The library that runs the function, as a person names it.
+    pub through: Option<String>,
+}
+
+/// A place where the way of an address has a gap (35c).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct GapFact {
+    pub from: Stop,
+    pub place: Place,
+    /// One sentence for a person.
+    pub text: String,
+    /// The packages that the code uses here: it is a gap only when one of
+    /// them uses something outside. Empty for a gap of another kind.
+    pub packages: Vec<StableName>,
+}
+
+/// The function that uses what an import takes: the import is the place where
+/// the map finds a service (35c).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ImportUse {
+    pub import: Place,
+    pub from: Stop,
+    /// False when the code gives another address to the library.
+    pub sure: bool,
+    pub line: u32,
+}
+
 /// One step: a request that passes `from` also passes `to`.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct StepFact {
@@ -68,4 +127,18 @@ pub struct RouteStart {
     pub through: Vec<String>,
     /// The code that answers, or the page of a route with no code.
     pub to: Option<Stop>,
+}
+
+/// What the way of an address leaves out (35a).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct WayLimits {
+    /// One short text for each thing, the most important first.
+    pub left_out: Vec<String>,
+    /// The libraries of the App that write queries with no text of SQL.
+    pub builders: Vec<String>,
+    /// The sentence for the file with the address; none for the one of a
+    /// file of routes. `{}` is its name.
+    pub start: Option<String>,
+    /// True when a long list of names has the nearest ones first (35c).
+    pub nearest: bool,
 }

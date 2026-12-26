@@ -62,9 +62,11 @@ pub(crate) fn add(
     repo: &Repo<'_>,
     run: &Run,
     kept: &BTreeSet<String>,
+    set_ups: &crate::sign_in::SetUps<'_>,
     apps: &[AppFacts<'_>],
     facts: &mut Facts,
 ) -> Result<(), ReaderError> {
+    let mut code = None;
     for (at, app) in run.apps.list.iter().enumerate() {
         if apps[at].words.word != "Next.js app" {
             continue;
@@ -119,10 +121,19 @@ pub(crate) fn add(
         }
         facts.not_looked_for.push(entry(NEXT_CALLS, None));
         pieces(run, &app.folder, &files, &in_routes, facts)?;
-        let asked = calls::add(&files, facts)?;
+        let (asked, missed) = calls::add(&files, facts)?;
         actions::add(run, &files, facts)?;
         let own = part(&crate::kinds::JS_APP, &app.folder)?;
-        steps::add(run, kept, &own, &app.folder, &roots, &asked, facts);
+        let code = code.get_or_insert_with(|| steps::Code::new(repo, run, kept, set_ups));
+        let place = steps::App {
+            name: &own,
+            folder: &app.folder,
+            roots: &roots,
+        };
+        steps::add(code, &place, &asked, &missed, facts);
+    }
+    if let Some(code) = &code {
+        steps::files(code, facts);
     }
     Ok(())
 }

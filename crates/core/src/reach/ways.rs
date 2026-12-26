@@ -3,10 +3,17 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
-    Facts, FunctionLines, Map, Place, Role, StableName, Stop, TableAccess, is_query_file,
+    AskFact, Facts, FunctionLines, GapFact, ImportUse, Map, Place, StableName, Stop, TableAccess,
+    is_query_file,
 };
 
+use outside::{services, users_of_outside};
+
+use super::asks::Asked;
 use super::{Graph, Reached, Seen};
+
+mod further;
+mod outside;
 
 /// What a function does at a line, for a person who follows an address.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -18,6 +25,13 @@ pub enum WayUse {
     Calls(StableName),
     /// The path of a page that the function makes.
     Shows(String),
+    /// The number of the code with its own way that it asks (35c).
+    Asks(u32),
+    /// The function is between the address and a service, this number of
+    /// steps from the address (35c).
+    Through(usize, String),
+    /// One sentence about what the map does not follow here (35c).
+    Gap(String),
 }
 
 /// One function on the way of an address.
@@ -65,6 +79,18 @@ pub(super) struct Uses<'f> {
     /// By path, the services that a line outside all functions names: an
     /// import, or a constant with an address.
     named: HashMap<&'f str, Vec<(u32, &'f StableName)>>,
+    asks: HashMap<&'f Stop, Vec<&'f AskFact>>,
+    gaps: HashMap<&'f Stop, Vec<&'f GapFact>>,
+}
+
+/// One address, or one piece that an address asks.
+pub(super) struct One<'f> {
+    pub number: u32,
+    pub to: &'f Stop,
+    /// Its place in the graph.
+    pub start: usize,
+    /// True when a long list of names has its nearest ones first.
+    pub nearest: bool,
 }
 
 impl<'f> Uses<'f> {
@@ -121,6 +147,34 @@ impl<'f> Uses<'f> {
             let place = (&*place.path, place.line);
             add(None, place, WayUse::Calls(name.clone()), true);
         }
+        // The code uses the service in the function that uses the import.
+        let mut imports: HashMap<&Place, Vec<&ImportUse>> = HashMap::new();
+        for own in &facts.import_uses {
+            imports.entry(&own.import).or_default().push(own);
+        }
+        for (place, name) in services(map).filter(|_| !imports.is_empty()) {
+            for own in imports.get(place).into_iter().flatten() {
+                let place = (&*own.from.path, Some(own.line));
+                add(
+                    Some(&own.from),
+                    place,
+                    WayUse::Calls(name.clone()),
+                    own.sure,
+                );
+            }
+        }
+        let (mut asks, mut gaps) = (HashMap::new(), HashMap::new());
+        for own in &facts.asks {
+            asks.entry(&own.from).or_insert_with(Vec::new).push(own);
+        }
+        let asks_outside = users_of_outside(map);
+        let is_gap = |own: &&GapFact| {
+            let mut packages = own.packages.iter();
+            own.packages.is_empty() || packages.any(|own| asks_outside.contains(own))
+        };
+        for own in facts.gaps.iter().filter(is_gap) {
+            gaps.entry(&own.from).or_insert_with(Vec::new).push(own);
+        }
         // A PHP route has its page itself (33a).
         for step in facts.steps.iter().filter(|_| facts.can_reach) {
             let page = &step.to;
@@ -140,58 +194,75 @@ impl<'f> Uses<'f> {
             functions,
             at,
             named,
+            asks,
+            gaps,
         }
     }
 
-    /// Adds the way of one route. A class around a function does not run
+    /// Adds the way of one address. A class around a function does not run
     /// its other functions: they are no part of the way.
     pub(super) fn follow(
         &self,
         graph: &Graph<'f>,
         seen: &mut Seen,
-        number: u32,
-        (to, start): (&'f Stop, usize),
+        one: &One<'f>,
+        asked: &mut Asked<'f>,
         ways: &mut Ways,
     ) {
-        if let Some(own) = self.functions.get(to) {
+        let number = one.number;
+        // The address, or the function that it runs for sure.
+        let runs = graph.next[one.start].iter().filter(|(_, sure)| *sure);
+        let runs = runs.map(|(to, _)| graph.stops[*to]);
+        let mut all = std::iter::once(one.to).chain(runs);
+        if let Some(own) = all.find_map(|stop| self.functions.get(stop)) {
             function(ways, own).answers.push(number);
         }
         let mut best: BTreeMap<usize, bool> = BTreeMap::new();
         for sure in [true, false] {
-            for at in graph.walk(start, sure, true, seen) {
+            for at in graph.walk(one.start, sure, true, seen) {
                 best.entry(at).or_insert(sure);
             }
         }
         // The best answer of each use.
         let mut all: BTreeMap<(&FunctionLines, u32, &WayUse), bool> = BTreeMap::new();
         let mut files: BTreeSet<&str> = BTreeSet::new();
-        for (at, is_sure) in best {
-            files.insert(&graph.stops[at].path);
-            let uses = self.at.get(graph.stops[at]).into_iter().flatten();
+        for (at, is_sure) in &best {
+            files.insert(&graph.stops[*at].path);
+            let uses = self.at.get(graph.stops[*at]).into_iter().flatten();
             for own in uses {
-                let sure = own.sure && is_sure;
+                let sure = own.sure && *is_sure;
                 let key = (own.function, own.line, &own.what);
                 *all.entry(key).or_default() |= sure;
             }
         }
+        let near = self.nearest(graph, seen, one, &all);
         for ((own, line, what), sure) in all {
             let uses = &mut function(ways, own).uses;
             let use_at = uses.entry((line, what.clone())).or_default();
             use_at.add(number, sure);
+            if near.contains(what) {
+                use_at.nearest.push(number);
+            }
+        }
+        self.leave(graph, &best, number, asked, ways);
+        if one.nearest {
+            self.between(graph, seen, one, &best, ways);
         }
         // The code passes the file: perhaps it uses the service.
         for path in files {
             for (line, service) in self.named.get(path).into_iter().flatten() {
-                let file = ways.entry(path.to_owned()).or_default();
-                let own = file.functions.entry((*line, String::new())).or_default();
                 let what = WayUse::Calls((*service).clone());
-                own.uses
-                    .entry((*line, what))
-                    .or_default()
-                    .add(number, false);
+                outside(ways, path, *line, what).add(number, false);
             }
         }
     }
+}
+
+/// A use at a line outside all functions.
+fn outside<'w>(ways: &'w mut Ways, path: &str, line: u32, what: WayUse) -> &'w mut Reached {
+    let file = ways.entry(path.to_owned()).or_default();
+    let own = file.functions.entry((line, String::new())).or_default();
+    own.uses.entry((line, what)).or_default()
 }
 
 fn function<'w>(ways: &'w mut Ways, own: &FunctionLines) -> &'w mut WayFunction {
@@ -200,19 +271,6 @@ fn function<'w>(ways: &'w mut Ways, own: &FunctionLines) -> &'w mut WayFunction 
     let made = file.functions.entry(key).or_default();
     made.last = own.last;
     made
-}
-
-/// The places where the code uses a service outside the repository.
-fn services(map: &Map) -> impl Iterator<Item = (&Place, &StableName)> {
-    let outside = |name: &StableName| {
-        let found = map.parts.binary_search_by(|part| part.name.cmp(name));
-        found.is_ok_and(|at| map.parts[at].role == Role::Outside)
-    };
-    let all = map.relations.iter().filter(move |own| outside(&own.to));
-    all.flat_map(|own| {
-        let places = own.found.iter().map(|found| &found.place);
-        places.map(|place| (place, &own.to))
-    })
 }
 
 #[cfg(test)]

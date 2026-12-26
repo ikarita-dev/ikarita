@@ -1,11 +1,13 @@
 use ikarita_model::{
-    EntryPoint, FactKind, Facts, FunctionLines, Interface, OpenQuery, Place, ReaderId, Role,
-    RouteStart, StepFact, Stop, TableAccess, TableFact, WayLimits,
+    AskFact, EntryPoint, FactKind, Facts, FunctionLines, GapFact, ImportUse, Interface, OpenQuery,
+    Place, ReaderId, Role, RouteStart, StepFact, Stop, TableAccess, TableFact, WayLimits,
 };
 
 use crate::reach::{Reach, WayUse, reach};
 use crate::run::ReaderFacts;
 use crate::tests::maps::MapMaker;
+
+mod asks;
 
 fn at(path: &str, line: u32) -> Place {
     Place {
@@ -131,6 +133,9 @@ fn an_address_has_its_line_its_function_and_the_uses_of_the_code_that_it_runs() 
                     WayUse::Open => "open".to_owned(),
                     WayUse::Calls(name) => format!("calls {name}"),
                     WayUse::Shows(name) => format!("shows {name}"),
+                    WayUse::Asks(number) => format!("asks {number}"),
+                    WayUse::Through(_, name) => format!("through {name}"),
+                    WayUse::Gap(text) => format!("gap {text}"),
                 };
                 rows.push(format!(
                     "  {line} {what} {:?} {:?}",
