@@ -31,6 +31,10 @@ fn split_paths(bytes: &[u8]) -> Vec<String> {
         .collect()
 }
 
+/// git keeps a whole file and its hunks in memory, up to 512 MB of it. The
+/// readers read no code file of this size, so a larger one has no hunks.
+pub(crate) const NO_LARGE_FILE: &str = "core.bigFileThreshold=20m";
+
 impl Git {
     /// The full hash of the commit of a revision
     /// (`git rev-parse -q --verify --end-of-options <revision>^{commit}`),
@@ -133,7 +137,8 @@ impl Git {
     /// The hunks of one file between the commit `base` and the side:
     /// `git diff --no-renames -U0 --inter-hunk-context=0 --no-relative
     /// --no-color --no-ext-diff --no-textconv [--cached] <base> -- <path>`,
-    /// with a literal path. Gives the output as bytes.
+    /// with a literal path. Gives the output as bytes, with `Binary files …`
+    /// for a file over the limit of `NO_LARGE_FILE`.
     ///
     /// # Errors
     ///
@@ -146,7 +151,8 @@ impl Git {
         path: &str,
     ) -> Result<Vec<u8>, GitError> {
         const COMMAND: &str = "git diff";
-        let mut args = vec!["diff", "--no-renames", "-U0", "--inter-hunk-context=0"];
+        let mut args = vec!["-c", NO_LARGE_FILE, "diff", "--no-renames"];
+        args.extend(["-U0", "--inter-hunk-context=0"]);
         args.extend([
             "--no-relative",
             "--no-color",

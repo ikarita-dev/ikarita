@@ -36,7 +36,10 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
 - [module `ikarita-git::renames`](renames.md) · approximate · `use` line, path in the code · [`crates/git/src/renames.rs:5`](../../../../crates/git/src/renames.rs#L5)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -46,6 +49,7 @@ flowchart TB
   crate__ikarita_git__history["module history"]
   crate__ikarita_git__renames["module renames"]
   crate__ikarita_git__changes -.-> crate__ikarita_git__history
+  crate__ikarita_git__history -.-> crate__ikarita_git__changes
   crate__ikarita_git__renames -.-> crate__ikarita_git__changes
   classDef this stroke-width:3px
 ```

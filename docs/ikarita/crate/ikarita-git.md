@@ -58,7 +58,7 @@ flowchart TB
 
 ## Inside
 
-This part has 21 parts inside, 1 related part outside and 30 relations.
+This part has 21 parts inside, 1 related part outside and 31 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -88,9 +88,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 4
 
-- [module `ikarita-git::changes`](ikarita-git/changes.md) · The calls of the rule of the descriptions (10b, 11a, D341): the commit of a base, the paths that a change touches, and the hunks of one file. · uses 1, used by 1
+- [module `ikarita-git::changes`](ikarita-git/changes.md) · The calls of the rule of the descriptions (10b, 11a, D341): the commit of a base, the paths that a change touches, and the hunks of one file. · uses 1, used by 2
 - [module `ikarita-git::export`](ikarita-git/export.md) · The export of a tree (13a, "The export"): the regular files of a commit, or of an index, written to a new temporary folder outside the repository, with each filter of the git configuration turned off, so that no program of the user runs and no network is used (D59). · uses 3, used by 1
-- [module `ikarita-git::history`](ikarita-git/history.md) · The calls of the git history for the change view (13a, 13b): the changes that are not committed, the looks that are ancestors of `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the hunks of a file against `HEAD`, the last change of the lines of a description, the counts of the commits after it, and the reads of the links to the code (`links`). · uses 2, used by 3
+- [module `ikarita-git::history`](ikarita-git/history.md) · The calls of the git history for the change view (13a, 13b): the changes that are not committed, the looks that are ancestors of `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the hunks of a file against `HEAD`, the last change of the lines of a description, the counts of the commits after it, and the reads of the links to the code (`links`). · uses 3, used by 3
 
 ### Row 5
 

@@ -25,6 +25,7 @@
 use std::ffi::OsStr;
 use std::path::Path;
 
+use super::changes::NO_LARGE_FILE;
 use super::programs::Programs;
 use super::reading::NO_LOCKS;
 use super::{Git, GitError, succeeded};
@@ -212,7 +213,8 @@ impl Git {
     /// The hunks of files against `HEAD` (13b, "Changes that are not
     /// committed"): `git diff -M|--no-renames -U0 --inter-hunk-context=0
     /// --no-relative --no-color --no-ext-diff --no-textconv HEAD --
-    /// <path> …`, with literal paths. Gives the output as bytes.
+    /// <path> …`, with literal paths. Gives the output as bytes, with
+    /// `Binary files …` for a file over the limit of `NO_LARGE_FILE`.
     ///
     /// # Errors
     ///
@@ -224,7 +226,7 @@ impl Git {
         renames: bool,
     ) -> Result<Vec<u8>, GitError> {
         const COMMAND: &str = "git diff";
-        let mut args = vec!["diff"];
+        let mut args = vec!["-c", NO_LARGE_FILE, "diff"];
         args.push(if renames { "-M" } else { "--no-renames" });
         args.extend(["-U0", "--inter-hunk-context=0", "--no-relative"]);
         args.extend(["--no-color", "--no-ext-diff", "--no-textconv"]);

@@ -33,7 +33,7 @@ None.
 - [module `ikarita-git::commit`](commit.md) · approximate · `use` line, path in the code · [`crates/git/src/commit.rs:7`](../../../../crates/git/src/commit.rs#L7)
 - [module `ikarita-git::export`](export.md) · approximate · `use` line, path in the code · [`crates/git/src/export.rs:14`](../../../../crates/git/src/export.rs#L14)
 - [module `ikarita-git::filtered`](filtered.md) · approximate · `use` line, path in the code · [`crates/git/src/filtered.rs:17`](../../../../crates/git/src/filtered.rs#L17)
-- [module `ikarita-git::history`](history.md) · approximate · `use` line, path in the code · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
+- [module `ikarita-git::history`](history.md) · approximate · `use` line, path in the code · [`crates/git/src/history.rs:29`](../../../../crates/git/src/history.rs#L29)
 - [module `ikarita-git::index`](~69ndex.md) · approximate · `use` line, path in the code · [`crates/git/src/index.rs:11`](../../../../crates/git/src/index.rs#L11)
 - [module `ikarita-git::reading`](reading.md) · approximate · `use` line, path in the code · [`crates/git/src/reading.rs:14`](../../../../crates/git/src/reading.rs#L14)
 - [module `ikarita-git::renames`](renames.md) · approximate · `use` line, path in the code · [`crates/git/src/renames.rs:6`](../../../../crates/git/src/renames.rs#L6)
