@@ -30,7 +30,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/core/src/source.rs:83`](../../crates/core/src/source.rs#L83)
   - [`crates/core/src/unread.rs:45`](../../crates/core/src/unread.rs#L45)
   - [`crates/exec/src/call.rs:165`](../../crates/exec/src/call.rs#L165)
-  - [`crates/git/src/reading.rs:24`](../../crates/git/src/reading.rs#L24)
+  - [`crates/git/src/reading.rs:26`](../../crates/git/src/reading.rs#L26)
   - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
   - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
   - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)
@@ -105,7 +105,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 933 parts have no description.
+0 of 935 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

@@ -82,9 +82,12 @@ impl Git {
                     Side::Working => self.diff_working(top, &args, &[])?,
                     Side::Index => self.call(top, &args, COMMAND)?,
                 };
-                let finished = succeeded(finished, COMMAND)?;
+                let finished =
+                    succeeded(finished, COMMAND).map_err(|error| self.or_partial(top, error))?;
                 let mut paths = split_paths(&finished.stdout);
                 if side == Side::Working {
+                    let same = self.drop_same(top, base, &paths)?;
+                    paths.retain(|path| !same.contains(path));
                     const OTHERS: &str = "git ls-files";
                     let args = ["ls-files", "-z", "--others", "--exclude-standard"];
                     let others = succeeded(self.call(top, &args, OTHERS)?, OTHERS)?;
@@ -112,14 +115,19 @@ impl Git {
         let mut args = vec!["diff", "--name-status", "-z", "--no-renames"];
         args.extend(["--no-relative", "--no-ext-diff", "--no-textconv"]);
         args.extend(["--ignore-submodules", base, "--"]);
-        let finished = succeeded(self.diff_working(top, &args, &[])?, COMMAND)?;
+        let finished = succeeded(self.diff_working(top, &args, &[])?, COMMAND)
+            .map_err(|error| self.or_partial(top, error))?;
         let fields = split_paths(&finished.stdout);
-        Ok(fields
+        let mut files: Vec<(char, String)> = fields
             .as_chunks::<2>()
             .0
             .iter()
             .filter_map(|[letter, path]| Some((letter.chars().next()?, path.clone())))
-            .collect())
+            .collect();
+        let paths: Vec<String> = files.iter().map(|(_, path)| path.clone()).collect();
+        let same = self.drop_same(top, base, &paths)?;
+        files.retain(|(_, path)| !same.contains(path));
+        Ok(files)
     }
 
     /// The hunks of one file between the commit `base` and the side:
@@ -144,7 +152,12 @@ impl Git {
             "--no-color",
             "--no-ext-diff",
             "--no-textconv",
+            "--ignore-submodules",
         ]);
+        let side = match side {
+            Side::Working if self.is_as_in_index(path) => Side::Index,
+            side => side,
+        };
         if side == Side::Index {
             args.push("--cached");
         }

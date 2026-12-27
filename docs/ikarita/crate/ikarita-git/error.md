@@ -18,7 +18,7 @@ The description file:
 
 > Says why a call of git gave no result, with the first line of its message.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 1e28fab.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 1e28fab. The code changed after this text.
 
 The doc comment:
 

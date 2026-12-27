@@ -1,9 +1,11 @@
 //! The blob of a file of the working folder, to compare it with the one of a
 //! commit without a read of the file (07a, D971).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::path::Path;
 
+use super::index::nul_paths;
+use super::programs::Programs;
 use super::unwritten::{Blob, ReadFile, no_answer, write_list};
 use super::{Git, GitError, succeeded};
 
@@ -126,24 +128,20 @@ impl Git {
         const CHANGED: &str = "git diff-files";
         let args = ["ls-files", "-z", "-v", "--stage"];
         let files = succeeded(self.call(top, &args, FILES)?, FILES)?.stdout;
-        // For a file with the time of the index, git compares the content
-        // through the clean filter. No program of the person runs (D59).
-        let mut off: Vec<String> = Vec::new();
-        for name in self.filters(top)? {
-            for key in ["clean=", "process=", "required=false"] {
-                off.extend(["-c".to_owned(), format!("filter.{name}.{key}")]);
-            }
-        }
-        let mut args: Vec<&str> = off.iter().map(String::as_str).collect();
-        args.extend([
+        let args = [
             "diff-files",
             "-z",
             "--name-only",
             "--no-ext-diff",
             "--ignore-submodules=all",
-        ]);
-        let changed = succeeded(self.call(top, &args, CHANGED)?, CHANGED)?.stdout;
-        let changed: std::collections::HashSet<&[u8]> = changed.split(|byte| *byte == 0).collect();
+        ];
+        let changed = self.call_as(Programs::NoFilter, top, &args, CHANGED, &[], None)?;
+        let changed = nul_paths(&succeeded(changed, CHANGED)?.stdout);
+        let same = self.as_in_index(top, &changed)?;
+        let changed: HashSet<String> = changed
+            .into_iter()
+            .filter(|path| !same.contains(path))
+            .collect();
         Ok(files
             .split(|byte| *byte == 0)
             .filter_map(|entry| {
@@ -155,7 +153,7 @@ impl Git {
                 let (tag, _, blob) = (fields.next()?, fields.next()?, fields.next()?);
                 let staged = fields.next()? == "0";
                 let path = staged.then(|| std::str::from_utf8(path).ok())??;
-                let same = tag == "H" && !changed.contains(path.as_bytes());
+                let same = tag == "H" && !changed.contains(path);
                 Some((path.to_owned(), (blob.to_owned(), same)))
             })
             .collect())

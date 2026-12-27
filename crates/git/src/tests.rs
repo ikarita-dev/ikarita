@@ -273,7 +273,7 @@ fn a_failed_call_gives_its_first_line_and_a_slow_call_its_limit() {
     let script = bin.join("git");
     write_executable(
         &script,
-        "#!/bin/sh\n[ \"$1\" = -C ] && [ \"$3\" = ls-files ] && { echo 'fatal: one' >&2; echo two >&2; exit 128; }\nexec /bin/sleep 5\n",
+        "#!/bin/sh\n[ \"$1\" = -C ] && [ \"$5\" = ls-files ] && { echo 'fatal: one' >&2; echo two >&2; exit 128; }\nexec /bin/sleep 5\n",
     );
     let env = vec![("PATH".into(), bin.into_os_string())];
     let git = Git::find(&env, &folder.0).expect("the fake git");

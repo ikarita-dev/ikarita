@@ -25,6 +25,7 @@
 use std::ffi::OsStr;
 use std::path::Path;
 
+use super::programs::Programs;
 use super::reading::NO_LOCKS;
 use super::{Git, GitError, succeeded};
 
@@ -142,7 +143,8 @@ impl Git {
         args.extend(paths);
         let mut more = variables(&NO_GLOBAL_MAGIC);
         more.extend(variables(&[NO_LOCKS]));
-        let finished = succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
+        let finished = self.call_as(Programs::NoFilter, top, &args, COMMAND, &more, None)?;
+        let finished = succeeded(finished, COMMAND)?;
         let mut fields = finished.stdout.split(|byte| *byte == 0);
         let mut entries = Vec::new();
         while let Some(field) = fields.next() {
@@ -163,7 +165,7 @@ impl Git {
                 old,
             });
         }
-        Ok(entries)
+        self.without_same(top, entries)
     }
 
     /// `git rev-parse --is-shallow-repository`: `true` in a shallow clone.
@@ -226,10 +228,20 @@ impl Git {
         args.push(if renames { "-M" } else { "--no-renames" });
         args.extend(["-U0", "--inter-hunk-context=0", "--no-relative"]);
         args.extend(["--no-color", "--no-ext-diff", "--no-textconv"]);
+        args.push("--ignore-submodules");
+        let in_index = paths.iter().any(|path| self.is_as_in_index(path));
+        if in_index {
+            args.push("--cached");
+        }
         args.extend(["HEAD", "--"]);
         args.extend(paths);
         let more = variables(&LITERAL);
-        let finished = succeeded(self.diff_working(top, &args, &more)?, COMMAND)?;
+        let finished = if in_index {
+            self.call_with(top, &args, COMMAND, &more, None)?
+        } else {
+            self.diff_working(top, &args, &more)?
+        };
+        let finished = succeeded(finished, COMMAND)?;
         Ok(finished.stdout)
     }
 

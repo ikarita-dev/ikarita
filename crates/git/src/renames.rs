@@ -3,6 +3,7 @@
 use std::path::Path;
 
 use super::changes::Side;
+use super::programs::Programs;
 use super::{Git, GitError, succeeded};
 
 /// The changes from `HEAD` that a part or its description follows.
@@ -37,24 +38,22 @@ impl Git {
             }
             Side::Working => {
                 let more = Self::index_var(Some(&index));
-                const READ: &str = "git read-tree";
-                succeeded(
-                    self.call_with(top, &["read-tree", "HEAD"], READ, &more, None)?,
-                    READ,
-                )?;
+                self.head_index(top, &index)?;
                 let known = self.index_paths(top, Some(&index), ".")?;
                 let new: Vec<String> = new
                     .iter()
                     .filter(|path| known.binary_search(path).is_err())
                     .cloned()
                     .collect();
-                self.add_with(top, Some(&index), &new, &["add", "--intent-to-add", "-f"])?;
+                let add = ["add", "--intent-to-add", "-f"];
+                self.add_with(Programs::NoFilter, top, Some(&index), &new, &add)?;
                 more
             }
         };
         args.extend(["HEAD", "--"]);
         const COMMAND: &str = "git diff";
-        let finished = succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
+        let finished = self.call_as(Programs::NoFilter, top, &args, COMMAND, &more, None)?;
+        let finished = succeeded(finished, COMMAND)?;
         let text = String::from_utf8_lossy(&finished.stdout);
         let mut words = text.split('\0');
         let mut found = Renames::default();
@@ -69,6 +68,10 @@ impl Git {
             } else if !status.starts_with('D') {
                 found.changed.push(old.to_owned());
             }
+        }
+        if side == Side::Working {
+            let same = self.drop_same(top, "HEAD", &found.changed)?;
+            found.changed.retain(|path| !same.contains(path));
         }
         Ok(found)
     }

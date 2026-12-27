@@ -23,6 +23,7 @@ None.
 ## Uses
 
 - [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/commit.rs:6`](../../../../crates/git/src/commit.rs#L6)
+- [module `ikarita-git::programs`](programs.md) · approximate · `use` line, path in the code · [`crates/git/src/commit.rs:7`](../../../../crates/git/src/commit.rs#L7)
 
 Indirect: 2 more parts, through the parts above.
 
@@ -36,6 +37,8 @@ None.
 flowchart TB
   crate__ikarita_git__commit["module commit"]:::this
   crate__ikarita_git__history["module history"]
+  crate__ikarita_git__programs["module programs"]
   crate__ikarita_git__commit -.-> crate__ikarita_git__history
+  crate__ikarita_git__commit -.-> crate__ikarita_git__programs
   classDef this stroke-width:3px
 ```

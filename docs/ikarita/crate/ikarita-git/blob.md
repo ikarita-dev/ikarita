@@ -24,7 +24,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-git::temp`](temp.md) · approximate · `use` line · [`crates/git/src/blob.rs:8`](../../../../crates/git/src/blob.rs#L8)
+- [module `ikarita-git::programs`](programs.md) · approximate · `use` line, path in the code · [`crates/git/src/blob.rs:8`](../../../../crates/git/src/blob.rs#L8)
+- [module `ikarita-git::temp`](temp.md) · approximate · `use` line · [`crates/git/src/blob.rs:9`](../../../../crates/git/src/blob.rs#L9)
 
 ## Used by
 
@@ -35,7 +36,9 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_git__blob["module blob"]:::this
+  crate__ikarita_git__programs["module programs"]
   crate__ikarita_git__temp["module temp"]
+  crate__ikarita_git__blob -.-> crate__ikarita_git__programs
   crate__ikarita_git__blob -.-> crate__ikarita_git__temp
   classDef this stroke-width:3px
 ```

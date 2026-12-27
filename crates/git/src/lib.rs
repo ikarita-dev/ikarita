@@ -17,11 +17,13 @@ mod commit;
 mod environment;
 mod error;
 mod export;
+mod filtered;
 mod gitlinks;
 mod history;
 mod hooks;
 mod ignore;
 mod index;
+mod programs;
 mod reading;
 mod reasons;
 mod renames;
@@ -31,10 +33,11 @@ mod unwritten;
 mod version;
 mod working;
 
+use std::collections::BTreeSet;
 use std::ffi::{OsStr, OsString};
 use std::os::unix::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
 use ikarita_exec::{Call, CallError, Finished, find_program};
@@ -57,6 +60,7 @@ pub use working::WorkingBlobs;
 use environment::PATH_VARIABLES;
 use environment::absolute_value;
 use error::{failed, succeeded};
+use programs::{Named, Programs, VARIABLES};
 
 /// The time limit of each git call (10a).
 pub const LIMIT: Duration = Duration::from_secs(60);
@@ -72,6 +76,10 @@ pub struct Git {
     name: String,
     /// A working folder and its index, when a call needed it (`reading`).
     index: Arc<OnceLock<(PathBuf, PathBuf)>>,
+    /// The filters and the hooks of the configuration (`programs`).
+    named: Arc<OnceLock<Named>>,
+    /// The files under a filter that are as in the index (`filtered`).
+    kept: Arc<Mutex<BTreeSet<String>>>,
 }
 
 impl Git {
@@ -103,6 +111,8 @@ impl Git {
             limit: LIMIT,
             name: String::from("tool"),
             index: Arc::default(),
+            named: Arc::default(),
+            kept: Arc::default(),
         })
     }
 
@@ -254,7 +264,26 @@ impl Git {
         more: &[(&str, &OsStr)],
         input: Option<&Path>,
     ) -> Result<Finished, GitError> {
+        self.call_as(Programs::Off, folder, args, command, more, input)
+    }
+
+    /// One call, with the programs of the repository that it can start
+    /// turned off (`programs`).
+    fn call_as(
+        &self,
+        programs: Programs,
+        folder: &Path,
+        args: &[&str],
+        command: &str,
+        more: &[(&str, &OsStr)],
+        input: Option<&Path>,
+    ) -> Result<Finished, GitError> {
+        let options = self.turned_off(folder, programs)?;
+        let off = VARIABLES.iter().filter(|_| programs != Programs::Kept);
+        let off = off.map(|(name, value)| (*name, OsStr::new(*value)));
+        let more: Vec<(&str, &OsStr)> = off.chain(more.iter().copied()).collect();
         let mut all: Vec<&OsStr> = vec![OsStr::new("-C"), folder.as_os_str()];
+        all.extend(options.iter().map(OsString::as_os_str));
         all.extend(args.iter().map(OsStr::new));
         let mut call = self
             .env
@@ -287,6 +316,8 @@ impl Git {
 #[cfg(test)]
 mod environment_tests;
 #[cfg(test)]
+mod filtered_tests;
+#[cfg(test)]
 mod freshness_tests;
 #[cfg(test)]
 mod gitlinks_tests;
@@ -294,6 +325,8 @@ mod gitlinks_tests;
 mod history_tests;
 #[cfg(test)]
 mod paths_tests;
+#[cfg(test)]
+mod programs_tests;
 #[cfg(test)]
 mod reading_tests;
 #[cfg(test)]

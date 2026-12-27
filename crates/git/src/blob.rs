@@ -5,6 +5,7 @@
 use std::fs;
 use std::path::Path;
 
+use super::programs::Programs;
 use super::temp::write_error;
 use super::{Git, GitError, succeeded};
 
@@ -130,7 +131,8 @@ impl Git {
         let info = format!("{mode},{hash},{path}");
         let args = ["update-index", "--add", "--cacheinfo", &info];
         let more = Self::index_var(index);
-        succeeded(self.call_with(top, &args, UPDATE, &more, None)?, UPDATE)?;
+        let finished = self.call_as(Programs::Kept, top, &args, UPDATE, &more, None)?;
+        succeeded(finished, UPDATE)?;
         Ok(())
     }
 }

@@ -90,6 +90,16 @@ pub fn of_git(error: &GitError) -> ErrorMessage {
             "Run the command again; if it fails again, run that git command to see why.",
             details.clone(),
         ),
+        GitError::Partial {
+            command,
+            message,
+            details,
+        } => ErrorMessage::new(
+            "git-failed",
+            &format!("\"{command}\" failed: {message}"),
+            "This clone can lack old files (a partial clone), and ikarita does not use the network. Get them with \"git fetch --refetch --no-filter\" (git 2.36 or later), then run the command again.",
+            details.clone(),
+        ),
         GitError::Write { path, message } => ErrorMessage::new(
             "write-failed",
             &format!("{} cannot be written ({message})", path.display()),
