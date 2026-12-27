@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The release `0.1.0-alpha.43` is published (run 52031838111, the tag on 7973d86f8): the list of the commits in the map that an agent opens, and the secret address of the local server.
 - `cargo xtask ci` also checks the program with the oldest Rust, 1.89 ([16a](/spec/16a-repository.md)), on `fix/oldest-rust-and-the-port`; nothing is published. The job `msrv` of `0.1.0-alpha.43` failed: one line of `open` needed a newer Rust, so `cargo install` with Rust 1.89 did not work. No step on a computer found it.
 - A new `open` keeps the port of the old server ([23c](/spec/23c-open-for-an-agent.md)), on the same branch. With a connection that the browser did not use, the old server closed after 1 second, and the new run waited about 1 second too: it could lose the port, and an open page then did not say that a new map is there. The failure of the test in the CI on Linux had another cause: in 7 of 40 runs on a Mac, the server of another test took the port between the two. The CI has no record of it, so there it is the probable cause. The test now has a port of its own.
 - The release `0.1.0-alpha.42` is published (run 52014688796, the tag on a1a6876b8): the right checks of a Rails app.
