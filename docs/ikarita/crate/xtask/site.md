@@ -45,6 +45,8 @@ x-ikarita-format: "1"
 >   with the snapshot of a bike workshop in its data block
 >   (`example/next.json`, `example/rails.json`), for the live map of the
 >   home page.
+> - `examples/<name>.html` are the maps of known public projects, and
+>   `examples.html` is the page that shows them: see `site/projects.rs`.
 
 ## Entry points and pages
 
@@ -52,9 +54,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:36`](../../../../xtask/src/site.rs#L36)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:37`](../../../../xtask/src/site.rs#L37)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:39`](../../../../xtask/src/site.rs#L39)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:38`](../../../../xtask/src/site.rs#L38)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 2 relations of parts inside · [`xtask/src/site.rs:39`](../../../../xtask/src/site.rs#L39)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:41`](../../../../xtask/src/site.rs#L41)
 
 ## Used by
 
@@ -79,13 +81,17 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 2 parts inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_view("crate ikarita-view · library"):::outside
   subgraph crate__xtask__site ["module site"]
     crate__xtask__site__guide["module guide"]
+    crate__xtask__site__projects["module projects"]
   end
+  crate__xtask__site__projects -.-> crate__ikarita_view
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -93,3 +99,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `xtask::site::guide`](site/guide.md) · Keeps the order of the pages of the guide and of the reference, and makes their menu and the link to the next page. · uses 0, used by 0
+- [module `xtask::site::projects`](site/projects.md) · The maps of known public projects (the page Examples): for each file `share-service/site/examples/<name>.json`, a snapshot at one commit of the project, one page `site/examples/<name>.html`. · uses 1, used by 0

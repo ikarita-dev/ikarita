@@ -50,6 +50,7 @@
 - The map that an agent opens has the list of the commits, with the reason and what is different now (I33, [23c](/spec/23c-open-for-an-agent.md), D1021), on `fix/agent-opens-the-list`; nothing is published. `ikarita open` with no terminal starts the local server and returns; the server stops by itself 30 minutes after the last page closed. The tests cannot open the browser of a person any more.
 - `0.1.0-alpha.42` is prepared on `release/0.1.0-alpha.42`; nothing is published. It has only repairs: the right checks of a Rails app (D1030), an action that gives data shows no page (D1031), and `cargo xtask ci` on a Mac also runs clippy for Linux.
 - A repair of the published versions: an address of a Rails app that always answers with JSON or a file had a page that it never shows, and a view for JSON hid the page or the stream of its action ([33h](/spec/33h-request-map-rails-addresses.md), D1031).
+- A draft of the page `Examples` with the maps of five known public projects ([14e](/spec/14e-shared-page.md)), on `docs/examples-of-known-projects`; nothing is published, and the owner has not seen it. A person who does not know ikarita can open the map of a real app with no install.
 - The guide for new engineers ([30b](/spec/30b-agent-install.md)), on `docs/guide-for-new-engineers`; nothing is published. Seven short pages, a reference of nine pages, a README of less than 250 lines, `CHANGELOG.md`, `CONTRIBUTING.md` and the form `What stopped you?`.
 
 ## 2026-12-26

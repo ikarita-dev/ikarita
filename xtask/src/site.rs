@@ -29,6 +29,8 @@
 //!   with the snapshot of a bike workshop in its data block
 //!   (`example/next.json`, `example/rails.json`), for the live map of the
 //!   home page.
+//! - `examples/<name>.html` are the maps of known public projects, and
+//!   `examples.html` is the page that shows them: see `site/projects.rs`.
 
 use std::fs;
 use std::path::Path;
@@ -39,15 +41,18 @@ use ikarita_view::{data_block, named, service};
 use crate::error::Error;
 
 mod guide;
+pub mod projects;
 
 use guide::{GUIDE, MOVED, REFERENCE, guide_address, guide_menu, guide_next};
+use projects::{PROJECTS_VERSION, projects};
 
 /// The folder of the sources of the site, from the root.
 pub const SITE: &str = "share-service/site";
 
 /// The pages that are not in the guide.
-const PAGES: [&str; 6] = [
+const PAGES: [&str; 7] = [
     "home.html",
+    "examples.html",
     "privacy.html",
     "not-found.html",
     "no-page.html",
@@ -56,7 +61,7 @@ const PAGES: [&str; 6] = [
 ];
 
 /// The style files of `css/`, joined in this order into `site.css`.
-const STYLES: [&str; 9] = [
+const STYLES: [&str; 10] = [
     "tokens",
     "base",
     "chrome",
@@ -65,6 +70,7 @@ const STYLES: [&str; 9] = [
     "agent",
     "page",
     "guide",
+    "examples",
     "platforms",
 ];
 
@@ -159,6 +165,7 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<&str>) -> Result
             "{{AGENT_STEPS}}",
             source_text(root, "parts/agent-steps.html")?.trim_end(),
         )
+        .replace("{{PROJECTS_VERSION}}", PROJECTS_VERSION)
         .replace("{{LICENCE}}", &licence_line(version));
     if let Some(name) = guide {
         text = text
@@ -175,14 +182,19 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<&str>) -> Result
 fn example(root: &Path, version: &str, data: &str, framework: &str) -> Result<String, Error> {
     let snapshot = named(&source_text(root, data)?, version);
     let [(_, html), ..] = service::files(version);
+    let title = format!("The map of a bike workshop in {framework}");
+    Ok(map_page(&html, version, &title, &snapshot))
+}
+
+/// The page `html` of the view of `version` with a title and a snapshot.
+fn map_page(html: &str, version: &str, title: &str, snapshot: &str) -> String {
     let script = format!("<script src=\"/v/{version}/view.js\"></script>");
-    Ok(html
-        .replacen(
-            &format!("<title>{NAME}</title>"),
-            &format!("<title>The map of a bike workshop in {framework}: {NAME}</title>"),
-            1,
-        )
-        .replacen(&script, &format!("{}\n{script}", data_block(&snapshot)), 1))
+    html.replacen(
+        &format!("<title>{NAME}</title>"),
+        &format!("<title>{title}: {NAME}</title>"),
+        1,
+    )
+    .replacen(&script, &format!("{}\n{script}", data_block(snapshot)), 1)
 }
 
 /// The sitemap: the pages of the site for a search engine (D696). The
@@ -192,7 +204,8 @@ fn sitemap() -> String {
         .iter()
         .chain(&REFERENCE)
         .map(|(name, _)| guide_address(name));
-    let urls: String = ["/".to_owned(), "/privacy".to_owned()]
+    let urls: String = ["/", "/examples", "/privacy"]
+        .map(str::to_owned)
         .into_iter()
         .chain(guide)
         .map(|path| format!("<url><loc>https://{NAME}.dev{path}</loc></url>\n"))
@@ -271,6 +284,7 @@ pub fn site_files(root: &Path, version: &str) -> Result<Vec<(String, Vec<u8>)>, 
         let page = example(root, version, data, framework)?;
         files.push((format!("site/{name}"), page.into_bytes()));
     }
+    files.extend(projects(root, version)?);
     Ok(files)
 }
 

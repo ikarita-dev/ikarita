@@ -5,6 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::{VERSION, check, site_files, view_files, write};
+use crate::site::projects::PROJECTS_VERSION;
 
 /// The root of the repository: the sources of the site are read there.
 fn root() -> PathBuf {
@@ -97,6 +98,9 @@ fn written_repo(name: &str) -> PathBuf {
         &root().join("share-service/site"),
         &repo.join("share-service/site"),
     );
+    // The view of the maps of the projects, which can be an older one.
+    let old = format!("share-service/assets/v/{PROJECTS_VERSION}");
+    copy_folder(&root().join(&old), &repo.join(&old));
     assert!(write(&repo, VERSION, None).expect("written").is_empty());
     repo
 }

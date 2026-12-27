@@ -47,4 +47,4 @@ async function homePictures(browser, origin, { mapPage, openMap, scaleTo, save }
   }
 }
 
-module.exports = { homePictures };
+module.exports = { drawn, homePictures };

@@ -6,7 +6,7 @@ const service = () => JSON.parse(process.env.PAGE_TESTS_SERVICE);
 const GUIDE = ['/guide/', ...['the-architecture-now', 'what-each-part-does', 'see-a-change', 'what-a-change-impacts',
   'share-with-your-team', 'use-it-with-your-agent', 'install-and-set-up', 'marks-and-words', 'languages-and-frameworks',
   'keep-it-current', 'shared-links', 'agents-and-json', 'how-it-works', 'limits', 'commands'].map((name) => `/guide/${name}`)];
-const PAGES = ['/', '/privacy', ...GUIDE];
+const PAGES = ['/', '/privacy', '/examples', ...GUIDE];
 
 // Records each error, each message of the console, each violation of the
 // content policy and each request to another origin.
