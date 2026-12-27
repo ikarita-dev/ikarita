@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-23T22:09:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:58:44+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -149,8 +149,12 @@ it computed the map files, `map` does these steps:
    about six times slower, and after a crash a new `map` repairs the map.
 4. Delete each file of ikarita that is not a map file (the page of a part
    that no longer exists, or whose file name changed, D71), and each
-   temporary file. Just before each rename and each delete, check again
-   that each folder on the way is a real folder.
+   temporary file. Each write, rename and delete goes from the root through
+   the handle of each folder on the way (`openat`) and follows no symbolic
+   link, also when a folder becomes a link during the run (D1093). The
+   description files, `AGENTS.md`, `CLAUDE.md` and the CI job files are
+   written in the same way. After a failure, the tool deletes its temporary
+   files and its new empty folders by their paths.
 5. Leave each foreign file as it is; print one warning for each, with its
    path from the root.
 6. Remove each empty folder inside `docs/ikarita/`, the deepest first; not

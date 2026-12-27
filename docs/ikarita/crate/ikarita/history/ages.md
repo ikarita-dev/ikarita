@@ -26,12 +26,13 @@ None.
 
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, and 4 relations of parts inside · [`src/history/ages.rs:13`](../../../../../src/history/ages.rs#L13)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/history/ages.rs:14`](../../../../../src/history/ages.rs#L14)
-- [module `ikarita::guarded`](../guarded.md) · approximate · 2 relations of parts inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
-- [module `ikarita::history::map_cache`](map_cache.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:17`](../../../../../src/history/ages/cache.rs#L17)
+- [module `ikarita::guarded`](../guarded.md) · approximate · 1 relation of a part inside · [`src/history/ages/calls.rs:10`](../../../../../src/history/ages/calls.rs#L10)
+- [module `ikarita::history::kept`](kept.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:15`](../../../../../src/history/ages/cache.rs#L15)
+- [module `ikarita::history::map_cache`](map_cache.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
 - [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/ages.rs:17`](../../../../../src/history/ages.rs#L17)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/ages.rs:18`](../../../../../src/history/ages.rs#L18)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
@@ -43,40 +44,9 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 5 parts inside, 5 related parts outside and 16 relations.
+This part has 5 parts inside, 6 related parts outside and 16 relations.
 
-```mermaid
-flowchart TB
-  crate__ikarita_git("crate ikarita-git · library"):::outside
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__descriptions["module descriptions"]:::outside
-  crate__ikarita__guarded["module guarded"]:::outside
-  crate__ikarita__history__map_Ucache["module map_cache"]:::outside
-  subgraph crate__ikarita__history__ages ["module ages"]
-    crate__ikarita__history__ages__cache["module cache"]
-    crate__ikarita__history__ages__calls["module calls"]
-    crate__ikarita__history__ages__hunks["module hunks"]
-    crate__ikarita__history__ages__prepare["module prepare"]
-    crate__ikarita__history__ages__store["module store"]
-  end
-  crate__ikarita__descriptions -.-> crate__ikarita__history__ages__hunks
-  crate__ikarita__history__ages__cache -.-> crate__ikarita_git
-  crate__ikarita__history__ages__cache -.-> crate__ikarita__guarded
-  crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__calls
-  crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__prepare
-  crate__ikarita__history__ages__cache -.-> crate__ikarita__history__map_Ucache
-  crate__ikarita__history__ages__calls -.-> crate__ikarita_git
-  crate__ikarita__history__ages__calls -.-> crate__ikarita__guarded
-  crate__ikarita__history__ages__calls -.-> crate__ikarita__history__ages__prepare
-  crate__ikarita__history__ages__prepare -.-> crate__ikarita_git
-  crate__ikarita__history__ages__prepare -.-> crate__ikarita_model
-  crate__ikarita__history__ages__prepare -.-> crate__ikarita__history__ages__hunks
-  crate__ikarita__history__ages__store -.-> crate__ikarita_git
-  crate__ikarita__history__ages__store -.-> crate__ikarita__history__ages__cache
-  crate__ikarita__history__ages__store -.-> crate__ikarita__history__ages__calls
-  crate__ikarita__history__ages__store -.-> crate__ikarita__history__ages__prepare
-  classDef outside stroke-dasharray:4 3
-```
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 

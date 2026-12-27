@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, the large card and the folded card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:56:28+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -370,6 +370,9 @@ The page makes a link from a place with these rules:
   of that commit.
 - A place of the map of the compared point (a removed part, line or entry
   point): the same with `before`, and no test of `notCommitted`.
+- A path with a name `.` or `..` is text only: a browser resolves these
+  names, also as `%2E%2E`, and the link would go to another repository. No
+  such path is in a map that the tool made (D1095).
 - Else the place is text only (D146).
 - The page accepts `now` and `before` only when they match
   `^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/blob/[0-9a-f]{40}/$`;

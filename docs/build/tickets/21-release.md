@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:53:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:00:03+09:00" }
 ---
 
 ## Question
@@ -887,7 +887,11 @@ data keeps format 10 and the snapshot keeps version 20.
   made again. They showed one more fault: in a list of addresses, a method on its own line started one
   character too far to the right. It is repaired.
 - **The page.** The space came from repeated code. The style and the script of the local page have
-  223 964 bytes (224 000): the next change of the page must make space first.
+  223 901 bytes (224 000): the next change of the page must make space first.
+- **A security repair**, on 2026-12-28 (D1093 to D1095). Nothing is written or deleted outside of a repository
+  through a link: below the git folder ([13a](/spec/13a-compared-point.md)), in the working folder
+  ([09a](/spec/09a-committed-map.md)) and with `ikarita hooks` ([11b](/spec/11b-freshness-setup.md)). The fault is
+  also in `0.1.0-alpha.46`. A false text in a kept file is known and not repaired yet.
 - **Not done.** The update of the examples from `0.1.0-alpha.46` did not run: no reader changed.
 - **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 611 pass and 13 are
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci`

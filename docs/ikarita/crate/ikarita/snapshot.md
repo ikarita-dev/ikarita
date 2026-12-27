@@ -36,7 +36,7 @@ None.
 - [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:26`](../../../../src/snapshot.rs#L26)
 - [module `ikarita::unread_json`](unread_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:27`](../../../../src/snapshot.rs#L27)
 
-Indirect: 38 more parts, through the parts above.
+Indirect: 39 more parts, through the parts above.
 
 ## Used by
 

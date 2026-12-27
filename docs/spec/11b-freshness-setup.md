@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its short line, the command ikarita hooks and the shared hook script (D188 to D190), the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:26:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:58:44+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -564,7 +564,11 @@ Its steps:
 2. The kind of `H`:
    - **the folder of the clone**: `core.hooksPath` has no value;
    - **a repository folder**: the value ends with `.husky/_` or
-     `.husky`, or `H` is inside the worktree (after symbolic links);
+     `.husky`, or the folder is inside the worktree or the main worktree of
+     the clone: as `core.hooksPath` names it (`~`, `..`, a path from the top
+     of the worktree and another case of the letters count), or after its
+     symbolic links. One of the two is enough: a clone can bring a link at a
+     folder of the repository, and the tool never writes through it (D1094);
    - **a shared folder**: each other value, for example `~/.githooks`.
 3. For a shared folder only: under the lock of "Installing the hooks",
    make `H` when it does not exist (with its parent folders), then do
@@ -573,7 +577,8 @@ Its steps:
    moves to `H/before-ikarita/<event>` and still runs; the script of a
    known hook manager gets no write; nothing is deleted; each write is
    a temporary file in `H`, mode 755, renamed onto `F`. A symbolic link
-   `H` is followed: the files go into its target. A failure is the
+   `H` outside of the repository is followed: the person made it, and the
+   files go into its target. A failure is the
    warning `hooks-not-installed`, with `<path>` absolute.
 4. "Installing the hooks", as for `map` (with the lock): in the folder
    of the clone it writes the scripts; with `core.hooksPath` it writes
@@ -588,6 +593,11 @@ Its steps:
    `The git hooks in <folder> do not all run ikarita. Add the lines above, then run "ikarita hooks" again.`,
    exit 1. With `--json`, the result `hooks` of
    [The commands: JSON and messages](/spec/10d-commands-output.md).
+
+The checks of `H` and of `before-ikarita/` come before the writes, and the
+writes use paths. A small gap stays: a program that changes the folder of the
+hooks at the same moment can move a write to another place. Such a program
+already runs as the person.
 
 A second run finds each script of the tool in place ("Installing the
 hooks", step 3.3) and changes nothing: it prints only its result. The

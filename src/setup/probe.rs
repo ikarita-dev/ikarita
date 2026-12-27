@@ -16,7 +16,7 @@ use super::install::shown_path;
 use super::manager::{
     Manager, calls, config_calls, config_files, has_old_line, read_after_links, recognise,
 };
-use super::shared::{inside, shown_folder};
+use super::shared::{is_of_repository, shown_folder};
 use crate::messages::{EVENTS, hook_line_needed, hook_line_old, hooks_missing};
 use crate::output::Output;
 use crate::repository::Repository;
@@ -77,9 +77,9 @@ fn missing_files(repository: &Repository) -> (Option<PathBuf>, [Found; 4]) {
     let root = &repository.root;
     let folder = git.git_path(root, "hooks").ok();
     let hooks_path = git.config_get(root, "core.hooksPath", false).ok().flatten();
-    let outside = folder
-        .as_deref()
-        .is_some_and(|folder| hooks_path.is_none() || !inside(root, folder));
+    let outside = folder.as_deref().is_some_and(|folder| {
+        hooks_path.is_none() || is_of_repository(repository, folder).is_ok_and(|inside| !inside)
+    });
     let events = EVENTS.map(|event| {
         let Some(folder) = &folder else {
             let file = format!(".git/hooks/{event}");

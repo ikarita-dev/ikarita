@@ -40,7 +40,7 @@ None.
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/driver.rs:20`](../../../../../src/setup/driver.rs#L20)
 - [module `ikarita::setup::search_path`](search_path.md) · approximate · `use` line · [`src/setup/driver.rs:21`](../../../../../src/setup/driver.rs#L21)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 

@@ -21,7 +21,8 @@ x-ikarita-format: "1"
 > which all the repositories of a person use) gets the shared script of
 > the tool, only when a person runs `hooks`: a hook that was there is
 > kept as in the folder of the clone (see `kept`). A folder inside the
-> worktree, and the folder of husky, get no write (D121).
+> worktree, also one that is a link to another place, and the folder of
+> husky, get no write (D121, D1094).
 
 ## Entry points and pages
 
@@ -29,16 +30,16 @@ None.
 
 ## Uses
 
-- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/setup/shared.rs:13`](../../../../../src/setup/shared.rs#L13)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/setup/shared.rs:19`](../../../../../src/setup/shared.rs#L19)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/shared.rs:20`](../../../../../src/setup/shared.rs#L20)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/shared.rs:21`](../../../../../src/setup/shared.rs#L21)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/shared.rs:22`](../../../../../src/setup/shared.rs#L22)
-- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/shared.rs:15`](../../../../../src/setup/shared.rs#L15)
-- [module `ikarita::setup::plan`](plan.md) · approximate · `use` line · [`src/setup/shared.rs:17`](../../../../../src/setup/shared.rs#L17)
-- [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/shared.rs:18`](../../../../../src/setup/shared.rs#L18)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/setup/shared.rs:14`](../../../../../src/setup/shared.rs#L14)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/setup/shared.rs:20`](../../../../../src/setup/shared.rs#L20)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/shared.rs:21`](../../../../../src/setup/shared.rs#L21)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/shared.rs:22`](../../../../../src/setup/shared.rs#L22)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/shared.rs:23`](../../../../../src/setup/shared.rs#L23)
+- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/shared.rs:16`](../../../../../src/setup/shared.rs#L16)
+- [module `ikarita::setup::plan`](plan.md) · approximate · `use` line · [`src/setup/shared.rs:18`](../../../../../src/setup/shared.rs#L18)
+- [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/shared.rs:19`](../../../../../src/setup/shared.rs#L19)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 

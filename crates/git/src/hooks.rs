@@ -74,6 +74,27 @@ impl Git {
         }
     }
 
+    /// The value of a key that names a path, in any scope: git replaces `~`
+    /// (`git config --type=path --get <key>`). `None` when it is not set.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails for another reason.
+    pub fn config_path(&self, top: &Path, key: &str) -> Result<Option<PathBuf>, GitError> {
+        const COMMAND: &str = "git config";
+        let args = ["config", "--type=path", "--get", key];
+        let finished = self.call(top, &args, COMMAND)?;
+        match finished.code {
+            Some(0) => {
+                let mut bytes = finished.stdout;
+                bytes.pop_if(|last| *last == b'\n');
+                Ok(Some(PathBuf::from(OsString::from_vec(bytes))))
+            }
+            Some(1) => Ok(None),
+            _ => Err(failed(COMMAND, &finished.stderr)),
+        }
+    }
+
     /// `git config --local <key> <value>`.
     ///
     /// # Errors

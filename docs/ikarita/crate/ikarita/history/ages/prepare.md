@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::history::ages::cache`](cache.md) · approximate · `use` line, path in the code · [`src/history/ages/cache.rs:15`](../../../../../../src/history/ages/cache.rs#L15)
+- [module `ikarita::history::ages::cache`](cache.md) · approximate · `use` line, path in the code · [`src/history/ages/cache.rs:14`](../../../../../../src/history/ages/cache.rs#L14)
 - [module `ikarita::history::ages::calls`](calls.md) · approximate · `use` line, path in the code · [`src/history/ages/calls.rs:9`](../../../../../../src/history/ages/calls.rs#L9)
 - [module `ikarita::history::ages::store`](store.md) · approximate · `use` line · [`src/history/ages/store.rs:15`](../../../../../../src/history/ages/store.rs#L15)
 

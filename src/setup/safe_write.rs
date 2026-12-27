@@ -10,6 +10,9 @@ use std::path::Path;
 
 use ikarita_model::NAME;
 
+use crate::place::Place;
+use crate::write::random_name;
+
 /// Checks that each folder on the way to the path (from the root) is a
 /// real folder or does not exist, and that the path is not a symbolic link
 /// or a folder.
@@ -18,43 +21,34 @@ use ikarita_model::NAME;
 ///
 /// An error that names what is on the way.
 pub fn writable_place(root: &Path, path: &str) -> io::Result<()> {
-    let mut at = root.to_path_buf();
-    let mut pieces: Vec<&str> = path.split('/').collect();
-    let name = pieces.pop().unwrap_or(path);
-    for piece in pieces {
-        at.push(piece);
-        match fs::symlink_metadata(&at) {
-            Err(_) => return Ok(()),
-            Ok(meta) if meta.is_symlink() => {
-                return Err(io::Error::other("a folder on its path is a symbolic link"));
-            }
-            Ok(meta) if !meta.is_dir() => {
-                return Err(io::Error::other("a file is where a folder must be"));
-            }
-            Ok(_) => {}
-        }
-    }
-    match fs::symlink_metadata(at.join(name)) {
-        Ok(meta) if meta.is_symlink() => Err(io::Error::other("it is a symbolic link")),
-        Ok(meta) if meta.is_dir() => Err(io::Error::other("it is a folder")),
-        _ => Ok(()),
+    match Place::open(root, path) {
+        Ok(place) => place.is_for_a_file(),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(error),
     }
 }
 
 /// Writes the file at the path (from the root): makes the missing folders,
 /// writes a temporary file `.<name>-<16 hexadecimal digits>.tmp` in its
-/// folder with the mode, and renames it onto the path.
+/// folder with the mode, and renames it onto the path, all through the
+/// handle of the folder.
 ///
 /// # Errors
 ///
 /// The error of the system; the temporary file is deleted.
 pub fn write_file(root: &Path, path: &str, bytes: &[u8], mode: u32) -> io::Result<()> {
-    writable_place(root, path)?;
-    let full = root.join(path);
-    let folder = full.parent().unwrap_or(root);
-    fs::create_dir_all(folder)?;
-    writable_place(root, path)?;
-    replace_in(folder, &full, bytes, mode)
+    let place = Place::make(root, path, |_| {})?;
+    place.is_for_a_file()?;
+    let name = random_name()?;
+    let temporary = place.beside(&name)?;
+    let written = temporary
+        .create_new(bytes, mode)
+        .and_then(|file| file.set_permissions(fs::Permissions::from_mode(mode)))
+        .and_then(|()| place.take_from(&name));
+    if written.is_err() {
+        let _ = temporary.remove();
+    }
+    written
 }
 
 /// Writes the bytes to a temporary file in the folder, with the mode, and

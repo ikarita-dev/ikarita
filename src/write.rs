@@ -6,7 +6,7 @@
 //! (`stop`).
 
 use std::fs;
-use std::io::{self, Write};
+use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
@@ -17,6 +17,7 @@ use crate::compare::Plan;
 use crate::errors::ErrorMessage;
 use crate::folder::{is_git_name, real_folders};
 use crate::messages::{internal, write_failed};
+use crate::place::{LINK_ON_WAY, Place};
 
 /// The temporary files and the new folders of the writing that runs now,
 /// which a signal deletes. The writing makes each of them and records it
@@ -57,7 +58,7 @@ fn temporary_name() -> Result<String, ErrorMessage> {
 }
 
 /// The name of a new temporary file, with the error of the system.
-fn random_name() -> io::Result<String> {
+pub(crate) fn random_name() -> io::Result<String> {
     let mut bytes = [0u8; 8];
     getrandom::fill(&mut bytes)
         .map_err(|error| io::Error::other(format!("no random number for a file name: {error}")))?;
@@ -68,7 +69,7 @@ fn random_name() -> io::Result<String> {
 /// The error of a path that has a symbolic link on its way: the tool
 /// never writes or deletes through one (09a).
 fn through_link() -> io::Error {
-    io::Error::other("a folder on its path is a symbolic link")
+    io::Error::other(LINK_ON_WAY)
 }
 
 /// Writes the folder by the plan.
@@ -78,16 +79,16 @@ fn through_link() -> io::Error {
 /// `write-failed` for the first file that cannot be written, renamed or
 /// deleted. When a temporary file cannot be written, no map file changed.
 pub fn write(root: &Path, plan: &Plan) -> Result<(), ErrorMessage> {
-    let mut temporary: Vec<(PathBuf, PathBuf, &str)> = Vec::new();
+    let mut temporary: Vec<(String, &str)> = Vec::new();
     if let Err(error) = write_temporary(root, plan, &mut temporary) {
         remove_all(&mut pending());
         return Err(error);
     }
     {
         let mut held = pending();
-        for (from, to, path) in &temporary {
+        for (from, path) in &temporary {
             let renamed = if real_folders(root, path) {
-                fs::rename(from, to)
+                Place::open(root, path).and_then(|place| place.take_from(from))
             } else {
                 Err(through_link())
             };
@@ -99,7 +100,7 @@ pub fn write(root: &Path, plan: &Plan) -> Result<(), ErrorMessage> {
         held.clear();
         for path in &plan.deletes {
             let removed = if real_folders(root, path) {
-                fs::remove_file(root.join(path))
+                Place::open(root, path).and_then(|place| place.remove())
             } else {
                 Err(through_link())
             };
@@ -111,7 +112,7 @@ pub fn write(root: &Path, plan: &Plan) -> Result<(), ErrorMessage> {
             }
         }
     }
-    remove_empty_folders(&root.join(map_folder()));
+    remove_empty_folders(root, &map_folder());
     Ok(())
 }
 
@@ -122,49 +123,26 @@ pub fn write(root: &Path, plan: &Plan) -> Result<(), ErrorMessage> {
 fn write_temporary<'a>(
     root: &Path,
     plan: &'a Plan,
-    temporary: &mut Vec<(PathBuf, PathBuf, &'a str)>,
+    temporary: &mut Vec<(String, &'a str)>,
 ) -> Result<(), ErrorMessage> {
     for (path, bytes) in &plan.writes {
         let failed = |error: io::Error| write_failed(path, &error);
-        let target = root.join(path);
-        let folder = target.parent().unwrap_or(root).to_path_buf();
-        make_folders(root, &folder).map_err(failed)?;
-        if !real_folders(root, path) {
-            return Err(failed(through_link()));
-        }
-        let file = folder.join(temporary_name()?);
-        let mut handle = {
-            let mut held = pending();
-            let handle = fs::OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .open(&file)
-                .map_err(failed)?;
-            held.push(file.clone());
-            handle
-        };
-        handle.write_all(bytes).map_err(failed)?;
-        temporary.push((file, target, path));
-    }
-    Ok(())
-}
-
-/// Makes the folder and each missing folder above it, inside the root,
-/// and records each new one in `PENDING` under the same hold of the lock.
-fn make_folders(root: &Path, folder: &Path) -> io::Result<()> {
-    let mut missing = Vec::new();
-    let mut at = folder;
-    while at != root && fs::symlink_metadata(at).is_err() {
-        missing.push(at.to_path_buf());
-        match at.parent() {
-            Some(parent) => at = parent,
-            None => break,
-        }
-    }
-    for folder in missing.into_iter().rev() {
+        let name = temporary_name()?;
         let mut held = pending();
-        fs::create_dir(&folder)?;
-        held.push(folder);
+        // A handle can reach a path that is too long for git and for the
+        // person: refuse it here, before the folders.
+        if let Err(error) = fs::symlink_metadata(root.join(path))
+            && error.kind() == io::ErrorKind::InvalidFilename
+        {
+            return Err(failed(error));
+        }
+        let place = Place::make(root, path, |folder| held.push(folder)).map_err(failed)?;
+        let file = place.beside(&name).map_err(failed)?;
+        // Before the bytes: a signal waits for the lock.
+        held.push(root.join(path).with_file_name(&name));
+        file.create_new(bytes, 0o666).map_err(failed)?;
+        drop(held);
+        temporary.push((name, path));
     }
     Ok(())
 }
@@ -173,19 +151,16 @@ fn make_folders(root: &Path, folder: &Path) -> io::Result<()> {
 /// the folder itself. A folder with a file that git ignores stays. The
 /// walk never follows a symbolic link and never enters a folder named
 /// `.git`: the empty folders of a git repository stay (D71).
-fn remove_empty_folders(folder: &Path) {
-    let Ok(entries) = fs::read_dir(folder) else {
+fn remove_empty_folders(root: &Path, folder: &str) {
+    let Ok(place) = Place::open(root, folder) else {
         return;
     };
-    for entry in entries.flatten() {
-        if entry.file_name().to_str().is_some_and(is_git_name) {
-            continue;
-        }
-        if entry.file_type().is_ok_and(|kind| kind.is_dir()) {
-            let path = entry.path();
-            remove_empty_folders(&path);
+    for (name, is_folder) in place.entries() {
+        if is_folder && !is_git_name(&name) {
+            let path = format!("{folder}/{name}");
+            remove_empty_folders(root, &path);
             // A folder that is not empty is not removed.
-            let _ = fs::remove_dir(&path);
+            let _ = Place::open(root, &path).and_then(|folder| folder.remove_folder());
         }
     }
 }
