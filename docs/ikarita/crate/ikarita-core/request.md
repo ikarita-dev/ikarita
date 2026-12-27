@@ -25,18 +25,19 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 29 relations of parts inside · [`crates/core/src/request.rs:34`](../../../../crates/core/src/request.rs#L34)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 32 relations of parts inside · [`crates/core/src/request.rs:34`](../../../../crates/core/src/request.rs#L34)
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/level.rs:17`](../../../../crates/core/src/request/level.rs#L17)
 - [module `ikarita-core::change`](change.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/changed.rs:8`](../../../../crates/core/src/request/changed.rs#L8)
-- [module `ikarita-core::flow`](flow.md) · approximate · 6 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
+- [module `ikarita-core::flow`](flow.md) · approximate · 7 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
 - [module `ikarita-core::levels`](levels.md) · approximate · 19 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)
 - [module `ikarita-core::merge`](merge.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/join.rs:11`](../../../../crates/core/src/request/join.rs#L11)
 - [module `ikarita-core::places`](places.md) · approximate · 5 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
+- [module `ikarita-core::reach`](reach.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/inside/asks.rs:10`](../../../../crates/core/src/request/inside/asks.rs#L10)
 - [module `ikarita-core::run`](run.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/data.rs:14`](../../../../crates/core/src/request/data.rs#L14)
 - [module `ikarita-core::served`](served.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/data.rs:15`](../../../../crates/core/src/request/data.rs#L15)
 - [module `ikarita-core::tree`](tree.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:11`](../../../../crates/core/src/request/deeper.rs#L11)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
@@ -44,7 +45,7 @@ Indirect: 21 more parts, through the parts above.
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/change.rs:18`](../../../../crates/core/src/change.rs#L18)
 - [module `ikarita-core::differs`](differs.md) · approximate · `use` line · [`crates/core/src/differs.rs:16`](../../../../crates/core/src/differs.rs#L16)
 - [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 12 relations of parts inside · [`crates/core/src/flow.rs:30`](../../../../crates/core/src/flow.rs#L30)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
 - [module `ikarita-core::pages`](pages.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/request.rs:12`](../../../../crates/core/src/pages/request.rs#L12)
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:31`](../../../../crates/core/src/places.rs#L31)
 - [module `ikarita-core::reach`](reach.md) · approximate · `use` line · [`crates/core/src/reach.rs:9`](../../../../crates/core/src/reach.rs#L9)
@@ -59,7 +60,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 23 parts inside, 11 related parts outside and 121 relations.
+This part has 23 parts inside, 12 related parts outside and 123 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -80,8 +81,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita-core::request::inside`](request/inside.md) · Makes the picture of an open folder: who asks it, its files as rows, only the files outside that it uses, its tables and its services. · uses 12, used by 2
-- [module `ikarita-core::request::work`](request/work.md) · The open folder of the helpers in an App whose folders are its routes: when a closed folder such as `lib/` hides the way from the sign-in to a service, its frame shows the files of that way, then the files that ask a service. · uses 13, used by 5
+- [module `ikarita-core::request::inside`](request/inside.md) · Makes the picture of an open folder: who asks it, its files as rows, only the files outside that it uses, its tables and its services. · uses 13, used by 2
+- [module `ikarita-core::request::work`](request/work.md) · The open folder of the helpers in an App whose folders are its routes: when a closed folder such as `lib/` hides the way from the sign-in to a service, its frame shows the files of that way, then the files that ask a service. · uses 14, used by 5
 
 ### Row 4
 

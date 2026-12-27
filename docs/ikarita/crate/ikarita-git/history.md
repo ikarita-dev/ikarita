@@ -44,7 +44,9 @@ None.
 
 ## Uses
 
-- [module `ikarita-git::reading`](reading.md) · approximate · `use` line · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
+- [module `ikarita-git::changes`](changes.md) · approximate · `use` line · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
+- [module `ikarita-git::programs`](programs.md) · approximate · `use` line, path in the code · [`crates/git/src/history.rs:29`](../../../../crates/git/src/history.rs#L29)
+- [module `ikarita-git::reading`](reading.md) · approximate · `use` line · [`crates/git/src/history.rs:30`](../../../../crates/git/src/history.rs#L30)
 
 Indirect: 1 more part, through the parts above.
 
@@ -64,10 +66,13 @@ flowchart TB
   crate__ikarita_git__commit["module commit"]
   crate__ikarita_git__gitlinks["module gitlinks"]
   crate__ikarita_git__history["module history"]:::this
+  crate__ikarita_git__programs["module programs"]
   crate__ikarita_git__reading["module reading"]
   crate__ikarita_git__changes -.-> crate__ikarita_git__history
   crate__ikarita_git__commit -.-> crate__ikarita_git__history
   crate__ikarita_git__gitlinks -.-> crate__ikarita_git__history
+  crate__ikarita_git__history -.-> crate__ikarita_git__changes
+  crate__ikarita_git__history -.-> crate__ikarita_git__programs
   crate__ikarita_git__history -.-> crate__ikarita_git__reading
   classDef this stroke-width:3px
 ```

@@ -18,7 +18,7 @@ The description file:
 
 > Finds who asks an open folder and which files outside it uses, and gives each one its folder.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef.
+Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef. The code changed after this text.
 
 The doc comment:
 
@@ -32,10 +32,11 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/outside.rs:6`](../../../../../../crates/core/src/request/inside/outside.rs#L6)
+- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:10`](../../../../../../crates/core/src/request/inside/outside.rs#L10)
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:8`](../../../../../../crates/core/src/request/inside/outside.rs#L8)
-- [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:10`](../../../../../../crates/core/src/request/inside/outside.rs#L10)
+- [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:11`](../../../../../../crates/core/src/request/inside/outside.rs#L11)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
@@ -46,10 +47,12 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__request__changed["module changed"]:::outside
   crate__ikarita_core__request__inside__files["module files"]
   crate__ikarita_core__request__inside__outside["module outside"]:::this
   crate__ikarita_core__request__numbers["module numbers"]:::outside
   crate__ikarita_core__request__inside__outside -.-> crate__ikarita_model
+  crate__ikarita_core__request__inside__outside -.-> crate__ikarita_core__request__changed
   crate__ikarita_core__request__inside__outside -.-> crate__ikarita_core__request__inside__files
   crate__ikarita_core__request__inside__outside -.-> crate__ikarita_core__request__numbers
   classDef this stroke-width:3px

@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/router.rs:9`](../../../../../crates/core/src/request/router.rs#L9)
+- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/router.rs:12`](../../../../../crates/core/src/request/router.rs#L12)
 
 ## Used by
 
@@ -47,3 +47,23 @@ flowchart TB
   crate__ikarita_core__request__router -.-> crate__ikarita_core__request__shapes
   classDef this stroke-width:3px
 ```
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_core__request__shapes["module shapes"]:::outside
+  subgraph crate__ikarita_core__request__router ["module router"]
+    crate__ikarita_core__request__router__far["module far"]
+  end
+  crate__ikarita_core__request__router__far -.-> crate__ikarita_core__request__shapes
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::request::router::far`](router/far.md) · The least cost that a route still has to its box (33b): with it, the search looks near that box first. · uses 1, used by 0

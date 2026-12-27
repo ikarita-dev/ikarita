@@ -325,7 +325,7 @@ none.
 The picture of an open folder keeps the two rules. The parts outside it
 show their complete path (`templates/Admins/`). The words of the lines are on
 the card (D781); for a Next.js app they are on the lines too
-([33i](/spec/33i-inside-a-folder.md), D1079). The size of the picture does not change when a card opens (D331).
+([33i](/spec/33i-inside-a-folder.md), D1086). The size of the picture does not change when a card opens (D331).
 
 # What the map did not look for
 

@@ -4,7 +4,7 @@ title: "ikarita spec 29c — the description file: Edit and Commit in the page, 
 description: "How a person edits a description in the card of ikarita open and commits it: the button Edit, the text field, Save through the local server with a check that the file did not change, the button Commit that commits only the description file, the cases where git refuses; the size of the page, the tests, the order of work, and what is out of scope. The third of three files. Built on 2026-12-23."
 tags: [ikarita, spec, descriptions, description-file]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 This file is the third of three files on the description file.
@@ -52,6 +52,8 @@ the origin of 23b:
   loaded: `sha256:` and the first 16 hexadecimal digits of the SHA-256 of
   its bytes, or `none` when the file did not exist. The snapshot of the
   served page holds the revision of each description file.
+  A symbolic link, or a file over 16 MB, is never read: its revision is
+  `not-readable`, and Save says why (D1080).
 - **The server** finds the file from the stable name (it never takes a
   path from the request, 23b rule 5), reads it, and:
   1. when its revision is not `base`, answers **409** with the current

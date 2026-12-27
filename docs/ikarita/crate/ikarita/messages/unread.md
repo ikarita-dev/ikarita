@@ -18,7 +18,7 @@ The description file:
 
 > Tells the person in the terminal which file to repair, what is missing on the map because of it, and that it comes back.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 9625c8f.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 9625c8f. The code changed after this text.
 
 The doc comment:
 

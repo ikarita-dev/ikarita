@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 125 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 129 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 38 parts inside, 2 related parts outside and 177 relations.
+This part has 38 parts inside, 2 related parts outside and 178 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -87,8 +87,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::files`](ikarita-core/files.md) · The files of each part (07a, "The files"; 02b, "The files of a part"; D126): the files that are never owned, the own files, the other files by the deepest folder, and the order. · uses 2, used by 1
 - [module `ikarita-core::not_looked_for`](ikarita-core/not_looked_for.md) · What the map did not look for (07a; 02b, D46): the general entries, the entries of each reader that ran and the entries of the core. · uses 6, used by 1
 - [module `ikarita-core::places`](ikarita-core/places.md) · The places of one level (08a, 08b, D91, D92): the rows of the boxes and the order in each row, the place of each box, the frame of the open part, and the route of each line, with the text form of each number. · uses 5, used by 3
-- [module `ikarita-core::reach`](ikarita-core/reach.md) · Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow. · uses 3, used by 4
-- [module `ikarita-core::request`](ikarita-core/request.md) · The picture of a request (33a, 33b): the stations of an App, the frames and the boxes of its picture, the numbers on its boxes, the words on its lines, and the places of all of them. · uses 10, used by 10
+- [module `ikarita-core::request`](ikarita-core/request.md) · The picture of a request (33a, 33b): the stations of an App, the frames and the boxes of its picture, the numbers on its boxes, the words on its lines, and the places of all of them. · uses 11, used by 10
 
 ### Row 7
 
@@ -118,6 +117,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 10
 
+- [module `ikarita-core::reach`](ikarita-core/reach.md) · Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow. · uses 3, used by 5
 - [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 2
 - [module `ikarita-core::shown_at`](ikarita-core/shown_at.md) · Where the website shows a content folder (28a, "Where the content is shown"; D508): the pages and the REST routes that the relations of the map reach from the parts that read the folder. · uses 1, used by 1
 - [module `ikarita-core::source`](ikarita-core/source.md) · The bytes of the files of a tree. · uses 0, used by 5

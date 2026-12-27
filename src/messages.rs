@@ -6,7 +6,7 @@
 use std::io;
 
 use ikarita_git::{GitError, GitVersion};
-use ikarita_model::{FromFiles, NAME};
+use ikarita_model::NAME;
 
 use crate::errors::ErrorMessage;
 use crate::version::stamp::{from_source, without_build};
@@ -16,6 +16,7 @@ pub mod describe_words;
 mod description_file;
 mod descriptions;
 mod open;
+mod programs;
 mod settings;
 mod share;
 mod skill;
@@ -23,6 +24,8 @@ mod usage;
 pub use description_file::*;
 pub use descriptions::*;
 pub use open::{bad_position, no_cache_folder, out_in_map_folder, out_is_folder};
+use programs::git_missing;
+pub use programs::read_from_files;
 pub use settings::*;
 pub use share::*;
 pub use skill::{
@@ -74,12 +77,8 @@ pub fn git_too_old(version: GitVersion) -> ErrorMessage {
 #[must_use]
 pub fn of_git(error: &GitError) -> ErrorMessage {
     match error {
-        GitError::Missing => ErrorMessage::new(
-            "git-missing",
-            "the command \"git\" was not found",
-            "Install git 2.31 or later, then run the command again.",
-            Vec::new(),
-        ),
+        GitError::Missing => git_missing(false),
+        GitError::LeftOut => git_missing(true),
         GitError::Failed {
             command,
             message,
@@ -88,6 +87,18 @@ pub fn of_git(error: &GitError) -> ErrorMessage {
             "git-failed",
             &format!("\"{command}\" failed: {message}"),
             "Run the command again; if it fails again, run that git command to see why.",
+            details.clone(),
+        ),
+        GitError::Partial {
+            command,
+            message,
+            details,
+        } => ErrorMessage::new(
+            "git-failed",
+            &format!("\"{command}\" failed: {message}"),
+            &format!(
+                "This clone can lack old files (a partial clone), and {NAME} does not use the network. Get them with \"git fetch --refetch --no-filter\" (git 2.36 or later), then run the command again."
+            ),
             details.clone(),
         ),
         GitError::Write { path, message } => ErrorMessage::new(
@@ -279,31 +290,6 @@ pub fn map_folder_ignored(path: &str) -> Notice {
     }
 }
 
-/// The warning `read-from-files` (10d): the command of the language gave no
-/// answer, so the reader read the files alone. `all` is not empty.
-#[must_use]
-pub fn read_from_files(all: &[FromFiles]) -> Option<Notice> {
-    let first = all.first()?;
-    let (command, manifest) = (first.command, &first.manifest);
-    let reason = match &first.version {
-        Some(version) if !first.missing => {
-            format!("{manifest} needs {command} {version}, and the {command} here is older")
-        }
-        _ if !first.missing => format!("the {command} here is too old for {manifest}"),
-        _ => format!("the command \"{command}\" is needed for {manifest} and was not found"),
-    };
-    let others = match all.len() - 1 {
-        0 => String::new(),
-        others => format!(" (and for {others} more)"),
-    };
-    Some(Notice {
-        code: "read-from-files",
-        message: format!(
-            "{reason}{others}. {NAME} read the packages from the files and downloaded nothing. The map has each package, but {command} did not check the list."
-        ),
-    })
-}
-
 /// The warning `map-file-case`: a file of the tree is a map file with
 /// other letter case (10b, step 5).
 #[must_use]
@@ -312,17 +298,6 @@ pub fn map_file_case(alias: &str, path: &str) -> Notice {
         code: "map-file-case",
         message: format!(
             "{alias} is the map file {path} with other letter case. Run \"git mv -f {alias} {path}\", then commit."
-        ),
-    }
-}
-
-/// The warning `foreign-file` (09a, step 5).
-#[must_use]
-pub fn foreign_file(path: &str) -> Notice {
-    Notice {
-        code: "foreign-file",
-        message: format!(
-            "{path} was not made by {NAME}. Move it out of docs/{NAME}/: {NAME} owns this folder."
         ),
     }
 }
@@ -337,8 +312,8 @@ pub use history::{
     comment_job_exists, comment_job_not_release, compared_map_failed, look_not_recorded,
     no_comment, nothing_to_compare, since_not_commit,
 };
-pub use hook_line::{hook_line, hook_line_needed, hooks_missing, pre_commit_item};
-pub use unread::{manifests_unread, unread_place};
+pub use hook_line::*;
+pub use unread::{foreign_file, manifests_unread, unread_place};
 
 #[cfg(test)]
 mod tests;

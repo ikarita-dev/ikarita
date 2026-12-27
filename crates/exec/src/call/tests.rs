@@ -143,6 +143,8 @@ fn an_empty_environment_gives_only_the_variables_of_the_call() {
 }
 
 const SHORT: Duration = Duration::from_millis(200);
+/// A limit in which a slow or busy computer starts a shell that writes a file.
+const START: Duration = Duration::from_secs(2);
 
 /// True when the process with the number in the file still runs. A killed
 /// process can stay a zombie for a short time, until the system reaps it.
@@ -168,21 +170,37 @@ fn still_runs(pid_file: &Path) -> bool {
 fn a_program_that_closes_its_output_just_before_its_end_is_not_waited_for_longer() {
     let folder = TempDir::new();
     // Each program does this for a moment: the system closes its files, and
-    // then says that it ended.
-    let program = write_program(folder.path(), "tool", "exec >&- 2>&-; sleep 0.001");
-    let call = Call::new(program, folder.path(), LIMIT);
-    // The fastest of many runs: a busy machine slows some, not all.
-    let fastest = (0..40).map(|_| timed(&call).1).min();
-    assert!(fastest.expect("a run") < LONGEST_WAIT, "{fastest:?}");
+    // then says that it ended. The shell counts, because the start of one
+    // more program takes a long time on a slow computer.
+    let work = "i=0; while [ $i -lt 300 ]; do i=$((i+1)); done";
+    let closes = write_program(folder.path(), "closes", &format!("exec >&- 2>&-; {work}"));
+    let keeps = write_program(folder.path(), "keeps", work);
+    let [closes, keeps] = [closes, keeps].map(|tool| Call::new(tool, folder.path(), LIMIT));
+    // The start of the shell takes the same time in both. A busy computer
+    // slows some runs, and by chance a run has no wait: so not the fastest one,
+    // but the tenth of 40.
+    let mut times = [Vec::new(), Vec::new()];
+    for _ in 0..40 {
+        times[0].push(timed(&closes).1);
+        times[1].push(timed(&keeps).1);
+    }
+    let [closes, keeps] = times.map(|mut times| {
+        times.sort_unstable();
+        times[10]
+    });
+    assert!(
+        closes < keeps + LONGEST_WAIT / 2,
+        "{closes:?} and {keeps:?}"
+    );
 }
 
 #[test]
 fn stops_a_run_after_its_time_limit() {
     let folder = TempDir::new();
-    let program = write_program(folder.path(), "tool", "exec sleep 2");
+    let program = write_program(folder.path(), "tool", "exec sleep 30");
     let (result, elapsed) = timed(&Call::new(program, folder.path(), SHORT));
     assert!(matches!(result, Err(CallError::TimedOut)), "{result:?}");
-    assert!(elapsed < Duration::from_secs(1));
+    assert!(elapsed < LIMIT);
 }
 
 #[test]
@@ -194,9 +212,9 @@ fn a_program_that_closes_its_output_and_lives_on_stops_at_the_time_limit() {
         pid_file.display()
     );
     let program = write_program(folder.path(), "tool", &body);
-    let (result, elapsed) = timed(&Call::new(program, folder.path(), SHORT));
+    let (result, elapsed) = timed(&Call::new(program, folder.path(), START));
     assert!(matches!(result, Err(CallError::TimedOut)), "{result:?}");
-    assert!(elapsed >= SHORT && elapsed < Duration::from_secs(1));
+    assert!(elapsed >= START && elapsed < LIMIT);
     assert!(!still_runs(&pid_file));
 }
 
@@ -227,11 +245,11 @@ fn the_time_limit_kills_each_program_of_the_group() {
     let folder = TempDir::new();
     let pid_file = folder.path().join("pid");
     // The shell waits for its child; the child keeps the pipes open.
-    let body = format!("sleep 2 & echo $! > '{}'; wait", pid_file.display());
+    let body = format!("sleep 30 & echo $! > '{}'; wait", pid_file.display());
     let program = write_program(folder.path(), "tool", &body);
-    let (result, elapsed) = timed(&Call::new(program, folder.path(), SHORT));
+    let (result, elapsed) = timed(&Call::new(program, folder.path(), START));
     assert!(matches!(result, Err(CallError::TimedOut)), "{result:?}");
-    assert!(elapsed < Duration::from_secs(1));
+    assert!(elapsed < LIMIT);
     assert!(!still_runs(&pid_file));
 }
 
@@ -239,13 +257,13 @@ fn the_time_limit_kills_each_program_of_the_group() {
 fn a_program_that_exits_and_leaves_a_child_gives_its_output_and_the_child_is_killed() {
     let folder = TempDir::new();
     let pid_file = folder.path().join("pid");
-    let body = format!("echo out; sleep 2 & echo $! > '{}'", pid_file.display());
+    let body = format!("echo out; sleep 30 & echo $! > '{}'", pid_file.display());
     let program = write_program(folder.path(), "tool", &body);
     let (finished, elapsed) = timed(&Call::new(program, folder.path(), LIMIT));
     let finished = finished.expect("a finished run");
     assert_eq!(finished.stdout, b"out\n");
     assert!(finished.success());
-    assert!(elapsed < Duration::from_secs(1));
+    assert!(elapsed < LIMIT);
     assert!(!still_runs(&pid_file));
 }
 

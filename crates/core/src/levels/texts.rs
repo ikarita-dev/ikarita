@@ -18,7 +18,7 @@ impl PictureTexts<'_> {
     /// of the chain. An App in the root folder that has the name of the
     /// repository as its label (D427) shows its kind word (D436). The App
     /// whose picture is the one of the repository is not in the chain
-    /// (D1078).
+    /// (D1085).
     pub(super) fn path(&self, chain: &[StableName]) -> Vec<PathBox> {
         let mut path = vec![PathBox {
             name: None,

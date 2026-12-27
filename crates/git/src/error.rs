@@ -10,10 +10,19 @@ use ikarita_exec::Finished;
 pub enum GitError {
     /// No `git` on the `PATH`.
     Missing,
+    /// The `git` of the `PATH` is only in a folder of the repository.
+    LeftOut,
     /// The call failed, or did not stop in its time limit. `command` is
     /// `git <sub-command>`; `message` is the first line of its standard
     /// error (or the reason), and `details` the other lines.
     Failed {
+        command: String,
+        message: String,
+        details: Vec<String>,
+    },
+    /// The call failed in a partial clone: perhaps an object is only at the
+    /// remote, and the tool uses no network. As `Failed`.
+    Partial {
         command: String,
         message: String,
         details: Vec<String>,
@@ -27,7 +36,13 @@ impl fmt::Display for GitError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             GitError::Missing => formatter.write_str("the command \"git\" was not found"),
+            GitError::LeftOut => {
+                formatter.write_str("the command \"git\" is only in a folder of the repository")
+            }
             GitError::Failed {
+                command, message, ..
+            }
+            | GitError::Partial {
                 command, message, ..
             } => write!(formatter, "\"{command}\" failed: {message}"),
             GitError::Write { path, message } => {

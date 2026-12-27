@@ -28,7 +28,7 @@ None.
 - [module `ikarita::comment`](../comment.md) · approximate · `use` line · [`src/setup/comment_job.rs:10`](../../../../../src/setup/comment_job.rs#L10)
 - [module `ikarita::setup::ci_job`](ci_job.md) · approximate · `use` line · [`src/setup/comment_job.rs:9`](../../../../../src/setup/comment_job.rs#L9)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

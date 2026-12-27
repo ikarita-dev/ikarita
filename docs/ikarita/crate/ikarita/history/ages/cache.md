@@ -26,9 +26,10 @@ None.
 ## Uses
 
 - [crate `ikarita-git`](../../../ikarita-git.md) · approximate · `use` line · [`src/history/ages/cache.rs:11`](../../../../../../src/history/ages/cache.rs#L11)
+- [module `ikarita::guarded`](../../guarded.md) · approximate · `use` line · [`src/history/ages/cache.rs:16`](../../../../../../src/history/ages/cache.rs#L16)
 - [module `ikarita::history::ages::calls`](calls.md) · approximate · `use` line · [`src/history/ages/cache.rs:14`](../../../../../../src/history/ages/cache.rs#L14)
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line, path in the code · [`src/history/ages/cache.rs:15`](../../../../../../src/history/ages/cache.rs#L15)
-- [module `ikarita::history::map_cache`](../map_cache.md) · approximate · `use` line · [`src/history/ages/cache.rs:16`](../../../../../../src/history/ages/cache.rs#L16)
+- [module `ikarita::history::map_cache`](../map_cache.md) · approximate · `use` line · [`src/history/ages/cache.rs:17`](../../../../../../src/history/ages/cache.rs#L17)
 
 Indirect: 2 more parts, through the parts above.
 
@@ -41,12 +42,14 @@ Indirect: 2 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_git("crate ikarita-git · library"):::outside
+  crate__ikarita__guarded["module guarded"]:::outside
   crate__ikarita__history__ages__cache["module cache"]:::this
   crate__ikarita__history__ages__calls["module calls"]
   crate__ikarita__history__ages__prepare["module prepare"]
   crate__ikarita__history__ages__store["module store"]
   crate__ikarita__history__map_Ucache["module map_cache"]:::outside
   crate__ikarita__history__ages__cache -.-> crate__ikarita_git
+  crate__ikarita__history__ages__cache -.-> crate__ikarita__guarded
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__calls
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__prepare
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__map_Ucache

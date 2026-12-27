@@ -28,7 +28,7 @@ None.
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 1 relation of a part inside · [`crates/core/src/levels/beside.rs:11`](../../../../crates/core/src/levels/beside.rs#L11)
 - [module `ikarita-core::build`](build.md) · approximate · 2 relations of parts inside · [`crates/core/src/levels/beside.rs:12`](../../../../crates/core/src/levels/beside.rs#L12)
 - [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
 - [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:19`](../../../../crates/core/src/levels.rs#L19)
 
 Indirect: 25 more parts, through the parts above.
@@ -52,7 +52,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 7 parts inside, 6 related parts outside and 22 relations.
+This part has 7 parts inside, 6 related parts outside and 23 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,7 +67,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita-core::levels::lines`](levels/lines.md) · The lines of each level of one map (07b, "How a relation shows on a level", D50), and the boxes that they need. · uses 2, used by 1
-- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 5, used by 1
+- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 6, used by 1
 
 ### Row 3
 

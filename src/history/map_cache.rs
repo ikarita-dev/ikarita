@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 use super::looks::{is_full_commit, tool_folder};
 use super::old_map::OldMap;
+use crate::guarded::read_kept;
 
 /// The version of the form of a cache file: 2 since the folders of the
 /// parts (12d), 3 since the blob of the files that no reader reads (D971),
@@ -65,7 +66,7 @@ fn cache_path(common: &Path, version: &str, commit: &str) -> PathBuf {
 /// modification time of the file to now.
 pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap> {
     let path = cache_path(common, version, commit);
-    let file: CacheFile = serde_json::from_slice(&fs::read(&path).ok()?).ok()?;
+    let file: CacheFile = serde_json::from_slice(&read_kept(&path).ok()?).ok()?;
     if file.cache != CACHE || file.tool != version || file.commit != commit {
         return None;
     }

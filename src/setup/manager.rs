@@ -10,7 +10,8 @@ use ikarita_exec::read_regular;
 use ikarita_model::NAME;
 
 use super::script::is_script;
-use crate::messages::pre_commit_item;
+use super::search_path::ONLY_OUTSIDE;
+use crate::messages::{earlier_pre_commit_item, pre_commit_item};
 
 /// The largest hook or configuration file that the tool reads: a larger
 /// file counts as a file that cannot be read.
@@ -149,9 +150,21 @@ pub fn calls(bytes: &[u8], event: &str) -> bool {
     })
 }
 
+/// True when a line that calls the tool for the event is one of an
+/// earlier version, which searches the folders of the repository too.
+/// The scripts of the tool are not in it: the tool writes them again.
+#[must_use]
+pub fn has_old_line(bytes: &[u8], event: &str) -> bool {
+    !is_script(bytes)
+        && lines(bytes)
+            .filter(|line| calls(line, event))
+            .any(|line| !contains(line, ONLY_OUTSIDE.as_bytes()))
+}
+
 /// True when a configuration file of the manager calls the tool for the
 /// event (11b): for the pre-commit framework, a line that is exactly the
-/// item of `repos:` that `hooks-missing` gives, with only spaces or tabs
+/// item of `repos:` that `hook-line-needed` gives, or the one of an earlier
+/// version, with only spaces or tabs
 /// around it (an older item cannot run there, so it does not count); for
 /// each other manager, `calls`.
 #[must_use]
@@ -159,7 +172,7 @@ pub fn config_calls(manager: Manager, bytes: &[u8], event: &str) -> bool {
     if manager != Manager::PreCommit {
         return calls(bytes, event);
     }
-    let item = pre_commit_item(event);
+    let items = [pre_commit_item(event), earlier_pre_commit_item(event)];
     lines(bytes).any(|line| {
         let blank = |byte: &u8| matches!(byte, b' ' | b'\t');
         let start = line
@@ -170,6 +183,7 @@ pub fn config_calls(manager: Manager, bytes: &[u8], event: &str) -> bool {
             .iter()
             .rposition(|byte| !blank(byte))
             .map_or(start, |at| at + 1);
-        line.get(start..end) == Some(item.as_bytes())
+        let line = line.get(start..end).unwrap_or_default();
+        items.iter().any(|item| line == item.as_bytes())
     })
 }

@@ -48,7 +48,7 @@ the reader is, and the card of the open part has its content.
   picture down to the open one (the holder chain of `20a`, then the
   parents of 07b). On the first picture it has one box. The App in the
   root folder whose picture is the one of the repository is no box of its
-  own: the box of the repository stands for it (07b, D1078). Each other App
+  own: the box of the repository stands for it (07b, D1085). Each other App
   has its own box; when its label is the name of the repository (D427), the
   text is its kind word and its label (`Rails app shop`, D436).
 - A **path box** is 34 points high. Its text is one line, 600 13px: the

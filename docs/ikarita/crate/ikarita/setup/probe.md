@@ -19,7 +19,8 @@ x-ikarita-format: "1"
 > or a configuration file of its hook manager, must call the tool (see
 > `manager::calls`). When an event fails, `map` and `check` print the
 > one short line `hooks-missing` at each run, `hooks` prints the line to
-> add for each event (`hook-line-needed`), and `open` and `share` print
+> add for each event (`hook-line-needed`) and the line that is from an
+> earlier version (`hook-line-old`), and `open` and `share` print
 > nothing (D188). A search of the lines, no parse; each file is read
 > with a limit, never a FIFO or a device.
 
@@ -29,14 +30,14 @@ None.
 
 ## Uses
 
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/probe.rs:17`](../../../../../src/setup/probe.rs#L17)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/probe.rs:18`](../../../../../src/setup/probe.rs#L18)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/probe.rs:19`](../../../../../src/setup/probe.rs#L19)
-- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/probe.rs:14`](../../../../../src/setup/probe.rs#L14)
-- [module `ikarita::setup::manager`](manager.md) · approximate · `use` line, path in the code · [`src/setup/probe.rs:15`](../../../../../src/setup/probe.rs#L15)
-- [module `ikarita::setup::shared`](shared.md) · approximate · `use` line · [`src/setup/probe.rs:16`](../../../../../src/setup/probe.rs#L16)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/probe.rs:20`](../../../../../src/setup/probe.rs#L20)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/probe.rs:21`](../../../../../src/setup/probe.rs#L21)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/probe.rs:22`](../../../../../src/setup/probe.rs#L22)
+- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/probe.rs:15`](../../../../../src/setup/probe.rs#L15)
+- [module `ikarita::setup::manager`](manager.md) · approximate · `use` line, path in the code · [`src/setup/probe.rs:17`](../../../../../src/setup/probe.rs#L17)
+- [module `ikarita::setup::shared`](shared.md) · approximate · `use` line · [`src/setup/probe.rs:19`](../../../../../src/setup/probe.rs#L19)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 

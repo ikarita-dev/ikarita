@@ -28,7 +28,7 @@ None.
 - [module `ikarita-core::request::router`](router.md) · approximate · `use` line · [`crates/core/src/request/arrivals.rs:9`](../../../../../crates/core/src/request/arrivals.rs#L9)
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/arrivals.rs:10`](../../../../../crates/core/src/request/arrivals.rs#L10)
 
-Indirect: 24 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Used by
 

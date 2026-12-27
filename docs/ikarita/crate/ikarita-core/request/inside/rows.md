@@ -18,7 +18,7 @@ The description file:
 
 > Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef.
+Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef. The code changed after this text.
 
 The doc comment:
 
@@ -31,11 +31,12 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::request::folders`](../folders.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:8`](../../../../../../crates/core/src/request/inside/rows.rs#L8)
+- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/rows.rs:8`](../../../../../../crates/core/src/request/inside/rows.rs#L8)
+- [module `ikarita-core::request::folders`](../folders.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:9`](../../../../../../crates/core/src/request/inside/rows.rs#L9)
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:6`](../../../../../../crates/core/src/request/inside/rows.rs#L6)
-- [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:9`](../../../../../../crates/core/src/request/inside/rows.rs#L9)
+- [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:10`](../../../../../../crates/core/src/request/inside/rows.rs#L10)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
@@ -45,10 +46,12 @@ None.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_core__request__changed["module changed"]:::outside
   crate__ikarita_core__request__folders["module folders"]:::outside
   crate__ikarita_core__request__inside__files["module files"]
   crate__ikarita_core__request__inside__rows["module rows"]:::this
   crate__ikarita_core__request__numbers["module numbers"]:::outside
+  crate__ikarita_core__request__inside__rows -.-> crate__ikarita_core__request__changed
   crate__ikarita_core__request__inside__rows -.-> crate__ikarita_core__request__folders
   crate__ikarita_core__request__inside__rows -.-> crate__ikarita_core__request__inside__files
   crate__ikarita_core__request__inside__rows -.-> crate__ikarita_core__request__numbers

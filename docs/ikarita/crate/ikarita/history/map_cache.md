@@ -26,6 +26,7 @@ None.
 
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/history/map_cache.rs:10`](../../../../../src/history/map_cache.rs#L10)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/map_cache.rs:11`](../../../../../src/history/map_cache.rs#L11)
+- [module `ikarita::guarded`](../guarded.md) · approximate · `use` line · [`src/history/map_cache.rs:16`](../../../../../src/history/map_cache.rs#L16)
 - [module `ikarita::history::looks`](looks.md) · approximate · `use` line · [`src/history/map_cache.rs:14`](../../../../../src/history/map_cache.rs#L14)
 - [module `ikarita::history::old_map`](old_map.md) · approximate · `use` line · [`src/history/map_cache.rs:15`](../../../../../src/history/map_cache.rs#L15)
 
@@ -33,7 +34,7 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::history::ages`](ages.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
+- [module `ikarita::history::ages`](ages.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:17`](../../../../../src/history/ages/cache.rs#L17)
 - [module `ikarita::history::old_map`](old_map.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:16`](../../../../../src/history/old_map.rs#L16)
 
 Indirect: 2 more parts, through the parts above.
@@ -44,6 +45,7 @@ Indirect: 2 more parts, through the parts above.
 flowchart TB
   crate__ikarita_core("crate ikarita-core · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__guarded["module guarded"]:::outside
   crate__ikarita__history__ages["module ages"]
   crate__ikarita__history__looks["module looks"]
   crate__ikarita__history__map_Ucache["module map_cache"]:::this
@@ -51,6 +53,7 @@ flowchart TB
   crate__ikarita__history__ages -.-> crate__ikarita__history__map_Ucache
   crate__ikarita__history__map_Ucache -.-> crate__ikarita_core
   crate__ikarita__history__map_Ucache -.-> crate__ikarita_model
+  crate__ikarita__history__map_Ucache -.-> crate__ikarita__guarded
   crate__ikarita__history__map_Ucache -.-> crate__ikarita__history__looks
   crate__ikarita__history__map_Ucache -.-> crate__ikarita__history__old_Umap
   crate__ikarita__history__old_Umap -.-> crate__ikarita__history__map_Ucache

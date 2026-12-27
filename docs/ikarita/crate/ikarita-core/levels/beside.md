@@ -18,13 +18,13 @@ The description file:
 
 > Puts the other Apps, data, services and jobs of the repository into the picture of the App in the root folder, so that the repository has one first picture.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit 938b5d8.
+Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit 938b5d8. The code changed after this text.
 
 The doc comment:
 
 > One picture for the repository and for its App in the root folder: the
 > picture of the App also has what only the first level shows, the other
-> Apps, their data, their services and the jobs (07b, D1078).
+> Apps, their data, their services and the jobs (07b, D1085).
 
 ## Entry points and pages
 

@@ -15,6 +15,7 @@ use ikarita_model::{Map, NAME};
 use super::{Run, map_of_tree, prefix, readme_path};
 use crate::agents::{AGENTS, CLAUDE, Merged, merged};
 use crate::code_tree::CodeTree;
+use crate::guarded::has_bytes;
 use crate::repository::Repository;
 use crate::setup::ci_job::{go_mod_of, job_paths, job_text, raised_text};
 use crate::setup::comment_job::{comment_job_of, comment_job_path};
@@ -202,7 +203,7 @@ fn is_of_tool(run: &Run, repository: &Repository, made: &Made, path: &str) -> bo
             Merged::Same | Merged::Broken => None,
         }
     };
-    written.is_some() && fs::read_to_string(root.join(path)).ok() == written
+    written.is_some_and(|text| has_bytes(root, path, text.as_bytes()))
 }
 
 /// True when the map of `HEAD`, with the waiting files of the tool, is the

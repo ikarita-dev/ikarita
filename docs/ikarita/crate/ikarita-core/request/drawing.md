@@ -34,7 +34,7 @@ None.
 - [module `ikarita-core::request::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:13`](../../../../../crates/core/src/request/drawing.rs#L13)
 - [module `ikarita-core::request::work`](work.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:14`](../../../../../crates/core/src/request/drawing.rs#L14)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 

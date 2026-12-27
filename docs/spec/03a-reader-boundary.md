@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -74,6 +74,23 @@ In each case:
 - The list never contains the files of `docs/ikarita/`: the core takes them
   out. The pages have the folders of the parts, for example
   `…/resources/views/`, so the committed map could else change the facts.
+
+## A link and a large file
+
+A repository can come from a stranger, so each read of it has a guard (D1080):
+
+- **No symbolic link.** The tree has only regular files, and no file below a
+  folder that is a link now, as git does. The files that ikarita itself uses
+  (`ikarita.toml`, a description file, the setup, `AGENTS.md`) are not read through
+  a link, at the path or on the way to it, and a FIFO or a device is not opened.
+- **A limit of size.** A manifest, a template or a schema has at most 10 000 000
+  bytes. A larger one is not read: a manifest gives `manifest-unread` with the
+  reason `it is larger than 10000000 bytes (10 MB)`, and each other one the entry
+  `files too large or too deeply nested to read`. A description file and
+  `ikarita.toml` have at most 16 000 000 bytes. The code files have the limits of
+  their reader.
+- The core makes the hash of a file over 10 000 000 bytes in pieces, from its bytes
+  as they are, so also a change of only a comment counts there.
 
 ## Skipped folders
 
@@ -384,6 +401,7 @@ gives the rules.
 | D204, D214, D217 | The boundary (`kinds`); The facts; The core checks the facts |
 | D79, D106 | Readers and the core (the patterns; the rules are in the patterns file) |
 | D156, D163 | The boundary (`parseChannel`, `parseServer`); Outside commands |
+| D1080 | A link and a large file |
 
 # Related
 

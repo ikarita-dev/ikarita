@@ -37,7 +37,7 @@ None.
 - [module `ikarita::serve::http`](http.md) · approximate · `use` line, path in the code · [`src/serve/read.rs:25`](../../../../../src/serve/read.rs#L25)
 - [module `ikarita::serve::routes`](routes.md) · approximate · `use` line · [`src/serve/read.rs:26`](../../../../../src/serve/read.rs#L26)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 

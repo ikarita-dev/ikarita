@@ -78,7 +78,7 @@ pub fn describe(run: &mut Run, options: &Describe, terminal: bool) -> Result<i32
         _ => String::new(),
     };
     let repository = Repository::open(run.folder, run.env)?;
-    let mut working = Working::read(&repository, run.var("PATH").cloned())?;
+    let mut working = Working::read(&repository, run.search_path())?;
     for note in std::mem::take(&mut working.notes) {
         run.output.note(note);
     }

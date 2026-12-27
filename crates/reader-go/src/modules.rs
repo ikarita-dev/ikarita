@@ -6,8 +6,8 @@
 use std::collections::HashSet;
 
 use ikarita_model::{
-    CommandRunner, Folder, FromFiles, NotLookedFor, Place, Program, ReaderError, StableName, Tree,
-    Unread,
+    CommandRunner, DATA_LIMIT, Folder, FromFiles, NotLookedFor, Place, Program, ReaderError,
+    StableName, TOO_LARGE, Tree, Unread, read_start,
 };
 
 use crate::golist::{self, ListedPackage, NoAnswer};
@@ -80,13 +80,18 @@ pub(crate) fn modules(tree: &Tree, run: &dyn CommandRunner) -> Result<Modules, R
         let folder = Folder::new(folder_of(go_mod)).map_err(|error| ReaderError::Internal {
             message: format!("the folder of {go_mod} is not valid: {error}"),
         })?;
+        let bytes = read_start(&tree.root.join(go_mod), DATA_LIMIT + 1).unwrap_or_default();
+        if bytes.len() as u64 > DATA_LIMIT {
+            // No call of `go`, which would read it too.
+            modules.refused(go_mod, Some((None, TOO_LARGE)), &NoAnswer::Missing);
+            continue;
+        }
         let answer = golist::module_path(run, &folder)
             .and_then(|path| Ok((path, golist::packages(run, &folder)?)));
         let (path, listed_packages, from_files) = match answer {
             Ok((path, packages)) => (path, packages, None),
             Err(NoAnswer::Failed(error)) if !golist::is_too_old(&error) => return Err(error),
             Err(answer) => {
-                let bytes = std::fs::read(tree.root.join(go_mod)).unwrap_or_default();
                 let read = match String::from_utf8(bytes) {
                     Ok(text) => gomod::read(&text),
                     Err(_) => Err((None, "it is not UTF-8 text")),

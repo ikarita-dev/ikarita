@@ -33,6 +33,14 @@ const SYNTAX_ERROR: &str = "files with a syntax error";
 /// reader.
 const OVER_A_LIMIT: &str = "files too large or too deeply nested to read";
 
+/// The entries of the templates and the schemas over the limit of size.
+pub(crate) fn too_large(paths: &[String]) -> Vec<NotLookedFor> {
+    let entries = paths.iter();
+    entries
+        .map(|path| entry(OVER_A_LIMIT, Some(Place::file(path))))
+        .collect()
+}
+
 /// The entry of a built file with a second package name.
 const SECOND_NAME: &str = "Go files with a second package name in one folder";
 

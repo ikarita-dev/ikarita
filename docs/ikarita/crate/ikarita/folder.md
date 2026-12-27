@@ -24,9 +24,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
-- [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/folder.rs:141`](../../../../src/folder.rs#L141)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/folder.rs:11`](../../../../src/folder.rs#L11)
+- [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/folder.rs:142`](../../../../src/folder.rs#L142)
+- [module `ikarita::guarded`](guarded.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
 
 Indirect: 45 more parts, through the parts above.
 
@@ -36,8 +37,8 @@ Indirect: 45 more parts, through the parts above.
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:11`](../../../../src/compare.rs#L11)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/description_file.rs:24`](../../../../src/description_file.rs#L24)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
-- [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/merge_driver.rs:16`](../../../../src/merge_driver.rs#L16)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:29`](../../../../src/setup.rs#L29)
+- [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/merge_driver.rs:17`](../../../../src/merge_driver.rs#L17)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 
 Indirect: 17 more parts, through the parts above.

@@ -280,7 +280,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 - When the App in the root folder is the first picture, its picture is
   the one of the repository (07b, "One picture for the App in the root
   folder"): the App is one item with the name of the repository, and it
-  is the item of the open part when that App is open (D1078).
+  is the item of the open part when that App is open (D1085).
 - Each other repository has two pictures or more: its item says so with
   the kind word `repository` before the name. At level 1 it is the only
   item, with the look of the open part. Its tooltip is

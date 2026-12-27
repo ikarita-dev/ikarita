@@ -31,6 +31,10 @@ fn split_paths(bytes: &[u8]) -> Vec<String> {
         .collect()
 }
 
+/// git keeps a whole file and its hunks in memory, up to 512 MB of it. The
+/// readers read no code file of this size, so a larger one has no hunks.
+pub(crate) const NO_LARGE_FILE: &str = "core.bigFileThreshold=20m";
+
 impl Git {
     /// The full hash of the commit of a revision
     /// (`git rev-parse -q --verify --end-of-options <revision>^{commit}`),
@@ -82,9 +86,12 @@ impl Git {
                     Side::Working => self.diff_working(top, &args, &[])?,
                     Side::Index => self.call(top, &args, COMMAND)?,
                 };
-                let finished = succeeded(finished, COMMAND)?;
+                let finished =
+                    succeeded(finished, COMMAND).map_err(|error| self.or_partial(top, error))?;
                 let mut paths = split_paths(&finished.stdout);
                 if side == Side::Working {
+                    let same = self.drop_same(top, base, &paths)?;
+                    paths.retain(|path| !same.contains(path));
                     const OTHERS: &str = "git ls-files";
                     let args = ["ls-files", "-z", "--others", "--exclude-standard"];
                     let others = succeeded(self.call(top, &args, OTHERS)?, OTHERS)?;
@@ -112,20 +119,26 @@ impl Git {
         let mut args = vec!["diff", "--name-status", "-z", "--no-renames"];
         args.extend(["--no-relative", "--no-ext-diff", "--no-textconv"]);
         args.extend(["--ignore-submodules", base, "--"]);
-        let finished = succeeded(self.diff_working(top, &args, &[])?, COMMAND)?;
+        let finished = succeeded(self.diff_working(top, &args, &[])?, COMMAND)
+            .map_err(|error| self.or_partial(top, error))?;
         let fields = split_paths(&finished.stdout);
-        Ok(fields
+        let mut files: Vec<(char, String)> = fields
             .as_chunks::<2>()
             .0
             .iter()
             .filter_map(|[letter, path]| Some((letter.chars().next()?, path.clone())))
-            .collect())
+            .collect();
+        let paths: Vec<String> = files.iter().map(|(_, path)| path.clone()).collect();
+        let same = self.drop_same(top, base, &paths)?;
+        files.retain(|(_, path)| !same.contains(path));
+        Ok(files)
     }
 
     /// The hunks of one file between the commit `base` and the side:
     /// `git diff --no-renames -U0 --inter-hunk-context=0 --no-relative
     /// --no-color --no-ext-diff --no-textconv [--cached] <base> -- <path>`,
-    /// with a literal path. Gives the output as bytes.
+    /// with a literal path. Gives the output as bytes, with `Binary files …`
+    /// for a file over the limit of `NO_LARGE_FILE`.
     ///
     /// # Errors
     ///
@@ -138,13 +151,19 @@ impl Git {
         path: &str,
     ) -> Result<Vec<u8>, GitError> {
         const COMMAND: &str = "git diff";
-        let mut args = vec!["diff", "--no-renames", "-U0", "--inter-hunk-context=0"];
+        let mut args = vec!["-c", NO_LARGE_FILE, "diff", "--no-renames"];
+        args.extend(["-U0", "--inter-hunk-context=0"]);
         args.extend([
             "--no-relative",
             "--no-color",
             "--no-ext-diff",
             "--no-textconv",
+            "--ignore-submodules",
         ]);
+        let side = match side {
+            Side::Working if self.is_as_in_index(path) => Side::Index,
+            side => side,
+        };
         if side == Side::Index {
             args.push("--cached");
         }

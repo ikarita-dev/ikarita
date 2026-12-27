@@ -163,7 +163,7 @@ pub(super) fn place<'a>(
         row.sort_by_key(|item| item.1);
         let width: i32 = row.iter().map(|item| item.2 + GAP).sum::<i32>() - GAP;
         // The other Apps are at the side where the rest stays nearer to the
-        // boxes that use it (D1078).
+        // boxes that use it (D1085).
         let alone = row.iter().filter(|item| item.1 == i32::MAX).count();
         if row.iter().any(|item| item.4.band == Band::Beside) {
             let away = |row: &[(bool, i32, i32, i32, &PictureBox)]| -> i32 {

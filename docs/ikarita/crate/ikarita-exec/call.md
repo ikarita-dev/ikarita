@@ -29,12 +29,13 @@ None.
 
 ## Uses
 
-None.
+- [module `ikarita-exec::search`](search.md) · approximate · `use` line · [`crates/exec/src/call.rs:21`](../../../../crates/exec/src/call.rs#L21)
 
 ## Used by
 
 - [module `ikarita-exec::child`](child.md) · approximate · `use` line · [`crates/exec/src/child.rs:22`](../../../../crates/exec/src/child.rs#L22)
 - [module `ikarita-exec::language`](language.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:13`](../../../../crates/exec/src/language.rs#L13)
+- [module `ikarita-exec::search`](search.md) · approximate · `use` line · [`crates/exec/src/search.rs:12`](../../../../crates/exec/src/search.rs#L12)
 
 ## Neighbours
 
@@ -43,8 +44,11 @@ flowchart TB
   crate__ikarita_exec__call["module call"]:::this
   crate__ikarita_exec__child["module child"]
   crate__ikarita_exec__language["module language"]
+  crate__ikarita_exec__search["module search"]
+  crate__ikarita_exec__call -.-> crate__ikarita_exec__search
   crate__ikarita_exec__child -.-> crate__ikarita_exec__call
   crate__ikarita_exec__language -.-> crate__ikarita_exec__call
+  crate__ikarita_exec__search -.-> crate__ikarita_exec__call
   classDef this stroke-width:3px
 ```
 

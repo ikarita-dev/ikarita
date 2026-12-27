@@ -36,7 +36,7 @@ None.
 ## Used by
 
 - [module `ikarita-core::request::folders`](folders.md) · approximate · `use` line, path in the code · [`crates/core/src/request/folders.rs:7`](../../../../../crates/core/src/request/folders.rs#L7)
-- [module `ikarita-core::request::inside`](inside.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/inside.rs:9`](../../../../../crates/core/src/request/inside.rs#L9)
+- [module `ikarita-core::request::inside`](inside.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/request/inside.rs:9`](../../../../../crates/core/src/request/inside.rs#L9)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line, path in the code · [`crates/core/src/request/items.rs:9`](../../../../../crates/core/src/request/items.rs#L9)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/level.rs:9`](../../../../../crates/core/src/request/level.rs#L9)
 - [module `ikarita-core::request::work`](work.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/work.rs:8`](../../../../../crates/core/src/request/work.rs#L8)

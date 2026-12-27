@@ -32,7 +32,7 @@ pub enum Band {
     /// A job: above the code that it runs (21d, D284).
     Job,
     /// Another App beside the App in the root folder, with a full box below
-    /// its frame (D1078).
+    /// its frame (D1085).
     Beside,
     UsesLevel,
     UsedByLevel,
@@ -169,7 +169,7 @@ pub struct Level {
     pub lines: Vec<LevelLine>,
     pub facts: LevelFacts,
     /// How many parts outside the App have no box: the head says it, and the
-    /// list has them (D1078).
+    /// list has them (D1085).
     pub more_outside: More,
     /// The folders and the parts that contain the open part, from the
     /// highest, then the open part: the path of the picture (20b).

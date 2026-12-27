@@ -318,7 +318,7 @@ fn ends(placed: &LevelPlaces, line: &LinePlace, points: &[(f64, f64)], name: &st
         let y_side = near(y, rect.y) || near(y, rect.bottom());
         (x_side && y > rect.y && y < rect.bottom()) || (y_side && x > rect.x && x < rect.right())
     };
-    // The box of the App itself is its frame (D1078).
+    // The box of the App itself is its frame (D1085).
     let frame = placed.frame.as_ref().map(|frame| Rect {
         x: frame.x.value(),
         y: frame.y.value(),

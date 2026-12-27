@@ -33,7 +33,7 @@ None.
 - [module `ikarita-core::request::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/layout.rs:7`](../../../../../crates/core/src/request/layout.rs#L7)
 - [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/outside.rs:9`](../../../../../crates/core/src/request/outside.rs#L9)
 - [module `ikarita-core::request::places`](places.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:5`](../../../../../crates/core/src/request/places.rs#L5)
-- [module `ikarita-core::request::router`](router.md) · approximate · `use` line · [`crates/core/src/request/router.rs:9`](../../../../../crates/core/src/request/router.rs#L9)
+- [module `ikarita-core::request::router`](router.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/router.rs:12`](../../../../../crates/core/src/request/router.rs#L12)
 - [module `ikarita-core::request::words`](words.md) · approximate · `use` line · [`crates/core/src/request/words.rs:4`](../../../../../crates/core/src/request/words.rs#L4)
 - [module `ikarita-core::request::work`](work.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/work/below.rs:10`](../../../../../crates/core/src/request/work/below.rs#L10)
 

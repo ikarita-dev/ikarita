@@ -157,7 +157,7 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
         Target::Pages(pages) => {
             let path = write_page(pages, &page_name(&repository.root), page.as_bytes())?;
             let recorded = record_look(run, &now);
-            let opened = open_browser(&path, run.env);
+            let opened = open_browser(&path, &repository.root, run.env);
             (path, Some(opened), recorded)
         }
         Target::Out { path, given } => {

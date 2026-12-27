@@ -7,7 +7,7 @@ const TREE_KEY = '{{NAME}}.tree';
 // selection; `flash` when a new level came in.
 function showPath(node, data, parts, open, root, actions, flash) {
   // The App whose picture is the one of the repository is one step with it;
-  // else the step of the repository says what it is (D1078).
+  // else the step of the repository says what it is (D1085).
   const name = [root === null && element('span', 'crumb-kind', 'repository'), ' ', data.repository];
   const chain = [];
   for (let part = parts.get(open); part; part = parts.get(part.parent)) if (part.name !== root) chain.unshift(part);

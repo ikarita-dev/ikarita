@@ -158,7 +158,7 @@ impl<'a> Drawing<'a> {
             .outside
             .iter()
             .map(|(item, rect)| (&item.part, *rect, false));
-        // The App itself, for a box that no part of it uses (D1078).
+        // The App itself, for a box that no part of it uses (D1085).
         let app = self.picture.open.iter();
         let app = app.map(|app| (app, self.layout.frame, true));
         inside

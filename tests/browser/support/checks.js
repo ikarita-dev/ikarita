@@ -184,7 +184,7 @@ function inPage() {
       const shown = selected.querySelector('.label').textContent.replace(/\/$/, '');
       const named = label.replace(/^Card of /, '').replace(/\/$/, '');
       // The App whose picture is the one of the repository has its name in
-      // the head: its path box has the name of the repository (D1078).
+      // the head: its path box has the name of the repository (D1085).
       const inHead = selected.matches('.path-box') && document.querySelector('#map .frame-head').textContent.includes(named);
       if (!inHead && shown !== named && !shown.endsWith(`/${named}`) && !shown.startsWith(`${named}/`) && shown.replace(/\.\w+$/, '') !== named) problems.push(`6: the card is ${label}`);
       const s = selected.querySelector('.shape').getBoundingClientRect();

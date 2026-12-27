@@ -62,21 +62,22 @@ pub fn code(text: &str, at: At) -> String {
 /// True for a word that GitHub makes a link, a call to a person, a picture or
 /// a formula of, also after it made the HTML.
 fn is_active(word: &str) -> bool {
-    let bare = word.trim_matches(|sign: char| !sign.is_ascii_alphanumeric());
-    let is_commit = bare.len() >= 7 && bare.bytes().all(|byte| byte.is_ascii_hexdigit());
-    let lower = bare.to_ascii_lowercase();
-    let is_issue = lower.split_once('-').is_some_and(|(start, number)| {
-        start == "gh"
-            && number
-                .bytes()
-                .next()
-                .is_some_and(|byte| byte.is_ascii_digit())
+    // GitHub looks in the word too: `x(www.a.example)` and `(GH-12)`.
+    let lower = word.to_ascii_lowercase();
+    let is_commit = |piece: &str| {
+        (7..=64).contains(&piece.len()) && piece.bytes().all(|byte| byte.is_ascii_hexdigit())
+    };
+    let is_issue = lower.match_indices("gh-").any(|(at, sign)| {
+        !lower[..at].ends_with(|before: char| before.is_ascii_alphanumeric())
+            && lower[at + sign.len()..].starts_with(|after: char| after.is_ascii_digit())
     });
     word.contains(['@', '#', '$'])
         || word.contains("://")
         || word.matches(':').count() > 1
-        || lower.starts_with("www.")
-        || is_commit
+        || lower.contains("www.")
+        || lower
+            .split(|sign: char| !sign.is_ascii_alphanumeric())
+            .any(is_commit)
         || is_issue
 }
 
@@ -134,6 +135,17 @@ mod tests {
             ("Like GH-12 and gh-7b", "Like `GH-12` and `gh-7b`"),
             ("At https://a.example/x", "At `https://a.example/x`"),
             ("(www.a.example)", "`(www.a.example)`"),
+            ("x(www.a.example/b) now", "`x(www.a.example/b)` now"),
+            ("a_WWW.a.example", "`a_WWW.a.example`"),
+            (
+                "a*www.a.example b~www.a.example",
+                "`a*www.a.example` `b~www.a.example`",
+            ),
+            ("x(ftp://a.example)", "`x(ftp://a.example)`"),
+            ("x(mailto:a@b.example)", "`x(mailto:a@b.example)`"),
+            ("x_a@b.example", "`x_a@b.example`"),
+            ("x(GH-12), x(0a1b2c3d)", "`x(GH-12),` `x(0a1b2c3d)`"),
+            ("high-2 www awww", "high-2 www awww"),
             ("Since 0a1b2c3d.", "Since `0a1b2c3d.`"),
             ("Costs $x$ :tada:", "Costs `$x$` `:tada:`"),
             ("@`a`", "`` @`a` ``"),

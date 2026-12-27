@@ -134,7 +134,7 @@ fn hooks_adds_the_hooks_once_and_keeps_the_other_hook() {
     for event in EVENTS {
         let text = String::from_utf8_lossy(&after[event]).into_owned();
         assert!(
-            text.starts_with("#!/bin/sh\n# Written by ikarita (shared hook script 1)."),
+            text.starts_with("#!/bin/sh\n# Written by ikarita (shared hook script 2)."),
             "{text}"
         );
     }

@@ -6,7 +6,7 @@
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
-use super::support::{Fresh, hook_file, line_with, write_script};
+use super::support::{Fresh, ONLY_OUTSIDE, hook_file, line_with, write_script};
 
 const EVENTS: [&str; 4] = [
     "pre-commit",
@@ -44,7 +44,7 @@ fn the_first_map_installs_four_scripts_and_the_merge_setting() {
     assert_eq!(
         fresh.git(&["config", "--local", "merge.ikarita.driver"]),
         format!(
-            "if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '{0}' ]; then '{0}' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B\n",
+            "{ONLY_OUTSIDE}; if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '{0}' ]; then '{0}' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B\n",
             bin.display()
         )
     );
@@ -262,7 +262,7 @@ fn ikarita_not_on_the_path_with_and_without_the_binary_at_its_path() {
     assert!(output.status.success());
     assert_eq!(
         String::from_utf8_lossy(&output.stderr),
-        "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.\n",
+        "ikarita: the map was not updated: the command \"ikarita\" was not found in your PATH (a folder of this repository does not count). Install it, then run \"ikarita map\" and commit.\n",
         "only pre-commit prints the line of a missing tool (audit of M2, finding 19)"
     );
     assert!(!fresh.right("HEAD"));
@@ -280,7 +280,7 @@ fn ikarita_not_on_the_path_with_and_without_the_binary_at_its_path() {
     assert!(output.status.success());
     assert_eq!(
         String::from_utf8_lossy(&output.stderr),
-        "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.\n"
+        "ikarita: the map was not updated: the command \"ikarita\" was not found in your PATH (a folder of this repository does not count). Install it, then run \"ikarita map\" and commit.\n"
     );
 }
 

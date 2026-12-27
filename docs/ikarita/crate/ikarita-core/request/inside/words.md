@@ -18,7 +18,7 @@ The description file:
 
 > Says in a few words what each file of a folder does: its URL, its server action, its tables, its services.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef.
+Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef. The code changed after this text.
 
 The doc comment:
 
@@ -39,11 +39,12 @@ None.
 - [module `ikarita-core::request::inside::tables`](tables.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/words.rs:8`](../../../../../../crates/core/src/request/inside/words.rs#L8)
 - [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/words.rs:11`](../../../../../../crates/core/src/request/inside/words.rs#L11)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::request::inside::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/inside/lines.rs:10`](../../../../../../crates/core/src/request/inside/lines.rs#L10)
+- [module `ikarita-core::request::inside::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/inside/lines.rs:9`](../../../../../../crates/core/src/request/inside/lines.rs#L9)
+- [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:11`](../../../../../../crates/core/src/request/inside/stores.rs#L11)
 
 Indirect: 1 more part, through the parts above.
 

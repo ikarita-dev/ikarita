@@ -54,7 +54,7 @@ key      = "view" / "open" / "sel" / "commit" / "follow"
   first. The key `k` is the key of a shared page
   ([Sharing](/spec/14a-sharing.md)); it is not part of the position.
 - When the App in the root folder is the first picture, there is no other
-  picture of the repository (07b, D1078): `open=` in an old link is the
+  picture of the repository (07b, D1085): `open=` in an old link is the
   picture of that App, with the selected part when it has a box there.
 - `open=` (empty) is written only when the reader looks at level 1 and
   `homeOpen` is not null. With `homeOpen` null, level 1 is the default and
@@ -127,7 +127,7 @@ the bar, until the next change of the position.
 - The automatic open applies only at the start and at home (D109): a
   position with no `open` key has `homeOpen` open. The path, the tree and
   the Escape key show level 1 itself (`open=`) (D109), when it is another
-  picture (D1078).
+  picture (D1085).
 - **The start of a page of the mode `local` or `file`**
   ([The interactive page](/spec/12a-interactive-page.md)). When the
   address of the page has a `#`

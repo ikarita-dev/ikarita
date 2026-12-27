@@ -5,13 +5,13 @@
 #[cfg(test)]
 mod tests;
 
-use std::fs;
 use std::io;
 use std::path::Path;
 
 use toml_edit::Document;
 
 use crate::errors::ErrorMessage;
+use crate::guarded::read_inside;
 use crate::messages::{
     Notice, settings_bad, settings_file, settings_key_old, settings_key_unknown,
 };
@@ -36,7 +36,7 @@ impl Settings {
     ///
     /// `settings-bad` when the file cannot be read or breaks a rule.
     pub fn load(root: &Path) -> Result<(Settings, Vec<Notice>), ErrorMessage> {
-        match fs::read(root.join(settings_file())) {
+        match read_inside(root, &settings_file()) {
             Ok(bytes) => match String::from_utf8(bytes) {
                 Ok(text) => Settings::parse(&text),
                 Err(_) => Err(settings_bad(None, "the file is not UTF-8 text")),

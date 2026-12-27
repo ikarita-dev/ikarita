@@ -30,7 +30,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/core/src/reach.rs:6`](../../../../crates/core/src/reach.rs#L6)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/core/src/reach.rs:6`](../../../../crates/core/src/reach.rs#L6)
 - [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/reach.rs:9`](../../../../crates/core/src/reach.rs#L9)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/reach.rs:10`](../../../../crates/core/src/reach.rs#L10)
 
@@ -41,9 +41,10 @@ Indirect: 28 more parts, through the parts above.
 - [module `ikarita-core::build`](build.md) · approximate · `use` line, path in the code · [`crates/core/src/build.rs:24`](../../../../crates/core/src/build.rs#L24)
 - [module `ikarita-core::differs`](differs.md) · approximate · `use` line, path in the code · [`crates/core/src/differs.rs:15`](../../../../crates/core/src/differs.rs#L15)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
+- [module `ikarita-core::request`](request.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/inside/asks.rs:10`](../../../../crates/core/src/request/inside/asks.rs#L10)
 - [module `ikarita-core::touched`](touched.md) · approximate · 2 relations of parts inside · [`crates/core/src/touched/parts.rs:12`](../../../../crates/core/src/touched/parts.rs#L12)
 
-Indirect: 24 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Neighbours
 
@@ -63,6 +64,7 @@ flowchart TB
   crate__ikarita_core__reach -.-> crate__ikarita_model
   crate__ikarita_core__reach -.-> crate__ikarita_core__request
   crate__ikarita_core__reach -.-> crate__ikarita_core__run
+  crate__ikarita_core__request -.-> crate__ikarita_core__reach
   crate__ikarita_core__touched -.-> crate__ikarita_core__reach
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
@@ -70,7 +72,7 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 2 related parts outside and 4 relations.
+This part has 3 parts inside, 2 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
@@ -78,10 +80,12 @@ flowchart TB
   crate__ikarita_core__run["module run"]:::outside
   subgraph crate__ikarita_core__reach ["module reach"]
     crate__ikarita_core__reach__asks["module asks"]
+    crate__ikarita_core__reach__onward["module onward"]
     crate__ikarita_core__reach__ways["module ways"]
   end
   crate__ikarita_core__reach__asks -.-> crate__ikarita_model
   crate__ikarita_core__reach__asks -.-> crate__ikarita_core__run
+  crate__ikarita_core__reach__onward -.-> crate__ikarita_model
   crate__ikarita_core__reach__ways -.-> crate__ikarita_model
   crate__ikarita_core__reach__ways -.-> crate__ikarita_core__reach__asks
   classDef outside stroke-dasharray:4 3
@@ -91,6 +95,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-core::reach::onward`](reach/onward.md) · What the code of a file asks, also through the files after it (33i): the sure steps of the readers, with the tables and the services of each function. · uses 1, used by 0
 - [module `ikarita-core::reach::ways`](reach/ways.md) · The way of each address (35a): the line of the routes, the function that answers, and the tables and the services that the code of this address can use, each with its place. · uses 2, used by 0
 
 ### Row 2

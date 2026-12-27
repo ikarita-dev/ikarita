@@ -1,5 +1,5 @@
 // One picture for the repository and its App in the root folder (07b, 12d,
-// 12f, D1078): a Next.js app with a Worker and two packages.
+// 12f, D1085): a Next.js app with a Worker and two packages.
 
 const { test, expect } = require('../support/test');
 const { ScratchRepo } = require('../support/repo');

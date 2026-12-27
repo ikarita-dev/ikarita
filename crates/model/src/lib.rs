@@ -9,6 +9,7 @@ mod catalog;
 mod check;
 mod code_files;
 mod comments;
+mod data_file;
 mod description;
 mod folder_call;
 mod folder_part;
@@ -48,6 +49,7 @@ pub use code_files::{
     CODE_LIMIT, CodeFiles, CodeParser, CodeRead, CodeServer, PARSE_STACK, ReadOf,
 };
 pub use comments::{COMMENTS_LIMIT, Comments, CommentsRequest, unix_bytes, unix_text};
+pub use data_file::{DATA_LIMIT, DataFiles, TOO_LARGE, read_start};
 pub use description::{Description, EntryText, Text, writer_words};
 pub use folder_call::{
     FolderCall, FolderFacts, FolderUse, SERVED_NOT_FIXED, SERVED_NOT_HERE, SERVED_WITH_CODE,

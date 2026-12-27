@@ -36,7 +36,7 @@ None.
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/keep.rs:22`](../../../../../src/description_file/keep.rs#L22)
 - [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:23`](../../../../../src/description_file/keep.rs#L23)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

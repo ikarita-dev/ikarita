@@ -249,7 +249,7 @@ counts and the entries of `notLookedFor` (see
   [The interactive page: the position](/spec/12f-page-position-keys.md)). A
   click on "ikarita" goes home (D104).
 - The path, the tree and the Escape key can still show level 1 (D109),
-  when it is another picture than home (D1078). The
+  when it is another picture than home (D1085). The
   automatic open applies only at the start and at home.
 
 Example: in `rust-one-crate`, level 1 has one crate and no data store. When
@@ -261,7 +261,7 @@ repository, home has that App open: the rule and its exceptions are in
 ## One picture for the App in the root folder
 
 When home has an App of the root folder open, its picture is also the one
-of the repository (D1078). Before, the page had two pictures with the same
+of the repository (D1085). Before, the page had two pictures with the same
 name, and the first row of the tree opened the one that says less. The
 picture of the App also has, below its frame:
 
@@ -358,7 +358,7 @@ stable names:
 | D40, D43 | The neighbours of a part |
 | D41 | The levels |
 | D42, D104, D109 | Where the page starts |
-| D1078 | One picture for the App in the root folder |
+| D1085 | One picture for the App in the root folder |
 | D46 | The data of a level for the views |
 | D48 | The lines of a level; The neighbours of a part |
 | D49 | The neighbours of a part |

@@ -80,7 +80,7 @@ impl<'a> History<'a> {
             .iter()
             .rev()
             .find(|(key, _)| key == "PATH")
-            .map(|(_, value)| value.clone());
+            .map(|(_, value)| ikarita_exec::search_path(value, top));
         Ok(History {
             git,
             top,

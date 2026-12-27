@@ -158,6 +158,19 @@ fn git_is_missing_with_no_git_on_the_path() {
 }
 
 #[test]
+fn a_git_of_the_repository_is_left_out() {
+    use std::os::unix::fs::PermissionsExt;
+    let folder = Folder::new();
+    std::fs::create_dir_all(folder.0.join(".git")).expect("a folder");
+    let program = folder.0.join("git");
+    std::fs::write(&program, "#!/bin/sh\n").expect("a program");
+    let mode = std::fs::Permissions::from_mode(0o755);
+    std::fs::set_permissions(&program, mode).expect("a mode");
+    let env = vec![("PATH".into(), folder.0.as_os_str().to_owned())];
+    assert_eq!(Git::find(&env, &folder.0).err(), Some(GitError::LeftOut));
+}
+
+#[test]
 fn the_toplevel_of_a_working_folder_and_of_no_working_folder() {
     let folder = Folder::new();
     let repo = folder.0.join("repo");
@@ -273,7 +286,7 @@ fn a_failed_call_gives_its_first_line_and_a_slow_call_its_limit() {
     let script = bin.join("git");
     write_executable(
         &script,
-        "#!/bin/sh\n[ \"$1\" = -C ] && [ \"$3\" = ls-files ] && { echo 'fatal: one' >&2; echo two >&2; exit 128; }\nexec /bin/sleep 5\n",
+        "#!/bin/sh\n[ \"$1\" = -C ] && [ \"$5\" = ls-files ] && { echo 'fatal: one' >&2; echo two >&2; exit 128; }\nexec /bin/sleep 5\n",
     );
     let env = vec![("PATH".into(), bin.into_os_string())];
     let git = Git::find(&env, &folder.0).expect("the fake git");

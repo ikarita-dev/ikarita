@@ -52,7 +52,7 @@ A line is quiet, and shows only with a selected end, when:
 - the picture has more than 18 lines with no word.
 
 With more than 26 lines, the lines to a folder outside go to its frame and not
-to each file. The card keeps the complete lists (D1079).
+to each file. The card keeps the complete lists (D1086).
 
 # The limits
 

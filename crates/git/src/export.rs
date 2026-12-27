@@ -11,9 +11,10 @@ use std::fs::{self, OpenOptions};
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
+use super::programs::Programs;
 use super::temp::write_error;
 use super::unwritten::write_list;
-use super::{Git, GitError, TempFolder, failed, succeeded};
+use super::{Git, GitError, TempFolder, succeeded};
 
 /// What the export reads.
 #[derive(Clone, Copy, Debug)]
@@ -91,7 +92,8 @@ impl Git {
         let index = match source {
             Source::Commit(commit) => {
                 let index = folder.path().join("index");
-                self.read_tree(top, &index, commit)?;
+                self.read_tree(top, &index, commit)
+                    .map_err(|error| self.or_partial(top, error))?;
                 index
             }
             Source::Index(index) => index.to_path_buf(),
@@ -112,7 +114,8 @@ impl Git {
             .map(String::as_str)
             .partition(|path| blobs.contains_key(*path) && !written.contains(*path));
         write_list(&list, full, 0)?;
-        self.checkout(top, &index, &tree, &list)?;
+        self.checkout(top, &index, &tree, &list)
+            .map_err(|error| self.or_partial(top, error))?;
         for path in empty {
             make_empty(&tree.join(path))?;
         }
@@ -131,7 +134,8 @@ impl Git {
         const COMMAND: &str = "git read-tree";
         let more = [("GIT_INDEX_FILE", index.as_os_str())];
         let args = ["read-tree", commit];
-        succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
+        let finished = self.call_as(Programs::NoFilter, top, &args, COMMAND, &more, None)?;
+        succeeded(finished, COMMAND)?;
         Ok(())
     }
 
@@ -168,60 +172,18 @@ impl Git {
         Ok(files.into_iter().unzip())
     }
 
-    /// The names of the filters of the git configuration (step 4): the
-    /// text between `filter.` and the last `.` of each key.
-    pub(crate) fn filters(&self, top: &Path) -> Result<Vec<String>, GitError> {
-        const COMMAND: &str = "git config";
-        let args = [
-            "config",
-            "-z",
-            "--name-only",
-            "--get-regexp",
-            r"^filter\..+\.(clean|smudge|process|required)$",
-        ];
-        let finished = self.call(top, &args, COMMAND)?;
-        // Exit 1: no key matches.
-        match finished.code {
-            Some(0) => {}
-            Some(1) if finished.stderr.is_empty() => return Ok(Vec::new()),
-            _ => return Err(failed(COMMAND, &finished.stderr)),
-        }
-        let mut names: Vec<String> = finished
-            .stdout
-            .split(|byte| *byte == 0)
-            .filter_map(|key| {
-                let key = String::from_utf8_lossy(key);
-                let rest = key.strip_prefix("filter.")?;
-                let (name, _) = rest.rsplit_once('.')?;
-                Some(name.to_owned())
-            })
-            .collect();
-        names.sort();
-        names.dedup();
-        Ok(names)
-    }
-
     /// `git <off> checkout-index -z --stdin --prefix=<tree>/` with the
     /// paths of the list on standard input, each filter turned off, and
     /// `GIT_LFS_SKIP_SMUDGE=1` (step 5).
     fn checkout(&self, top: &Path, index: &Path, tree: &Path, list: &Path) -> Result<(), GitError> {
         const COMMAND: &str = "git checkout-index";
-        let mut off: Vec<String> = Vec::new();
-        for name in self.filters(top)? {
-            off.extend(["-c".to_owned(), format!("filter.{name}.smudge=")]);
-            off.extend(["-c".to_owned(), format!("filter.{name}.process=")]);
-            if name == "lfs" {
-                off.extend(["-c".to_owned(), format!("filter.{name}.required=false")]);
-            }
-        }
         let prefix = format!("--prefix={}/", tree.display());
-        let mut args: Vec<&str> = off.iter().map(String::as_str).collect();
-        args.extend(["checkout-index", "-z", "--stdin", prefix.as_str()]);
+        let args = ["checkout-index", "-z", "--stdin", prefix.as_str()];
         let more = [
             ("GIT_INDEX_FILE", index.as_os_str()),
             ("GIT_LFS_SKIP_SMUDGE", OsStr::new("1")),
         ];
-        let finished = self.call_with(top, &args, COMMAND, &more, Some(list))?;
+        let finished = self.call_as(Programs::NoSmudge, top, &args, COMMAND, &more, Some(list))?;
         succeeded(finished, COMMAND)?;
         Ok(())
     }

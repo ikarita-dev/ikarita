@@ -155,7 +155,7 @@ fn git_failed() {
     let real = std::env::var_os("PATH").unwrap_or_default();
     let git = ikarita_exec::find_program("git", Some(&real)).expect("git");
     let body = format!(
-        "case \"$3\" in ls-files) echo 'fatal: the index is broken' >&2; echo 'a second line' >&2; exit 128;; esac\nexec '{}' \"$@\"",
+        "case \"$5\" in ls-files) echo 'fatal: the index is broken' >&2; echo 'a second line' >&2; exit 128;; esac\nexec '{}' \"$@\"",
         git.display()
     );
     let bin = fake_git(&repo, &body);

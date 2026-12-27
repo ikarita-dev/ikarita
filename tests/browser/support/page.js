@@ -47,7 +47,7 @@ function canonical({ view = 'structure', open, sel = null }, homeOpen) {
 }
 
 // The levels that the page shows: the first one is not there when the App in
-// the root folder has its picture (07b, D1078).
+// the root folder has its picture (07b, D1085).
 function shownLevels(data) {
   const home = data.levels.find((level) => level.open === data.homeOpen);
   return home.places.path.length > 1 || data.homeOpen === null ? data.levels : data.levels.filter((level) => level.open !== null);
