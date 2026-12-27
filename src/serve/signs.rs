@@ -122,6 +122,8 @@ impl Signs {
 
 #[cfg(test)]
 mod tests {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::mpsc;
     use std::time::{Duration, Instant};
 
     use super::{Clock, Signs};
@@ -139,20 +141,43 @@ mod tests {
         assert_eq!(clock.count(STEP, STEP, false), STEP);
     }
 
+    /// The clock never counts more than the real time, so a slow computer only
+    /// makes the wait longer.
     #[test]
-    fn a_sign_and_a_waiting_request_keep_the_server() {
+    fn a_sign_starts_the_quiet_time_again() {
         let signs = Signs::default();
         let quiet = Duration::from_millis(400);
+        signs.sign();
         let started = Instant::now();
+        signs.wait_for_end(quiet);
+        // The step with the sign, then the complete quiet time.
+        let took = started.elapsed();
+        assert!(took >= quiet / 4 + quiet, "{took:?}");
+    }
+
+    /// The request is there before the wait starts, and the test looks at the
+    /// order and not at a time.
+    #[test]
+    fn a_request_that_waits_for_its_answer_keeps_the_server() {
+        let signs = Signs::default();
+        let quiet = Duration::from_millis(200);
+        let answered = AtomicBool::new(false);
+        let (begins, begun) = mpsc::channel();
         std::thread::scope(|scope| {
             scope.spawn(|| {
-                std::thread::sleep(Duration::from_millis(250));
-                signs.sign();
-                signs.during(|| std::thread::sleep(Duration::from_millis(700)));
+                signs.during(|| {
+                    begins.send(()).expect("the test waits");
+                    std::thread::sleep(quiet * 5);
+                    answered.store(true, Ordering::SeqCst);
+                });
             });
+            begun.recv().expect("the request begins");
             signs.wait_for_end(quiet);
+            assert!(
+                answered.load(Ordering::SeqCst),
+                "the server ended before the answer"
+            );
         });
-        assert!(started.elapsed() >= Duration::from_millis(1250));
     }
 
     #[test]
