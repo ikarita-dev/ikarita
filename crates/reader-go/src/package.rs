@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 
 use ikarita_model::{NotLookedFor, Output, PartFact, Place, ReaderError, StableName, Text};
 
-use crate::child::{GoPackages, PackageFiles};
+use crate::child::PackageFiles;
 use crate::kinds::{GO_MODULE, GO_PACKAGE};
 use crate::modules::{Module, Package};
 use crate::parse::{GoFile, GoParser};
@@ -124,19 +124,9 @@ impl Files {
     }
 }
 
-/// Reads the built files of a package with at least one built file, and
-/// makes its part. The files are read in the parse child (05a, "The
-/// parse child").
-///
-/// # Errors
-///
-/// `ReadFailed` when a file of the list cannot be read; `Internal` when
-/// a parse child fails.
-pub(crate) fn read_package(
-    packages: &mut GoPackages,
-    module: &Module,
-    package: &Package,
-) -> Result<ReadPackage, ReaderError> {
+/// The part of a package with at least one built file, from what the parse
+/// child read in these files (05a, "The parse child").
+pub(crate) fn read_package(files: PackageFiles, module: &Module, package: &Package) -> ReadPackage {
     let PackageFiles {
         content,
         broken,
@@ -144,7 +134,7 @@ pub(crate) fn read_package(
         second,
         entry_points,
         pattern_entries,
-    } = packages.read(&package.name, &package.built)?;
+    } = files;
     let doc = package_doc(&content);
     let code = doc
         .as_ref()
@@ -184,7 +174,7 @@ pub(crate) fn read_package(
     } else {
         format!("{}/{}", module.path, package.short)
     };
-    Ok(ReadPackage {
+    ReadPackage {
         part,
         import_path,
         content,
@@ -192,7 +182,7 @@ pub(crate) fn read_package(
         refused,
         second,
         pattern_entries,
-    })
+    }
 }
 
 /// The package doc comment (05b, steps 1, 5 and 6): the text of each file

@@ -1,11 +1,9 @@
 //! The parse of the reader in its parse child (27a, "The limits"; 03e;
-//! D163, D490). One request holds one or more files: code files, a
-//! `Gemfile`, a `.gemspec`. The reply gives, for each file, that a limit
-//! refuses it, that it is minified, or its facts. The reader sends the
-//! requests to the parse child of the runner, or with no child serves
-//! them itself, with the same code. When a child stops on a request, the
-//! reader sends each of its files alone: a file that stops a child alone
-//! is refused, and costs only itself.
+//! D163). One request is one file: a code file, a `Gemfile`, a `.gemspec`.
+//! The reply says that a limit refuses it, that it is minified, or gives its
+//! facts. The reader sends the requests to the parse child of the runner, or
+//! with no child serves them itself, with the same code. A file that stops a
+//! child is refused, and costs only itself.
 
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
@@ -39,10 +37,11 @@ pub(crate) enum Kind {
     View,
 }
 
-/// One request: its files, in order, each with what it asks for.
+/// One request: a file, and what it asks for.
 #[derive(Debug, Serialize, Deserialize)]
 struct Request {
-    files: Vec<(String, Kind)>,
+    path: String,
+    kind: Kind,
 }
 
 /// What the parse gives for one file.
@@ -101,22 +100,6 @@ pub(crate) struct RbServer {
 impl RbServer {
     pub(crate) fn new(root: PathBuf) -> Self {
         RbServer { root, parser: None }
-    }
-
-    /// The facts of the files of one request, in order, and their tokens;
-    /// the first file that cannot be read ends the request.
-    fn files(&mut self, files: &[(String, Kind)]) -> (Result<Vec<Read>, Failure>, usize) {
-        let mut reads = Vec::with_capacity(files.len());
-        let mut work = 0_usize;
-        for (path, kind) in files {
-            let (read, tokens) = self.file(path, *kind);
-            work = work.saturating_add(tokens);
-            match read {
-                Ok(read) => reads.push(read),
-                Err(failure) => return (Err(failure), work),
-            }
-        }
-        (Ok(reads), work)
     }
 
     /// The facts of one file, and its tokens.
@@ -212,7 +195,7 @@ impl ParseServer for RbServer {
 
     fn serve(&mut self, request: &[u8]) -> Served {
         let (reply, work) = match serde_json::from_slice::<Request>(request) {
-            Ok(request) => self.files(&request.files),
+            Ok(request) => self.file(&request.path, request.kind),
             Err(error) => {
                 let message = format!("a request that is not valid: {error}");
                 (Err(Failure::Internal { message }), 0)
@@ -238,5 +221,5 @@ pub(crate) use files::RbFiles;
 mod tests;
 
 #[cfg(test)]
-#[path = "child/batch_tests.rs"]
-mod batch_tests;
+#[path = "child/channel_tests.rs"]
+mod channel_tests;

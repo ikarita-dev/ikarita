@@ -24,8 +24,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-model::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/model/src/code_files/files.rs:6`](../../../../../crates/model/src/code_files/files.rs#L6)
-- [module `ikarita-model::parse_bound`](../parse_bound.md) · approximate · `use` line, path in the code · [`crates/model/src/code_files/files.rs:7`](../../../../../crates/model/src/code_files/files.rs#L7)
+- [module `ikarita-model::parse`](../parse.md) · approximate · `use` line · [`crates/model/src/code_files/files.rs:6`](../../../../../crates/model/src/code_files/files.rs#L6)
+- [module `ikarita-model::parse_units`](../parse_units.md) · approximate · `use` line · [`crates/model/src/code_files/files.rs:7`](../../../../../crates/model/src/code_files/files.rs#L7)
 - [module `ikarita-model::runner`](../runner.md) · approximate · `use` line, path in the code · [`crates/model/src/code_files/files.rs:8`](../../../../../crates/model/src/code_files/files.rs#L8)
 
 ## Used by
@@ -38,10 +38,10 @@ None.
 flowchart TB
   crate__ikarita_model__code_Ufiles__files["module files"]:::this
   crate__ikarita_model__parse["module parse"]:::outside
-  crate__ikarita_model__parse_Ubound["module parse_bound"]:::outside
+  crate__ikarita_model__parse_Uunits["module parse_units"]:::outside
   crate__ikarita_model__runner["module runner"]:::outside
   crate__ikarita_model__code_Ufiles__files -.-> crate__ikarita_model__parse
-  crate__ikarita_model__code_Ufiles__files -.-> crate__ikarita_model__parse_Ubound
+  crate__ikarita_model__code_Ufiles__files -.-> crate__ikarita_model__parse_Uunits
   crate__ikarita_model__code_Ufiles__files -.-> crate__ikarita_model__runner
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

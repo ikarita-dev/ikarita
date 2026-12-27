@@ -4,7 +4,7 @@ title: "ikarita spec 32e — the Python reader: parser, limits, speed, examples,
 description: "The parser tree-sitter-python with its measures (licence, Rust 1.89, size, speed, new syntax), the rule for a file with an error, the limits, the speed goal, the made-up example repositories of release A (a Django project, a FastAPI app with a frontend, a Flask app, a library, a workspace, scripts with no manifest, Python in a Rust repository, an AI app), the tests, the order of work in slices that each end with a commit, and the risks. The fifth of eight files on the Python reader. Built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T03:29:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:58:41+09:00" }
 ---
 
 This file is the fifth of eight files on the Python reader (release A).
@@ -64,7 +64,7 @@ The limits of 27a apply: 4 MiB and 500 000 tokens for a code file, 60
 seconds for a file in the parse child, 10 000 references for a file, 20 000
 kept code files. A TOML manifest has the limit of a `Cargo.toml`. The
 reader parses in **the parse child** (03e, D229), with the argument
-`python`: up to 64 files and 250 000 bytes in a request (D490). It walks the
+`python`, one file in each request (D1100). It walks the
 tree one time, with a cursor and no recursion, into a list of its named
 nodes; each rule goes over this list. A file that is not UTF-8 gives no
 fact, also with another coding line (PEP 263): the entry of a file read in

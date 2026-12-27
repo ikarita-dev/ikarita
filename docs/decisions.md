@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:28:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:58:41+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -919,6 +919,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1093 | 2026-12-28 | **No write and no delete follows a link** (13a, 09a). A person who got a complete git folder from somebody else could lose files outside of the repository, or get new ones there, when `ikarita open` kept its map of a commit. Each kept file and each file of the working folder is now reached through the handles of its folders; only this user can read a kept file. A cache folder that the person linked on purpose is not used any more: `open` is then slower. A false text in a kept file is known and stays for a later version. The owner has not confirmed it yet. |
 | D1094 | 2026-12-28 | **A `core.hooksPath` inside the repository is never a shared folder** (11b), also when a link leads outside. `ikarita hooks` wrote its hooks through such a link, which a clone can bring. It now writes nothing there and gives the lines to add. The person who linked such a folder on purpose adds the lines too. The owner has not confirmed it yet. |
 | D1095 | 2026-12-28 | **A path with `..` is no link in the page** (12e). A browser resolves it, and the link would go to another repository. The owner has not confirmed it yet. |
+| D1100 | 2026-12-28 | **One request to a parse child is one file (or one Go package), and the requests go ahead of the replies** (03e). A reader gives all its files together, and the runner chooses how they go to the children: at most 64 requests and 250 000 bytes of files wait at a child, so the child does not wait for the tool. This takes the place of the requests of many files (D490): the first request with no reply is the one that stopped the child, so nothing is sent again file by file. The reply to a request depends only on the request and its files, so more than one child can work, and a reply can be kept. The map is the same byte for byte. The owner has not confirmed it yet. |
 
 # Notes
 

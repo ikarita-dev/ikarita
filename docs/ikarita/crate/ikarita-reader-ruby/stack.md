@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line · [`crates/reader-ruby/src/child.rs:17`](../../../../crates/reader-ruby/src/child.rs#L17)
+- [module `ikarita-reader-ruby::child`](child.md) · approximate · `use` line · [`crates/reader-ruby/src/child.rs:15`](../../../../crates/reader-ruby/src/child.rs#L15)
 
 Indirect: 20 more parts, through the parts above.
 

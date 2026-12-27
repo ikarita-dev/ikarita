@@ -27,6 +27,10 @@ const TAGS: [&str; 14] = [
     "worker",
 ];
 
+mod files;
+
+pub(crate) use files::source_files;
+
 /// One crate, with its paths relative to the root of the tree.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Crate {

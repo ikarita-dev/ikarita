@@ -25,8 +25,8 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/comment_reader.rs:5`](../../../../src/comment_reader.rs#L5)
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, path in the code · [`src/comment_reader.rs:6`](../../../../src/comment_reader.rs#L6)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/comment_reader.rs:8`](../../../../src/comment_reader.rs#L8)
-- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/comment_reader.rs:57`](../../../../src/comment_reader.rs#L57)
-- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/comment_reader.rs:36`](../../../../src/comment_reader.rs#L36)
+- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/comment_reader.rs:54`](../../../../src/comment_reader.rs#L54)
+- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/comment_reader.rs:33`](../../../../src/comment_reader.rs#L33)
 
 ## Used by
 

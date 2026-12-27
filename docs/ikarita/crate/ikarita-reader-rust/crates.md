@@ -25,8 +25,8 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/crates.rs:7`](../../../../crates/reader-rust/src/crates.rs#L7)
-- [module `ikarita-reader-rust::merge`](merge.md) · approximate · path in the code · [`crates/reader-rust/src/crates.rs:293`](../../../../crates/reader-rust/src/crates.rs#L293)
-- [module `ikarita-reader-rust::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-rust/src/crates.rs:9`](../../../../crates/reader-rust/src/crates.rs#L9)
+- [module `ikarita-reader-rust::merge`](merge.md) · approximate · path in the code · [`crates/reader-rust/src/crates.rs:297`](../../../../crates/reader-rust/src/crates.rs#L297)
+- [module `ikarita-reader-rust::resolve`](resolve.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/crates.rs:9`](../../../../crates/reader-rust/src/crates.rs#L9)
 - [module `ikarita-reader-rust::workspaces`](workspaces.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/crates.rs:10`](../../../../crates/reader-rust/src/crates.rs#L10)
 
 Indirect: 19 more parts, through the parts above.
@@ -46,3 +46,23 @@ Indirect: 8 more parts, through the parts above.
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_reader_rust__resolve["module resolve"]:::outside
+  subgraph crate__ikarita_reader_rust__crates ["module crates"]
+    crate__ikarita_reader_rust__crates__files["module files"]
+  end
+  crate__ikarita_reader_rust__crates__files -.-> crate__ikarita_reader_rust__resolve
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-rust::crates::files`](crates/files.md) · The files that a crate needs, before its walk (04b, "The files of a crate, ahead"; D1100). · uses 1, used by 0

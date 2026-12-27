@@ -14,13 +14,6 @@ at = 2026-12-24T07:36:43+09:00
 commit = "09b3bdb72b5c4f8db73ed4b8f0349bc5821afe2b"
 code = "sha256:6caa4bbc94c1819b"
 
-["module:ikarita-model::parse_bound"]
-text = "Splits the files of a reader into requests to its parse child: at most 64 files and 250 000 bytes in each, so that a map of many small files is fast."
-by = "claude-code/claude-opus-5-6"
-at = 2026-12-24T00:29:56+09:00
-commit = "92004a06055310e6f76255b33d4013d5595b4b4e"
-code = "sha256:00a82b163ed2c175"
-
 ["module:ikarita-model::repo_path"]
 text = "The paths of a repository for a reader: the folder and the name of a path, a path from a folder, and the folders that each reader skips."
 by = "claude-code/claude-opus-5-6"

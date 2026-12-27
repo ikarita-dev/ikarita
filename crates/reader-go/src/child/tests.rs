@@ -48,6 +48,17 @@ fn packages(stops: Vec<&'static str>) -> (GoPackages, Requests) {
     (GoPackages::new(root(), Some(Box::new(fake))), requests)
 }
 
+/// The files of one package.
+fn read(
+    packages: &mut GoPackages,
+    name: &str,
+    built: &[String],
+) -> Result<PackageFiles, ReaderError> {
+    let mut all = packages.read_all(&[(name, built)])?;
+    assert_eq!(all.len(), 1);
+    Ok(all.remove(0))
+}
+
 fn api() -> Vec<String> {
     vec!["api/api.go".to_owned()]
 }
@@ -56,8 +67,8 @@ fn api() -> Vec<String> {
 fn a_package_through_the_channel_gives_the_same_files_and_entry_points() {
     let (mut through, requests) = packages(Vec::new());
     let mut here = GoPackages::new(root(), None);
-    let a = through.read("api", &api()).expect("the package");
-    let b = here.read("api", &api()).expect("the package");
+    let a = read(&mut through, "api", &api()).expect("the package");
+    let b = read(&mut here, "api", &api()).expect("the package");
     assert_eq!(a, b);
     assert_eq!(a.content.len(), 1);
     assert!(!a.content[0].1.outline.functions.is_empty());
@@ -73,7 +84,7 @@ fn a_file_that_stops_the_child_is_refused_and_the_others_are_read() {
     // stops.
     let built = vec!["admin/admin.go".to_owned(), "api/api.go".to_owned()];
     let (mut packages, requests) = packages(vec!["admin/admin.go"]);
-    let files = packages.read("", &built).expect("the package");
+    let files = read(&mut packages, "", &built).expect("the package");
     assert_eq!(files.refused, ["admin/admin.go"]);
     assert_eq!(files.content.len(), 1);
     let requests = requests.lock().expect("the list");
@@ -98,7 +109,7 @@ fn a_file_that_stops_the_child_is_refused_and_the_others_are_read() {
 #[test]
 fn a_package_that_still_stops_has_each_file_refused() {
     let (mut packages, _) = packages(vec!["api/api.go"]);
-    let files = packages.read("api", &api()).expect("the package");
+    let files = read(&mut packages, "api", &api()).expect("the package");
     assert_eq!(files.refused, api());
     assert!(files.content.is_empty() && files.entry_points.is_empty());
 }
@@ -119,19 +130,19 @@ fn a_failed_child_a_reply_that_is_not_valid_and_a_read_error_stop_the_reader() {
     };
     let mut packages = GoPackages::new(root(), Some(Box::new(Fixed(Err(failed)))));
     assert_eq!(
-        packages.read("api", &api()),
+        read(&mut packages, "api", &api()),
         Err(ReaderError::Internal {
             message: "the parse child did not start: x".to_owned()
         })
     );
     let mut packages = GoPackages::new(root(), Some(Box::new(Fixed(Ok(b"[]".to_vec())))));
     assert!(matches!(
-        packages.read("api", &api()),
+        read(&mut packages, "api", &api()),
         Err(ReaderError::Internal { message }) if message.contains("not valid")
     ));
     let mut here = GoPackages::new(root(), None);
     assert!(matches!(
-        here.read("api", &["api/missing.go".to_owned()]),
+        read(&mut here, "api", &["api/missing.go".to_owned()]),
         Err(ReaderError::ReadFailed { path, .. }) if path == "api/missing.go"
     ));
 }

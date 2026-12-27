@@ -6,9 +6,10 @@
 //! The reader sends the requests to the parse child of the runner,
 //! or with no child serves them itself, with the same code.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-use ikarita_model::{ParseChannel, ParseServer, ParseStop, Served, time_limit};
+use ikarita_model::{ParseChannel, ParseServer, ParseStop, ParseUnit, Served, time_limit};
 use serde::{Deserialize, Serialize};
 
 use crate::patterns::{PATTERNS, RustPattern, Summary, without_tests};
@@ -46,7 +47,20 @@ pub(crate) struct Reply {
 pub(crate) struct Parser {
     root: PathBuf,
     channel: Option<Box<dyn ParseChannel>>,
+    /// The replies that the walk did not ask for yet, by their request.
+    ahead: HashMap<Vec<u8>, Result<Vec<u8>, ParseStop>>,
     failure: Option<String>,
+}
+
+/// The request for one file, as bytes; `None` when it has no JSON.
+fn request_of(path: &str, used: &[&dyn RustPattern], file: bool, outline: bool) -> Option<Vec<u8>> {
+    let request = Request {
+        path: path.to_owned(),
+        patterns: used.iter().map(|pattern| pattern.id().to_owned()).collect(),
+        file,
+        outline,
+    };
+    serde_json::to_vec(&request).ok()
 }
 
 impl Parser {
@@ -56,8 +70,40 @@ impl Parser {
         Parser {
             root,
             channel,
+            ahead: HashMap::new(),
             failure: None,
         }
+    }
+
+    /// Asks for the files that the walk of a crate will ask for, all
+    /// together (D1100). The walk finds its files one after the other, from
+    /// the content of the files before; the list can have a file that it
+    /// does not need, whose reply is then dropped, with its failure.
+    pub(crate) fn read_ahead<'p>(
+        &mut self,
+        paths: impl Iterator<Item = &'p str>,
+        used: &[&dyn RustPattern],
+        outline: bool,
+    ) {
+        self.ahead = HashMap::new();
+        let Some(channel) = &mut self.channel else {
+            return;
+        };
+        let units: Vec<ParseUnit> = paths
+            .filter_map(|path| {
+                Some(ParseUnit {
+                    request: request_of(path, used, true, outline)?,
+                    files: 1,
+                    bytes: std::fs::metadata(self.root.join(path)).map_or(0, |data| data.len()),
+                })
+            })
+            .collect();
+        let ahead = &mut self.ahead;
+        channel.ask_all(&units, &mut |at, reply| {
+            if let Some(unit) = units.get(at) {
+                ahead.insert(unit.request.clone(), reply);
+            }
+        });
     }
 
     /// The first failure of the parse children.
@@ -74,29 +120,25 @@ impl Parser {
         file: bool,
         outline: bool,
     ) -> Reply {
-        let request = Request {
-            path: path.to_owned(),
-            patterns: used.iter().map(|pattern| pattern.id().to_owned()).collect(),
-            file,
-            outline,
-        };
         let stopped = Reply {
             file: file.then(refused),
             ..Reply::default()
         };
-        let Ok(bytes) = serde_json::to_vec(&request) else {
+        let Some(bytes) = request_of(path, used, file, outline) else {
             return stopped;
         };
-        let reply = match &mut self.channel {
-            None => serve_request(&self.root, &bytes).reply,
-            Some(channel) => match channel.ask(&bytes, time_limit(1)) {
-                Ok(reply) => reply,
-                Err(ParseStop::Stopped) => return stopped,
-                Err(ParseStop::Failed { message }) => {
-                    self.failure.get_or_insert(message);
-                    return stopped;
-                }
-            },
+        let reply = match (self.ahead.remove(&bytes), &mut self.channel) {
+            (Some(reply), _) => reply,
+            (None, None) => Ok(serve_request(&self.root, &bytes).reply),
+            (None, Some(channel)) => channel.ask(&bytes, time_limit(1)),
+        };
+        let reply = match reply {
+            Ok(reply) => reply,
+            Err(ParseStop::Stopped) => return stopped,
+            Err(ParseStop::Failed { message }) => {
+                self.failure.get_or_insert(message);
+                return stopped;
+            }
         };
         match decode::<Result<Reply, String>>(&reply) {
             Ok(Ok(reply)) => reply,

@@ -1,26 +1,26 @@
 //! The parse child, on the side of the tool (03e, "The parse child"; D156,
 //! D163): the tool starts itself as a child, sends it the requests of a
-//! reader one at a time, and reads each reply, with a time limit. A child
-//! that stops before its reply is started again one time for the same
+//! reader ahead of the replies, and reads each reply, with a time limit. A
+//! child that stops before a reply is started again one time for the same
 //! request. A child that ends after its work is started again for the
 //! next request, so that the system takes back its memory.
 
+use std::collections::VecDeque;
 use std::ffi::OsString;
 use std::fs::File;
-use std::io::{self, Read, Write};
+use std::iter::Peekable;
 use std::os::fd::OwnedFd;
 use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
-use ikarita_model::{NAME, ParseChannel, ParseStop, ReaderId};
-use rustix::event::{PollFd, PollFlags, Timespec, poll};
-use rustix::fs::{OFlags, fcntl_getfl, fcntl_setfl};
+use ikarita_model::{Give, NAME, ParseChannel, ParseStop, ParseUnit, ReaderId, time_limit};
 use rustix::process::{Pid, Signal, kill_process_group};
 
 use crate::call::running_groups;
 
+mod pipe;
 pub mod serve;
 
 /// The version of the messages between the tool and its parse child.
@@ -33,8 +33,13 @@ pub const CHILD_ARGUMENT: &str = "__parse-child";
 /// The time of the first line of a new child.
 const START: Duration = Duration::from_secs(60);
 
-/// The longest wait of one `poll`.
-const STEP: Duration = Duration::from_millis(500);
+/// The most requests that wait at a child, with the one that it serves: it
+/// never waits for the tool, also with many small files (D1100).
+const AHEAD: usize = 64;
+
+/// The most bytes of the files of these requests, when they are more than
+/// one: a child that ends leaves little work to send again.
+const AHEAD_BYTES: u64 = 250_000;
 
 /// The first line of a child of this version of the tool.
 #[must_use]
@@ -74,6 +79,8 @@ struct Running {
     output: File,
     /// The bytes read after the last full line.
     rest: Vec<u8>,
+    /// So many of them have no end of a line.
+    searched: usize,
 }
 
 /// Why one exchange with a child gave no reply.
@@ -81,7 +88,50 @@ enum Lost {
     /// The child closed its output, or its input closed.
     Gone,
     TimedOut,
-    Failed(io::Error),
+    Failed(ParseStop),
+}
+
+/// How an exchange with a child ends, with no fault.
+enum Ends {
+    /// Each request has its reply.
+    AllDone,
+    /// The child ends after its work; a request that it did not read waits.
+    Child,
+}
+
+/// One request, by the number of its unit.
+struct Work<'u> {
+    at: usize,
+    request: &'u [u8],
+    limit: Duration,
+    bytes: u64,
+}
+
+impl<'u> Work<'u> {
+    fn of((at, unit): (usize, &'u ParseUnit)) -> Self {
+        Work {
+            at,
+            request: &unit.request,
+            limit: time_limit(unit.files),
+            bytes: unit.bytes,
+        }
+    }
+}
+
+/// Takes more work while the child has less than it can have.
+fn fill<'u>(
+    waiting: &mut VecDeque<Work<'u>>,
+    next: &mut Peekable<&mut dyn Iterator<Item = Work<'u>>>,
+) {
+    let mut bytes: u64 = waiting.iter().map(|work| work.bytes).sum();
+    while waiting.len() < AHEAD {
+        let fits = |work: &Work| waiting.is_empty() || bytes + work.bytes <= AHEAD_BYTES;
+        let Some(work) = next.next_if(fits) else {
+            return;
+        };
+        bytes += work.bytes;
+        waiting.push_back(work);
+    }
 }
 
 impl ParseChild {
@@ -130,9 +180,10 @@ impl ParseChild {
             output: File::from(OwnedFd::from(output)),
             child,
             rest: Vec::new(),
+            searched: 0,
         };
         let expected = first_line(&self.program.version);
-        let line = running.line(Instant::now() + START);
+        let line = running.first_line(Instant::now() + START);
         match line {
             Ok(line) if line == expected.as_bytes() => {}
             Ok(line) => {
@@ -160,32 +211,71 @@ impl ParseChild {
 
 impl ParseChannel for ParseChild {
     fn ask(&mut self, request: &[u8], limit: Duration) -> Result<Vec<u8>, ParseStop> {
-        for _ in 0..2 {
-            let running = match self.running.take() {
-                Some(running) => self.running.insert(running),
-                None => self.start()?,
+        let mut answer = Err(ParseStop::Stopped);
+        let next = &mut std::iter::once(Work {
+            at: 0,
+            request,
+            limit,
+            bytes: 0,
+        });
+        self.serve(next, &mut |_, reply| answer = reply);
+        answer
+    }
+
+    fn ask_all(&mut self, units: &[ParseUnit], give: &mut Give) {
+        self.serve(&mut units.iter().enumerate().map(Work::of), give);
+    }
+}
+
+impl ParseChild {
+    /// Sends the work and gives each reply. The child serves in the order of
+    /// the requests, so the first one with no reply is the one that stops it.
+    fn serve<'u>(&mut self, next: &mut dyn Iterator<Item = Work<'u>>, give: &mut Give) {
+        let mut next = next.peekable();
+        let mut waiting: VecDeque<Work> = VecDeque::new();
+        // The first of `waiting` stopped a child one time.
+        let mut again = false;
+        loop {
+            fill(&mut waiting, &mut next);
+            let Some(first) = waiting.front().map(|work| work.at) else {
+                return;
             };
-            match running.exchange(request, Instant::now() + limit) {
-                Ok((reply, ends)) => {
-                    if ends {
-                        self.end();
+            let running = match self.running.take() {
+                Some(running) => Ok(self.running.insert(running)),
+                None => self.start(),
+            };
+            let end = match running {
+                Ok(running) => running.exchange(&mut waiting, &mut next, give),
+                Err(stop) => Err(Lost::Failed(stop)),
+            };
+            let same = waiting.front().is_some_and(|work| work.at == first);
+            match end {
+                Ok(Ends::AllDone) => return,
+                Ok(Ends::Child) => {
+                    self.end();
+                    again = false;
+                }
+                Err(Lost::Gone) if !(again && same) => {
+                    self.end();
+                    again = true;
+                }
+                Err(Lost::Gone | Lost::TimedOut) => {
+                    self.end();
+                    again = false;
+                    if let Some(work) = waiting.pop_front() {
+                        give(work.at, Err(ParseStop::Stopped));
                     }
-                    return Ok(reply);
                 }
-                Err(Lost::Gone) => self.end(),
-                Err(Lost::TimedOut) => {
+                // A defect or the system: nothing more goes to a child.
+                Err(Lost::Failed(stop)) => {
                     self.end();
-                    return Err(ParseStop::Stopped);
-                }
-                Err(Lost::Failed(error)) => {
-                    self.end();
-                    return Err(ParseStop::Failed {
-                        message: format!("the parse child could not run: {error}"),
-                    });
+                    for work in waiting.into_iter().chain(next) {
+                        give(work.at, Err(stop.clone()));
+                    }
+                    return;
                 }
             }
         }
-        Err(ParseStop::Stopped)
     }
 }
 
@@ -193,106 +283,6 @@ impl Drop for ParseChild {
     fn drop(&mut self) {
         self.end();
     }
-}
-
-impl Running {
-    /// Sends the request and reads the reply: its bytes, and true when
-    /// the child ends after it.
-    fn exchange(&mut self, request: &[u8], deadline: Instant) -> Result<(Vec<u8>, bool), Lost> {
-        let mut line = request.to_vec();
-        line.push(b'\n');
-        self.write(&line, deadline)?;
-        let reply = self.line(deadline)?;
-        match reply.split_first() {
-            Some((b'+', rest)) => Ok((rest.to_vec(), false)),
-            Some((b'.', rest)) => Ok((rest.to_vec(), true)),
-            // A line of another form: the child is not a parse child of
-            // this version, or it broke while it wrote.
-            _ => Err(Lost::Gone),
-        }
-    }
-
-    /// Writes all bytes to the input of the child, without a wait past
-    /// the deadline.
-    fn write(&mut self, mut bytes: &[u8], deadline: Instant) -> Result<(), Lost> {
-        set_non_blocking(&self.input).map_err(Lost::Failed)?;
-        while !bytes.is_empty() {
-            wait(&self.input, PollFlags::OUT, deadline)?;
-            match self.input.write(bytes) {
-                Ok(0) => return Err(Lost::Gone),
-                Ok(count) => bytes = bytes.get(count..).unwrap_or_default(),
-                Err(error) if error.kind() == io::ErrorKind::BrokenPipe => {
-                    return Err(Lost::Gone);
-                }
-                Err(error)
-                    if matches!(
-                        error.kind(),
-                        io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
-                    ) => {}
-                Err(error) => return Err(Lost::Failed(error)),
-            }
-        }
-        Ok(())
-    }
-
-    /// Reads one full line from the output of the child, without its end.
-    fn line(&mut self, deadline: Instant) -> Result<Vec<u8>, Lost> {
-        // Each part that arrives is searched one time: a line can be long.
-        let mut searched = 0;
-        loop {
-            let new = self.rest.get(searched..).unwrap_or_default();
-            if let Some(end) = new.iter().position(|byte| *byte == b'\n') {
-                let end = searched + end;
-                let after = self.rest.split_off(end + 1);
-                let mut line = std::mem::replace(&mut self.rest, after);
-                line.pop();
-                return Ok(line);
-            }
-            searched = self.rest.len();
-            wait(&self.output, PollFlags::IN, deadline)?;
-            let mut buffer = [0_u8; 64 * 1024];
-            match self.output.read(&mut buffer) {
-                Ok(0) => return Err(Lost::Gone),
-                Ok(count) => self
-                    .rest
-                    .extend_from_slice(buffer.get(..count).unwrap_or_default()),
-                Err(error) if error.kind() == io::ErrorKind::Interrupted => {}
-                Err(error) => return Err(Lost::Failed(error)),
-            }
-        }
-    }
-}
-
-/// Waits until the pipe is ready for the flags, or closed, at most until
-/// the deadline.
-fn wait(pipe: &File, flags: PollFlags, deadline: Instant) -> Result<(), Lost> {
-    loop {
-        let now = Instant::now();
-        if now >= deadline {
-            return Err(Lost::TimedOut);
-        }
-        let time = (deadline - now).min(STEP);
-        let timeout = Timespec {
-            tv_sec: 0,
-            tv_nsec: i64::from(time.subsec_nanos()),
-        };
-        let mut fds = [PollFd::new(pipe, flags)];
-        match poll(&mut fds, Some(&timeout)) {
-            Ok(_) | Err(rustix::io::Errno::INTR) => {}
-            Err(error) => return Err(Lost::Failed(error.into())),
-        }
-        if fds.iter().any(|fd| !fd.revents().is_empty()) {
-            return Ok(());
-        }
-    }
-}
-
-fn set_non_blocking(pipe: &File) -> io::Result<()> {
-    let flags = fcntl_getfl(pipe)?;
-    if !flags.contains(OFlags::NONBLOCK) {
-        fcntl_setfl(pipe, flags | OFlags::NONBLOCK)?;
-    }
-    Ok(())
 }
 
 /// Kills the group of the child, then the child, reaps it, and removes

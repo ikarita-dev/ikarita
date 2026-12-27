@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:58:41+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -387,7 +387,7 @@ parsed one time.
 The reader parses the Go files and runs the patterns in its parse child
 ([the command runner](/spec/03e-command-runner.md), "The parse child";
 D156, D163), one request for each Go package with at least one built
-file, in the order of the packages:
+file, all together (D1100):
 
 - **The request** is `{"name": <the Name of the package>, "files":
   [[<path>, <refused>], …]}`: the built files in their order, each with

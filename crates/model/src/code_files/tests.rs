@@ -3,8 +3,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use super::{CODE_LIMIT, CodeFiles, CodeParser, CodeRead, CodeServer, Failure, Request};
-use crate::parse::{ParseChannel, ParseServer as _, ParseStop};
-use crate::parse_bound::ParseBound;
+use crate::parse::{Give, ParseChannel, ParseServer as _, ParseStop, ParseUnit};
 use crate::runner::ReaderError;
 
 /// A language whose fact is the first line of its file.
@@ -63,20 +62,21 @@ fn a_generated_file_is_marked() {
 #[test]
 fn a_bad_request_or_a_missing_file_gives_an_error() {
     let mut server = CodeServer::<FirstLine>::new("/nonexistent-folder".into());
-    let mut reply = |request: &[u8]| -> Result<Vec<Read>, Failure> {
+    let mut reply = |request: &[u8]| -> Result<Read, Failure> {
         serde_json::from_slice(&server.serve(request).reply).expect("a reply")
     };
     assert!(matches!(
-        reply(br#"{"files":["a.txt"],"scripts":false}"#),
+        reply(br#"{"path":"a.txt","scripts":false}"#),
         Err(Failure::ReadFailed { .. })
     ));
     assert!(matches!(reply(b"not json"), Err(Failure::Internal { .. })));
 }
 
-type Requests = Arc<Mutex<Vec<(usize, Duration)>>>;
+/// The paths of the requests with their limits.
+type Requests = Arc<Mutex<Vec<(String, Duration)>>>;
 
-/// A channel with the server of the reader that stops on each request that
-/// holds the file `bad`.
+/// A channel with the server of the reader that gives the replies in another
+/// order, and that stops on the file `bad`.
 struct Fake {
     server: CodeServer<FirstLine>,
     bad: &'static str,
@@ -87,11 +87,19 @@ impl ParseChannel for Fake {
     fn ask(&mut self, request: &[u8], limit: Duration) -> Result<Vec<u8>, ParseStop> {
         let read: Request = serde_json::from_slice(request).expect("a request");
         let mut requests = self.requests.lock().expect("the list");
-        requests.push((read.files.len(), limit));
-        if read.files.iter().any(|path| path == self.bad) {
+        requests.push((read.path.clone(), limit));
+        if read.path == self.bad {
             return Err(ParseStop::Stopped);
         }
         Ok(self.server.serve(request).reply)
+    }
+
+    fn ask_all(&mut self, units: &[ParseUnit], give: &mut Give) {
+        for (at, unit) in units.iter().enumerate().rev() {
+            assert_eq!(unit.files, 1);
+            assert!(unit.bytes > 0);
+            give(at, self.ask(&unit.request, Duration::from_secs(60)));
+        }
     }
 }
 
@@ -102,8 +110,8 @@ fn repo() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).to_owned()
 }
 
-/// The replies for the files with one bound, and the requests.
-fn replies(bound: ParseBound, bad: &'static str) -> (Vec<Read>, Vec<(usize, Duration)>) {
+/// The replies for the files, and the requests.
+fn replies(bad: &'static str) -> (Vec<Read>, Vec<String>) {
     let requests = Requests::default();
     let fake = Fake {
         server: CodeServer::new(repo()),
@@ -111,43 +119,44 @@ fn replies(bound: ParseBound, bad: &'static str) -> (Vec<Read>, Vec<(usize, Dura
         requests: Arc::clone(&requests),
     };
     let mut files = CodeFiles::<FirstLine>::new(repo(), Some(Box::new(fake)));
-    files.bound = bound;
     let paths = PATHS.map(str::to_owned);
+    files.read_all(&paths).expect("the facts");
     files.read_all(&paths).expect("the facts");
     let reads = paths
         .iter()
         .map(|path| files.reply(path).expect("a reply").clone())
         .collect();
     let requests = requests.lock().expect("the list").clone();
-    (reads, requests)
+    (reads, requests.into_iter().map(|(path, _)| path).collect())
 }
 
 #[test]
-fn a_request_of_many_files_gives_the_facts_of_one_file_at_a_time() {
-    let one = ParseBound { files: 1, bytes: 0 };
-    let (singles, three) = replies(one, "");
-    let (many, single) = replies(ParseBound::DEFAULT, "");
-    assert_eq!(singles, many);
-    assert_eq!(three.len(), 3);
-    assert_eq!(single, [(3, Duration::from_secs(180))]);
+fn each_file_is_asked_one_time_and_the_order_of_the_replies_is_free() {
+    let (reads, requests) = replies("");
+    let mut here = CodeFiles::<FirstLine>::new(repo(), None);
+    let paths = PATHS.map(str::to_owned);
+    here.read_all(&paths).expect("the facts");
+    for (path, read) in paths.iter().zip(&reads) {
+        assert_eq!(here.reply(path), Some(read));
+    }
+    assert_eq!(requests, [PATHS[2], PATHS[1], PATHS[0]]);
 }
 
 #[test]
 fn a_file_that_stops_the_child_costs_only_itself() {
-    let (clean, _) = replies(ParseBound::DEFAULT, "");
-    let (reads, requests) = replies(ParseBound::DEFAULT, PATHS[1]);
+    let (clean, _) = replies("");
+    let (reads, requests) = replies(PATHS[1]);
     assert_eq!(reads[1], Read::Refused);
     assert_eq!((&reads[0], &reads[2]), (&clean[0], &clean[2]));
-    assert_eq!(
-        requests.iter().map(|request| request.0).collect::<Vec<_>>(),
-        [3, 1, 1, 1]
-    );
+    assert_eq!(requests.len(), 3);
 }
 
 #[test]
 fn a_file_that_cannot_be_read_stops_the_reader() {
     let mut files = CodeFiles::<FirstLine>::new(repo(), None);
-    let error = files.read_all(&["src/None.rs".to_owned()]);
+    // The first one in the order of the list.
+    let paths = ["Cargo.toml", "src/None.rs", "src/None2.rs"].map(str::to_owned);
+    let error = files.read_all(&paths);
     assert!(matches!(error, Err(ReaderError::ReadFailed { path, .. }) if path == "src/None.rs"));
 }
 

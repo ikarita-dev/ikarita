@@ -4,7 +4,7 @@ title: "ikarita spec 27d — the Ruby reader: examples, tests, data, order of wo
 description: "The made-up example repositories of release A of the Ruby reader (a Rails app, a plain gem, a Rails engine in the same repository, a Sinatra app, loose scripts and a Homebrew formula, a Go command line beside a Rails app, descriptions, constants, errors, services), the tests of the same kinds as the other readers, the change of the map data and of the committed map, the order of work, the size and the speed goal. The fourth of five files on the Ruby reader."
 tags: [ikarita, spec, ruby, issue-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:58:41+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-19T12:58:00+09:00" }
 ---
 
@@ -276,8 +276,8 @@ variables with a name that is not a fixed text`).
   a `belongs_to` in each model. `ikarita map` of the release build takes
   about 0.86 s on a loaded computer (0.73 s to 1.02 s; the same tree
   without routes and views: 0.73 s to 0.82 s on the same computer).
-- **The requests of many files** (D490): the 1 000 files go to the
-  parse child in 20 requests, not 1 000, and the map is the same byte
+- **The requests of many files** (D490, until 0.1.0-alpha.48; now 03e,
+  D1100): the 1 000 files go to the parse child in 20 requests, not 1 000, and the map is the same byte
   for byte. Each request waits for the child, so on a busy computer
   each round trip waits for a free processor. With 14 busy processes on
   a computer of 10 cores, `ikarita map` of the speed test takes 0.93 s

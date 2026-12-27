@@ -8,7 +8,7 @@
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
 
-use ikarita_model::{ParseChannel, ParseServer, ParseStop, ReaderError, Served, time_limit};
+use ikarita_model::{ParseChannel, ParseServer, ParseUnit, ReaderError, Served, ask_units};
 use serde::{Deserialize, Serialize};
 
 use crate::component::{self, Flavor};
@@ -69,33 +69,34 @@ impl JsFiles {
         }
     }
 
-    /// The facts of one file. A child that stops on it refuses it (D163).
+    /// The facts of each file, in the order of the paths. A child that stops
+    /// on a file refuses it (D163).
     ///
     /// # Errors
     ///
-    /// `ReadFailed` when the file cannot be read; `Internal` when a child
-    /// fails.
-    pub(crate) fn read(&mut self, path: &str) -> Result<Read, ReaderError> {
-        let request = serde_json::to_vec(&Request {
-            path: path.to_owned(),
-        })
-        .map_err(internal)?;
-        let reply = match &mut self.channel {
-            None => self.here.serve(&request).reply,
-            Some(channel) => match channel.ask(&request, time_limit(1)) {
-                Ok(reply) => reply,
-                Err(ParseStop::Stopped) => return Ok(Read::Refused),
-                Err(ParseStop::Failed { message }) => {
-                    return Err(ReaderError::Internal { message });
-                }
-            },
-        };
-        let reply: Result<Read, Failure> = serde_json::from_slice(&reply).map_err(|error| {
-            internal(format!(
-                "the parse child of the TypeScript and JavaScript reader gave a reply that is not valid: {error}"
-            ))
-        })?;
-        reply.map_err(ReaderError::from)
+    /// `ReadFailed` for the first file that cannot be read; `Internal` when a
+    /// child fails.
+    pub(crate) fn read_all(&mut self, paths: &[&String]) -> Result<Vec<Read>, ReaderError> {
+        let mut units = Vec::with_capacity(paths.len());
+        for path in paths {
+            let request = Request {
+                path: (*path).clone(),
+            };
+            let size = std::fs::metadata(self.here.root.join(path));
+            units.push(ParseUnit {
+                request: serde_json::to_vec(&request).map_err(internal)?,
+                files: 1,
+                bytes: size.map_or(0, |meta| meta.len().min(LIMIT + 1)),
+            });
+        }
+        let reads = ask_units::<_, Failure>(
+            &mut self.channel,
+            &mut self.here,
+            "TypeScript and JavaScript",
+            &units,
+        )?;
+        let refused = |read: Option<Read>| read.unwrap_or(Read::Refused);
+        Ok(reads.into_iter().map(refused).collect())
     }
 }
 

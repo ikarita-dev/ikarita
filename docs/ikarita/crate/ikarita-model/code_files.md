@@ -25,7 +25,7 @@ None.
 ## Uses
 
 - [module `ikarita-model::parse`](parse.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/code_files.rs:8`](../../../../crates/model/src/code_files.rs#L8)
-- [module `ikarita-model::parse_bound`](parse_bound.md) · approximate · 1 relation of a part inside · [`crates/model/src/code_files/files.rs:7`](../../../../crates/model/src/code_files/files.rs#L7)
+- [module `ikarita-model::parse_units`](parse_units.md) · approximate · 1 relation of a part inside · [`crates/model/src/code_files/files.rs:7`](../../../../crates/model/src/code_files/files.rs#L7)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/model/src/code_files.rs:9`](../../../../crates/model/src/code_files.rs#L9)
 - [module `ikarita-model::tokens`](tokens.md) · approximate · `use` line, path in the code · [`crates/model/src/code_files.rs:10`](../../../../crates/model/src/code_files.rs#L10)
 
@@ -41,11 +41,11 @@ None.
 flowchart TB
   crate__ikarita_model__code_Ufiles["module code_files"]:::this
   crate__ikarita_model__parse["module parse"]
-  crate__ikarita_model__parse_Ubound["module parse_bound"]
+  crate__ikarita_model__parse_Uunits["module parse_units"]
   crate__ikarita_model__runner["module runner"]
   crate__ikarita_model__tokens["module tokens"]
   crate__ikarita_model__code_Ufiles -.-> crate__ikarita_model__parse
-  crate__ikarita_model__code_Ufiles -.-> crate__ikarita_model__parse_Ubound
+  crate__ikarita_model__code_Ufiles -.-> crate__ikarita_model__parse_Uunits
   crate__ikarita_model__code_Ufiles -.-> crate__ikarita_model__runner
   crate__ikarita_model__code_Ufiles -.-> crate__ikarita_model__tokens
   classDef this stroke-width:3px
@@ -58,13 +58,13 @@ This part has 1 part inside, 3 related parts outside and 3 relations.
 ```mermaid
 flowchart TB
   crate__ikarita_model__parse["module parse"]:::outside
-  crate__ikarita_model__parse_Ubound["module parse_bound"]:::outside
+  crate__ikarita_model__parse_Uunits["module parse_units"]:::outside
   crate__ikarita_model__runner["module runner"]:::outside
   subgraph crate__ikarita_model__code_Ufiles ["module code_files"]
     crate__ikarita_model__code_Ufiles__files["module files"]
   end
   crate__ikarita_model__code_Ufiles__files -.-> crate__ikarita_model__parse
-  crate__ikarita_model__code_Ufiles__files -.-> crate__ikarita_model__parse_Ubound
+  crate__ikarita_model__code_Ufiles__files -.-> crate__ikarita_model__parse_Uunits
   crate__ikarita_model__code_Ufiles__files -.-> crate__ikarita_model__runner
   classDef outside stroke-dasharray:4 3
 ```

@@ -175,3 +175,39 @@ fn the_extern_name_of_a_dependency_of_the_catalog() {
     assert_eq!(found[0].version, None);
     assert_eq!(found[1].features, ["postgres", "sqlite"]);
 }
+
+#[test]
+fn the_files_ahead_are_those_below_the_roots_without_the_ones_of_another_crate() {
+    let set: BTreeSet<String> = [
+        "shop/build.rs",
+        "shop/lib.rs",
+        "shop/note.txt",
+        "shop/part/a.rs",
+        "shop/plugin/lib.rs",
+        "shop/src/bin/tool.rs",
+        "shop/src/main.rs",
+        "shop/src/tests/a.rs",
+        "shop/tests/all.rs",
+        "shopping/src/lib.rs",
+    ]
+    .map(str::to_owned)
+    .into();
+    let folders = BTreeSet::from(["shop", "shop/plugin", "shopping"]);
+    let main = target("shop", "shop/src/main.rs", false, false);
+    let tool = target("tool", "shop/src/bin/tool.rs", false, false);
+    let item = a_crate(vec![main.clone(), tool.clone()], &[]);
+    let files: Vec<&str> = source_files(&item, &set, &folders).into_iter().collect();
+    let below = [
+        "shop/src/bin/tool.rs",
+        "shop/src/main.rs",
+        "shop/src/tests/a.rs",
+    ];
+    assert_eq!(files, below);
+    // A root file in the folder of the crate.
+    let lib = target("shop", "shop/lib.rs", true, false);
+    let item = a_crate(vec![lib, main, tool], &[]);
+    let files: Vec<&str> = source_files(&item, &set, &folders).into_iter().collect();
+    let mut all = vec!["shop/build.rs", "shop/lib.rs", "shop/part/a.rs"];
+    all.extend(below);
+    assert_eq!(files, all);
+}

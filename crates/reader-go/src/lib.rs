@@ -104,14 +104,22 @@ impl Reader for GoReader {
         let mut parse = GoPackages::new(tree.root.clone(), run.parse_channel(ReaderId::Go));
         let mut owners = Vec::new();
         let mut packages = on_large_stack("go-reader", STACK, || {
-            let mut packages = Vec::new();
+            let mut built = Vec::new();
             for (at, module) in modules.iter().enumerate() {
                 for package in module.packages.iter().filter(|p| !p.built.is_empty()) {
-                    packages.push(read_package(&mut parse, module, package)?);
+                    built.push((module, package));
                     owners.push(at);
                 }
             }
-            Ok::<_, ReaderError>(packages)
+            let names: Vec<_> = built
+                .iter()
+                .map(|(_, package)| (package.name.as_str(), package.built.as_slice()))
+                .collect();
+            let read = parse.read_all(&names)?;
+            let read = built.into_iter().zip(read);
+            let packages =
+                read.map(|((module, package), files)| read_package(files, module, package));
+            Ok::<_, ReaderError>(packages.collect::<Vec<_>>())
         })??;
         // The reader reads only the files of the list (03a).
         let texts = DataFiles::new(&tree.root);

@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- A reader asks its parse child for one file in each request, and the requests go ahead of the replies ([03e](/spec/03e-command-runner.md), D1100), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 - The hook gives `git add` only the map files that changed ([11a](/spec/11a-freshness-hooks.md), D1092).
 - The age of a module written inside a file is known also when `HEAD` is the commit of its description ([13b](/spec/13b-description-age.md)).
 - `open --out` and `share` read the history one time for the ages of many descriptions, in place of two git calls for each part ([13b](/spec/13b-description-age.md), D1091), on the same branch; nothing is published.

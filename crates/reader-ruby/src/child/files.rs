@@ -1,13 +1,11 @@
-//! The side of the reader: the files of one run, parsed once each, with
-//! many files in each request to the parse child (03e, 27a; D163, D490).
+//! The side of the reader: the files of one run, parsed once each (03e, 27a;
+//! D163).
 
 use std::collections::{HashMap, HashSet};
 use std::io::Read as _;
 use std::path::PathBuf;
 
-use ikarita_model::{
-    ParseBound, ParseChannel, ParseServer as _, ParseStop, ReaderError, time_limit,
-};
+use ikarita_model::{ParseChannel, ParseUnit, ReaderError, ask_units};
 
 use super::{Failure, Inside, Kind, LIMIT, RbFile, RbServer, Read, Request};
 
@@ -18,8 +16,6 @@ pub(crate) struct RbFiles {
     /// The texts of the files of a unit test, in place of the disk.
     memory: Option<HashMap<String, Vec<u8>>>,
     done: HashMap<(String, Kind), Read>,
-    /// The most files and bytes of one request.
-    pub(crate) bound: ParseBound,
 }
 
 impl RbFiles {
@@ -29,7 +25,6 @@ impl RbFiles {
             here: RbServer::new(root),
             memory: None,
             done: HashMap::new(),
-            bound: ParseBound::DEFAULT,
         }
     }
 
@@ -61,8 +56,7 @@ impl RbFiles {
         Ok(&self.done[&key])
     }
 
-    /// Parses the files that are not parsed yet, in their order, with
-    /// many files in each request (D490). The facts are then those of
+    /// Parses the files that are not parsed yet. The facts are then those of
     /// `read`, one file at a time.
     ///
     /// # Errors
@@ -80,11 +74,7 @@ impl RbFiles {
             .filter(|path| seen.insert(*path))
             .map(|path| (path.clone(), kind))
             .collect();
-        let sizes: Vec<u64> = todo.iter().map(|(path, _)| self.size(path)).collect();
-        for range in self.bound.split(&sizes) {
-            self.parse(&todo[range])?;
-        }
-        Ok(())
+        self.parse(&todo)
     }
 
     /// The facts of a code file that is already parsed.
@@ -130,66 +120,40 @@ impl RbFiles {
     /// The bytes of a file on the disk, at most the limit and one byte;
     /// 0 when the system does not give it (the child then says why).
     fn size(&self, path: &str) -> u64 {
-        if self.memory.is_some() {
-            return 0;
-        }
         std::fs::metadata(self.here.root.join(path)).map_or(0, |meta| meta.len().min(LIMIT + 1))
     }
 
-    /// Parses the files of one request. When the child stops, each file
-    /// goes again alone: a file that stops a child alone is refused
-    /// (D163, as the Go reader does in 05a).
+    /// Parses the files. A file that stops a child is refused (D163).
     fn parse(&mut self, files: &[(String, Kind)]) -> Result<(), ReaderError> {
-        let reads = match self.ask(files)? {
-            Some(reads) => reads,
-            None if files.len() == 1 => vec![Read::Refused],
-            None => {
-                for file in files {
-                    self.parse(std::slice::from_ref(file))?;
-                }
-                return Ok(());
-            }
-        };
-        if reads.len() != files.len() {
-            return Err(internal(
-                "the parse child of the Ruby reader gave a reply with another count of files",
-            ));
-        }
+        let reads = self.ask(files)?;
         self.done.extend(files.iter().cloned().zip(reads));
         Ok(())
     }
 
-    /// One request; `None` when its child stopped.
-    fn ask(&mut self, files: &[(String, Kind)]) -> Result<Option<Vec<Read>>, ReaderError> {
+    fn ask(&mut self, files: &[(String, Kind)]) -> Result<Vec<Read>, ReaderError> {
         if let Some(memory) = &self.memory {
             let mut reads = Vec::with_capacity(files.len());
             for (path, kind) in files {
                 let bytes = memory.get(path).cloned().unwrap_or_default();
                 reads.push(self.here.content(path, *kind, &bytes).0?);
             }
-            return Ok(Some(reads));
+            return Ok(reads);
         }
-        let request = serde_json::to_vec(&Request {
-            files: files.to_vec(),
-        })
-        .map_err(internal)?;
-        let reply = match &mut self.channel {
-            None => self.here.serve(&request).reply,
-            Some(channel) => match channel.ask(&request, time_limit(files.len())) {
-                Ok(reply) => reply,
-                Err(ParseStop::Stopped) => return Ok(None),
-                Err(ParseStop::Failed { message }) => {
-                    return Err(ReaderError::Internal { message });
-                }
-            },
-        };
-        let reply: Result<Vec<Read>, Failure> =
-            serde_json::from_slice(&reply).map_err(|error| {
-                internal(format!(
-                    "the parse child of the Ruby reader gave a reply that is not valid: {error}"
-                ))
-            })?;
-        reply.map(Some).map_err(ReaderError::from)
+        let mut units = Vec::with_capacity(files.len());
+        for (path, kind) in files {
+            let request = Request {
+                path: path.clone(),
+                kind: *kind,
+            };
+            units.push(ParseUnit {
+                request: serde_json::to_vec(&request).map_err(internal)?,
+                files: 1,
+                bytes: self.size(path),
+            });
+        }
+        let reads = ask_units::<_, Failure>(&mut self.channel, &mut self.here, "Ruby", &units)?;
+        let refused = |read: Option<Read>| read.unwrap_or(Read::Refused);
+        Ok(reads.into_iter().map(refused).collect())
     }
 }
 

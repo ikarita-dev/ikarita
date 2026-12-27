@@ -29,7 +29,7 @@ fn a_file_over_a_limit_or_not_utf8_is_refused_and_a_minified_file_is_not_parsed(
 #[test]
 fn a_file_that_is_not_there_cannot_be_read() {
     let mut files = super::JsFiles::new(PathBuf::from("/nonexistent-folder-of-ikarita"), None);
-    assert!(files.read("none.js").is_err());
+    assert!(files.read_all(&[&"none.js".to_owned()]).is_err());
 }
 
 /// The facts of a file that the parse reads.

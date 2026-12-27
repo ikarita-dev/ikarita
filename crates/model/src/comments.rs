@@ -20,11 +20,11 @@ pub struct Comments {
     pub solid: Vec<Range<usize>>,
 }
 
-/// A request for the comments of files, to a parse child (03e).
+/// A request for the comments of one file, to a parse child (03e).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct CommentsRequest {
-    pub comments_of: Vec<String>,
+    pub comments_of: String,
 }
 
 /// The bytes with LF line ends; a file with a NUL byte as it is.

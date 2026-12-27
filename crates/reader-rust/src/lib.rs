@@ -130,6 +130,7 @@ impl ikarita_model::Reader for RustReader {
             let mut handlers = Vec::new();
             let follow = request::followed(&found);
             let mut places = Vec::new();
+            let folders = found.iter().map(|item| item.folder.as_str()).collect();
             for (item, follow) in found.iter().zip(follow) {
                 let key = keys
                     .get(&item.manifest)
@@ -141,6 +142,7 @@ impl ikarita_model::Reader for RustReader {
                 // patterns of this crate, and dropped after them.
                 sources.summarize(patterns::used(item));
                 sources.follow(follow);
+                sources.read_ahead(&crates::source_files(item, &set, &folders));
                 let code =
                     add_crate(item, key, &files, &mut sources, &mut facts).map_err(internal)?;
                 let parts = facts.parts.get_mut(first..).unwrap_or_default();

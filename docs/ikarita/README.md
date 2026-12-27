@@ -31,17 +31,17 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/core/src/unread.rs:48`](../../crates/core/src/unread.rs#L48)
   - [`crates/exec/src/call.rs:167`](../../crates/exec/src/call.rs#L167)
   - [`crates/git/src/reading.rs:26`](../../crates/git/src/reading.rs#L26)
-  - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
-  - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
+  - [`crates/model/src/code_files.rs:128`](../../crates/model/src/code_files.rs#L128)
+  - [`crates/model/src/code_files/files.rs:60`](../../crates/model/src/code_files/files.rs#L60)
   - [`crates/model/src/data_file.rs:24`](../../crates/model/src/data_file.rs#L24)
   - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)
   - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
-  - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
+  - [`crates/reader-js/src/child.rs:128`](../../crates/reader-js/src/child.rs#L128)
   - [`crates/reader-js/src/lib.rs:151`](../../crates/reader-js/src/lib.rs#L151)
-  - [`crates/reader-ruby/src/child.rs:125`](../../crates/reader-ruby/src/child.rs#L125)
-  - [`crates/reader-ruby/src/child/files.rs:116`](../../crates/reader-ruby/src/child/files.rs#L116)
-  - [`crates/reader-rust/src/child.rs:170`](../../crates/reader-rust/src/child.rs#L170)
+  - [`crates/reader-ruby/src/child.rs:108`](../../crates/reader-ruby/src/child.rs#L108)
+  - [`crates/reader-ruby/src/child/files.rs:106`](../../crates/reader-ruby/src/child/files.rs#L106)
+  - [`crates/reader-rust/src/child.rs:212`](../../crates/reader-rust/src/child.rs#L212)
   - [`crates/reader-rust/src/workspaces/paths.rs:94`](../../crates/reader-rust/src/workspaces/paths.rs#L94)
   - [`crates/reader-wrangler/src/lib.rs:196`](../../crates/reader-wrangler/src/lib.rs#L196)
   - [`src/code_tree.rs:123`](../../src/code_tree.rs#L123)
@@ -86,7 +86,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 947 parts have no description.
+0 of 949 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

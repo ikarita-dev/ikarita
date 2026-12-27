@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use ikarita_model::{ParseChannel, ParseStop, ReaderId};
+use ikarita_model::{ParseChannel, ParseStop, ParseUnit, ReaderId};
 
 use super::{ChildProgram, ParseChild, first_line};
 use crate::call::running_groups;
@@ -177,4 +177,74 @@ fn the_child_gets_its_arguments_the_folder_and_only_the_test_variable() {
     let resolved = folder.path().canonicalize().expect("the folder");
     let expected = format!("__parse-child go|{}|none|abort:x", resolved.display());
     assert_eq!(String::from_utf8_lossy(&reply), expected);
+}
+
+/// The replies of the channel for the requests, by their place, with a
+/// limit of 60 s for each file.
+fn all(channel: &mut ParseChild, requests: &[&str]) -> Vec<Result<String, ParseStop>> {
+    let units: Vec<ParseUnit> = requests
+        .iter()
+        .map(|request| ParseUnit {
+            request: request.as_bytes().to_vec(),
+            files: 1,
+            bytes: 10,
+        })
+        .collect();
+    let mut replies: Vec<Option<Result<String, ParseStop>>> = vec![None; units.len()];
+    channel.ask_all(&units, &mut |at, reply| {
+        let reply = reply.map(|reply| String::from_utf8_lossy(&reply).into_owned());
+        assert!(replies[at].replace(reply).is_none(), "one reply for {at}");
+    });
+    replies
+        .into_iter()
+        .map(|reply| reply.expect("a reply"))
+        .collect()
+}
+
+#[test]
+fn many_requests_wait_at_one_child_and_only_the_one_that_stops_it_is_lost() {
+    let folder = TempDir::new();
+    // `bad` stops the child, and
+    // `last` is the end of its work.
+    let body = "case $line in bad) exit 1;; last) printf '.%s\\n' \"$line\"; exit 0;; *) printf '+%s\\n' \"$line\";; esac";
+    let mut channel = child(folder.path(), &first_line(VERSION), body);
+    let mut requests: Vec<String> = (0..300).map(|at| format!("r{at}")).collect();
+    requests[70] = "bad".to_owned();
+    requests[71] = "bad".to_owned();
+    requests[90] = "last".to_owned();
+    requests[299] = "last".to_owned();
+    let texts: Vec<&str> = requests.iter().map(String::as_str).collect();
+    let replies = all(&mut channel, &texts);
+    for (request, reply) in requests.iter().zip(&replies) {
+        if request == "bad" {
+            assert_eq!(reply, &Err(ParseStop::Stopped));
+        } else {
+            assert_eq!(reply.as_ref(), Ok(request));
+        }
+    }
+    // The first; two for each `bad`; one after `last`.
+    assert_eq!(starts(folder.path()), 6);
+}
+
+#[test]
+fn large_requests_and_large_replies_do_not_wait_for_each_other() {
+    let folder = TempDir::new();
+    let mut channel = child(
+        folder.path(),
+        &first_line(VERSION),
+        "printf '+%s\\n' \"$line\"",
+    );
+    let large = "x".repeat(100_000);
+    let texts = vec![large.as_str(); 20];
+    let replies = all(&mut channel, &texts);
+    assert!(replies.iter().all(|reply| reply.as_deref() == Ok(&large)));
+}
+
+#[test]
+fn a_child_that_does_not_start_gives_its_failure_to_each_request() {
+    let folder = TempDir::new();
+    let mut channel = child(folder.path(), &first_line("1.0.0"), "cat");
+    let replies = all(&mut channel, &["a"; 200]);
+    let failed = |reply: &Result<_, _>| matches!(reply, Err(ParseStop::Failed { .. }));
+    assert!(replies.iter().all(failed));
 }

@@ -11,7 +11,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use ikarita_model::{
-    EntryPoint, NotLookedFor, ParseChannel, ParseServer, ParseStop, ReaderError, Served, time_limit,
+    EntryPoint, NotLookedFor, ParseChannel, ParseServer, ParseUnit, ReaderError, Served, ask_units,
 };
 use serde::{Deserialize, Serialize};
 
@@ -74,24 +74,38 @@ impl GoPackages {
         }
     }
 
-    /// The files of the package. A child that stops on the package does
-    /// not stop the reader: each file that stops a child alone is
-    /// refused, and the package is read again without them; when it still
-    /// stops, each of its files is refused (D163).
+    /// The files of each package, a name with its built files, in their
+    /// order. A child that stops on a package does not stop the reader: each
+    /// file that stops a child alone is refused, and the package is read
+    /// again without them; when it still stops, each of its files is refused
+    /// (D163).
     ///
     /// # Errors
     ///
     /// `ReadFailed` when a file cannot be read; `Internal` when a child
     /// fails.
-    pub(crate) fn read(
+    pub(crate) fn read_all(
         &mut self,
-        name: &str,
-        built: &[String],
-    ) -> Result<PackageFiles, ReaderError> {
+        packages: &[(&str, &[String])],
+    ) -> Result<Vec<PackageFiles>, ReaderError> {
         let none = BTreeSet::new();
-        if let Some(files) = self.ask(name, built, &none)? {
-            return Ok(files);
+        let units: Result<Vec<_>, _> = packages
+            .iter()
+            .map(|(name, built)| self.unit(name, built, &none))
+            .collect();
+        let first = self.ask(&units?)?;
+        let mut all = Vec::with_capacity(packages.len());
+        for ((name, built), files) in packages.iter().zip(first) {
+            all.push(match files {
+                Some(files) => files,
+                None => self.read_again(name, built)?,
+            });
         }
+        Ok(all)
+    }
+
+    /// The files of a package that stopped a child.
+    fn read_again(&mut self, name: &str, built: &[String]) -> Result<PackageFiles, ReaderError> {
         let all_refused = || PackageFiles {
             refused: built.to_vec(),
             ..PackageFiles::default()
@@ -99,25 +113,29 @@ impl GoPackages {
         if built.len() == 1 {
             return Ok(all_refused());
         }
-        let mut stopping = BTreeSet::new();
-        for path in built {
-            let alone = std::slice::from_ref(path);
-            if self.ask(name, alone, &none)?.is_none() {
-                stopping.insert(path.clone());
-            }
-        }
-        Ok(self
-            .ask(name, built, &stopping)?
-            .unwrap_or_else(all_refused))
+        let none = BTreeSet::new();
+        let units: Result<Vec<_>, _> = built
+            .iter()
+            .map(|path| self.unit(name, std::slice::from_ref(path), &none))
+            .collect();
+        let alone = self.ask(&units?)?;
+        let stopping: BTreeSet<String> = built
+            .iter()
+            .zip(alone)
+            .filter(|(_, files)| files.is_none())
+            .map(|(path, _)| path.clone())
+            .collect();
+        let rest = self.unit(name, built, &stopping)?;
+        let files = self.ask(&[rest])?.pop().flatten();
+        Ok(files.unwrap_or_else(all_refused))
     }
 
-    /// One request; `None` when its child stopped.
-    fn ask(
-        &mut self,
+    fn unit(
+        &self,
         name: &str,
         built: &[String],
         refused: &BTreeSet<String>,
-    ) -> Result<Option<PackageFiles>, ReaderError> {
+    ) -> Result<ParseUnit, ReaderError> {
         let request = Request {
             name: name.to_owned(),
             files: built
@@ -125,27 +143,18 @@ impl GoPackages {
                 .map(|path| (path.clone(), refused.contains(path)))
                 .collect(),
         };
-        let bytes = serde_json::to_vec(&request).map_err(internal)?;
-        let reply = match &mut self.channel {
-            None => self.here.serve(&bytes).reply,
-            Some(channel) => {
-                let files = built.len() - refused.len();
-                match channel.ask(&bytes, time_limit(files)) {
-                    Ok(reply) => reply,
-                    Err(ParseStop::Stopped) => return Ok(None),
-                    Err(ParseStop::Failed { message }) => {
-                        return Err(ReaderError::Internal { message });
-                    }
-                }
-            }
-        };
-        let reply: Result<PackageFiles, Failure> =
-            serde_json::from_slice(&reply).map_err(|error| {
-                internal(format!(
-                    "the parse child of the Go reader gave a reply that is not valid: {error}"
-                ))
-            })?;
-        reply.map(Some).map_err(ReaderError::from)
+        let sizes = built.iter().filter(|path| !refused.contains(*path));
+        let sizes = sizes.map(|path| std::fs::metadata(self.here.root.join(path)));
+        Ok(ParseUnit {
+            request: serde_json::to_vec(&request).map_err(internal)?,
+            files: built.len() - refused.len(),
+            bytes: sizes.map(|meta| meta.map_or(0, |meta| meta.len())).sum(),
+        })
+    }
+
+    /// The reply of each unit; `None` when its child stopped.
+    fn ask(&mut self, units: &[ParseUnit]) -> Result<Vec<Option<PackageFiles>>, ReaderError> {
+        ask_units::<_, Failure>(&mut self.channel, &mut self.here, "Go", units)
     }
 }
 

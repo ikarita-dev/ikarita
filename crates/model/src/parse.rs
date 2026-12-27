@@ -30,6 +30,31 @@ pub trait ParseChannel: Send {
     ///
     /// See `ParseStop`.
     fn ask(&mut self, request: &[u8], limit: Duration) -> Result<Vec<u8>, ParseStop>;
+
+    /// Asks for all the units, and gives the reply of each with its place in
+    /// the list, one time, in any order. The reader knows its files before it
+    /// asks, so the channel can choose how to get the replies (D1100).
+    fn ask_all(&mut self, units: &[ParseUnit], give: &mut Give) {
+        for (at, unit) in units.iter().enumerate() {
+            give(at, self.ask(&unit.request, time_limit(unit.files)));
+        }
+    }
+}
+
+/// Takes the reply of the unit at a place of the list.
+pub type Give<'g> = dyn FnMut(usize, Result<Vec<u8>, ParseStop>) + 'g;
+
+/// One request whose reply depends only on its own bytes and on the files
+/// that it names, never on another request: one file, or one package.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ParseUnit {
+    /// One line of JSON, with no line break.
+    pub request: Vec<u8>,
+    /// How many files it parses, for its time limit.
+    pub files: usize,
+    /// The bytes of these files, as a measure of the work; 0 when they are
+    /// not known.
+    pub bytes: u64,
 }
 
 /// Why a request has no reply.

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-ruby::child::files"
-description: "The side of the reader: the files of one run, parsed once each, with many files in each request to the parse child (03e, 27a; D163, D490)."
+description: "The side of the reader: the files of one run, parsed once each (03e, 27a; D163)."
 x-ikarita-format: "1"
 ---
 
@@ -14,8 +14,8 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The side of the reader: the files of one run, parsed once each, with
-> many files in each request to the parse child (03e, 27a; D163, D490).
+> The side of the reader: the files of one run, parsed once each (03e, 27a;
+> D163).
 
 ## Entry points and pages
 
@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child/files.rs:9`](../../../../../crates/reader-ruby/src/child/files.rs#L9)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/child/files.rs:8`](../../../../../crates/reader-ruby/src/child/files.rs#L8)
 
 ## Used by
 

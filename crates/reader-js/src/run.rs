@@ -46,11 +46,13 @@ pub(crate) fn run<'r>(
     let mut dropped: Vec<String> = Vec::new();
     loop {
         let plan = keep::plan(repo, &apps);
-        for (path, code) in &plan {
-            if needs_parse(code) && !reads.contains_key(path) {
-                reads.insert(path.clone(), files.read(path)?);
-            }
-        }
+        let new: Vec<&String> = plan
+            .iter()
+            .filter(|(path, code)| needs_parse(code) && !reads.contains_key(*path))
+            .map(|(path, _)| path)
+            .collect();
+        let parsed = files.read_all(&new)?;
+        reads.extend(new.into_iter().cloned().zip(parsed));
         let left = |path: &str| {
             plan.get(path).is_some_and(|code| code.reason.is_some())
                 || matches!(reads.get(path), Some(Read::Minified))

@@ -30,7 +30,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 5 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
@@ -70,7 +70,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-exec::child`](ikarita-exec/child.md) · The parse child, on the side of the tool (03e, "The parse child"; D156, D163): the tool starts itself as a child, sends it the requests of a reader one at a time, and reads each reply, with a time limit. · uses 2, used by 1
+- [module `ikarita-exec::child`](ikarita-exec/child.md) · The parse child, on the side of the tool (03e, "The parse child"; D156, D163): the tool starts itself as a child, sends it the requests of a reader ahead of the replies, and reads each reply, with a time limit. · uses 2, used by 1
 
 ### Row 3
 

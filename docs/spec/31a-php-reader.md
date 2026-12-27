@@ -4,7 +4,7 @@ title: "ikarita spec 31a — the PHP reader: releases, files, Apps, words, parse
 description: "How the PHP reader of issue 9 finds its files and its Apps (a Laravel app, a Symfony app, a CakePHP app, a Composer package, a PHP website or program), gives their label, word, outputs and tags, which files it reads as data (composer.json and the configuration of the frameworks), how the JavaScript of such an app goes into its box, the parser tree-sitter-php with its measures, the limits and the speed. The first of seven files on the PHP reader. The owner accepted the plan on 2026-12-23; release A is built."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T02:34:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:58:41+09:00" }
 ---
 
 This file is the first of seven files on the PHP reader (issue 9). The
@@ -261,8 +261,7 @@ The limits of 27a apply, with PHP words: 4 MiB and 500 000 tokens for a
 code file, 60 seconds for a file in the parse child, 10 000 references for
 a file, 20 000 kept code files. A `composer.json` has the limit of a
 `package.json` (19a). The reader parses in **the parse child** (03e, D229;
-ticket 22), with the argument `php`: up to 64 files and 250 000 bytes in a
-request (D490). It walks the tree with a cursor and keeps the kinds of the
+ticket 22), with the argument `php`, one file in each request (D1100). It walks the tree with a cursor and keeps the kinds of the
 parents in a stack (27d). A file that is not UTF-8 gives no fact.
 
 # The speed

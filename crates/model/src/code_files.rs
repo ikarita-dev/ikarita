@@ -64,11 +64,11 @@ pub trait CodeParser: Sized + Send {
     }
 }
 
-/// One request to the parse child (03e): the paths of its files, in order.
+/// One request to the parse child (03e): one file.
 #[derive(Debug, Serialize, Deserialize)]
 struct Request {
-    files: Vec<String>,
-    /// True for the calls of the files in place of their facts.
+    path: String,
+    /// True for the calls of the file in place of its facts.
     scripts: bool,
 }
 
@@ -106,9 +106,6 @@ impl From<Failure> for ReaderError {
     }
 }
 
-/// The facts of the files of one request, in their order.
-type Reply<P> = Result<Vec<ReadOf<P>>, Failure>;
-
 /// What the parse of a language gives for one file.
 pub type ReadOf<P> = CodeRead<<P as CodeParser>::File, <P as CodeParser>::Script>;
 
@@ -125,30 +122,19 @@ impl<P: CodeParser> CodeServer<P> {
         CodeServer { root, parser: None }
     }
 
-    /// The facts of the files of one request, in order, and their tokens;
-    /// the first file that cannot be read ends the request.
-    fn files(&mut self, files: &[String], scripts: bool) -> (Reply<P>, usize) {
-        let mut reads = Vec::with_capacity(files.len());
-        let mut work = 0_usize;
-        for path in files {
-            let mut bytes = Vec::new();
-            let read = std::fs::File::open(self.root.join(path))
-                .and_then(|file| file.take(P::limit(path) + 1).read_to_end(&mut bytes));
-            if let Err(error) = read {
-                let failure = Failure::ReadFailed {
-                    path: path.clone(),
-                    message: error.to_string(),
-                };
-                return (Err(failure), work);
-            }
-            let (read, tokens) = self.content(path, &bytes, scripts);
-            work = work.saturating_add(tokens);
-            match read {
-                Ok(read) => reads.push(read),
-                Err(failure) => return (Err(failure), work),
-            }
+    /// The facts of one file, and its tokens.
+    fn file(&mut self, path: &str, scripts: bool) -> (Result<ReadOf<P>, Failure>, usize) {
+        let mut bytes = Vec::new();
+        let read = std::fs::File::open(self.root.join(path))
+            .and_then(|file| file.take(P::limit(path) + 1).read_to_end(&mut bytes));
+        if let Err(error) = read {
+            let failure = Failure::ReadFailed {
+                path: path.to_owned(),
+                message: error.to_string(),
+            };
+            return (Err(failure), 0);
         }
-        (Ok(reads), work)
+        self.content(path, &bytes, scripts)
     }
 
     /// The facts of the bytes of one file, and its tokens.
@@ -209,7 +195,7 @@ impl<P: CodeParser> ParseServer for CodeServer<P> {
 
     fn serve(&mut self, request: &[u8]) -> Served {
         let (reply, work) = match serde_json::from_slice::<Request>(request) {
-            Ok(request) => self.files(&request.files, request.scripts),
+            Ok(request) => self.file(&request.path, request.scripts),
             Err(error) => {
                 let message = format!("a request that is not valid: {error}");
                 (Err(Failure::Internal { message }), 0)

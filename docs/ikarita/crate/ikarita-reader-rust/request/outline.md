@@ -34,7 +34,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-rust::child`](../child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:15`](../../../../../crates/reader-rust/src/child.rs#L15)
+- [module `ikarita-reader-rust::child`](../child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:16`](../../../../../crates/reader-rust/src/child.rs#L16)
 - [module `ikarita-reader-rust::request::follow`](follow.md) · approximate · 10 relations of parts inside · [`crates/reader-rust/src/request/follow/index.rs:13`](../../../../../crates/reader-rust/src/request/follow/index.rs#L13)
 - [module `ikarita-reader-rust::request::schema`](schema.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/request/schema.rs:9`](../../../../../crates/reader-rust/src/request/schema.rs#L9)
 

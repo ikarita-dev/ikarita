@@ -33,7 +33,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-rust::child`](child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:17`](../../../../crates/reader-rust/src/child.rs#L17)
+- [module `ikarita-reader-rust::child`](child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:18`](../../../../crates/reader-rust/src/child.rs#L18)
 
 Indirect: 15 more parts, through the parts above.
 

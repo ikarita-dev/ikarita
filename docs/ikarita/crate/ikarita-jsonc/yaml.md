@@ -36,7 +36,7 @@ None.
 ## Used by
 
 - [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 3 relations of parts inside · [`crates/reader-php/src/routes/symfony.rs:3`](../../../../crates/reader-php/src/routes/symfony.rs#L3)
-- [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/child.rs:76`](../../../../crates/reader-ruby/src/child.rs#L76)
+- [crate `ikarita-reader-ruby`](../ikarita-reader-ruby.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/child.rs:75`](../../../../crates/reader-ruby/src/child.rs#L75)
 
 ## Neighbours
 

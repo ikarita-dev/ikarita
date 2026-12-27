@@ -5,12 +5,9 @@ use std::path::{Path, PathBuf};
 use ikarita_core::CommentReader;
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{
-    COMMENTS_LIMIT, CommandRunner as _, Comments, CommentsRequest, ParseServer, Reader, Served,
-    on_large_stack, read_start, time_limit, unix_text,
+    COMMENTS_LIMIT, CommandRunner as _, Comments, CommentsRequest, ParseServer, ParseUnit, Reader,
+    Served, on_large_stack, read_start, unix_text,
 };
-
-/// The most files of one request.
-const FILES: usize = 64;
 
 /// The stack for a parse in this process: the stack of a parse child of
 /// tree-sitter.
@@ -70,28 +67,27 @@ fn ask(root: &Path, reader: &dyn Reader, paths: &[String]) -> Vec<Option<Comment
         })
         .unwrap_or_else(|_| paths.iter().map(|_| None).collect());
     };
-    let mut send = |files: &[String]| -> Option<Vec<Option<Comments>>> {
-        let request = serde_json::to_vec(&CommentsRequest {
-            comments_of: files.to_vec(),
+    let units: Vec<ParseUnit> = paths
+        .iter()
+        .map(|path| ParseUnit {
+            request: serde_json::to_vec(&CommentsRequest {
+                comments_of: path.clone(),
+            })
+            .unwrap_or_default(),
+            files: 1,
+            bytes: std::fs::metadata(root.join(path)).map_or(0, |meta| meta.len()),
         })
-        .ok()?;
-        let reply = channel.ask(&request, time_limit(files.len())).ok()?;
-        let answers: Vec<Option<Comments>> = serde_json::from_slice(&reply).ok()?;
-        (answers.len() == files.len()).then_some(answers)
-    };
-    let mut all = Vec::with_capacity(paths.len());
-    for files in paths.chunks(FILES) {
-        match send(files) {
-            Some(answers) => all.extend(answers),
-            // A child that stops loses only the file that stops it.
-            None => {
-                for file in files {
-                    let one = send(std::slice::from_ref(file));
-                    all.push(one.and_then(|mut answers| answers.pop()).flatten());
-                }
-            }
+        .collect();
+    let mut all: Vec<Option<Comments>> = paths.iter().map(|_| None).collect();
+    // A child that stops loses only the file that stops it.
+    channel.ask_all(&units, &mut |at, reply| {
+        let comments = reply
+            .ok()
+            .and_then(|reply| serde_json::from_slice(&reply).ok());
+        if let Some(place) = all.get_mut(at) {
+            *place = comments.flatten();
         }
-    }
+    });
     all
 }
 
@@ -118,20 +114,13 @@ impl ParseServer for WithComments {
         let Ok(asked) = serde_json::from_slice::<CommentsRequest>(request) else {
             return self.inner.serve(request);
         };
-        let mut work = 0_usize;
-        let answers: Vec<Option<Comments>> = asked
-            .comments_of
-            .iter()
-            .map(|path| {
-                let size = std::fs::metadata(path).map_or(0, |meta| meta.len());
-                // About one token for each 4 bytes (03e).
-                work = work.saturating_add(usize::try_from(size / 4).unwrap_or(usize::MAX));
-                comments_of(Path::new("."), self.reader.as_ref(), path)
-            })
-            .collect();
+        let path = &asked.comments_of;
+        let size = std::fs::metadata(path).map_or(0, |meta| meta.len());
+        let found = comments_of(Path::new("."), self.reader.as_ref(), path);
         Served {
-            reply: serde_json::to_vec(&answers).unwrap_or_default(),
-            work,
+            reply: serde_json::to_vec(&found).unwrap_or_default(),
+            // About one token for each 4 bytes (03e).
+            work: usize::try_from(size / 4).unwrap_or(usize::MAX),
         }
     }
 }

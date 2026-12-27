@@ -82,7 +82,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita-reader-ruby::apps`](ikarita-reader-ruby/apps.md) · The Apps of a repository (27a, "The Apps"; D402): a gem, a Rails app, a Rack app and a Ruby program, found in this order; each step sees only the folders that the steps before did not take. · uses 4, used by 8
-- [module `ikarita-reader-ruby::child`](ikarita-reader-ruby/child.md) · The parse of the reader in its parse child (27a, "The limits"; 03e; D163, D490). · uses 5, used by 15
+- [module `ikarita-reader-ruby::child`](ikarita-reader-ruby/child.md) · The parse of the reader in its parse child (27a, "The limits"; 03e; D163). · uses 5, used by 15
 - [module `ikarita-reader-ruby::inflections`](ikarita-reader-ruby/inflections.md) · The calls of `config/initializers/inflections.rb` as data (27e, "The inflection rules"): `inflect.irregular "a", "b"`, `inflect.uncountable "a"` and `inflect.acronym "A"` with literal words. · uses 9, used by 1
 - [module `ikarita-reader-ruby::jobs`](ikarita-reader-ruby/jobs.md) · The jobs of the declared schedules (27e, "Jobs from declared schedules"; D206, D418): the tasks of `config/recurring.yml` of Solid Queue, the keys of the schedule of sidekiq-cron and sidekiq-scheduler, and the `every` blocks of `config/schedule.rb` of whenever. · uses 11, used by 1
 - [module `ikarita-reader-ruby::tables`](ikarita-reader-ruby/tables.md) · The table of each model of a Rails app (33f). · uses 9, used by 1

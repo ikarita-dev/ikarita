@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments; and the parse child, in which the Rust and Go readers parse their files."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:58:41+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -175,9 +175,9 @@ it is the runner of this file (crate `ikarita-exec`).
   a line feed at its end. Each reader defines its requests: one Rust file
   ([The Rust reader: modules](/spec/04b-rust-modules.md), "The parse
   child"), one Go package ([The Go reader](/spec/05a-go-reader.md),
-  "The parse child"), or up to 64 Ruby files of at most 250 000 bytes
-  together ([The Ruby reader](/spec/27a-ruby-reader.md), "The limits";
-  D490).
+  "The parse child"), or one file of each other language (D1100). The
+  reply to a request depends only on the request and on the files that it
+  names, never on another request.
 - A **reply** is one line: one first byte, then JSON, then a line feed.
   The first byte is `+` when the child waits for the next request, and
   `.` when the child ends after this reply (its work is done, below). The
@@ -193,6 +193,15 @@ it is the runner of this file (crate `ikarita-exec`).
   modules of a file: the reader reads it with no limit of depth of the
   library, on its large stack; the guard of the file bounds the depth.
 - The child serves one request at a time, in the order of the requests.
+- **The requests go ahead of the replies** (D1100). A reader that knows
+  its files gives all its requests together, and takes each reply at its
+  place in the list, in any order. The runner writes the next requests
+  while the child works: at most 64 of them wait at a child, and at most
+  250 000 bytes of their files (a larger file is alone). So the child never
+  waits for the tool, also with many small files on a busy computer. The
+  first request with no reply is the one that the child serves: when the
+  child stops, only this request stops, and the ones after it go to the
+  next child.
 
 ## The work of a child
 
@@ -209,9 +218,10 @@ itself.
 ## The limits of a child
 
 - **Time.** A request has **60 seconds for each file in it**, at least 60
-  seconds (one Rust file; a Go package or a request of Ruby files with
-  `n` files has `n` times 60 seconds). The time counts from the write of the request to the end of
-  the reply. At the limit the runner kills the group of the child.
+  seconds (a Go package with `n` files has `n` times 60 seconds). The time
+  counts from the reply before it, or from the first write to the child, to
+  the end of the reply. At the limit the runner kills the group of the
+  child.
 - **Memory on Linux.** At its start the child limits its own address
   space (`setrlimit` with `RLIMIT_AS`) to **4 GiB**, or to the hard limit
   of the system when that is lower. Over it, an allocation fails and the
@@ -244,10 +254,9 @@ pipe. A line of another form than a reply is a stop too.
 - The reader then counts each file of the request as a **file that a
   limit refuses**, with the entry `files too large or too deeply nested
   to read` (03a), and the map goes on (D163): one hostile file never
-  stops the run. The Go and Ruby readers first find the files that stop
-  a child (05a, "The parse child"; 27a, "The limits"): a request of
-  many files that stops is sent again one file at a time, so that a
-  hostile file costs only itself (D490).
+  stops the run. The Go reader first finds the files of the package that
+  stop a child (05a, "The parse child"), so that a hostile file costs only
+  itself.
 - When the system cannot start a child, write to it or read from it (an
   error of a pipe other than its end), the reader stops with `Internal`:
   `the parse child did not start: <the error>` or `the parse child could
