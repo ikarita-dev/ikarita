@@ -20,7 +20,7 @@ const EVENTS: [&str; 4] = [
 ];
 
 /// The line of a missing tool (10d, `hook-no-tool`).
-const NO_TOOL: &str = "ikarita: the map was not updated: the command \"ikarita\" was not found.";
+const NO_TOOL: &str = "ikarita: the map was not updated: the command \"ikarita\" was not found in your PATH (a folder of this repository does not count). Install it, then run \"ikarita map\" and commit.";
 
 /// True when the program is on the `PATH` of the tests.
 fn on_path(program: &str) -> bool {
