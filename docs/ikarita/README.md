@@ -21,7 +21,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
-  - [`src/commands/open/served.rs:69`](../../src/commands/open/served.rs#L69)
+  - [`src/commands/open/served.rs:73`](../../src/commands/open/served.rs#L73)
   - [`src/serve/routes.rs:166`](../../src/serve/routes.rs#L166)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
@@ -29,7 +29,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - content folders that the code names by a path that is not a fixed text
   - [`crates/core/src/source.rs:83`](../../crates/core/src/source.rs#L83)
   - [`crates/core/src/unread.rs:48`](../../crates/core/src/unread.rs#L48)
-  - [`crates/exec/src/call.rs:165`](../../crates/exec/src/call.rs#L165)
+  - [`crates/exec/src/call.rs:167`](../../crates/exec/src/call.rs#L167)
   - [`crates/git/src/reading.rs:26`](../../crates/git/src/reading.rs#L26)
   - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
   - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
@@ -45,7 +45,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/reader-rust/src/workspaces/paths.rs:94`](../../crates/reader-rust/src/workspaces/paths.rs#L94)
   - [`crates/reader-wrangler/src/lib.rs:196`](../../crates/reader-wrangler/src/lib.rs#L196)
   - [`src/code_tree.rs:123`](../../src/code_tree.rs#L123)
-  - [`src/commands/open/browser.rs:76`](../../src/commands/open/browser.rs#L76)
+  - [`src/commands/open/browser.rs:82`](../../src/commands/open/browser.rs#L82)
   - [`src/commands/open/page_file.rs:107`](../../src/commands/open/page_file.rs#L107)
   - [`src/commands/open/running.rs:45`](../../src/commands/open/running.rs#L45)
   - [`src/compare.rs:84`](../../src/compare.rs#L84)
@@ -89,7 +89,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 938 parts have no description.
+0 of 940 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

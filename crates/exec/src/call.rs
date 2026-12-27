@@ -18,6 +18,8 @@ use std::time::{Duration, Instant};
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
 use rustix::process::{Pid, Signal, kill_process_group};
 
+use crate::search::absolute_folders;
+
 mod pipe;
 mod running;
 
@@ -299,7 +301,8 @@ fn kill_group(child: &Child) {
 /// The first executable file with the name in the folders of the PATH.
 /// A folder of the PATH that is empty or relative names the current
 /// folder, which can be a folder of the repository; it is never searched.
-/// A name with a `/` is never searched.
+/// `search_path` also takes the folders of the repository out. A name with
+/// a `/` is never searched.
 #[must_use]
 pub fn find_program(name: &str, path: Option<&OsStr>) -> Option<PathBuf> {
     if name.is_empty() || name.contains('/') {
@@ -309,14 +312,6 @@ pub fn find_program(name: &str, path: Option<&OsStr>) -> Option<PathBuf> {
         .into_iter()
         .map(|folder| folder.join(name))
         .find(|candidate| is_executable(candidate))
-}
-
-/// The absolute folders of a PATH, in their order.
-#[must_use]
-pub fn absolute_folders(path: &OsStr) -> Vec<PathBuf> {
-    std::env::split_paths(path)
-        .filter(|folder| folder.is_absolute())
-        .collect()
 }
 
 fn is_executable(path: &Path) -> bool {

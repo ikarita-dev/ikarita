@@ -22,7 +22,7 @@ use std::path::Path;
 
 use ikarita_core::{CoreMap, FileBytes, MapFile, map_files, map_folder, map_tree};
 use ikarita_exec::LanguageRunner;
-use ikarita_model::{Map, Reader, RunError, Tree};
+use ikarita_model::{FromFiles, Map, Reader, RunError, Tree};
 use serde::Serialize;
 
 use crate::code_tree::CodeTree;
@@ -30,7 +30,9 @@ use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::folder::{FolderFile, Kind, answerable_by_git, listed, prefix};
 use crate::guarded::start_inside;
-use crate::messages::{internal, map_folder_ignored, of_git, tool_older, version_unreadable};
+use crate::messages::{
+    internal, map_folder_ignored, of_git, read_from_files, tool_older, version_unreadable,
+};
 use crate::output::Output;
 use crate::repository::Repository;
 use crate::version::stamp::{Stop, stamp};
@@ -58,6 +60,28 @@ impl Run<'_, '_> {
             .find(|(key, _)| key == name)
             .map(|(_, value)| value)
     }
+
+    /// The `PATH` for the search of a program, with no folder of the
+    /// repository (11b, D1082).
+    #[must_use]
+    pub fn search_path(&self) -> Option<OsString> {
+        self.var("PATH")
+            .map(|path| ikarita_exec::search_path(path, self.folder))
+    }
+
+    /// The warning `read-from-files`, when a reader read the files alone.
+    pub fn warn_from_files(&mut self, all: &[FromFiles]) {
+        let is_left_out = |command: &str| {
+            let path = self.var("PATH");
+            path.is_some_and(|path| ikarita_exec::is_left_out(command, path, self.folder))
+        };
+        let left_out = all
+            .first()
+            .is_some_and(|first| is_left_out(first.command.as_str()));
+        if let Some(warning) = read_from_files(all, left_out) {
+            self.output.warning(warning);
+        }
+    }
 }
 
 /// The map of a tree (the working folder, or a tree that the export of
@@ -72,7 +96,7 @@ pub fn map_of_tree(
     run: &Run,
     stamp: &str,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    let made = code_map_of_tree(code, run.var("PATH").cloned())?;
+    let made = code_map_of_tree(code, run.search_path())?;
     with_texts(code, made, stamp)
 }
 

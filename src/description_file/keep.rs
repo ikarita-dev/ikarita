@@ -56,7 +56,7 @@ pub fn keep(
     for note in notes {
         run.output.note(note);
     }
-    let mut made = code_map_of_tree(code, run.var("PATH").cloned())?;
+    let mut made = code_map_of_tree(code, run.search_path())?;
     let mut all = old.clone();
     let before = OnceCell::new();
     let head = || {
@@ -117,7 +117,7 @@ pub fn keep_commit(
     base: &str,
 ) -> Result<Kept, ErrorMessage> {
     let (old, _) = EntryFiles::load(&code.tree.root, &code.tree.files)?;
-    let mut made = code_map_of_tree(code, run.var("PATH").cloned())?;
+    let mut made = code_map_of_tree(code, run.search_path())?;
     let mut all = old.clone();
     let renewed = renew(run, repository, (&mut all, &made, code), &[], stamp, base);
     all.put_into(&mut made, code)?;

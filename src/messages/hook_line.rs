@@ -7,7 +7,7 @@
 use ikarita_model::NAME;
 
 use super::{Notice, hook_no_tool};
-use crate::setup::search_path::ONLY_ABSOLUTE;
+use crate::setup::search_path::ONLY_OUTSIDE;
 
 /// True for an event after the commit: its line prints no line of a
 /// missing tool, so a commit or a merge prints it one time (hook script
@@ -17,17 +17,18 @@ fn after_commit(event: &str) -> bool {
 }
 
 /// The line that a hook of the repository needs for the event (11b): it
-/// runs the tool of an absolute folder of the `PATH`, else, before a commit,
+/// runs the tool of a folder of the `PATH` that is outside of the repository,
+/// else, before a commit,
 /// prints the line `hook-no-tool`; it never fails (D73). It is a subshell, so
 /// the rest of the hook keeps its `PATH`. It holds no `'`, so it fits in a
 /// single-quoted YAML scalar unchanged.
 #[must_use]
 pub fn hook_line(event: &str) -> String {
-    format!("({ONLY_ABSOLUTE}; {})", earlier_hook_line(event))
+    format!("({ONLY_OUTSIDE}; {})", earlier_hook_line(event))
 }
 
 /// The line of 0.1.0-alpha.45 and earlier versions: it runs the tool of a
-/// relative folder of the `PATH` too (D1082).
+/// folder of the repository too (D1082).
 fn earlier_hook_line(event: &str) -> String {
     let run = format!(
         "if command -v {NAME} >/dev/null 2>&1; then {NAME} hook {event} \"$@\" </dev/null || true;"
@@ -92,7 +93,7 @@ pub fn hook_line_old(event: &str, file: &str, pre_commit: bool) -> Notice {
     Notice {
         code: "hook-line-old",
         message: format!(
-            "the git hook {event} has the {what} of an earlier version in {file}. When your PATH has a relative folder, it can run a file of the repository as {NAME}. Put this {what} in its place: {new}"
+            "the git hook {event} has the {what} of an earlier version in {file}. When your PATH has a relative folder or a folder of this repository (npm run adds one), it can run a file of the repository as {NAME}. Put this {what} in its place: {new}"
         ),
     }
 }

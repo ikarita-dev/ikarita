@@ -145,7 +145,7 @@ impl Before {
             return None;
         }
         let (entries, _) = EntryFiles::load(&tree.root, &tree.files).ok()?;
-        let made = code_map_of_tree(&code, run.var("PATH").cloned()).ok()?;
+        let made = code_map_of_tree(&code, run.search_path()).ok()?;
         let named = entries.names();
         let pages = page_paths(&made.map)
             .into_iter()

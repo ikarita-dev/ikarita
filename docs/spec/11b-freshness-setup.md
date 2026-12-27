@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its short line, the command ikarita hooks and the shared hook script (D188 to D190), the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:26:22+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -58,7 +58,7 @@ if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
 (
-folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -66,7 +66,7 @@ elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
 elif command -v ikarita >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 else
-  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found in your PATH (a folder of this repository does not count). Install it, then run "ikarita map" and commit.' >&2
 fi
 )
 exit 0
@@ -87,7 +87,7 @@ here="${0%/*}"
 [ "$here" = "$0" ] && here=.
 kept="$here/before-ikarita/post-commit"
 (
-folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -119,15 +119,36 @@ exit 0
   that commit (tested). Git ignores the exit code of these two hooks, so
   the order does not change what git does.
 - The ikarita part never fails (D73).
-- **Only the absolute folders of the `PATH` (D1082).** Git runs a hook at the top of
-  the worktree, so a folder of the `PATH` that is empty or relative (for example
-  `node_modules/.bin`) is a folder of the repository, and a file `ikarita` there would
-  run at each commit. The first line of the ikarita part takes these folders out. With
-  no absolute folder the `PATH` is `/`, because an empty one is the current folder. The
-  line starts no program. The result of `command -v` is not enough: some shells make the
-  path absolute, others do not. The part is in `( … )`, so the kept hook has the `PATH`
-  of the person (tested). `<hooks>` comes from `$0` with no `dirname`, which is a program
-  of the `PATH` too.
+- **Only the folders of the `PATH` outside of the repository (D1082).** Git runs a
+  hook at the top of the worktree, so a folder of the `PATH` that is empty or relative
+  (for example `node_modules/.bin`) is a folder of the repository, and a file `ikarita`
+  there would run at each commit. `npm run`, `npx`, `yarn run` and `pnpm exec` add the
+  same folder with its absolute path. The first line of the ikarita part takes these
+  folders out: each folder that is empty, relative or not there, the top of the
+  worktree, and each folder below it. In a linked worktree, the main working folder and
+  each folder below it go too: `npm run` adds the `node_modules/.bin` of each folder
+  above, and a worktree can be in the main folder. `GIT_DIR` gives the main folder.
+  - The line goes from each folder of the `PATH` up to `/`, and compares the folders
+    and not their names (`-ef`). So a link on the way, `/tmp` for `/private/tmp`, or
+    another case of the letters on macOS hides nothing (tested). When a step up fails (a
+    folder with no permission), the folder is left out: nobody knows where it is (tested).
+  - `set -f` keeps a name with `*`, `?` or `[` as it is (tested).
+  - With no such folder the `PATH` is `/`, because an empty one is the current folder.
+  - The line starts no program. With 40 folders it takes 2 to 6 ms (dash, bash and ksh
+    on macOS). It is tested in dash, bash, ksh and zsh as `sh`.
+  - The result of `command -v` is not enough: some shells make the path absolute, others
+    do not.
+  - The part is in `( … )`, so the kept hook has the `PATH`, the options and the folder
+    of the person (tested). `<hooks>` comes from `$0` with no `dirname`, which is a
+    program of the `PATH` too.
+  - **A person whose `ikarita` is in the repository on purpose**, for example in
+    `node_modules` or in `target/`: the hook scripts and the driver run it with
+    `<path>`, the binary that wrote them, as each other binary that is not in the
+    `PATH`. The line of a hook manager has no `<path>`: there `ikarita` must be in a
+    folder outside of the repository, and the line `hook-no-tool` says it.
+  - **The other programs.** `ikarita` itself also looks for `git`, `go` and the program
+    of the browser only in these folders (`10a`): with `npm run map`, a file
+    `node_modules/.bin/git` ran before (tested with npm).
 - **An older tool on the `PATH`.** The script runs `ikarita hook` from
   the `PATH` only when the probe `ikarita help hook` exits 0. A tool
   with `hook` gives its help there (exit 0). An older tool with no
@@ -173,11 +194,12 @@ The value of `merge.ikarita.driver` is one line for `sh`, which git runs
 for a file of `docs/ikarita/` that both branches changed (11d):
 
 ```sh
-folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B
 ```
 
-Its first commands leave only the absolute folders of the `PATH`, as in the
-hook scripts (D1082). The next `map`, `check`, `open` or `share` writes a value of
+Its first commands leave only the folders of the `PATH` outside of the repository,
+as in the hook scripts (D1082). Git writes `%%` of a driver as `%`, which is the same
+for `sh` here. The next `map`, `check`, `open` or `share` writes a value of
 an earlier version again, and also an earlier hook script.
 
 `<path>` is the path of the binary, as in the hook scripts. A path that
@@ -383,7 +405,7 @@ checks, after the installation, that the hooks of the repository call
    which an earlier version asked for) does not count: with a `PATH`
    that has no `ikarita` it fails with no line of ikarita, and the check
    agrees with the text of the warning (audit of M2, finding 16).
-   A line of an earlier version, with no search of only the absolute folders,
+   A line of an earlier version, which also searches the folders of the repository,
    still counts, so the map stays current: `map` and `check` print nothing.
    `ikarita hooks` prints the warning `hook-line-old` for it, with the new line,
    and still exits 0 (D1082). The tool never changes a file of the person here.
@@ -428,17 +450,17 @@ checks, after the installation, that the hooks of the repository call
 `<line>` for `pre-commit` and `pre-merge-commit`:
 
 ```text
-(folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit." >&2; fi)
+(set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo "ikarita: the map was not updated: the command \"ikarita\" was not found in your PATH (a folder of this repository does not count). Install it, then run \"ikarita map\" and commit." >&2; fi)
 ```
 
 `<line>` for `post-commit` and `post-merge`:
 
 ```text
-(folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; fi)
+(set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; fi)
 ```
 
-The line runs the tool as the ikarita script does: when it is in an absolute
-folder of the `PATH` (D1082), with the arguments of git and no standard input
+The line runs the tool as the ikarita script does: when it is in a folder of the
+`PATH` outside of the repository (D1082), with the arguments of git and no standard input
 (`</dev/null`), and else, only before a commit or a merge, it prints the
 line `hook-no-tool` of `10d`, so a commit or a merge prints it one time
 (hook script 4, audit of M2, finding 19); it never fails (D73). It holds
@@ -597,7 +619,7 @@ if [ -f "$kept" ] && [ -x "$kept" ]; then
 fi
 if [ -f docs/ikarita/README.md ]; then
 (
-folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -605,7 +627,7 @@ elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
 elif command -v ikarita >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 else
-  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found in your PATH (a folder of this repository does not count). Install it, then run "ikarita map" and commit.' >&2
 fi
 )
 fi

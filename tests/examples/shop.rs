@@ -153,7 +153,7 @@ fn a_path_with_no_cargo_and_no_go_gives_the_same_map_and_says_it() {
     let expected = map_tree(&tree, &readers, &with_go, None).expect("a map with go");
     assert_eq!(made.map, expected.map);
     assert_eq!(expected.from_files, []);
-    let warning = read_from_files(&made.from_files).expect("a warning");
+    let warning = read_from_files(&made.from_files, false).expect("a warning");
     assert_eq!(warning.code, "read-from-files");
     assert_eq!(
         warning.message,

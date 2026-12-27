@@ -14,7 +14,7 @@ use crate::errors::ErrorMessage;
 use crate::history::{History, addresses_of_map};
 use crate::messages::{
     comment_job_exists, comment_job_not_release, manifests_unread, no_comment, nothing_to_compare,
-    of_git, read_from_files, write_failed,
+    of_git, write_failed,
 };
 use crate::output::json_document;
 use crate::repository::Repository;
@@ -56,7 +56,7 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     let paths: BTreeSet<String> = files.iter().map(|(_, path)| path.clone()).collect();
 
     let code = CodeTree::working(&repository);
-    let path = run.var("PATH").cloned();
+    let path = run.search_path();
     let (before, now) = std::thread::scope(|scope| {
         let before = scope.spawn(|| history.map_and_addresses(&base, &paths));
         let now = code_map_of_tree(&code, path);
@@ -68,9 +68,7 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     for warning in manifests_unread(&now.unread) {
         run.output.warning(warning);
     }
-    if let Some(warning) = read_from_files(&now.from_files) {
-        run.output.warning(warning);
-    }
+    run.warn_from_files(&now.from_files);
     let (texts, _) = EntryFiles::load(root, &repository.paths)?;
     texts.put_into(&mut now, &code)?;
     let ways_now = addresses_of_map(&now, root, &paths)?;
@@ -123,7 +121,7 @@ pub fn turn_on(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
     }
     let repository = Repository::open(run.folder, run.env)?;
     let code = CodeTree::working(&repository);
-    let map = code_map_of_tree(&code, run.var("PATH").cloned())?.map;
+    let map = code_map_of_tree(&code, run.search_path())?.map;
     let root = &repository.root;
     let text = comment_job_of(root, run.version, &map);
     let done = write_job(root, &path, &text, false);

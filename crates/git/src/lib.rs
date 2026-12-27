@@ -40,7 +40,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
-use ikarita_exec::{Call, CallError, Finished, find_program};
+use ikarita_exec::{Call, CallError, Finished, find_program, is_left_out, search_path};
 
 pub use blob::IndexBlob;
 pub use changes::Side;
@@ -83,7 +83,8 @@ pub struct Git {
 }
 
 impl Git {
-    /// Finds `git` on the `PATH` of the environment. The environment is the
+    /// Finds `git` on the `PATH` of the environment, but in no folder of the
+    /// repository of `current` (D1082). The environment is the
     /// one of the process (or of a test), and `current` its current folder;
     /// the calls get the environment as it is, with `LC_ALL=C`, and with
     /// each relative path of a variable of git made absolute from
@@ -91,14 +92,21 @@ impl Git {
     ///
     /// # Errors
     ///
-    /// `Missing` when the `PATH` has no `git`.
+    /// `Missing` when the `PATH` has no `git`; `LeftOut` when it is only in the
+    /// repository.
     pub fn find(env: &[(OsString, OsString)], current: &Path) -> Result<Git, GitError> {
         let path = env
             .iter()
             .rev()
             .find(|(key, _)| key == "PATH")
-            .map(|(_, value)| value.as_os_str());
-        let program = find_program("git", path).ok_or(GitError::Missing)?;
+            .map(|(_, value)| value);
+        let search = path.map(|path| search_path(path, current));
+        let program = find_program("git", search.as_deref()).ok_or_else(|| {
+            match path.is_some_and(|path| is_left_out("git", path, current)) {
+                true => GitError::LeftOut,
+                false => GitError::Missing,
+            }
+        })?;
         let mut clean: Vec<(OsString, OsString)> = env
             .iter()
             .filter(|(key, _)| key != "LC_ALL")

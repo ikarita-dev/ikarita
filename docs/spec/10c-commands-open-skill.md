@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -110,7 +110,8 @@ repository:
   `xdg-open <absolute path of the page>`. The address has no `#`: the
   start position is inside the page, because `open` of macOS drops the
   part after `#` of a file address
-  ([The position](/spec/12f-page-position-keys.md)).
+  ([The position](/spec/12f-page-position-keys.md)). The program is never a file of
+  the repository (`10a`, D1082).
 - The program gets an empty standard input, and its standard output and
   standard error go nowhere, so that its messages never mix with the
   output of ikarita.

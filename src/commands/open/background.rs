@@ -90,6 +90,7 @@ pub fn serve_and_leave(
         return;
     };
     let time = |name: &str, usual: Duration| test_time(env, name).unwrap_or(usual);
+    let root = &page.repository.root;
     let closed = AtomicBool::new(false);
     let ticket = address(port, &door.ticket_path());
     let own = (port, key.clone(), door);
@@ -101,7 +102,7 @@ pub fn serve_and_leave(
                 pid: std::process::id(),
             };
             let is_open = waiting.is_there()
-                && open_address(&ticket, env)
+                && open_address(&ticket, root, env)
                 && site
                     .signs
                     .wait_for_page(time("TEST_BROWSER_MS", FIRST_PAGE));

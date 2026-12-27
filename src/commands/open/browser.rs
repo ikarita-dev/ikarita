@@ -9,7 +9,7 @@ use std::ffi::{OsStr, OsString};
 use std::path::Path;
 use std::time::Duration;
 
-use ikarita_exec::{Launched, find_program, launch};
+use ikarita_exec::{Launched, find_program, launch, search_path};
 
 use crate::setup::in_ci;
 
@@ -29,20 +29,26 @@ const fn program() -> &'static str {
 /// program exits 0, or still runs after 5 seconds. False when the program
 /// is not found, does not start or exits with another code, and in CI.
 #[must_use]
-pub fn open_browser(page: &Path, env: &[(OsString, OsString)]) -> bool {
+pub fn open_browser(page: &Path, repository: &Path, env: &[(OsString, OsString)]) -> bool {
     let folder = page.parent().unwrap_or(Path::new("/"));
-    launch_browser(page.as_os_str(), folder, env)
+    launch_browser(page.as_os_str(), folder, repository, env)
 }
 
 /// Opens the address of the local server in the browser (23b), with the
 /// same rules as a page file.
 #[must_use]
-pub fn open_address(address: &str, env: &[(OsString, OsString)]) -> bool {
-    launch_browser(OsStr::new(address), Path::new("/"), env)
+pub fn open_address(address: &str, repository: &Path, env: &[(OsString, OsString)]) -> bool {
+    launch_browser(OsStr::new(address), Path::new("/"), repository, env)
 }
 
-/// Starts the program of the system on the target.
-fn launch_browser(target: &OsStr, folder: &Path, env: &[(OsString, OsString)]) -> bool {
+/// Starts the program of the system on the target; it is never a file of the
+/// repository (D1082).
+fn launch_browser(
+    target: &OsStr,
+    folder: &Path,
+    repository: &Path,
+    env: &[(OsString, OsString)],
+) -> bool {
     if in_ci(env) {
         return false;
     }
@@ -50,8 +56,8 @@ fn launch_browser(target: &OsStr, folder: &Path, env: &[(OsString, OsString)]) -
         .iter()
         .rev()
         .find(|(key, _)| key == "PATH")
-        .map(|(_, value)| value.as_os_str());
-    let Some(found) = find_program(program(), path) else {
+        .map(|(_, value)| search_path(value, repository));
+    let Some(found) = find_program(program(), path.as_deref()) else {
         return false;
     };
     if is_real_in_a_test(&found, env) {

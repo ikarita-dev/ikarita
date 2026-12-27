@@ -10,6 +10,8 @@ use ikarita_exec::Finished;
 pub enum GitError {
     /// No `git` on the `PATH`.
     Missing,
+    /// The `git` of the `PATH` is only in a folder of the repository.
+    LeftOut,
     /// The call failed, or did not stop in its time limit. `command` is
     /// `git <sub-command>`; `message` is the first line of its standard
     /// error (or the reason), and `details` the other lines.
@@ -34,6 +36,9 @@ impl fmt::Display for GitError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             GitError::Missing => formatter.write_str("the command \"git\" was not found"),
+            GitError::LeftOut => {
+                formatter.write_str("the command \"git\" is only in a folder of the repository")
+            }
             GitError::Failed {
                 command, message, ..
             }

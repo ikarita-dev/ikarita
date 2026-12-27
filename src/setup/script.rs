@@ -6,7 +6,7 @@ use std::path::Path;
 
 use ikarita_model::NAME;
 
-use super::search_path::ONLY_ABSOLUTE;
+use super::search_path::ONLY_OUTSIDE;
 use crate::commands::readme_path;
 use crate::messages::hook_no_tool;
 
@@ -76,7 +76,7 @@ fn tool_part(event: &str, program: &Path) -> Vec<u8> {
     let run = format!(" hook {event} \"$@\" </dev/null || true\n");
     // In a subshell: the kept hook has the `PATH` of the person.
     let mut text = format!(
-        "(\n{ONLY_ABSOLUTE}\nif {}; then\n  {NAME}{run}elif [ -x ",
+        "(\n{ONLY_OUTSIDE}\nif {}; then\n  {NAME}{run}elif [ -x ",
         probe()
     )
     .into_bytes();

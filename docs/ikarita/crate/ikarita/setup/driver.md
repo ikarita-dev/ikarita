@@ -19,8 +19,8 @@ x-ikarita-format: "1"
 > `merge.<name>.driver`. They are set when the four hooks call the tool,
 > and the keys with a value of the tool are removed when they do not
 > (audit of M2, findings 4 and 20). The driver is a command for `sh`:
-> `<name> merge-driver` from the absolute folders of the `PATH`, else
-> from the path of the binary that set it, else the normal text merge of
+> `<name> merge-driver` from the folders of the `PATH` outside of the
+> repository, else from the path of the binary that set it, else the normal text merge of
 > git (`git merge-file`), so a merge with no tool never loses a change
 > (finding 5). `merge-driver`
 > exits 0 (merged) or 1 (a conflict); each other exit (an older tool

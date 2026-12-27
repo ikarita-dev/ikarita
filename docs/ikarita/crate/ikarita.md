@@ -32,9 +32,9 @@ None.
 
 - [content folder `skill`](../data-store/content-folder-skill.md) · approximate · reads `skill`, 1 relation of a part inside · [`src/skill.rs:19`](../../../src/skill.rs#L19)
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 55 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
-- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 13 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
+- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 15 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 32 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 109 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 110 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:83`](../../../Cargo.toml#L83)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency · [`Cargo.toml:85`](../../../Cargo.toml#L85)
@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 42 parts inside, 9 related parts outside and 253 relations.
+This part has 42 parts inside, 9 related parts outside and 255 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -82,7 +82,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 4
 
 - [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 9, used by 18
-- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` (23b, 23c; D347 to D350, D1021): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file. · uses 15, used by 2
+- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` (23b, 23c; D347 to D350, D1021): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file. · uses 16, used by 2
 
 ### Row 5
 
@@ -93,7 +93,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 6
 
 - [module `ikarita::code_tree`](ikarita/code_tree.md) · Gives the files of the working folder or of a commit to the map, and the content of a picture only when something asks for it. · uses 6, used by 4
-- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 12, used by 6
+- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 13, used by 6
 - [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 7, used by 3
 - [module `ikarita::write`](ikarita/write.md) · The writing of the map folder (09a, the steps 3, 4 and 6 of the safety rule; 10a, "No partial map"): the new bytes of each map file go to a temporary file in the same folder first; when each of them is written, the tool renames them, deletes the old files, and removes the empty folders. · uses 7, used by 4
 

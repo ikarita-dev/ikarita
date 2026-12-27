@@ -16,7 +16,7 @@ use crate::errors::ErrorMessage;
 use crate::history::{Ages, Compared, ComparedPoint, DescriptionAge, History};
 use crate::json_edits::edits;
 use crate::leaving::is_in_no_commit;
-use crate::messages::{compared_map_failed, manifests_unread, read_from_files};
+use crate::messages::{compared_map_failed, manifests_unread};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, name_root_apps, snapshot_json};
@@ -77,13 +77,11 @@ impl<'a> Now<'a> {
         // The map of now (the page does not show the version of the map
         // files, so the version of the tool stands for it).
         let code = CodeTree::working(repository);
-        let (mut now, _) = map_of_tree_with(&code, run.var("PATH").cloned(), run.version)?;
+        let (mut now, _) = map_of_tree_with(&code, run.search_path(), run.version)?;
         for warning in manifests_unread(&now.unread) {
             run.output.warning(warning);
         }
-        if let Some(warning) = read_from_files(&now.from_files) {
-            run.output.warning(warning);
-        }
+        run.warn_from_files(&now.from_files);
         // The page also shows the texts of a file that git ignores: they
         // are only on this computer (29a, D593).
         let (all, _) = EntryFiles::load_all(&repository.root, &repository.paths)?;

@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:46:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:39:00+09:00" }
 ---
 
 # Changelog
@@ -130,9 +130,11 @@ versions have this fault too. Now ikarita leaves the index as it is.
   could run its own programs when you used ikarita in it. A normal `git clone` does not copy these
   settings. Now a command that only reads starts no program of the repository and uses no network. A
   commit still runs your hooks and filters.
-- **When your `PATH` has a relative folder**, for example `node_modules/.bin`, a commit or a merge
-  could run a file of the repository with the name `ikarita`. The next `ikarita map` writes the hooks and
-  the merge driver again. If you put the line of ikarita in a file of husky, lefthook or pre-commit, run
+- **When your `PATH` has a folder of the repository**, a relative one or an absolute one, a commit or a
+  merge could run a file of the repository with the name `ikarita`. `npm run`, for example, adds
+  `node_modules/.bin`. `ikarita` itself could also run a file with the name `git`, `go` or `open` from an
+  absolute one. Now these folders do not count. The next `ikarita map` writes the hooks and the merge
+  driver again. If you put the line of ikarita in a file of husky, lefthook or pre-commit, run
   `ikarita hooks`: it gives you the new line.
 - **A repository from somebody else** could have a link in the place of `ikarita.toml` or of a
   description, and the map then used the text of a file outside of the repository. ikarita no longer
@@ -143,8 +145,9 @@ versions have this fault too. Now ikarita leaves the index as it is.
   a merge then lost the change of the other branch.
 
 Two things that you can see: in a clone with `--filter` (a partial clone), `ikarita open` and
-`ikarita comment` do not download old files any more, and say which command gets them. And with a git filter that is not Git LFS,
-a file that a program wrote again with no change can show as changed until your next `git status`.
+`ikarita comment` do not download old files any more, and say which command gets them. And with a git
+filter, for example Git LFS, a file that a program wrote again with no change can show as changed until
+your next `git status`.
 
 ### When you update from `0.1.0-alpha.45`
 

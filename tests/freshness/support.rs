@@ -234,22 +234,22 @@ pub fn line_with<'a>(text: &'a str, needle: &str) -> &'a str {
         .unwrap_or_else(|| panic!("no line with {needle:?} in {text:?}"))
 }
 
-/// The start of each text that git runs with `sh`: only the absolute folders
-/// of the `PATH` stay (11b, D1082).
-pub const ONLY_ABSOLUTE: &str = "folders=; IFS=:; for folder in $PATH; do case \"$folder\" in /*) folders=\"${folders:+$folders:}$folder\";; esac; done; unset IFS; PATH=\"${folders:-/}\"";
+/// The start of each text that git runs with `sh`: only the folders of the
+/// `PATH` outside of the repository stay (11b, D1082).
+pub const ONLY_OUTSIDE: &str = "set -f; cd -P .; top=$PWD; main=; case \"${GIT_DIR:-}\" in /*/.git/worktrees/*) main=\"${GIT_DIR%%/.git/worktrees/*}\";; esac; folders=; IFS=:; for folder in $PATH; do case \"$folder\" in /*) if cd -P \"$folder\" 2>/dev/null; then until [ . -ef \"$top\" ] || [ . -ef \"$main\" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef \"$top\" ] || [ . -ef \"$main\" ] || [ ! . -ef .. ]; then :; else folders=\"${folders:+$folders:}$folder\"; fi; fi;; esac; done; unset IFS; cd -P \"$top\"; PATH=\"${folders:-/}\"";
 
 /// The guarded line that `hooks-missing` asks for (11b): with the line of
 /// a missing tool only for `pre-commit` and `pre-merge-commit`, as hook
 /// script 4.
 pub fn hook_line(event: &str) -> String {
     let run = format!(
-        "({ONLY_ABSOLUTE}; if command -v ikarita >/dev/null 2>&1; then ikarita hook {event} \"$@\" </dev/null || true;"
+        "({ONLY_OUTSIDE}; if command -v ikarita >/dev/null 2>&1; then ikarita hook {event} \"$@\" </dev/null || true;"
     );
     if matches!(event, "post-commit" | "post-merge") {
         return format!("{run} fi)");
     }
     format!(
-        "{run} else echo \"ikarita: the map was not updated: the command \\\"ikarita\\\" was not found. Install it, then run \\\"ikarita map\\\" and commit.\" >&2; fi)"
+        "{run} else echo \"ikarita: the map was not updated: the command \\\"ikarita\\\" was not found in your PATH (a folder of this repository does not count). Install it, then run \\\"ikarita map\\\" and commit.\" >&2; fi)"
     )
 }
 

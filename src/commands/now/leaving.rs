@@ -48,7 +48,7 @@ pub(super) fn without_hidden(
     }
     let mut code = CodeTree::working(repository);
     code.tree.files.retain(|path| !hidden.contains(path));
-    let mut made = code_map_with_contents(&code, run.var("PATH").cloned())?;
+    let mut made = code_map_with_contents(&code, run.search_path())?;
     texts.put_into(&mut made, &code)?;
     Ok(Some(made))
 }
