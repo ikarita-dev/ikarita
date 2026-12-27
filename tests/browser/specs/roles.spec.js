@@ -5,7 +5,7 @@
 
 const { test, expect } = require('../support/test');
 const { inPage, afterFit } = require('../support/checks');
-const { pages, snapshot, canonical, shownLevels, watch, open, goTo, selectBox } = require('../support/page');
+const { pages, complete, canonical, shownLevels, watch, open, goTo, selectBox } = require('../support/page');
 
 const APP = 'ruby-app:shop';
 const SERVICE = 'gem-service:stripe';
@@ -58,14 +58,14 @@ test('the card of an outside service has its sign, and says that it has no fact'
 for (const ground of ['ink', 'paper']) {
   test(`the automatic check on the five roles on ${ground}`, async ({ page }) => {
     const file = pages().later;
-    const data = snapshot(file);
+    const data = complete(file);
     const watched = await watch(page, file);
     await open(page, file, '');
     if (ground === 'paper') await page.click('#ground [data-ground="paper"]');
     const problems = [];
-    for (const { open: level, places } of shownLevels(data)) {
+    for (const { open: level, boxes } of shownLevels(data)) {
       for (const view of ['structure', 'change', 'impact']) {
-        for (const sel of [null, ...places.boxes.map((place) => place.part)]) {
+        for (const sel of [null, ...boxes.map((place) => place.part)]) {
           const text = canonical({ view, open: level, sel }, data.homeOpen);
           await goTo(page, text);
           for (const problem of await page.evaluate(inPage)) problems.push(`[${text}] ${problem}`);

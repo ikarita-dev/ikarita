@@ -4,7 +4,9 @@ const { NAME } = require('./repo');
 
 // A snapshot of version 2 with map data of format 1, as a share of 0.1.0-alpha.2 to alpha.4 holds it
 // (02c, "The version field"; D84): each part has its kind, and no role, no
-// form and no word. The stable name starts with the kind (02d).
+// form and no word. The stable name starts with the kind (02d). It is made
+// from a snapshot 20, the last one with the places and the data of a level
+// that these views read (14a, "The levels").
 
 function formatOne(text) {
   const snapshot = JSON.parse(text);
@@ -207,8 +209,8 @@ function snapshotNineteen() {
 }
 
 // A snapshot of version 20, as a share of 0.1.0-alpha.39 holds it: a page of
-// `open --out` of example-shop that 0.1.0-alpha.39 made. 0.1.0-alpha.40 to 0.1.0-alpha.46
-// and this version add only the optional keys `unread` (D1013) and, from 0.1.0-alpha.45, `others` (D1074), so they keep the number.
+// `open --out` of example-shop that 0.1.0-alpha.39 made. 0.1.0-alpha.40 to 0.1.0-alpha.47
+// add only the optional keys `unread` (D1013) and, from 0.1.0-alpha.45, `others` (D1074), so they keep the number.
 function snapshotTwenty() {
   return keptSnapshot('snapshot-20.json');
 }

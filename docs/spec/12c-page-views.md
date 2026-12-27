@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:06:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:15:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -31,7 +31,7 @@ boxes and lines that only the change view shows are different.
 | View | Shows | Marks |
 | --- | --- | --- |
 | Structure | the boxes and the lines of now | none |
-| Change | the boxes and lines of now, plus each box with `changeOnly` true and each line with `removed` true; the frame with `frame.height` | new, changed, removed, may be affected, description not updated (D38, D44, D51, D53) |
+| Change | the boxes and lines of now, plus the removed ones: the picture `change` of the level when it has one (14a) | new, changed, removed, may be affected, description not updated (D38, D44, D51, D53) |
 | Impact | the boxes and the lines of now | used by and uses, direct and indirect, of the selected part (D47, D49) |
 
 What each part does is text on the box and on the card in each view

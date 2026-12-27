@@ -185,7 +185,7 @@ module.exports = async function setup() {
   const locks = {
     fleet: fleetLocked,
     hostile: lockPlain(hostileSnapshot(fleetPlain), scratch, 'hostile'),
-    older: lockPlain(formatOne(fleetPlain), scratch, 'older'),
+    older: lockPlain(formatOne(snapshotTwenty()), scratch, 'older'),
     'older-three': lockPlain(snapshotThree(), scratch, 'older-three'),
     'older-four': lockPlain(snapshotFour(), scratch, 'older-four'),
     'older-five': lockPlain(snapshotFive(), scratch, 'older-five'),

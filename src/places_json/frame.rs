@@ -30,7 +30,7 @@ impl FrameData {
 
 /// `head { x, y, width, height, text }` (20b).
 #[derive(Serialize)]
-pub(super) struct HeadData<'a> {
+pub(crate) struct HeadData<'a> {
     x: Number,
     y: Number,
     width: Number,
@@ -39,7 +39,7 @@ pub(super) struct HeadData<'a> {
 }
 
 impl<'a> HeadData<'a> {
-    pub(super) fn of(head: &'a HeadPlace) -> Self {
+    pub(crate) fn of(head: &'a HeadPlace) -> Self {
         HeadData {
             x: Number(head.x),
             y: Number(head.y),

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:06:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:15:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -101,6 +101,8 @@ snapshot; a new run makes a new one.
 
 **From the way of an address for Next.js** the snapshot is version 20: a use of `ways` can have the kinds `asks`, `gap`, `once`, `through` and `package` and a sixth item, and the keys `wayPieces` and `wayStarts` are new ([35c](/spec/35c-follow-one-address-nextjs.md), "The data"). They are not there when they are empty. The map data keeps format 10.
 
+**From the levels with each value one time** the snapshot is version 21 (D1096): a level is its picture, and each other picture of it has only what is different: see "The levels". The keys `places`, `data`, `changed` and `changeOnly` of the versions before are gone, and `full` has another form. The map data keeps format 10.
+
 **From the PHP reader** the snapshot is version 10: its `now` is map data of format 8 ([31d](/spec/31d-php-examples.md), D575).
 
 **A snapshot that leaves the computer has no name of a person** (D596). In the modes `shared` and `file`, `by` is `a person` for each text that a person wrote, also in the parts of the change; `<tool>/<model>` and `unknown` stay. The mode `local` has the name.
@@ -143,16 +145,13 @@ Commit        { id: string }
 Compared      { case: string, commit: string | null, time: string | null,
                 since: string | null, message: string | null }
 Unread        { structure: [string], change: [string], impact: [string] }
-SnapshotLevel { open: string | null, places: LevelPlaces, data: Level,
-                changed?: { places: LevelPlaces, data: Level } }
 ```
 
-In `data`, each line of the level is a `SnapshotLine`, with indexes in
-place of the relations: see "The lines of a level in the snapshot".
+`SnapshotLevel` is in "The levels".
 
 | Key | Content | Owner of the format |
 | --- | --- | --- |
-| `snapshot` | `6` (`1` before D162, `2` before D214, `3` before D251 and D263, `4` before D285, `5` before 0.1.0-alpha.8) | this file |
+| `snapshot` | `21` (`1` before D162, `2` before D214, `3` before D251 and D263, `4` before D285, `5` before 0.1.0-alpha.8) | this file |
 | `made` | RFC 3339 in UTC with seconds and `Z`: `2026-12-13T08:15:42Z` | this file |
 | `mode` | `local` for `open`, `file` for `open --out`, `shared` for `share`; what it changes | [The interactive page](/spec/12a-interactive-page.md) |
 | `repository` | the name of the repository: the name of the folder of the main worktree, for example `example-shop` | [The core: the map data](/spec/07a-core-map.md) |
@@ -166,7 +165,7 @@ place of the relations: see "The lines of a level in the snapshot".
 | `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
 | `unread` | what the note says in each view about the files that a map could not read, with their path and line (D1013). The tool makes the words, because the script of the page has a limit. Not there when each file was read. The reason of the fault stays in the terminal, because it can have words of the file. The version of the snapshot stays: a view that does not know the key shows a correct picture with one sentence less | [The page](/spec/12a-interactive-page.md), "The note" |
 | `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part (in the form of a part of `now`), and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
-| `levels` | one item for level 1, for each part that has parts inside and for each folder, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces` without `open`, `rowCount` and the `row` of each box, and with each path box as `{ name, x, y, width }` (D260), and `now` (D271) in a short form `{ height, frame, head, contains, y, lines }`: `y` gives the y of each box of now that moves, by part, and `lines` the route `{ path, arrow }` of each line of now that changes, by its position in `lines`; the page takes each other value from the places; `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
+| `levels` | one item for level 1, for each part that has parts inside and for each folder, sorted by `open` (null first, then byte order): see "The levels" | this file; the values: [The places: boxes and rows](/spec/08a-places-rows.md) and [The core: levels](/spec/07b-core-levels.md) |
 | `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89); the page of the local server has only the ones that are known when it opens, and its button Share adds the others (D974) | [The age of a description](/spec/13b-description-age.md) |
 | `codeLinks` | `{ now, before, notCommitted }` | [The card](/spec/12e-page-card.md) |
 
@@ -199,37 +198,65 @@ place of the relations: see "The lines of a level in the snapshot".
   time of the service decides it. So `open` and `share` make the same
   document.
 
-## The lines of a level in the snapshot
+## The levels
 
-Each relation is in the snapshot one time, in `now.relations`, and each
-line has its two ends one time, in `places.lines`. So a line of
-`levels[].data.lines` has this form, in place of the `LevelLine` of
-[The core: levels](/spec/07b-core-levels.md) ("The lines of a level"):
+A level can have four pictures: the one of the views Structure and Impact,
+the one of the view Change, and the same two with each helper that `+N more`
+hides ([33c](/spec/33c-request-map-rust.md)). Most of their values are the
+same. So the snapshot has each value one time (D1096). Nothing is left out:
+the reader of the page makes the complete pictures from it.
 
 ```text
-SnapshotLine { exact: boolean, direct: integer | null, insideCount: integer }
+SnapshotLevel { open: string | null, ...Picture, change?: Picture,
+                full?: { ...Picture, change?: Picture } }
+Picture { width, height, frame: { x, y, width, height } | null, head,
+          path: [{ name, x, y, width }], contains, parts: [Name],
+          facts: { parts, relations, outside, noDescription },
+          boxes: [Box], lines: [Line], rows?, request?, quiet?, flow? }
+Name    integer | string
+Box     { part: Name, ... } | [integer, x, y] | integer
+Line    [from: Name, to: Name, direct: integer | null, insideCount: integer,
+         kind: integer, path?, x?, y?, word?] | integer
 ```
 
-- **By position.** `data.lines` and `places.lines` of one level have the
-  same length and the same order (by `from`, then `to`): the line at
-  position i of `data.lines` is the line at position i of `places.lines`,
-  and its `from`, `to` and `removed` are those of that place. The page
-  matches them by position only. A test checks the length and the order
-  on each level of `example-shop` and `example-fleet`, with and without
-  their compared map.
-- **An index** is the position of a relation in `now.relations`, counted
-  from 0. `now.relations` is sorted by `from`, then `to`, and has at most
-  one relation for each pair, so the index is fixed by the map data.
-- For a line of now (no `removed`): `direct` is the index of its
-  direct relation (the relation with the `from` and the `to` of the
-  line), or null when it has none. The relations behind the line are not
-  in the snapshot: the page never reads them (D162).
-- For a removed line: `direct` is null. Its
-  relations are of the compared map, which the snapshot does not hold,
-  and the page shows no "how it was found" for a removed line
-  ([The map of a level](/spec/12b-page-map.md), "The line").
-- `exact` and `insideCount` are those of `07b`, for each line: for a
-  removed line, `insideCount` counts the relations of the compared map.
+- **The picture of the level** is the one of Structure and Impact: the
+  places of now ([08a](/spec/08a-places-rows.md), D271), with no box and no
+  line that only the view Change shows. It has each key, except the optional
+  ones of a picture that has no such value.
+- **`change`** is the picture of the view Change. It is there only when it is
+  another picture. **`full`** is the picture with each helper, and its
+  `change` is the one of the view Change.
+- **A value that is not there** in `change` or in `full` is the one of the
+  picture of the level. In `full.change` it is the one of `full`.
+- **A name** is the position of the part in `now.parts`, counted from 0. A
+  name that is not a part of now (a folder, a file, a removed part) is its
+  text.
+- **A box** is complete the first time. A number is the box with this
+  position in the list of the boxes of this level that are not a number, in
+  the order of the document: the level, `change`, `full`, `full.change`.
+  `[n, x, y]` is the box `n` at another place.
+- **A line** has the same rule for a number. `direct` is the position in
+  `now.relations` of the relation from `from` to `to`, or null when the line
+  has none; it is null for a removed line, because its relations are of the
+  compared map, which the snapshot does not hold
+  ([The map of a level](/spec/12b-page-map.md), "The line"). The relations
+  behind a line are not in the snapshot: the page never reads them (D162).
+  `insideCount` is the one of [07b](/spec/07b-core-levels.md); for a removed
+  line it counts the relations of the compared map.
+- **`kind`** is the direction of the arrow (0 up, 1 right, 2 down, 3 left),
+  with 4 for a quiet line, 8 for a removed line and 16 for an approximate
+  one.
+- **The route** `path` is the text of 08b, with the steps after the first
+  point relative to the point before, and with no space that a browser does
+  not need: `M420 504h210q6 0 6-6v1`. A line that the page never draws has no
+  route.
+- **A level that cannot be read** gives the page of an error and no half
+  picture: a number with no item behind it, or a level with no boxes, no
+  lines or no parts.
+
+A test of the program reads each level of each example back, with its
+`-before` example when there is one, and compares it with the places of the
+core. This reader is not the one of the page, and is written from this text.
 
 ## The map data in the snapshot
 
@@ -487,10 +514,9 @@ with the message
    `tests/share/share_link.rs`, against `wrangler dev`).
 4. The snapshot inside the page of `open --out` has no space and no line
    end between the tokens, has the keys of the top level in the order of
-   the listing; on each level, `data.lines` and `places.lines` have one
-   length, a line has only `exact`, `direct` and `insideCount`, and the
-   direct relation of a line of now is the relation of `now.relations` at
-   its index, with the ends of the place of the line.
+   the listing; the direct relation of a line of now is the relation of
+   `now.relations` at its index, with the ends of the line. The short form
+   of the levels holds each picture ("The levels"; `tests/examples/level_lines.rs`).
 7. No key of "The map data in the snapshot" is in the snapshot of
    `example-fleet` with `example-fleet-before`, in `now`, in the removed
    parts and in the places of the levels; the change data of
@@ -522,7 +548,8 @@ with the message
 | D88 | The link |
 | D89 | The snapshot; The top level |
 | D90 | The two ways to share; The link |
-| D162 | The top level; The lines of a level in the snapshot; The map data in the snapshot |
+| D1096 | The levels |
+| D162 | The top level; The levels; The map data in the snapshot |
 | D192 | The two ways to share (the button `Share`); The address of the service (`open --service`) |
 
 # Related

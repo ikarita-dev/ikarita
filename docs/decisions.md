@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:39:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:15:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -917,6 +917,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1086 | 2026-12-27 | **The picture of an open folder tells the flow** ([33i](/spec/33i-inside-a-folder.md)): how the work comes in, the files as rows with their URLs, only the files outside that the folder uses, its tables and its services. **The words are on the lines there too, and no longer only on the card: this replaces D781.** A line that only says that a file names a type or a schema is quiet; the card keeps the complete lists. The first version is for a Next.js app; each other stack keeps D781 until its picture is made. The owner accepted the example; the lead proposed the limits, and the owner has not confirmed them. |
 | D1087 | 2026-12-28 | **An open folder says what all its files ask, and its first rows are the ones of the first picture** ([33i](/spec/33i-inside-a-folder.md)). The count and the list of the tables, the services and the URLs are for each file of the folder, also the ones behind `+N more`; a table that the folder asks through another file belongs to it, and the card names that file. A row with no word is never before a row with one. The lead asked for it after a folder with 81 files showed other rows than the first picture and `5 of 32 tables` in place of 26. |
 | D1088 | 2026-12-28 | **`Follow` stays on the open folder when its picture has each step of the address** (33i, 35a, 12f); else it goes to the first picture, as before. The address of the page keeps the open folder. Proposed by the lead; the owner has not confirmed it. |
+| D1096 | 2026-12-28 | **The snapshot has each value of a level one time: version 21** ([14a](/spec/14a-sharing.md), "The levels"). Before, a level had its places, its data, a short form of the places of now and a second complete copy for the view Change, and each box and line had the complete names of its parts. The page of `example-fleet` had 13 000 free bytes under the limit of D338, and the next picture of a repository needs much more. Now the picture of the level is the one of Structure and Impact, the other pictures have only what is different, a part is its number, and the routes have relative steps, which each browser reads. Nothing is left out: a test reads each example back and compares it with the core. The page is 22 to 31 % smaller for the eight public repositories that we measured, and the script that merged the forms went away. A share of a version before opens with the view of its version (D84). `map --json` and the committed map do not change. It replaces the short form of D271 in the snapshot, the match of the lines by position (D162), `changed` (D794), `changeOnly` (D850) and the form of `full` (D849). |
 
 # Notes
 

@@ -65,23 +65,11 @@ impl<'a> ItemData<'a> {
             aside: item.aside.as_deref(),
         }
     }
-
-    /// Without the name of an open folder that is the end of its path.
-    pub(super) fn in_snapshot(item: &'a BoxPlace) -> Self {
-        let mut data = Self::of(item);
-        let key = item.part.as_str();
-        let last = key.rsplit([':', '/']).next().unwrap_or(key);
-        let is_frame = item.look == Some(ikarita_core::Look::Frame);
-        if is_frame && data.name.and_then(|name| name.strip_suffix('/')) == Some(last) {
-            data.name = None;
-        }
-        data
-    }
 }
 
 /// `{ part, text, note?, more?, x, y, width }`.
 #[derive(Serialize)]
-struct RowData<'a> {
+pub(crate) struct RowData<'a> {
     part: &'a StableName,
     text: &'a str,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -94,7 +82,7 @@ struct RowData<'a> {
 }
 
 impl<'a> RowData<'a> {
-    fn of(row: &'a RowPlace) -> Self {
+    pub(crate) fn of(row: &'a RowPlace) -> Self {
         RowData {
             part: &row.part,
             text: &row.text,
@@ -110,7 +98,7 @@ impl<'a> RowData<'a> {
 /// `{ path, arrow, word, others? }`: `others` has the lines to the other
 /// boxes whose files declare URLs, each with its `part`.
 #[derive(Serialize)]
-struct ArrowLine<'a> {
+pub(crate) struct ArrowLine<'a> {
     #[serde(skip_serializing_if = "Option::is_none")]
     part: Option<&'a StableName>,
     path: &'a str,
@@ -121,7 +109,7 @@ struct ArrowLine<'a> {
 }
 
 impl<'a> ArrowLine<'a> {
-    fn of(request: &'a RequestPlace) -> Self {
+    pub(crate) fn of(request: &'a RequestPlace) -> Self {
         ArrowLine {
             part: request.part.as_ref(),
             path: &request.path,
@@ -134,14 +122,14 @@ impl<'a> ArrowLine<'a> {
 
 /// `{ text, x, y }`.
 #[derive(Serialize)]
-pub(super) struct WordData<'a> {
+pub(crate) struct WordData<'a> {
     text: &'a str,
     x: Number,
     y: Number,
 }
 
 impl<'a> WordData<'a> {
-    pub(super) fn of(word: &'a WordPlace) -> Self {
+    pub(crate) fn of(word: &'a WordPlace) -> Self {
         WordData {
             text: &word.text,
             x: Number(word.x),
@@ -154,7 +142,7 @@ impl<'a> WordData<'a> {
 /// the reason from the row of the list with this path; `inside` says how
 /// much is in a folder with no reason.
 #[derive(Serialize)]
-struct QuietData<'a> {
+pub(crate) struct QuietData<'a> {
     width: Number,
     boxes: Vec<QuietBox<'a>>,
 }
@@ -167,7 +155,7 @@ enum QuietBox<'a> {
 }
 
 impl<'a> QuietData<'a> {
-    fn of(quiet: &'a QuietPlaces) -> Self {
+    pub(crate) fn of(quiet: &'a QuietPlaces) -> Self {
         QuietData {
             width: Number(quiet.width),
             boxes: quiet
@@ -187,7 +175,7 @@ impl<'a> QuietData<'a> {
 
 /// `{ shared: [{ path, arrows, word }], captions, summary }` (33c).
 #[derive(Serialize)]
-struct FlowData<'a> {
+pub(crate) struct FlowData<'a> {
     shared: Vec<SharedLine<'a>>,
     captions: Vec<WordData<'a>>,
     summary: &'a str,
@@ -201,7 +189,7 @@ struct SharedLine<'a> {
 }
 
 impl<'a> FlowData<'a> {
-    fn of(flow: &'a FlowPlaces) -> Self {
+    pub(crate) fn of(flow: &'a FlowPlaces) -> Self {
         let shared = flow.shared.iter().map(|line| SharedLine {
             path: &line.path,
             arrows: line.arrows.iter().map(ArrowData::of).collect(),

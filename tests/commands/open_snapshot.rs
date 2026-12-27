@@ -84,7 +84,7 @@ fn the_snapshot_follows_14a() {
             "served"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 20);
+    assert_eq!(snapshot["snapshot"], 21);
     // 29c: only the page of the local server names the description files.
     assert_eq!(snapshot["descriptionFiles"], Value::Null);
     assert_eq!(snapshot["served"], false);
@@ -102,7 +102,7 @@ fn the_snapshot_follows_14a() {
     // binary, D366), and the folder `crates/` (20a).
     assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(8));
     assert_eq!(snapshot["levels"][0]["open"], Value::Null);
-    assert_eq!(snapshot["levels"][0]["data"]["facts"]["parts"], 4);
+    assert_eq!(snapshot["levels"][0]["facts"]["parts"], 4);
     assert_eq!(
         snapshot["folders"],
         serde_json::json!([{
@@ -132,9 +132,8 @@ fn the_snapshot_follows_14a() {
 }
 
 /// 14a, "The lines of a level in the snapshot": the lines of the data and
-/// of the places have one length; the line at the same position has its
-/// direct relation (from, to) by its index in `now`, and no list of the
-/// relations behind it (D162).
+/// has its direct relation (from, to) by its index in `now`, and no list of
+/// the relations behind it (D162).
 pub(super) fn check_lines(snapshot: &Value) {
     let list = |value: &Value| value.as_array().expect("a list").clone();
     let relations = list(&snapshot["now"]["relations"]);
@@ -144,26 +143,18 @@ pub(super) fn check_lines(snapshot: &Value) {
         (found["from"].clone(), found["to"].clone())
     };
     let mut direct_lines = 0;
-    for level in list(&snapshot["levels"]) {
-        let (data, places) = (
-            list(&level["data"]["lines"]),
-            list(&level["places"]["lines"]),
-        );
-        assert_eq!(data.len(), places.len());
-        for (line, place) in data.iter().zip(&places) {
-            let mut keys: Vec<_> = line.as_object().expect("a line").keys().collect();
-            keys.sort();
-            assert_eq!(keys, ["direct", "exact", "insideCount"]);
-            if place["removed"] == true {
-                // The relations of a removed line are of the compared map.
-                assert!(line["direct"].is_null());
-                continue;
-            }
-            let ends = (place["from"].clone(), place["to"].clone());
-            if !line["direct"].is_null() {
-                assert_eq!(relation(&line["direct"]), ends);
-                direct_lines += 1;
-            }
+    let levels = super::long_form::levels(snapshot);
+    let pictures = levels
+        .iter()
+        .flat_map(|level| [Some(level), level.get("change")]);
+    for line in pictures.flatten().flat_map(|own| list(&own["lines"])) {
+        if line["removed"] == true {
+            // The relations of a removed line are of the compared map.
+            assert!(line["direct"].is_null());
+        } else if !line["direct"].is_null() {
+            let ends = (line["from"].clone(), line["to"].clone());
+            assert_eq!(relation(&line["direct"]), ends);
+            direct_lines += 1;
         }
     }
     assert!(direct_lines > 0);
@@ -235,27 +226,26 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
     // The items of the change of example-fleet: none; the test of
     // example-shop compares them (`open_change`).
     for level in snapshot["levels"].as_array().expect("the levels") {
-        let places = &level["places"];
         let mut expected = vec![
-            "width", "height", "frame", "head", "path", "contains", "boxes", "lines",
+            "open", "width", "height", "frame", "head", "path", "contains", "parts", "facts",
+            "boxes", "lines",
         ];
-        // The places of now, in their short form, only where they differ
-        // (D271).
-        if places.get("now").is_some() {
-            expected.push("now");
-            assert_eq!(
-                keys(&places["now"]),
-                sorted(&["height", "frame", "head", "contains", "y", "lines"])
-            );
-        }
         // The boxes of the top folders with no part (33a, D759).
-        if let Some(quiet) = places.get("quiet") {
+        if let Some(quiet) = level.get("quiet") {
             expected.push("quiet");
             assert_eq!(keys(quiet), ["boxes", "width"]);
         }
-        assert_eq!(keys(places), sorted(&expected));
-        for item in places["boxes"].as_array().expect("the boxes") {
-            assert!(item.get("row").is_none());
+        // The view Change, with only what is not the same.
+        if let Some(change) = level.get("change") {
+            expected.push("change");
+            let all = keys(change);
+            assert!(all.contains(&"boxes".to_owned()), "{all:?}");
+            assert!(all.iter().all(|key| keys(level).contains(key)), "{all:?}");
+            assert!(!all.contains(&"parts".to_owned()), "{all:?}");
+        }
+        assert_eq!(keys(level), sorted(&expected));
+        for item in level["boxes"].as_array().expect("the boxes") {
+            assert!(item.get("row").is_none() && item.get("changeOnly").is_none());
         }
     }
     assert!(!page.contains("\"files\":") && !page.contains("\"span\":"));

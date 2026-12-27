@@ -34,7 +34,7 @@ None.
 
 - [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/change_json.rs:13`](../../../../src/change_json.rs#L13)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:24`](../../../../src/serve/describe.rs#L24)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:25`](../../../../src/snapshot.rs#L25)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:28`](../../../../src/snapshot.rs#L28)
 
 Indirect: 23 more parts, through the parts above.
 

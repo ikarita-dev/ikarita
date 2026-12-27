@@ -52,7 +52,7 @@ const wayNumbers = (steps) => element('span', 'way-number', [...steps].join(' ')
 // box of each file, or `+N more` of the folder, and each table and service.
 function showsWay(number, open, world) {
   if (!world.levels.has(open) || world.parts.get(open)?.role === 'app') return false;
-  const { boxes, rows = [] } = placesOf(world.levels.get(open), false);
+  const { boxes, rows = [] } = world.levels.get(open);
   const own = boxes.filter((place) => place.look && (place.look !== 'frame' || (place.part === open && rows.some(({ more, part }) => more && part === open))))
     .map(({ part }) => world.parts.get(part)).filter((part) => part && part.role !== 'app');
   const has = (test) => boxes.some(({ part }) => test(part));

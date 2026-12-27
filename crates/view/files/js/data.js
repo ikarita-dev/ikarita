@@ -2,13 +2,50 @@
 // snapshot in its block, and the page of an error when it cannot be read.
 
 // The versions of the documents that this view knows (14a).
-const SNAPSHOT_VERSION = 20;
+const SNAPSHOT_VERSION = 21;
 const MAP_FORMAT = 10;
 
+// The pictures of a level: the first one, the one of the view Change, and
+// the two with each helper (33a, 33c).
+const picturesOf = (level) => [level, level.change, level.full, level.full?.change].filter(Boolean);
+
+// Makes the levels complete (14a, "The levels"): a part is its number in
+// `now.parts`, a line is a list, a box or a line that an earlier picture of
+// the level has is its number there, and a picture has only what is not the
+// same in the first one. A number with no item behind it stops the page:
+// half a picture would be false.
+function readLevels({ now, levels }) {
+  const name = (at) => (typeof at === 'number' ? now.parts[at].name : at);
+  for (const level of levels) {
+    const once = (make) => {
+      const seen = [];
+      const known = (at) => {
+        if (!seen[at]) throw new Error();
+        return seen[at];
+      };
+      return (list) => list.map((item) => known(typeof item === 'number' ? item : seen.push(make(item, known)) - 1));
+    };
+    const read = {
+      parts: (list) => list.map(name),
+      boxes: once((item, known) => (item.length ? { ...known(item[0]), x: item[1], y: item[2] } : { ...item, part: name(item.part) })),
+      lines: once(([from, to, direct, insideCount, kind, path, x, y, word]) => ({
+        from: name(from), to: name(to), direct, insideCount, path, word, arrow: { x, y, direction: ['up', 'right', 'down', 'left'][kind & 3] },
+        quiet: kind & 4, removed: kind & 8, exact: !(kind & 16),
+      })),
+    };
+    for (const own of picturesOf(level)) {
+      for (const key in read) if (own[key] || own === level) own[key] = read[key](own[key]);
+      if (own !== level) Object.assign(own, { ...(own === level.full?.change ? level.full : level), ...own, change: own.change, full: null });
+    }
+  }
+}
+
 // The view knows `snapshot` and `now.format` (14a, "The encoding"; 14e,
-// step 5).
+// step 5), and can read the levels.
 function knownSnapshot(data) {
-  return Boolean(data?.snapshot === SNAPSHOT_VERSION && data.now?.format === MAP_FORMAT);
+  const known = data?.snapshot === SNAPSHOT_VERSION && data.now?.format === MAP_FORMAT;
+  if (known) readLevels(data);
+  return known;
 }
 
 // The text of the snapshot, which `Share` sends: the block, or its text

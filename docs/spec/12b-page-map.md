@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:15:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -36,10 +36,9 @@ groups, in this order:
 The class of the `<svg>` names the view (`view-structure`, `view-change`,
 `view-impact`), and the impact view with a selected part adds `has-focus`.
 
-A view shows each box and line of `places`, except those that only the
-change view shows: a box with `changeOnly` true, and a line with
-`removed` true, show only in the change view (see
-[The views](/spec/12c-page-views.md)).
+The snapshot has the picture of each view ([14a](/spec/14a-sharing.md), "The
+levels"): the boxes and lines that only the change view shows are only in
+its picture (see [The views](/spec/12c-page-views.md)).
 
 # The picture of a request and the quiet boxes
 
@@ -384,7 +383,7 @@ and goes under the card. "Showing a box" then moves the selected box to
 the left of the card. The one exception is an address that the page follows
 ([35a](/spec/35a-follow-one-address.md), "The size"; D854).
 
-The structure view and the impact view draw the places of `now` of a
+The core calculates these sizes, and the snapshot has them (D1096). The structure view and the impact view draw the places of `now` of a
 level when it has them (D271), and the change view draws the places.
 W, H (D171): in the change view, the `width` and `height` of the places.
 In the structure view and the impact view, the same less the room at the

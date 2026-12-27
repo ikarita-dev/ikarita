@@ -11,7 +11,7 @@ function lineKey(from, to) {
 
 // `direct` of a line is its index in `now.relations`, or null (14a).
 function directOf(line, relations) {
-  return line && line.direct !== null ? relations[line.direct] : null;
+  return line.direct === null ? null : relations[line.direct];
 }
 
 // True for the part `holder` and for each part inside it; null holds all.
@@ -26,20 +26,19 @@ function folderReads(line, parts, relations) {
   return relations.flatMap((item) => item.found.filter((found) => found.fact === 'reads-folder' && isWithin(parts, item, line)));
 }
 
-function lineGroup(place, line, parts, relations) {
+function lineGroup(place, parts, relations) {
   const from = parts.get(place.from);
   const to = parts.get(place.to);
-  const exact = line ? line.exact : true;
   let title = `${from ? from.label : place.from} uses ${to ? to.label : place.to}`;
   if (place.removed) {
     title += ' — removed';
   } else {
-    title += ` — ${exact ? 'exact' : 'approximate'}`;
-    const how = line ? foundWords(line, directOf(line, relations), folderReads(place, parts, relations)).split('`').join('') : '';
+    title += ` — ${place.exact ? 'exact' : 'approximate'}`;
+    const how = foundWords(place, directOf(place, relations), folderReads(place, parts, relations)).split('`').join('');
     if (how) title += `, ${how}`;
   }
   return svgNode('g', {
-    class: `line${exact ? '' : ' approximate'}${place.quiet ? ' quiet-line' : ''}`,
+    class: `line${place.exact ? '' : ' approximate'}${place.quiet ? ' quiet-line' : ''}`,
     'data-from': place.from,
     'data-to': place.to,
   }, [
@@ -51,63 +50,23 @@ function lineGroup(place, line, parts, relations) {
 }
 
 // Not the open folder around the parts (D839).
-const insideBoxes = (level) => level.places.boxes.filter((place) => !place.band.endsWith('level') && !(place.look === 'frame' && (level.places.flow || !level.places.request)));
+const insideBoxes = (level) => level.boxes.filter((place) => !place.band.endsWith('level') && !(place.look === 'frame' && (level.flow || !level.request)));
 
 // `<n> inside ›`: the parts of now of its level, or the inside boxes that
 // the change view shows (12b).
 function insideOf(inner, all) {
   if (!inner) return 0;
-  if (!all || inner.places.request) return inner.data.facts.parts;
+  if (!all || inner.request) return inner.facts.parts;
   return insideBoxes(inner).length;
 }
 
 // The folder that is the only content of a part, or null (D243): a click
 // that opens the part goes through it.
-function onlyFolder(name, levels, parts, all) {
+function onlyFolder(name, levels, parts) {
   const inner = levels.get(name);
-  const inside = inner ? insideBoxes(inner).filter((place) => all || !place.changeOnly) : [];
+  const inside = inner ? insideBoxes(inner) : [];
   const part = inside.length === 1 ? parts.get(inside[0].part) : null;
   return part?.word === 'folder' && levels.has(part.name) ? part.name : null;
-}
-
-// The frame of a view: `frame.height` in the change view, else
-// `frame.heightNow`.
-function frameOf(places, all) {
-  const frame = places.frame;
-  if (!frame) return null;
-  return { x: frame.x, y: frame.y, width: frame.width, height: all ? frame.height : frame.heightNow };
-}
-
-// Outside the change view, the places of now with their changes (D271).
-function placesOf({ places }, all) {
-  const now = !all && places.now;
-  // The picture of a request has all its places of now (33b).
-  if (now && now.boxes) return { ...places, ...now };
-  return now ? {
-    ...places, ...now,
-    boxes: places.boxes.filter((b) => !b.changeOnly).map((b) => ({ ...b, y: now.y[b.part] ?? b.y })),
-    lines: places.lines.map((line, at) => ({ ...line, ...now.lines[at] })),
-  } : places;
-}
-
-// Only the change view fits the room of its removed boxes (D171).
-function pictureOf(places, all) {
-  if (all) return { width: places.width, height: places.height };
-  const extent = (only) => {
-    const rects = [...places.path.map((item) => ({ ...item, height: PATH_HEIGHT })), ...places.boxes.filter((place) => !only || !place.changeOnly)];
-    const frame = frameOf(places, !only);
-    if (frame) rects.push(frame);
-    return {
-      right: Math.max(0, ...rects.map((rect) => rect.x + rect.width)),
-      bottom: Math.max(0, ...rects.map((rect) => rect.y + rect.height)),
-    };
-  };
-  const whole = extent(false);
-  const now = extent(true);
-  return {
-    width: places.width - Math.max(0, whole.right - now.right),
-    height: places.height - Math.max(0, whole.bottom - now.bottom),
-  };
 }
 
 function placedText(place, cls, content) {
@@ -131,9 +90,8 @@ function pathLabel(item, parts, repository) {
 
 // The frame, its head and the path boxes with the line "contains" (20b);
 // a path box goes to its picture (D94).
-function pathGroup(places, all, open, go, texts) {
-  const frame = frameOf(places, all);
-  const head = places.head;
+function pathGroup(places, open, go, texts) {
+  const { frame, head } = places;
   const at = head.text.lastIndexOf(' · ');
   const nodes = [
     svgNode('rect', { class: 'frame', rx: 14, ...frame }),
@@ -161,22 +119,13 @@ function pathGroup(places, all, open, go, texts) {
   return svgNode('g', { class: 'path-row' }, nodes);
 }
 
-// Only the change view shows a box with `changeOnly` and a line with
-// `removed` (12b).
 function drawLevel(svg, view, entering) {
-  const { level, parts, levels, relations } = view;
-  const { data } = level;
+  const { level: places, parts, levels, relations } = view;
   const all = view.view === 'change';
-  const places = placesOf(level, all);
-  // The lines of the data and of the places have the same order (14a).
   const lines = svgNode('g', { class: 'lines' });
-  places.lines.forEach((place, at) => {
-    // A line to a box that `+N more` hides has no route (33c).
-    if (!place.path || (place.removed && !all)) return;
-    lines.appendChild(lineGroup(place, data.lines[at], parts, relations));
-  });
-  const shown = places.boxes.filter((place) => all || !place.changeOnly);
-  shown.sort((a, b) => a.y - b.y || a.x - b.x);
+  // A line to a box that `+N more` hides has no route (33c).
+  for (const place of places.lines) if (place.path) lines.appendChild(lineGroup(place, parts, relations));
+  const shown = [...places.boxes].sort((a, b) => a.y - b.y || a.x - b.x);
   const boxes = svgNode('g', { class: 'boxes' });
   const frames = svgNode('g', { class: 'frames' });
   const readers = userReaders(parts, relations, new Set(shown.map((place) => place.part)));
@@ -185,7 +134,7 @@ function drawLevel(svg, view, entering) {
     if (!part) continue;
     const look = {
       outside: place.band.endsWith('level'),
-      insideCount: place.part === data.open ? 0 : insideOf(levels.get(place.part), all),
+      insideCount: place.part === places.open ? 0 : insideOf(levels.get(place.part), all),
       open: () => view.open(place.part),
       readers: readers.get(place.part),
       routes: place.kind === 'routes' && view.routes,
@@ -205,14 +154,14 @@ function drawLevel(svg, view, entering) {
   const words = svgNode('g', { class: 'words' }, [
     requestLines(places).map(requestNode),
     places.flow && [places.flow.shared.map(requestNode), places.flow.captions.map(wordNode)],
-    places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
+    places.lines.filter((line) => line.word && !line.quiet).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
     (places.rows || []).map((row) => {
       const node = rowNode(row, places.flow ? view.unfold : view.open, parts.get(row.part));
       if (row.more) node.firstChild.dataset.part = row.part;
       return node;
     }),
   ]);
-  const path = pathGroup(places, all, data.open, view.go, view.texts);
+  const path = pathGroup(places, places.open, view.go, view.texts);
   if (entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');

@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita::snapshot`](../snapshot.md) · approximate · 1 relation of a part inside · [`src/snapshot/pictures.rs:11`](../../../../../src/snapshot/pictures.rs#L11)
 
 ## Neighbours
 
@@ -38,8 +38,10 @@ flowchart TB
   crate__ikarita_core("crate ikarita-core · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__places_Ujson__request["module request"]:::this
+  crate__ikarita__snapshot["module snapshot"]:::outside
   crate__ikarita__places_Ujson__request -.-> crate__ikarita_core
   crate__ikarita__places_Ujson__request -.-> crate__ikarita_model
+  crate__ikarita__snapshot -.-> crate__ikarita__places_Ujson__request
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

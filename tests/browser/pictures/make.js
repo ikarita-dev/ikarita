@@ -8,6 +8,7 @@
 //   node tests/browser/pictures/make.js service   (only step 5)
 //   node tests/browser/pictures/make.js guide     (only step 6)
 //   node tests/browser/pictures/make.js app       (only step 7)
+//   node tests/browser/pictures/make.js maps      (only step 1)
 //
 // 1. A scratch copy of each bike workshop (workshops.js) gives the snapshot
 //    of the live map of the home page: `open --out --since HEAD~1`, its data
@@ -299,6 +300,7 @@ async function main() {
       fs.writeFileSync(path.join(SITE, 'example', `${app}.json`), `${snapshot}\n`);
       console.log(`share-service/site/example/${app}.json: ${snapshot.length + 1} bytes`);
     }
+    if (process.argv[2] === 'maps') return;
 
     fs.mkdirSync(path.join(scratch, 'service'));
     service = await startService(path.join(scratch, 'service'), {}, {}, (origin) => repos.next.run(['share', `sel=${SERVICES}`, '--service', origin]).stdout);

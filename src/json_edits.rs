@@ -20,7 +20,26 @@ pub fn edits(from: &Value, to: &Value) -> Vec<Value> {
     all
 }
 
+/// The length of the text of some values.
+fn length(values: &[Value]) -> usize {
+    values.iter().map(|value| value.to_string().len()).sum()
+}
+
+/// The new value in the place of its edits, when it is the shorter one: a
+/// part that goes moves the number of each part after it.
 fn compare(from: &Value, to: &Value, path: &mut Vec<Value>, all: &mut Vec<Value>) {
+    let start = all.len();
+    walk(from, to, path, all);
+    if all.len() - start > 1 && !path.is_empty() {
+        let whole = json!([path, to]);
+        if length(std::slice::from_ref(&whole)) < length(&all[start..]) {
+            all.truncate(start);
+            all.push(whole);
+        }
+    }
+}
+
+fn walk(from: &Value, to: &Value, path: &mut Vec<Value>, all: &mut Vec<Value>) {
     match (from, to) {
         _ if from == to => {}
         (Value::Object(old), Value::Object(new)) => {
@@ -136,6 +155,7 @@ mod tests {
                 json!({"l": [{"n": "a", "v": 2}, {"n": "c", "v": [8]}]}),
             ),
             (json!({"l": [1, 2, 3]}), json!({"l": []})),
+            (json!({"l": [1, 2, 3, 4]}), json!({"l": [2, 3, 4, 5]})),
             (json!({"l": [[1, "x"], [2]]}), json!({"l": [[1], [2], [3]]})),
             (json!({"l": null}), json!({"l": {"k/~": [1]}})),
             (json!({"l": {"k/~": [1]}}), json!({"l": {"k/~": [2, 1]}})),

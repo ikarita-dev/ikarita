@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:33:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:15:00+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -335,8 +335,10 @@ between the path row and the frame. The output has these places as
 `now` only when a box of now, a line of now, the frame of now, the head
 or the line "contains" has another place than in step 3. Its `lines` have
 the order of `lines`: a removed line keeps its route of step 3, which
-these two views never draw. `now` has no `now`. A snapshot holds `now` in
-a short form ([The snapshot](/spec/14a-sharing.md), D271).
+these two views never draw. `now` has no `now`. A snapshot holds the
+places of now as the picture of the level, and the ones of step 3 as its
+picture `change`, with each value one time ([The snapshot](/spec/14a-sharing.md),
+"The levels"; D271, D1096).
 
 # The picture of a request and the quiet boxes
 

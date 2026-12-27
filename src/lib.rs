@@ -24,7 +24,6 @@ pub mod history;
 pub mod hook;
 pub mod json_edits;
 pub mod leaving;
-pub mod levels_json;
 pub mod merge_driver;
 pub mod messages;
 pub mod output;

@@ -57,7 +57,7 @@ function startPartsButton(button, main, aside, changed) {
 }
 
 function levelWords(data, parts, level, open) {
-  const count = plural(level.data.facts.parts, 'part');
+  const count = plural(level.facts.parts, 'part');
   if (open === null) return `${data.repository}, ${count}`;
   return `${parts.get(open).word} ${parts.get(open).label}, ${count} inside`;
 }

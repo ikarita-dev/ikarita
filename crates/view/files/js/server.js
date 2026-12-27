@@ -9,8 +9,14 @@ function keepDescription(data, part, description) {
   const sent = JSON.parse(dataText());
   const first = !part.description && isCode(part) && !hasFacts(part);
   for (const { now, levels } of [data, sent]) {
-    now.parts.find((item) => item.name === part.name).description = description;
-    for (const { data: level } of levels.flatMap(picturesOf)) if (first && level.parts.includes(part.name)) level.facts.noDescription -= 1;
+    const at = now.parts.findIndex((item) => item.name === part.name);
+    now.parts[at].description = description;
+    // The sent levels have the number of a part, and a picture only what is
+    // its own (14a).
+    for (const level of first ? levels : []) {
+      const all = picturesOf(level).filter(({ facts, parts = level.parts }) => facts && (parts.includes(at) || parts.includes(part.name)));
+      for (const facts of new Set(all.map((own) => own.facts))) facts.noDescription -= 1;
+    }
   }
   part.description = description;
   savedData = JSON.stringify(sent);

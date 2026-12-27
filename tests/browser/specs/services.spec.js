@@ -5,7 +5,7 @@
 
 const { test, expect } = require('../support/test');
 const { inPage } = require('../support/checks');
-const { pages, snapshot, canonical, shownLevels, watch, open, goTo, selectBox } = require('../support/page');
+const { pages, snapshot, complete, canonical, shownLevels, watch, open, goTo, selectBox } = require('../support/page');
 
 const NOT_KNOWN = {
   outside: [
@@ -61,9 +61,9 @@ test('the card of a service has its facts, what the code does not prove, and the
   await expect(card(page).locator('.not-known li')).toHaveText(NOT_KNOWN.data);
   expect(await sectionTitles(page)).toEqual(['Used for', 'Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
   // A code part has no such section.
-  const data = snapshot(file);
+  const data = complete(file);
   const home = data.levels.find((level) => level.open === data.homeOpen);
-  const code = home.places.boxes.find((place) => place.band === 'code').part;
+  const code = home.boxes.find((place) => place.band === 'code').part;
   await goTo(page, canonical({ open: data.homeOpen, sel: code }, data.homeOpen));
   await expect(card(page).locator('.not-known')).toHaveCount(0);
   expect(await watched.all()).toEqual([]);
@@ -90,11 +90,11 @@ for (const ground of ['ink', 'paper']) {
   test(`the automatic check on the services and the jobs on ${ground}`, async ({ page }) => {
     const problems = [];
     for (const file of [pages().services, pages().jobs]) {
-      const data = snapshot(file);
+      const data = complete(file);
       await open(page, file, '');
       if (ground === 'paper') await page.click('#ground [data-ground="paper"]');
-      for (const { open: level, places } of shownLevels(data)) {
-        for (const sel of [null, ...places.boxes.map((place) => place.part)]) {
+      for (const { open: level, boxes } of shownLevels(data)) {
+        for (const sel of [null, ...boxes.map((place) => place.part)]) {
           const text = canonical({ open: level, sel }, data.homeOpen);
           await goTo(page, text);
           for (const problem of await page.evaluate(inPage)) problems.push(`[${text}] ${problem}`);

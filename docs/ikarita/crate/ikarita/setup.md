@@ -40,7 +40,7 @@ None.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:33`](../../../../src/setup.rs#L33)
 - [module `ikarita::skill`](skill.md) · approximate · `use` line · [`src/setup.rs:34`](../../../../src/setup.rs#L34)
 
-Indirect: 37 more parts, through the parts above.
+Indirect: 36 more parts, through the parts above.
 
 ## Used by
 

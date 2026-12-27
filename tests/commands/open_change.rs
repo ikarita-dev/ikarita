@@ -97,6 +97,13 @@ fn texts(value: &Value) -> Vec<&str> {
         .collect()
 }
 
+/// The parts of a list of boxes.
+fn texts_of(boxes: &Value) -> BTreeSet<String> {
+    let boxes = boxes.as_array().expect("boxes").iter();
+    let part = |item: &Value| item["part"].as_str().expect("a part").to_owned();
+    boxes.map(part).collect()
+}
+
 /// The marks of each level agree with its places and its counts (07c,
 /// "The counts of a level"; 12c, "The change view").
 fn check_levels(snapshot: &Value) {
@@ -107,7 +114,7 @@ fn check_levels(snapshot: &Value) {
         .iter()
         .filter_map(|part| part["name"].as_str())
         .collect();
-    let levels = snapshot["levels"].as_array().expect("levels");
+    let levels = super::long_form::levels(snapshot);
     let marks = change["levels"]
         .as_array()
         .expect("the change of the levels");
@@ -115,7 +122,9 @@ fn check_levels(snapshot: &Value) {
     for (level, marked) in levels.iter().zip(marks) {
         let open = &level["open"];
         assert_eq!(&marked["open"], open);
-        let places = &level["places"];
+        // The view Change has its own picture only when it is another one.
+        let places = level.get("change").unwrap_or(level);
+        let now = texts_of(&level["boxes"]);
         let boxes: Vec<&Value> = places["boxes"].as_array().expect("boxes").iter().collect();
         let mark_of = |part: &str| {
             marked["boxes"]
@@ -128,7 +137,7 @@ fn check_levels(snapshot: &Value) {
         let mut counts = [0_u64; 4];
         for place in &boxes {
             let part = place["part"].as_str().expect("a part");
-            if place["changeOnly"] == true {
+            if !now.contains(part) {
                 assert!(removed.contains(part), "{open}: {part} is change only");
                 assert_eq!(mark_of(part), Some("removed"), "{open}: {part}");
             }

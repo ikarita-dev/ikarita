@@ -127,11 +127,32 @@ commit = "7de8d4cde869b4b22e5903f0a3f153b5708627bc"
 code = "sha256:fe35328187b97333"
 
 ["module:ikarita::snapshot::levels"]
-text = "Puts the pictures of the map with their places into the data of the page, with the second picture that only the view Change draws."
+text = "Calculates the places of each level and gives them to the page: the picture of now, the one of the view Change and the ones with each helper."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-25T02:52:45+09:00
-commit = "2ea6a64928edcec4ff32fba5eaee8409e98a1aab"
-code = "sha256:f0d128e13c2b5d6b"
+at = 2026-12-28T02:43:20+09:00
+commit = "0b9ac8ff20985f6ef93a11c14407b949c1435e8f"
+code = "sha256:37f7320bd66de795"
+
+["module:ikarita::snapshot::pictures"]
+text = "Writes the pictures of a level into the page with each value one time, so a large repository still fits."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T02:43:19+09:00
+commit = "0b9ac8ff20985f6ef93a11c14407b949c1435e8f"
+code = "sha256:a7b90d5f3460ca6a"
+
+["module:ikarita::snapshot::places_of_now"]
+text = "Gives the views Structure and Impact their places, with no empty room for what only the view Change shows."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T02:55:57+09:00
+commit = "9d6fc15a3b73f12545f164183713caa3336de2ca"
+code = "sha256:2d2b914c2ab91350"
+
+["module:ikarita::snapshot::route"]
+text = "Makes the text of the route of a line short, with steps that start at the point before; the browser draws the same line."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T02:43:19+09:00
+commit = "0b9ac8ff20985f6ef93a11c14407b949c1435e8f"
+code = "sha256:2f0c0c2fcb17737f"
 
 ["module:ikarita::tree_json"]
 text = "Gives the list \"Parts\" the paths and changes of git, and writes its rows into the snapshot of the page."

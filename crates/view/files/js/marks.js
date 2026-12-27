@@ -53,7 +53,7 @@ function levelAbove(name, parts, levels) {
   for (let up = name; up !== null;) {
     up = (parts.get(up) || { parent: null }).parent;
     const level = levels.get(up ?? '');
-    if (level?.places.boxes.some((place) => place.part === name)) return level;
+    if (level?.boxes.some((place) => place.part === name)) return level;
   }
   return null;
 }
@@ -65,16 +65,16 @@ function changeMarks(change, level, parts, levels) {
   const lines = new Map();
   const result = { boxes, lines, open: null };
   if (!change) return result;
-  const here = change.level(level.data.open);
-  for (const place of level.places.boxes) {
+  const here = change.level(level.open);
+  for (const place of level.boxes) {
     const mark = changeMark(change, here, place.part);
     if (mark) boxes.set(place.part, mark);
   }
   for (const line of here ? here.lines : []) lines.set(lineKey(line.from, line.to), line.change);
-  const open = level.data.open;
+  const { open } = level;
   if (open !== null) {
     const above = levelAbove(open, parts, levels);
-    if (above) result.open = changeMark(change, change.level(above.data.open), open);
+    if (above) result.open = changeMark(change, change.level(above.open), open);
   }
   return result;
 }
@@ -103,17 +103,16 @@ function walkFrom(seeds, lines, forward) {
 // The marks of the impact view on one level (07d), or null; a mark is
 // { uses, direct } (12c). None inside the part.
 function impactMarks(level, selected, parts) {
-  const places = level.places;
-  const now = places.boxes.filter((place) => !place.changeOnly);
+  const now = level.boxes;
   let seeds;
-  if (selected !== null && selected === level.data.open) {
-    seeds = [selected, ...insideBoxes(level).filter((place) => !place.changeOnly && (!places.request || place.band === 'code')).map((place) => place.part)];
+  if (selected !== null && selected === level.open) {
+    seeds = [selected, ...insideBoxes(level).filter((place) => !level.request || place.band === 'code').map((place) => place.part)];
   } else if (now.some((place) => place.part === selected)) {
     seeds = [selected];
   } else {
     return null;
   }
-  const lines = places.lines.filter((place) => !place.removed);
+  const { lines } = level;
   const uses = walkFrom(seeds, lines, true);
   const usedBy = walkFrom(seeds, lines, false);
   const boxes = new Map();
@@ -125,7 +124,7 @@ function impactMarks(level, selected, parts) {
     boxes.set(name, { uses: false, direct: d === 1 });
   }
   // The boxes in the open folder `src/` have the marks, not the folder (33c).
-  const folder = places.flow && now.find((place) => place.look === 'frame' && place.text);
+  const folder = level.flow && now.find((place) => place.look === 'frame' && place.text);
   for (const all of folder ? [boxes, uses, usedBy] : []) all.delete(folder.part);
   const inside = (name) => isIn(parts, name, selected);
   for (const name of boxes.keys()) if (inside(name)) boxes.delete(name);
