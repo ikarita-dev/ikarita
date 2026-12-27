@@ -56,6 +56,89 @@ test('the card of a folder names what its Apps use outside, and Impact starts at
   expect(await marked(page)).toEqual(['d1:shop-production', 'r2:shop-files']);
 });
 
+// The names of the boxes below the programs, from the left, and of the rows.
+const names = (page, selector) => page.locator(selector).evaluateAll((all) => all.map((own) => {
+  // The numbers of the core: a browser can give parts of a pixel.
+  const [x, y] = own.getAttribute('transform').match(/[\d.]+/g).map(Number);
+  return { name: own.dataset.part, x, y };
+}).sort((a, b) => a.y - b.y || a.x - b.x).map((own) => own.name));
+
+test('the places are the same in each view, and a changed library comes in without moving the others', async ({ page }) => {
+  const watched = await watch(page, pages().fleet);
+  await open(page, pages().fleet, '');
+  const stores = await names(page, '#map .box.store');
+  const rows = await names(page, '#map .box.small:not(.quiet-box)');
+  await expect(box(page, FOLDER)).toContainText('7 programs');
+  await expect(box(page, FOLDER)).not.toContainText('libraries');
+  await expect(page.locator('#map .frames .line-word')).toHaveText(['17 libraries']);
+  for (const hash of ['view=change', 'view=impact&sel=crate:fleet-types']) {
+    await goTo(page, hash);
+    expect(await names(page, '#map .box.store'), hash).toEqual(stores);
+  }
+  await goTo(page, 'view=change');
+  const changed = await names(page, '#map .box.small:not(.quiet-box)');
+  const only = changed.filter((name) => !rows.includes(name));
+  expect(only).toEqual(['crate:fleet-routing']);
+  await expect(box(page, only[0])).toHaveClass(/m-changed/);
+  await expect(box(page, only[0]).locator('.item-text')).toHaveText('3 use it');
+  await expect(box(page, only[0]).locator('.item-text')).toBeVisible();
+  expect(changed.filter((name) => rows.includes(name))).toEqual(rows.filter((name) => changed.includes(name)));
+  expect(await watched.all()).toEqual([]);
+});
+
+test('Change shows one line for each program, and its single lines with a selection', async ({ page }) => {
+  await open(page, pages().fleet, 'view=change');
+  const line = (from, more) => page.locator(`#map .line[data-from="crate:${from}"]${more}`).filter({ visible: true });
+  await expect(line('fleet-simulator', '')).toHaveCount(1);
+  await expect(line('fleet-simulator', `.m-new[data-to="${FOLDER}"]`)).toHaveCount(1);
+  await expect(line('fleet-legacy-import', '')).toHaveCount(1);
+  await expect(line('fleet-legacy-import', `.m-removed[data-to="${FOLDER}"]`)).toHaveCount(1);
+  await expect(word(page, 'crate:fleet-simulator', FOLDER)).toHaveText('asks 6 of 17');
+  await expect(word(page, 'crate:fleet-legacy-import', FOLDER)).toHaveText('asked 2');
+  // A folder that holds a change has the mark and the border, not the fill.
+  const fill = (name) => box(page, name).locator('.shape').evaluate((shape) => getComputedStyle(shape).fill);
+  const [frame, changed] = [await fill(FOLDER), await fill('crate:fleet-routing')];
+  expect(frame).not.toBe(changed);
+  // Three of its six libraries have a row; the card names the others too.
+  await goTo(page, 'view=change&sel=crate:fleet-simulator');
+  await expect(line('fleet-simulator', '.m-new')).toHaveCount(4);
+});
+
+const SERVICES = 'services outside';
+
+test('many services are rows in one frame, with who asks each one, and one line from each App', async ({ page }) => {
+  const watched = await watch(page, pages().market);
+  await open(page, pages().market, '');
+  await expect(page.locator('#map .frames .line-word')).toHaveText(['Services outside · 6']);
+  await expect(page.locator('#map .item .kind')).toHaveCount(6);
+  await expect(box(page, 'service:stripe')).toContainText('3 use it');
+  await expect(box(page, 'service:openai')).toContainText('jobs, shop');
+  await expect(box(page, 'service:twilio')).toContainText('jobs');
+  const shop = page.locator('#map .line[data-from="js-app:apps/shop"]').filter({ visible: true });
+  await expect(word(page, 'js-app:apps/shop', SERVICES)).toHaveText('calls 3 of 6');
+  // The database keeps its box and its line.
+  await expect(shop).toHaveCount(3);
+  await expect(box(page, 'database:postgresql')).toHaveClass(/store/);
+  // A selected App shows each of its own lines, and the card names no frame.
+  await selectBox(page, 'js-app:apps/shop');
+  await expect(shop.and(page.locator('[data-to="service:stripe"]'))).toHaveCount(1);
+  await expect(page.locator('.card .uses .neighbour-part')).toHaveCount(9);
+  await goTo(page, 'view=impact&sel=service:stripe');
+  await expect(box(page, 'js-app:apps/shop')).toHaveClass(/i-usedby direct/);
+  await expect(box(page, 'service:openai')).toHaveClass(/dim/);
+  expect(await watched.all()).toEqual([]);
+});
+
+test('only an App whose calls are new has a new line to the services', async ({ page }) => {
+  await open(page, pages().market, 'view=change');
+  const lines = page.locator(`#map .line.marked[data-to="${SERVICES}"]`);
+  await expect(lines).toHaveCount(1);
+  await expect(lines).toHaveAttribute('data-from', 'js-app:apps/old');
+  await expect(word(page, 'js-app:packages/money', SERVICES)).toHaveText('calls 2 of 6, 1 changed');
+  await expect(word(page, 'js-app:apps/old', SERVICES)).toHaveText('called 2');
+  await expect(box(page, 'service:algolia')).toHaveClass(/m-new/);
+});
+
 test('an old link into the folder opens the same picture as before', async ({ page }) => {
   await open(page, pages().shop, `open=${FOLDER}&sel=crate:shop-api`);
   expect(await shown(page)).toMatchObject({ open: FOLDER, sel: 'crate:shop-api' });

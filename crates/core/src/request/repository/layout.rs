@@ -5,11 +5,12 @@
 use ikarita_model::StableName;
 
 use super::is_library;
+use super::services::{Services, around};
 use crate::levels::{LevelPicture, PictureBox};
 use crate::places::{QUIET_HEIGHT, QUIET_STEP, quiet_width};
 use crate::request::changed::More;
 use crate::request::inside::{high_of, size_of};
-use crate::request::layout::{HEAD, Layout, Placed, PlacedRow};
+use crate::request::layout::{Group, HEAD, Layout, Placed, PlacedRow};
 use crate::request::outside::LEFT;
 use crate::request::shapes::{GRID, Rect, on_grid};
 use crate::request::{Item, Look, Request};
@@ -25,11 +26,17 @@ const FRAME_GAP: i32 = 24;
 const ROW: i32 = 30;
 const STEP: i32 = 36;
 const MORE: i32 = 24;
+/// The quiet frame around the libraries beside programs.
+const INNER: i32 = 12;
+const INNER_HEAD: i32 = 36;
 /// The lines from the libraries to the stores pass before the quiet boxes.
 const SIDE: i32 = 72;
 
 const FIRST: i32 = LEFT + PAD;
 const SECOND: i32 = FIRST + PROGRAM + BETWEEN;
+
+/// The middles of the programs and of the libraries.
+pub(in crate::request) const MIDDLES: [i32; 2] = [FIRST + PROGRAM / 2, SECOND + LIBRARY / 2];
 
 /// A large box with its kind, its name and its lines.
 fn height(item: &Item) -> i32 {
@@ -66,23 +73,42 @@ pub(in crate::request) fn layout<'a>(
         };
         let top = used.iter().map(|at| free[*at]).max().unwrap_or(TOP);
         let number = layout.boxes.len();
+        let text = own.libraries.get(&item.part);
         let rect = Rect {
             x: columns[first] - PAD,
             y: top,
-            width: columns[last] + LIBRARY + PAD - (columns[first] - PAD),
+            width: columns[last] + LIBRARY + PAD - (columns[first] - PAD)
+                + if text.is_some() { INNER } else { 0 },
             height: 0,
         };
         layout.boxes.push(Placed { item, rect });
         let hidden = own.hidden.get(&item.part).copied().unwrap_or_default();
         let mut bottom = top;
         for at in used {
-            let mut next = top + HEAD;
-            for own in &kinds[at] {
-                next = place(&mut layout, own, columns[at], next);
+            let text = text.filter(|_| at == 1);
+            let mut next = top + HEAD + if text.is_some() { INNER_HEAD } else { 0 };
+            let first = next;
+            for app in &kinds[at] {
+                next = place(&mut layout, app, columns[at], next);
             }
             let more = [hidden.0, hidden.1][at];
             if more.count > 0 {
                 next = more_row(&mut layout, &item.part, more, columns[at], next);
+            }
+            if let Some(text) = text {
+                // A joined line ends at the libraries, and not at the folder.
+                let rect = around(&Rect {
+                    x: SECOND,
+                    y: first,
+                    width: LIBRARY,
+                    height: next - GAP / 2 - first,
+                });
+                layout.groups.push(Group {
+                    end: item.part.clone(),
+                    text: text.clone(),
+                    rect,
+                });
+                next = rect.bottom() + GAP;
             }
             bottom = bottom.max(next - GAP / 2);
         }
@@ -128,6 +154,8 @@ pub(in crate::request) fn layout<'a>(
 /// too when the picture is larger then: a wider row has more of them.
 pub(in crate::request) fn outside_boxes<'a>(
     layout: &Layout,
+    services: Option<&Services>,
+    boxes: &[&'a PictureBox],
     place: impl Fn(&Rect) -> Vec<(&'a PictureBox, Rect)>,
 ) -> Vec<(&'a PictureBox, Rect)> {
     let quiet = layout.quiet.iter().map(|(_, rect)| *rect);
@@ -145,14 +173,20 @@ pub(in crate::request) fn outside_boxes<'a>(
     };
     let size = |placed: &[(&PictureBox, Rect)]| {
         let low = placed.iter().map(|(_, rect)| rect.bottom()).max();
-        size_of(right, bottom.max(low.unwrap_or(0)))
+        let far = placed.iter().map(|(_, rect)| rect.right()).max();
+        size_of(
+            right.max(far.unwrap_or(0) + GRID),
+            bottom.max(low.unwrap_or(0) + GRID),
+        )
     };
-    let (own, other) = (place(&layout.frame), place(&wide));
-    if size(&other) > size(&own) {
-        other
-    } else {
-        own
-    }
+    let all = [layout.frame, wide].into_iter();
+    let all = all.flat_map(|frame| match services {
+        Some(own) => own.places(boxes, &frame, &place),
+        None => vec![place(&frame)],
+    });
+    // The first one of two with the same size.
+    all.reduce(|best, own| if size(&own) > size(&best) { own } else { best })
+        .unwrap_or_default()
 }
 
 /// Places one App; gives the y below it.
@@ -191,33 +225,4 @@ fn more_row<'a>(
         },
     });
     y + MORE + GAP
-}
-
-/// The libraries of a frame that has programs too: a line to the folder ends
-/// at them, and not at the border of the frame.
-pub(in crate::request) fn column(layout: &Layout, frame: &StableName) -> Option<Rect> {
-    let mut boxes = layout.boxes.iter();
-    let item = boxes.find(|own| own.item.part == *frame)?.item;
-    if item.items.iter().all(is_library) {
-        return None;
-    }
-    let inside = |part: &StableName| item.items.iter().any(|own| own.part == *part);
-    let boxes = layout.boxes.iter();
-    let own = boxes.filter(|own| is_library(own.item) && inside(&own.item.part));
-    let rects = own.map(|own| own.rect);
-    let more = layout
-        .rows
-        .iter()
-        .filter(|row| row.holder == frame && row.rect.x >= SECOND);
-    let all = rects.chain(more.map(|row| row.rect)).reduce(|a, b| Rect {
-        x: a.x,
-        y: a.y,
-        width: a.width,
-        height: b.bottom().max(a.bottom()) - a.y,
-    })?;
-    Some(Rect {
-        x: all.x - GRID,
-        width: all.width + GRID,
-        ..all
-    })
 }

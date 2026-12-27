@@ -198,6 +198,11 @@
           "change": "removed"
         },
         {
+          "from": "crate:fleet-legacy-import",
+          "to": "dir:crates",
+          "change": "removed"
+        },
+        {
           "from": "crate:fleet-routing",
           "to": "crate:fleet-geo",
           "change": "new"

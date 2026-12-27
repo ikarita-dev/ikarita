@@ -29,10 +29,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
-- [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 8 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:31`](../../../../crates/core/src/places.rs#L31)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:28`](../../../../crates/core/src/places.rs#L28)
+- [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 8 relations of parts inside · [`crates/core/src/places.rs:31`](../../../../crates/core/src/places.rs#L31)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:32`](../../../../crates/core/src/places.rs#L32)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
 
 Indirect: 26 more parts, through the parts above.
@@ -70,7 +70,7 @@ flowchart TB
 
 ## Inside
 
-This part has 15 parts inside, 4 related parts outside and 50 relations.
+This part has 16 parts inside, 4 related parts outside and 50 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -80,6 +80,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::places::arrow`](places/arrow.md) · The arrow head of a line (08a). · uses 0, used by 0
 - [module `ikarita-core::places::checks`](places/checks.md) · The rules that the tests check on the places of a level (08b, "Tests", checks 2 to 5, and the rule of the words of a mark of 12b). · uses 3, used by 0
+- [module `ikarita-core::places::frames`](places/frames.md) · The places of the frames of a picture: the one of the open part, and the quiet ones around rows. · uses 0, used by 0
 - [module `ikarita-core::places::now`](places/now.md) · The places of now (08a, "The places of now"; D271): the places that the structure view and the impact view draw. · uses 6, used by 0
 - [module `ikarita-core::places::of_request`](places/of_request.md) · The places that only the picture of a request has (33a): the rows of the frames, the words and the line of the request. · uses 2, used by 0
 - [module `ikarita-core::places::quiet`](places/quiet.md) · The quiet boxes of the top folders that have no part in the picture (33a, D759): one block at the right in the frame, where no line passes, in the order of the list "Parts", from the top of each column. · uses 4, used by 0

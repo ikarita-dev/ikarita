@@ -95,7 +95,7 @@ function pathGroup(places, open, go, texts) {
   const at = head.text.lastIndexOf(' · ');
   const nodes = [
     svgNode('rect', { class: 'frame', rx: 14, ...frame }),
-    svgNode('path', { class: 'contains', d: places.contains }),
+    svgNode('path', { class: 'contains', d: places.contains || '' }),
     svgNode('g', { class: 'frame-head', 'data-at': `${head.x} ${head.y} ${(frame ? frame.x + frame.width : places.width) - head.width}`, transform: `translate(${head.x} ${head.y})` },
       placedText(head, '', [head.text.slice(0, at), element('span', 'quiet', head.text.slice(at))])),
   ];
@@ -161,6 +161,8 @@ function drawLevel(svg, view, entering) {
     }) : boxGroup(place, { ...part, label: place.name || part.label, line: place.text, chosen: !place.look && places.request }, look);
     boxes.appendChild(group);
   }
+  // The quiet frames around the libraries and the services (33j).
+  for (const { text, ...own } of places.groups || []) frames.append(svgNode('rect', { class: 'frame', rx: 8, ...own }), wordNode({ text, x: own.x + 12, y: own.y + 23 }));
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
   const words = svgNode('g', { class: 'words' }, [
     requestLines(places).map(requestNode),
@@ -179,7 +181,7 @@ function drawLevel(svg, view, entering) {
   }
   const full = routed.length > FULL_LINES;
   const isRequest = places.request || places.flow;
-  put(svg, 'class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? (isRequest ? ' many-pairs' : ' many-lines') : ''}`);
+  put(svg, 'class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${places.frame ? '' : ' has-apps'}${full ? (isRequest ? ' many-pairs' : ' many-lines') : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 

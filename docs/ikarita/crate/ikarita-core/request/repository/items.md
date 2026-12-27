@@ -18,7 +18,7 @@ The description file:
 
 > Puts the Apps in the frames of their folders, in the order of their importance, and hides the last ones behind +N more.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit c5b8486.
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit c5b8486. The code changed after this text.
 
 The doc comment:
 
@@ -36,10 +36,10 @@ None.
 - [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/items.rs:13`](../../../../../../crates/core/src/request/repository/items.rs#L13)
 - [module `ikarita-core::request::inside`](../inside.md) · approximate · `use` line · [`crates/core/src/request/repository/items.rs:14`](../../../../../../crates/core/src/request/repository/items.rs#L14)
 - [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/repository/items.rs:15`](../../../../../../crates/core/src/request/repository/items.rs#L15)
-- [module `ikarita-core::request::repository::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/items.rs:10`](../../../../../../crates/core/src/request/repository/items.rs#L10)
-- [module `ikarita-core::request::repository::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/repository/items.rs:11`](../../../../../../crates/core/src/request/repository/items.rs#L11)
+- [module `ikarita-core::request::repository::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/items.rs:9`](../../../../../../crates/core/src/request/repository/items.rs#L9)
+- [module `ikarita-core::request::repository::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/repository/items.rs:10`](../../../../../../crates/core/src/request/repository/items.rs#L10)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 

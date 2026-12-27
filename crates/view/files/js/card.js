@@ -157,7 +157,8 @@ function makeCard(stage, covered, onSize, onFold) {
     card.classList.toggle('folded', on);
     put(fold, 'aria-expanded', !on);
     sayFold(on ? 'Show the card' : 'Fold the card', on ? UNFOLD : FOLD);
-    body.scrollTop = top;
+    // To set it makes the browser place the complete page.
+    if (top) body.scrollTop = top;
   }
   const below = () => !large() && !folded() && card.offsetTop > stage.clientHeight / 4;
   setLarge(false);

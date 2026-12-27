@@ -16,6 +16,7 @@
 
 const fs = require('node:fs');
 const { ScratchRepo } = require('./repo');
+const { marketPage } = require('./market');
 const { write } = require('./write');
 
 const crateToml = (name, dependencies = '') => `[package]\nname = "${name}"\nversion = "0.1.0"\nedition = "2021"\n${dependencies}`;
@@ -114,6 +115,7 @@ function folderPages(scratch, out, localPage) {
   library.commitAll();
   write(library.root, { [NOT_COMMITTED]: '<?php\n' });
   const pages = {
+    market: marketPage(scratch, out),
     shelf: out(scratch, 'shelf.html'), toolbox: out(scratch, 'toolbox.html'), gems: out(scratch, 'gems.html'), garden: out(scratch, 'garden.html'), library: out(scratch, 'library.html'),
     libraryLocal: localPage(library, ['open', '--since', 'HEAD~1'], out(scratch, 'library-local.html')),
   };

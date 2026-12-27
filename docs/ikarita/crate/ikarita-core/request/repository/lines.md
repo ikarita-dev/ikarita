@@ -33,15 +33,19 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/lines.rs:7`](../../../../../../crates/core/src/request/repository/lines.rs#L7)
-- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/repository/lines.rs:11`](../../../../../../crates/core/src/request/repository/lines.rs#L11)
-- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/repository/lines.rs:12`](../../../../../../crates/core/src/request/repository/lines.rs#L12)
+- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/repository/lines.rs:12`](../../../../../../crates/core/src/request/repository/lines.rs#L12)
+- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/repository/lines.rs:13`](../../../../../../crates/core/src/request/repository/lines.rs#L13)
 - [module `ikarita-core::request::repository::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/lines.rs:9`](../../../../../../crates/core/src/request/repository/lines.rs#L9)
+- [module `ikarita-core::request::repository::services`](services.md) · approximate · `use` line · [`crates/core/src/request/repository/lines.rs:11`](../../../../../../crates/core/src/request/repository/lines.rs#L11)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::request::repository::items`](items.md) · approximate · `use` line · [`crates/core/src/request/repository/items.rs:11`](../../../../../../crates/core/src/request/repository/items.rs#L11)
+- [module `ikarita-core::request::repository::items`](items.md) · approximate · `use` line · [`crates/core/src/request/repository/items.rs:10`](../../../../../../crates/core/src/request/repository/items.rs#L10)
+- [module `ikarita-core::request::repository::services`](services.md) · approximate · `use` line · [`crates/core/src/request/repository/services.rs:11`](../../../../../../crates/core/src/request/repository/services.rs#L11)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
@@ -53,11 +57,14 @@ flowchart TB
   crate__ikarita_core__request__repository__apps["module apps"]
   crate__ikarita_core__request__repository__items["module items"]
   crate__ikarita_core__request__repository__lines["module lines"]:::this
+  crate__ikarita_core__request__repository__services["module services"]
   crate__ikarita_core__request__repository__items -.-> crate__ikarita_core__request__repository__lines
   crate__ikarita_core__request__repository__lines -.-> crate__ikarita_model
   crate__ikarita_core__request__repository__lines -.-> crate__ikarita_core__levels
   crate__ikarita_core__request__repository__lines -.-> crate__ikarita_core__request__changed
   crate__ikarita_core__request__repository__lines -.-> crate__ikarita_core__request__repository__apps
+  crate__ikarita_core__request__repository__lines -.-> crate__ikarita_core__request__repository__services
+  crate__ikarita_core__request__repository__services -.-> crate__ikarita_core__request__repository__lines
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

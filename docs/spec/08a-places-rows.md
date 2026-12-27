@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:02:00+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -393,6 +393,10 @@ LevelPlaces { rows: [{ part, text, note?, more?, x, y, width }],
 BoxPlace    { look: "frame" | "large" | "small", name, text }
 LinePlace   { word: { text, x, y }, quiet: true }
 ```
+
+The first picture of a repository ([33j](/spec/33j-repository-picture.md)) also has
+`groups: [{ text, x, y, width, height }]`: the quiet frames around the libraries
+and around the services, each with its head. They are no parts.
 
 A picture of [33c](/spec/33c-request-map-rust.md) also has these keys:
 

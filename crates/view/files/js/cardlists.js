@@ -27,7 +27,7 @@ function longList(cls, rows) {
 function neighboursOf(part, { levels, relations, parts, top }) {
   // Another App is a box of the picture of the App in the root folder.
   const level = levels.get(part.parent ?? (isCode(part) && part.name !== top ? top : null));
-  const lines = (level ? level.lines : []).filter((line) => !line.removed);
+  const lines = (level ? level.lines : []).filter((line) => !line.removed && parts.has(line.to));
   const frames = level ? framesOf(level, parts) : new Map();
   const items = (mine, other) => lines.filter((item) => item[mine] === part.name && !frames.has(item[other]))
     .map((item) => ({ part: item[other], line: item, direct: directOf(item, relations), reads: folderReads(item, parts, relations) }))

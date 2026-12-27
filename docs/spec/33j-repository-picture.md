@@ -4,7 +4,7 @@ title: "ikarita spec 33j — the first picture of a repository with several Apps
 description: "The first picture of a repository with several Apps: the programs with the way into each one, the libraries with the number of the Apps that use them, the tables and the services below, one line for many relations, the lines that are only on the cards, and the three views."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T04:01:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:02:00+09:00" }
 ---
 
 A repository with several Apps opened on closed folders: `crates/`, with a
@@ -38,13 +38,23 @@ From the left to the right:
    uses (`crate · no App uses it`), and the folders with no App.
 
 A folder with two Apps or more is a frame around them, with `6 programs · 28
-libraries`. An App is never in the frame of another folder: the picture has the
+libraries`. When programs and more than three libraries are in one folder, the
+libraries have a quiet frame of their own with the head `17 libraries`, and the
+folder says only `7 programs`: a joined line ends at this inner frame, and not
+in the space beside the rows. An App is never in the frame of another folder: the picture has the
 tree of the folders. The programs with the most entry points are first, and the
 libraries that the most programs use are first.
 
 **Below: the data stores and the services.** A database names its tables, with
 `read`, `written` or `read and written`. A service has the word of what it does
 on its line, as in 33f.
+
+**Many services are rows in one frame (D1098).** With more than six lines from
+the Apps to the services, a person can not follow each line. Then the services
+have one quiet frame, `Services outside · 13`. Each one is a row: its kind, its
+name, and at the right who asks it (`web, worker`, or `3 use it`). The service
+that the most Apps ask is first. The databases and the content folders keep
+their boxes and their lines: "where is the data" is a first question.
 
 A folder shows at most 8 programs and 10 libraries, then `+18 more`. A click
 on it shows all of them in the same picture.
@@ -62,6 +72,11 @@ on it shows all of them in the same picture.
 - A program has one line to each library that it uses, with `asks`. With more
   than three of them in one folder, it is one line to the frame: `asks 12 of
   28`. The same rule joins the lines from the Apps of one folder to one store.
+- Each App has one line to the frame of the services: `calls 8 of 13`. More than
+  three libraries of one folder have one line together, from the folder. The
+  other end is no part (`services outside`), so no card and no way of Impact
+  has it.
+- A line passes beside a folder that holds none of its ends.
 - **A line from one library to another one is only on the cards.** The head of
   the picture says how many: `90 lines between libraries are on the cards`.
 - A selected box shows each of its own lines, also the ones of a joined line.
@@ -75,7 +90,15 @@ on it shows all of them in the same picture.
   with no change, and the text says `+18 more, 2 changed` when there are too
   many. A joined line says `asks 12 of 28, 1 changed`. The head says how many
   of the lines between the libraries changed. A frame has the mark of an App
-  in it.
+  in it and its border, never its fill: the fill coloured the complete picture.
+- **Change shows the joined line alone**, also when its lines are new, and the
+  single ones with a selection. A new App says `asks 6 of 17`: the sign `+` says
+  that all are new. An App that is gone has one removed line, `asked 2`.
+- **The places are the same in the three views.** The boxes below have the order
+  of the Apps that use them now, and not of the lines that a view draws. A
+  changed library that `+N more` would hide takes the place of the last row with
+  no change; the others keep their order. A changed row keeps its words `4 use
+  it`. A library that only another App asks more does not come in.
 - **Impact.** The walk of [07d](/spec/07d-core-impact.md) goes from App to App,
   and never through a folder: a program does not get a table that only another
   library uses. A selected folder starts the walk at each of its Apps. When
@@ -94,6 +117,6 @@ on it shows all of them in the same picture.
 
 - The page keeps its limits: 224 000 bytes of code, 285 000 bytes of data for
   `example-fleet`, and its first picture in less than 300 ms.
-- A repository with very many services has many rows below. They are not joined.
+- The frame of the services shows each of them: with very many, it is tall.
 - The commands of a program are known only for the libraries that a reader
   knows (for example `clap` and `cobra`).

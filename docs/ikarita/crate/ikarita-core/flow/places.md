@@ -36,7 +36,7 @@ Indirect: 3 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::flow::lines`](lines.md) · approximate · `use` line · [`crates/core/src/flow/lines.rs:6`](../../../../../crates/core/src/flow/lines.rs#L6)
-- [module `ikarita-core::places`](../places.md) · approximate · path in the code · [`crates/core/src/places.rs:266`](../../../../../crates/core/src/places.rs#L266)
+- [module `ikarita-core::places`](../places.md) · approximate · path in the code · [`crates/core/src/places.rs:260`](../../../../../crates/core/src/places.rs#L260)
 
 Indirect: 3 more parts, through the parts above.
 

@@ -24,6 +24,8 @@ const ON_BORDER: u32 = 200;
 const NEAR: u32 = 2;
 /// A step between the small boxes at the side.
 const AVOIDED: u32 = 400;
+/// A step in a frame that holds no end of the line.
+const FOREIGN: u32 = 40;
 /// A port away from the middle of its side costs a little.
 const OFF_MIDDLE: u32 = 1;
 
@@ -80,7 +82,11 @@ pub(super) struct Router {
     /// True for the lines that only a selected end shows: after some steps,
     /// a good route is enough, and not the best one.
     pub quiet: bool,
+    /// True when a line passes beside a frame that holds none of its ends.
+    pub closed: bool,
     frames: Vec<Rect>,
+    /// The frames around each point, one bit for each of the first 32.
+    holders: Vec<u32>,
     search: Search,
 }
 
@@ -99,7 +105,9 @@ impl Router {
             used: [vec![Used::No; count], vec![Used::No; count]],
             direct: false,
             quiet: false,
+            closed: false,
             frames: Vec::new(),
+            holders: vec![0; count],
             search: Search::new(count * 4),
         }
     }
@@ -152,6 +160,14 @@ impl Router {
 
     /// A line passes this border only when it must.
     pub(super) fn frame(&mut self, rect: &Rect) {
+        if let Some(bit) = u32::try_from(self.frames.len())
+            .ok()
+            .and_then(|at| 1u32.checked_shl(at))
+        {
+            for (at, _, _) in self.cells(rect) {
+                self.holders[at] |= bit;
+            }
+        }
         self.frames.push(*rect);
         let wide = Rect {
             x: rect.x - GRID,
@@ -200,6 +216,16 @@ impl Router {
             }
         }
         ports
+    }
+
+    /// The frames that hold none of the two ends.
+    fn foreign(&self, from: &End, to: &End) -> u32 {
+        let holds = |frame: &Rect, end: &End| {
+            frame.has(end.rect.x, end.rect.y) && frame.has(end.rect.right(), end.rect.bottom())
+        };
+        let frames = self.frames.iter().take(32).enumerate();
+        let foreign = frames.filter(|(_, own)| !holds(own, from) && !holds(own, to));
+        foreign.fold(0, |all, (at, _)| all | 1 << at)
     }
 
     /// The step from a point in a direction, as its lower end and its axis.

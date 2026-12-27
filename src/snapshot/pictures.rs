@@ -8,7 +8,7 @@ use ikarita_core::{BoxPlace, FramePlace, Level, LevelFacts, LevelLine, LevelPlac
 use ikarita_model::{Map, StableName};
 
 use super::route::short;
-use crate::places_json::request::{ArrowLine, FlowData, QuietData, RowData, WordData};
+use crate::places_json::request::{ArrowLine, FlowData, GroupData, QuietData, RowData, WordData};
 use crate::places_json::{HeadData, Number, SnapshotBox, SnapshotPath};
 
 /// A level with its places.
@@ -110,6 +110,8 @@ pub(super) struct Picture<'a> {
     #[serde(skip_serializing_if = "Option::is_none")]
     request: Option<Option<ArrowLine<'a>>>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    groups: Option<Vec<GroupData<'a>>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     quiet: Option<Option<QuietData<'a>>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     flow: Option<Option<FlowData<'a>>>,
@@ -181,6 +183,8 @@ impl<'a> Writer<'a> {
             request: (has(placed.request.is_some())
                 && is_new(&|own| own.request == placed.request))
             .then(|| placed.request.as_ref().map(ArrowLine::of)),
+            groups: (has(!placed.groups.is_empty()) && is_new(&|own| own.groups == placed.groups))
+                .then(|| placed.groups.iter().map(GroupData::of).collect()),
             quiet: (has(placed.quiet.is_some()) && is_new(&|own| own.quiet == placed.quiet))
                 .then(|| placed.quiet.as_ref().map(QuietData::of)),
             flow: (has(placed.flow.is_some()) && is_new(&|own| own.flow == placed.flow))

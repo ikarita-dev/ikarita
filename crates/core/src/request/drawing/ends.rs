@@ -25,7 +25,18 @@ impl<'a> Drawing<'a> {
             boxes.find(|placed| &placed.item.part == name)
         };
         let mut middles: BTreeMap<&StableName, Vec<i32>> = BTreeMap::new();
-        for (line, look) in picture.lines.iter().zip(&request.lines) {
+        // The same places in each view, also when the lines are others (33j).
+        let sides = request.repository.as_ref().map(|own| &own.users);
+        for (name, users) in picture.boxes.iter().filter_map(|item| {
+            let own = sides?.get(&item.part)?;
+            Some((&item.part, own))
+        }) {
+            let all = repository::MIDDLES.iter().zip(users);
+            let all = all.flat_map(|(x, count)| std::iter::repeat_n(*x, *count));
+            middles.insert(name, all.collect());
+        }
+        let lines = picture.lines.iter().zip(&request.lines);
+        for (line, look) in lines.filter(|_| sides.is_none()) {
             if look.quiet || (line.removed && !all) {
                 continue;
             }
@@ -84,15 +95,23 @@ impl<'a> Drawing<'a> {
             .collect()
     }
 
-    /// The end of a line: the libraries of a folder, and not its frame (33j).
-    pub(super) fn end_of(&self, to: &StableName, ends: &BTreeMap<&StableName, End>) -> Option<End> {
-        let end = *ends.get(to)?;
-        let column = self.request.repository.as_ref();
-        let column = column.and_then(|_| repository::column(&self.layout, to));
-        Some(column.map_or(end, |rect| End {
-            rect,
-            frame: false,
-            ..end
-        }))
+    /// The end of a line: the quiet frame of the libraries or the services
+    /// (33j), and not the folder.
+    pub(super) fn end_of(
+        &self,
+        at: usize,
+        to: &StableName,
+        ends: &BTreeMap<&StableName, End>,
+    ) -> Option<End> {
+        // Each line has its own way: its words say what this App asks.
+        let mut groups = self.layout.groups.iter();
+        if let Some(group) = groups.find(|own| own.end == *to) {
+            return Some(End {
+                rect: group.rect,
+                number: ends.len() + at,
+                frame: true,
+            });
+        }
+        ends.get(to).copied()
     }
 }

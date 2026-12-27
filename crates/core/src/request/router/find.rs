@@ -3,8 +3,8 @@
 use super::far::Far;
 use super::search::{NONE, Search};
 use super::{
-    AVOIDED, BESIDE_SAME, BORDER, CORNER, CROSSING, End, NEAR, ON_BORDER, ON_LINE, Router, STEP,
-    Used,
+    AVOIDED, BESIDE_SAME, BORDER, CORNER, CROSSING, End, FOREIGN, NEAR, ON_BORDER, ON_LINE, Router,
+    STEP, Used,
 };
 use crate::request::shapes::{GRID, Rect};
 
@@ -44,6 +44,11 @@ impl Router {
             let state = at * 4 + out;
             search.reach(state, off, NONE, off + left(state));
         }
+        let foreign = if self.closed {
+            self.foreign(from, to)
+        } else {
+            0
+        };
         let mut found = None;
         let mut steps = 0;
         while let Some((least_cost, cost, state)) = search.next() {
@@ -95,6 +100,9 @@ impl Router {
                 }
                 if self.avoided[next] {
                     price += AVOIDED;
+                }
+                if self.holders[next] & foreign != 0 {
+                    price += FOREIGN;
                 }
                 if self.near[next] && !goal {
                     price += NEAR;

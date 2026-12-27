@@ -6,9 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::StableName;
 
-use super::Repository;
 use super::apps::{App, Apps, Kind};
-use super::lines::Pair;
+use super::lines::{LINES, Pair};
+use super::{Repository, is_library};
 use crate::levels::{folder_name, part_folder};
 use crate::request::changed::{Changed, Choice, More, choose};
 use crate::request::inside::row;
@@ -18,6 +18,11 @@ use crate::request::{Item, Look};
 /// The most programs and the most libraries of one folder.
 const PROGRAMS: usize = 8;
 const LIBRARIES: usize = 10;
+
+/// True when there are programs and libraries.
+fn is_mixed(items: &[Item]) -> bool {
+    items.iter().any(is_library) && !items.iter().all(is_library)
+}
 
 impl Apps<'_> {
     pub(super) fn items(
@@ -32,7 +37,10 @@ impl Apps<'_> {
         for line in &self.first.lines {
             let is_same = !line.removed && before.contains(&(line.from.clone(), line.to.clone()));
             if !is_same && !self.is_between(&line.from, &line.to) {
-                near.extend([&line.from, &line.to]);
+                near.insert(&line.from);
+                // A library does not change because another App asks it: the
+                // rows keep their places, and the joined line says it.
+                near.extend((!self.is(&line.to, Kind::Library)).then_some(&line.to));
             }
         }
         let is_changed = |app: &App| {
@@ -118,9 +126,14 @@ impl Apps<'_> {
             let texts = words.iter().zip(numbers).zip(gone);
             let texts = texts.map(|(((one, many), all), gone)| (all - gone, one, many));
             let texts = texts.filter(|own| own.0 > 0);
-            let texts: Vec<String> = texts
+            let mut texts: Vec<String> = texts
                 .map(|(all, one, many)| count(all, one, many))
                 .collect();
+            // The quiet frame around many libraries says their number.
+            if is_mixed(&inside) && self.libraries_of(&name) > LINES {
+                own.libraries
+                    .extend(texts.pop().map(|text| (name.clone(), text)));
+            }
             if hidden.iter().any(|own| own.count > 0) {
                 own.hidden.insert(name.clone(), (hidden[0], hidden[1]));
             }

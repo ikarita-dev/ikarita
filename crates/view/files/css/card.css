@@ -88,8 +88,8 @@
 
 /* Entry points and pages. */
 .entry { padding: 4px 0; }
-.entry-head { position: relative; padding-left: 42px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-.entry-badge { left: 0; top: 1px; min-width: 34px; text-align: center; }
+.entry-head { display: flex; align-items: baseline; gap: 8px; }
+.entry-badge { flex-shrink: 0; min-width: 34px; text-align: center; }
 .entry-label { font-size: 12px; font-weight: 500; }
 .entry-place { padding-left: 42px; }
 .item-chip {

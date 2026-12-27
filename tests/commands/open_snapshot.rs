@@ -237,7 +237,7 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
         }
         // The first picture of a repository, and what `+N more` hides (33j).
         if level["open"].is_null() {
-            expected.extend(["full", "request", "rows"]);
+            expected.extend(["full", "groups", "request", "rows"]);
         }
         // The view Change, with only what is not the same.
         if let Some(change) = level.get("change") {

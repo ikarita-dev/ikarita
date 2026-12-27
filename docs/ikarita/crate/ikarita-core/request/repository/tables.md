@@ -45,7 +45,7 @@ None.
 
 - [module `ikarita-core::request::repository::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/apps.rs:8`](../../../../../../crates/core/src/request/repository/apps.rs#L8)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

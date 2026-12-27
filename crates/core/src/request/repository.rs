@@ -16,10 +16,13 @@ mod apps;
 mod items;
 mod layout;
 mod lines;
+mod services;
 mod tables;
 
 use apps::Apps;
-pub(super) use layout::{column, layout, outside_boxes};
+pub(super) use layout::{MIDDLES, layout, outside_boxes};
+use services::Services;
+pub(crate) use services::is_group;
 
 /// What the first picture has besides its boxes and its lines.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -34,6 +37,13 @@ pub struct Repository {
     pub hidden: BTreeMap<StableName, (More, More)>,
     /// The Apps of each folder, also the ones with no box.
     pub folders: BTreeMap<StableName, Vec<StableName>>,
+    /// The number of the libraries of each folder that has programs too.
+    pub libraries: BTreeMap<StableName, String>,
+    /// The services, when they have a frame of their own.
+    pub services: Option<Services>,
+    /// How many programs and how many libraries use each box below: its place
+    /// is near them, and it is the same in each view.
+    pub users: BTreeMap<StableName, [usize; 2]>,
     /// The lines from one library to another: only the cards have them.
     pub between: More,
 }
@@ -110,6 +120,8 @@ fn make(
     let found = apps.lines(&items, &before, changed);
     own.between = found.between;
     own.folders = apps.folders();
+    own.services = apps.services();
+    own.users = apps.users_below();
     let mut boxes: BTreeMap<StableName, PictureBox> = BTreeMap::new();
     for item in super::all_items(&items) {
         boxes.insert(

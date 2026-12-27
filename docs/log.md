@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- The first picture of a repository is easier to follow ([33j](/spec/33j-repository-picture.md), D1098): quiet frames around the libraries and around many services, one line for each App also in the view Change, and the same places in the three views. On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.
 - The first picture of a repository with several Apps: the programs with the way into each one, the libraries with the number of the Apps that use them, and the tables and services below ([33j](/spec/33j-repository-picture.md), D1089). On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.
 - An open folder keeps each relation of its files for the card and for Impact, also with a file that has no box ([33i](/spec/33i-inside-a-folder.md), D1097). A hidden line gets its drawing only when something can show it ([12b](/spec/12b-page-map.md)). On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.
 - The snapshot is version 21 ([14a](/spec/14a-sharing.md), "The levels"; D1096): each value of a level is there one time, so the page of a large repository is smaller and no fact is left out. On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.

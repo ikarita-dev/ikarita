@@ -2,12 +2,13 @@
 //! draws them.
 
 use super::drawing::Drawing;
+use super::layout::Group;
 use super::shapes::{GRID, Rect, text_width};
-use super::{Item, Request};
+use super::{Item, Look, Request};
 use crate::levels::{Band, LevelPicture};
 use crate::places::{
-    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, QuietPlace,
-    QuietPlaces, RequestPlace, RowPlace, WordPlace, path_places,
+    Arrow, BoxPlace, Decimal, Direction, FramePlace, GroupPlace, HeadPlace, LevelPlaces, LinePlace,
+    QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, path_places,
 };
 use ikarita_model::StableName;
 
@@ -91,6 +92,14 @@ impl Drawing<'_> {
             kind: None,
             aside: self.request.lists.get(&item.part).cloned(),
         }));
+        // A service in its frame is a row, with who asks it (33j).
+        let services = self.request.repository.as_ref();
+        if let Some(services) = services.and_then(|own| own.services.as_ref()) {
+            for place in boxes.iter_mut().filter(|own| services.has(&own.part)) {
+                place.look = Some(Look::Small);
+                place.text = services.users(&place.part).cloned();
+            }
+        }
         let looks = &self.request.lines;
         let lines = routed
             .routes
@@ -209,6 +218,7 @@ impl Drawing<'_> {
                 others: requests.collect(),
                 ..first
             }),
+            groups: self.layout.groups.iter().map(group_place).collect(),
             flow: None,
             now: None,
         }
@@ -233,6 +243,17 @@ impl Drawing<'_> {
                 })
                 .collect(),
         })
+    }
+}
+
+fn group_place(group: &Group) -> GroupPlace {
+    let rect = &group.rect;
+    GroupPlace {
+        text: group.text.clone(),
+        x: decimal(rect.x),
+        y: decimal(rect.y),
+        width: decimal(rect.width),
+        height: decimal(rect.height),
     }
 }
 

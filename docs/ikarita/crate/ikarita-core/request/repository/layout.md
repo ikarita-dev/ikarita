@@ -18,7 +18,7 @@ The description file:
 
 > Gives each program, library and quiet folder its place on the first picture of a repository.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit c5b8486.
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit c5b8486. The code changed after this text.
 
 The doc comment:
 
@@ -33,13 +33,16 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:5`](../../../../../../crates/core/src/request/repository/layout.rs#L5)
-- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:8`](../../../../../../crates/core/src/request/repository/layout.rs#L8)
-- [module `ikarita-core::places`](../../places.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:9`](../../../../../../crates/core/src/request/repository/layout.rs#L9)
-- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:10`](../../../../../../crates/core/src/request/repository/layout.rs#L10)
-- [module `ikarita-core::request::inside`](../inside.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:11`](../../../../../../crates/core/src/request/repository/layout.rs#L11)
-- [module `ikarita-core::request::layout`](../layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/layout.rs:12`](../../../../../../crates/core/src/request/repository/layout.rs#L12)
-- [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:13`](../../../../../../crates/core/src/request/repository/layout.rs#L13)
-- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/layout.rs:14`](../../../../../../crates/core/src/request/repository/layout.rs#L14)
+- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:9`](../../../../../../crates/core/src/request/repository/layout.rs#L9)
+- [module `ikarita-core::places`](../../places.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:10`](../../../../../../crates/core/src/request/repository/layout.rs#L10)
+- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:11`](../../../../../../crates/core/src/request/repository/layout.rs#L11)
+- [module `ikarita-core::request::inside`](../inside.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:12`](../../../../../../crates/core/src/request/repository/layout.rs#L12)
+- [module `ikarita-core::request::layout`](../layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/layout.rs:13`](../../../../../../crates/core/src/request/repository/layout.rs#L13)
+- [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:14`](../../../../../../crates/core/src/request/repository/layout.rs#L14)
+- [module `ikarita-core::request::repository::services`](services.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:8`](../../../../../../crates/core/src/request/repository/layout.rs#L8)
+- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/layout.rs:15`](../../../../../../crates/core/src/request/repository/layout.rs#L15)
+
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 

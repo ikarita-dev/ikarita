@@ -237,6 +237,24 @@ impl<'a> Apps<'a> {
         found
     }
 
+    /// The programs and the libraries that use each part outside. The ones of a
+    /// removed line count only when there is no other one.
+    pub(super) fn users_below(&self) -> BTreeMap<StableName, [usize; 2]> {
+        let mut found: BTreeMap<StableName, [usize; 2]> = BTreeMap::new();
+        for removed in [false, true] {
+            let known: BTreeSet<StableName> = found.keys().cloned().collect();
+            let lines = self.first.lines.iter();
+            for line in lines.filter(|line| line.removed == removed) {
+                let has_app = self.is_app(&line.from) && !self.is_app(&line.to);
+                if has_app && !known.contains(&line.to) {
+                    let own = found.entry(line.to.clone()).or_default();
+                    own[usize::from(self.is(&line.from, Kind::Library))] += 1;
+                }
+            }
+        }
+        found
+    }
+
     /// True when the picture says more than the boxes of the folders: a
     /// program uses another App, a table or a service.
     pub(super) fn has_picture(&self) -> bool {

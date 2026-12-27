@@ -211,11 +211,21 @@ fn the_page_of_example_fleet_holds_the_change_since_example_fleet_before() {
         (&first["new"], &first["changed"], &first["removed"]),
         (&Value::from(1), &Value::from(4), &Value::from(1))
     );
-    // The one line for many libraries is new only for the new program.
+    // The one line for many libraries is new only for the new program, and
+    // the program that is gone has one removed line.
     let lines = level["lines"].as_array().expect("lines").iter();
     let joined = lines.filter(|line| line["to"] == "dir:crates");
-    let from: Vec<&Value> = joined.map(|line| &line["from"]).collect();
-    assert_eq!(from, ["crate:fleet-simulator"]);
+    let joined: Vec<(&Value, &Value)> = joined
+        .map(|line| (&line["from"], &line["change"]))
+        .collect();
+    let (gone, new) = ("crate:fleet-legacy-import", "crate:fleet-simulator");
+    assert_eq!(
+        joined,
+        [
+            (&Value::from(gone), &Value::from("removed")),
+            (&Value::from(new), &Value::from("new"))
+        ]
+    );
 }
 
 #[test]

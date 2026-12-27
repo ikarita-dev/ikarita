@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:02:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -212,7 +212,7 @@ SnapshotLevel { open: string | null, ...Picture, change?: Picture,
 Picture { width, height, frame: { x, y, width, height } | null, head,
           path: [{ name, x, y, width }], contains, parts: [Name],
           facts: { parts, relations, outside, noDescription },
-          boxes: [Box], lines: [Line], rows?, request?, quiet?, flow? }
+          boxes: [Box], lines: [Line], rows?, request?, groups?, quiet?, flow? }
 Name    integer | string
 Box     { part: Name, ... } | [integer, x, y] | integer
 Line    [from: Name, to: Name, direct: integer | null, insideCount: integer,

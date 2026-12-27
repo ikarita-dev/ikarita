@@ -42,9 +42,12 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::request::repository::items`](items.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/items.rs:10`](../../../../../../crates/core/src/request/repository/items.rs#L10)
+- [module `ikarita-core::request::repository::items`](items.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/items.rs:9`](../../../../../../crates/core/src/request/repository/items.rs#L9)
 - [module `ikarita-core::request::repository::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/lines.rs:9`](../../../../../../crates/core/src/request/repository/lines.rs#L9)
+- [module `ikarita-core::request::repository::services`](services.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/services.rs:10`](../../../../../../crates/core/src/request/repository/services.rs#L10)
 - [module `ikarita-core::request::repository::tables`](tables.md) · approximate · `use` line · [`crates/core/src/request/repository/tables.rs:8`](../../../../../../crates/core/src/request/repository/tables.rs#L8)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

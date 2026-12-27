@@ -19,7 +19,7 @@
 .box.m-affected .shape { fill: var(--box); stroke-dasharray: 1.6 3.4; stroke-linecap: round; stroke-width: 2; }
 .box.indirect .shape, .box.i-uses .shape { fill: var(--box); stroke-width: 1; }
 .box.marked.selected .shape, .box.marked.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
-.box.marked .kind, .box.marked .chip.outside-word { color: var(--soft); }
+.box.marked :is(.kind, .item-text, .outside-word) { color: var(--soft); }
 .box.m-removed .label { text-decoration: line-through; text-decoration-thickness: 1.5px; }
 /* The words of a mark are inside the box, where no line goes (12c): first
    on line 1, where the kind word and the chips show only when they fit

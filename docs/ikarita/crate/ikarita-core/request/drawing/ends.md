@@ -18,7 +18,7 @@ The description file:
 
 > Finds where the lines of a picture may start and end at each box.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit c5b8486.
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit c5b8486. The code changed after this text.
 
 The doc comment:
 

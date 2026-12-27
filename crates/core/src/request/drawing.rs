@@ -53,12 +53,18 @@ impl<'a> Drawing<'a> {
             let layout = inside::layout(open, items, request, inside, picture);
             return Drawing::around(picture, request, layout, all);
         }
-        if request.repository.is_some() {
-            let layout = repository::layout(items, request, picture);
+        if let Some(own) = &request.repository {
+            let mut layout = repository::layout(items, request, picture);
             let (boxes, middles) = Drawing::ends_of(picture, request, &layout, all);
+            let services = own.services.as_ref();
+            let is_row = |item: &&PictureBox| services.is_some_and(|own| own.has(&item.part));
+            let (rows, boxes): (Vec<_>, Vec<_>) = boxes.into_iter().partition(is_row);
             let place =
                 |frame: &Rect| outside::place(picture, &boxes, &middles, frame, &request.notes);
-            let outside = repository::outside_boxes(&layout, place);
+            let outside = repository::outside_boxes(&layout, services, &rows, place);
+            layout
+                .groups
+                .extend(services.and_then(|own| own.group(&outside)));
             return Drawing {
                 picture,
                 request,
@@ -149,6 +155,8 @@ impl<'a> Drawing<'a> {
                 width,
                 height: 3 * GRID,
             });
+            // A line passes beside a folder that has none of its ends.
+            router.closed = true;
             // Only the ways into the programs are at the left.
             router.avoid(&Rect {
                 x: 0,
@@ -229,7 +237,7 @@ impl<'a> Drawing<'a> {
                 let line = &self.picture.lines[at];
                 let route = ends
                     .get(&line.from)
-                    .zip(self.end_of(&line.to, &ends))
+                    .zip(self.end_of(at, &line.to, &ends))
                     .filter(|_| !on_cards.contains(&at))
                     .and_then(|(from, to)| router.route(from, &to))
                     .unwrap_or_default();

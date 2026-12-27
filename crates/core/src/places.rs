@@ -12,6 +12,7 @@ mod aspect;
 #[cfg(any(test, feature = "reference"))]
 pub mod checks;
 mod frame;
+mod frames;
 mod holder;
 mod items;
 mod layout;
@@ -31,6 +32,7 @@ use crate::levels::{Band, LevelPicture};
 use crate::request::Look;
 
 pub use arrow::{Arrow, Direction};
+pub use frames::{FramePlace, GroupPlace};
 pub(crate) use items::{outside_size, path_width};
 pub use number::Decimal;
 pub(crate) use of_request::path_places;
@@ -165,6 +167,8 @@ pub struct LevelPlaces {
     pub request: Option<RequestPlace>,
     /// The shared lines of an App with no fixed folder names (33c).
     pub flow: Option<FlowPlaces>,
+    /// The quiet frames around rows that are no folder (33j).
+    pub groups: Vec<GroupPlace>,
     /// The top folders with no part in the picture (33a, D759).
     pub quiet: Option<QuietPlaces>,
     /// The places that the structure view and the impact view draw, when
@@ -172,16 +176,6 @@ pub struct LevelPlaces {
     /// picture without the boxes of the change view only and without the
     /// room of their rows. Its lines have the order of `lines`.
     pub now: Option<Box<LevelPlaces>>,
-}
-
-/// The frame of the open part, with its height and its height of now.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct FramePlace {
-    pub x: Decimal,
-    pub y: Decimal,
-    pub width: Decimal,
-    pub height: Decimal,
-    pub height_now: Decimal,
 }
 
 /// The box of the open part, at the top left of the frame.

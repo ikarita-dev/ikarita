@@ -1,6 +1,6 @@
 /* The picture of an App that follows a request (33a): the open folders,
    the small items, the rows, the words, and the quiet boxes (D759). */
-.open-folder .shape { fill: var(--frame-fill); stroke: var(--line-bright); }
+.open-folder .shape { fill: var(--frame-fill) !important; stroke: var(--line-bright); }
 .item .text { flex-direction: row; align-items: center; gap: 7px; padding: 0 11px; white-space: nowrap; }
 .item-line { display: flex; flex-wrap: wrap; width: 100%; height: 100%; overflow: hidden; }
 .item-head { gap: 7px; min-width: 0; max-width: 100%; height: 100%; margin-right: 7px; }
@@ -17,7 +17,7 @@
 #map .icon, .inside-list .icon { fill: none; stroke: var(--muted); }
 .marked .slash { color: inherit; }
 .item-text { margin-left: auto; }
-.item.marked .item-text:not(.address), .counted .item-text, .item .stale-word { display: none; }
+.quiet-box.marked .item-text, .counted .item-text, .item .stale-word { display: none; }
 /* The sign takes the place of the icon: the name keeps its room (D789). */
 .item.marked:not(.quiet-box) .icon { display: none; }
 .open-folder .mark-word, .small:not(.quiet-box) .mark-word { order: -1; width: 14px; padding: 0; text-align: center; }
@@ -32,7 +32,7 @@
 .more-row { border: 0; background: none; color: var(--accent-fill); }
 .more-row:hover { color: var(--text); }
 .line-word { fill: var(--soft); font: 12px var(--mono); pointer-events: none; }
-.quiet-line:not(.chosen, .marked) { display: none; }
+.quiet-line:not(.chosen, .marked), .has-apps.view-change .quiet-line:not(.chosen) { display: none; }
 .request .path { fill: none; stroke: var(--accent); opacity: var(--rest); }
 .request .head { fill: var(--accent); opacity: var(--rest); }
 /* The columns of `src/` (33c). A real pair shows with its box. */

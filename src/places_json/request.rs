@@ -5,7 +5,7 @@
 use serde::Serialize;
 
 use ikarita_core::{
-    BoxPlace, FlowPlaces, LevelPlaces, QuietPlaces, RequestPlace, RowPlace, WordPlace,
+    BoxPlace, FlowPlaces, GroupPlace, LevelPlaces, QuietPlaces, RequestPlace, RowPlace, WordPlace,
 };
 use ikarita_model::StableName;
 
@@ -16,13 +16,15 @@ pub(super) fn is_false(value: &bool) -> bool {
     !value
 }
 
-/// The keys of a level: `rows`, `request`, `quiet` and `flow`.
+/// The keys of a level: `rows`, `request`, `groups`, `quiet` and `flow`.
 #[derive(Serialize)]
 pub(super) struct RequestData<'a> {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     rows: Vec<RowData<'a>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     request: Option<ArrowLine<'a>>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    groups: Vec<GroupData<'a>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     quiet: Option<QuietData<'a>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -34,6 +36,7 @@ impl<'a> RequestData<'a> {
         RequestData {
             rows: placed.rows.iter().map(RowData::of).collect(),
             request: placed.request.as_ref().map(ArrowLine::of),
+            groups: placed.groups.iter().map(GroupData::of).collect(),
             quiet: placed.quiet.as_ref().map(QuietData::of),
             flow: placed.flow.as_ref().map(FlowData::of),
         }
@@ -116,6 +119,28 @@ impl<'a> ArrowLine<'a> {
             arrow: ArrowData::of(&request.arrow),
             word: WordData::of(&request.word),
             others: request.others.iter().map(ArrowLine::of).collect(),
+        }
+    }
+}
+
+/// `{ text, x, y, width, height }`.
+#[derive(Serialize)]
+pub(crate) struct GroupData<'a> {
+    text: &'a str,
+    x: Number,
+    y: Number,
+    width: Number,
+    height: Number,
+}
+
+impl<'a> GroupData<'a> {
+    pub(crate) fn of(group: &'a GroupPlace) -> Self {
+        GroupData {
+            text: &group.text,
+            x: Number(group.x),
+            y: Number(group.y),
+            width: Number(group.width),
+            height: Number(group.height),
         }
     }
 }

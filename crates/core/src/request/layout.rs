@@ -68,6 +68,16 @@ pub(super) struct PlacedRow<'a> {
     pub rect: Rect,
 }
 
+/// A quiet frame around some rows that are no folder (33j): a joined line ends
+/// at it.
+#[derive(Clone, Debug)]
+pub(super) struct Group {
+    /// The end of the lines to it.
+    pub end: StableName,
+    pub text: String,
+    pub rect: Rect,
+}
+
 /// The boxes, the rows and the frame of one App.
 #[derive(Debug, Default)]
 pub(super) struct Layout<'a> {
@@ -75,6 +85,7 @@ pub(super) struct Layout<'a> {
     /// A frame before the boxes in it.
     pub boxes: Vec<Placed<'a>>,
     pub rows: Vec<PlacedRow<'a>>,
+    pub groups: Vec<Group>,
     /// The top folders with no part, and the size of their boxes.
     pub quiet: Vec<(&'a TopFolder, Rect)>,
     /// The free space below each column: its x, its y and its width.
