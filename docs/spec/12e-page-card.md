@@ -434,8 +434,9 @@ the scale and the place of the picture stay.
 - The folded card is one line at the same top right corner, 44 px high: the
   name in 15 px, the kind word, and one button with the icon `M4 6l4 4 4-4`,
   `Show the card`. It is as wide as its words, and at most as wide as the
-  card (380 px). A longer name ends with `…`; the kind has at most 45 % of the
-  line.
+  card (380 px). Only a line with no more room cuts a word, with `…`: a
+  short kind (`FOLDER`) is always complete, a long name uses all other room,
+  and when both are long the name has three fifths.
 - The two words are the label and the tooltip of one button, with
   `aria-expanded`. So the focus stays on the button that shows the opposite.
 - `Show the card` gives the same card at the same scroll place. The picture

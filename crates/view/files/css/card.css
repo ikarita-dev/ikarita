@@ -181,12 +181,14 @@
   .card.large .card-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
 }
 
-/* The folded card (D1076): the name, its kind and one button. */
+/* The folded card (D1076): the name, its kind and one button. In a line with
+   no more room, the name has three fifths and the kind the rest: each one
+   gives the other what it does not need. */
 .folded { bottom: auto; width: auto; max-width: 380px; }
 .folded .card-fold { right: 8px; }
 .folded .card-body { overflow: hidden; padding: 11px 50px 11px 16px; container: none; }
-.folded .card-head { display: flex; align-items: center; gap: 10px; padding: 0; }
-.folded .card-label { font-size: 15px; }
-.folded .card-kind { flex-shrink: 0; max-width: 45%; margin: 0; }
+.folded .card-head { display: grid; grid-template-columns: repeat(5, minmax(0, max-content)); align-items: center; padding: 0; }
+.folded .card-label { grid-column: span 3; font-size: 15px; }
+.folded .card-kind { grid-column: span 2; margin: 0 0 0 10px; }
 .folded :is(.card-label, .kind) { white-space: nowrap; }
 .folded :is(.card-head ~ *, .card-head > :not(.card-label, .card-kind), .card-kind > * + *, wbr) { display: none; }

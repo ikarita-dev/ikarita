@@ -132,15 +132,39 @@ test('a followed address keeps its lights and its numbers under the folded card'
   await expect(page.locator('#map.follows')).toHaveCount(0);
 });
 
-test('a long name is cut with an ellipsis, and the line is not wider than the card', async ({ page }) => {
-  for (const [name, position] of [['workshop', `follow=${encode('ANY /repairs/{id}/close')}`], ['reading', 'sel=template-folder:templates/ReadingRoomMembershipRequests']]) {
-    await open(page, pages()[name], position);
-    await card(page).locator('h2').evaluate((node) => { node.append('/a-very-long-name-of-a-part/that-has-no-room'); });
-    await fold(page).click();
-    const line = await card(page).boundingBox();
-    expect(line.width, name).toBeLessThanOrEqual(380);
-    expect(line.height, name).toBeLessThan(48);
-    expect(await card(page).locator('h2').evaluate((node) => [node.scrollWidth > node.clientWidth, getComputedStyle(node).textOverflow]), name).toEqual([true, 'ellipsis']);
+// D1076: a word is cut only in a line that has no more room.
+test('a short name and its kind are complete; a long line is cut, and the name has more room', async ({ page }) => {
+  const line = () => card(page).evaluate((node) => {
+    const [name, kind] = ['h2', '.kind'].map((own) => node.querySelector(own));
+    const cut = (own) => own.scrollWidth > own.clientWidth;
+    const wide = (own) => own.getBoundingClientRect().width;
+    return { name: cut(name), kind: cut(kind), more: wide(name) > wide(kind), dots: getComputedStyle(name).textOverflow + getComputedStyle(kind).textOverflow, width: wide(node), height: node.offsetHeight };
+  });
+  const long = (own) => card(page).locator(own).evaluate((node) => { node.append(' and-many-more-words that-have-no-room-in-one-line'); });
+  const whole = { name: false, kind: false };
+  const folder = 'sel=js-folder:app';
+  const way = `follow=${encode('/repairs/new')}`;
+  for (const [position, longer, expected] of [
+    [folder, [], whole], ['sel=js-folder:lib', [], whole], ['sel=js-file:app/bikes/page.tsx', [], whole], ['sel=database:postgresql', [], whole], [way, [], whole],
+    [folder, ['h2'], { name: true, kind: false }],
+    [folder, ['.kind'], { name: false, kind: true }],
+    [way, ['h2'], { name: true, kind: true, more: true }],
+    [way, ['h2', '.kind'], { name: true, kind: true, more: true }],
+  ]) {
+    for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      const words = `${position} ${longer} ${size.width}`;
+      await page.setViewportSize(size);
+      // A new visit: another position alone keeps the card folded.
+      await page.goto('about:blank');
+      await open(page, pages().cycles, position);
+      for (const own of longer) await long(own);
+      await fold(page).click();
+      const found = await line();
+      expect(found, words).toMatchObject({ ...expected, dots: 'ellipsisellipsis' });
+      expect(found.width, words).toBeLessThanOrEqual(position === way ? Math.min(380, size.width - 20) : 380);
+      if (longer.length > 0) expect(found.width, words).toBeGreaterThan(365);
+      expect(found.height, words).toBeLessThan(48);
+    }
   }
 });
 
