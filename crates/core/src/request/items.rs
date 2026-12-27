@@ -131,6 +131,7 @@ impl<'m> Builder<'_, 'm> {
                 whole: false,
                 leaf: None,
                 opened: None,
+                about: None,
             })
             .collect()
     }
@@ -181,6 +182,7 @@ impl<'m> Builder<'_, 'm> {
             whole: is_whole,
             leaf: None,
             opened: None,
+            about: None,
         }
     }
 

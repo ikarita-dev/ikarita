@@ -8,7 +8,7 @@ const QUIET_HEIGHT = 42;
 // The outline of a folder or a file, 14 × 11 px, as in the list.
 function pathIcon(folder) {
   const paths = folder ? ['M0.5 0.5H5L6.5 2.5H13.5V10.5H0.5Z', 'M0.5 4H13.5'] : ['M2.5 0.5H8L11.5 4V10.5H2.5Z'];
-  return svgElement('svg', { class: 'icon folder-icon', width: 14, height: 11, 'aria-hidden': 'true' }, paths.map((d) => svgElement('path', { d })));
+  return svgNode('svg', { class: 'icon folder-icon', width: 14, height: 11, 'aria-hidden': 'true' }, paths.map((d) => svgNode('path', { d })));
 }
 
 // A name with a quiet final `/`, after its icon.
@@ -23,15 +23,15 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const head = [pathName(place.name, 'label', frame), markWord('mark-word'), markWord('stale-word')];
+  const head = [pathName(place.name, 'label', frame), markWord('mark-word'), markWord('stale-word'), frame && look.outside && element('span', 'chip', 'outside')];
   const end = frame && !place.text ? insideButton(look)
     : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
-  return svgElement('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
+  return svgNode('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
     boxShape(place, frame ? 8 : 2.5),
     placedText({ width: place.width, height: frame ? 40 : place.height }, '',
       // What does not fit goes to a line that is not seen: the name is never cut for it (D789).
-      frame || quiet ? [head, end] : element('div', 'item-line', [element('span', 'item-head', head), end])),
-    svgElement('title', {}, place.more ? `${label}: ${place.more}` : label),
+      frame || quiet ? [head, end] : [element('div', 'item-line', [element('span', 'item-head', head), end]), place.aside && element('div', 'about', place.aside)]),
+    svgNode('title', {}, place.more ? `${label}: ${place.more}` : label),
   ]);
 }
 
@@ -88,23 +88,23 @@ function makePictures(levels) {
 function rowNode(row, open, holder) {
   const content = row.more ? actionButton('more-row', row.text, () => open(row.part))
     : element('div', 'frame-row', [pathName(row.text, 'row-name'), row.note && element('span', 'item-text', row.note)], { 'data-path': `${pathOf(holder)}/${row.text}` });
-  return svgElement('foreignObject', { x: row.x, y: row.y, width: row.width, height: ROW_HEIGHT }, content);
+  return svgNode('foreignObject', { x: row.x, y: row.y, width: row.width, height: ROW_HEIGHT }, content);
 }
 
 function wordNode(word) {
-  return svgElement('text', { class: 'line-word', x: word.x, y: word.y }, word.text);
+  return svgNode('text', { class: 'line-word', x: word.x, y: word.y }, word.text);
 }
 
 // The lines of the request: into the way in, then into each other box whose
 // files declare URLs too.
-const requestLines = ({ request }) => (request ? [request, ...(request.others || [])] : []);
+const requestLines = ({ request }) => (request?.path ? [request, ...(request.others || [])] : []);
 
 // The line of the request into the way in, or one line that several boxes
 // share (33c, D833).
 function requestNode({ part, path, arrow, arrows = [arrow], word }) {
-  return svgElement('g', { class: arrow ? 'request' : 'request shared', ...(part && { 'data-part': part }) }, [
-    svgElement('path', { class: 'path', d: path }),
-    arrows.map((own) => svgElement('path', { class: 'head', d: arrowHead(own) })),
+  return svgNode('g', { class: arrow ? 'request' : 'request shared', ...(part && { 'data-part': part }) }, [
+    svgNode('path', { class: 'path', d: path }),
+    arrows.map((own) => svgNode('path', { class: 'head', d: arrowHead(own) })),
     wordNode(word),
   ]);
 }
@@ -145,7 +145,7 @@ function nameFrames({ folders, levels }, { nodes, paths }) {
 function flowBox(place, part, look) {
   const lines = (place.text || '').split('\n');
   const label = partName(part);
-  return svgElement('g', boxAttributes(place, 'box station flow', label, part.name), [
+  return svgNode('g', boxAttributes(place, 'box station flow', label, part.name), [
     boxShape(place),
     placedText(place, '', [
       element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
@@ -154,7 +154,7 @@ function flowBox(place, part, look) {
       markWord('stale-word'),
       lines.map((line, at) => element('div', 'fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
     ]),
-    svgElement('title', {}, label),
+    svgNode('title', {}, label),
   ]);
 }
 

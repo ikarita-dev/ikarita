@@ -13,6 +13,7 @@ use super::Look;
 mod alone;
 mod beside;
 mod changed;
+mod inside;
 mod libraries;
 mod maps;
 mod next;

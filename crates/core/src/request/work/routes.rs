@@ -2,6 +2,7 @@
 
 use ikarita_model::StableName;
 
+use crate::request::Look;
 use crate::request::drawing::Drawing;
 use crate::request::shapes::{GRID, Rect, on_grid};
 
@@ -30,6 +31,10 @@ impl<'a> Drawing<'a> {
     /// The rows of the open folder of the helpers.
     pub(in crate::request) fn rows(&self) -> Vec<&'a StableName> {
         let boxes = self.layout.boxes.iter();
+        if self.request.inside.is_some() {
+            let rows = boxes.filter(|placed| placed.item.look == Look::Small);
+            return rows.map(|placed| &placed.item.part).collect();
+        }
         let opened = boxes.filter(|placed| placed.item.opened.is_some());
         opened
             .flat_map(|placed| &placed.item.items)

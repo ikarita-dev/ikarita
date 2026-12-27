@@ -7,6 +7,10 @@
 .item-line > :not(.item-head) { display: flex; align-items: center; height: 100%; margin-left: auto; }
 .item .label { flex-shrink: 1; min-width: 0; margin: 0; font-size: 12px; }
 .open-folder .label { font-size: 14px; }
+/* A row with the first sentence of its description (33i). */
+.small .text:has(.about) { flex-direction: column; align-items: stretch; gap: 0; }
+.about { height: 24px; }
+.has-request .store .summary { display: block; white-space: pre-line; }
 .has-request .inside { font-size: 11px; line-height: 17px; }
 .has-request .kind, .has-request .badge, .has-request .chip { font-size: 10.5px; }
 .item .icon { flex-shrink: 0; }
@@ -39,7 +43,8 @@
 .station .l1 { flex-wrap: nowrap; height: 20px; margin: -2px 0 -3px; }
 .flow.counted .kind { display: none; }
 .aside-word { flex-shrink: 0; margin-left: auto; color: var(--quiet); }
-.fact-line { line-height: 14.5px; white-space: nowrap; color: var(--soft); }
+.fact-line { line-height: 14.5px; white-space: nowrap; }
+.fact-line, .about { color: var(--soft); }
 /* The words "description not updated" take the place of the last line. */
 .station .stale-word { flex-shrink: 0; line-height: 11px; }
 .station .stale-word:not([hidden]) ~ .fact-line:last-child { display: none; }

@@ -61,6 +61,7 @@ pub(super) fn add(
     for (path, file) in files {
         for table in &file.tables {
             fact(path, &table.table, TableAccess::Read, table.line, true);
+            facts.schemas.push(Place::line(path, table.line));
             names.insert((Form::Drizzle, table.name.clone()), table.table.clone());
         }
         for own in &file.relations {

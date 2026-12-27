@@ -98,6 +98,7 @@ pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
 pub(crate) fn with_data(mut levels: Vec<Level>, map: &Map, tables: &Tables) -> Vec<Level> {
     for level in &mut levels {
         let app = level.open.as_ref().and_then(|open| find(map, open));
+        let app = app.filter(|app| app.role == Role::App);
         let Some(app) = app.filter(|app| says_more(app.kind.as_str())) else {
             continue;
         };

@@ -115,8 +115,8 @@ function cardSections(part, removed, world) {
 
 // A button with only an icon, and the function that gives it its words.
 function iconButton(className, act) {
-  const icon = svgElement('path');
-  const button = actionButton(className, svgElement('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), act);
+  const icon = svgNode('path');
+  const button = actionButton(className, svgNode('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), act);
   return [button, (words, path) => {
     button.setAttribute('aria-label', words);
     button.title = words;

@@ -1566,20 +1566,20 @@
     },
     {
       "open": "js-folder:next/src",
-      "width": 381,
-      "height": 328,
-      "rowCount": 3,
+      "width": 432,
+      "height": 216,
+      "rowCount": 1,
       "frame": {
-        "x": 37.7,
-        "y": 134,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
       },
       "head": {
-        "x": 51.7,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder src · 1 inside"
       },
@@ -1587,43 +1587,58 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 30,
-          "y": 30,
+          "x": 85.7,
+          "y": 24,
           "width": 86.4,
           "height": 34
         },
         {
           "name": "js-app:next",
           "text": "word-next",
-          "x": 150.4,
-          "y": 30,
+          "x": 206.1,
+          "y": 24,
           "width": 94.2,
           "height": 34
         },
         {
           "name": "js-folder:next/src",
           "text": "src",
-          "x": 278.6,
-          "y": 30,
+          "x": 334.3,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M314.6 64C314.6 95 137.3 95 137.3 126L137.3 142L137.3 148",
+      "contains": "M370.3 58V84",
       "boxes": [
         {
           "part": "js-file:next/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 88.3,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "index.ts"
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "js-folder:nuxt/src",

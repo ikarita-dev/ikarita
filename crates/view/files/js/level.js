@@ -38,15 +38,15 @@ function lineGroup(place, line, parts, relations) {
     const how = line ? foundWords(line, directOf(line, relations), folderReads(place, parts, relations)).split('`').join('') : '';
     if (how) title += `, ${how}`;
   }
-  return svgElement('g', {
+  return svgNode('g', {
     class: `line${exact ? '' : ' approximate'}${place.quiet ? ' quiet-line' : ''}`,
     'data-from': place.from,
     'data-to': place.to,
   }, [
-    svgElement('title', {}, title),
-    svgElement('path', { class: 'hit', d: place.path }),
-    svgElement('path', { class: 'path', d: place.path }),
-    svgElement('path', { class: 'head', d: arrowHead(place.arrow) }),
+    svgNode('title', {}, title),
+    svgNode('path', { class: 'hit', d: place.path }),
+    svgNode('path', { class: 'path', d: place.path }),
+    svgNode('path', { class: 'head', d: arrowHead(place.arrow) }),
   ]);
 }
 
@@ -114,7 +114,7 @@ function placedText(place, cls, content) {
   const text = element('div', `text ${cls}`, content);
   text.style.width = `${place.width}px`;
   text.style.height = `${place.height}px`;
-  return svgElement('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }, text);
+  return svgNode('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }, text);
 }
 
 // The height of a path box (20b).
@@ -136,9 +136,9 @@ function pathGroup(places, all, open, go, texts) {
   const head = places.head;
   const at = head.text.lastIndexOf(' · ');
   const nodes = [
-    svgElement('rect', { class: 'frame', rx: 14, ...frame }),
-    svgElement('path', { class: 'contains', d: places.contains }),
-    svgElement('g', { class: 'frame-head', 'data-at': `${head.x} ${head.y} ${frame ? frame.x + frame.width - head.width : 0}`, transform: `translate(${head.x} ${head.y})` },
+    svgNode('rect', { class: 'frame', rx: 14, ...frame }),
+    svgNode('path', { class: 'contains', d: places.contains }),
+    svgNode('g', { class: 'frame-head', 'data-at': `${head.x} ${head.y} ${frame ? frame.x + frame.width - head.width : 0}`, transform: `translate(${head.x} ${head.y})` },
       placedText(head, '', [head.text.slice(0, at), element('span', 'quiet', head.text.slice(at))])),
   ];
   places.path.forEach((item, index) => {
@@ -146,19 +146,19 @@ function pathGroup(places, all, open, go, texts) {
     const next = places.path[index + 1];
     const middle = item.y + PATH_HEIGHT / 2;
     const text = texts[index];
-    if (next) nodes.push(svgElement('path', { class: 'contains', d: `M${item.x + item.width} ${middle}H${next.x}` }));
+    if (next) nodes.push(svgNode('path', { class: 'contains', d: `M${item.x + item.width} ${middle}H${next.x}` }));
     let attributes = { class: 'path-box', transform: `translate(${item.x} ${item.y})` };
     if (last && open !== null) attributes = boxAttributes(item, 'box open-part path-box', text, open);
     else if (!last) attributes = { ...attributes, class: 'path-box crumb', 'aria-hidden': 'true' };
-    const group = svgElement('g', attributes, [
-      svgElement('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
+    const group = svgNode('g', attributes, [
+      svgNode('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
       placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),
-      svgElement('title', {}, text),
+      svgNode('title', {}, text),
     ]);
     if (!last) on(group, 'click', () => go(item.name));
     nodes.push(group);
   });
-  return svgElement('g', { class: 'path-row' }, nodes);
+  return svgNode('g', { class: 'path-row' }, nodes);
 }
 
 // Only the change view shows a box with `changeOnly` and a line with
@@ -169,7 +169,7 @@ function drawLevel(svg, view, entering) {
   const all = view.view === 'change';
   const places = placesOf(level, all);
   // The lines of the data and of the places have the same order (14a).
-  const lines = svgElement('g', { class: 'lines' });
+  const lines = svgNode('g', { class: 'lines' });
   places.lines.forEach((place, at) => {
     // A line to a box that `+N more` hides has no route (33c).
     if (!place.path || (place.removed && !all)) return;
@@ -177,8 +177,8 @@ function drawLevel(svg, view, entering) {
   });
   const shown = places.boxes.filter((place) => all || !place.changeOnly);
   shown.sort((a, b) => a.y - b.y || a.x - b.x);
-  const boxes = svgElement('g', { class: 'boxes' });
-  const frames = svgElement('g', { class: 'frames' });
+  const boxes = svgNode('g', { class: 'boxes' });
+  const frames = svgNode('g', { class: 'frames' });
   const readers = userReaders(parts, relations, new Set(shown.map((place) => place.part)));
   for (const place of shown) {
     const part = parts.get(place.part);
@@ -202,7 +202,7 @@ function drawLevel(svg, view, entering) {
     boxes.appendChild(group);
   }
   for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
-  const words = svgElement('g', { class: 'words' }, [
+  const words = svgNode('g', { class: 'words' }, [
     requestLines(places).map(requestNode),
     places.flow && [places.flow.shared.map(requestNode), places.flow.captions.map(wordNode)],
     places.lines.filter((line) => line.word && !line.quiet && (all || !line.removed)).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),

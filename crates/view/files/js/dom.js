@@ -31,7 +31,7 @@ function breakable(text, after = /(?<=\/)/) {
   return text.split(after).map((piece, at) => [at > 0 && element('wbr'), piece]);
 }
 
-function svgElement(tag, attributes, content) {
+function svgNode(tag, attributes, content) {
   return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
 }
 

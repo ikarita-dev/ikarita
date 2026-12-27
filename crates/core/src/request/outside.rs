@@ -56,13 +56,19 @@ fn in_rows<T>(items: Vec<T>, width: i32, size: impl Fn(&T) -> (bool, i32)) -> Ve
 
 /// The room for the words of a service: its box has no line of facts.
 const NOTE: i32 = 14;
+const NOTE_LINE: i32 = 16;
 /// The width of ten letters of these words, and the room beside them.
 const NOTE_LETTERS: i32 = 72;
 const NOTE_SIDES: i32 = 44;
 
 fn note(item: &PictureBox, notes: &Notes) -> i32 {
-    let has_words = item.outside && notes.contains_key(&item.part);
-    if has_words { NOTE } else { 0 }
+    let words = notes.get(&item.part);
+    let lines = words.map_or(0, |words| words.matches('\n').count());
+    match item.outside && words.is_some() {
+        true => NOTE,
+        // The names of the tables (33i).
+        false => i32::try_from(lines).unwrap_or(0) * NOTE_LINE,
+    }
 }
 
 /// About the height of the boxes below a frame of this width.
@@ -103,8 +109,11 @@ pub(super) fn size(picture: &LevelPicture, item: &PictureBox, notes: &Notes) -> 
         height.ceil() as i32 + note(item, notes),
     );
     // The name of the file is not cut: `package in composer.json`.
-    let words = notes.get(&item.part).filter(|_| item.outside);
-    let words = words.map_or(0, |words| text_width(words, NOTE_LETTERS) + NOTE_SIDES);
+    let words = notes.get(&item.part);
+    let words = words.filter(|words| item.outside || words.contains('\n'));
+    let lines = words.iter().flat_map(|words| words.split('\n'));
+    let widths = lines.map(|line| text_width(line, NOTE_LETTERS) + NOTE_SIDES);
+    let words = widths.max().unwrap_or(0);
     (on_grid(width.max(words)), height)
 }
 
@@ -139,7 +148,14 @@ pub(super) fn place<'a>(
         let (width, height) = size(picture, item, notes);
         (small, middle, width, height, item)
     });
-    let rows = in_rows(list.collect(), frame.width, |item| (item.0, item.2));
+    // Below an open folder with its sides, there is room for one row (33i).
+    let is_one = picture
+        .request
+        .as_ref()
+        .is_some_and(|own| own.inside.is_some());
+    let rows = in_rows(list.collect(), frame.width, |item| {
+        (item.0 && !is_one, item.2)
+    });
     let mut placed = Vec::new();
     let mut y = top(frame);
     for mut row in rows {

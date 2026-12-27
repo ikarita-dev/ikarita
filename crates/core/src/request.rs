@@ -11,6 +11,7 @@ mod deeper;
 mod drawing;
 mod folders;
 mod head;
+mod inside;
 mod items;
 mod join;
 mod layout;
@@ -37,6 +38,7 @@ pub use changed::More;
 pub(crate) use changed::choose_rows;
 pub(crate) use data::{Tables, tables, with_data};
 pub(crate) use deeper::{app_of, apps_that_answer};
+pub use inside::Inside;
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
 pub(crate) use lines::JOBS;
@@ -61,6 +63,8 @@ pub struct Request {
     pub before: BTreeSet<(StableName, StableName)>,
     /// The words on a box outside the App: `7 tables` (33f).
     pub notes: BTreeMap<StableName, String>,
+    /// The sides of the picture of an open folder (33i).
+    pub inside: Option<Inside>,
 }
 
 /// The size of an item (33a, "The three sizes of an item"); a frame is an
@@ -95,6 +99,8 @@ pub struct Item {
     pub name: String,
     /// The line of facts of a large box, or the few words of a small one.
     pub text: Option<String>,
+    /// The first sentence of its description, below the name (33i).
+    pub about: Option<String>,
     pub items: Vec<Item>,
     /// The files and folders of a frame with no box of their own.
     pub rows: Vec<Row>,

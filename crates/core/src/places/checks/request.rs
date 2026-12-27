@@ -4,6 +4,7 @@
 
 use super::super::{BoxPlace, LevelPlaces, LinePlace, QUIET_HEIGHT, WordPlace};
 use super::{Rect, near};
+use crate::levels::Band;
 use crate::request::Look;
 
 /// Points of a path with its corners as they were before they got round.
@@ -278,8 +279,10 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
     });
     for item in &items {
         let rect = Rect::of(item);
+        // A row at a side of an open folder (33i).
+        let is_beside = matches!(item.band, Band::UsesLevel | Band::UsedByLevel);
         if let Some(app) = app
-            && inside(rect, app) != item.look.is_some()
+            && inside(rect, app) != (item.look.is_some() && !is_beside)
         {
             problems.push(format!("the box {} is not in its App", item.part));
         }

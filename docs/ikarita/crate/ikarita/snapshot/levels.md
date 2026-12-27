@@ -30,10 +30,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/snapshot/levels.rs:5`](../../../../../src/snapshot/levels.rs#L5)
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/snapshot/levels.rs:6`](../../../../../src/snapshot/levels.rs#L6)
-- [module `ikarita::levels_json`](../levels_json.md) · approximate · `use` line, path in the code · [`src/snapshot/levels.rs:9`](../../../../../src/snapshot/levels.rs#L9)
-- [module `ikarita::places_json`](../places_json.md) · approximate · `use` line, path in the code · [`src/snapshot/levels.rs:10`](../../../../../src/snapshot/levels.rs#L10)
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/snapshot/levels.rs:7`](../../../../../src/snapshot/levels.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/snapshot/levels.rs:8`](../../../../../src/snapshot/levels.rs#L8)
+- [module `ikarita::levels_json`](../levels_json.md) · approximate · `use` line, path in the code · [`src/snapshot/levels.rs:11`](../../../../../src/snapshot/levels.rs#L11)
+- [module `ikarita::places_json`](../places_json.md) · approximate · `use` line, path in the code · [`src/snapshot/levels.rs:12`](../../../../../src/snapshot/levels.rs#L12)
 
 ## Used by
 

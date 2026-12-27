@@ -307,503 +307,931 @@
     },
     {
       "open": "js-folder:app",
-      "width": 820,
-      "height": 480,
-      "rowCount": 4,
+      "width": 864,
+      "height": 696,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 372,
+        "height": 432,
+        "heightNow": 432
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 246,
         "height": 28,
-        "text": "folder app · 3 inside"
+        "text": "folder app · 4 URLs · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "content-next",
-          "x": 298.2,
-          "y": 30,
+          "x": 158.2,
+          "y": 24,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 449.8,
-          "y": 30,
+          "x": 309.8,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M485.8 64C485.8 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M345.8 58V84",
       "boxes": [
         {
           "part": "js-file:app/page.tsx",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 300,
+          "height": 54,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/",
+          "aside": "The home page."
         },
         {
           "part": "js-folder:app/api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 216,
+          "width": 300,
+          "height": 96,
+          "look": "frame",
+          "name": "api/"
+        },
+        {
+          "part": "js-folder:app/api/search",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 261,
+          "width": 228,
+          "height": 30,
+          "look": "small",
+          "name": "search/",
+          "text": "GET /api/search"
         },
         {
           "part": "js-folder:app/learn",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 336,
+          "width": 300,
+          "height": 156,
+          "look": "frame",
+          "name": "learn/"
         },
-        {
-          "part": "js-folder:lib",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 324,
-          "y": 396,
-          "width": 172,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "js-folder:app/api",
-          "to": "js-folder:lib",
-          "removed": false,
-          "path": "M410 298L410 318L410 334C410 361.5 377.3 361.5 377.3 389",
-          "arrow": {
-            "x": 377.3,
-            "y": 396,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "js-folder:app/learn",
-          "to": "js-folder:lib",
-          "removed": false,
-          "path": "M648 298L648 318L648 334C648 361.5 442.7 361.5 442.7 389",
-          "arrow": {
-            "x": 442.7,
-            "y": 396,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "js-folder:app/api",
-      "width": 390,
-      "height": 480,
-      "rowCount": 4,
-      "frame": {
-        "x": 42.2,
-        "y": 134,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 56.2,
-        "y": 148,
-        "width": 171.2,
-        "height": 28,
-        "text": "folder api · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "content-next",
-          "x": 30,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app",
-          "text": "app",
-          "x": 181.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/api",
-          "text": "api",
-          "x": 287.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        }
-      ],
-      "contains": "M323.6 64C323.6 95 141.8 95 141.8 126L141.8 142L141.8 148",
-      "boxes": [
-        {
-          "part": "js-folder:app/api/search",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 92.8,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-folder:lib",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 108.8,
-          "y": 396,
-          "width": 172,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "js-folder:app/api/search",
-          "to": "js-folder:lib",
-          "removed": false,
-          "path": "M194.8 298L194.8 318L194.8 334L194.8 389",
-          "arrow": {
-            "x": 194.8,
-            "y": 396,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "js-folder:app/api/search",
-      "width": 513,
-      "height": 480,
-      "rowCount": 4,
-      "frame": {
-        "x": 92.8,
-        "y": 134,
-        "width": 326.8,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 106.8,
-        "y": 148,
-        "width": 192.8,
-        "height": 28,
-        "text": "folder search · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "content-next",
-          "x": 30,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app",
-          "text": "app",
-          "x": 181.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/api",
-          "text": "api",
-          "x": 287.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/api/search",
-          "text": "search",
-          "x": 393.6,
-          "y": 30,
-          "width": 88.8,
-          "height": 34
-        }
-      ],
-      "contains": "M438 64C438 95 203.2 95 203.2 126L203.2 142L203.2 148",
-      "boxes": [
-        {
-          "part": "js-file:app/api/search/route.ts",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 154.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-folder:lib",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 170.2,
-          "y": 396,
-          "width": 172,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "js-file:app/api/search/route.ts",
-          "to": "js-folder:lib",
-          "removed": false,
-          "path": "M256.2 298L256.2 318L256.2 334L256.2 389",
-          "arrow": {
-            "x": 256.2,
-            "y": 396,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "js-folder:app/learn",
-      "width": 582,
-      "height": 480,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 44,
-        "y": 148,
-        "width": 185.6,
-        "height": 28,
-        "text": "folder learn · 2 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "content-next",
-          "x": 121.7,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app",
-          "text": "app",
-          "x": 273.3,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/learn",
-          "text": "learn",
-          "x": 379.3,
-          "y": 30,
-          "width": 81,
-          "height": 34
-        }
-      ],
-      "contains": "M419.8 64C419.8 95 136.8 95 136.8 126L136.8 142L136.8 148",
-      "boxes": [
         {
           "part": "js-file:app/learn/page.tsx",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 381,
+          "width": 228,
+          "height": 54,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/learn",
+          "aside": "The list of the lessons."
         },
         {
           "part": "js-folder:app/learn/[slug]",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 441,
+          "width": 228,
+          "height": 30,
+          "look": "small",
+          "name": "[slug]/",
+          "text": "/learn/[slug]"
         },
         {
           "part": "js-folder:lib",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 205,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 564,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "js-file:lib/content.ts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 600,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "content.ts"
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 600,
+          "y": 576,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
         {
           "from": "js-file:app/learn/page.tsx",
-          "to": "js-folder:lib",
+          "to": "js-file:lib/content.ts",
           "removed": false,
-          "path": "M172 298L172 318L172 334C172 361.5 258.3 361.5 258.3 389",
+          "path": "M384 396L616 396Q624 396 624 388L624 166",
           "arrow": {
-            "x": 258.3,
-            "y": 396,
+            "x": 624,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:lib/content.ts",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M696 159L696 569",
+          "arrow": {
+            "x": 696,
+            "y": 576,
             "direction": "down"
           }
         },
         {
-          "from": "js-folder:app/learn/[slug]",
-          "to": "js-folder:lib",
+          "from": "js-folder:app/api/search",
+          "to": "js-file:lib/content.ts",
           "removed": false,
-          "path": "M410 298L410 318L410 334C410 361.5 323.7 361.5 323.7 389",
+          "path": "M384 276L604 276Q612 276 612 268L612 166",
           "arrow": {
-            "x": 323.7,
-            "y": 396,
-            "direction": "down"
+            "x": 612,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-folder:app/learn/[slug]",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M384 456L628 456Q636 456 636 448L636 166",
+          "arrow": {
+            "x": 636,
+            "y": 159,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-file:app/page.tsx",
+        "path": "M12 156L113 156",
+        "arrow": {
+          "x": 120,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        },
+        "others": [
+          {
+            "part": "js-folder:app/api/search",
+            "path": "M12 276L149 276",
+            "arrow": {
+              "x": 156,
+              "y": 276,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 267
+            }
+          },
+          {
+            "part": "js-file:app/learn/page.tsx",
+            "path": "M12 408L149 408",
+            "arrow": {
+              "x": 156,
+              "y": 408,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 399
+            }
+          },
+          {
+            "part": "js-folder:app/learn/[slug]",
+            "path": "M12 456L149 456",
+            "arrow": {
+              "x": 156,
+              "y": 456,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 447
+            }
+          }
+        ]
+      }
     },
     {
-      "open": "js-folder:app/learn/[slug]",
-      "width": 513,
-      "height": 480,
-      "rowCount": 4,
+      "open": "js-folder:app/api",
+      "width": 864,
+      "height": 456,
+      "rowCount": 2,
       "frame": {
-        "x": 92.8,
-        "y": 134,
-        "width": 326.8,
+        "x": 84,
+        "y": 84,
+        "width": 372,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 106.8,
-        "y": 148,
-        "width": 192.8,
+        "x": 108,
+        "y": 94,
+        "width": 239,
         "height": 28,
-        "text": "folder [slug] · 1 inside"
+        "text": "folder api · 1 URL · 1 inside"
       },
       "path": [
         {
           "name": null,
           "text": "content-next",
-          "x": 30,
-          "y": 30,
+          "x": 105.2,
+          "y": 24,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 181.6,
-          "y": 30,
+          "x": 256.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
-          "name": "js-folder:app/learn",
-          "text": "learn",
-          "x": 287.6,
-          "y": 30,
+          "name": "js-folder:app/api",
+          "text": "api",
+          "x": 362.8,
+          "y": 24,
           "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/learn/[slug]",
-          "text": "[slug]",
-          "x": 393.6,
-          "y": 30,
-          "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M438 64C438 95 203.2 95 203.2 126L203.2 142L203.2 148",
+      "contains": "M398.8 58V84",
       "boxes": [
         {
-          "part": "js-file:app/learn/[slug]/page.tsx",
+          "part": "js-folder:app/api/search",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 154.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 300,
+          "height": 120,
+          "look": "frame",
+          "name": "search/"
+        },
+        {
+          "part": "js-file:app/api/search/route.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 228,
+          "height": 54,
+          "look": "small",
+          "name": "route.ts",
+          "text": "GET /api/search",
+          "aside": "Finds a lesson by a word."
         },
         {
           "part": "js-folder:lib",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 170.2,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 564,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "js-file:lib/content.ts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 600,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "content.ts"
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 600,
+          "y": 336,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/api/search/route.ts",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M384 204L604 204Q612 204 612 196L612 166",
+          "arrow": {
+            "x": 612,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:lib/content.ts",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M696 159L696 329",
+          "arrow": {
+            "x": 696,
+            "y": 336,
+            "direction": "down"
+          }
+        }
+      ],
+      "request": {
+        "part": "js-file:app/api/search/route.ts",
+        "path": "M12 204L149 204",
+        "arrow": {
+          "x": 156,
+          "y": 204,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 195
+        }
+      }
+    },
+    {
+      "open": "js-folder:app/api/search",
+      "width": 816,
+      "height": 396,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 132,
+        "heightNow": 132
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 261,
+        "height": 28,
+        "text": "folder search · 1 URL · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 19.8,
+          "y": 24,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 171.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/api",
+          "text": "api",
+          "x": 277.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/api/search",
+          "text": "search",
+          "x": 383.4,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M427.8 58V84",
+      "boxes": [
+        {
+          "part": "js-file:app/api/search/route.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "route.ts",
+          "text": "GET /api/search",
+          "aside": "Finds a lesson by a word."
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "js-file:lib/content.ts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "content.ts"
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 552,
+          "y": 276,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/api/search/route.ts",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M372 144L545 144",
+          "arrow": {
+            "x": 552,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "js-file:lib/content.ts",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M648 159L648 269",
+          "arrow": {
+            "x": 648,
+            "y": 276,
+            "direction": "down"
+          }
+        }
+      ],
+      "request": {
+        "part": "js-file:app/api/search/route.ts",
+        "path": "M12 156L113 156",
+        "arrow": {
+          "x": 120,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
+    },
+    {
+      "open": "js-folder:app/learn",
+      "width": 852,
+      "height": 540,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 360,
+        "height": 276,
+        "heightNow": 276
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 261,
+        "height": 28,
+        "text": "folder learn · 2 URLs · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 94.7,
+          "y": 24,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 246.3,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/learn",
+          "text": "learn",
+          "x": 352.3,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M392.8 58V84",
+      "boxes": [
+        {
+          "part": "js-file:app/learn/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/learn",
+          "aside": "The list of the lessons."
+        },
+        {
+          "part": "js-folder:app/learn/[slug]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 216,
+          "width": 288,
+          "height": 120,
+          "look": "frame",
+          "name": "[slug]/"
+        },
+        {
+          "part": "js-file:app/learn/[slug]/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 261,
+          "width": 216,
+          "height": 54,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/learn/[slug]",
+          "aside": "One lesson."
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "js-file:lib/content.ts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "content.ts"
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 588,
+          "y": 420,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
         {
           "from": "js-file:app/learn/[slug]/page.tsx",
-          "to": "js-folder:lib",
+          "to": "js-file:lib/content.ts",
           "removed": false,
-          "path": "M256.2 298L256.2 318L256.2 334L256.2 389",
+          "path": "M372 276L592 276Q600 276 600 268L600 166",
           "arrow": {
-            "x": 256.2,
-            "y": 396,
+            "x": 600,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:app/learn/page.tsx",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M408 144L581 144",
+          "arrow": {
+            "x": 588,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "js-file:lib/content.ts",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M684 159L684 413",
+          "arrow": {
+            "x": 684,
+            "y": 420,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-file:app/learn/page.tsx",
+        "path": "M12 156L113 156",
+        "arrow": {
+          "x": 120,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        },
+        "others": [
+          {
+            "part": "js-file:app/learn/[slug]/page.tsx",
+            "path": "M12 288L149 288",
+            "arrow": {
+              "x": 156,
+              "y": 288,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 279
+            }
+          }
+        ]
+      }
+    },
+    {
+      "open": "js-folder:app/learn/[slug]",
+      "width": 816,
+      "height": 396,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 132,
+        "heightNow": 132
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 261,
+        "height": 28,
+        "text": "folder [slug] · 1 URL · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "content-next",
+          "x": 19.8,
+          "y": 24,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 171.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/learn",
+          "text": "learn",
+          "x": 277.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/learn/[slug]",
+          "text": "[slug]",
+          "x": 383.4,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M427.8 58V84",
+      "boxes": [
+        {
+          "part": "js-file:app/learn/[slug]/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/learn/[slug]",
+          "aside": "One lesson."
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "js-file:lib/content.ts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "content.ts"
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 552,
+          "y": 276,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/learn/[slug]/page.tsx",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M372 144L545 144",
+          "arrow": {
+            "x": 552,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "js-file:lib/content.ts",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M648 159L648 269",
+          "arrow": {
+            "x": 648,
+            "y": 276,
+            "direction": "down"
+          }
+        }
+      ],
+      "request": {
+        "part": "js-file:app/learn/[slug]/page.tsx",
+        "path": "M12 156L113 156",
+        "arrow": {
+          "x": 120,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
     },
     {
       "open": "js-folder:lib",
-      "width": 366,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1104,
+      "height": 480,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 588,
+        "y": 84,
+        "width": 492,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 171.2,
+        "x": 612,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder lib · 1 inside"
       },
@@ -811,80 +1239,163 @@
         {
           "name": null,
           "text": "content-next",
-          "x": 70.8,
-          "y": 30,
+          "x": 722.2,
+          "y": 24,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "js-folder:lib",
           "text": "lib",
-          "x": 222.4,
-          "y": 30,
+          "x": 873.8,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M258.4 64C258.4 87 285.6 87 285.6 110L285.6 180C285.6 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M909.8 58V84",
       "boxes": [
         {
           "part": "js-folder:app",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 96.6,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 396,
+          "height": 168,
+          "look": "frame",
+          "name": "app/",
+          "text": "3 of 4 use it"
+        },
+        {
+          "part": "js-file:app/api/search/route.ts",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "api/search/route.ts",
+          "text": "GET /api/search"
+        },
+        {
+          "part": "js-file:app/learn/[slug]/page.tsx",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "learn/[slug]/page.tsx",
+          "text": "/learn/[slug]"
+        },
+        {
+          "part": "js-file:app/learn/page.tsx",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "learn/page.tsx",
+          "text": "/learn"
         },
         {
           "part": "js-file:lib/content.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 80.6,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 420,
+          "height": 54,
+          "look": "small",
+          "name": "content.ts",
+          "aside": "Reads the lessons and the glossary from the content folder."
         },
         {
           "part": "content-folder:content",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 96.6,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 732,
+          "y": 360,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
         {
-          "from": "js-file:lib/content.ts",
-          "to": "content-folder:content",
+          "from": "js-file:app/api/search/route.ts",
+          "to": "js-file:lib/content.ts",
           "removed": false,
-          "path": "M182.6 406L182.6 426L182.6 442L182.6 497",
+          "path": "M432 177L432 172Q432 168 436 168L617 168",
           "arrow": {
-            "x": 182.6,
-            "y": 504,
-            "direction": "down"
+            "x": 624,
+            "y": 168,
+            "direction": "right"
           }
         },
         {
-          "from": "js-folder:app",
+          "from": "js-file:app/learn/[slug]/page.tsx",
           "to": "js-file:lib/content.ts",
           "removed": false,
-          "path": "M182.6 172C182.6 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 182.6 297.5 182.6 303",
+          "path": "M444 228L628 228Q636 228 636 220L636 190",
           "arrow": {
-            "x": 182.6,
-            "y": 310,
+            "x": 636,
+            "y": 183,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:app/learn/page.tsx",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M444 264L640 264Q648 264 648 256L648 190",
+          "arrow": {
+            "x": 648,
+            "y": 183,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:lib/content.ts",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M828 183L828 353",
+          "arrow": {
+            "x": 828,
+            "y": 360,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

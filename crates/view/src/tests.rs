@@ -270,7 +270,7 @@ fn the_words_of_a_mark_are_inside_the_box() {
         code.contains("    markWord('stale-word'),\n    isCode(part) && element('div', 'l4', [")
     );
     assert!(read("js/level.js").contains(
-        "svgElement('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }"
+        "svgNode('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }"
     ));
     assert!(!read("css/boxes.css").contains("margin: 13px"));
 }

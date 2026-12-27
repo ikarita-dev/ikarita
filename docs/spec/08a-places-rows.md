@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:02:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:33:00+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the

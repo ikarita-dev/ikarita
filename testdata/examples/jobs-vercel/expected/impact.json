@@ -218,31 +218,16 @@
     "selected": [
       {
         "part": "js-folder:apps/web/app",
-        "boxes": [
-          {
-            "part": "vercel-cron:/api/cron/daily@apps/web",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "vercel-cron:/api/cron/weekly",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "vercel-cron:/api/cron/daily@apps/web",
-            "to": "js-folder:apps/web/app/api",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "vercel-cron:/api/cron/weekly",
-            "to": "js-folder:apps/web/app/api",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "js-folder:apps/web/app/api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron",
         "boxes": [
           {
             "part": "vercel-cron:/api/cron/daily@apps/web",
@@ -256,12 +241,12 @@
         "lines": [
           {
             "from": "vercel-cron:/api/cron/daily@apps/web",
-            "to": "js-folder:apps/web/app/api",
+            "to": "js-folder:apps/web/app/api/cron",
             "mark": "used-by-direct"
           },
           {
             "from": "vercel-cron:/api/cron/weekly",
-            "to": "js-folder:apps/web/app/api",
+            "to": "js-folder:apps/web/app/api/cron",
             "mark": "used-by-direct"
           }
         ]
@@ -270,14 +255,14 @@
         "part": "vercel-cron:/api/cron/daily@apps/web",
         "boxes": [
           {
-            "part": "js-folder:apps/web/app/api",
+            "part": "js-folder:apps/web/app/api/cron",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "vercel-cron:/api/cron/daily@apps/web",
-            "to": "js-folder:apps/web/app/api",
+            "to": "js-folder:apps/web/app/api/cron",
             "mark": "uses-direct"
           }
         ]
@@ -286,14 +271,14 @@
         "part": "vercel-cron:/api/cron/weekly",
         "boxes": [
           {
-            "part": "js-folder:apps/web/app/api",
+            "part": "js-folder:apps/web/app/api/cron",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "vercel-cron:/api/cron/weekly",
-            "to": "js-folder:apps/web/app/api",
+            "to": "js-folder:apps/web/app/api/cron",
             "mark": "uses-direct"
           }
         ]
@@ -305,115 +290,13 @@
     "selected": [
       {
         "part": "js-folder:apps/web/app/api",
-        "boxes": [
-          {
-            "part": "vercel-cron:/api/cron/daily@apps/web",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "vercel-cron:/api/cron/weekly",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "vercel-cron:/api/cron/daily@apps/web",
-            "to": "js-folder:apps/web/app/api/cron",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "vercel-cron:/api/cron/weekly",
-            "to": "js-folder:apps/web/app/api/cron",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "js-folder:apps/web/app/api/cron",
-        "boxes": [
-          {
-            "part": "vercel-cron:/api/cron/daily@apps/web",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "vercel-cron:/api/cron/weekly",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "vercel-cron:/api/cron/daily@apps/web",
-            "to": "js-folder:apps/web/app/api/cron",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "vercel-cron:/api/cron/weekly",
-            "to": "js-folder:apps/web/app/api/cron",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "vercel-cron:/api/cron/daily@apps/web",
-        "boxes": [
-          {
-            "part": "js-folder:apps/web/app/api/cron",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "vercel-cron:/api/cron/daily@apps/web",
-            "to": "js-folder:apps/web/app/api/cron",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "vercel-cron:/api/cron/weekly",
-        "boxes": [
-          {
-            "part": "js-folder:apps/web/app/api/cron",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "vercel-cron:/api/cron/weekly",
-            "to": "js-folder:apps/web/app/api/cron",
-            "mark": "uses-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "js-folder:apps/web/app/api/cron",
-    "selected": [
-      {
-        "part": "js-folder:apps/web/app/api/cron",
-        "boxes": [
-          {
-            "part": "vercel-cron:/api/cron/daily@apps/web",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "vercel-cron:/api/cron/weekly",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "vercel-cron:/api/cron/daily@apps/web",
-            "to": "js-folder:apps/web/app/api/cron/daily",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "vercel-cron:/api/cron/weekly",
-            "to": "js-folder:apps/web/app/api/cron/weekly",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "js-folder:apps/web/app/api/cron/daily",
@@ -475,6 +358,90 @@
           {
             "from": "vercel-cron:/api/cron/weekly",
             "to": "js-folder:apps/web/app/api/cron/weekly",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app/api/cron",
+    "selected": [
+      {
+        "part": "js-file:apps/web/app/api/cron/daily/route.ts",
+        "boxes": [
+          {
+            "part": "vercel-cron:/api/cron/daily@apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "vercel-cron:/api/cron/daily@apps/web",
+            "to": "js-file:apps/web/app/api/cron/daily/route.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:apps/web/app/api/cron/weekly/route.ts",
+        "boxes": [
+          {
+            "part": "vercel-cron:/api/cron/weekly",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "vercel-cron:/api/cron/weekly",
+            "to": "js-file:apps/web/app/api/cron/weekly/route.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron/daily",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron/weekly",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "vercel-cron:/api/cron/daily@apps/web",
+        "boxes": [
+          {
+            "part": "js-file:apps/web/app/api/cron/daily/route.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "vercel-cron:/api/cron/daily@apps/web",
+            "to": "js-file:apps/web/app/api/cron/daily/route.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "vercel-cron:/api/cron/weekly",
+        "boxes": [
+          {
+            "part": "js-file:apps/web/app/api/cron/weekly/route.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "vercel-cron:/api/cron/weekly",
+            "to": "js-file:apps/web/app/api/cron/weekly/route.ts",
             "mark": "uses-direct"
           }
         ]

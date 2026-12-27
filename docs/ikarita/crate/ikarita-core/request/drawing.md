@@ -26,10 +26,11 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:6`](../../../../../crates/core/src/request/drawing.rs#L6)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:16`](../../../../../crates/core/src/request/drawing.rs#L16)
 - [module `ikarita-core::request::arrivals`](arrivals.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:8`](../../../../../crates/core/src/request/drawing.rs#L8)
+- [module `ikarita-core::request::inside`](inside.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
 - [module `ikarita-core::request::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:9`](../../../../../crates/core/src/request/drawing.rs#L9)
-- [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:10`](../../../../../crates/core/src/request/drawing.rs#L10)
+- [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:10`](../../../../../crates/core/src/request/drawing.rs#L10)
 - [module `ikarita-core::request::router`](router.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:11`](../../../../../crates/core/src/request/drawing.rs#L11)
-- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:12`](../../../../../crates/core/src/request/drawing.rs#L12)
+- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:12`](../../../../../crates/core/src/request/drawing.rs#L12)
 - [module `ikarita-core::request::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:13`](../../../../../crates/core/src/request/drawing.rs#L13)
 - [module `ikarita-core::request::work`](work.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:14`](../../../../../crates/core/src/request/drawing.rs#L14)
 
@@ -39,10 +40,32 @@ Indirect: 18 more parts, through the parts above.
 
 - [module `ikarita-core::request::arrivals`](arrivals.md) · approximate · `use` line · [`crates/core/src/request/arrivals.rs:8`](../../../../../crates/core/src/request/arrivals.rs#L8)
 - [module `ikarita-core::request::places`](places.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:4`](../../../../../crates/core/src/request/places.rs#L4)
-- [module `ikarita-core::request::work`](work.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/routes.rs:5`](../../../../../crates/core/src/request/work/routes.rs#L5)
+- [module `ikarita-core::request::work`](work.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/routes.rs:6`](../../../../../crates/core/src/request/work/routes.rs#L6)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 1 part inside, 2 related parts outside and 2 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita_core__request__outside["module outside"]:::outside
+  crate__ikarita_core__request__shapes["module shapes"]:::outside
+  subgraph crate__ikarita_core__request__drawing ["module drawing"]
+    crate__ikarita_core__request__drawing__room["module room"]
+  end
+  crate__ikarita_core__request__drawing__room -.-> crate__ikarita_core__request__outside
+  crate__ikarita_core__request__drawing__room -.-> crate__ikarita_core__request__shapes
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::request::drawing::room`](drawing/room.md) · Knows the size of a picture and the places in it that no line and no word can use. · uses 2, used by 0

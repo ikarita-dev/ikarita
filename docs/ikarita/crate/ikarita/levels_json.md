@@ -32,7 +32,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/snapshot/levels.rs:9`](../../../../src/snapshot/levels.rs#L9)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/snapshot/levels.rs:11`](../../../../src/snapshot/levels.rs#L11)
 
 Indirect: 24 more parts, through the parts above.
 

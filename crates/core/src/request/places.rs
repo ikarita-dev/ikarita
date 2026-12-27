@@ -60,7 +60,16 @@ impl Drawing<'_> {
             .layout
             .boxes
             .iter()
-            .map(|placed| box_place(placed.item, &placed.rect))
+            .map(|placed| {
+                let mut place = box_place(placed.item, &placed.rect);
+                let found = self.picture.boxes.iter();
+                if self.request.inside.is_some()
+                    && let Some(own) = found.into_iter().find(|own| own.part == place.part)
+                {
+                    place.band = own.band;
+                }
+                place
+            })
             .collect();
         boxes.extend(self.outside.iter().map(|(item, rect)| BoxPlace {
             part: item.part.clone(),
@@ -125,6 +134,14 @@ impl Drawing<'_> {
                 others: Vec::new(),
             }
         });
+        // The picture of a folder that no request reaches is one too (33i).
+        let none = self.request.inside.as_ref().map(|_| RequestPlace {
+            part: None,
+            path: String::new(),
+            arrow: path_of(&[]).1,
+            word: word_place("", &Rect::default()),
+            others: Vec::new(),
+        });
         LevelPlaces {
             open: self.picture.open.clone(),
             width: u64::try_from(width).unwrap_or(0),
@@ -156,7 +173,7 @@ impl Drawing<'_> {
                     width: decimal(row.rect.width),
                 })
                 .collect(),
-            request: requests.next().map(|first| RequestPlace {
+            request: requests.next().or(none).map(|first| RequestPlace {
                 others: requests.collect(),
                 ..first
             }),
@@ -203,7 +220,7 @@ fn box_place(item: &Item, rect: &Rect) -> BoxPlace {
         name: Some(item.name.clone()),
         text: item.text.clone(),
         kind: None,
-        aside: None,
+        aside: item.about.clone(),
     }
 }
 

@@ -56,6 +56,69 @@ at = 2026-12-25T02:52:42+09:00
 commit = "2ea6a64928edcec4ff32fba5eaee8409e98a1aab"
 code = "sha256:ebd9a0183c5101bd"
 
+["module:ikarita-core::request::drawing::room"]
+text = "Knows the size of a picture and the places in it that no line and no word can use."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:15+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:30be503d1a9473a8"
+
+["module:ikarita-core::request::inside"]
+text = "Makes the picture of an open folder: who asks it, its files as rows, only the files outside that it uses, its tables and its services."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:08+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:f5be0b490719a46c"
+
+["module:ikarita-core::request::inside::files"]
+text = "Knows which files are in the open folder and which relations go in and out of it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:09+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:23112e491d8d3a19"
+
+["module:ikarita-core::request::inside::layout"]
+text = "Gives the places of an open folder: who asks it at the left, the folder, and what it uses at the right."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:14+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:0ca96e2475ab2b7a"
+
+["module:ikarita-core::request::inside::lines"]
+text = "Decides which lines of an open folder show, which word each one has, and which ones stay quiet."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:11+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:34693ffd2461e977"
+
+["module:ikarita-core::request::inside::outside"]
+text = "Finds who asks an open folder and which files outside it uses, and gives each one its folder."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:10+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:915b6f03e2c77f5d"
+
+["module:ikarita-core::request::inside::rows"]
+text = "Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:09+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:b497432785dd4848"
+
+["module:ikarita-core::request::inside::tables"]
+text = "Names on the box of a database only the tables that the files of the picture ask."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:13+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:a21ede7b78df63c3"
+
+["module:ikarita-core::request::inside::words"]
+text = "Says in a few words what each file of a folder does: its URL, its server action, its tables, its services."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T23:26:12+09:00
+commit = "b861aef72914d806eb555721b3857e9d92477366"
+code = "sha256:205f09a3c22513b0"
+
 ["module:ikarita-core::tree"]
 text = "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. The quiet boxes of a picture come from the same rows."
 by = "claude-code/claude-opus-5-6"

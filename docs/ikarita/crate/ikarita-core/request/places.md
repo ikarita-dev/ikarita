@@ -26,15 +26,15 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:7`](../../../../../crates/core/src/request/places.rs#L7)
 - [module `ikarita-core::places`](../places.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:9`](../../../../../crates/core/src/request/places.rs#L9)
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:4`](../../../../../crates/core/src/request/places.rs#L4)
-- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line · [`crates/core/src/request/places.rs:5`](../../../../../crates/core/src/request/places.rs#L5)
+- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, path in the code · [`crates/core/src/request/places.rs:5`](../../../../../crates/core/src/request/places.rs#L5)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::places`](../places.md) · approximate · path in the code · [`crates/core/src/places.rs:263`](../../../../../crates/core/src/places.rs#L263)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 

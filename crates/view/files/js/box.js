@@ -108,10 +108,10 @@ function boxGroup(place, part, look) {
   if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   const label = partName(part);
   const ending = insideButton(look);
-  return svgElement('g', boxAttributes(place, classes.join(' '), label, part.name), [
-    svgElement('path', { class: 'shape', d: path }),
-    extra && svgElement('path', { class: 'shape-extra', d: extra }),
+  return svgNode('g', boxAttributes(place, classes.join(' '), label, part.name), [
+    svgNode('path', { class: 'shape', d: path }),
+    extra && svgNode('path', { class: 'shape-extra', d: extra }),
     placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)),
-    svgElement('title', {}, label),
+    svgNode('title', {}, label),
   ]);
 }

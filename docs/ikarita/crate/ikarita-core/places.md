@@ -31,7 +31,7 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:27`](../../../../crates/core/src/places.rs#L27)
 - [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:29`](../../../../crates/core/src/places.rs#L29)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 8 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
 - [module `ikarita-core::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:31`](../../../../crates/core/src/places.rs#L31)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
 

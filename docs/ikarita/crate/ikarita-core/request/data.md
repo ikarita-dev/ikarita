@@ -29,22 +29,22 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:13`](../../../../../crates/core/src/request/data.rs#L13)
 - [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:11`](../../../../../crates/core/src/request/data.rs#L11)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/data.rs:10`](../../../../../crates/core/src/request/data.rs#L10)
-- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:154`](../../../../../crates/core/src/request/data.rs#L154)
-- [module `ikarita-core::request::work`](work.md) · approximate · path in the code · [`crates/core/src/request/data.rs:190`](../../../../../crates/core/src/request/data.rs#L190)
+- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:155`](../../../../../crates/core/src/request/data.rs#L155)
+- [module `ikarita-core::request::work`](work.md) · approximate · path in the code · [`crates/core/src/request/data.rs:191`](../../../../../crates/core/src/request/data.rs#L191)
 - [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/request/data.rs:14`](../../../../../crates/core/src/request/data.rs#L14)
 - [module `ikarita-core::served`](../served.md) · approximate · `use` line · [`crates/core/src/request/data.rs:15`](../../../../../crates/core/src/request/data.rs#L15)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line · [`crates/core/src/request/alone.rs:9`](../../../../../crates/core/src/request/alone.rs#L9)
-- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:15`](../../../../../crates/core/src/request/level.rs#L15)
+- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:16`](../../../../../crates/core/src/request/level.rs#L16)
 - [module `ikarita-core::request::libraries`](libraries.md) · approximate · `use` line · [`crates/core/src/request/libraries.rs:11`](../../../../../crates/core/src/request/libraries.rs#L11)
 - [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:103`](../../../../../crates/core/src/request/numbers.rs#L103)
-- [module `ikarita-core::request::work`](work.md) · approximate · path in the code · [`crates/core/src/request/work.rs:177`](../../../../../crates/core/src/request/work.rs#L177)
+- [module `ikarita-core::request::work`](work.md) · approximate · path in the code · [`crates/core/src/request/work.rs:268`](../../../../../crates/core/src/request/work.rs#L268)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 

@@ -177,7 +177,11 @@ pub fn build_map(
     let flows = flows(&map, &all, &listed);
     let tables = crate::request::tables(&map, &all);
     let tables_made = tables_made(&all);
-    let work = crate::request::work(&all);
+    let mut work = crate::request::work(&all);
+    work.counts = tables
+        .iter()
+        .map(|(app, own)| (app.clone(), own.len()))
+        .collect();
     let unread = crate::unread::unread(tree, &all);
     Ok(CoreMap {
         map,

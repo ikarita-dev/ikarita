@@ -1,0 +1,161 @@
+//! What each file of the picture of a folder does, in the words of the
+//! first picture (33i).
+
+use ikarita_model::{FactKind, FactName, Role, StableName};
+
+use super::files::{Files, Use};
+use super::lines::Lines;
+use super::{Inside, tables};
+use crate::flow::service_word;
+use crate::request::folders::urls;
+use crate::request::numbers::count;
+use crate::request::{Item, all_items};
+
+/// The most rows with a line of the request of their own.
+pub(super) const REQUESTS: usize = 4;
+
+impl Files<'_> {
+    /// The words beside the name of a file or a closed folder.
+    pub(super) fn does(&self, at: usize) -> Option<String> {
+        if self.is_folder(at) {
+            return Some(self.holds(at));
+        }
+        let part = self.part(at);
+        let runs_in = part.facts.iter().find(|fact| fact.name == FactName::RunsIn);
+        let runs_in = runs_in.map(|fact| fact.value.as_str());
+        let own = urls(part);
+        let mut words: Vec<String> = match own.as_slice() {
+            [] => Vec::new(),
+            [first] => vec![first.clone()],
+            [first, more @ ..] => vec![format!("{first} +{}", more.len())],
+        };
+        let actions = self.actions(at);
+        match actions.as_slice() {
+            [] => {}
+            [only] => words.push(only.clone()),
+            more => words.push(count(more.len(), "action", "actions")),
+        }
+        for own in self.from(at) {
+            let to = self.part(own.to);
+            if to.role != Role::Outside {
+                continue;
+            }
+            let word = match service_word(&to.word) {
+                Some(word) if word != "calls" && word != "asks" => word.to_owned(),
+                _ => format!("asks {}", to.label),
+            };
+            if !words.contains(&word) {
+                words.push(word);
+            }
+        }
+        words.extend(self.tables(at).and_then(|own| tables::asks(own, true)));
+        match runs_in {
+            Some("browser") if own.is_empty() => words.push("runs in the browser".to_owned()),
+            Some("browser") => words.push("browser".to_owned()),
+            Some("server") => words.push("on the server".to_owned()),
+            _ => {}
+        }
+        if let Some(tables) = self.work.schemas.get(&part.code.path) {
+            words.push(count(*tables, "table", "tables"));
+        }
+        if words.is_empty() && self.asks(at) {
+            words.push("asks the database".to_owned());
+        }
+        words.truncate(2);
+        (!words.is_empty()).then(|| words.join(" · "))
+    }
+
+    /// The same for a file outside the folder: it has no line for its
+    /// description.
+    pub(super) fn does_outside(&self, at: usize) -> Option<String> {
+        self.does(at).or_else(|| {
+            let used: Vec<usize> = self
+                .from(at)
+                .filter(|own| self.part(own.to).role == Role::Inside && !self.only_names(own))
+                .map(|own| own.to)
+                .collect();
+            match used.as_slice() {
+                [] => None,
+                [only] => Some(format!("uses {}", self.part(*only).label)),
+                more => Some(format!("uses {}", count(more.len(), "file", "files"))),
+            }
+        })
+    }
+
+    /// True for a file that names a database or a service itself.
+    pub(super) fn asks(&self, at: usize) -> bool {
+        if self.work.schemas.contains_key(&self.part(at).code.path) {
+            return false;
+        }
+        self.tables(at).is_some()
+            || self.from(at).any(|own| {
+                let to = self.part(own.to);
+                to.role == Role::Outside || to.role == Role::Data && !to.is_folder_part()
+            })
+    }
+
+    /// The names of the server actions of a file that other files call.
+    fn actions(&self, at: usize) -> Vec<String> {
+        let near = self.levels.near[at].iter();
+        let relations = near.map(|&number| &self.index.map.relations[number]);
+        let to = relations.filter(|own| own.to == self.part(at).name);
+        let found = to.flat_map(|own| &own.found);
+        let mut names: Vec<String> = found
+            .filter(|own| own.fact == FactKind::CallsAction)
+            .filter_map(|own| own.name.clone())
+            .collect();
+        names.sort();
+        names.dedup();
+        names
+    }
+
+    /// The word on the line of a relation between two files.
+    pub(super) fn word(&self, own: &Use) -> Option<&'static str> {
+        let any = |fact: FactKind| own.relation.found.iter().any(|found| found.fact == fact);
+        if own.relation.found.iter().any(|found| found.fact.is_call()) {
+            Some("requests")
+        } else if any(FactKind::RunsRoute) {
+            Some("runs")
+        } else if any(FactKind::ShowsPage) {
+            Some("shows")
+        } else if any(FactKind::SendsMail) {
+            Some("sends e-mails")
+        } else if self.asks(own.to) {
+            Some("asks")
+        } else {
+            None
+        }
+    }
+}
+
+/// Where the request comes in: at the code before the routes, else at each
+/// file with a URL.
+pub(super) fn requests(items: &mut [Item], inside: &mut Inside, lines: &Lines) {
+    let runs = |name: &StableName| {
+        let mut all = lines.pairs.iter();
+        all.any(|((from, _), line)| from == name && line.look.word.as_deref() == Some("runs"))
+    };
+    let mut is_first = true;
+    for item in &mut inside.left {
+        item.declares = is_first && runs(&item.part);
+        is_first &= !item.declares;
+    }
+    let has_urls = |item: &Item| item.text.as_deref().is_some_and(|own| own.contains('/'));
+    let with = all_items(items)
+        .into_iter()
+        .filter(|item| has_urls(item))
+        .count();
+    if !is_first || with > REQUESTS {
+        return;
+    }
+    fn mark(items: &mut [Item]) {
+        for item in items {
+            let text = item.text.as_deref().unwrap_or_default();
+            let mut words = text.split([' ']);
+            item.declares =
+                item.look == crate::request::Look::Small && words.any(|word| word.starts_with('/'));
+            mark(&mut item.items);
+        }
+    }
+    mark(items);
+}

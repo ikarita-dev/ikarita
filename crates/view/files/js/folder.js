@@ -11,9 +11,9 @@ function insideCounts(counts) {
 function folderGroup(place, part, look) {
   const { width: w } = place;
   const label = `folder ${part.label}, ${look.insideCount} inside`;
-  return svgElement('g', boxAttributes(place, 'box folder', label, part.name), [
+  return svgNode('g', boxAttributes(place, 'box folder', label, part.name), [
     boxShape(place),
-    svgElement('path', { class: 'shape-extra', d: `M0 10H${0.36 * w}L${0.36 * w + 10} 0` }),
+    svgNode('path', { class: 'shape-extra', d: `M0 10H${0.36 * w}L${0.36 * w + 10} 0` }),
     placedText(place, '', [
       element('div', 'l1', [markWord('mark-word'), kindNodes(part)]),
       element('div', 'label', part.label),
@@ -21,7 +21,7 @@ function folderGroup(place, part, look) {
       markWord('stale-word'),
       element('div', 'l4', [element('span', 'badges'), insideButton(look)]),
     ]),
-    svgElement('title', {}, `folder ${part.label}`),
+    svgNode('title', {}, `folder ${part.label}`),
   ]);
 }
 

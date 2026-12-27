@@ -1,7 +1,7 @@
 // The shape of each role (12b; D29, D98, D204): a path and its extra
 // line. The second form has cut corners (D215).
 
-function roundedRectangle(w, h, r) {
+function rounded(w, h, r) {
   return `M${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}`
     + `H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
 }
@@ -13,10 +13,10 @@ function shapeOf(part, w, h) {
   switch (part.role) {
     case 'app':
       if (cut) return { path: `M12 0H${w - 12}L${w} 12V${h - 12}L${w - 12} ${h}H12L0 ${h - 12}V12Z` };
-      return { path: roundedRectangle(w, h, 11) };
+      return { path: rounded(w, h, 11) };
     case 'inside':
       if (cut) return { path: `M0 0H${w - 15}L${w} 15V${h}H0Z`, extra: `M${w - 15} 0V15H${w}` };
-      return { path: roundedRectangle(w, h, 2.5) };
+      return { path: rounded(w, h, 2.5) };
     case 'outside':
       return { path: `M12 0H${w}L${w - 12} ${h}H0Z` };
     case 'job':
@@ -36,15 +36,15 @@ function shapeOf(part, w, h) {
 function partIcon(part) {
   const key = part.form === 'cut' ? `${part.role}-cut` : part.role;
   const paths = {
-    app: [roundedRectangle(14, 11, 3.2)],
-    inside: [roundedRectangle(14, 11, 0.6)],
+    app: [rounded(14, 11, 3.2)],
+    inside: [rounded(14, 11, 0.6)],
     'app-cut': ['M3 0H11L14 3V8L11 11H3L0 8V3Z'],
     'inside-cut': ['M0 0H10L14 4V11H0Z', 'M10 0V4H14'],
     outside: ['M4 0H14L10 11H0Z'],
     job: ['M0 0H9.5L14 5.5L9.5 11H0Z'],
   }[key] || ['M0 2.4A7 2.4 0 0 1 14 2.4V8.6A7 2.4 0 0 1 0 8.6Z', 'M0 2.4A7 2.4 0 0 0 14 2.4'];
-  return svgElement('svg', { class: 'icon', width: 14, height: 11, 'aria-hidden': 'true' },
-    paths.map((d, at) => svgElement('path', at ? { class: 'extra', d } : { d })));
+  return svgNode('svg', { class: 'icon', width: 14, height: 11, 'aria-hidden': 'true' },
+    paths.map((d, at) => svgNode('path', at ? { class: 'extra', d } : { d })));
 }
 
 // The sign and the name of an outside service and a job (D216), and the
@@ -69,8 +69,8 @@ const kindAndOutputs = (part) => [kindNodes(part), outputWords(part).map((word) 
 
 function roleSign(role, name) {
   const look = name ? { role: 'img', 'aria-label': name } : { 'aria-hidden': 'true' };
-  return svgElement('svg', { class: 'role-sign', width: 11, height: 11, ...look },
-    [name && svgElement('title', {}, name), ROLE_SIGNS[role][1].map((d) => svgElement('path', { d }))]);
+  return svgNode('svg', { class: 'role-sign', width: 11, height: 11, ...look },
+    [name && svgNode('title', {}, name), ROLE_SIGNS[role][1].map((d) => svgNode('path', { d }))]);
 }
 
 // The name of a part for a title and for a screen reader: its word and its
@@ -81,7 +81,7 @@ function partName(part) {
 }
 
 // The outline of a box.
-const boxShape = ({ width, height }, r = 2.5) => svgElement('path', { class: 'shape', d: roundedRectangle(width, height, r) });
+const boxShape = ({ width, height }, r = 2.5) => svgNode('path', { class: 'shape', d: rounded(width, height, r) });
 
 // The arrow head: a triangle with its tip at the arrow point (12b).
 function arrowHead(arrow) {

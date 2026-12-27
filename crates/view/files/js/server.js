@@ -29,7 +29,7 @@ atServer = ({ data, svg, world, models, parts, state, go, drawMap }) => {
   // The text of a file (`read.js`, 34a).
   world.read = globalThis.{{NAME}}Reader?.({ element, paths });
   // The reasons of the changes (`why.js`).
-  return globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths,
+  return globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths,
     move: (next, how) => go({ ...state, ...next }, how) });
 };
 

@@ -243,6 +243,7 @@ impl<'a> Files<'a> {
             whole: false,
             leaf: None,
             opened: None,
+            about: None,
         }
     }
 

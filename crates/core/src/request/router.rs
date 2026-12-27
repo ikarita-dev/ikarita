@@ -4,7 +4,7 @@
 //! steps with the same cost: the same picture gives the same routes.
 
 use std::cmp::Reverse;
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::BinaryHeap;
 
 use super::shapes::{GRID, Rect};
 
@@ -38,6 +38,26 @@ pub(super) struct End {
     pub frame: bool,
 }
 
+/// The lines on one step: a new line can join them when all go to its box.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Used {
+    No,
+    /// All of them go to the box with this number.
+    To(usize),
+    /// They go to more than one box, or something else drew one.
+    Mixed,
+}
+
+impl Used {
+    fn and(self, to: usize) -> Self {
+        match self {
+            Used::No => Used::To(to),
+            Used::To(before) if before == to => self,
+            _ => Used::Mixed,
+        }
+    }
+}
+
 /// The grid of one picture, with the routes so far.
 pub(super) struct Router {
     columns: i32,
@@ -47,8 +67,11 @@ pub(super) struct Router {
     near: Vec<bool>,
     /// Where a line passes only when there is no other way.
     avoided: Vec<bool>,
-    /// The lines on each step to the right and down, by their two ends.
-    used: [HashMap<usize, Vec<(usize, usize)>>; 2],
+    /// The lines on each step to the right and down.
+    used: [Vec<Used>; 2],
+    /// True to look near the second box first: the same cost in less time, and
+    /// at times another one of two routes with the same cost.
+    pub direct: bool,
 }
 
 impl Router {
@@ -63,7 +86,8 @@ impl Router {
             border: vec![false; count],
             near: vec![false; count],
             avoided: vec![false; count],
-            used: Default::default(),
+            used: [vec![Used::No; count], vec![Used::No; count]],
+            direct: false,
         }
     }
 
@@ -92,8 +116,7 @@ impl Router {
             let (mut x, mut y) = (a.0.min(b.0) / GRID, a.1.min(b.1) / GRID);
             for _ in 0..((a.0 - b.0).abs() + (a.1 - b.1).abs()) / GRID {
                 if let Some(at) = self.at(x, y) {
-                    let ends = (usize::MAX, usize::MAX);
-                    self.used[axis].entry(at).or_default().push(ends);
+                    self.used[axis][at] = Used::Mixed;
                 }
                 (x, y) = if axis == 0 { (x + 1, y) } else { (x, y + 1) };
             }
@@ -178,13 +201,11 @@ impl Router {
     /// The points of the best route, from the first box to the second.
     pub(super) fn route(&mut self, from: &End, to: &End) -> Option<Vec<(i32, i32)>> {
         // For each goal: the direction of the last step, into the box.
-        let goals: HashMap<(usize, usize), u32> = self
-            .ports(to)
-            .into_iter()
-            .map(|(at, out, off)| ((at, (out + 2) % 4), off))
-            .collect();
-        let ends = (from.number, to.number);
         let count = self.blocked.len() * 4;
+        let mut goals = vec![u32::MAX; count];
+        for (at, out, off) in self.ports(to) {
+            goals[at * 4 + (out + 2) % 4] = off;
+        }
         let mut best = vec![u32::MAX; count];
         let mut before = vec![usize::MAX; count];
         let mut heap = BinaryHeap::new();
@@ -194,27 +215,38 @@ impl Router {
             let y = i32::try_from(at / columns).unwrap_or(0) * GRID;
             rect.has(x, y)
         };
+        // The least cost from a point to the second box.
+        let left = |at: usize| {
+            if !self.direct {
+                return 0;
+            }
+            let columns = usize::try_from(self.columns).unwrap_or(1);
+            let x = i32::try_from(at % columns).unwrap_or(0) * GRID;
+            let y = i32::try_from(at / columns).unwrap_or(0) * GRID;
+            let away = |value: i32, low: i32, high: i32| (low - value).max(value - high).max(0);
+            let far = away(x, to.rect.x, to.rect.right()) + away(y, to.rect.y, to.rect.bottom());
+            far.unsigned_abs() / GRID.unsigned_abs() * STEP
+        };
         for (at, out, off) in self.ports(from) {
             let state = at * 4 + out;
             best[state] = off;
-            heap.push(Reverse((off, state)));
+            heap.push(Reverse((off + left(at), off, state)));
         }
         let mut found = None;
-        while let Some(Reverse((cost, state))) = heap.pop() {
+        while let Some(Reverse((least_cost, cost, state))) = heap.pop() {
             if cost > best[state] {
                 continue;
             }
             let (at, direction) = (state / 4, state % 4);
-            if let Some(off) = goals.get(&(at, direction))
-                && before[state] != usize::MAX
-            {
+            let off = goals[state];
+            if off != u32::MAX && before[state] != usize::MAX {
                 let total = cost + off;
                 if found.is_none_or(|(least, _)| total < least) {
                     found = Some((total, state));
                 }
                 continue;
             }
-            if found.is_some_and(|(least, _)| cost >= least) {
+            if found.is_some_and(|(least, _)| least_cost >= least) {
                 break;
             }
             let start = before[state] == usize::MAX;
@@ -226,7 +258,8 @@ impl Router {
                 let Some((next, low, axis)) = self.edge(at, next_direction) else {
                     continue;
                 };
-                let goal = goals.contains_key(&(next, next_direction));
+                let state_next = next * 4 + next_direction;
+                let goal = goals[state_next] != u32::MAX;
                 // A line never passes through its own boxes either.
                 if !goal
                     && (self.blocked[next] || inside(&from.rect, next) || inside(&to.rect, next))
@@ -248,17 +281,16 @@ impl Router {
                 if self.near[next] && !goal {
                     price += NEAR;
                 }
-                if let Some(lines) = self.used[axis].get(&low) {
-                    let joined = lines.iter().all(|line| line.1 == ends.1);
-                    price += if joined { BESIDE_SAME } else { ON_LINE };
-                } else if self.crosses(next, axis) {
-                    price += CROSSING;
-                }
-                let state_next = next * 4 + next_direction;
+                price += match self.used[axis][low] {
+                    Used::To(box_of) if box_of == to.number => BESIDE_SAME,
+                    Used::No if self.crosses(next, axis) => CROSSING,
+                    Used::No => 0,
+                    _ => ON_LINE,
+                };
                 if price < best[state_next] {
                     best[state_next] = price;
                     before[state_next] = state;
-                    heap.push(Reverse((price, state_next)));
+                    heap.push(Reverse((price + left(next), price, state_next)));
                 }
             }
         }
@@ -272,7 +304,7 @@ impl Router {
             let (low, axis) = (points[points.len() - 1], state % 2);
             state = before[state];
             let edge = low.min(state / 4);
-            self.used[axis].entry(edge).or_default().push(ends);
+            self.used[axis][edge] = self.used[axis][edge].and(to.number);
         }
         points.reverse();
         Some(self.corners(&points))
@@ -286,10 +318,8 @@ impl Router {
         } else {
             usize::try_from(self.columns).unwrap_or(1)
         };
-        self.used[other].contains_key(&at)
-            && at
-                .checked_sub(back)
-                .is_some_and(|low| self.used[other].contains_key(&low))
+        let is_used = |at: usize| self.used[other][at] != Used::No;
+        is_used(at) && at.checked_sub(back).is_some_and(is_used)
     }
 
     /// Only the ends and the corners of a route, in points of the picture.

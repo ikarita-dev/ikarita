@@ -3,7 +3,7 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{Map, Role, StableName};
+use ikarita_model::{Map, Part, Role, StableName, TableAccess};
 
 use super::changed::More;
 use super::items::is_folder;
@@ -35,6 +35,96 @@ pub struct Work {
     pub functions: BTreeMap<(String, String), usize>,
     /// The tables that each file asks, the most asked first.
     pub tables: BTreeMap<String, Vec<String>>,
+    /// The tables that each file reads and writes itself (33i).
+    pub asked: BTreeMap<String, BTreeMap<String, Access>>,
+    /// The files that a request passes from one to the next (33i).
+    pub steps: BTreeMap<String, BTreeSet<String>>,
+    /// The files that only say which tables there are, with their number.
+    pub schemas: BTreeMap<String, usize>,
+    /// The number of the tables of each App.
+    pub counts: BTreeMap<StableName, usize>,
+}
+
+/// What the code does with a table.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Access {
+    pub reads: bool,
+    pub writes: bool,
+}
+
+impl Access {
+    pub(super) fn and(self, other: Access) -> Access {
+        Access {
+            reads: self.reads || other.reads,
+            writes: self.writes || other.writes,
+        }
+    }
+
+    /// The word of a line.
+    pub(super) fn verb(self) -> Option<&'static str> {
+        match (self.reads, self.writes) {
+            (true, true) => Some("reads and writes"),
+            (true, false) => Some("reads"),
+            (false, true) => Some("writes"),
+            (false, false) => None,
+        }
+    }
+
+    /// The word beside the name of a table.
+    pub(super) fn state(self) -> &'static str {
+        match (self.reads, self.writes) {
+            (true, true) => "read and written",
+            (false, true) => "written",
+            _ => "read",
+        }
+    }
+}
+
+impl Work {
+    /// True for an App whose folders have the picture of 33i.
+    pub(super) fn opens(&self, app: &Part) -> bool {
+        app.word == "Next.js app"
+    }
+
+    /// True when no request goes from one file to the other: the code only
+    /// names a type or the schema. A file with no step at all is not known.
+    pub(super) fn only_names(&self, from: &str, to: &str) -> bool {
+        let steps = self.steps.get(from);
+        self.schemas.contains_key(to) || steps.is_some_and(|own| !own.contains(to))
+    }
+}
+
+/// The steps and the tables of the files, for the pictures of the folders.
+fn files(found: &mut Work, all: &[ReaderFacts]) {
+    for own in all.iter().flat_map(|own| &own.facts.steps) {
+        let (from, to) = (&own.from.path, &own.to.path);
+        if from != to {
+            let own = found.steps.entry(from.clone()).or_default();
+            own.insert(to.clone());
+        }
+    }
+    // The file of a schema has the tables, and it asks none of them.
+    let schemas = all.iter().flat_map(|own| &own.facts.schemas);
+    let schemas: BTreeSet<(&str, Option<u32>)> = schemas
+        .map(|place| (place.path.as_str(), place.line))
+        .collect();
+    for own in all.iter().flat_map(|own| &own.facts.tables) {
+        if schemas.contains(&(own.place.path.as_str(), own.place.line)) {
+            continue;
+        }
+        let tables = found.asked.entry(own.from.path.clone()).or_default();
+        let access = tables.entry(own.table.clone()).or_default();
+        match own.access {
+            TableAccess::Read => access.reads = true,
+            TableAccess::Write => access.writes = true,
+        }
+    }
+    let only = |path: &&str| !found.asked.contains_key(*path);
+    let mut paths: BTreeMap<String, usize> = BTreeMap::new();
+    for path in schemas.iter().map(|(path, _)| *path).filter(only) {
+        *paths.entry(path.to_owned()).or_default() += 1;
+    }
+    found.schemas = paths;
 }
 
 /// The work of the files, from the facts of the readers.
@@ -47,6 +137,7 @@ pub(crate) fn work(all: &[ReaderFacts]) -> Work {
             .collect(),
         ..Work::default()
     };
+    files(&mut found, all);
     if found.sign_ins.is_empty() {
         return found;
     }

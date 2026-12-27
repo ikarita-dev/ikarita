@@ -24,8 +24,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · path in the code · [`crates/core/src/places/checks/request.rs:325`](../../../../../../crates/core/src/places/checks/request.rs#L325)
-- [module `ikarita-core::request`](../../request.md) · approximate · `use` line, path in the code · [`crates/core/src/places/checks/request.rs:7`](../../../../../../crates/core/src/places/checks/request.rs#L7)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · path in the code · [`crates/core/src/places/checks/request.rs:328`](../../../../../../crates/core/src/places/checks/request.rs#L328)
+- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/places/checks/request.rs:7`](../../../../../../crates/core/src/places/checks/request.rs#L7)
+- [module `ikarita-core::request`](../../request.md) · approximate · `use` line, path in the code · [`crates/core/src/places/checks/request.rs:8`](../../../../../../crates/core/src/places/checks/request.rs#L8)
 
 ## Used by
 
@@ -36,9 +37,11 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__levels["module levels"]:::outside
   crate__ikarita_core__places__checks__request["module request"]:::this
   crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__places__checks__request -.-> crate__ikarita_model
+  crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__levels
   crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__request
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

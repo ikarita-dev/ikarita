@@ -172,24 +172,42 @@
     },
     {
       "open": "js-folder:apps/lessons/app",
-      "boxes": [],
+      "boxes": [
+        {
+          "part": "content-folder:apps/lessons/content",
+          "mark": "changed"
+        },
+        {
+          "part": "js-file:apps/lessons/lib/content.ts",
+          "mark": "may-be-affected"
+        }
+      ],
       "lines": [],
       "counts": {
         "new": 0,
-        "changed": 0,
+        "changed": 1,
         "removed": 0,
-        "mayBeAffected": 0
+        "mayBeAffected": 1
       }
     },
     {
       "open": "js-folder:apps/lessons/app/learn",
-      "boxes": [],
+      "boxes": [
+        {
+          "part": "content-folder:apps/lessons/content",
+          "mark": "changed"
+        },
+        {
+          "part": "js-file:apps/lessons/lib/content.ts",
+          "mark": "may-be-affected"
+        }
+      ],
       "lines": [],
       "counts": {
         "new": 0,
-        "changed": 0,
+        "changed": 1,
         "removed": 0,
-        "mayBeAffected": 0
+        "mayBeAffected": 1
       }
     },
     {

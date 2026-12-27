@@ -94,15 +94,31 @@
         "part": "js-file:app/page.tsx",
         "boxes": [
           {
-            "part": "js-folder:lib",
+            "part": "js-file:lib/mail.ts",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-file:app/page.tsx",
-            "to": "js-folder:lib",
+            "to": "js-file:lib/mail.ts",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/mail.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -110,17 +126,64 @@
         "part": "js-folder:app",
         "boxes": [
           {
-            "part": "js-folder:lib",
+            "part": "js-file:lib/mail.ts",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-file:app/page.tsx",
-            "to": "js-folder:lib",
+            "to": "js-file:lib/mail.ts",
             "mark": "uses-direct"
           }
         ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:lib",
+    "selected": [
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:lib/mail.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/alone.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:lib/mail.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:lib/mail.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/only-tested.ts",
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "js-folder:lib",
@@ -133,69 +196,6 @@
         "lines": [
           {
             "from": "js-file:app/page.tsx",
-            "to": "js-folder:lib",
-            "mark": "used-by-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "js-folder:lib",
-    "selected": [
-      {
-        "part": "js-file:lib/alone.ts",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "js-file:lib/mail.ts",
-        "boxes": [
-          {
-            "part": "js-folder:app",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-folder:app",
-            "to": "js-file:lib/mail.ts",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "js-file:lib/only-tested.ts",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "js-folder:app",
-        "boxes": [
-          {
-            "part": "js-file:lib/mail.ts",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-folder:app",
-            "to": "js-file:lib/mail.ts",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "js-folder:lib",
-        "boxes": [
-          {
-            "part": "js-folder:app",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-folder:app",
             "to": "js-file:lib/mail.ts",
             "mark": "used-by-direct"
           }

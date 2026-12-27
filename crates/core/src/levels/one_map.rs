@@ -15,6 +15,9 @@ use crate::flow::Flow;
 pub(crate) struct MapLevels<'a> {
     pub index: Index<'a>,
     lines: HashMap<Option<usize>, Lines>,
+    /// The numbers of the relations with an end at each part; none with no
+    /// folders.
+    pub near: Vec<Vec<usize>>,
 }
 
 /// No line: the lines of a level that has none.
@@ -26,7 +29,15 @@ impl<'a> MapLevels<'a> {
     pub(crate) fn new(map: &'a Map, folders: Option<&'a Folders>) -> Self {
         let index = Index::with_folders(map, folders);
         let lines = lines_by_level(&index);
-        MapLevels { index, lines }
+        let mut near = vec![Vec::new(); index.len()];
+        for (number, relation) in map.relations.iter().enumerate() {
+            for name in [&relation.from, &relation.to] {
+                if let Some(at) = index.find(name).filter(|_| folders.is_some()) {
+                    near[at].push(number);
+                }
+            }
+        }
+        MapLevels { index, lines, near }
     }
 
     /// The lines of the level of `open`.

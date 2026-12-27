@@ -31,7 +31,7 @@ pub struct Leaf {
 }
 
 /// The URLs of a file: a page as it is, a route with its methods.
-fn urls(part: &Part) -> Vec<String> {
+pub(super) fn urls(part: &Part) -> Vec<String> {
     let mut routes: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
     let entries = part.entry_points.iter();
     for entry in entries.filter(|entry| entry.interface == Interface::Rest) {
