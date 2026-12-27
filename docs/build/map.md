@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:38:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T15:41:48+09:00" }
 ---
 
 ## Destination
@@ -197,9 +197,9 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.42` is the right checks of a Rails app (`33h`, D1030, D1031), only repairs: it is
   released, with no new crate.
   `0.1.0-alpha.43` is the list of the commits in the map that an agent opens, and the secret address
-  of the local server (`23c`, D1021 to D1023): it is prepared, with no new crate.
+  of the local server (`23c`, D1021 to D1023): it is released, with no new crate.
   `0.1.0-alpha.44` is the addresses of the Livewire components of a Laravel app (`33b`, D1060 to
-  D1063): it is prepared, with no new crate.
+  D1063): it is released, with no new crate.
   `0.1.0-alpha.45` is the first picture that starts at the main file of the routes, with true numbers
   of URLs (`33b`, `33c`, D1070 to D1074): it is prepared, with no new crate.
   `0.1.0-alpha.46` is the comment in a pull request (`37a`, `37b`, D1040 to D1057): it is prepared, with

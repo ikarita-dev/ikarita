@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:38:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T09:54:23+09:00" }
 ---
 
 # Changelog
@@ -253,6 +253,9 @@ nothing. It happened by chance, in each version until now, and a command makes m
 
 **No click and no key is lost.** When the list of the changes came late, a click on Commit could do
 nothing, and the next keys in a description could go nowhere. Now neither is lost.
+
+**A new map keeps its address.** When your browser kept a connection that it did not use, the next map
+of your agent could start at another address. Then the open page did not say that a new map is there.
 
 **What you can notice:** an open page of an older server does not open the new map. Use the page that
 opened last. A bookmark of `http://127.0.0.1:4317/` does not work any more.

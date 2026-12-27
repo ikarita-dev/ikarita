@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:53:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T15:41:48+09:00" }
 ---
 
 ## Question
@@ -939,8 +939,8 @@ no crate. The map data keeps format 10 and the snapshot keeps version 20, with o
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
-The release `0.1.0-alpha.44` is prepared on `release/0.1.0-alpha.44`, on
-2026-12-27; nothing is published. A Livewire component of a Laravel app has its addresses to check,
+The release `0.1.0-alpha.44` is published on 2026-12-27 (run 52070254680, the tag
+on e174bc8d6). A Livewire component of a Laravel app has its addresses to check,
 and a route of a component has its page (D1060 to D1063, in `33b` and `31e`). The release adds no
 crate. The map data keeps format 10 and the snapshot keeps version 20.
 
@@ -969,8 +969,8 @@ crate. The map data keeps format 10 and the snapshot keeps version 20.
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
-The release `0.1.0-alpha.43` is prepared on `release/0.1.0-alpha.43`, on
-2026-12-27; nothing is published. The map that an agent opens has the list of the commits (I33,
+The release `0.1.0-alpha.43` is published on 2026-12-27 (run 52031838111, the tag
+on 7973d86f8). The map that an agent opens has the list of the commits (I33,
 D1021), and the local server gives the map only at an address with a secret (D1022), both in `23c`.
 The release adds no crate. The map data keeps format 10 and the snapshot keeps version 20.
 
