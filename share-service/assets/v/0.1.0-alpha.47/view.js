@@ -2604,7 +2604,7 @@ function routeList(rows, world, paged = true) {
   return owners.map((owner) => element('div', 'route-group', [
     element('div', null, [partLink(owner, 'owner', world.go), owners.some((other) => other !== owner && other.label === owner.label) && words('owner-path', owner.code.path)]),
     rows.filter((row) => row.owner === owner).map(({ path, page, methods, number }) => actionButton('route', [
-      append(words('', path), element('span', 'route-method', methods)),
+      element('span', null, [words('route-url', path), element('span', 'route-method', methods)]),
       paged && words('route-page', page),
     ], followRoute(owner, number, world), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
   ]));
@@ -2791,7 +2791,7 @@ function addressList(rows, world) {
     const { path, methods, owner, number, rows: inside } = row;
     const what = inside ? plural(pathsIn(inside), 'route') : owner.pages.some((page) => page.label === path) && !methods ? 'page' : methods.trim() || 'each method';
     const button = actionButton('route', [
-      element('span', '', breakable(path || 'Every address', /(?<=[/_])/)),
+      element('span', 'route-url', breakable(path || 'Every address', /(?<=[/_])/)),
       element('span', 'route-page', what),
     ], inside ? () => button.replaceWith(...addressList(inside, world)) : followRoute(owner, number, world),
     { title: inside ? 'Show each address' : number === null ? `Select ${pathOf(owner)}` : 'Follow this address' });

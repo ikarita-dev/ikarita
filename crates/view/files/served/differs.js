@@ -46,7 +46,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   // that is not in it any more.
   const numberOf = ({ app, label }) => world.reach.routes.findIndex(({ item }, number) => item.label === label && world.ways.routes.has(number) && appOf(number) === app);
   function addressRow(label, number, isSure = true) {
-    const words = [breakable(label), !isSure && element('span', 'route-method', ' perhaps')];
+    const words = [element('span', 'route-url', breakable(label)), !isSure && element('span', 'route-method', ' perhaps')];
     return number < 0 ? element('div', 'route', words)
       : actionButton('route', element('span', null, words), (event) => world.follow(number, event.detail === 0), { title: 'Follow this address' });
   }

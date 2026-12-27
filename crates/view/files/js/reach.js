@@ -179,7 +179,7 @@ function addressList(rows, world) {
     const { path, methods, owner, number, rows: inside } = row;
     const what = inside ? plural(pathsIn(inside), 'route') : owner.pages.some((page) => page.label === path) && !methods ? 'page' : methods.trim() || 'each method';
     const button = actionButton('route', [
-      element('span', '', breakable(path || 'Every address', /(?<=[/_])/)),
+      element('span', 'route-url', breakable(path || 'Every address', /(?<=[/_])/)),
       element('span', 'route-page', what),
     ], inside ? () => button.replaceWith(...addressList(inside, world)) : followRoute(owner, number, world),
     { title: inside ? 'Show each address' : number === null ? `Select ${pathOf(owner)}` : 'Follow this address' });

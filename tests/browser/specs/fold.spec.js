@@ -223,12 +223,13 @@ test('in All routes the URL has the line of a link, and the name of its file is 
   await open(page, pages().cycles, 'sel=js-folder:app');
   const line = (own) => own.evaluate((node) => getComputedStyle(node).textDecorationLine);
   const row = card(page).locator('.routes .route', { hasText: '/api/bikes' });
-  expect(await line(row.locator('> span').first())).toBe('underline');
+  expect(await line(row.locator('.route-url'))).toBe('underline');
   await expect(row).toHaveText('/api/bikes GET');
+  expect(await line(row.locator('.route-method'))).toBe('none');
   expect(await line(card(page).locator('.routes .owner').first())).toBe('none');
   await row.click();
   await expect(page.locator('#map.follows')).toHaveCount(1);
   // A URL with no way to follow has no line.
   await open(page, pages().stock, 'view=impact&sel=go-package:internal/clock');
-  expect(await line(card(page).locator('.to-check .route > span').first())).toBe('none');
+  expect(await line(card(page).locator('.to-check .route-url').first())).toBe('none');
 });

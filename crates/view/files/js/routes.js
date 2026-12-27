@@ -98,7 +98,7 @@ function routeList(rows, world, paged = true) {
   return owners.map((owner) => element('div', 'route-group', [
     element('div', null, [partLink(owner, 'owner', world.go), owners.some((other) => other !== owner && other.label === owner.label) && words('owner-path', owner.code.path)]),
     rows.filter((row) => row.owner === owner).map(({ path, page, methods, number }) => actionButton('route', [
-      append(words('', path), element('span', 'route-method', methods)),
+      element('span', null, [words('route-url', path), element('span', 'route-method', methods)]),
       paged && words('route-page', page),
     ], followRoute(owner, number, world), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
   ]));

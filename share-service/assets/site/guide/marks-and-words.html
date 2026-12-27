@@ -97,7 +97,7 @@
 <li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. ikarita never writes a description itself: with none, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
 <li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Only the first picture of an app that <a href="/guide/languages-and-frameworks#request">follows a request</a> goes from the left to the right.</li>
 </ul>
-<p><code>Legend</code>, at the bottom, explains each sign of the view.</p>
+<p><code>Legend</code>, at the bottom, explains each sign of the view. Its button <code>Close</code>, or a click on the map, closes it.</p>
 </section>
 <section aria-labelledby="deeper">
 <h2 id="deeper"><a href="#deeper">Go deeper, and back</a></h2>
@@ -120,6 +120,7 @@
 <li><strong>What it does</strong>: the description from the description file, with who wrote it, when and for which commit, and the doc comment in the code when there is one. In the map of <code>ikarita open</code>, the card also has <code>Edit</code> or <code>Add a description</code>: see <a href="/guide/agents-and-json#describe">how to write a description</a>.</li>
 <li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
 <li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript, JavaScript or Python, a <code>require</code> in Ruby, a class name in PHP, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby, or a model that Django names in a string.</li>
+<li>To see what is behind the card, click <code>Fold the card</code>, the line at its top right. The card becomes one line, and the green lines of the part stay. <code>Show the card</code> brings it back.</li>
 </ul>
 </section>
 <section aria-labelledby="file">
@@ -154,7 +155,7 @@
 </section>
 <section aria-labelledby="follow">
 <h2 id="follow"><a href="#follow">Follow one address</a></h2>
-<p>In a CakePHP, a Laravel or a Next.js app, and in a Rust app with Axum, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The addresses on the card of the app and of a controller do the same. The boxes that are not on the way become quiet.</p>
+<p>In a CakePHP, a Laravel or a Next.js app, and in a Rust app with Axum, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The button <code>Follow</code> on the card of a page, of its folder, of a controller and of the app does the same, for example <code>Follow /bikes</code>. The boxes that are not on the way become quiet.</p>
 <figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/follow.webp" width="1440" height="820" loading="lazy" alt="The address /repairs/{id}/close of a small CakePHP app. The picture shows its way from routes.php to RepairsController::close, to the tables that it reads and writes in MySQL, and to the page. The card at the right says the same way in steps."></figure>
 <ul class="g-list">
 <li>The number on a box is the number of the step in the card. Each step has the file and the line in the code. In the map of <code>ikarita open</code>, a click opens the file at this line.</li>
@@ -163,7 +164,7 @@
 <li><code>What the map does not follow</code> is always there: the code before the address (sign-in, permissions, middleware), events and jobs, and code that the app chooses only when it runs.</li>
 <li>Press Escape or click <code>Close</code> to go back to the complete picture. <code>Share position</code> gives a link that opens at the address.</li>
 <li>In a Rust app, ikarita reads the tables in the text of SQL (sqlx, rusqlite, tokio-postgres). When the app uses Diesel, SeaORM or a similar library, the card names the library and says that tables can be missing.</li>
-<li>In a Next.js app, click the box of the folder with the pages, for example <code>app/</code>: its card lists the addresses. Each server action and each API route that the page asks is a step of its own. With NextAuth or Better Auth, a step says <code>Perhaps</code> for what the library runs: the e-mail that it sends and its tables. ikarita names the tables of Prisma and Drizzle.</li>
+<li>In a Next.js app, click the box of the folder with the pages, for example <code>app/</code>: its card lists the addresses. The card of one page folder has its own button, for example <code>Follow /repairs/new</code>. Each server action and each API route that the page asks is a step of its own. With NextAuth or Better Auth, a step says <code>Perhaps</code> for what the library runs: the e-mail that it sends and its tables. ikarita names the tables of Prisma and Drizzle.</li>
 <li>A line in the picture is dashed when each step that uses it says <code>Perhaps</code>.</li>
 <li>The last line of the way, <code>It also uses packages</code>, names packages that the way does not follow and that get a key, an address or a value of the environment, for example for logs or a cache. Look in the code for what they do.</li>
 <li>Not yet for Rails, Go or another framework: there a click on an address selects its code.</li>
