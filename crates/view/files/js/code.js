@@ -76,6 +76,7 @@ function writtenLine({ by, at, commit, codeChanged }, links) {
 function ageWords(age) {
   if (!age) return null;
   if (age.state === 'not-committed') return 'Description changed, not committed.';
+  if (age.state === 'not-read') return 'The age of the description was not ready for this page.';
   if (age.state !== 'committed') return 'The age of the description is not known.';
   const commit = `commit ${age.commit.slice(0, 7)}`;
   const count = age.after === 0 ? 'No commit changed' : plural(age.after, 'commit changed', 'commits changed');

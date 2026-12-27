@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:01:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:43:28+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -138,6 +138,7 @@ not count: the card of that part has its own age.
 | an age, shallow clone | `Description last changed on or before <date> (commit <short>, the oldest commit in this clone). <count words>` |
 | changed, not committed | `Description changed, not committed.` |
 | the git calls failed | `The age of the description is not known.` |
+| the page was written before git answered (D1090) | `The age of the description was not ready for this page.` |
 
 `<count words>`: `No commit changed this part after that.`, `1 commit
 changed this part after that.`, or `<n> commits changed this part after
@@ -213,7 +214,8 @@ for them.
 
 **(D1090)** `open` with no terminal also writes the page as a file. It writes the
 file when the browser has the page, with the ages that are known then; each other
-age says `The age of the description is not known.` When the server made all ages
+age says `The age of the description was not ready for this page.`, because "not known" is only
+for an age that git cannot give. When the server made all ages
 (rule 3), it writes the file again with them. When no server continues, the file is all
 that the person gets: the tool then makes all ages before it writes the file.
 
@@ -364,7 +366,7 @@ description:
 DescriptionAge { part, state, commit, time, oldest, after }
 ```
 
-- `state`: `committed`, `not-committed` or `unknown`.
+- `state`: `committed`, `not-committed`, `unknown`, or `not-read` (D1090).
 - `commit` (full), `time` (UTC, `YYYY-MM-DDTHH:MM:SSZ`), `oldest` (true in
   the case of a shallow clone) and `after` (the count): null unless
   `state` is `committed`.

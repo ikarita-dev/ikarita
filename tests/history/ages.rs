@@ -222,3 +222,25 @@ fn a_git_call_that_does_not_stop_in_its_limit_gives_an_unknown_age() {
         r#"{"part":"crate:shop-notes","state":"unknown","commit":null,"time":null,"oldest":null,"after":null}"#
     );
 }
+
+/// A page that is written before git answered does not say that git cannot
+/// give the age (D1090).
+#[test]
+fn an_age_that_git_did_not_give_yet_has_words_of_its_own() {
+    let hist = Hist::with_example("rust-one-crate", "2026-11-01T00:00:00Z");
+    let repository = hist.repository();
+    let history = history(&hist, &repository);
+    let map = hist.map_now(&repository);
+    let ages = history.ages(&map, &history.uncommitted().expect("the status"));
+    let early = ages.until_now();
+    assert_eq!(early.len(), ages.all().len());
+    let age = age_of(&early, "crate:shop-notes");
+    assert_eq!(age.state, AgeState::NotRead);
+    assert_eq!(
+        age.words(),
+        "The age of the description was not ready for this page."
+    );
+    let json = serde_json::to_value(&age).expect("JSON");
+    assert_eq!(json["state"], "not-read");
+    assert!(!ages.until_now().contains(&age));
+}

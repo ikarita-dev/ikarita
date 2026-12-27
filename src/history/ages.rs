@@ -26,7 +26,10 @@ pub use store::Ages;
 pub enum AgeState {
     Committed,
     NotCommitted,
+    /// Git cannot give it.
     Unknown,
+    /// The page was written before git gave it (D1090).
+    NotRead,
 }
 
 impl Serialize for AgeState {
@@ -35,6 +38,7 @@ impl Serialize for AgeState {
             AgeState::Committed => "committed",
             AgeState::NotCommitted => "not-committed",
             AgeState::Unknown => "unknown",
+            AgeState::NotRead => "not-read",
         })
     }
 }
@@ -91,6 +95,9 @@ impl DescriptionAge {
         let (Some(commit), Some(time), Some(after)) = (&self.commit, self.time, self.after) else {
             return match self.state {
                 AgeState::NotCommitted => "Description changed, not committed.".to_owned(),
+                AgeState::NotRead => {
+                    "The age of the description was not ready for this page.".to_owned()
+                }
                 _ => "The age of the description is not known.".to_owned(),
             };
         };

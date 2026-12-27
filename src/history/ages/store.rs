@@ -158,14 +158,14 @@ impl<'a> Ages<'a> {
         all
     }
 
-    /// The ages that are known now, and each other one as not known: for a file
+    /// The ages that are known now, and each other one as not read yet: for a file
     /// that is written before git answered.
     #[must_use]
     pub fn until_now(&self) -> Vec<DescriptionAge> {
         let mut all = self.known();
         let known: HashSet<StableName> = all.iter().map(|age| age.part.clone()).collect();
         let others = self.jobs.iter().filter(|job| !known.contains(&job.part));
-        let others = others.map(|job| DescriptionAge::without(job.part.clone(), AgeState::Unknown));
+        let others = others.map(|job| DescriptionAge::without(job.part.clone(), AgeState::NotRead));
         all.extend(others.collect::<Vec<_>>());
         all.sort_by(|a, b| a.part.cmp(&b.part));
         all

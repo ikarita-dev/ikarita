@@ -80,6 +80,7 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         // 13b.
         "'Description changed, not committed.'",
         "'The age of the description is not known.'",
+        "'The age of the description was not ready for this page.'",
         "the oldest commit in this clone)",
         " this part after that.`",
         // 12f.

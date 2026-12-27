@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:34:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:43:28+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -140,7 +140,7 @@ open { mode, page, bytes, browser, address, server,
 | --- | --- |
 | `mode` | `"local"`, or `"file"` with `--out` |
 | `page` | the absolute path of the page that the command wrote; null when the local server has the page and the file cannot be written (23c) |
-| `bytes` | the size of the page in bytes, when the command wrote it (13b, D1090) |
+| `bytes` | the size in bytes of the page that the command wrote first; when the server writes it again with all ages, the size can change (13b, D1090) |
 | `browser` | true when the browser is open; false when it could not be opened; null with `--out` |
 | `address` | the address of the page of the local server that continues (23c, D1021); null for a page in a file |
 | `server` | that server: `{ pid, stopsAfterMinutes, stopNow }`. `stopsAfterMinutes` is 30, counted from the last page that closed; `stopNow` is the command that stops it now, for example `kill 4242`. Null for a page in a file |
