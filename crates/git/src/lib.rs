@@ -322,6 +322,8 @@ impl Git {
 }
 
 #[cfg(test)]
+mod adding_tests;
+#[cfg(test)]
 mod environment_tests;
 #[cfg(test)]
 mod filtered_tests;
