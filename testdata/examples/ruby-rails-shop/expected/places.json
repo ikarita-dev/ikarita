@@ -136,20 +136,20 @@
     },
     {
       "open": "js-folder:app/javascript",
-      "width": 567,
-      "height": 328,
-      "rowCount": 3,
+      "width": 468,
+      "height": 300,
+      "rowCount": 1,
       "frame": {
-        "x": 84.1,
-        "y": 134,
-        "width": 398.8,
+        "x": 84,
+        "y": 84,
+        "width": 360,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 98.1,
-        "y": 148,
-        "width": 264.8,
+        "x": 108,
+        "y": 94,
+        "width": 276,
         "height": 28,
         "text": "browser code javascript · 1 inside"
       },
@@ -157,68 +157,97 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 30,
-          "y": 30,
+          "x": 10.5,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 205,
-          "y": 30,
+          "x": 185.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 291.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 417,
-          "y": 30,
+          "x": 397.5,
+          "y": 24,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M477 64C477 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "contains": "M457.5 58V84",
       "boxes": [
         {
           "part": "js-folder:app/javascript/controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 181.5,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 288,
+          "height": 120,
+          "look": "frame",
+          "name": "controllers/"
+        },
+        {
+          "part": "js-file:app/javascript/controllers/cart_controller.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 216,
+          "height": 54,
+          "look": "small",
+          "name": "cart_controller.js",
+          "aside": "Adds a product to the cart."
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "js-folder:app/javascript/controllers",
-      "width": 711,
-      "height": 328,
-      "rowCount": 3,
+      "width": 432,
+      "height": 240,
+      "rowCount": 1,
       "frame": {
-        "x": 174,
-        "y": 134,
-        "width": 362.8,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 188,
-        "y": 148,
-        "width": 228.8,
+        "x": 108,
+        "y": 94,
+        "width": 239,
         "height": 28,
         "text": "folder controllers · 1 inside"
       },
@@ -226,59 +255,75 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 30,
-          "y": 30,
+          "x": -79.4,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 205,
-          "y": 30,
+          "x": 95.6,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 201.6,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 417,
-          "y": 30,
+          "x": 307.6,
+          "y": 24,
           "width": 102,
           "height": 34
         },
         {
           "name": "js-folder:app/javascript/controllers",
           "text": "controllers",
-          "x": 553,
-          "y": 30,
+          "x": 443.6,
+          "y": 24,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M616.9 64C616.9 95 302.4 95 302.4 126L302.4 142L302.4 148",
+      "contains": "M507.5 58V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/controllers/cart_controller.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 253.4,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "cart_controller.js",
+          "aside": "Adds a product to the cart."
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-app:.",
@@ -471,20 +516,20 @@
     },
     {
       "open": "ruby-folder:app",
-      "width": 1058,
-      "height": 630,
-      "rowCount": 5,
+      "width": 924,
+      "height": 744,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 998,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 432,
+        "height": 480,
+        "heightNow": 480
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder app · 6 inside"
       },
@@ -492,259 +537,358 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 352.5,
-          "y": 30,
+          "x": 123.5,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 527.5,
-          "y": 30,
+          "x": 298.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 633.5,
-          "y": 30,
+          "x": 404.5,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M669.5 64C669.5 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M440.5 58V84",
       "boxes": [
-        {
-          "part": "js-folder:app/javascript",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "ruby-folder:app/controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 360,
+          "height": 180,
+          "look": "frame",
+          "name": "controllers/"
         },
         {
-          "part": "ruby-folder:app/services",
+          "part": "ruby-file:app/controllers/application_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "application_controller.rb",
+          "aside": "The base of each controller of the shop."
         },
         {
-          "part": "ruby-folder:app/models",
+          "part": "ruby-file:app/controllers/orders_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 237,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "orders_controller.rb",
+          "aside": "Shows an order and refunds it."
         },
         {
-          "part": "template-folder:app/views",
+          "part": "js-folder:app/javascript",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 333,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "javascript/",
+          "text": "1 file"
         },
         {
           "part": "ruby-folder:app/jobs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 369,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "jobs/",
+          "text": "2 files"
         },
         {
-          "part": "service:stripe",
-          "band": "used-by-level",
+          "part": "ruby-folder:app/models",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 111.8,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 120,
+          "y": 405,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "models/",
+          "text": "4 files"
         },
         {
-          "part": "database:postgresql",
-          "band": "used-by-level",
+          "part": "ruby-folder:app/services",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 317.8,
-          "y": 546,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 120,
+          "y": 465,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "services/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:app/views",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 501,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "views/",
+          "text": "2 files"
         },
         {
           "part": "ruby-folder:lib",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 552.2,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 624,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "ruby-file:lib/tax_table.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 660,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "tax_table.rb"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 84,
+          "y": 624,
+          "width": 204,
+          "height": 96
         },
         {
           "part": "service:s3",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 758.2,
-          "y": 546,
-          "width": 188,
+          "row": 1,
+          "x": 324,
+          "y": 624,
+          "width": 192,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 552,
+          "y": 624,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
-          "from": "ruby-folder:app/controllers",
+          "from": "ruby-file:app/controllers/orders_controller.rb",
           "to": "ruby-folder:app/jobs",
           "removed": false,
-          "path": "M706.1 298C706.1 321.5 886 321.5 886 345",
+          "path": "M156 276L116 276Q108 276 108 284L108 378Q108 384 114 384L113 384",
           "arrow": {
-            "x": 886,
-            "y": 352,
-            "direction": "down"
+            "x": 120,
+            "y": 384,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 116,
+            "y": 328
           }
         },
         {
-          "from": "ruby-folder:app/controllers",
+          "from": "ruby-file:app/controllers/orders_controller.rb",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M628.6 298C628.6 321.5 410 321.5 410 345",
+          "path": "M444 276L484 276Q492 276 492 284L492 414Q492 420 486 420L487 420",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
+            "x": 480,
+            "y": 420,
+            "direction": "left"
           }
         },
         {
-          "from": "ruby-folder:app/controllers",
+          "from": "ruby-file:app/controllers/orders_controller.rb",
           "to": "ruby-folder:app/services",
           "removed": false,
-          "path": "M589.9 298C589.9 321.5 172 321.5 172 345",
+          "path": "M156 264L104 264Q96 264 96 272L96 472Q96 480 104 480L113 480",
           "arrow": {
-            "x": 172,
-            "y": 352,
-            "direction": "down"
+            "x": 120,
+            "y": 480,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 58,
+            "y": 376
           }
         },
         {
-          "from": "ruby-folder:app/controllers",
+          "from": "ruby-file:app/controllers/orders_controller.rb",
           "to": "template-folder:app/views",
           "removed": false,
-          "path": "M667.4 298C667.4 321.5 648 321.5 648 345",
+          "path": "M444 264L496 264Q504 264 504 272L504 508Q504 516 496 516L487 516",
           "arrow": {
-            "x": 648,
-            "y": 352,
-            "direction": "down"
+            "x": 480,
+            "y": 516,
+            "direction": "left"
+          },
+          "word": {
+            "text": "shows",
+            "x": 459,
+            "y": 460
           }
         },
         {
           "from": "ruby-folder:app/jobs",
           "to": "service:s3",
           "removed": false,
-          "path": "M886 448L886 468L886 484C886 511.5 852.2 511.5 852.2 539",
+          "path": "M480 384L532 384Q540 384 540 392L540 628Q540 636 532 636L523 636",
           "arrow": {
-            "x": 852.2,
-            "y": 546,
-            "direction": "down"
+            "x": 516,
+            "y": 636,
+            "direction": "left"
+          },
+          "word": {
+            "text": "keeps files",
+            "x": 450,
+            "y": 580
           }
         },
         {
           "from": "ruby-folder:app/models",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M371.2 448L371.2 468L371.2 484C371.2 511.5 418 511.5 418 539",
+          "path": "M120 420L114 420Q108 420 108 426L108 617",
           "arrow": {
-            "x": 418,
-            "y": 546,
+            "x": 108,
+            "y": 624,
             "direction": "down"
           }
         },
         {
           "from": "ruby-folder:app/models",
-          "to": "ruby-folder:lib",
+          "to": "ruby-file:lib/tax_table.rb",
           "removed": false,
-          "path": "M448.8 448L448.8 468L448.8 484C448.8 511.5 638.2 511.5 638.2 539",
+          "path": "M468 435L468 440Q468 444 472 444L664 444Q672 444 672 436L672 166",
           "arrow": {
-            "x": 638.2,
-            "y": 546,
-            "direction": "down"
+            "x": 672,
+            "y": 159,
+            "direction": "up"
           }
         },
         {
           "from": "ruby-folder:app/services",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M274 400L301 400",
+          "path": "M300 465L300 442",
           "arrow": {
-            "x": 308,
-            "y": 400,
-            "direction": "right"
+            "x": 300,
+            "y": 435,
+            "direction": "up"
           }
         },
         {
           "from": "ruby-folder:app/services",
           "to": "service:stripe",
           "removed": false,
-          "path": "M172 448L172 468L172 484C172 511.5 197.8 511.5 197.8 539",
+          "path": "M480 480L556 480Q564 480 564 488L564 617",
           "arrow": {
-            "x": 197.8,
-            "y": 546,
+            "x": 564,
+            "y": 624,
             "direction": "down"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 572,
+            "y": 556
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/controllers",
-      "width": 851,
-      "height": 480,
-      "rowCount": 4,
+      "width": 948,
+      "height": 564,
+      "rowCount": 1,
       "frame": {
-        "x": 164.2,
-        "y": 134,
-        "width": 522,
+        "x": 84,
+        "y": 84,
+        "width": 360,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 178.2,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 94,
+        "width": 232,
         "height": 28,
         "text": "Rails controllers · 2 inside"
       },
@@ -752,168 +896,269 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 167.8,
-          "y": 30,
+          "x": 6.6,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 342.8,
-          "y": 30,
+          "x": 181.6,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 448.8,
-          "y": 30,
+          "x": 287.6,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/controllers",
           "text": "controllers",
-          "x": 554.8,
-          "y": 30,
+          "x": 393.6,
+          "y": 24,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M618.7 64C618.7 95 289 95 289 126L289 142L289 148",
+      "contains": "M457.5 58V84",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 204.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "application_controller.rb",
+          "aside": "The base of each controller of the shop."
         },
         {
           "part": "ruby-file:app/controllers/orders_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 442.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 189,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "orders_controller.rb",
+          "aside": "Shows an order and refunds it."
         },
         {
           "part": "ruby-folder:app/jobs",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 30,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 552,
+          "y": 84,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "app/jobs/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "ruby-file:app/jobs/receipt_job.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "receipt_job.rb",
+          "text": "keeps files"
         },
         {
           "part": "ruby-folder:app/models",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 236,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 552,
+          "y": 204,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "app/models/",
+          "text": "1 of 4 used here"
+        },
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 249,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "order.rb",
+          "text": "uses 3 files"
         },
         {
           "part": "ruby-folder:app/services",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 442,
-          "y": 396,
-          "width": 172.4,
-          "height": 54
+          "row": 0,
+          "x": 552,
+          "y": 324,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "app/services/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "ruby-file:app/services/billing/refund.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 369,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "billing/refund.rb",
+          "text": "takes payments"
         },
         {
           "part": "template-folder:app/views",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 648.4,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 552,
+          "y": 444,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "app/views/"
+        },
+        {
+          "part": "template-folder:app/views/orders",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 489,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "orders/",
+          "text": "1 file"
         }
       ],
       "lines": [
         {
           "from": "ruby-file:app/controllers/orders_controller.rb",
-          "to": "ruby-folder:app/jobs",
+          "to": "ruby-file:app/jobs/receipt_job.rb",
           "removed": false,
-          "path": "M486.1 298L486.1 318L486.1 334C486.1 361.5 116 361.5 116 389",
+          "path": "M408 204L460 204Q468 204 468 196L468 152Q468 144 476 144L581 144",
           "arrow": {
-            "x": 116,
-            "y": 396,
-            "direction": "down"
+            "x": 588,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 135
           }
         },
         {
           "from": "ruby-file:app/controllers/orders_controller.rb",
-          "to": "ruby-folder:app/models",
+          "to": "ruby-file:app/models/order.rb",
           "removed": false,
-          "path": "M524.8 298L524.8 318L524.8 334C524.8 361.5 322 361.5 322 389",
+          "path": "M408 228L460 228Q468 228 468 236L468 256Q468 264 476 264L581 264",
           "arrow": {
-            "x": 322,
-            "y": 396,
-            "direction": "down"
+            "x": 588,
+            "y": 264,
+            "direction": "right"
           }
         },
         {
           "from": "ruby-file:app/controllers/orders_controller.rb",
-          "to": "ruby-folder:app/services",
+          "to": "ruby-file:app/services/billing/refund.rb",
           "removed": false,
-          "path": "M563.6 298L563.6 318L563.6 334C563.6 361.5 528.2 361.5 528.2 389",
+          "path": "M396 243L396 376Q396 384 404 384L581 384",
           "arrow": {
-            "x": 528.2,
-            "y": 396,
-            "direction": "down"
+            "x": 588,
+            "y": 384,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 477,
+            "y": 375
           }
         },
         {
           "from": "ruby-file:app/controllers/orders_controller.rb",
-          "to": "template-folder:app/views",
+          "to": "template-folder:app/views/orders",
           "removed": false,
-          "path": "M602.3 298L602.3 318L602.3 334C602.3 361.5 734.4 361.5 734.4 389",
+          "path": "M384 243L384 496Q384 504 392 504L581 504",
           "arrow": {
-            "x": 734.4,
-            "y": 396,
-            "direction": "down"
+            "x": 588,
+            "y": 504,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 392,
+            "y": 425
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/jobs",
-      "width": 582,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1008,
+      "height": 390,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 576,
+        "y": 84,
+        "width": 408,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 171.2,
+        "x": 600,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "Rails jobs · 2 inside"
       },
@@ -921,124 +1166,170 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 60.9,
-          "y": 30,
+          "x": 549.9,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 235.9,
-          "y": 30,
+          "x": 724.9,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 341.9,
-          "y": 30,
+          "x": 830.9,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/jobs",
           "text": "jobs",
-          "x": 447.9,
-          "y": 30,
+          "x": 936.9,
+          "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M484.5 64C484.5 87 405.9 87 405.9 110L405.9 180C405.9 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M973.5 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 193.1,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 384,
+          "height": 96,
+          "look": "frame",
+          "name": "app/controllers/",
+          "text": "1 of 2 use it"
+        },
+        {
+          "part": "ruby-file:app/controllers/orders_controller.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "orders_controller.rb",
+          "text": "uses 4 files"
         },
         {
           "part": "ruby-file:app/jobs/application_job.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "application_job.rb"
         },
         {
           "part": "ruby-file:app/jobs/receipt_job.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 165,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "receipt_job.rb",
+          "text": "keeps files",
+          "aside": "Writes the receipt of an order to the storage."
         },
         {
           "part": "service:s3",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 197,
-          "y": 504,
-          "width": 188,
+          "row": 1,
+          "x": 684,
+          "y": 312,
+          "width": 192,
           "height": 54
         }
       ],
       "lines": [
         {
-          "from": "ruby-file:app/jobs/receipt_job.rb",
-          "to": "service:s3",
+          "from": "ruby-file:app/controllers/orders_controller.rb",
+          "to": "ruby-file:app/jobs/receipt_job.rb",
           "removed": false,
-          "path": "M410 406L410 426L410 442C410 469.5 291 469.5 291 497",
+          "path": "M432 192L605 192",
           "arrow": {
-            "x": 291,
-            "y": 504,
-            "direction": "down"
+            "x": 612,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 507,
+            "y": 183
           }
         },
         {
-          "from": "ruby-folder:app/controllers",
-          "to": "ruby-file:app/jobs/receipt_job.rb",
+          "from": "ruby-file:app/jobs/receipt_job.rb",
+          "to": "service:s3",
           "removed": false,
-          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "path": "M780 219L780 305",
           "arrow": {
-            "x": 410,
-            "y": 310,
+            "x": 780,
+            "y": 312,
             "direction": "down"
+          },
+          "word": {
+            "text": "keeps files",
+            "x": 788,
+            "y": 269
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 582,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1500,
+      "height": 636,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 576,
+        "y": 84,
+        "width": 516,
+        "height": 372,
+        "heightNow": 372
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 185.6,
+        "x": 600,
+        "y": 94,
+        "width": 195,
         "height": 28,
         "text": "Rails models · 4 inside"
       },
@@ -1046,223 +1337,310 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 53.1,
-          "y": 30,
+          "x": 596.1,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 228.1,
-          "y": 30,
+          "x": 771.1,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 334.1,
-          "y": 30,
+          "x": 877.1,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 440.1,
-          "y": 30,
+          "x": 983.1,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M484.5 64C484.5 87 302.7 87 302.7 110L302.7 180C302.7 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "contains": "M1027.5 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 89.9,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 384,
+          "height": 96,
+          "look": "frame",
+          "name": "app/controllers/",
+          "text": "1 of 2 use it"
+        },
+        {
+          "part": "ruby-file:app/controllers/orders_controller.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "orders_controller.rb",
+          "text": "uses 4 files"
         },
         {
           "part": "ruby-folder:app/services",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 319.7,
-          "y": 118,
-          "width": 172.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 252,
+          "width": 384,
+          "height": 96,
+          "look": "frame",
+          "name": "app/services/",
+          "text": "1 of 1 use it"
         },
         {
-          "part": "ruby-file:app/models/customer.rb",
-          "band": "code",
+          "part": "ruby-file:app/services/billing/refund.rb",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 297,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "billing/refund.rb",
+          "text": "takes payments"
         },
         {
           "part": "ruby-file:app/models/application_record.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "application_record.rb",
+          "text": "asks the database"
+        },
+        {
+          "part": "ruby-file:app/models/customer.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 165,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "customer.rb"
         },
         {
           "part": "ruby-file:app/models/order.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 225,
+          "width": 444,
+          "height": 54,
+          "look": "small",
+          "name": "order.rb",
+          "aside": "One purchase of a customer: its lines, its total and its state."
         },
         {
           "part": "ruby-folder:app/models/concerns",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 312,
+          "width": 444,
+          "height": 120,
+          "look": "frame",
+          "name": "concerns/"
+        },
+        {
+          "part": "ruby-file:app/models/concerns/priceable.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 357,
+          "width": 372,
+          "height": 54,
+          "look": "small",
+          "name": "priceable.rb",
+          "aside": "Gives a model a total from its lines."
         },
         {
           "part": "ruby-folder:lib",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 87.8,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1200,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
         },
         {
-          "part": "database:postgresql",
+          "part": "ruby-file:lib/tax_table.rb",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 293.8,
-          "y": 654,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 1236,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "tax_table.rb"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 732,
+          "y": 516,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
         {
+          "from": "ruby-file:app/controllers/orders_controller.rb",
+          "to": "ruby-file:app/models/order.rb",
+          "removed": false,
+          "path": "M432 192L592 192Q600 192 600 200L600 234Q600 240 606 240L605 240",
+          "arrow": {
+            "x": 612,
+            "y": 240,
+            "direction": "right"
+          }
+        },
+        {
           "from": "ruby-file:app/models/application_record.rb",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M410 406C410 429 291 429 291 452L291 564L291 576L291 592C291 619.5 394 619.5 394 647",
+          "path": "M1056 144L1108 144Q1116 144 1116 152L1116 520Q1116 528 1108 528L943 528",
           "arrow": {
-            "x": 394,
-            "y": 654,
-            "direction": "down"
+            "x": 936,
+            "y": 528,
+            "direction": "left"
           }
         },
         {
           "from": "ruby-file:app/models/customer.rb",
           "to": "ruby-file:app/models/order.rb",
           "removed": false,
-          "path": "M133.2 406C133.2 429.5 113.9 429.5 113.9 453",
+          "path": "M840 195L840 218",
           "arrow": {
-            "x": 113.9,
-            "y": 460,
+            "x": 840,
+            "y": 225,
             "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-file:app/models/concerns/priceable.rb",
+          "removed": false,
+          "path": "M624 279L624 364Q624 372 632 372L641 372",
+          "arrow": {
+            "x": 648,
+            "y": 372,
+            "direction": "right"
           }
         },
         {
           "from": "ruby-file:app/models/order.rb",
           "to": "ruby-file:app/models/customer.rb",
           "removed": false,
-          "path": "M210.8 413C210.8 436.5 152.6 436.5 152.6 460",
+          "path": "M828 225L828 202",
           "arrow": {
-            "x": 210.8,
-            "y": 406,
+            "x": 828,
+            "y": 195,
             "direction": "up"
           }
         },
         {
           "from": "ruby-file:app/models/order.rb",
-          "to": "ruby-folder:app/models/concerns",
+          "to": "ruby-file:lib/tax_table.rb",
           "removed": false,
-          "path": "M274 508L301 508",
+          "path": "M1056 240L1240 240Q1248 240 1248 232L1248 166",
           "arrow": {
-            "x": 308,
-            "y": 508,
+            "x": 1248,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "ruby-file:app/services/billing/refund.rb",
+          "to": "ruby-file:app/models/order.rb",
+          "removed": false,
+          "path": "M432 312L484 312Q492 312 492 304L492 272Q492 264 500 264L605 264",
+          "arrow": {
+            "x": 612,
+            "y": 264,
             "direction": "right"
           }
-        },
-        {
-          "from": "ruby-file:app/models/order.rb",
-          "to": "ruby-folder:lib",
-          "removed": false,
-          "path": "M172 556L172 576L172 592C172 619.5 173.8 619.5 173.8 647",
-          "arrow": {
-            "x": 173.8,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "ruby-folder:app/controllers",
-          "to": "ruby-file:app/models/order.rb",
-          "removed": false,
-          "path": "M187.8 172C187.8 203 246.6 203 246.6 234L246.6 250L246.6 248L246.6 292C246.6 297 289.4 297 289.4 302L289.4 414C289.4 433.5 191.4 433.5 191.4 453",
-          "arrow": {
-            "x": 191.4,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "ruby-folder:app/services",
-          "to": "ruby-file:app/models/order.rb",
-          "removed": false,
-          "path": "M405.9 172C405.9 203 326.3 203 326.3 234L326.3 250L326.3 248L326.3 292C326.3 297 292.6 297 292.6 302L292.6 414C292.6 433.5 230.1 433.5 230.1 453",
-          "arrow": {
-            "x": 230.1,
-            "y": 460,
-            "direction": "down"
-          }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/models/concerns",
-      "width": 658,
-      "height": 436,
-      "rowCount": 4,
+      "width": 864,
+      "height": 240,
+      "rowCount": 1,
       "frame": {
-        "x": 161.7,
-        "y": 242,
-        "width": 334,
-        "height": 192,
-        "heightNow": 192
+        "x": 492,
+        "y": 84,
+        "width": 348,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 175.7,
-        "y": 256,
-        "width": 200,
+        "x": 516,
+        "y": 94,
+        "width": 209,
         "height": 28,
         "text": "Rails concerns · 1 inside"
       },
@@ -1270,67 +1648,73 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 30,
-          "y": 30,
+          "x": 367.3,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 205,
-          "y": 30,
+          "x": 542.3,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 648.3,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 417,
-          "y": 30,
+          "x": 754.3,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/models/concerns",
           "text": "concerns",
-          "x": 523,
-          "y": 30,
+          "x": 860.3,
+          "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M575.2 64C575.2 87 448.8 87 448.8 110L448.8 180C448.8 207 275.7 207 275.7 234L275.7 250L275.7 256",
+      "contains": "M912.5 58V84",
       "boxes": [
         {
           "part": "ruby-file:app/models/order.rb",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 242.5,
-          "y": 118,
-          "width": 172.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "app/models/order.rb",
+          "text": "uses 3 files"
         },
         {
           "part": "ruby-file:app/models/concerns/priceable.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 226.7,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 528,
+          "y": 129,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "priceable.rb",
+          "aside": "Gives a model a total from its lines."
         }
       ],
       "lines": [
@@ -1338,31 +1722,44 @@
           "from": "ruby-file:app/models/order.rb",
           "to": "ruby-file:app/models/concerns/priceable.rb",
           "removed": false,
-          "path": "M328.7 172C328.7 203 392.7 203 392.7 234L392.7 250L392.7 248L392.7 292C392.7 297.5 328.7 297.5 328.7 303",
+          "path": "M384 144L521 144",
           "arrow": {
-            "x": 328.7,
-            "y": 310,
-            "direction": "down"
+            "x": 528,
+            "y": 144,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/services",
-      "width": 552,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1452,
+      "height": 414,
+      "rowCount": 2,
       "frame": {
-        "x": 105.1,
-        "y": 242,
-        "width": 341.2,
+        "x": 576,
+        "y": 84,
+        "width": 408,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 119.1,
-        "y": 256,
-        "width": 207.2,
+        "x": 600,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "folder services · 1 inside"
       },
@@ -1370,135 +1767,209 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 30,
-          "y": 30,
+          "x": 534.3,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 205,
-          "y": 30,
+          "x": 709.3,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 815.3,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/services",
           "text": "services",
-          "x": 417,
-          "y": 30,
+          "x": 921.3,
+          "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M469.2 64C469.2 87 390.6 87 390.6 110L390.6 180C390.6 207 222.7 207 222.7 234L222.7 250L222.7 256",
+      "contains": "M973.5 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 177.8,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 384,
+          "height": 96,
+          "look": "frame",
+          "name": "app/controllers/",
+          "text": "1 of 2 use it"
+        },
+        {
+          "part": "ruby-file:app/controllers/orders_controller.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "orders_controller.rb",
+          "text": "uses 4 files"
         },
         {
           "part": "ruby-folder:app/services/billing",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 173.7,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 132,
+          "width": 336,
+          "height": 120,
+          "look": "frame",
+          "name": "billing/"
+        },
+        {
+          "part": "ruby-file:app/services/billing/refund.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 177,
+          "width": 264,
+          "height": 54,
+          "look": "small",
+          "name": "refund.rb",
+          "text": "takes payments",
+          "aside": "Gives the money back through Stripe."
         },
         {
           "part": "ruby-folder:app/models",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 86.7,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1092,
+          "y": 84,
+          "width": 336,
+          "height": 96,
+          "look": "frame",
+          "name": "app/models/",
+          "text": "1 of 4 used here"
+        },
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1128,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "order.rb",
+          "text": "uses 3 files"
         },
         {
           "part": "service:stripe",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 292.7,
-          "y": 504,
-          "width": 172,
+          "row": 1,
+          "x": 684,
+          "y": 336,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
-          "from": "ruby-folder:app/controllers",
-          "to": "ruby-folder:app/services/billing",
+          "from": "ruby-file:app/controllers/orders_controller.rb",
+          "to": "ruby-file:app/services/billing/refund.rb",
           "removed": false,
-          "path": "M275.7 172C275.7 203 343.3 203 343.3 234L343.3 250L343.3 248L343.3 292C343.3 297.5 275.7 297.5 275.7 303",
+          "path": "M432 192L641 192",
           "arrow": {
-            "x": 275.7,
-            "y": 310,
-            "direction": "down"
+            "x": 648,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 525,
+            "y": 183
           }
         },
         {
-          "from": "ruby-folder:app/services/billing",
-          "to": "ruby-folder:app/models",
+          "from": "ruby-file:app/services/billing/refund.rb",
+          "to": "ruby-file:app/models/order.rb",
           "removed": false,
-          "path": "M236.9 406L236.9 426L236.9 442C236.9 469.5 172.7 469.5 172.7 497",
+          "path": "M912 204L1132 204Q1140 204 1140 196L1140 166",
           "arrow": {
-            "x": 172.7,
-            "y": 504,
-            "direction": "down"
+            "x": 1140,
+            "y": 159,
+            "direction": "up"
           }
         },
         {
-          "from": "ruby-folder:app/services/billing",
+          "from": "ruby-file:app/services/billing/refund.rb",
           "to": "service:stripe",
           "removed": false,
-          "path": "M314.5 406L314.5 426L314.5 442C314.5 469.5 378.7 469.5 378.7 497",
+          "path": "M780 231L780 329",
           "arrow": {
-            "x": 378.7,
-            "y": 504,
+            "x": 780,
+            "y": 336,
             "direction": "down"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 788,
+            "y": 293
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/services/billing",
-      "width": 664,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1380,
+      "height": 366,
+      "rowCount": 2,
       "frame": {
-        "x": 165,
-        "y": 242,
-        "width": 334,
-        "height": 192,
-        "heightNow": 192
+        "x": 576,
+        "y": 84,
+        "width": 336,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 179,
-        "y": 256,
-        "width": 200,
+        "x": 600,
+        "y": 94,
+        "width": 209,
         "height": 28,
         "text": "folder billing · 1 inside"
       },
@@ -1506,143 +1977,204 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 30,
-          "y": 30,
+          "x": 442,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 205,
-          "y": 30,
+          "x": 617,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 723,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/services",
           "text": "services",
-          "x": 417,
-          "y": 30,
+          "x": 829,
+          "y": 24,
           "width": 86.4,
           "height": 34
         },
         {
           "name": "ruby-folder:app/services/billing",
           "text": "billing",
-          "x": 537.4,
-          "y": 30,
+          "x": 949.4,
+          "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M585.7 64C585.7 87 456.3 87 456.3 110L456.3 180C456.3 207 279 207 279 234L279 250L279 256",
+      "contains": "M997.7 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 234.1,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 384,
+          "height": 96,
+          "look": "frame",
+          "name": "app/controllers/",
+          "text": "1 of 2 use it"
+        },
+        {
+          "part": "ruby-file:app/controllers/orders_controller.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "orders_controller.rb",
+          "text": "uses 4 files"
         },
         {
           "part": "ruby-file:app/services/billing/refund.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 230,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 264,
+          "height": 54,
+          "look": "small",
+          "name": "refund.rb",
+          "text": "takes payments",
+          "aside": "Gives the money back through Stripe."
         },
         {
           "part": "ruby-folder:app/models",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 143,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1020,
+          "y": 84,
+          "width": 336,
+          "height": 96,
+          "look": "frame",
+          "name": "app/models/",
+          "text": "1 of 4 used here"
+        },
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1056,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "order.rb",
+          "text": "uses 3 files"
         },
         {
           "part": "service:stripe",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 349,
-          "y": 504,
-          "width": 172,
+          "row": 1,
+          "x": 648,
+          "y": 288,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
-          "from": "ruby-file:app/services/billing/refund.rb",
-          "to": "ruby-folder:app/models",
+          "from": "ruby-file:app/controllers/orders_controller.rb",
+          "to": "ruby-file:app/services/billing/refund.rb",
           "removed": false,
-          "path": "M293.2 406L293.2 426L293.2 442C293.2 469.5 229 469.5 229 497",
+          "path": "M432 192L620 192Q624 192 624 188L624 190",
           "arrow": {
-            "x": 229,
-            "y": 504,
-            "direction": "down"
+            "x": 624,
+            "y": 183,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 183
+          }
+        },
+        {
+          "from": "ruby-file:app/services/billing/refund.rb",
+          "to": "ruby-file:app/models/order.rb",
+          "removed": false,
+          "path": "M876 144L1049 144",
+          "arrow": {
+            "x": 1056,
+            "y": 144,
+            "direction": "right"
           }
         },
         {
           "from": "ruby-file:app/services/billing/refund.rb",
           "to": "service:stripe",
           "removed": false,
-          "path": "M370.8 406L370.8 426L370.8 442C370.8 469.5 435 469.5 435 497",
+          "path": "M744 183L744 281",
           "arrow": {
-            "x": 435,
-            "y": 504,
+            "x": 744,
+            "y": 288,
             "direction": "down"
-          }
-        },
-        {
-          "from": "ruby-folder:app/controllers",
-          "to": "ruby-file:app/services/billing/refund.rb",
-          "removed": false,
-          "path": "M332 172C332 203 396 203 396 234L396 250L396 248L396 292C396 297.5 332 297.5 332 303",
-          "arrow": {
-            "x": 332,
-            "y": 310,
-            "direction": "down"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 752,
+            "y": 239
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:lib",
-      "width": 413,
-      "height": 436,
-      "rowCount": 4,
+      "width": 888,
+      "height": 252,
+      "rowCount": 1,
       "frame": {
-        "x": 53.9,
-        "y": 242,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 540,
+        "y": 84,
+        "width": 324,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 67.9,
-        "y": 256,
-        "width": 171.2,
+        "x": 564,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder lib · 1 inside"
       },
@@ -1650,83 +2182,116 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 30,
-          "y": 30,
+          "x": 525.5,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 205,
-          "y": 30,
+          "x": 700.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:lib",
           "text": "lib",
-          "x": 311,
-          "y": 30,
+          "x": 806.5,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M347 64C347 87 309.5 87 309.5 110L309.5 180C309.5 207 153.5 207 153.5 234L153.5 250L153.5 256",
+      "contains": "M842.5 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 120.5,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "app/",
+          "text": "1 of 10 use it"
+        },
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "models/order.rb",
+          "text": "uses 3 files"
         },
         {
           "part": "ruby-file:lib/tax_table.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 104.5,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "tax_table.rb",
+          "aside": "The tax rate of each country."
         }
       ],
       "lines": [
         {
-          "from": "ruby-folder:app",
+          "from": "ruby-file:app/models/order.rb",
           "to": "ruby-file:lib/tax_table.rb",
           "removed": false,
-          "path": "M206.5 172C206.5 203 256.1 203 256.1 234L256.1 250L256.1 248L256.1 292C256.1 297.5 206.5 297.5 206.5 303",
+          "path": "M396 192L584 192Q588 192 588 188L588 190",
           "arrow": {
-            "x": 206.5,
-            "y": 310,
-            "direction": "down"
+            "x": 588,
+            "y": 183,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "template-folder:app/views",
-      "width": 528,
-      "height": 436,
-      "rowCount": 4,
+      "width": 924,
+      "height": 252,
+      "rowCount": 1,
       "frame": {
-        "x": 93.4,
-        "y": 242,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 576,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
       },
       "head": {
-        "x": 107.4,
-        "y": 256,
-        "width": 207.2,
+        "x": 600,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "templates views · 1 inside"
       },
@@ -1734,74 +2299,112 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 30,
-          "y": 30,
+          "x": 504,
+          "y": 24,
           "width": 141,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 205,
-          "y": 30,
+          "x": 679,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 785,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "template-folder:app/views",
           "text": "views",
-          "x": 417,
-          "y": 30,
+          "x": 891,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M457.5 64C457.5 87 378.9 87 378.9 110L378.9 180C378.9 207 211 207 211 234L211 250L211 256",
+      "contains": "M931.5 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 166.1,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 384,
+          "height": 96,
+          "look": "frame",
+          "name": "app/controllers/",
+          "text": "1 of 2 use it"
+        },
+        {
+          "part": "ruby-file:app/controllers/orders_controller.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "orders_controller.rb",
+          "text": "uses 4 files"
         },
         {
           "part": "template-folder:app/views/orders",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 162,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "orders/",
+          "text": "1 file"
         }
       ],
       "lines": [
         {
-          "from": "ruby-folder:app/controllers",
+          "from": "ruby-file:app/controllers/orders_controller.rb",
           "to": "template-folder:app/views/orders",
           "removed": false,
-          "path": "M264 172C264 203 331.6 203 331.6 234L331.6 250L331.6 248L331.6 292C331.6 297.5 264 297.5 264 303",
+          "path": "M432 192L484 192Q492 192 492 184L492 152Q492 144 500 144L605 144",
           "arrow": {
-            "x": 264,
-            "y": 310,
-            "direction": "down"
+            "x": 612,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 534,
+            "y": 135
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

@@ -30,7 +30,8 @@ pub struct Leaf {
     is_alone: bool,
 }
 
-/// The URLs of a file: a page as it is, a route with its methods.
+/// The URLs of a file: a page as it is, a route with its methods. A page
+/// with no URL is a template: the route that shows it has the URL.
 pub(super) fn urls(part: &Part) -> Vec<String> {
     let mut routes: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
     let entries = part.entry_points.iter();
@@ -42,6 +43,7 @@ pub(super) fn urls(part: &Part) -> Vec<String> {
         }
     }
     let pages = part.pages.iter().map(|page| page.label.clone());
+    let pages = pages.filter(|page| page.starts_with('/'));
     let routes = routes.into_iter().map(|(path, methods)| {
         let words: Vec<&str> = methods.into_iter().chain([path]).collect();
         words.join(" ")

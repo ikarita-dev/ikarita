@@ -409,14 +409,23 @@
         "part": "config-folder:config",
         "boxes": [
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "route-file:config/routes.rb",
-            "to": "ruby-folder:app",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           }
         ]
@@ -425,20 +434,29 @@
         "part": "route-file:config/routes.rb",
         "boxes": [
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "route-file:config/routes.rb",
-            "to": "ruby-folder:app",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "ruby-folder:app",
+        "part": "ruby-file:app/controllers/api/readings_controller.rb",
         "boxes": [
           {
             "part": "route-file:config/routes.rb",
@@ -448,7 +466,23 @@
         "lines": [
           {
             "from": "route-file:config/routes.rb",
-            "to": "ruby-folder:app",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/plants_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "used-by-direct"
           }
         ]
@@ -457,136 +491,6 @@
   },
   {
     "open": "js-folder:app/javascript",
-    "selected": [
-      {
-        "part": "js-file:app/javascript/application.js",
-        "boxes": [
-          {
-            "part": "js-folder:app/javascript/controllers",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "ruby-folder:app/controllers",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "service:posthog",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:app/javascript/application.js",
-            "to": "js-folder:app/javascript/controllers",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "js-file:app/javascript/application.js",
-            "to": "service:posthog",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "js-folder:app/javascript/controllers",
-            "to": "ruby-folder:app/controllers",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
-        "part": "js-folder:app/javascript",
-        "boxes": [
-          {
-            "part": "ruby-folder:app/controllers",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "service:posthog",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:app/javascript/application.js",
-            "to": "service:posthog",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "js-folder:app/javascript/controllers",
-            "to": "ruby-folder:app/controllers",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "js-folder:app/javascript/controllers",
-        "boxes": [
-          {
-            "part": "js-file:app/javascript/application.js",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "ruby-folder:app/controllers",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:app/javascript/application.js",
-            "to": "js-folder:app/javascript/controllers",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:app/javascript/controllers",
-            "to": "ruby-folder:app/controllers",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app/controllers",
-        "boxes": [
-          {
-            "part": "js-file:app/javascript/application.js",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "js-folder:app/javascript/controllers",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:app/javascript/application.js",
-            "to": "js-folder:app/javascript/controllers",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "js-folder:app/javascript/controllers",
-            "to": "ruby-folder:app/controllers",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "service:posthog",
-        "boxes": [
-          {
-            "part": "js-file:app/javascript/application.js",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:app/javascript/application.js",
-            "to": "service:posthog",
-            "mark": "used-by-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "js-folder:app/javascript/controllers",
     "selected": [
       {
         "part": "js-file:app/javascript/application.js",
@@ -604,14 +508,27 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:posthog",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-file:app/javascript/application.js",
             "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "service:posthog",
             "mark": "uses-direct"
           },
           {
@@ -626,7 +543,12 @@
           },
           {
             "from": "js-file:app/javascript/controllers/reading_controller.js",
-            "to": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-indirect"
           }
         ]
@@ -672,7 +594,11 @@
             "mark": "uses-direct"
           },
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-indirect"
           }
         ],
@@ -694,7 +620,12 @@
           },
           {
             "from": "js-file:app/javascript/controllers/reading_controller.js",
-            "to": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-indirect"
           }
         ]
@@ -711,7 +642,11 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           }
         ],
@@ -728,20 +663,41 @@
           },
           {
             "from": "js-file:app/javascript/controllers/reading_controller.js",
-            "to": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "js-folder:app/javascript/controllers",
+        "part": "js-folder:app/javascript",
         "boxes": [
           {
-            "part": "js-file:app/javascript/application.js",
-            "mark": "used-by-direct"
+            "part": "js-file:app/javascript/controllers/application.js",
+            "mark": "uses-indirect"
           },
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "js-file:app/javascript/controllers/index.js",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:posthog",
             "mark": "uses-direct"
           }
         ],
@@ -749,17 +705,42 @@
           {
             "from": "js-file:app/javascript/application.js",
             "to": "js-file:app/javascript/controllers/index.js",
-            "mark": "used-by-direct"
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/application.js",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "uses-indirect"
           },
           {
             "from": "js-file:app/javascript/controllers/reading_controller.js",
-            "to": "ruby-folder:app/controllers",
-            "mark": "uses-direct"
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-indirect"
           }
         ]
       },
       {
-        "part": "ruby-folder:app/controllers",
+        "part": "js-folder:app/javascript/controllers",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/api/readings_controller.rb",
         "boxes": [
           {
             "part": "js-file:app/javascript/application.js",
@@ -787,7 +768,336 @@
           },
           {
             "from": "js-file:app/javascript/controllers/reading_controller.js",
-            "to": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/plants_controller.rb",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:posthog",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "service:posthog",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/javascript/controllers",
+    "selected": [
+      {
+        "part": "js-file:app/javascript/application.js",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/controllers/application.js",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/index.js",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/application.js",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/javascript/controllers/application.js",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/application.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/javascript/controllers/index.js",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/application.js",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/application.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/javascript/controllers/reading_controller.js",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/javascript/controllers",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/api/readings_controller.rb",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/plants_controller.rb",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/index.js",
+            "to": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "used-by-direct"
           }
         ]
@@ -1229,35 +1539,14 @@
     "open": "ruby-folder:app",
     "selected": [
       {
-        "part": "config-folder:config",
-        "boxes": [
-          {
-            "part": "ruby-folder:app/controllers",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "ruby-folder:app/models",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "ruby-folder:app/controllers",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:app/controllers",
-            "to": "ruby-folder:app/models",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
         "part": "js-folder:app/javascript",
         "boxes": [
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers/api",
             "mark": "uses-direct"
           },
           {
@@ -1272,7 +1561,12 @@
         "lines": [
           {
             "from": "js-folder:app/javascript",
-            "to": "ruby-folder:app/controllers",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/javascript",
+            "to": "ruby-folder:app/controllers/api",
             "mark": "uses-direct"
           },
           {
@@ -1281,7 +1575,12 @@
             "mark": "uses-direct"
           },
           {
-            "from": "ruby-folder:app/controllers",
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers/api",
             "to": "ruby-folder:app/models",
             "mark": "uses-indirect"
           }
@@ -1340,14 +1639,100 @@
         ]
       },
       {
-        "part": "ruby-folder:app",
+        "part": "route-file:config/routes.rb",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers/api",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers/api",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/application_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/plants_controller.rb",
+        "boxes": [
+          {
+            "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/javascript",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
             "part": "recurring-task:water_plants",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers/api",
             "mark": "used-by-direct"
           },
           {
@@ -1369,9 +1754,14 @@
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "ruby-folder:app/controllers",
-            "mark": "used-by-direct"
+            "from": "js-folder:app/javascript",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/javascript",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "uses-direct"
           },
           {
             "from": "js-folder:app/javascript",
@@ -1381,6 +1771,26 @@
           {
             "from": "recurring-task:water_plants",
             "to": "ruby-folder:app/jobs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers/api",
+            "to": "ruby-folder:app/models",
             "mark": "used-by-direct"
           },
           {
@@ -1402,13 +1812,18 @@
       },
       {
         "part": "ruby-folder:app/controllers",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers/api",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
           {
-            "part": "js-folder:app/javascript",
+            "part": "route-file:config/routes.rb",
             "mark": "used-by-direct"
           },
           {
@@ -1418,17 +1833,17 @@
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "ruby-folder:app/controllers",
-            "mark": "used-by-direct"
-          },
-          {
             "from": "js-folder:app/javascript",
-            "to": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/controllers/api",
             "mark": "used-by-direct"
           },
           {
-            "from": "ruby-folder:app/controllers",
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers/api",
             "to": "ruby-folder:app/models",
             "mark": "uses-direct"
           }
@@ -1490,31 +1905,50 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
             "part": "js-folder:app/javascript",
             "mark": "used-by-indirect"
           },
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers/api",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "ruby-folder:app/controllers",
+            "from": "js-folder:app/javascript",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "used-by-indirect"
           },
           {
             "from": "js-folder:app/javascript",
-            "to": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/controllers/api",
             "mark": "used-by-indirect"
           },
           {
-            "from": "ruby-folder:app/controllers",
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers/api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers/api",
             "to": "ruby-folder:app/models",
             "mark": "used-by-direct"
           }
@@ -1696,80 +2130,114 @@
     "open": "ruby-folder:app/controllers",
     "selected": [
       {
-        "part": "config-folder:config",
+        "part": "js-file:app/javascript/controllers/reading_controller.js",
         "boxes": [
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
           {
             "part": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           },
           {
-            "part": "ruby-folder:app/controllers/api",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "ruby-folder:app/models",
+            "part": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
             "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           },
           {
-            "from": "config-folder:config",
-            "to": "ruby-folder:app/controllers/api",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-file:app/controllers/plants_controller.rb",
-            "to": "ruby-folder:app/models",
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
           },
           {
-            "from": "ruby-folder:app/controllers/api",
-            "to": "ruby-folder:app/models",
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
           }
         ]
       },
       {
-        "part": "js-folder:app/javascript",
+        "part": "route-file:config/routes.rb",
         "boxes": [
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
           {
             "part": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           },
           {
-            "part": "ruby-folder:app/controllers/api",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "ruby-folder:app/models",
+            "part": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
-            "from": "js-folder:app/javascript",
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "uses-direct"
           },
           {
-            "from": "js-folder:app/javascript",
-            "to": "ruby-folder:app/controllers/api",
-            "mark": "uses-direct"
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "uses-indirect"
           },
           {
             "from": "ruby-file:app/controllers/plants_controller.rb",
-            "to": "ruby-folder:app/models",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/api/readings_controller.rb",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-direct"
           },
           {
-            "from": "ruby-folder:app/controllers/api",
-            "to": "ruby-folder:app/models",
-            "mark": "uses-indirect"
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/plant.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1782,33 +2250,86 @@
         "part": "ruby-file:app/controllers/plants_controller.rb",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
             "mark": "used-by-direct"
           },
           {
-            "part": "js-folder:app/javascript",
+            "part": "route-file:config/routes.rb",
             "mark": "used-by-direct"
           },
           {
-            "part": "ruby-folder:app/models",
+            "part": "ruby-file:app/models/plant.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
             "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "used-by-direct"
           },
           {
-            "from": "js-folder:app/javascript",
+            "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "used-by-direct"
           },
           {
             "from": "ruby-file:app/controllers/plants_controller.rb",
-            "to": "ruby-folder:app/models",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/plant.rb",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1816,137 +2337,40 @@
         "part": "ruby-folder:app/controllers",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
             "mark": "used-by-direct"
           },
           {
-            "part": "js-folder:app/javascript",
+            "part": "route-file:config/routes.rb",
             "mark": "used-by-direct"
           },
           {
-            "part": "ruby-folder:app/models",
+            "part": "ruby-file:app/models/plant.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
             "to": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "used-by-direct"
           },
           {
-            "from": "config-folder:config",
-            "to": "ruby-folder:app/controllers/api",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:app/javascript",
+            "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/plants_controller.rb",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:app/javascript",
-            "to": "ruby-folder:app/controllers/api",
             "mark": "used-by-direct"
           },
           {
             "from": "ruby-file:app/controllers/plants_controller.rb",
-            "to": "ruby-folder:app/models",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:app/controllers/api",
-            "to": "ruby-folder:app/models",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "ruby-folder:app/controllers/api",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:app/javascript",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "ruby-folder:app/models",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "ruby-folder:app/controllers/api",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:app/javascript",
-            "to": "ruby-folder:app/controllers/api",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "ruby-folder:app/controllers/api",
-            "to": "ruby-folder:app/models",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app/models",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "js-folder:app/javascript",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "ruby-file:app/controllers/plants_controller.rb",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "ruby-folder:app/controllers/api",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "ruby-file:app/controllers/plants_controller.rb",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "config-folder:config",
-            "to": "ruby-folder:app/controllers/api",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "js-folder:app/javascript",
-            "to": "ruby-file:app/controllers/plants_controller.rb",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "js-folder:app/javascript",
-            "to": "ruby-folder:app/controllers/api",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "ruby-file:app/controllers/plants_controller.rb",
-            "to": "ruby-folder:app/models",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "ruby-folder:app/controllers/api",
-            "to": "ruby-folder:app/models",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -1954,51 +2378,51 @@
     "open": "ruby-folder:app/controllers/api",
     "selected": [
       {
-        "part": "config-folder:config",
+        "part": "js-file:app/javascript/controllers/reading_controller.js",
         "boxes": [
           {
             "part": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "uses-direct"
           },
           {
-            "part": "ruby-folder:app/models",
+            "part": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "uses-direct"
           },
           {
             "from": "ruby-file:app/controllers/api/readings_controller.rb",
-            "to": "ruby-folder:app/models",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
           }
         ]
       },
       {
-        "part": "js-folder:app/javascript",
+        "part": "route-file:config/routes.rb",
         "boxes": [
           {
             "part": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "uses-direct"
           },
           {
-            "part": "ruby-folder:app/models",
+            "part": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
-            "from": "js-folder:app/javascript",
+            "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "uses-direct"
           },
           {
             "from": "ruby-file:app/controllers/api/readings_controller.rb",
-            "to": "ruby-folder:app/models",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-indirect"
           }
         ]
@@ -2007,79 +2431,45 @@
         "part": "ruby-file:app/controllers/api/readings_controller.rb",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
             "mark": "used-by-direct"
           },
           {
-            "part": "js-folder:app/javascript",
+            "part": "route-file:config/routes.rb",
             "mark": "used-by-direct"
           },
           {
-            "part": "ruby-folder:app/models",
+            "part": "ruby-file:app/models/plant.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "used-by-direct"
           },
           {
-            "from": "js-folder:app/javascript",
-            "to": "ruby-file:app/controllers/api/readings_controller.rb",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "ruby-file:app/controllers/api/readings_controller.rb",
-            "to": "ruby-folder:app/models",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app/controllers/api",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:app/javascript",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "ruby-folder:app/models",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "ruby-file:app/controllers/api/readings_controller.rb",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:app/javascript",
+            "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "used-by-direct"
           },
           {
             "from": "ruby-file:app/controllers/api/readings_controller.rb",
-            "to": "ruby-folder:app/models",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "ruby-folder:app/models",
+        "part": "ruby-file:app/models/plant.rb",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
             "mark": "used-by-indirect"
           },
           {
-            "part": "js-folder:app/javascript",
+            "part": "route-file:config/routes.rb",
             "mark": "used-by-indirect"
           },
           {
@@ -2089,19 +2479,53 @@
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "used-by-indirect"
           },
           {
-            "from": "js-folder:app/javascript",
+            "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/api/readings_controller.rb",
             "mark": "used-by-indirect"
           },
           {
             "from": "ruby-file:app/controllers/api/readings_controller.rb",
-            "to": "ruby-folder:app/models",
+            "to": "ruby-file:app/models/plant.rb",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers/api",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/controllers/reading_controller.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/plant.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/controllers/reading_controller.js",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -2118,7 +2542,7 @@
             "mark": "uses-direct"
           },
           {
-            "part": "ruby-folder:app/services",
+            "part": "ruby-file:app/services/weather_client.rb",
             "mark": "uses-indirect"
           }
         ],
@@ -2130,7 +2554,7 @@
           },
           {
             "from": "ruby-file:app/jobs/water_plants_job.rb",
-            "to": "ruby-folder:app/services",
+            "to": "ruby-file:app/services/weather_client.rb",
             "mark": "uses-indirect"
           }
         ]
@@ -2148,7 +2572,7 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "ruby-folder:app/services",
+            "part": "ruby-file:app/services/weather_client.rb",
             "mark": "uses-direct"
           }
         ],
@@ -2160,38 +2584,13 @@
           },
           {
             "from": "ruby-file:app/jobs/water_plants_job.rb",
-            "to": "ruby-folder:app/services",
+            "to": "ruby-file:app/services/weather_client.rb",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "ruby-folder:app/jobs",
-        "boxes": [
-          {
-            "part": "recurring-task:water_plants",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "ruby-folder:app/services",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "recurring-task:water_plants",
-            "to": "ruby-file:app/jobs/water_plants_job.rb",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "ruby-file:app/jobs/water_plants_job.rb",
-            "to": "ruby-folder:app/services",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app/services",
+        "part": "ruby-file:app/services/weather_client.rb",
         "boxes": [
           {
             "part": "recurring-task:water_plants",
@@ -2210,8 +2609,33 @@
           },
           {
             "from": "ruby-file:app/jobs/water_plants_job.rb",
-            "to": "ruby-folder:app/services",
+            "to": "ruby-file:app/services/weather_client.rb",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/jobs",
+        "boxes": [
+          {
+            "part": "recurring-task:water_plants",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/services/weather_client.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "recurring-task:water_plants",
+            "to": "ruby-file:app/jobs/water_plants_job.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/jobs/water_plants_job.rb",
+            "to": "ruby-file:app/services/weather_client.rb",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -2221,28 +2645,7 @@
     "open": "ruby-folder:app/models",
     "selected": [
       {
-        "part": "ruby-file:app/models/application_record.rb",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "ruby-file:app/models/plant.rb",
-        "boxes": [
-          {
-            "part": "ruby-folder:app/controllers",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:app/controllers",
-            "to": "ruby-file:app/models/plant.rb",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app/controllers",
+        "part": "ruby-file:app/controllers/api/readings_controller.rb",
         "boxes": [
           {
             "part": "ruby-file:app/models/plant.rb",
@@ -2251,9 +2654,55 @@
         ],
         "lines": [
           {
-            "from": "ruby-folder:app/controllers",
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
             "to": "ruby-file:app/models/plant.rb",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/plants_controller.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/plant.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/plant.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -2261,13 +2710,22 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "ruby-file:app/controllers/api/readings_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/plants_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "ruby-folder:app/controllers",
+            "from": "ruby-file:app/controllers/api/readings_controller.rb",
+            "to": "ruby-file:app/models/plant.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/plants_controller.rb",
             "to": "ruby-file:app/models/plant.rb",
             "mark": "used-by-direct"
           }
@@ -2278,6 +2736,31 @@
   {
     "open": "ruby-folder:app/services",
     "selected": [
+      {
+        "part": "ruby-file:app/jobs/water_plants_job.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/weather_client.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:skyfacts.dev",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/jobs/water_plants_job.rb",
+            "to": "ruby-file:app/services/weather_client.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/weather_client.rb",
+            "to": "web-address:skyfacts.dev",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
       {
         "part": "ruby-file:app/services/care_advisor.rb",
         "boxes": [
@@ -2314,7 +2797,7 @@
         "part": "ruby-file:app/services/weather_client.rb",
         "boxes": [
           {
-            "part": "ruby-folder:app/jobs",
+            "part": "ruby-file:app/jobs/water_plants_job.rb",
             "mark": "used-by-direct"
           },
           {
@@ -2324,38 +2807,13 @@
         ],
         "lines": [
           {
-            "from": "ruby-file:app/services/weather_client.rb",
-            "to": "web-address:skyfacts.dev",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:app/jobs",
+            "from": "ruby-file:app/jobs/water_plants_job.rb",
             "to": "ruby-file:app/services/weather_client.rb",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app/jobs",
-        "boxes": [
-          {
-            "part": "ruby-file:app/services/weather_client.rb",
-            "mark": "uses-direct"
           },
-          {
-            "part": "web-address:skyfacts.dev",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
           {
             "from": "ruby-file:app/services/weather_client.rb",
             "to": "web-address:skyfacts.dev",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "ruby-folder:app/jobs",
-            "to": "ruby-file:app/services/weather_client.rb",
             "mark": "uses-direct"
           }
         ]
@@ -2364,7 +2822,7 @@
         "part": "ruby-folder:app/services",
         "boxes": [
           {
-            "part": "ruby-folder:app/jobs",
+            "part": "ruby-file:app/jobs/water_plants_job.rb",
             "mark": "used-by-direct"
           },
           {
@@ -2382,6 +2840,11 @@
         ],
         "lines": [
           {
+            "from": "ruby-file:app/jobs/water_plants_job.rb",
+            "to": "ruby-file:app/services/weather_client.rb",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "ruby-file:app/services/care_advisor.rb",
             "to": "service:openai",
             "mark": "uses-direct"
@@ -2395,11 +2858,6 @@
             "from": "ruby-file:app/services/weather_client.rb",
             "to": "web-address:skyfacts.dev",
             "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:app/jobs",
-            "to": "ruby-file:app/services/weather_client.rb",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -2439,24 +2897,24 @@
         "part": "web-address:skyfacts.dev",
         "boxes": [
           {
-            "part": "ruby-file:app/services/weather_client.rb",
-            "mark": "used-by-direct"
+            "part": "ruby-file:app/jobs/water_plants_job.rb",
+            "mark": "used-by-indirect"
           },
           {
-            "part": "ruby-folder:app/jobs",
-            "mark": "used-by-indirect"
+            "part": "ruby-file:app/services/weather_client.rb",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "ruby-file:app/jobs/water_plants_job.rb",
+            "to": "ruby-file:app/services/weather_client.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "ruby-file:app/services/weather_client.rb",
             "to": "web-address:skyfacts.dev",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "ruby-folder:app/jobs",
-            "to": "ruby-file:app/services/weather_client.rb",
-            "mark": "used-by-indirect"
           }
         ]
       }

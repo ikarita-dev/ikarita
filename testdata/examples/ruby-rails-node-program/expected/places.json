@@ -70,20 +70,20 @@
     },
     {
       "open": "js-app:.",
-      "width": 502,
-      "height": 480,
-      "rowCount": 4,
+      "width": 1236,
+      "height": 414,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 442,
+        "x": 708,
+        "y": 84,
+        "width": 504,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 308,
+        "x": 732,
+        "y": 94,
+        "width": 357,
         "height": 28,
         "text": "Node.js program trip-planner-agent · 1 inside"
       },
@@ -91,75 +91,170 @@
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 41.1,
-          "y": 30,
+          "x": 750.1,
+          "y": 24,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "js-app:.",
           "text": "trip-planner-agent",
-          "x": 278.5,
-          "y": 30,
+          "x": 987.5,
+          "y": 24,
           "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M369.7 64C369.7 95 198 95 198 126L198 142L198 148",
+      "contains": "M1078.7 58V84",
       "boxes": [
+        {
+          "part": "ruby-folder:app",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 516,
+          "height": 96,
+          "look": "frame",
+          "name": "app/",
+          "text": "1 of 7 use it"
+        },
+        {
+          "part": "ruby-file:app/services/planner_client.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "services/planner_client.rb",
+          "text": "uses trip-planner-agent/"
+        },
         {
           "part": "js-folder:agent",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 149,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 744,
+          "y": 132,
+          "width": 432,
+          "height": 120,
+          "look": "frame",
+          "name": "agent/"
+        },
+        {
+          "part": "js-file:agent/server.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 780,
+          "y": 177,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "server.js",
+          "text": "asks OpenAI",
+          "aside": "Answers the questions of a traveller about a trip."
         },
         {
           "part": "service:openai",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 165,
-          "y": 396,
-          "width": 172,
+          "row": 1,
+          "x": 864,
+          "y": 336,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
-          "from": "js-folder:agent",
+          "from": "js-app:.",
           "to": "service:openai",
           "removed": false,
-          "path": "M251 298L251 318L251 334L251 389",
+          "path": "M948 276L948 329",
           "arrow": {
-            "x": 251,
-            "y": 396,
+            "x": 948,
+            "y": 336,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 910,
+            "y": 310
+          }
+        },
+        {
+          "from": "js-file:agent/server.js",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M960 231L960 329",
+          "arrow": {
+            "x": 960,
+            "y": 336,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 968,
+            "y": 245
+          }
+        },
+        {
+          "from": "ruby-file:app/services/planner_client.rb",
+          "to": "js-app:.",
+          "removed": false,
+          "path": "M564 192L701 192",
+          "arrow": {
+            "x": 708,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 621,
+            "y": 183
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "js-folder:agent",
-      "width": 577,
-      "height": 480,
-      "rowCount": 4,
+      "width": 540,
+      "height": 354,
+      "rowCount": 2,
       "frame": {
-        "x": 128.6,
-        "y": 134,
-        "width": 319.6,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 432,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 142.6,
-        "y": 148,
-        "width": 185.6,
+        "x": 108,
+        "y": 94,
+        "width": 195,
         "height": 28,
         "text": "folder agent · 1 inside"
       },
@@ -167,50 +262,54 @@
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 30,
-          "y": 30,
+          "x": 41.6,
+          "y": 24,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "js-app:.",
           "text": "trip-planner-agent",
-          "x": 267.4,
-          "y": 30,
+          "x": 279,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "js-folder:agent",
           "text": "agent",
-          "x": 465.8,
-          "y": 30,
+          "x": 477.4,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M506.3 64C506.3 95 235.4 95 235.4 126L235.4 142L235.4 148",
+      "contains": "M517.9 58V84",
       "boxes": [
         {
           "part": "js-file:agent/server.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 186.4,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "server.js",
+          "text": "asks OpenAI",
+          "aside": "Answers the questions of a traveller about a trip."
         },
         {
           "part": "service:openai",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 202.4,
-          "y": 396,
-          "width": 172,
+          "row": 1,
+          "x": 204,
+          "y": 276,
+          "width": 180,
           "height": 54
         }
       ],
@@ -219,31 +318,49 @@
           "from": "js-file:agent/server.js",
           "to": "service:openai",
           "removed": false,
-          "path": "M288.4 298L288.4 318L288.4 334L288.4 389",
+          "path": "M300 183L300 269",
           "arrow": {
-            "x": 288.4,
-            "y": 396,
+            "x": 300,
+            "y": 276,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 308,
+            "y": 233
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "js-folder:app/javascript",
-      "width": 524,
-      "height": 478,
-      "rowCount": 4,
+      "width": 456,
+      "height": 360,
+      "rowCount": 1,
       "frame": {
-        "x": 62.3,
-        "y": 134,
-        "width": 398.8,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 252,
+        "heightNow": 252
       },
       "head": {
-        "x": 76.3,
-        "y": 148,
-        "width": 264.8,
+        "x": 108,
+        "y": 94,
+        "width": 276,
         "height": 28,
         "text": "browser code javascript · 2 inside"
       },
@@ -251,143 +368,69 @@
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 30,
-          "y": 30,
+          "x": 26.3,
+          "y": 24,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 267.4,
-          "y": 30,
+          "x": 263.7,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 373.4,
-          "y": 30,
+          "x": 369.7,
+          "y": 24,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M433.4 64C433.4 95 208.7 95 208.7 126L208.7 142L208.7 148",
+      "contains": "M429.7 58V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/application.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 159.7,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "application.js",
+          "aside": "The entry of the browser code."
         },
         {
           "part": "js-folder:app/javascript/controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 159.7,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        }
-      ],
-      "lines": [
-        {
-          "from": "js-file:app/javascript/application.js",
-          "to": "js-folder:app/javascript/controllers",
-          "removed": false,
-          "path": "M261.7 298L261.7 345",
-          "arrow": {
-            "x": 261.7,
-            "y": 352,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "js-folder:app/javascript/controllers",
-      "width": 668,
-      "height": 436,
-      "rowCount": 4,
-      "frame": {
-        "x": 152.2,
-        "y": 242,
-        "width": 362.8,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 166.2,
-        "y": 256,
-        "width": 228.8,
-        "height": 28,
-        "text": "folder controllers · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "ruby-rails-node-program",
-          "x": 30,
-          "y": 30,
-          "width": 203.4,
-          "height": 34
-        },
-        {
-          "name": "ruby-folder:app",
-          "text": "app",
-          "x": 267.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/javascript",
-          "text": "javascript",
-          "x": 373.4,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/javascript/controllers",
-          "text": "controllers",
-          "x": 509.4,
-          "y": 30,
-          "width": 127.8,
-          "height": 34
-        }
-      ],
-      "contains": "M573.3 64C573.3 87 460.2 87 460.2 110L460.2 180C460.2 207 280.6 207 280.6 234L280.6 250L280.6 256",
-      "boxes": [
-        {
-          "part": "js-file:app/javascript/application.js",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 224,
-          "y": 118,
-          "width": 219.2,
-          "height": 54
+          "row": 0,
+          "x": 120,
+          "y": 216,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "controllers/"
         },
         {
           "part": "js-file:app/javascript/controllers/map_controller.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 231.6,
-          "y": 310,
+          "row": 0,
+          "x": 156,
+          "y": 261,
           "width": 204,
-          "height": 96
+          "height": 30,
+          "look": "small",
+          "name": "map_controller.js"
         }
       ],
       "lines": [
@@ -395,14 +438,137 @@
           "from": "js-file:app/javascript/application.js",
           "to": "js-file:app/javascript/controllers/map_controller.js",
           "removed": false,
-          "path": "M333.6 172C333.6 203 412 203 412 234L412 250L412 248L412 292C412 297.5 333.6 297.5 333.6 303",
+          "path": "M132 183L132 268Q132 276 140 276L149 276",
           "arrow": {
-            "x": 333.6,
-            "y": 310,
-            "direction": "down"
+            "x": 156,
+            "y": 276,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "js-folder:app/javascript/controllers",
+      "width": 996,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 648,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 672,
+        "y": 94,
+        "width": 239,
+        "height": 28,
+        "text": "folder controllers · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-node-program",
+          "x": 506.4,
+          "y": 24,
+          "width": 203.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 743.8,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/javascript",
+          "text": "javascript",
+          "x": 849.8,
+          "y": 24,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/javascript/controllers",
+          "text": "controllers",
+          "x": 985.8,
+          "y": 24,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M1049.7 58V84",
+      "boxes": [
+        {
+          "part": "js-file:app/javascript/application.js",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 456,
+          "height": 30,
+          "look": "small",
+          "name": "app/javascript/application.js",
+          "text": "uses map_controller.js"
+        },
+        {
+          "part": "js-file:app/javascript/controllers/map_controller.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 684,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "map_controller.js"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-file:app/javascript/controllers/map_controller.js",
+          "removed": false,
+          "path": "M540 144L677 144",
+          "arrow": {
+            "x": 684,
+            "y": 144,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-app:.",
@@ -518,20 +684,20 @@
     },
     {
       "open": "ruby-folder:app",
-      "width": 820,
-      "height": 630,
-      "rowCount": 5,
+      "width": 888,
+      "height": 612,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 420,
+        "height": 504,
+        "heightNow": 504
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder app · 4 inside"
       },
@@ -539,119 +705,215 @@
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 255.3,
-          "y": 30,
+          "x": 139.3,
+          "y": 24,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 492.7,
-          "y": 30,
+          "x": 376.7,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M528.7 64C528.7 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M412.7 58V84",
       "boxes": [
-        {
-          "part": "js-folder:app/javascript",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "ruby-folder:app/controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 348,
+          "height": 132,
+          "look": "frame",
+          "name": "controllers/"
         },
         {
-          "part": "ruby-folder:app/services",
+          "part": "ruby-file:app/controllers/application_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "application_controller.rb"
+        },
+        {
+          "part": "ruby-file:app/controllers/trips_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 213,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "trips_controller.rb"
+        },
+        {
+          "part": "js-folder:app/javascript",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 288,
+          "width": 348,
+          "height": 180,
+          "look": "frame",
+          "name": "javascript/"
+        },
+        {
+          "part": "js-file:app/javascript/application.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 333,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "application.js",
+          "aside": "The entry of the browser code."
+        },
+        {
+          "part": "js-folder:app/javascript/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 417,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "controllers/",
+          "text": "1 file"
         },
         {
           "part": "ruby-folder:app/models",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 489,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "models/",
+          "text": "2 files"
+        },
+        {
+          "part": "ruby-folder:app/services",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 525,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "services/",
+          "text": "1 file"
         },
         {
           "part": "js-app:.",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 284.8,
-          "y": 546,
-          "width": 250.4,
-          "height": 54
+          "row": 0,
+          "x": 612,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "./",
+          "text": "1 file"
         }
       ],
       "lines": [
         {
-          "from": "ruby-folder:app/controllers",
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-folder:app/javascript/controllers",
+          "removed": false,
+          "path": "M300 387L300 410",
+          "arrow": {
+            "x": 300,
+            "y": 417,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "ruby-file:app/controllers/trips_controller.rb",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M410 298L410 345",
+          "path": "M432 228L472 228Q480 228 480 236L480 498Q480 504 474 504L475 504",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
+            "x": 468,
+            "y": 504,
+            "direction": "left"
           }
         },
         {
           "from": "ruby-folder:app/services",
           "to": "js-app:.",
           "removed": false,
-          "path": "M648 298C648 321 550.1 321 550.1 344L550.1 456L550.1 468L550.1 484C550.1 511.5 410 511.5 410 539",
+          "path": "M468 540L616 540Q624 540 624 532L624 118",
           "arrow": {
-            "x": 410,
-            "y": 546,
-            "direction": "down"
+            "x": 624,
+            "y": 111,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 632,
+            "y": 329
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/controllers",
-      "width": 582,
-      "height": 480,
-      "rowCount": 4,
+      "width": 900,
+      "height": 252,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 144,
+        "heightNow": 144
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 94,
+        "width": 232,
         "height": 28,
         "text": "Rails controllers · 2 inside"
       },
@@ -659,94 +921,127 @@
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 55.4,
-          "y": 30,
+          "x": 22.4,
+          "y": 24,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 292.8,
-          "y": 30,
+          "x": 259.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/controllers",
           "text": "controllers",
-          "x": 398.8,
-          "y": 30,
+          "x": 365.8,
+          "y": 24,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M462.7 64C462.7 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "contains": "M429.7 58V84",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "application_controller.rb"
         },
         {
           "part": "ruby-file:app/controllers/trips_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 165,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "trips_controller.rb"
         },
         {
           "part": "ruby-folder:app/models",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 205,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 540,
+          "y": 84,
+          "width": 336,
+          "height": 96,
+          "look": "frame",
+          "name": "app/models/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "ruby-file:app/models/trip.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "trip.rb"
         }
       ],
       "lines": [
         {
           "from": "ruby-file:app/controllers/trips_controller.rb",
-          "to": "ruby-folder:app/models",
+          "to": "ruby-file:app/models/trip.rb",
           "removed": false,
-          "path": "M410 298L410 318L410 334C410 361.5 291 361.5 291 389",
+          "path": "M396 180L448 180Q456 180 456 172L456 152Q456 144 464 144L569 144",
           "arrow": {
-            "x": 291,
-            "y": 396,
-            "direction": "down"
+            "x": 576,
+            "y": 144,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 582,
-      "height": 436,
-      "rowCount": 4,
+      "width": 912,
+      "height": 276,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 564,
+        "y": 84,
+        "width": 324,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 185.6,
+        "x": 588,
+        "y": 94,
+        "width": 195,
         "height": 28,
         "text": "Rails models · 2 inside"
       },
@@ -754,94 +1049,129 @@
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 74.9,
-          "y": 30,
+          "x": 509.9,
+          "y": 24,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 312.3,
-          "y": 30,
+          "x": 747.3,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 418.3,
-          "y": 30,
+          "x": 853.3,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M462.7 64C462.7 87 405.9 87 405.9 110L405.9 180C405.9 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "contains": "M897.7 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 193.1,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "app/controllers/",
+          "text": "1 of 2 use it"
+        },
+        {
+          "part": "ruby-file:app/controllers/trips_controller.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "trips_controller.rb",
+          "text": "uses trip.rb"
         },
         {
           "part": "ruby-file:app/models/application_record.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 600,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "application_record.rb"
         },
         {
           "part": "ruby-file:app/models/trip.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 600,
+          "y": 165,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "trip.rb",
+          "aside": "One trip with its stops."
         }
       ],
       "lines": [
         {
-          "from": "ruby-folder:app/controllers",
+          "from": "ruby-file:app/controllers/trips_controller.rb",
           "to": "ruby-file:app/models/trip.rb",
           "removed": false,
-          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "path": "M420 192L593 192",
           "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
+            "x": 600,
+            "y": 192,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/services",
-      "width": 508,
-      "height": 480,
-      "rowCount": 4,
+      "width": 912,
+      "height": 240,
+      "rowCount": 1,
       "frame": {
-        "x": 83.3,
-        "y": 134,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 444,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 97.3,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "folder services · 1 inside"
       },
@@ -849,51 +1179,57 @@
         {
           "name": null,
           "text": "ruby-rails-node-program",
-          "x": 30,
-          "y": 30,
+          "x": 82.1,
+          "y": 24,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 267.4,
-          "y": 30,
+          "x": 319.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/services",
           "text": "services",
-          "x": 373.4,
-          "y": 30,
+          "x": 425.5,
+          "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M425.6 64C425.6 95 200.9 95 200.9 126L200.9 142L200.9 148",
+      "contains": "M477.7 58V84",
       "boxes": [
         {
           "part": "ruby-file:app/services/planner_client.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 151.9,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 372,
+          "height": 54,
+          "look": "small",
+          "name": "planner_client.rb",
+          "aside": "Asks the planning assistant for the stops of a trip."
         },
         {
           "part": "js-app:.",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 128.7,
-          "y": 396,
-          "width": 250.4,
-          "height": 54
+          "row": 0,
+          "x": 636,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "./",
+          "text": "1 file"
         }
       ],
       "lines": [
@@ -901,14 +1237,32 @@
           "from": "ruby-file:app/services/planner_client.rb",
           "to": "js-app:.",
           "removed": false,
-          "path": "M253.9 298L253.9 318L253.9 334L253.9 389",
+          "path": "M492 144L640 144Q648 144 648 136L648 118",
           "arrow": {
-            "x": 253.9,
-            "y": 396,
-            "direction": "down"
+            "x": 648,
+            "y": 111,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 555,
+            "y": 135
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

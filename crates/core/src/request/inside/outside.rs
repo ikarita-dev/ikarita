@@ -149,12 +149,24 @@ impl Files<'_> {
             }
         };
         files.sort_unstable();
+        // A folder with no part for its files is no row in its own frame.
+        files.retain(|&(_, own)| own != at);
+        if files.is_empty() {
+            return row(name, self.path(at), Some(self.holds(at)));
+        }
         // With too many of them, the ones that ask the most.
         if files.len() > MOST.min(*room) {
             files.sort_by_cached_key(|&(_, at)| (self.rank(at), at));
         }
         let all = files.len();
         let mut item = row(name, self.path(at), None);
+        if let [(_, only)] = files[..]
+            && is_left
+            && group.first
+        {
+            let name = &self.part(only).name;
+            return row(name, self.path(only), self.does_outside(only));
+        }
         if is_left && (all > CALLERS || group.first) || *room == 0 {
             item.text = Some(match (all, is_left) {
                 (1, true) => "1 file uses it".to_owned(),

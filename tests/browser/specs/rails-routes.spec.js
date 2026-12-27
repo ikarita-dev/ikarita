@@ -3,8 +3,9 @@
 // route label breaks only after a `/`, and an association line says its
 // call, not `constant` (D444).
 
+const fs = require('node:fs');
 const { test, expect } = require('../support/test');
-const { pages, open } = require('../support/page');
+const { pages, open, snapshot } = require('../support/page');
 
 const MODELS = 'open=ruby-folder:app/models';
 
@@ -39,9 +40,16 @@ test('an association line says its call on one line', async ({ page }) => {
 
 // A box label of two lines breaks only after `_`, `-`, `/` or a space, or
 // before the last `.`; each line is whole, or ends with `…` (D450).
-test('a long box label breaks only at a natural point', async ({ page }) => {
-  const file = pages().railsRoutes;
-  for (const hash of ['open=ruby-folder:app/controllers', MODELS]) {
+test('a long box label breaks only at a natural point', async ({ page }, info) => {
+  // Large boxes with long names: the crates of a repository.
+  const names = ['appointments_controller.rb', 'fleet-webhooks/version-2', 'reminders-by-e-mail-job'];
+  const text = fs.readFileSync(pages().fleet, 'utf8');
+  const { now, folders } = snapshot(pages().fleet);
+  const labels = now.parts.filter((part) => part.role === 'app').map((part) => part.label);
+  const file = info.outputPath('long.html');
+  fs.writeFileSync(file, labels.reduce((all, label, at) => all.replaceAll(`"label":"${label}"`, `"label":"${names[at % names.length]}"`), text));
+  let checked = 0;
+  for (const hash of ['open=', ...folders.map(({ name }) => `open=${name}`)]) {
     await open(page, file, hash);
     const lines = await page.locator('#map .label.wraps').evaluateAll((all) => all.map((label) => ({
       label: label.textContent,
@@ -51,13 +59,14 @@ test('a long box label breaks only at a natural point', async ({ page }) => {
         cut: line.scrollWidth > line.clientWidth + 0.5,
       })),
     })));
-    expect(lines.length).toBeGreaterThan(0);
+    checked += lines.length;
     for (const { label, lines: [one, two] } of lines) {
       expect(one.text + two.text).toBe(label);
       expect(one.text.endsWith('_') || one.text.endsWith('-') || one.text.endsWith('/') || one.text.endsWith(' ') || /^\.[^.]*$/.test(two.text)).toBe(true);
       expect([one.rows, two.rows, one.cut, two.cut]).toEqual([1, 1, false, false]);
     }
   }
+  expect(checked).toBeGreaterThan(0);
 });
 
 // The buttons at the corner cover no text of a scrolled card (31f): the text

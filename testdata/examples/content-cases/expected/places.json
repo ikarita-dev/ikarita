@@ -4314,7 +4314,7 @@
           "height": 30,
           "look": "small",
           "name": "prices.ts",
-          "text": "uses public"
+          "text": "uses public/"
         }
       ],
       "lines": [
@@ -4441,25 +4441,12 @@
           "changeOnly": false,
           "row": 0,
           "x": 972,
-          "y": 84,
+          "y": 81,
           "width": 252,
-          "height": 96,
-          "look": "frame",
-          "name": "public/"
-        },
-        {
-          "part": "static-folder:apps/shop/public",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 1008,
-          "y": 129,
-          "width": 180,
           "height": 30,
           "look": "small",
-          "name": "",
-          "text": "0 files"
+          "name": "public/",
+          "text": "1 file"
         }
       ],
       "lines": [
@@ -4478,11 +4465,11 @@
           "from": "js-file:apps/shop/lib/prices.ts",
           "to": "static-folder:apps/shop/public",
           "removed": false,
-          "path": "M828 144L1001 144",
+          "path": "M828 144L976 144Q984 144 984 136L984 118",
           "arrow": {
-            "x": 1008,
-            "y": 144,
-            "direction": "right"
+            "x": 984,
+            "y": 111,
+            "direction": "up"
           }
         }
       ],
@@ -5147,7 +5134,7 @@
           "height": 30,
           "look": "small",
           "name": "prices.ts",
-          "text": "uses public"
+          "text": "uses public/"
         }
       ],
       "lines": [
@@ -9722,7 +9709,7 @@
           "height": 30,
           "look": "small",
           "name": "prices.ts",
-          "text": "uses public"
+          "text": "uses public/"
         }
       ],
       "lines": [
@@ -9849,25 +9836,12 @@
           "changeOnly": false,
           "row": 0,
           "x": 972,
-          "y": 84,
+          "y": 81,
           "width": 252,
-          "height": 96,
-          "look": "frame",
-          "name": "public/"
-        },
-        {
-          "part": "static-folder:apps/shop/public",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 1008,
-          "y": 129,
-          "width": 180,
           "height": 30,
           "look": "small",
-          "name": "",
-          "text": "0 files"
+          "name": "public/",
+          "text": "1 file"
         }
       ],
       "lines": [
@@ -9886,11 +9860,11 @@
           "from": "js-file:apps/shop/lib/prices.ts",
           "to": "static-folder:apps/shop/public",
           "removed": false,
-          "path": "M828 144L1001 144",
+          "path": "M828 144L976 144Q984 144 984 136L984 118",
           "arrow": {
-            "x": 1008,
-            "y": 144,
-            "direction": "right"
+            "x": 984,
+            "y": 111,
+            "direction": "up"
           }
         }
       ],
@@ -10555,7 +10529,7 @@
           "height": 30,
           "look": "small",
           "name": "prices.ts",
-          "text": "uses public"
+          "text": "uses public/"
         }
       ],
       "lines": [

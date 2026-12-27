@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:39:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:02:00+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -12,8 +12,9 @@ it opened a picture that said almost nothing: large boxes, `lib/` as one closed
 box, the database as a name, and lines with no word. This picture now answers
 the same questions as the first one, for one folder.
 
-**The first version is for a Next.js app.** Each other stack keeps the picture
-that it had, until the order of work below reaches it.
+**The stacks with this picture: Next.js and Rails** (an app and an engine). Each
+other stack keeps the picture that it had, until the order of work below reaches
+it.
 
 # What the reader sees
 
@@ -38,6 +39,27 @@ From the left to the right:
 
 A row that says nothing new has no words. The map never guesses: a word is
 there only when a fact of a reader says it.
+
+# Rails
+
+The rules are the same. These facts are different:
+
+- A page of a controller is a template and has no URL. The row says the URLs of
+  the routes: `GET /cabinet`, or the shortest path of many ones, `/comments +23`.
+- `config/routes.rb` has its own box at the left, with `181 URLs`. A file with
+  the routes of more than four files has one line `runs`, to their folder.
+- **The tables come from the models** (33f). The row of a model says
+  `table stories`. The map does not know which code reads and which code writes
+  a table, so the database shows only the names. A folder that uses a model asks
+  its table: the card says `through app/models/story.rb`. An association
+  between two models does not count.
+- All models of one folder have one line to the database, from the folder:
+  `reads and writes`, as in the first picture.
+- A folder of templates has no part for each file. Its row counts the files.
+- The tasks that start by time stand below, with the services.
+
+All kinds of folders of a Rails app have this picture: controllers, models,
+jobs, mailers, helpers, templates, `config/`, `lib/`, and the browser code.
 
 # A full folder
 
@@ -134,8 +156,9 @@ the page keeps the open folder. A file says only the tables that it asks itself.
 
 # What the first version does not do yet
 
-- The other stacks: Laravel, CakePHP, Rails, Django, FastAPI, Go, Rust and
-  plain TypeScript.
+- The other stacks: Laravel, Rust, Go, Python (Django, FastAPI), CakePHP and
+  plain TypeScript, in this order. Sinatra and other Ruby programs keep the old
+  picture too.
 - A folder outside that a commit removed has no box in the view Change.
 
 # The tests
@@ -146,4 +169,4 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   box.
 - The browser: the list of the tables on the card, `Follow` on the open folder,
   and `Follow` with a step that is not in it.
-- The examples of a Next.js app have the new places.
+- The examples of a Next.js app and of a Rails app have the new places.

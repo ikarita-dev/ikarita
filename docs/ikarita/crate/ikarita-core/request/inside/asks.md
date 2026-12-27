@@ -18,7 +18,7 @@ The description file:
 
 > Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81.
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81. The code changed after this text.
 
 The doc comment:
 

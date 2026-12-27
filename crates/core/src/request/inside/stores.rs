@@ -51,7 +51,15 @@ impl Files<'_> {
                 continue;
             };
             let is_near = self.own.contains(&at) || self.drawn(at, drawn).is_some();
-            let pair = (self.asker(at, drawn).0, self.part(store).name.clone());
+            let from = match self.is_model(at) {
+                // Each model says its table: the line is for all of them.
+                true if self.own.contains(&at) => self.index.name(self.open).clone(),
+                true if drawn.contains_key(self.index.name(self.group(at))) => {
+                    self.index.name(self.group(at)).clone()
+                }
+                _ => self.asker(at, drawn).0,
+            };
+            let pair = (from, self.part(store).name.clone());
             let all = tables.entry(pair).or_insert_with(|| Asked {
                 number,
                 is_near: false,

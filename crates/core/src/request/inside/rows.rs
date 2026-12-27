@@ -1,7 +1,9 @@
 //! The rows of an open folder: its files in the order of the flow, and the
 //! files of each folder in it while there is room.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
+
+use ikarita_model::FactName;
 
 use super::files::Files;
 use super::row;
@@ -154,7 +156,8 @@ impl Files<'_> {
     /// The words of a closed folder: `2 pages, 1 URL`, or its files.
     pub(super) fn holds(&self, at: usize) -> String {
         let files = self.files_below(at);
-        let pages: usize = files.iter().map(|&at| self.part(at).pages.len()).sum();
+        let pages = files.iter().flat_map(|&at| &self.part(at).pages);
+        let pages = pages.filter(|page| page.label.starts_with('/')).count();
         let all: usize = files.iter().map(|&at| urls(self.part(at)).len()).sum();
         // The page of the folder itself, as in the first picture.
         let own = self.index.children[at]
@@ -167,16 +170,44 @@ impl Files<'_> {
                 more => format!("{own} · +{more} below"),
             };
         }
-        let words = [(pages, "page", "pages"), (all - pages, "URL", "URLs")];
+        let tables: BTreeSet<&String> = match all {
+            0 => files
+                .iter()
+                .filter(|&&at| self.is_model(at))
+                .filter_map(|&at| self.tables(at))
+                .flat_map(BTreeMap::keys)
+                .collect(),
+            _ => BTreeSet::new(),
+        };
+        let words = [
+            (pages, "page", "pages"),
+            (all - pages, "URL", "URLs"),
+            (tables.len(), "table", "tables"),
+        ];
         let words: Vec<String> = words
             .iter()
             .filter(|(number, _, _)| *number > 0)
             .map(|(number, one, many)| count(*number, one, many))
             .collect();
         match words.is_empty() {
-            true => count(files.len(), "file", "files"),
+            true => count(self.file_count(at), "file", "files"),
             false => words.join(", "),
         }
+    }
+
+    /// The files of a folder, also the ones with no part: a folder of
+    /// templates says how many of each kind it has.
+    fn file_count(&self, at: usize) -> usize {
+        let is_folder = self.is_folder(at);
+        let kinds = (!self.index.is_folder(at)).then(|| self.part(at));
+        let kinds = kinds.into_iter().flat_map(|part| &part.facts);
+        let kinds = kinds.filter(|fact| fact.name == FactName::Files);
+        let kinds = kinds.flat_map(|fact| fact.value.split(", "));
+        let number = |kind: &str| kind.split(' ').next()?.parse::<usize>().ok();
+        let own: usize = kinds.filter_map(number).sum();
+        let below = self.index.children[at].iter();
+        let below: usize = below.map(|&at| self.file_count(at)).sum();
+        own + below + usize::from(!is_folder)
     }
 }
 

@@ -182,59 +182,6 @@
     "open": "ruby-folder:app",
     "selected": [
       {
-        "part": "ruby-folder:app",
-        "boxes": [
-          {
-            "part": "ruby-folder:lib",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:app/models",
-            "to": "ruby-folder:lib",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app/models",
-        "boxes": [
-          {
-            "part": "ruby-folder:lib",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:app/models",
-            "to": "ruby-folder:lib",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:lib",
-        "boxes": [
-          {
-            "part": "ruby-folder:app/models",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:app/models",
-            "to": "ruby-folder:lib",
-            "mark": "used-by-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "ruby-folder:app/models",
-    "selected": [
-      {
         "part": "ruby-file:app/models/application_record.rb",
         "boxes": [],
         "lines": []
@@ -243,42 +190,52 @@
         "part": "ruby-file:app/models/order.rb",
         "boxes": [
           {
-            "part": "ruby-folder:app/models/concerns",
+            "part": "ruby-file:lib/tax_table.rb",
             "mark": "uses-direct"
           },
           {
-            "part": "ruby-folder:lib",
+            "part": "ruby-folder:app/models/concerns",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "ruby-file:app/models/order.rb",
-            "to": "ruby-folder:app/models/concerns",
+            "to": "ruby-file:lib/tax_table.rb",
             "mark": "uses-direct"
           },
           {
             "from": "ruby-file:app/models/order.rb",
-            "to": "ruby-folder:lib",
+            "to": "ruby-folder:app/models/concerns",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "ruby-folder:app/models",
+        "part": "ruby-file:lib/tax_table.rb",
         "boxes": [
           {
-            "part": "ruby-folder:lib",
-            "mark": "uses-direct"
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "ruby-file:app/models/order.rb",
-            "to": "ruby-folder:lib",
-            "mark": "uses-direct"
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-folder:app/models/concerns",
@@ -295,9 +252,19 @@
             "mark": "used-by-direct"
           }
         ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [],
+        "lines": []
       },
       {
-        "part": "ruby-folder:lib",
+        "part": "ruby-file:app/models/concerns/priceable.rb",
         "boxes": [
           {
             "part": "ruby-file:app/models/order.rb",
@@ -307,10 +274,81 @@
         "lines": [
           {
             "from": "ruby-file:app/models/order.rb",
-            "to": "ruby-folder:lib",
+            "to": "ruby-file:app/models/concerns/priceable.rb",
             "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "ruby-file:app/models/order.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:lib/tax_table.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models/concerns",
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -371,23 +409,7 @@
     "open": "ruby-folder:lib",
     "selected": [
       {
-        "part": "ruby-file:lib/tax_table.rb",
-        "boxes": [
-          {
-            "part": "ruby-folder:app",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:app",
-            "to": "ruby-file:lib/tax_table.rb",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app",
+        "part": "ruby-file:app/models/order.rb",
         "boxes": [
           {
             "part": "ruby-file:lib/tax_table.rb",
@@ -396,9 +418,25 @@
         ],
         "lines": [
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-file:app/models/order.rb",
             "to": "ruby-file:lib/tax_table.rb",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:lib/tax_table.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -406,13 +444,13 @@
         "part": "ruby-folder:lib",
         "boxes": [
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-file:app/models/order.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "ruby-folder:app",
+            "from": "ruby-file:app/models/order.rb",
             "to": "ruby-file:lib/tax_table.rb",
             "mark": "used-by-direct"
           }

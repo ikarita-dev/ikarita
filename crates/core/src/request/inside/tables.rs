@@ -21,8 +21,16 @@ pub(super) fn asks(tables: &BTreeMap<String, Access>, with_count: bool) -> Optio
     let all = tables
         .values()
         .fold(Access::default(), |all, own| all.and(*own));
-    let verb = all.verb()?;
-    Some(match (tables.keys().next(), tables.len()) {
+    let first = tables.keys().next()?;
+    // The class of a model: the map does not know which code reads it.
+    let Some(verb) = all.verb() else {
+        return Some(match tables.len() {
+            _ if !with_count => "reads and writes".to_owned(),
+            1 => format!("table {first}"),
+            many => count(many, "table", "tables"),
+        });
+    };
+    Some(match (Some(first), tables.len()) {
         (Some(only), 1) => format!("{verb} {only}"),
         (_, many) if with_count => format!("{verb} {}", count(many, "table", "tables")),
         _ => verb.to_owned(),
@@ -41,12 +49,51 @@ impl Files<'_> {
         if self.is_folder(at) {
             return None;
         }
-        self.work.asked.get(&self.part(at).code.path)
+        let path = &self.part(at).code.path;
+        let asked = self.work.asked.get(path);
+        asked.or_else(|| self.work.models.get(path).filter(|_| self.has_models()))
+    }
+
+    /// True for an App whose reader knows the table of each model.
+    fn has_models(&self) -> bool {
+        let app = self.part(self.app).name.as_str();
+        app.starts_with("ruby-") || app.starts_with("php-")
+    }
+
+    /// True for the class of a model: it stands for its tables.
+    pub(super) fn is_model(&self, at: usize) -> bool {
+        let path = &self.part(at).code.path;
+        !self.work.asked.contains_key(path) && self.tables(at).is_some()
+    }
+
+    /// The only SQL database of the App, with a relation that says it: the one
+    /// of the App itself first.
+    fn sql_store(&self) -> Option<(usize, usize)> {
+        let mut found: Vec<(bool, usize, usize)> = Vec::new();
+        for (to, part) in self.index.map.parts.iter().enumerate() {
+            if !crate::flow::is_sql(part) {
+                continue;
+            }
+            for &number in &self.levels.near[to] {
+                if let Some((from, _)) = self.levels.ends[number]
+                    && self.index.chains[from].contains(&self.app)
+                {
+                    found.push((from != self.app, number, to));
+                }
+            }
+        }
+        found.sort_unstable();
+        let &(_, number, to) = found.first()?;
+        let is_only = found.iter().all(|own| own.2 == to);
+        is_only.then_some((to, number))
     }
 
     /// The store that has the tables of a file: the only database that the
     /// file or a file that it uses names, with the relation that says it.
     pub(super) fn store(&self, at: usize) -> Option<(usize, usize)> {
+        if self.is_model(at) {
+            return self.sql_store();
+        }
         let is_store = |to: usize| {
             let part = self.part(to);
             part.role == Role::Data && !part.is_folder_part()
@@ -102,7 +149,10 @@ impl Files<'_> {
             names.sort_by_key(|(name, table)| (Reverse(table.files.len()), *name));
             names.truncate(MOST);
             names.sort_unstable_by_key(|(name, _)| *name);
-            let line = |name: &str, table: &Table| format!("{name} · {}", table.access.state());
+            let line = |name: &str, table: &Table| match table.access.state() {
+                "" => name.to_owned(),
+                state => format!("{name} · {state}"),
+            };
             lines.extend(names.iter().map(|(name, table)| line(name, table)));
             if used > MOST {
                 lines.push(format!("+{} more", used - MOST));

@@ -18,7 +18,7 @@ The description file:
 
 > Draws the lines from an open folder to its tables, services and content, and joins the lines of many rows of one folder.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81.
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81. The code changed after this text.
 
 The doc comment:
 

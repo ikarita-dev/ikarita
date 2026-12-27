@@ -32,7 +32,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 9 relations of parts inside · [`crates/core/src/request/inside.rs:7`](../../../../../crates/core/src/request/inside.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 10 relations of parts inside · [`crates/core/src/request/inside.rs:7`](../../../../../crates/core/src/request/inside.rs#L7)
 - [module `ikarita-core::flow`](../flow.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/inside/lines.rs:10`](../../../../../crates/core/src/request/inside/lines.rs#L10)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/request/inside.rs:12`](../../../../../crates/core/src/request/inside.rs#L12)
 - [module `ikarita-core::reach`](../reach.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/asks.rs:10`](../../../../../crates/core/src/request/inside/asks.rs#L10)
@@ -61,7 +61,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 10 parts inside, 13 related parts outside and 56 relations.
+This part has 10 parts inside, 13 related parts outside and 57 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -71,7 +71,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::request::inside::layout`](inside/layout.md) · Gives the places of an open folder: who asks it at the left, the folder, and what it uses at the right. · uses 5, used by 1
 - [module `ikarita-core::request::inside::outside`](inside/outside.md) · Finds who asks an open folder and which files outside it uses, and gives each one its folder. · uses 4, used by 0
-- [module `ikarita-core::request::inside::rows`](inside/rows.md) · Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room. · uses 4, used by 0
+- [module `ikarita-core::request::inside::rows`](inside/rows.md) · Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room. · uses 5, used by 0
 - [module `ikarita-core::request::inside::stores`](inside/stores.md) · Draws the lines from an open folder to its tables, services and content, and joins the lines of many rows of one folder. · uses 7, used by 0
 
 ### Row 2

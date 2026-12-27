@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 32 relations of parts inside · [`crates/core/src/request.rs:34`](../../../../crates/core/src/request.rs#L34)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 33 relations of parts inside · [`crates/core/src/request.rs:34`](../../../../crates/core/src/request.rs#L34)
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/level.rs:17`](../../../../crates/core/src/request/level.rs#L17)
 - [module `ikarita-core::change`](change.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/changed.rs:8`](../../../../crates/core/src/request/changed.rs#L8)
 - [module `ikarita-core::flow`](flow.md) · approximate · 7 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)

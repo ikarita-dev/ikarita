@@ -110,6 +110,7 @@ impl Files<'_> {
             self.run_all(at, drawn, found);
         }
         self.join_callers(drawn, found);
+        self.join_routes(drawn, found);
         self.add_asks(drawn, found);
     }
 
@@ -139,6 +140,32 @@ impl Files<'_> {
                         number,
                         line.look.clone(),
                     );
+                }
+            }
+        }
+    }
+
+    /// A file with the routes of many files has one line "runs", to their
+    /// folder.
+    fn join_routes(&self, drawn: &Drawn, found: &mut Lines) {
+        let mut groups: BTreeMap<(StableName, StableName), Vec<StableName>> = BTreeMap::new();
+        for ((from, to), line) in &found.pairs {
+            let Some(at) = self.index.find(to).filter(|at| !self.own.contains(at)) else {
+                continue;
+            };
+            let group = self.index.name(self.group(at));
+            if line.look.word.as_deref() == Some("runs") && drawn.contains_key(group) {
+                let own = groups.entry((from.clone(), group.clone())).or_default();
+                own.push(to.clone());
+            }
+        }
+        for ((from, group), all) in groups.into_iter().filter(|own| own.1.len() > REQUESTS) {
+            for to in all {
+                let line = found.pairs.remove(&(from.clone(), to));
+                for number in line.iter().flat_map(|line| &line.behind) {
+                    let look = line.as_ref().map(|line| line.look.clone());
+                    let pair = (from.clone(), group.clone());
+                    add(found, pair, *number, look.unwrap_or_default());
                 }
             }
         }
@@ -204,10 +231,12 @@ impl Files<'_> {
         let mut plain = 0;
         for ((from, to), line) in &mut found.pairs {
             let key = group(to).or_else(|| self.index.find(to));
-            // The rows of the folder that ask one of its own files.
-            let (from, key) = match self.is_own(from) && self.is_own(to) {
-                true => (to.clone(), None),
-                false => (from.clone(), key),
+            let (from, key) = match (self.is_own(from), self.is_own(to)) {
+                // The rows of the folder that ask one of its own files.
+                (true, true) => (to.clone(), None),
+                // One box outside that asks many rows.
+                (false, true) => (from.clone(), Some(self.open)),
+                _ => (from.clone(), key),
             };
             if let Some(word) = &line.look.word
                 && !said.insert((from, key, word.clone()))

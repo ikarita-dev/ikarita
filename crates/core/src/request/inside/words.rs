@@ -8,7 +8,7 @@ use super::lines::Lines;
 use super::{Inside, tables};
 use crate::flow::service_word;
 use crate::request::folders::urls;
-use crate::request::numbers::count;
+use crate::request::numbers::{count, line_of};
 use crate::request::{Item, all_items};
 
 /// The most rows with a line of the request of their own.
@@ -34,9 +34,15 @@ impl Files<'_> {
         }
         let mut words: Vec<String> = match own.as_slice() {
             [] => Vec::new(),
-            [first] => vec![first.clone()],
-            [first, more @ ..] => vec![format!("{first} +{}", more.len())],
+            [only] => vec![only.clone()],
+            [_, more @ ..] => {
+                // The shortest address: `/comments +23`.
+                let paths = own.iter().filter_map(|own| own.split(' ').next_back());
+                let first = paths.min_by_key(|path| (path.len(), *path));
+                vec![format!("{} +{}", first.unwrap_or_default(), more.len())]
+            }
         };
+        words.extend(self.names_urls(at));
         let actions = self.actions(at);
         match actions.as_slice() {
             [] => {}
@@ -76,9 +82,20 @@ impl Files<'_> {
         (!words.is_empty()).then(|| words.join(" · "))
     }
 
+    /// `181 URLs`: a file that only names the routes.
+    fn names_urls(&self, at: usize) -> Option<String> {
+        let part = (!self.index.is_folder(at)).then(|| self.part(at))?;
+        let mut facts = part.facts.iter();
+        let names = facts.any(|fact| fact.name == FactName::Urls);
+        names.then(|| line_of(part, &[])).flatten()
+    }
+
     /// The same for a file outside the folder: it has no line for its
     /// description.
     pub(super) fn does_outside(&self, at: usize) -> Option<String> {
+        if let Some(urls) = self.names_urls(at) {
+            return Some(urls);
+        }
         let mut found = self.from(at).flat_map(|own| &own.relation.found);
         if found.any(|found| found.fact == FactKind::RunsRoute) {
             return Some("runs before the routes".to_owned());
@@ -91,7 +108,10 @@ impl Files<'_> {
                 .collect();
             match used.as_slice() {
                 [] => None,
-                [only] => Some(format!("uses {}", self.part(*only).label)),
+                [only] => {
+                    let end = if self.is_folder(*only) { "/" } else { "" };
+                    Some(format!("uses {}{end}", self.part(*only).label))
+                }
                 more => Some(format!("uses {}", count(more.len(), "file", "files"))),
             }
         })

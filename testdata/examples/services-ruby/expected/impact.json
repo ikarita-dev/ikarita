@@ -365,7 +365,12 @@
     "open": "ruby-folder:admin/app",
     "selected": [
       {
-        "part": "ruby-folder:admin/app",
+        "part": "ruby-file:admin/app/models/application_record.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:admin/app/services/export.rb",
         "boxes": [
           {
             "part": "service:s3",
@@ -378,16 +383,21 @@
         ],
         "lines": [
           {
-            "from": "ruby-folder:admin/app/services",
+            "from": "ruby-file:admin/app/services/export.rb",
             "to": "service:s3",
             "mark": "uses-direct"
           },
           {
-            "from": "ruby-folder:admin/app/services",
+            "from": "ruby-file:admin/app/services/export.rb",
             "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
+      },
+      {
+        "part": "ruby-folder:admin/app",
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-folder:admin/app/models",
@@ -396,40 +406,20 @@
       },
       {
         "part": "ruby-folder:admin/app/services",
-        "boxes": [
-          {
-            "part": "service:s3",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "service:stripe",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:admin/app/services",
-            "to": "service:s3",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:admin/app/services",
-            "to": "service:stripe",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "service:s3",
         "boxes": [
           {
-            "part": "ruby-folder:admin/app/services",
+            "part": "ruby-file:admin/app/services/export.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "ruby-folder:admin/app/services",
+            "from": "ruby-file:admin/app/services/export.rb",
             "to": "service:s3",
             "mark": "used-by-direct"
           }
@@ -439,13 +429,13 @@
         "part": "service:stripe",
         "boxes": [
           {
-            "part": "ruby-folder:admin/app/services",
+            "part": "ruby-file:admin/app/services/export.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "ruby-folder:admin/app/services",
+            "from": "ruby-file:admin/app/services/export.rb",
             "to": "service:stripe",
             "mark": "used-by-direct"
           }
@@ -562,13 +552,13 @@
         "part": "database:postgresql",
         "boxes": [
           {
-            "part": "ruby-folder:api/app/models",
+            "part": "ruby-file:api/app/models/application_record.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "ruby-folder:api/app/models",
+            "from": "ruby-file:api/app/models/application_record.rb",
             "to": "database:postgresql",
             "mark": "used-by-direct"
           }
@@ -578,13 +568,13 @@
         "part": "database:redis",
         "boxes": [
           {
-            "part": "ruby-folder:api/app/jobs",
+            "part": "ruby-file:api/app/jobs/receipt_job.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "ruby-folder:api/app/jobs",
+            "from": "ruby-file:api/app/jobs/receipt_job.rb",
             "to": "database:redis",
             "mark": "used-by-direct"
           }
@@ -594,92 +584,73 @@
         "part": "database:sqlite",
         "boxes": [
           {
-            "part": "ruby-folder:api/app/models",
+            "part": "ruby-file:api/app/models/application_record.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "ruby-folder:api/app/models",
+            "from": "ruby-file:api/app/models/application_record.rb",
             "to": "database:sqlite",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:api/app/jobs/receipt_job.rb",
+        "boxes": [
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:api/app/jobs/receipt_job.rb",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:api/app/models/application_record.rb",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:api/app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:api/app/models/application_record.rb",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "ruby-folder:api/app",
-        "boxes": [
-          {
-            "part": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "database:redis",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "database:sqlite",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:api/app/jobs",
-            "to": "database:redis",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:api/app/models",
-            "to": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:api/app/models",
-            "to": "database:sqlite",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-folder:api/app/jobs",
-        "boxes": [
-          {
-            "part": "database:redis",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:api/app/jobs",
-            "to": "database:redis",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-folder:api/app/models",
-        "boxes": [
-          {
-            "part": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "database:sqlite",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:api/app/models",
-            "to": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-folder:api/app/models",
-            "to": "database:sqlite",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       }
     ]
   },
