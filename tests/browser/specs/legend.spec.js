@@ -178,3 +178,126 @@ test('the card of a part shows the limits of the map in its code, and only there
   }
   expect(await watched.all()).toEqual([]);
 });
+
+// The ways to close the panel (12c, D1075), in the page of `open` and in the
+// one of `open --out`; the shared page is in shared.spec.js.
+const legend = (page) => page.locator('#legend');
+const showLegend = async (page) => {
+  await page.click('#facts .legend-button');
+  await expect(legend(page)).toBeVisible();
+};
+
+// A point of the stage with nothing on it: no box, no line, no panel.
+const emptyPoint = (page) => page.evaluate(() => {
+  const { left, top, right, bottom } = document.querySelector('#stage').getBoundingClientRect();
+  for (let y = top + 20; y < bottom - 20; y += 10) {
+    for (let x = right - 20; x > left + 20; x -= 10) {
+      if (document.elementFromPoint(x, y)?.id === 'map' && document.elementFromPoint(x - 60, y - 15)?.id === 'map') return { x, y };
+    }
+  }
+  return null;
+});
+
+// A box of the map that the panel does not cover.
+const freeBox = (page) => page.evaluate(() => {
+  for (const box of document.querySelectorAll('#map .boxes > .box')) {
+    const { x, y, width, height } = box.getBoundingClientRect();
+    const at = { x: x + width / 2, y: y + 12 };
+    if (height > 0 && document.elementFromPoint(at.x, at.y)?.closest('.box') === box) return { ...at, part: box.dataset.part };
+  }
+  return null;
+});
+
+for (const kind of ['shopLocal', 'shop']) {
+  test(`Close in the panel closes it and the focus goes to the button Legend (${kind})`, async ({ page }) => {
+    const watched = await watch(page, pages()[kind]);
+    await open(page, pages()[kind], '');
+    const button = page.locator('#facts .legend-button');
+    const close = legend(page).getByRole('button', { name: 'Close', exact: true });
+    await showLegend(page);
+    await close.click();
+    await expect(legend(page)).toBeHidden();
+    await expect(button).toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    // With the keyboard; Escape from inside the panel keeps the focus too.
+    for (const key of ['Enter', 'Escape']) {
+      await page.keyboard.press('Enter');
+      await expect(legend(page)).toBeVisible();
+      await close.focus();
+      await page.keyboard.press(key);
+      await expect(legend(page)).toBeHidden();
+      await expect(button).toBeFocused();
+    }
+    expect(await watched.all()).toEqual([]);
+  });
+
+  test(`a click on the map closes the panel and does its usual work (${kind})`, async ({ page }) => {
+    await open(page, pages()[kind], '');
+    await showLegend(page);
+    const box = await freeBox(page);
+    await page.mouse.click(box.x, box.y);
+    await expect(legend(page)).toBeHidden();
+    await expect(page.locator('#map .box.selected')).toHaveAttribute('data-part', box.part);
+    // On the empty map: the selection goes away too.
+    await showLegend(page);
+    const point = await emptyPoint(page);
+    await page.mouse.click(point.x, point.y);
+    await expect(legend(page)).toBeHidden();
+    await expect(page.locator('#map .box.selected')).toHaveCount(0);
+  });
+}
+
+test('a drag, the wheel, a zoom, a click in the panel and a click in the tree keep it open', async ({ page }) => {
+  await open(page, pages().shop, '');
+  await showLegend(page);
+  const view = () => page.locator('#map').getAttribute('viewBox');
+  const from = await emptyPoint(page);
+  const start = await view();
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(from.x - 60, from.y - 15, { steps: 4 });
+  await page.mouse.up();
+  expect(await view()).not.toBe(start);
+  await expect(legend(page)).toBeVisible();
+  // A press on a box that ends outside it is no click.
+  const box = await freeBox(page);
+  const empty = await emptyPoint(page);
+  await page.mouse.move(box.x, box.y);
+  await page.mouse.down();
+  await page.mouse.move(empty.x, empty.y, { steps: 4 });
+  await page.mouse.up();
+  await expect(legend(page)).toBeVisible();
+  const dragged = await view();
+  await page.mouse.wheel(0, 120);
+  await expect.poll(view).not.toBe(dragged);
+  await expect(legend(page)).toBeVisible();
+  await page.click('#size button >> nth=0');
+  await expect(legend(page)).toBeVisible();
+  await legend(page).locator('.legend-entries li').first().click();
+  await legend(page).locator('.legend-heading').click();
+  await page.locator('#aside .row').nth(1).click();
+  await expect(legend(page)).toBeVisible();
+});
+
+test('Close stays in view when the panel scrolls, and the panel stays in a narrow window', async ({ page }) => {
+  for (const size of [{ width: 1440, height: 380 }, { width: 800, height: 600 }, { width: 390, height: 700 }]) {
+    await page.setViewportSize(size);
+    await open(page, pages().shop, '');
+    await showLegend(page);
+    // A narrow window scrolls sideways (12a), for example to the button.
+    await page.evaluate(() => window.scrollTo(300, 0));
+    const scrolled = await legend(page).evaluate((node) => { node.scrollTop = node.scrollHeight; return node.scrollTop; });
+    if (size.height === 380) expect(scrolled).toBeGreaterThan(0);
+    const panel = await legend(page).boundingBox();
+    const close = await legend(page).getByRole('button', { name: 'Close', exact: true }).boundingBox();
+    expect(panel.x).toBeGreaterThanOrEqual(0);
+    expect(panel.x + panel.width).toBeLessThanOrEqual(size.width);
+    expect(panel.y).toBeGreaterThanOrEqual(0);
+    expect(panel.y + panel.height).toBeLessThanOrEqual(size.height);
+    expect(close.y).toBeGreaterThanOrEqual(panel.y);
+    expect(close.y + close.height).toBeLessThanOrEqual(panel.y + 60);
+    expect(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y).textContent, { x: close.x + close.width / 2, y: close.y + close.height / 2 })).toBe('Close');
+    await legend(page).getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(legend(page)).toBeHidden();
+  }
+});

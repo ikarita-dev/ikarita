@@ -80,8 +80,9 @@ const WAY_ENTRIES = [
   ['line dashed', 'Each step that uses this line says `Perhaps` in the card.'],
 ];
 
-// For the view and the picture (20b), and for the way of an address.
-function showLegend(node, data, view, places, follows) {
+// For the view and the picture (20b), and for the way of an address. The head
+// with `Close` stays over the list when it scrolls.
+function showLegend(node, button, data, view, places, follows) {
   const has = (test) => places.boxes.some(test);
   const entries = FRAME_ENTRIES.concat(
     has((place) => place.part.startsWith('dir:') && place.look !== 'frame') ? [FOLDER_ENTRY] : [],
@@ -89,7 +90,10 @@ function showLegend(node, data, view, places, follows) {
     follows && view === 'structure' ? [] : VIEW_ENTRIES[view], follows ? WAY_ENTRIES : [], roleEntries(data), noDescriptionEntry(data),
   );
   node.replaceChildren(
-    element('h2', 'legend-heading', 'Marks in this view'),
+    element('div', 'legend-head', [element('h2', 'legend-heading', 'Marks in this view'), cardButton('Close', false, () => {
+      button.focus();
+      button.click();
+    })]),
     element('ul', 'legend-entries', entries.map(([classes, words]) => element('li',
       classes === 'stale' || classes === 'none' ? 'word-entry' : null,
       [sample(classes), element('span', 'words', withCode(words))]))),

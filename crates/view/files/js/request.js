@@ -27,7 +27,7 @@ function itemGroup(place, part, look) {
   const end = frame && !place.text ? look.insideCount > 0 && insideButton(look.insideCount, look.open)
     : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgElement('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
-    svgElement('path', { class: 'shape', d: roundedRectangle(place.width, place.height, frame ? 8 : 2.5) }),
+    boxShape(place, frame ? 8 : 2.5),
     placedText({ width: place.width, height: frame ? 40 : place.height }, '',
       // What does not fit goes to a line that is not seen: the name is never cut for it (D789).
       frame || quiet ? [head, end] : element('div', 'item-line', [element('span', 'item-head', head), end])),
@@ -146,7 +146,7 @@ function flowBox(place, part, look) {
   const lines = (place.text || '').split('\n');
   const label = partName(part);
   return svgElement('g', boxAttributes(place, 'box station flow', label, part.name), [
-    svgElement('path', { class: 'shape', d: roundedRectangle(place.width, place.height, 2.5) }),
+    boxShape(place),
     placedText(place, '', [
       element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
         place.aside ? element('span', 'aside-word', place.aside) : look.insideCount > 0 && insideButton(look.insideCount, look.open)]),

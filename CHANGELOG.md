@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T09:54:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:42:00+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,42 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.47`
+
+New since `0.1.0-alpha.46`: **the legend is easy to close.**
+
+**What was wrong:** only a second click on `Legend` or the Escape key closed the panel, and nothing
+said so.
+
+**What it does now:**
+
+- The panel has a button `Close`. It stays in view when the list of the marks scrolls.
+- A click on the map closes the panel too, and does its usual work: it selects a box, or removes the
+  selection. The panel stays when you drag the map, zoom, or click in the panel.
+- In a window that is narrower than 1024 px, for example on a phone, the complete panel is in the
+  window. Before, a part of it could be outside.
+
+It is the same in the page of `ikarita open`, in the file of `ikarita open --out` and in a map that
+you share from this version. The second click on `Legend` and the Escape key work as before.
+
+### When you update from `0.1.0-alpha.46`
+
+Only the version changes in your map.
+
+- CI installs the version that the CI job file names. So CI stays on
+  `0.1.0-alpha.46` until you commit the new map.
+- With `0.1.0-alpha.47`, `ikarita check` fails until you run
+  `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
+  and each CI job file of ikarita together.
+- Your descriptions stay as they are.
+- Then each person of the team needs `0.1.0-alpha.47`: an older ikarita
+  never writes over the map of a newer one, and its `ikarita check` says
+  which version to install.
+- A link that an older ikarita shared still opens, with the view of its
+  own version. The map data keeps format 10 (`ikarita map --json`).
+
+An update from an older version also brings what each version below changed.
 
 ## `0.1.0-alpha.46` (2026-12-27)
 

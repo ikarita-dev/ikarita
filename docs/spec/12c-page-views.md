@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T20:32:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:42:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -313,6 +313,26 @@ shared page never shows the line or the dot (D497).
 A change of the view or of the level draws the panel again and keeps it
 open. Escape, the button `Legend` and a large card close it.
 
+**From `0.1.0-alpha.47`** the panel says how to close it (D1075):
+
+- The button `Close` is at the right of the heading, with the words and the
+  look of the `Close` of the card ([The card](/spec/12e-page-card.md)). The
+  heading and the button stay at the top of the panel when it scrolls. The
+  focus then goes to the button `Legend`. When Escape closes the panel and
+  the focus is in it, the focus goes there too.
+- A click on the map outside the panel closes it, and also does its usual
+  work: it selects a box, opens it or a folder of the path, or removes the
+  selection. A press and its release on one box is a click. A drag of the
+  map, the wheel, a zoom and a click in the panel keep the panel. A click in
+  the tree or in the bar does what it did before.
+- In a window narrower than 1024 px the page scrolls sideways
+  ([A narrow window](/spec/12a-interactive-page.md)), and the panel does not:
+  it is 12 px from the left of the window, at most as wide as the window
+  − 24 px, and at most 70 % of its height.
+- The panel lies over the card where the two meet.
+- It is the same in each mode of the page: `local`, `file` and `shared`. A
+  map that an older version shared keeps the view of its version (D84).
+
 # The legend of each view
 
 **From `0.1.0-alpha.6`** the entries of the frame and of the outside box change, and the grey line `contains` and the folder have entries ([The folder map: the layout](/spec/20b-folder-pictures.md), "The legend"). The marks of a folder box, its inside counts and the sentence of the impact view for a folder are in [The folder map](/spec/20a-folder-map.md) (D254).
@@ -420,7 +440,7 @@ These rules complete the sections above (slice 17b):
 | D44 | The marks; The change view |
 | D52, D184 | The legend panel; The legend of each view |
 | D216 | The legend of each view (the signs of the roles) |
-| D186 | The legend panel |
+| D186, D1075 | The legend panel |
 | D187 | The sentence of the impact view |
 | D47, D49 | The impact view |
 | D48 | A mark on a line (dash of an approximate line) |

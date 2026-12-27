@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The legend has a button `Close`, and a click on the map closes it ([12c](/spec/12c-page-views.md), D1075), on `fix/close-the-legend`, for `0.1.0-alpha.47`; nothing is published. The owner asked for it: only a second click on `Legend` or Escape closed the panel, and nothing said so. In a narrow window the complete panel is now in the window.
 - The release `0.1.0-alpha.44` is published (run 52070254680, the tag on e174bc8d6): the addresses of the Livewire components of a Laravel app.
 - The release `0.1.0-alpha.43` is published (run 52031838111, the tag on 7973d86f8): the list of the commits in the map that an agent opens, and the secret address of the local server.
 - The final `0.1.0-alpha.45` with its repairs is merged into `0.1.0-alpha.46`, on `merge/45-into-46`; nothing is published. The view and the pictures are made again.

@@ -62,6 +62,9 @@ function kindNodes(part) {
   return sign ? [roleSign(part.role, sign[0]), word] : [word];
 }
 
+// The kind of a part, then what it makes (12b, 12e).
+const kindAndOutputs = (part) => [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))];
+
 function roleSign(role, name) {
   const look = name ? { role: 'img', 'aria-label': name } : { 'aria-hidden': 'true' };
   return svgElement('svg', { class: 'role-sign', width: 11, height: 11, ...look },
@@ -75,6 +78,9 @@ function partName(part) {
   const sign = part.word !== 'file' && ROLE_SIGNS[part.role];
   return `${part.word} ${part.label}${sign && sign[0] ? `, ${sign[0]}` : ''}`;
 }
+
+// The outline of a box.
+const boxShape = ({ width, height }, r = 2.5) => svgElement('path', { class: 'shape', d: roundedRectangle(width, height, r) });
 
 // The arrow head: a triangle with its tip at the arrow point (12b).
 function arrowHead(arrow) {

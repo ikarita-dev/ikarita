@@ -17,7 +17,7 @@ function readReach(data, parts, { paths, nodes }) {
   routes.forEach((route, number) => {
     route.number = number;
     const [sure] = route.page ? own.get(route.owner.code.path) || [[]] : [];
-    route.left = Boolean(route.page) && !sure.some((first, at) => at % 2 === 0 && first <= number && number <= sure[at + 1]);
+    route.left = Boolean(route.page) && !holdsNumber(sure, number);
   });
   const changed = (data.change ? data.change.parts : []).filter((item) => item.change === 'changed' || item.change === 'new');
   const signs = new Set([...paths].filter(([, key]) => !nodes.get(key).folder && nodes.get(key).sign).map(([path]) => path));
@@ -181,7 +181,7 @@ function addressList(rows, world) {
     const button = actionButton('route', [
       element('span', '', breakable(path || 'Every address', /(?<=[/_])/)),
       element('span', 'route-page', what),
-    ], (event) => (inside ? button.replaceWith(...addressList(inside, world)) : number === null ? world.go(owner.name) : world.follow(number, event.detail === 0)),
+    ], inside ? () => button.replaceWith(...addressList(inside, world)) : followRoute(owner, number, world),
     { title: inside ? 'Show each address' : number === null ? `Select ${pathOf(owner)}` : 'Follow this address' });
     return button;
   });

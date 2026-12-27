@@ -235,13 +235,16 @@ function bareHome(svg, { path, frame }, { width, height }) {
   return alone ? [width, height - 10, frame.y - 14] : [width, height, 0];
 }
 
+// What a press on the map works on; the rest is the empty stage.
+const PRESSED = '.box, .crumb, .more-row';
+
 // The move with the main button on the empty stage (12b); less than 3 px
 // is a click. In a frame a touch never moves the picture (D170).
 function followDrag(svg, camera, onClick) {
   const framed = inFrame();
   let press = null;
   svg.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || event.target.closest('.box, .crumb, .more-row')) return;
+    if (event.button !== 0 || event.target.closest(PRESSED)) return;
     const still = framed && event.pointerType === 'touch';
     press = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false, still };
     if (still) return;

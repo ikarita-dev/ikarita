@@ -98,6 +98,24 @@ test('a share of a page of an older committed map has no line about it and no ma
   expect(await problems()).toEqual([]);
 });
 
+test('Close and a click on the map close the legend of a shared page (12c, D1075)', async ({ page }) => {
+  const problems = await watch(page);
+  await openMap(page, link('fleet'));
+  const button = page.locator('#facts .legend-button');
+  const legend = page.locator('#legend');
+  await button.click();
+  await legend.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(legend).toBeHidden();
+  await expect(button).toBeFocused();
+  await button.click();
+  await expect(legend).toBeVisible();
+  // The top right corner of the stage is empty.
+  const stage = await page.locator('#stage').boundingBox();
+  await page.mouse.click(stage.x + stage.width - 8, stage.y + 8);
+  await expect(legend).toBeHidden();
+  expect(await problems()).toEqual([]);
+});
+
 test('a link opens at its position, with the line of a shared page', async ({ page }) => {
   const problems = await watch(page);
   const snapshot = JSON.parse(fs.readFileSync(share('fleet').plain, 'utf8'));
@@ -206,7 +224,7 @@ test('the HTML of a snapshot is drawn as text', async ({ page }) => {
 // and 0.1.0-alpha.32 and 0.1.0-alpha.33 a snapshot 17 (D900), and
 // 0.1.0-alpha.34 and 0.1.0-alpha.35 a snapshot 18 with format 10 (D914, D940). 0.1.0-alpha.36,
 // 0.1.0-alpha.37 and 0.1.0-alpha.38 write a snapshot 19 (D959), and 0.1.0-alpha.39,
-// 0.1.0-alpha.40 to 0.1.0-alpha.45 and this version a snapshot 20.
+// 0.1.0-alpha.40 to 0.1.0-alpha.46 and this version a snapshot 20.
 // Each share still opens with the view of its own version: the legend of
 // 0.1.0-alpha.8 and older has no line `Version:`, and from 0.1.0-alpha.9
 // the line names the version of the share (D345).

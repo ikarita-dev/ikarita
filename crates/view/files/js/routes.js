@@ -85,6 +85,9 @@ function routeTitle(number, { reach, ways }) {
   return row ? `${row.methods} ${row.path}`.trim() : item.label;
 }
 
+// A route with no number has no way to follow: its code is selected.
+const followRoute = (owner, number, world) => (event) => (number === null ? world.go(owner.name) : world.follow(number, event.detail === 0));
+
 // The code, then each of its routes; `paged` says that the map knows the page
 // of a route, or that it has none.
 // Owners with one name (`http.rs` of two folders) have the path of their
@@ -97,7 +100,7 @@ function routeList(rows, world, paged = true) {
     rows.filter((row) => row.owner === owner).map(({ path, page, methods, number }) => actionButton('route', [
       append(words('', path), element('span', 'route-method', methods)),
       paged && words('route-page', page),
-    ], (event) => (number === null ? world.go(owner.name) : world.follow(number, event.detail === 0)), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
+    ], followRoute(owner, number, world), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
   ]));
 }
 

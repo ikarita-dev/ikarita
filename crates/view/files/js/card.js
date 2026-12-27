@@ -14,7 +14,7 @@ function cardHead(part, removed, box, world) {
   // The name, then the kind line (D270); the box has the kind word first.
   const head = element('div', 'card-head', [
     element('h2', removed ? 'card-label removed' : 'card-label', part.label),
-    element('div', 'card-kind', [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))]),
+    element('div', 'card-kind', kindAndOutputs(part)),
   ]);
   const words = box && world.view !== 'structure'
     ? [...box.querySelectorAll('.mark-word, .stale-word')].filter((word) => !word.hidden) : [];

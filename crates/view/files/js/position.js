@@ -54,13 +54,13 @@ function resolvePosition(found, map) {
   let sel = null;
   // Only the local server has the commits (36a).
   const commit = map.hasCommits && view === 'change' && found.commit ? found.commit.value : null;
+  const lost = (words) => ({ position: home, notices: [...notices, `${words} The page shows home.`] });
   // An address (35a) has its own picture: only the App and the selected
   // change (36b) count.
   if (found.follow) {
     const follow = found.follow.value === null ? null : map.routeOf(found.follow.value, found.open?.value);
     if (follow) return { position: { ...home, ...(commit && { view, commit }), ...follow }, notices };
-    notices.push(`This map cannot follow the address ${found.follow.shown}. The page shows home.`);
-    return { position: home, notices };
+    return lost(`This map cannot follow the address ${found.follow.shown}.`);
   }
   const name = found.open ? found.open.value : undefined;
   if (name === '') open = null;
@@ -69,8 +69,7 @@ function resolvePosition(found, map) {
     if (view === 'change') sel = map.removedPlace(name).box;
     else notices.push(`The position names a part that was removed: ${name}. The page shows the place that contained it.`);
   } else if (name !== undefined && !map.isPart(name)) {
-    notices.push(`${absent(found.open)} The page shows home.`);
-    return { position: home, notices };
+    return lost(absent(found.open));
   } else if (name !== undefined && !map.hasLevel(name)) {
     open = map.levelOf(name);
     sel = name;

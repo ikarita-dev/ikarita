@@ -32,11 +32,7 @@ function levelText(part, ending, width, readers) {
   const words = urls ? most?.replace('of them ', '') : part.line || part.description?.summary;
   const facts = !isCode(part) || hasFacts(part);
   return [
-    element('div', 'l1', [
-      markWord('mark-word'),
-      kindNodes(part),
-      outputWords(part).map((word) => element('span', 'chip', word)),
-    ]),
+    element('div', 'l1', [markWord('mark-word'), kindAndOutputs(part)]),
     element('div', wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
     element('div', words || facts ? 'summary' : 'summary none',
       words ? withCode(words) : urls ? null : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
@@ -106,16 +102,16 @@ function boxAttributes(place, cls, label, name) {
 // readers of the Apps that use the part (D443).
 function boxGroup(place, part, look) {
   const { width: w, height: h } = place;
-  const shape = shapeOf(part, w, h);
+  const { path, extra } = shapeOf(part, w, h);
   const classes = ['box'];
   if (look.outside) classes.push('outside');
   if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   const label = partName(part);
-  const group = svgElement('g', boxAttributes(place, classes.join(' '), label, part.name));
-  group.appendChild(svgElement('path', { class: 'shape', d: shape.path }));
-  if (shape.extra) group.appendChild(svgElement('path', { class: 'shape-extra', d: shape.extra }));
-  const ending = look.insideCount > 0 ? insideButton(look.insideCount, look.open) : null;
-  group.appendChild(placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)));
-  group.appendChild(svgElement('title', {}, partName(part)));
-  return group;
+  const ending = look.insideCount > 0 && insideButton(look.insideCount, look.open);
+  return svgElement('g', boxAttributes(place, classes.join(' '), label, part.name), [
+    svgElement('path', { class: 'shape', d: path }),
+    extra && svgElement('path', { class: 'shape-extra', d: extra }),
+    placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)),
+    svgElement('title', {}, label),
+  ]);
 }

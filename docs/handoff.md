@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T15:41:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:42:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -23,6 +23,8 @@ and the newest entries of the [log](/log.md).
   starts at the main file of the routes, and its numbers are true, with `fix/true-first-picture`.
 - **Prepared after that, not published:** `0.1.0-alpha.46` on `release/0.1.0-alpha.46`: the comment in a
   pull request, with `feat/pull-request-comment`. The first real comment on GitHub waits for the owner.
+- **In build after that:** `0.1.0-alpha.47` on `fix/close-the-legend`: the legend has a button `Close`,
+  and a click on the map closes it. The complete tests, the site and its pictures are still to do.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
   pull request. Then comes the feedback of other engineers.
 - **Accepted by the lead, for the next versions:** the right
@@ -64,6 +66,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.47`** (in build, not published): the legend has a button `Close`, and a click on the map
+  closes it (D1075, [12c](/spec/12c-page-views.md)). Snapshot 20, map data format 10.
 - **`0.1.0-alpha.46`** (prepared, not published): `ikarita comment` prints what a change does and the URLs
   to check, and `ikarita comment --on` writes the CI job file that keeps it in each pull request on
   GitHub (D1040 to D1057, [37a](/spec/37a-pull-request-comment.md),

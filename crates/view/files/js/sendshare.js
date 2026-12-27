@@ -13,11 +13,6 @@ const SEND_ID = /^[A-Za-z0-9_-]{22}$/;
 const SEND_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const SEND_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
-// Each local page names its share service in a `<meta>` (D192).
-function sendService() {
-  return document.querySelector('meta[name="{{NAME}}-share-service"]').content;
-}
-
 // `name` is a key of `sendReason`.
 function sendFailure(name, detail) {
   return Object.assign(new Error(name), { detail });
@@ -189,7 +184,8 @@ function shareCommand(service, position) {
 }
 
 function startShare(button, tip, position) {
-  const service = sendService();
+  // Each local page names its share service in a `<meta>` (D192).
+  const service = document.querySelector('meta[name="{{NAME}}-share-service"]').content;
   button.lastChild.nodeValue = 'Share';
   button.title = `Share a link to this map at this position: the page locks the map and sends only the locked map to ${service}`;
   let busy = false;

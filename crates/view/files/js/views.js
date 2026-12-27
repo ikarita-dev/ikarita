@@ -11,9 +11,11 @@ function startTabs(show) {
   for (const tab of tabs()) tab.addEventListener('click', () => show(tab.dataset.view));
 }
 
-// `draw` draws the panel when it shows.
+// `draw` draws the panel when it shows. The focus never stays in a panel that
+// does not show.
 function makeLegendButton(panel, draw) {
   const button = actionButton('tool legend-button', 'Legend', () => {
+    if (panel.contains(document.activeElement)) button.focus();
     panel.hidden = !panel.hidden;
     button.setAttribute('aria-expanded', !panel.hidden);
     draw();

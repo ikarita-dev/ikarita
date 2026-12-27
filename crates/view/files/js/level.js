@@ -255,7 +255,7 @@ function lightPart(svg, name, on, impact) {
   svg.classList.toggle('shows-way', way !== null);
   if (part) {
     for (const box of svg.querySelectorAll('.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');
-    const lines = way ? [...svg.querySelectorAll('.line')].filter((line) => way.lines.has(lineKey(line.dataset.from, line.dataset.to))) : linesOf(svg, part);
+    const lines = way ? [...svg.querySelectorAll('.line')].filter((line) => way.lines.has(keyOf(line))) : linesOf(svg, part);
     for (const line of lines) line.classList.add('lit');
     raiseLines(lines);
   }

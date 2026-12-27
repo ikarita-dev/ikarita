@@ -36,7 +36,7 @@ globalThis.{{NAME}}Redraw = async (draw) => {
   draw();
   if (held === document.activeElement || held === document.body) return;
   const isSame = (node) => node === held || (node.className === held.className && node.textContent === held.textContent);
-  [...document.querySelectorAll('.card :is(button, a, textarea)')].find(isSame)?.focus({ preventScroll: true });
+  [...document.querySelectorAll(':is(.card, .legend) :is(button, a, textarea)')].find(isSame)?.focus({ preventScroll: true });
 };
 
 const sign = () => gone || globalThis.{{NAME}}Ask('/here').catch(() => {});

@@ -106,7 +106,7 @@ function paintChange(svg, marks, frame, parts, relations) {
   }
   const marked = [];
   for (const line of svg.querySelectorAll('.line')) {
-    const change = marks.lines.get(lineKey(line.dataset.from, line.dataset.to));
+    const change = marks.lines.get(keyOf(line));
     if (change !== 'new' && change !== 'removed') continue;
     line.classList.add('marked', change === 'new' ? 'm-new' : 'm-removed');
     addSign(line, change === 'new' ? '+' : '−', frame);
@@ -142,7 +142,7 @@ function paintImpact(svg, impact) {
   }
   const marked = [];
   for (const line of svg.querySelectorAll('.line')) {
-    const mark = impact.lines.get(lineKey(line.dataset.from, line.dataset.to));
+    const mark = impact.lines.get(keyOf(line));
     if (!mark) continue;
     line.classList.add('marked', ...classes(mark));
     marked.push(line);

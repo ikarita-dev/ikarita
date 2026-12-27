@@ -223,7 +223,7 @@ function makeTree(aside, world) {
       ArrowDown: () => focusRow(all[at + 1]),
       ArrowUp: () => focusRow(all[at - 1]),
       Home: () => focusRow(all[0]),
-      End: () => focusRow(all[all.length - 1]),
+      End: () => focusRow(all.at(-1)),
       ArrowRight: () => (open ? focusRow(all[at + 1]) : has && toggle(key)),
       ArrowLeft: () => (open && key !== '' ? toggle(key) : parent !== null && focusRow(rowOf(parent))),
       Enter: () => (canOpen(key) ? world.open(target(nodeOf(key)), true) : act(key)),

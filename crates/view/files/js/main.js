@@ -24,6 +24,7 @@ function startMap(data) {
   const levels = { has: pictures.has, get: (open) => pictures.of(open, state.view, state.sel) };
   const [stage, svg, legend, note] = ['stage', 'map', 'legend', 'note'].map(byId);
   const legendButton = makeLegendButton(legend, () => showLegendFor());
+  const closeLegend = () => legend.hidden || legendButton.click();
   const camera = makeCamera(stage, svg, byId('percent'), () => card.room());
   const card = makeCard(stage, ['map', 'facts', 'size', 'legend'].map(byId), cardSized);
   const links = readLinks(data);
@@ -64,12 +65,12 @@ function startMap(data) {
   };
 
   function showLegendFor() {
-    if (!legend.hidden) showLegend(legend, data, state.view, levelOf(state.open).places, state.follow !== null);
+    if (!legend.hidden) showLegend(legend, legendButton, data, state.view, levelOf(state.open).places, state.follow !== null);
   }
 
   const treeMark = (name) => markInTree(name, state.view, change, removed, impact);
 
-  const focusBox = (name) => boxesOf(svg, name).slice(0, 1).forEach((box) => box.focus());
+  const focusBox = (name) => boxesOf(svg, name)[0]?.focus();
   const select = (name) => go({ ...state, sel: name });
   const through = (name) => onlyFolder(name, levels, parts, inChange());
   // A click on a box goes through each folder that is the only content
@@ -187,9 +188,9 @@ function startMap(data) {
     camera.fit(showSelectedBox);
   }
   function cardSized(large) {
-    if (large && !legend.hidden) legendButton.click();
-    else if (!large && pendingFit) fit();
-    else if (!large) showSelectedBox();
+    if (large) closeLegend();
+    else if (pendingFit) fit();
+    else showSelectedBox();
   }
 
   // Each change of the position. `how`: { notices, replace (the same entry
@@ -266,7 +267,7 @@ function startMap(data) {
 
   // Escape: the first step that applies (12f, "The keys").
   function escape() {
-    if (!legend.hidden) legendButton.click();
+    if (!legend.hidden) closeLegend();
     else if (card.isLarge()) card.makeSmall();
     else if (state.sel !== null || state.follow !== null) select(null);
     else if (inChange() && state.commit !== null) why.choose(null);
@@ -281,6 +282,9 @@ function startMap(data) {
   const toggle = (box) => select(state.sel === box.dataset.part ? null : box.dataset.part);
   // A double click opens the box of its first click, also when the fit moved it (D326).
   let first = null;
+  // A click on the map closes the legend, a drag does not: `followDrag` knows
+  // which one a press on the empty stage was (12c).
+  svg.addEventListener('click', (event) => event.target.closest(PRESSED) && closeLegend(), true);
   svg.addEventListener('click', (event) => {
     const box = event.target.closest('.box');
     if (event.detail === 2 && first) return openLevel(first);
@@ -303,7 +307,10 @@ function startMap(data) {
     }
   };
   onHover(svg, light);
-  followDrag(svg, camera, () => select(null));
+  followDrag(svg, camera, () => {
+    closeLegend();
+    select(null);
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !event.defaultPrevented) escape();
   });

@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T15:41:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:42:00+09:00" }
 ---
 
 ## Destination
@@ -203,6 +203,8 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.45` is the first picture that starts at the main file of the routes, with true numbers
   of URLs (`33b`, `33c`, D1070 to D1074): it is prepared, with no new crate.
   `0.1.0-alpha.46` is the comment in a pull request (`37a`, `37b`, D1040 to D1057): it is prepared, with
+  no new crate.
+  `0.1.0-alpha.47` is a legend that is easy to close (`12c`, D1075), only a repair: it is in build, with
   no new crate.
 
 ## Decisions so far
