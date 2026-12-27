@@ -1,5 +1,4 @@
 use std::collections::BTreeMap;
-use std::fs;
 
 use ikarita_core::{CommentReader, CoreMap, code_hashes, map_folder, page_paths, says_current};
 use ikarita_git::Source;
@@ -10,6 +9,7 @@ use crate::code_tree::CodeTree;
 use crate::commands::{Run, code_map_of_tree, readme_path};
 use crate::comment_reader::TreeComments;
 use crate::folder::is_own;
+use crate::guarded::read_inside;
 use crate::repository::Repository;
 use crate::version::{Rule, readme_version, rule};
 
@@ -136,7 +136,7 @@ impl Before {
             tree.files
                 .binary_search_by(|at| at.as_str().cmp(path))
                 .ok()?;
-            let bytes = fs::read(tree.root.join(path)).ok()?;
+            let bytes = read_inside(&tree.root, path).ok()?;
             let name = path.rsplit('/').next()?;
             is_own(name, &bytes).then(|| String::from_utf8(bytes).ok())?
         };

@@ -19,6 +19,7 @@ mod commands {
     pub mod harness;
     pub mod help;
     pub mod help_describe;
+    pub mod hostile;
     pub mod index_stays;
     pub mod json;
     pub mod map;

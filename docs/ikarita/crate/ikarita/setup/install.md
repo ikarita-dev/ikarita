@@ -41,7 +41,7 @@ None.
 - [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/install.rs:19`](../../../../../src/setup/install.rs#L19)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/install.rs:20`](../../../../../src/setup/install.rs#L20)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 

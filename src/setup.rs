@@ -27,6 +27,7 @@ pub use probe::{HookState, Report, check_hooks};
 
 use crate::commands::{SetupAction, readme_path};
 use crate::folder::{is_own, real_folders};
+use crate::guarded::start_inside;
 use crate::output::Output;
 use crate::repository::Repository;
 use crate::skill::home;
@@ -52,7 +53,7 @@ pub fn uses_tool(root: &Path) -> bool {
     let full = root.join(&readme);
     fs::symlink_metadata(&full).is_ok_and(|meta| meta.is_file())
         && real_folders(root, &readme)
-        && fs::read(&full).is_ok_and(|bytes| is_own("README.md", &bytes))
+        && start_inside(root, &readme).is_some_and(|bytes| is_own("README.md", &bytes))
 }
 
 /// The two steps before the work of a command (11b, "When the tool

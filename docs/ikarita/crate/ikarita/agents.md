@@ -28,9 +28,10 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:17`](../../../../src/agents.rs#L17)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/agents.rs:22`](../../../../src/agents.rs#L22)
-- [module `ikarita::output`](output.md) · approximate · `use` line · [`src/agents.rs:24`](../../../../src/agents.rs#L24)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
+- [module `ikarita::guarded`](guarded.md) · approximate · `use` line · [`src/agents.rs:21`](../../../../src/agents.rs#L21)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/agents.rs:23`](../../../../src/agents.rs#L23)
+- [module `ikarita::output`](output.md) · approximate · `use` line · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/agents.rs:26`](../../../../src/agents.rs#L26)
 - [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/agents/block.rs:12`](../../../../src/agents/block.rs#L12)
 
 Indirect: 43 more parts, through the parts above.
@@ -44,26 +45,7 @@ Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__agents["module agents"]:::this
-  crate__ikarita__commands["module commands"]
-  crate__ikarita__hook["module hook"]
-  crate__ikarita__messages["module messages"]
-  crate__ikarita__output["module output"]
-  crate__ikarita__setup["module setup"]
-  crate__ikarita__version["module version"]
-  crate__ikarita__agents -.-> crate__ikarita_model
-  crate__ikarita__agents -.-> crate__ikarita__messages
-  crate__ikarita__agents -.-> crate__ikarita__output
-  crate__ikarita__agents -.-> crate__ikarita__setup
-  crate__ikarita__agents -.-> crate__ikarita__version
-  crate__ikarita__commands -.-> crate__ikarita__agents
-  crate__ikarita__hook -.-> crate__ikarita__agents
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

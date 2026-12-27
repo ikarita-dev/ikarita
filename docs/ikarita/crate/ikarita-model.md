@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 30 parts inside, 8 related parts outside and 85 relations.
+This part has 31 parts inside, 8 related parts outside and 85 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,12 +65,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::boundary`](ikarita-model/boundary.md) · The reader boundary (03a): what a reader receives (`Tree`), what it gives back (`Facts`), and the trait `Reader`. · uses 13, used by 0
 - [module `ikarita-model::catalog`](ikarita-model/catalog.md) · The catalog of known packages (21b, D273 to D275): the one table that maps a package of npm, crates.io or Go modules, or the host of an address (22b, D303), to an outside service or a database engine. · uses 2, used by 7
 - [module `ikarita-model::code_files`](ikarita-model/code_files.md) · Parses the code files of a reader in its parse child: the limits of a file, the reply for each file, and what a language must give. · uses 4, used by 0
+- [module `ikarita-model::data_file`](ikarita-model/data_file.md) · The text files that a reader reads as data (a manifest, a template, a schema), with one limit of size, so that a huge file never fills the memory (03a). · uses 0, used by 0
 - [module `ikarita-model::json`](ikarita-model/json.md) · The JSON form of the map data, byte by byte (02c): the writer and the reader. · uses 2, used by 0
 - [module `ikarita-model::name`](ikarita-model/name.md) · The one definition of the name of the product (D30, D62, D148). · uses 0, used by 0
-- [module `ikarita-model::page_files`](ikarita-model/page_files.md) · The files that a page asks from its own site (33d, "The templates and the scripts"): the scripts and the styles of a static folder. · uses 3, used by 2
 
 ### Row 2
 
+- [module `ikarita-model::page_files`](ikarita-model/page_files.md) · The files that a page asks from its own site (33d, "The templates and the scripts"): the scripts and the styles of a static folder. · uses 3, used by 2
 - [module `ikarita-model::pattern`](ikarita-model/pattern.md) · The part of the boundary of a pattern (03c) that does not depend on the syntax tree of a reader: what a pattern gives, one item that it finds, and the budget that keeps its work linear on hostile input. · uses 2, used by 0
 - [module `ikarita-model::route`](ikarita-model/route.md) · The match of a path with a route (22c, "The match of a path"): segment by segment, with the dynamic and the catch-all segments of the frameworks, and an open path whose end is not known. · uses 0, used by 0
 - [module `ikarita-model::sql`](ikarita-model/sql.md) · The tables of an SQL text (33d, "The tables"): the names that a statement reads and writes, and the tables that `CREATE TABLE` makes. · uses 1, used by 3

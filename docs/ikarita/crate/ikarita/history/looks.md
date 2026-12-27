@@ -26,8 +26,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/looks.rs:12`](../../../../../src/history/looks.rs#L12)
+- [module `ikarita::guarded`](../guarded.md) · approximate · `use` line · [`src/history/looks.rs:15`](../../../../../src/history/looks.rs#L15)
 - [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/looks.rs:14`](../../../../../src/history/looks.rs#L14)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/looks.rs:15`](../../../../../src/history/looks.rs#L15)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/looks.rs:16`](../../../../../src/history/looks.rs#L16)
 
 ## Used by
 
@@ -41,12 +42,14 @@ Indirect: 4 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__guarded["module guarded"]:::outside
   crate__ikarita__history__looks["module looks"]:::this
   crate__ikarita__history__map_Ucache["module map_cache"]
   crate__ikarita__history__point["module point"]
   crate__ikarita__history__time["module time"]
   crate__ikarita__messages["module messages"]:::outside
   crate__ikarita__history__looks -.-> crate__ikarita_model
+  crate__ikarita__history__looks -.-> crate__ikarita__guarded
   crate__ikarita__history__looks -.-> crate__ikarita__history__time
   crate__ikarita__history__looks -.-> crate__ikarita__messages
   crate__ikarita__history__map_Ucache -.-> crate__ikarita__history__looks

@@ -14,6 +14,7 @@ use ikarita_reader_go::GO_MODULE;
 use super::safe_write::{writable_place, write_file};
 
 use super::comment_job;
+use crate::guarded::{has_bytes, read_inside};
 
 mod older;
 
@@ -116,7 +117,7 @@ pub fn go_mod_of(root: &Path, map: &Map) -> Option<String> {
         .iter()
         .filter(|part| part.kind.as_str() == GO_MODULE.value)
         .map(|part| {
-            let text = fs::read(root.join(&part.code.path)).unwrap_or_default();
+            let text = read_inside(root, &part.code.path).unwrap_or_default();
             (
                 part.code.path.clone(),
                 go_line(&String::from_utf8_lossy(&text)),
@@ -187,7 +188,7 @@ pub enum JobFile {
 /// or a file is an error too.
 pub fn write_job(root: &Path, path: &str, text: &str, dry_run: bool) -> io::Result<JobFile> {
     match fs::symlink_metadata(root.join(path)) {
-        Ok(meta) if meta.is_file() && fs::read(root.join(path))? == text.as_bytes() => {
+        Ok(_) if has_bytes(root, path, text.as_bytes()) => {
             return Ok(JobFile::Same);
         }
         Ok(_) => return Ok(JobFile::NotWritten),
@@ -214,7 +215,7 @@ pub fn raise_version(root: &Path, path: &str, version: &str) -> io::Result<bool>
     {
         return Ok(false);
     }
-    let text = String::from_utf8_lossy(&fs::read(&full)?).into_owned();
+    let text = String::from_utf8_lossy(&read_inside(root, path)?).into_owned();
     let Some(changed) = raised_text(&text, version) else {
         return Ok(false);
     };

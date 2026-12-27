@@ -1,6 +1,7 @@
 //! The repository of a command (10a, "The repository"; 03a): git and its
 //! version, the root of the working folder, and the list of its files.
 
+use std::collections::HashMap;
 use std::ffi::OsString;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -87,14 +88,23 @@ impl Repository {
 
     /// The tree of the working folder (03a): the paths that are regular
     /// files on the disk. A tracked file that is deleted, a symbolic link,
-    /// a submodule and a folder are not in it.
+    /// a submodule and a folder are not in it, and no file below a folder
+    /// that is a symbolic link now: it can be outside the repository.
     #[must_use]
     pub fn tree(&self) -> Tree {
+        let kind = |path: &str| fs::symlink_metadata(self.root.join(path));
+        let mut folders: HashMap<&str, bool> = HashMap::new();
         let files = self
             .paths
             .iter()
             .filter(|path| {
-                fs::symlink_metadata(self.root.join(path)).is_ok_and(|meta| meta.is_file())
+                kind(path).is_ok_and(|meta| meta.is_file())
+                    && path.match_indices('/').all(|(at, _)| {
+                        let folder = &path[..at];
+                        *folders.entry(folder).or_insert_with(|| {
+                            kind(folder).is_ok_and(|meta| meta.file_type().is_dir())
+                        })
+                    })
             })
             .cloned()
             .collect();

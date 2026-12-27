@@ -52,7 +52,7 @@ pub fn place_of(text: &str) -> (String, String) {
 }
 
 /// One request to the server; gives the whole answer.
-fn ask(port: &str, request: &str) -> String {
+pub fn ask(port: &str, request: &str) -> String {
     let mut stream = TcpStream::connect(format!("127.0.0.1:{port}")).expect("connect");
     stream.write_all(request.as_bytes()).expect("write");
     let mut text = String::new();

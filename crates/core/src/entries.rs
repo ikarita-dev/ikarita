@@ -1,14 +1,17 @@
 //! The entries of the description files in the map (29a, D513 to D517): puts the text of each entry before the texts of the code, computes the hash of the code of a part, and names the file of each part.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::Read;
 
-use ikarita_model::{Comments, Description, EntryText, Map, Part, Role, StableName, unix_bytes};
+use ikarita_model::{
+    Comments, DATA_LIMIT, Description, EntryText, Map, Part, Role, StableName, unix_bytes,
+};
 
 use crate::build::CoreMap;
 use crate::code_text::{CommentReader, code_text};
 use crate::describe::{code_description, uniform_text};
 use crate::error::CoreError;
-use crate::hash::{Lines, lfs_oid, sha256_hex};
+use crate::hash::{Lines, file_hash_streamed, lfs_oid, sha256_hex};
 use crate::pages::page_paths;
 use crate::pages::text::one_line;
 use crate::sentence::first_sentence;
@@ -187,7 +190,14 @@ fn parts_inside(map: &Map) -> BTreeMap<&StableName, Vec<&StableName>> {
 }
 
 /// The files of some parts, with their comments.
-pub(crate) struct Code(BTreeMap<String, (Vec<u8>, Option<Comments>)>);
+pub(crate) struct Code(BTreeMap<String, Content>);
+
+/// The content of a file for its hash.
+enum Content {
+    Bytes(Vec<u8>, Option<Comments>),
+    /// The hash of a file that is too large to keep, as it is.
+    Large(String),
+}
 
 impl Code {
     fn read<'m>(
@@ -216,9 +226,14 @@ impl Code {
         let mut all = BTreeMap::new();
         files.each(&names, &mut |path, reader| {
             let mut bytes = Vec::new();
-            reader.read_to_end(&mut bytes)?;
+            reader.take(DATA_LIMIT + 1).read_to_end(&mut bytes)?;
             let comments = found.remove(path).flatten();
-            all.insert(path.to_owned(), (bytes, comments));
+            let content = if bytes.len() as u64 > DATA_LIMIT {
+                Content::Large(file_hash_streamed(bytes.as_slice().chain(reader))?)
+            } else {
+                Content::Bytes(bytes, comments)
+            };
+            all.insert(path.to_owned(), content);
             Ok(())
         })?;
         Ok(Code(all))
@@ -228,8 +243,10 @@ impl Code {
     /// its code when its reader found the comments, else `word` and the
     /// hash of its bytes.
     pub(crate) fn line(&self, word: &str, path: &str, lines: Option<(u32, u32)>) -> String {
-        let Some((bytes, comments)) = self.0.get(path) else {
-            return format!("{word} none\n");
+        let (bytes, comments) = match self.0.get(path) {
+            None => return format!("{word} none\n"),
+            Some(Content::Large(hash)) => return format!("{word} {hash}\n"),
+            Some(Content::Bytes(bytes, comments)) => (bytes, comments),
         };
         let unix = unix_bytes(bytes);
         let range = lines.map_or(0..unix.len(), |lines| Lines::new(&unix).range(lines));

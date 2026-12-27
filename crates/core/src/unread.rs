@@ -5,7 +5,7 @@
 use std::collections::BTreeMap;
 use std::fs;
 
-use ikarita_model::{Tree, Unread};
+use ikarita_model::{Tree, Unread, read_start};
 
 use crate::run::ReaderFacts;
 
@@ -35,6 +35,9 @@ const SKIPPED: [&str; 4] = ["testdata", "node_modules", "target", "vendor"];
 /// An empty file can have a byte order mark and some lines with nothing.
 const MOST_EMPTY: u64 = 64;
 
+/// The most bytes that the search for a conflict of git reads.
+const EXPLAINED: u64 = 1 << 20;
+
 /// The files that a reader could not read and the empty manifests, in byte
 /// order, each one time.
 pub(crate) fn unread(tree: &Tree, all: &[ReaderFacts]) -> Vec<Unread> {
@@ -53,7 +56,7 @@ pub(crate) fn unread(tree: &Tree, all: &[ReaderFacts]) -> Vec<Unread> {
     }
     let mut files: Vec<Unread> = files.into_values().collect();
     for file in &mut files {
-        if let Ok(bytes) = fs::read(tree.root.join(&file.path)) {
+        if let Ok(bytes) = read_start(&tree.root.join(&file.path), EXPLAINED) {
             explain(file, &String::from_utf8_lossy(&bytes));
         }
     }

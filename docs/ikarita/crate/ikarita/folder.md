@@ -24,9 +24,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
-- [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/folder.rs:141`](../../../../src/folder.rs#L141)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/folder.rs:11`](../../../../src/folder.rs#L11)
+- [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/folder.rs:142`](../../../../src/folder.rs#L142)
+- [module `ikarita::guarded`](guarded.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
 
 Indirect: 45 more parts, through the parts above.
 

@@ -326,17 +326,6 @@ pub fn map_file_case(alias: &str, path: &str) -> Notice {
     }
 }
 
-/// The warning `foreign-file` (09a, step 5).
-#[must_use]
-pub fn foreign_file(path: &str) -> Notice {
-    Notice {
-        code: "foreign-file",
-        message: format!(
-            "{path} was not made by {NAME}. Move it out of docs/{NAME}/: {NAME} owns this folder."
-        ),
-    }
-}
-
 mod freshness;
 mod history;
 mod hook_line;
@@ -348,7 +337,7 @@ pub use history::{
     no_comment, nothing_to_compare, since_not_commit,
 };
 pub use hook_line::{hook_line, hook_line_needed, hooks_missing, pre_commit_item};
-pub use unread::{manifests_unread, unread_place};
+pub use unread::{foreign_file, manifests_unread, unread_place};
 
 #[cfg(test)]
 mod tests;

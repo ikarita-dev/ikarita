@@ -22,15 +22,15 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:5`](../../../../crates/core/src/entries.rs#L5)
-- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/entries.rs:7`](../../../../crates/core/src/entries.rs#L7)
-- [module `ikarita-core::code_text`](code_text.md) · approximate · `use` line · [`crates/core/src/entries.rs:8`](../../../../crates/core/src/entries.rs#L8)
-- [module `ikarita-core::describe`](describe.md) · approximate · `use` line · [`crates/core/src/entries.rs:9`](../../../../crates/core/src/entries.rs#L9)
-- [module `ikarita-core::error`](error.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:10`](../../../../crates/core/src/entries.rs#L10)
-- [module `ikarita-core::hash`](hash.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:11`](../../../../crates/core/src/entries.rs#L11)
-- [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/entries.rs:12`](../../../../crates/core/src/entries.rs#L12)
-- [module `ikarita-core::sentence`](sentence.md) · approximate · `use` line · [`crates/core/src/entries.rs:14`](../../../../crates/core/src/entries.rs#L14)
-- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/entries.rs:15`](../../../../crates/core/src/entries.rs#L15)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:7`](../../../../crates/core/src/entries.rs#L7)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/entries.rs:10`](../../../../crates/core/src/entries.rs#L10)
+- [module `ikarita-core::code_text`](code_text.md) · approximate · `use` line · [`crates/core/src/entries.rs:11`](../../../../crates/core/src/entries.rs#L11)
+- [module `ikarita-core::describe`](describe.md) · approximate · `use` line · [`crates/core/src/entries.rs:12`](../../../../crates/core/src/entries.rs#L12)
+- [module `ikarita-core::error`](error.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:13`](../../../../crates/core/src/entries.rs#L13)
+- [module `ikarita-core::hash`](hash.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:14`](../../../../crates/core/src/entries.rs#L14)
+- [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/entries.rs:15`](../../../../crates/core/src/entries.rs#L15)
+- [module `ikarita-core::sentence`](sentence.md) · approximate · `use` line · [`crates/core/src/entries.rs:17`](../../../../crates/core/src/entries.rs#L17)
+- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/entries.rs:18`](../../../../crates/core/src/entries.rs#L18)
 
 Indirect: 26 more parts, through the parts above.
 

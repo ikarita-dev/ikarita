@@ -8,9 +8,9 @@
 //! and no other file, and prints nothing.
 
 use std::ffi::OsString;
-use std::fs;
 use std::path::Path;
 
+use ikarita_exec::read_regular;
 use ikarita_git::Git;
 
 use crate::folder::is_own;
@@ -18,6 +18,9 @@ use crate::folder::is_own;
 /// The exit code that tells git that the merge has a conflict: git then
 /// keeps the three versions in the index, so nothing is lost.
 const CONFLICT: i32 = 1;
+
+/// The most bytes that say if a file is a map file.
+const HEADER: u64 = 64_000;
 
 /// Runs the driver: 0 when the file is merged, else 1 (a conflict).
 #[must_use]
@@ -29,8 +32,10 @@ pub fn merge_driver(args: &[OsString], env: &[(OsString, OsString)], folder: &Pa
         .file_name()
         .map(|name| name.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let map_file =
-        |file: &OsString| fs::read(folder.join(file)).is_ok_and(|bytes| is_own(&name, &bytes));
+    let map_file = |file: &OsString| {
+        let start = read_regular(&folder.join(file), HEADER).ok().flatten();
+        start.is_some_and(|bytes| is_own(&name, &bytes))
+    };
     if map_file(current) && map_file(other) {
         return 0;
     }

@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 use super::calls::Found;
 use super::prepare::{Count, Job, Range};
+use crate::guarded::read_kept;
 use crate::history::map_cache::{cache_root, prune, touch, write_renamed};
 
 /// At most this many files of ages, in all version folders.
@@ -109,7 +110,7 @@ impl Kept {
 
 /// The entries of the file of one commit; `None` when it is not valid.
 fn read(common: &Path, version: &str, head: &str) -> Option<Vec<Entry>> {
-    let bytes = fs::read(ages_path(common, version, head)).ok()?;
+    let bytes = read_kept(&ages_path(common, version, head)).ok()?;
     let file: AgesFile = serde_json::from_slice(&bytes).ok()?;
     let valid = file.cache == 1 && file.tool == version && file.head == head;
     valid.then_some(file.ages)

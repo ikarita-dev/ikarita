@@ -30,7 +30,7 @@ None.
 - [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/point.rs:11`](../../../../../src/history/point.rs#L11)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/point.rs:13`](../../../../../src/history/point.rs#L13)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

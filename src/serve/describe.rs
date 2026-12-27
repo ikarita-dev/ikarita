@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
+use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
 
@@ -15,6 +16,7 @@ use super::http::Answer;
 use super::routes::error;
 use crate::description_file::{EntryFiles, Homes, Moment, Working, label_of, person};
 use crate::errors::ErrorMessage;
+use crate::guarded::read_inside;
 use crate::messages::of_git;
 use crate::repository::Repository;
 use crate::shown::shown;
@@ -41,10 +43,16 @@ pub struct Editor {
     turn: Mutex<()>,
 }
 
-/// The revision of a description file, or `none` with no file.
+/// The revision of a description file, `none` with no file, or
+/// `not-readable` for a symbolic link and each other file that the tool does
+/// not read: Save then says why.
 #[must_use]
 pub fn revision_of(root: &Path, file: &str) -> String {
-    std::fs::read(root.join(file)).map_or_else(|_| "none".to_owned(), |bytes| revision(&bytes))
+    match read_inside(root, file) {
+        Ok(bytes) => revision(&bytes),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => "none".to_owned(),
+        Err(_) => "not-readable".to_owned(),
+    }
 }
 
 /// The answer to a failure of the tool.

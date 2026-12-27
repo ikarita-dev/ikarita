@@ -22,6 +22,7 @@ use crate::code_tree::CodeTree;
 use crate::comment_reader::TreeComments;
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, is_git_name, kind};
+use crate::guarded::read_inside;
 use crate::messages::{Notice, descriptions_bad, write_failed};
 use crate::setup::safe_write::{writable_place, write_file};
 
@@ -98,7 +99,7 @@ impl EntryFiles {
             if kind(root, path) != Some(Kind::Descriptions) {
                 continue;
             }
-            let bytes = fs::read(root.join(path)).map_err(|error| {
+            let bytes = read_inside(root, path).map_err(|error| {
                 descriptions_bad(path, None, &format!("cannot read it: {error}"))
             })?;
             let (file, more) = DescriptionFile::parse(path, &bytes)?;
