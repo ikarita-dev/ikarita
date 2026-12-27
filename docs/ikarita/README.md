@@ -62,7 +62,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`xtask/src/view.rs:100`](../../xtask/src/view.rs#L100)
 - entry points of frameworks with no pattern
 - environment variables with a name that is not a fixed text
-  - [`src/main.rs:11`](../../src/main.rs#L11)
+  - [`src/main.rs:10`](../../src/main.rs#L10)
 - other Wrangler bindings
   - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
   - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)

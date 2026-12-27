@@ -1,8 +1,7 @@
 //! What the process of the tool gets: the variables of git (a hook gives
 //! `GIT_INDEX_FILE`, 11a), a current folder that was deleted, and a
-//! closed standard output.
+//! standard output that is dropped or closed.
 
-use std::ffi::OsString;
 use std::process::Command;
 
 use serde_json::Value;
@@ -87,24 +86,35 @@ fn a_current_folder_that_was_deleted_is_not_a_repository() {
     }
 }
 
+/// An agent or a script that wants no output opens `/dev/null` for read and
+/// write, and Rust does the same for an output that is closed at the start.
+/// The command does its work, and its exit code is the answer.
 #[test]
-fn a_closed_standard_output_at_the_start_gives_exit_2() {
-    let repo = TestRepo::with_example("rust-one-crate");
-    for args in ["map", "check", "--version", "map --dry-run --json"] {
-        let path: OsString = std::env::var_os("PATH").unwrap_or_default();
-        let output = Command::new("/bin/sh")
-            .arg("-c")
-            .arg(format!("exec '{BINARY}' {args} >&-"))
-            .env("PATH", path)
-            .current_dir(&repo.root)
-            .output()
-            .expect("sh runs");
-        let result = ran(output);
-        assert_eq!(result.code, Some(2), "{args}");
-        assert_eq!(result.stderr, "", "{args}");
+fn a_run_with_a_dropped_or_closed_output_does_its_work() {
+    for output in [">&-", "1<>/dev/null", "1<>/dev/null 2>&1", ">/dev/null"] {
+        let repo = TestRepo::with_example("rust-one-crate");
+        let run = |args: &str| {
+            let base = repo.command(&[]);
+            let ran = Command::new("/bin/sh")
+                .arg("-c")
+                .arg(format!("exec '{BINARY}' {args} {output}"))
+                .env_clear()
+                .envs(
+                    base.get_envs()
+                        .filter_map(|(key, value)| Some((key.to_owned(), value?.to_owned()))),
+                )
+                .current_dir(&repo.root)
+                .output()
+                .expect("sh runs");
+            assert!(ran.stdout.is_empty(), "{args} {output}");
+            ran.status.code()
+        };
+        assert_eq!(run("--version"), Some(0), "{output}");
+        // No map yet.
+        assert_eq!(run("check"), Some(1), "{output}");
+        assert_eq!(run("map"), Some(0), "{output}");
+        assert!(!repo.map_folder().is_empty(), "{output}");
+        assert_eq!(run("check --json"), Some(0), "{output}");
+        assert_eq!(run("map --no-such-option"), Some(2), "{output}");
     }
-    assert!(
-        repo.map_folder().is_empty(),
-        "the tool wrote with no standard output"
-    );
 }

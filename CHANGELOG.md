@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:10:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:33:27+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,12 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.48` (not published yet)
+
+**A commit with no visible output updates the map too.** When a script or an agent threw away the
+output of `git commit` or of ikarita, the map was not updated and there was no message. Now the work
+is done.
 
 ## `0.1.0-alpha.47` (2026-12-28)
 

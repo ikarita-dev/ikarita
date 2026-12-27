@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:05:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T04:23:35+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -103,7 +103,9 @@ folder, and deletes the folder at the end.
    the other target is still installed, with exit 2.
 10. **Streams.** Colour only on a pseudo-terminal, never with `NO_COLOR=1`
     or `TERM=dumb`. Each command ends with a standard input that never
-    closes. A standard output closed at the start (`>&-`) gives exit 2. `map`, `check`, `open` and `skill` give the same results with
+    closes. A standard output that is `/dev/null` (opened for
+    write, or for read and write) or closed at the start (`>&-`) changes
+    no work and no exit code. `map`, `check`, `open` and `skill` give the same results with
     the network turned off (a network namespace on Linux).
 11. **Signals.** `SIGINT` during `open` removes the temporary folder and
     exits 130.
