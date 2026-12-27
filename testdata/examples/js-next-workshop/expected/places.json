@@ -1984,13 +1984,13 @@
     },
     {
       "open": "js-folder:app/api",
-      "width": 1632,
+      "width": 1644,
       "height": 632,
       "rowCount": 2,
       "frame": {
         "x": 576,
         "y": 84,
-        "width": 528,
+        "width": 540,
         "height": 336,
         "heightNow": 336
       },
@@ -2005,7 +2005,7 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 659.6,
+          "x": 665.6,
           "y": 24,
           "width": 148.8,
           "height": 34
@@ -2013,7 +2013,7 @@
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 842.4,
+          "x": 848.4,
           "y": 24,
           "width": 72,
           "height": 34
@@ -2021,13 +2021,13 @@
         {
           "name": "js-folder:app/api",
           "text": "api",
-          "x": 948.4,
+          "x": 954.4,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M984.4 58V84",
+      "contains": "M990.4 58V84",
       "boxes": [
         {
           "part": "js-folder:components",
@@ -2065,7 +2065,7 @@
           "row": 0,
           "x": 612,
           "y": 132,
-          "width": 456,
+          "width": 468,
           "height": 120,
           "look": "frame",
           "name": "bikes/"
@@ -2078,7 +2078,7 @@
           "row": 0,
           "x": 648,
           "y": 177,
-          "width": 384,
+          "width": 396,
           "height": 54,
           "look": "small",
           "name": "route.ts",
@@ -2093,7 +2093,7 @@
           "row": 0,
           "x": 612,
           "y": 276,
-          "width": 456,
+          "width": 468,
           "height": 120,
           "look": "frame",
           "name": "payments/"
@@ -2106,7 +2106,7 @@
           "row": 0,
           "x": 648,
           "y": 321,
-          "width": 384,
+          "width": 396,
           "height": 54,
           "look": "small",
           "name": "route.ts",
@@ -2119,7 +2119,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1212,
+          "x": 1224,
           "y": 84,
           "width": 396,
           "height": 132,
@@ -2133,7 +2133,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1248,
+          "x": 1260,
           "y": 129,
           "width": 324,
           "height": 30,
@@ -2147,7 +2147,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1248,
+          "x": 1260,
           "y": 165,
           "width": 324,
           "height": 30,
@@ -2161,7 +2161,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1212,
+          "x": 1224,
           "y": 240,
           "width": 396,
           "height": 96,
@@ -2175,7 +2175,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1248,
+          "x": 1260,
           "y": 285,
           "width": 324,
           "height": 30,
@@ -2189,7 +2189,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 1188,
+          "x": 1200,
           "y": 480,
           "width": 204,
           "height": 128,
@@ -2202,7 +2202,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 1428,
+          "x": 1440,
           "y": 480,
           "width": 180,
           "height": 54
@@ -2213,15 +2213,15 @@
           "from": "js-file:app/api/bikes/route.ts",
           "to": "js-file:db/bikes.ts",
           "removed": false,
-          "path": "M1032 192L1228 192Q1236 192 1236 184L1236 150Q1236 144 1242 144L1241 144",
+          "path": "M1044 192L1240 192Q1248 192 1248 184L1248 150Q1248 144 1254 144L1253 144",
           "arrow": {
-            "x": 1248,
+            "x": 1260,
             "y": 144,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 1119,
+            "x": 1131,
             "y": 183
           }
         },
@@ -2229,15 +2229,15 @@
           "from": "js-file:app/api/payments/route.ts",
           "to": "js-file:db/invoices.ts",
           "removed": false,
-          "path": "M1032 336L1180 336Q1188 336 1188 328L1188 188Q1188 180 1196 180L1241 180",
+          "path": "M1044 336L1192 336Q1200 336 1200 328L1200 188Q1200 180 1208 180L1253 180",
           "arrow": {
-            "x": 1248,
+            "x": 1260,
             "y": 180,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 1113,
+            "x": 1125,
             "y": 327
           }
         },
@@ -2245,15 +2245,15 @@
           "from": "js-file:app/api/payments/route.ts",
           "to": "js-file:lib/payments.ts",
           "removed": false,
-          "path": "M1032 360L1252 360Q1260 360 1260 352L1260 322",
+          "path": "M1044 360L1264 360Q1272 360 1272 352L1272 322",
           "arrow": {
-            "x": 1260,
+            "x": 1272,
             "y": 315,
             "direction": "up"
           },
           "word": {
             "text": "asks",
-            "x": 1131,
+            "x": 1143,
             "y": 377
           }
         },
@@ -2277,15 +2277,15 @@
           "from": "js-file:db/bikes.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M1572 144L1624 144Q1632 144 1632 152L1632 532Q1632 540 1624 540L1399 540",
+          "path": "M1584 144L1636 144Q1644 144 1644 152L1644 532Q1644 540 1636 540L1411 540",
           "arrow": {
-            "x": 1392,
+            "x": 1404,
             "y": 540,
             "direction": "left"
           },
           "word": {
             "text": "reads bikes",
-            "x": 1542,
+            "x": 1554,
             "y": 352
           }
         },
@@ -2293,15 +2293,15 @@
           "from": "js-file:db/invoices.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M1260 195L1260 200Q1260 204 1256 204L1208 204Q1200 204 1200 212L1200 473",
+          "path": "M1272 195L1272 200Q1272 204 1268 204L1220 204Q1212 204 1212 212L1212 473",
           "arrow": {
-            "x": 1200,
+            "x": 1212,
             "y": 480,
             "direction": "down"
           },
           "word": {
             "text": "writes invoices",
-            "x": 1208,
+            "x": 1220,
             "y": 400
           }
         },
@@ -2309,15 +2309,15 @@
           "from": "js-file:lib/payments.ts",
           "to": "service:stripe",
           "removed": false,
-          "path": "M1440 315L1440 473",
+          "path": "M1452 315L1452 473",
           "arrow": {
-            "x": 1440,
+            "x": 1452,
             "y": 480,
             "direction": "down"
           },
           "word": {
             "text": "takes payments",
-            "x": 1448,
+            "x": 1460,
             "y": 401
           }
         }
@@ -2406,7 +2406,7 @@
           "height": 34
         }
       ],
-      "contains": "M971.4 58V84",
+      "contains": "M971.4 58V70H948V84",
       "boxes": [
         {
           "part": "js-folder:components",
@@ -3154,7 +3154,7 @@
           "height": 34
         }
       ],
-      "contains": "M827.4 58V84",
+      "contains": "M827.4 58V70H768V84",
       "boxes": [
         {
           "part": "js-file:proxy.ts",
@@ -3626,7 +3626,7 @@
           "height": 34
         }
       ],
-      "contains": "M838.5 58V84",
+      "contains": "M838.5 58V70H768V84",
       "boxes": [
         {
           "part": "js-file:proxy.ts",
@@ -4174,7 +4174,7 @@
           "height": 34
         }
       ],
-      "contains": "M870.6 58V84",
+      "contains": "M870.6 58V70H840V84",
       "boxes": [
         {
           "part": "js-file:proxy.ts",
@@ -4659,13 +4659,13 @@
     },
     {
       "open": "js-folder:app/repairs",
-      "width": 1524,
+      "width": 1536,
       "height": 916,
       "rowCount": 2,
       "frame": {
         "x": 468,
         "y": 84,
-        "width": 528,
+        "width": 540,
         "height": 588,
         "heightNow": 588
       },
@@ -4680,7 +4680,7 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 539.3,
+          "x": 545.3,
           "y": 24,
           "width": 148.8,
           "height": 34
@@ -4688,7 +4688,7 @@
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 722.1,
+          "x": 728.1,
           "y": 24,
           "width": 72,
           "height": 34
@@ -4696,13 +4696,13 @@
         {
           "name": "js-folder:app/repairs",
           "text": "repairs",
-          "x": 828.1,
+          "x": 834.1,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M876.4 58V84",
+      "contains": "M882.4 58V84",
       "boxes": [
         {
           "part": "js-file:proxy.ts",
@@ -4726,7 +4726,7 @@
           "row": 0,
           "x": 504,
           "y": 129,
-          "width": 456,
+          "width": 468,
           "height": 54,
           "look": "small",
           "name": "page.tsx",
@@ -4741,7 +4741,7 @@
           "row": 0,
           "x": 504,
           "y": 216,
-          "width": 456,
+          "width": 468,
           "height": 204,
           "look": "frame",
           "name": "[id]/"
@@ -4754,7 +4754,7 @@
           "row": 0,
           "x": 540,
           "y": 261,
-          "width": 384,
+          "width": 396,
           "height": 54,
           "look": "small",
           "name": "page.tsx",
@@ -4769,7 +4769,7 @@
           "row": 0,
           "x": 540,
           "y": 345,
-          "width": 384,
+          "width": 396,
           "height": 54,
           "look": "small",
           "name": "actions.ts",
@@ -4784,7 +4784,7 @@
           "row": 0,
           "x": 504,
           "y": 444,
-          "width": 456,
+          "width": 468,
           "height": 204,
           "look": "frame",
           "name": "new/"
@@ -4797,7 +4797,7 @@
           "row": 0,
           "x": 540,
           "y": 489,
-          "width": 384,
+          "width": 396,
           "height": 54,
           "look": "small",
           "name": "page.tsx",
@@ -4812,7 +4812,7 @@
           "row": 0,
           "x": 540,
           "y": 573,
-          "width": 384,
+          "width": 396,
           "height": 54,
           "look": "small",
           "name": "actions.ts",
@@ -4825,7 +4825,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1104,
+          "x": 1116,
           "y": 84,
           "width": 396,
           "height": 132,
@@ -4839,7 +4839,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1140,
+          "x": 1152,
           "y": 129,
           "width": 324,
           "height": 30,
@@ -4852,7 +4852,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1140,
+          "x": 1152,
           "y": 165,
           "width": 324,
           "height": 30,
@@ -4866,7 +4866,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1104,
+          "x": 1116,
           "y": 240,
           "width": 396,
           "height": 168,
@@ -4880,7 +4880,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1140,
+          "x": 1152,
           "y": 285,
           "width": 324,
           "height": 30,
@@ -4894,7 +4894,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1140,
+          "x": 1152,
           "y": 321,
           "width": 324,
           "height": 30,
@@ -4908,7 +4908,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1140,
+          "x": 1152,
           "y": 357,
           "width": 324,
           "height": 30,
@@ -4922,7 +4922,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1104,
+          "x": 1116,
           "y": 432,
           "width": 396,
           "height": 96,
@@ -4936,7 +4936,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 1140,
+          "x": 1152,
           "y": 477,
           "width": 324,
           "height": 30,
@@ -4950,7 +4950,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 1032,
+          "x": 1044,
           "y": 732,
           "width": 240,
           "height": 160,
@@ -4963,7 +4963,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 1308,
+          "x": 1320,
           "y": 732,
           "width": 192,
           "height": 68,
@@ -4975,15 +4975,15 @@
           "from": "js-file:app/repairs/[id]/actions.ts",
           "to": "js-file:db/invoices.ts",
           "removed": false,
-          "path": "M912 345L912 340Q912 336 916 336L1133 336",
+          "path": "M924 345L924 340Q924 336 928 336L1145 336",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 336,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 921,
+            "x": 933,
             "y": 327
           }
         },
@@ -4991,9 +4991,9 @@
           "from": "js-file:app/repairs/[id]/actions.ts",
           "to": "js-file:db/repairs.ts",
           "removed": false,
-          "path": "M924 360L1120 360Q1128 360 1128 352L1128 306Q1128 300 1134 300L1133 300",
+          "path": "M936 360L1132 360Q1140 360 1140 352L1140 306Q1140 300 1146 300L1145 300",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 300,
             "direction": "right"
           }
@@ -5002,15 +5002,15 @@
           "from": "js-file:app/repairs/[id]/actions.ts",
           "to": "js-file:lib/mail.ts",
           "removed": false,
-          "path": "M924 384L1012 384Q1020 384 1020 392L1020 484Q1020 492 1028 492L1133 492",
+          "path": "M936 384L1024 384Q1032 384 1032 392L1032 484Q1032 492 1040 492L1145 492",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 492,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 1095,
+            "x": 1107,
             "y": 483
           }
         },
@@ -5018,15 +5018,15 @@
           "from": "js-file:app/repairs/[id]/page.tsx",
           "to": "js-file:app/repairs/[id]/actions.ts",
           "removed": false,
-          "path": "M732 315L732 338",
+          "path": "M744 315L744 338",
           "arrow": {
-            "x": 732,
+            "x": 744,
             "y": 345,
             "direction": "down"
           },
           "word": {
             "text": "requests",
-            "x": 740,
+            "x": 752,
             "y": 334
           }
         },
@@ -5034,15 +5034,15 @@
           "from": "js-file:app/repairs/[id]/page.tsx",
           "to": "js-file:components/repair-status.tsx",
           "removed": false,
-          "path": "M924 276L1072 276Q1080 276 1080 268L1080 152Q1080 144 1088 144L1133 144",
+          "path": "M936 276L1084 276Q1092 276 1092 268L1092 152Q1092 144 1100 144L1145 144",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 144,
             "direction": "right"
           },
           "word": {
             "text": "shows",
-            "x": 1088,
+            "x": 1100,
             "y": 232
           }
         },
@@ -5050,15 +5050,15 @@
           "from": "js-file:app/repairs/[id]/page.tsx",
           "to": "js-file:db/repairs.ts",
           "removed": false,
-          "path": "M924 300L1133 300",
+          "path": "M936 300L1145 300",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 300,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 999,
+            "x": 1011,
             "y": 317
           }
         },
@@ -5066,15 +5066,15 @@
           "from": "js-file:app/repairs/new/actions.ts",
           "to": "js-file:db/repairs.ts",
           "removed": false,
-          "path": "M924 588L1516 588Q1524 588 1524 580L1524 308Q1524 300 1516 300L1471 300",
+          "path": "M936 588L1528 588Q1536 588 1536 580L1536 308Q1536 300 1528 300L1483 300",
           "arrow": {
-            "x": 1464,
+            "x": 1476,
             "y": 300,
             "direction": "left"
           },
           "word": {
             "text": "asks",
-            "x": 1209,
+            "x": 1221,
             "y": 579
           }
         },
@@ -5082,9 +5082,9 @@
           "from": "js-file:app/repairs/new/page.tsx",
           "to": "js-file:app/repairs/new/actions.ts",
           "removed": false,
-          "path": "M732 543L732 566",
+          "path": "M744 543L744 566",
           "arrow": {
-            "x": 732,
+            "x": 744,
             "y": 573,
             "direction": "down"
           }
@@ -5093,15 +5093,15 @@
           "from": "js-file:app/repairs/new/page.tsx",
           "to": "js-file:components/repair-form.tsx",
           "removed": false,
-          "path": "M924 504L1024 504Q1032 504 1032 496L1032 188Q1032 180 1040 180L1133 180",
+          "path": "M936 504L1036 504Q1044 504 1044 496L1044 188Q1044 180 1052 180L1145 180",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 180,
             "direction": "right"
           },
           "word": {
             "text": "shows",
-            "x": 1040,
+            "x": 1052,
             "y": 196
           }
         },
@@ -5109,15 +5109,15 @@
           "from": "js-file:app/repairs/new/page.tsx",
           "to": "js-file:db/bikes.ts",
           "removed": false,
-          "path": "M924 516L1072 516Q1080 516 1080 508L1080 380Q1080 372 1088 372L1133 372",
+          "path": "M936 516L1084 516Q1092 516 1092 508L1092 380Q1092 372 1100 372L1145 372",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 372,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 1005,
+            "x": 1017,
             "y": 533
           }
         },
@@ -5125,15 +5125,15 @@
           "from": "js-file:app/repairs/page.tsx",
           "to": "js-file:components/repair-status.tsx",
           "removed": false,
-          "path": "M960 144L1133 144",
+          "path": "M972 144L1145 144",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 144,
             "direction": "right"
           },
           "word": {
             "text": "shows",
-            "x": 1014,
+            "x": 1026,
             "y": 135
           }
         },
@@ -5141,15 +5141,15 @@
           "from": "js-file:app/repairs/page.tsx",
           "to": "js-file:db/repairs.ts",
           "removed": false,
-          "path": "M960 168L1012 168Q1020 168 1020 176L1020 292Q1020 300 1028 300L1133 300",
+          "path": "M972 168L1024 168Q1032 168 1032 176L1032 292Q1032 300 1040 300L1145 300",
           "arrow": {
-            "x": 1140,
+            "x": 1152,
             "y": 300,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 1028,
+            "x": 1040,
             "y": 172
           }
         },
@@ -5157,15 +5157,15 @@
           "from": "js-file:components/repair-form.tsx",
           "to": "js-file:app/repairs/new/actions.ts",
           "removed": false,
-          "path": "M1152 195L1152 200Q1152 204 1148 204L1052 204Q1044 204 1044 212L1044 592Q1044 600 1036 600L931 600",
+          "path": "M1164 195L1164 200Q1164 204 1160 204L1064 204Q1056 204 1056 212L1056 592Q1056 600 1048 600L943 600",
           "arrow": {
-            "x": 924,
+            "x": 936,
             "y": 600,
             "direction": "left"
           },
           "word": {
             "text": "requests",
-            "x": 1002,
+            "x": 1014,
             "y": 617
           }
         },
@@ -5173,15 +5173,15 @@
           "from": "js-file:db/bikes.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M1152 387L1152 392Q1152 396 1148 396L1100 396Q1092 396 1092 404L1092 725",
+          "path": "M1164 387L1164 392Q1164 396 1160 396L1112 396Q1104 396 1104 404L1104 725",
           "arrow": {
-            "x": 1092,
+            "x": 1104,
             "y": 732,
             "direction": "down"
           },
           "word": {
             "text": "reads bikes",
-            "x": 1100,
+            "x": 1112,
             "y": 550
           }
         },
@@ -5189,15 +5189,15 @@
           "from": "js-file:db/invoices.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M1464 336L1504 336Q1512 336 1512 344L1512 796Q1512 804 1504 804L1279 804",
+          "path": "M1476 336L1516 336Q1524 336 1524 344L1524 796Q1524 804 1516 804L1291 804",
           "arrow": {
-            "x": 1272,
+            "x": 1284,
             "y": 804,
             "direction": "left"
           },
           "word": {
             "text": "writes invoices",
-            "x": 1393,
+            "x": 1405,
             "y": 628
           }
         },
@@ -5205,15 +5205,15 @@
           "from": "js-file:db/repairs.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M1152 285L1152 280Q1152 276 1148 276L1086 276Q1080 276 1080 282L1080 282Q1080 288 1074 288L1074 288Q1068 288 1068 294L1068 725",
+          "path": "M1164 285L1164 280Q1164 276 1160 276L1098 276Q1092 276 1092 282L1092 282Q1092 288 1086 288L1086 288Q1080 288 1080 294L1080 725",
           "arrow": {
-            "x": 1068,
+            "x": 1080,
             "y": 732,
             "direction": "down"
           },
           "word": {
             "text": "reads and writes repairs",
-            "x": 882,
+            "x": 894,
             "y": 688
           }
         },
@@ -5221,15 +5221,15 @@
           "from": "js-file:lib/mail.ts",
           "to": "service:smtp",
           "removed": false,
-          "path": "M1320 507L1320 725",
+          "path": "M1332 507L1332 725",
           "arrow": {
-            "x": 1320,
+            "x": 1332,
             "y": 732,
             "direction": "down"
           },
           "word": {
             "text": "sends e-mails",
-            "x": 1215,
+            "x": 1227,
             "y": 629
           }
         },
@@ -5275,15 +5275,15 @@
           "from": "js-folder:db",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M1104 396L1098 396Q1092 396 1092 402L1092 725",
+          "path": "M1116 396L1110 396Q1104 396 1104 402L1104 725",
           "arrow": {
-            "x": 1092,
+            "x": 1104,
             "y": 732,
             "direction": "down"
           },
           "word": {
             "text": "reads",
-            "x": 1100,
+            "x": 1112,
             "y": 568
           }
         }
@@ -5766,7 +5766,7 @@
           "height": 34
         }
       ],
-      "contains": "M830.7 58V84",
+      "contains": "M830.7 58V70H768V84",
       "boxes": [
         {
           "part": "js-file:proxy.ts",

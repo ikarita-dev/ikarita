@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{Role, StableName};
 
 use super::files::Files;
-use super::lines::{Drawn, Lines, add};
+use super::lines::{Drawn, Lines, ROWS, add};
 use super::tables;
 use super::words::REQUESTS;
 use crate::flow::service_word;
@@ -124,22 +124,25 @@ impl Files<'_> {
         }
     }
 
-    /// Many rows of one folder outside have one line to a database, from the
-    /// folder: each row says what it reads.
+    /// Many rows of one folder have one line to a database, from the folder:
+    /// each row says what it reads.
     fn join_rows(&self, all: Lined) -> Lined {
         let frame = |(from, to): &(StableName, StableName)| {
             let at = self.index.find(from)?;
-            let is_outside = !self.own.contains(&at) && at != self.open;
-            is_outside.then(|| (self.index.name(self.group(at)).clone(), to.clone()))
+            let (folder, most) = match self.own.contains(&at) || at == self.open {
+                true => (self.open, ROWS),
+                false => (self.group(at), REQUESTS),
+            };
+            Some(((self.index.name(folder).clone(), to.clone()), most))
         };
         let mut rows: BTreeMap<(StableName, StableName), usize> = BTreeMap::new();
-        for pair in all.keys().filter_map(frame) {
+        for (pair, _) in all.keys().filter_map(frame) {
             *rows.entry(pair).or_default() += 1;
         }
         let mut joined = Lined::new();
         for (pair, asked) in all {
-            let group = frame(&pair).filter(|group| rows[group] > REQUESTS);
-            match joined.entry(group.unwrap_or(pair)) {
+            let group = frame(&pair).filter(|(group, most)| rows[group] > *most);
+            match joined.entry(group.map_or(pair, |own| own.0)) {
                 Entry::Vacant(free) => {
                     free.insert(asked);
                 }

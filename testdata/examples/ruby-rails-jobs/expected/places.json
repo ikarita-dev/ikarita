@@ -202,7 +202,7 @@
     },
     {
       "open": "config-folder:config",
-      "width": 1080,
+      "width": 1116,
       "height": 240,
       "rowCount": 1,
       "frame": {
@@ -261,7 +261,7 @@
           "row": 0,
           "x": 516,
           "y": 84,
-          "width": 540,
+          "width": 576,
           "height": 132,
           "look": "frame",
           "name": "app/",
@@ -275,7 +275,7 @@
           "row": 0,
           "x": 552,
           "y": 129,
-          "width": 468,
+          "width": 504,
           "height": 30,
           "look": "small",
           "name": "controllers/api/readings_controller.rb",
@@ -289,7 +289,7 @@
           "row": 0,
           "x": 552,
           "y": 165,
-          "width": 468,
+          "width": 504,
           "height": 30,
           "look": "small",
           "name": "controllers/plants_controller.rb",
@@ -654,7 +654,7 @@
           "height": 34
         }
       ],
-      "contains": "M952.5 58V84",
+      "contains": "M952.5 58V70H888V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/application.js",
@@ -1973,7 +1973,7 @@
           "height": 34
         }
       ],
-      "contains": "M1118.4 58V84",
+      "contains": "M1118.4 58V70H1104V84",
       "boxes": [
         {
           "part": "route-file:config/routes.rb",

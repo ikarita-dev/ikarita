@@ -55,7 +55,7 @@ impl Files<'_> {
     }
 
     /// True for an App whose reader knows the table of each model.
-    fn has_models(&self) -> bool {
+    pub(super) fn has_models(&self) -> bool {
         let app = self.part(self.app).name.as_str();
         app.starts_with("ruby-") || app.starts_with("php-")
     }

@@ -400,7 +400,7 @@
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 564,
+      "width": 570,
       "height": 708,
       "rowCount": 1,
       "frame": {
@@ -606,7 +606,7 @@
     },
     {
       "open": "ruby-folder:app/models/admin",
-      "width": 432,
+      "width": 614,
       "height": 360,
       "rowCount": 1,
       "frame": {
@@ -627,7 +627,7 @@
         {
           "name": null,
           "text": "ruby-descriptions",
-          "x": -48.8,
+          "x": 12,
           "y": 24,
           "width": 156.6,
           "height": 34
@@ -635,7 +635,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 141.8,
+          "x": 202.6,
           "y": 24,
           "width": 72,
           "height": 34
@@ -643,7 +643,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 247.8,
+          "x": 308.6,
           "y": 24,
           "width": 72,
           "height": 34
@@ -651,7 +651,7 @@
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 353.8,
+          "x": 414.6,
           "y": 24,
           "width": 72,
           "height": 34
@@ -659,13 +659,13 @@
         {
           "name": "ruby-folder:app/models/admin",
           "text": "admin",
-          "x": 459.8,
+          "x": 520.6,
           "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M500.3 58V84",
+      "contains": "M561.1 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:app/models/admin/compact.rb",
@@ -727,7 +727,7 @@
     },
     {
       "open": "ruby-folder:app/services",
-      "width": 504,
+      "width": 548,
       "height": 360,
       "rowCount": 1,
       "frame": {
@@ -778,7 +778,7 @@
           "height": 34
         }
       ],
-      "contains": "M483.3 58V84",
+      "contains": "M483.3 58V70H456V84",
       "boxes": [
         {
           "part": "ruby-file:app/services/billing.rb",
@@ -838,7 +838,7 @@
     },
     {
       "open": "ruby-folder:app/services/billing",
-      "width": 432,
+      "width": 644,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -859,7 +859,7 @@
         {
           "name": null,
           "text": "ruby-descriptions",
-          "x": -63.8,
+          "x": 12,
           "y": 24,
           "width": 156.6,
           "height": 34
@@ -867,7 +867,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 126.8,
+          "x": 202.6,
           "y": 24,
           "width": 72,
           "height": 34
@@ -875,7 +875,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 232.8,
+          "x": 308.6,
           "y": 24,
           "width": 72,
           "height": 34
@@ -883,7 +883,7 @@
         {
           "name": "ruby-folder:app/services",
           "text": "services",
-          "x": 338.8,
+          "x": 414.6,
           "y": 24,
           "width": 86.4,
           "height": 34
@@ -891,13 +891,13 @@
         {
           "name": "ruby-folder:app/services/billing",
           "text": "billing",
-          "x": 459.2,
+          "x": 535,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M507.5 58V84",
+      "contains": "M583.3 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:app/services/billing/invoice.rb",
@@ -1060,7 +1060,7 @@
     },
     {
       "open": "ruby-folder:lib",
-      "width": 432,
+      "width": 443,
       "height": 240,
       "rowCount": 1,
       "frame": {
@@ -1103,7 +1103,7 @@
           "height": 34
         }
       ],
-      "contains": "M394.3 58V84",
+      "contains": "M394.3 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:lib/script.rb",

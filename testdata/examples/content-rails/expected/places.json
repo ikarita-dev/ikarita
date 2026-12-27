@@ -379,13 +379,13 @@
     },
     {
       "open": "ruby-folder:app",
-      "width": 996,
+      "width": 1068,
       "height": 660,
       "rowCount": 2,
       "frame": {
         "x": 444,
         "y": 84,
-        "width": 528,
+        "width": 600,
         "height": 396,
         "heightNow": 396
       },
@@ -400,7 +400,7 @@
         {
           "name": null,
           "text": "content-rails",
-          "x": 592.3,
+          "x": 628.3,
           "y": 24,
           "width": 125.4,
           "height": 34
@@ -408,13 +408,13 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 751.7,
+          "x": 787.7,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M787.7 58V84",
+      "contains": "M823.7 58V84",
       "boxes": [
         {
           "part": "route-file:config/routes.rb",
@@ -438,7 +438,7 @@
           "row": 0,
           "x": 480,
           "y": 132,
-          "width": 456,
+          "width": 528,
           "height": 120,
           "look": "frame",
           "name": "controllers/"
@@ -451,7 +451,7 @@
           "row": 0,
           "x": 516,
           "y": 177,
-          "width": 384,
+          "width": 456,
           "height": 54,
           "look": "small",
           "name": "faqs_controller.rb",
@@ -466,7 +466,7 @@
           "row": 0,
           "x": 480,
           "y": 276,
-          "width": 456,
+          "width": 528,
           "height": 180,
           "look": "frame",
           "name": "models/"
@@ -479,7 +479,7 @@
           "row": 0,
           "x": 516,
           "y": 321,
-          "width": 384,
+          "width": 456,
           "height": 54,
           "look": "small",
           "name": "faq.rb",
@@ -493,7 +493,7 @@
           "row": 0,
           "x": 516,
           "y": 381,
-          "width": 384,
+          "width": 456,
           "height": 54,
           "look": "small",
           "name": "setting.rb",
@@ -505,7 +505,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 600,
+          "x": 636,
           "y": 540,
           "width": 204,
           "height": 96
@@ -532,9 +532,9 @@
           "from": "ruby-file:app/controllers/faqs_controller.rb",
           "to": "ruby-file:app/models/faq.rb",
           "removed": false,
-          "path": "M900 216L916 216Q924 216 924 224L924 328Q924 336 916 336L907 336",
+          "path": "M972 216L988 216Q996 216 996 224L996 328Q996 336 988 336L979 336",
           "arrow": {
-            "x": 900,
+            "x": 972,
             "y": 336,
             "direction": "left"
           }
@@ -543,9 +543,9 @@
           "from": "ruby-file:app/models/faq.rb",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M516 360L510 360Q504 360 504 366L504 544Q504 552 512 552L593 552",
+          "path": "M516 360L510 360Q504 360 504 366L504 544Q504 552 512 552L629 552",
           "arrow": {
-            "x": 600,
+            "x": 636,
             "y": 552,
             "direction": "right"
           }

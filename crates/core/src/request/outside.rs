@@ -14,7 +14,7 @@ use crate::places::outside_size;
 pub(super) type Notes = BTreeMap<StableName, String>;
 
 /// The space between the frame of the App and the boxes below it.
-const BELOW: i32 = 60;
+pub(super) const BELOW: i32 = 60;
 pub(super) const GAP: i32 = 36;
 const ROW_GAP: i32 = 36;
 /// The room of the sides of the frame, and of the path above it with the

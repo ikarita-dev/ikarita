@@ -38,10 +38,15 @@ impl Drawing<'_> {
         let frame = self.layout.frame;
         let outside = self.outside.iter().map(|(_, rect)| *rect);
         let boxes = self.layout.boxes.iter().map(|placed| placed.rect);
+        // A line to a store beside the boxes passes below them (33i).
+        let low = self.outside.iter().map(|(_, rect)| rect.bottom()).max();
+        let last = boxes.clone().map(|rect| rect.bottom()).max();
+        let is_beside = self.request.inside.is_some() && low.is_some() && low < last;
         let ends = outside.chain(boxes).chain([frame]);
         let (right, bottom) = ends.fold((0, 0), |(right, bottom), rect| {
             (rect.right().max(right), rect.bottom().max(bottom))
         });
-        (right + MARGIN, bottom + MARGIN)
+        let below = if is_beside { 2 * MARGIN } else { MARGIN };
+        (right + MARGIN, bottom + below)
     }
 }

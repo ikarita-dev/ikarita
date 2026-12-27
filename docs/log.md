@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- The picture of a large folder is less tall ([33i](/spec/33i-inside-a-folder.md)): the tables and the services stand beside the files when the text is larger then, and many equal lines are one.
 - Rails is the second stack with the picture inside a folder ([33i](/spec/33i-inside-a-folder.md)): the URLs of the routes, the tables of the models, and one line from `config/routes.rb`. No new code in the page.
 - An open folder with many files keeps the rows of the first picture, says the tables and the services of all its files, and marks a change behind `+N more` ([33i](/spec/33i-inside-a-folder.md), D1087); `Follow` stays on it when each step is there (D1088). On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published. The page got the space from rules of the style that many areas shared (1 594 bytes) and from three short helpers of the script (about 500 bytes); no function went away.
 

@@ -18,7 +18,7 @@ The description file:
 
 > Gives the places of an open folder: who asks it at the left, the folder, and what it uses at the right.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef.
+Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef. The code changed after this text.
 
 The doc comment:
 

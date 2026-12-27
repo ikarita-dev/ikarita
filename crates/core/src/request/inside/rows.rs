@@ -155,6 +155,10 @@ impl Files<'_> {
 
     /// The words of a closed folder: `2 pages, 1 URL`, or its files.
     pub(super) fn holds(&self, at: usize) -> String {
+        // A folder of route files has no other part in it.
+        if let Some(urls) = self.names_urls(at) {
+            return urls;
+        }
         let files = self.files_below(at);
         let pages = files.iter().flat_map(|&at| &self.part(at).pages);
         let pages = pages.filter(|page| page.label.starts_with('/')).count();

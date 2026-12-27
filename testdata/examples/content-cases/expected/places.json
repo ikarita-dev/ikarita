@@ -1781,7 +1781,7 @@
     },
     {
       "open": "js-folder:apps/guide/app/docs",
-      "width": 432,
+      "width": 481,
       "height": 396,
       "rowCount": 2,
       "frame": {
@@ -1832,7 +1832,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/guide/app/docs/page.tsx",
@@ -2095,7 +2095,7 @@
           "height": 34
         }
       ],
-      "contains": "M435 58V84",
+      "contains": "M435 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/lessons/app/learn/page.tsx",
@@ -2410,7 +2410,7 @@
     },
     {
       "open": "js-folder:apps/menu/public/js",
-      "width": 432,
+      "width": 480,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -2461,7 +2461,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/menu/public/js/menu.js",
@@ -2495,7 +2495,7 @@
     {
       "open": "js-folder:apps/pages/app",
       "width": 816,
-      "height": 696,
+      "height": 564,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -2685,98 +2685,32 @@
           "changeOnly": false,
           "row": 1,
           "x": 552,
-          "y": 576,
+          "y": 240,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
-          "from": "js-file:apps/pages/app/a/page.tsx",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M336 204L556 204Q564 204 564 196L564 166",
-          "arrow": {
-            "x": 564,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
           "from": "js-file:apps/pages/lib/posts.ts",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
-          "path": "M648 159L648 569",
+          "path": "M648 159L648 233",
           "arrow": {
             "x": 648,
-            "y": 576,
+            "y": 240,
             "direction": "down"
           }
         },
         {
-          "from": "js-folder:apps/pages/app/b",
+          "from": "js-folder:apps/pages/app",
           "to": "js-file:apps/pages/lib/posts.ts",
           "removed": false,
-          "path": "M372 288L568 288Q576 288 576 280L576 166",
+          "path": "M408 144L545 144",
           "arrow": {
-            "x": 576,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/c",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 324L580 324Q588 324 588 316L588 166",
-          "arrow": {
-            "x": 588,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/d",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 360L592 360Q600 360 600 352L600 166",
-          "arrow": {
-            "x": 600,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/e",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 396L604 396Q612 396 612 388L612 166",
-          "arrow": {
-            "x": 612,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/f",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 432L616 432Q624 432 624 424L624 166",
-          "arrow": {
-            "x": 624,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/g",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 468L628 468Q636 468 636 460L636 166",
-          "arrow": {
-            "x": 636,
-            "y": 159,
-            "direction": "up"
+            "x": 552,
+            "y": 144,
+            "direction": "right"
           }
         }
       ],
@@ -2847,7 +2781,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/a/page.tsx",
@@ -2995,7 +2929,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/b/page.tsx",
@@ -3143,7 +3077,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/c/page.tsx",
@@ -3291,7 +3225,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/d/page.tsx",
@@ -3439,7 +3373,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/e/page.tsx",
@@ -3587,7 +3521,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/f/page.tsx",
@@ -3735,7 +3669,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/g/page.tsx",
@@ -4075,13 +4009,13 @@
     },
     {
       "open": "js-folder:apps/paths/src",
-      "width": 1008,
+      "width": 1092,
       "height": 456,
       "rowCount": 2,
       "frame": {
         "x": 456,
         "y": 84,
-        "width": 528,
+        "width": 612,
         "height": 192,
         "heightNow": 192
       },
@@ -4096,7 +4030,7 @@
         {
           "name": null,
           "text": "content-cases",
-          "x": 551.3,
+          "x": 593.3,
           "y": 24,
           "width": 125.4,
           "height": 34
@@ -4104,7 +4038,7 @@
         {
           "name": "js-app:apps/paths",
           "text": "paths",
-          "x": 710.7,
+          "x": 752.7,
           "y": 24,
           "width": 72,
           "height": 34
@@ -4112,13 +4046,13 @@
         {
           "name": "js-folder:apps/paths/src",
           "text": "src",
-          "x": 816.7,
+          "x": 858.7,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M852.7 58V84",
+      "contains": "M894.7 58V84",
       "boxes": [
         {
           "part": "js-folder:apps/paths/app",
@@ -4156,7 +4090,7 @@
           "row": 0,
           "x": 492,
           "y": 129,
-          "width": 456,
+          "width": 540,
           "height": 54,
           "look": "small",
           "name": "prices.ts",
@@ -4170,7 +4104,7 @@
           "row": 0,
           "x": 492,
           "y": 189,
-          "width": 456,
+          "width": 540,
           "height": 54,
           "look": "small",
           "name": "terms.ts",
@@ -4182,7 +4116,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 612,
+          "x": 660,
           "y": 336,
           "width": 204,
           "height": 96
@@ -4204,9 +4138,9 @@
           "from": "js-file:apps/paths/src/prices.ts",
           "to": "content-folder:apps/paths/data",
           "removed": false,
-          "path": "M948 168L954 168Q960 168 960 174L960 340Q960 348 952 348L823 348",
+          "path": "M1032 168L1038 168Q1044 168 1044 174L1044 340Q1044 348 1036 348L871 348",
           "arrow": {
-            "x": 816,
+            "x": 864,
             "y": 348,
             "direction": "left"
           }
@@ -4672,7 +4606,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/walk/app/far/page.tsx",
@@ -4748,8 +4682,8 @@
     },
     {
       "open": "js-folder:apps/walk/lib",
-      "width": 888,
-      "height": 900,
+      "width": 1200,
+      "height": 768,
       "rowCount": 2,
       "frame": {
         "x": 456,
@@ -4925,8 +4859,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 552,
-          "y": 780,
+          "x": 972,
+          "y": 84,
           "width": 204,
           "height": 96
         }
@@ -4947,11 +4881,11 @@
           "from": "js-file:apps/walk/lib/a.ts",
           "to": "content-folder:apps/walk/notes",
           "removed": false,
-          "path": "M828 168L834 168Q840 168 840 174L840 784Q840 792 832 792L763 792",
+          "path": "M828 156L965 156",
           "arrow": {
-            "x": 756,
-            "y": 792,
-            "direction": "left"
+            "x": 972,
+            "y": 156,
+            "direction": "right"
           }
         },
         {
@@ -5306,7 +5240,7 @@
     },
     {
       "open": "static-folder:apps/menu/public",
-      "width": 432,
+      "width": 436,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -7176,7 +7110,7 @@
     },
     {
       "open": "js-folder:apps/guide/app/docs",
-      "width": 432,
+      "width": 481,
       "height": 396,
       "rowCount": 2,
       "frame": {
@@ -7227,7 +7161,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/guide/app/docs/page.tsx",
@@ -7490,7 +7424,7 @@
           "height": 34
         }
       ],
-      "contains": "M435 58V84",
+      "contains": "M435 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/lessons/app/learn/page.tsx",
@@ -7805,7 +7739,7 @@
     },
     {
       "open": "js-folder:apps/menu/public/js",
-      "width": 432,
+      "width": 480,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -7856,7 +7790,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/menu/public/js/menu.js",
@@ -7890,7 +7824,7 @@
     {
       "open": "js-folder:apps/pages/app",
       "width": 816,
-      "height": 696,
+      "height": 564,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -8080,98 +8014,32 @@
           "changeOnly": false,
           "row": 1,
           "x": 552,
-          "y": 576,
+          "y": 240,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
-          "from": "js-file:apps/pages/app/a/page.tsx",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M336 204L556 204Q564 204 564 196L564 166",
-          "arrow": {
-            "x": 564,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
           "from": "js-file:apps/pages/lib/posts.ts",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
-          "path": "M648 159L648 569",
+          "path": "M648 159L648 233",
           "arrow": {
             "x": 648,
-            "y": 576,
+            "y": 240,
             "direction": "down"
           }
         },
         {
-          "from": "js-folder:apps/pages/app/b",
+          "from": "js-folder:apps/pages/app",
           "to": "js-file:apps/pages/lib/posts.ts",
           "removed": false,
-          "path": "M372 288L568 288Q576 288 576 280L576 166",
+          "path": "M408 144L545 144",
           "arrow": {
-            "x": 576,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/c",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 324L580 324Q588 324 588 316L588 166",
-          "arrow": {
-            "x": 588,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/d",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 360L592 360Q600 360 600 352L600 166",
-          "arrow": {
-            "x": 600,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/e",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 396L604 396Q612 396 612 388L612 166",
-          "arrow": {
-            "x": 612,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/f",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 432L616 432Q624 432 624 424L624 166",
-          "arrow": {
-            "x": 624,
-            "y": 159,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "js-folder:apps/pages/app/g",
-          "to": "js-file:apps/pages/lib/posts.ts",
-          "removed": false,
-          "path": "M372 468L628 468Q636 468 636 460L636 166",
-          "arrow": {
-            "x": 636,
-            "y": 159,
-            "direction": "up"
+            "x": 552,
+            "y": 144,
+            "direction": "right"
           }
         }
       ],
@@ -8242,7 +8110,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/a/page.tsx",
@@ -8390,7 +8258,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/b/page.tsx",
@@ -8538,7 +8406,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/c/page.tsx",
@@ -8686,7 +8554,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/d/page.tsx",
@@ -8834,7 +8702,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/e/page.tsx",
@@ -8982,7 +8850,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/f/page.tsx",
@@ -9130,7 +8998,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/pages/app/g/page.tsx",
@@ -9470,13 +9338,13 @@
     },
     {
       "open": "js-folder:apps/paths/src",
-      "width": 1008,
+      "width": 1092,
       "height": 456,
       "rowCount": 2,
       "frame": {
         "x": 456,
         "y": 84,
-        "width": 528,
+        "width": 612,
         "height": 192,
         "heightNow": 192
       },
@@ -9491,7 +9359,7 @@
         {
           "name": null,
           "text": "content-cases",
-          "x": 551.3,
+          "x": 593.3,
           "y": 24,
           "width": 125.4,
           "height": 34
@@ -9499,7 +9367,7 @@
         {
           "name": "js-app:apps/paths",
           "text": "paths",
-          "x": 710.7,
+          "x": 752.7,
           "y": 24,
           "width": 72,
           "height": 34
@@ -9507,13 +9375,13 @@
         {
           "name": "js-folder:apps/paths/src",
           "text": "src",
-          "x": 816.7,
+          "x": 858.7,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M852.7 58V84",
+      "contains": "M894.7 58V84",
       "boxes": [
         {
           "part": "js-folder:apps/paths/app",
@@ -9551,7 +9419,7 @@
           "row": 0,
           "x": 492,
           "y": 129,
-          "width": 456,
+          "width": 540,
           "height": 54,
           "look": "small",
           "name": "prices.ts",
@@ -9565,7 +9433,7 @@
           "row": 0,
           "x": 492,
           "y": 189,
-          "width": 456,
+          "width": 540,
           "height": 54,
           "look": "small",
           "name": "terms.ts",
@@ -9577,7 +9445,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 612,
+          "x": 660,
           "y": 336,
           "width": 204,
           "height": 96
@@ -9599,9 +9467,9 @@
           "from": "js-file:apps/paths/src/prices.ts",
           "to": "content-folder:apps/paths/data",
           "removed": false,
-          "path": "M948 168L954 168Q960 168 960 174L960 340Q960 348 952 348L823 348",
+          "path": "M1032 168L1038 168Q1044 168 1044 174L1044 340Q1044 348 1036 348L871 348",
           "arrow": {
-            "x": 816,
+            "x": 864,
             "y": 348,
             "direction": "left"
           }
@@ -10067,7 +9935,7 @@
           "height": 34
         }
       ],
-      "contains": "M431.7 58V84",
+      "contains": "M431.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/walk/app/far/page.tsx",
@@ -10143,8 +10011,8 @@
     },
     {
       "open": "js-folder:apps/walk/lib",
-      "width": 888,
-      "height": 900,
+      "width": 1200,
+      "height": 768,
       "rowCount": 2,
       "frame": {
         "x": 456,
@@ -10320,8 +10188,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 552,
-          "y": 780,
+          "x": 972,
+          "y": 84,
           "width": 204,
           "height": 96
         }
@@ -10342,11 +10210,11 @@
           "from": "js-file:apps/walk/lib/a.ts",
           "to": "content-folder:apps/walk/notes",
           "removed": false,
-          "path": "M828 168L834 168Q840 168 840 174L840 784Q840 792 832 792L763 792",
+          "path": "M828 156L965 156",
           "arrow": {
-            "x": 756,
-            "y": 792,
-            "direction": "left"
+            "x": 972,
+            "y": 156,
+            "direction": "right"
           }
         },
         {
@@ -10701,7 +10569,7 @@
     },
     {
       "open": "static-folder:apps/menu/public",
-      "width": 432,
+      "width": 436,
       "height": 276,
       "rowCount": 1,
       "frame": {

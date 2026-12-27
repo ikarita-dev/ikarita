@@ -417,7 +417,7 @@
     },
     {
       "open": "ruby-folder:app/helpers",
-      "width": 432,
+      "width": 500,
       "height": 240,
       "rowCount": 1,
       "frame": {
@@ -438,7 +438,7 @@
         {
           "name": null,
           "text": "ruby-constants",
-          "x": 8.1,
+          "x": 12,
           "y": 24,
           "width": 133.2,
           "height": 34
@@ -446,7 +446,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 175.3,
+          "x": 179.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -454,7 +454,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 281.3,
+          "x": 285.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -462,13 +462,13 @@
         {
           "name": "ruby-folder:app/helpers",
           "text": "helpers",
-          "x": 387.3,
+          "x": 391.2,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M435.6 58V84",
+      "contains": "M439.5 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:app/helpers/application_helper.rb",
@@ -502,7 +502,7 @@
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 912,
+      "width": 972,
       "height": 444,
       "rowCount": 1,
       "frame": {
@@ -553,7 +553,7 @@
           "height": 34
         }
       ],
-      "contains": "M915.6 58V84",
+      "contains": "M915.6 58V70H864V84",
       "boxes": [
         {
           "part": "ruby-folder:app/services",
@@ -750,7 +750,7 @@
     {
       "open": "ruby-folder:app/services",
       "width": 876,
-      "height": 678,
+      "height": 588,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -770,7 +770,7 @@
         {
           "name": null,
           "text": "ruby-constants",
-          "x": 4.2,
+          "x": 12,
           "y": 24,
           "width": 133.2,
           "height": 34
@@ -778,7 +778,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 171.4,
+          "x": 179.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -786,7 +786,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 277.4,
+          "x": 285.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -794,13 +794,13 @@
         {
           "name": "ruby-folder:app/services",
           "text": "services",
-          "x": 383.4,
+          "x": 391.2,
           "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M435.6 58V84",
+      "contains": "M443.4 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:app/services/fetcher.rb",
@@ -940,8 +940,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 156,
-          "y": 600,
+          "x": 516,
+          "y": 240,
           "width": 180,
           "height": 54
         }
@@ -973,27 +973,27 @@
           "from": "ruby-folder:app/services/billing",
           "to": "ruby-file:app/models/order.rb",
           "removed": false,
-          "path": "M372 492L556 492Q564 492 564 484L564 166",
+          "path": "M372 492L424 492Q432 492 432 484L432 152Q432 144 440 144L545 144",
           "arrow": {
-            "x": 564,
-            "y": 159,
-            "direction": "up"
+            "x": 552,
+            "y": 144,
+            "direction": "right"
           }
         },
         {
           "from": "ruby-folder:app/services/billing",
           "to": "service:stripe",
           "removed": false,
-          "path": "M240 507L240 593",
+          "path": "M360 507L360 512Q360 516 364 516L436 516Q444 516 444 508L444 296Q444 288 452 288L509 288",
           "arrow": {
-            "x": 240,
-            "y": 600,
-            "direction": "down"
+            "x": 516,
+            "y": 288,
+            "direction": "right"
           },
           "word": {
             "text": "takes payments",
-            "x": 248,
-            "y": 557
+            "x": 452,
+            "y": 406
           }
         }
       ],
@@ -1013,7 +1013,7 @@
     },
     {
       "open": "ruby-folder:app/services/admin",
-      "width": 876,
+      "width": 993,
       "height": 288,
       "rowCount": 1,
       "frame": {
@@ -1072,7 +1072,7 @@
           "height": 34
         }
       ],
-      "contains": "M939.8 58V84",
+      "contains": "M939.8 58V70H828V84",
       "boxes": [
         {
           "part": "ruby-file:app/services/uses_admin.rb",
@@ -1178,7 +1178,7 @@
         {
           "name": null,
           "text": "ruby-constants",
-          "x": -52.1,
+          "x": 12,
           "y": 24,
           "width": 133.2,
           "height": 34
@@ -1186,7 +1186,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 115.1,
+          "x": 179.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1194,7 +1194,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 221.1,
+          "x": 285.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1202,7 +1202,7 @@
         {
           "name": "ruby-folder:app/services",
           "text": "services",
-          "x": 327.1,
+          "x": 391.2,
           "y": 24,
           "width": 86.4,
           "height": 34
@@ -1210,13 +1210,13 @@
         {
           "name": "ruby-folder:app/services/billing",
           "text": "billing",
-          "x": 447.5,
+          "x": 511.6,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M495.8 58V84",
+      "contains": "M559.9 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:app/services/billing/caller.rb",
@@ -1507,7 +1507,7 @@
     },
     {
       "open": "ruby-folder:other/app/models",
-      "width": 432,
+      "width": 492,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -1558,7 +1558,7 @@
           "height": 34
         }
       ],
-      "contains": "M435.6 58V84",
+      "contains": "M435.6 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:other/app/models/account.rb",

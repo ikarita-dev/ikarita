@@ -18,7 +18,7 @@ The description file:
 
 > Knows the size of a picture and the places in it that no line and no word can use.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef.
+Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit b861aef. The code changed after this text.
 
 The doc comment:
 

@@ -16,9 +16,7 @@ const NAME: i32 = 82;
 /// The icon, the sides and the space between the name and the words.
 const ROOM: i32 = 62;
 const LEAST: i32 = 252;
-const MOST: i32 = 456;
-/// The same for a box at a side: it has no line for a description.
-const MOST_BESIDE: i32 = 540;
+const MOST: i32 = 540;
 /// The room at the two sides of the rows: the lines pass there.
 const PAD: i32 = 36;
 const LOW: i32 = 30;
@@ -115,8 +113,12 @@ impl<'a> Column<'a> {
     }
 }
 
-fn width_of(items: &[Item], most: i32) -> i32 {
-    items.iter().map(need).max().unwrap_or(0).clamp(LEAST, most)
+fn width_of(items: &[Item]) -> i32 {
+    let widths = items.iter().map(|item| match item.look {
+        Look::Frame => need(item).min(MOST + 2 * PAD),
+        _ => need(item).min(MOST),
+    });
+    widths.max().unwrap_or(0).max(LEAST)
 }
 
 /// The frame of the open folder with its rows, and the boxes at its sides.
@@ -135,11 +137,11 @@ pub(in crate::request) fn layout<'a>(
     };
     let mut x = LEFT;
     if !inside.left.is_empty() {
-        let width = width_of(&inside.left, MOST_BESIDE);
+        let width = width_of(&inside.left);
         column.place(&inside.left, x, TOP + HEAD, width);
         x += width + COLUMN_GAP;
     }
-    let width = width_of(items, MOST) + 2 * PAD;
+    let width = width_of(items) + 2 * PAD;
     let mut bottom = column.place(items, x + PAD, TOP + HEAD, width - 2 * PAD);
     if request.more.count > 0 {
         let text = request.more.text();
@@ -152,13 +154,22 @@ pub(in crate::request) fn layout<'a>(
         height: bottom + 2 * GRID - TOP,
     };
     if !inside.right.is_empty() {
-        let own = width_of(&inside.right, MOST_BESIDE);
+        let own = width_of(&inside.right);
         column.place(&inside.right, x + width + COLUMN_GAP, TOP, own);
     }
     column.layout
 }
 
-/// The tables, the services and the other Apps, below the whole picture.
+/// The place of a picture on a screen of 1440: the picture is as large as it
+/// fits there.
+const SCREEN: (i32, i32) = (1180, 780);
+/// The boxes leave their place below the picture only for a picture that is
+/// this much larger, in percent.
+const BETTER: i32 = 5;
+
+/// The tables, the services and the other Apps, below the picture; or, when
+/// the picture is larger then, below the open folder beside the boxes at the
+/// right, or in the column of these boxes.
 pub(in crate::request) fn outside_boxes<'a>(
     picture: &LevelPicture,
     boxes: &[&'a PictureBox],
@@ -166,8 +177,7 @@ pub(in crate::request) fn outside_boxes<'a>(
     layout: &Layout,
     notes: &Notes,
 ) -> Vec<(&'a PictureBox, Rect)> {
-    let rects = layout.boxes.iter().map(|placed| placed.rect);
-    let all = rects.fold(layout.frame, |all, rect| {
+    let hold = |all: Rect, rect: Rect| {
         let (x, y) = (all.x.min(rect.x), all.y.min(rect.y));
         Rect {
             x,
@@ -175,6 +185,38 @@ pub(in crate::request) fn outside_boxes<'a>(
             width: all.right().max(rect.right()) - x,
             height: all.bottom().max(rect.bottom()) - y,
         }
-    });
-    outside::place(picture, boxes, middles, &all, notes)
+    };
+    let rects = || layout.boxes.iter().map(|placed| placed.rect);
+    let end = layout.frame.right();
+    let all = rects().fold(layout.frame, hold);
+    let near = rects().filter(|rect| rect.x < end).fold(layout.frame, hold);
+    let right = rects().filter(|rect| rect.x > end).reduce(hold);
+    // With no box at the right, a column of two boxes or of one box.
+    let column = |width: i32| Rect {
+        x: end + COLUMN_GAP,
+        y: TOP,
+        width,
+        height: -outside::BELOW,
+    };
+    let sides = match right {
+        Some(right) => vec![near, right],
+        None => vec![near, column(MOST), column(LEAST)],
+    };
+    // How large the picture is with the boxes, in percent.
+    let size = |placed: &[(&PictureBox, Rect)]| {
+        let whole = placed.iter().map(|(_, rect)| *rect).fold(all, hold);
+        let (width, height) = (whole.right().max(1), whole.bottom().max(1));
+        (SCREEN.0 * 100 / width).min(SCREEN.1 * 100 / height)
+    };
+    let place = |frame: &Rect| outside::place(picture, boxes, middles, frame, notes);
+    let mut best = place(&all);
+    let mut least = size(&best) + BETTER;
+    for frame in sides {
+        let other = place(&frame);
+        if size(&other) >= least {
+            least = size(&other) + 1;
+            best = other;
+        }
+    }
+    best
 }

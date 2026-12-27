@@ -14,6 +14,9 @@ use crate::request::{Item, Look, all_items};
 /// The most files of one folder outside, and of all of them.
 const MOST: usize = 6;
 const MOST_IN_ALL: usize = 14;
+/// The most rows at the right, with the folders: with many folders, each one
+/// shows fewer files, so the picture stays large.
+const MOST_ROWS: usize = 20;
 /// The most folders that ask the open one and that show their files.
 const CALLERS: usize = 4;
 
@@ -75,19 +78,22 @@ impl Files<'_> {
             group.callers.insert(at);
         }
         let mut around = Around::default();
-        let mut room = MOST_IN_ALL;
         let mut order: Vec<(usize, Group)> = groups.into_iter().collect();
         let place = |group: &Group| {
             let by = group.used.values().flatten().copied();
             by.min().unwrap_or(usize::MAX)
         };
         order.sort_by_key(|(at, group)| (!group.first, place(group), *at));
+        let folders = order.iter().filter(|(_, group)| !group.used.is_empty());
+        let mut room = MOST_ROWS.saturating_sub(folders.count());
+        room = room.clamp(MOST, MOST_IN_ALL);
+        let most = MOST.min(room / 2);
         for (at, group) in order {
             if group.used.is_empty() && group.callers.is_empty() {
                 continue;
             }
             let is_left = group.callers.len() > group.used.len();
-            let item = self.outside(at, &group, is_left, &mut room);
+            let item = self.outside(at, &group, is_left, (most, &mut room));
             match is_left {
                 true => around.left.push(item),
                 false => around.right.push(item),
@@ -136,7 +142,13 @@ impl Files<'_> {
         found
     }
 
-    fn outside(&self, at: usize, group: &Group, is_left: bool, room: &mut usize) -> Item {
+    fn outside(
+        &self,
+        at: usize,
+        group: &Group,
+        is_left: bool,
+        (most, room): (usize, &mut usize),
+    ) -> Item {
         let name = self.index.name(at);
         if !self.is_folder(at) && self.index.children[at].is_empty() {
             return row(name, self.path(at), self.does_outside(at));
@@ -155,7 +167,7 @@ impl Files<'_> {
             return row(name, self.path(at), Some(self.holds(at)));
         }
         // With too many of them, the ones that ask the most.
-        if files.len() > MOST.min(*room) {
+        if files.len() > most.min(*room) {
             files.sort_by_cached_key(|&(_, at)| (self.rank(at), at));
         }
         let all = files.len();
@@ -176,7 +188,7 @@ impl Files<'_> {
             return item;
         }
         let files: Vec<usize> = files.into_iter().map(|(_, at)| at).collect();
-        let (files, more) = self.choose(&files, MOST.min(*room));
+        let (files, more) = self.choose(&files, most.min(*room));
         *room -= files.len();
         let folder = self.path(at);
         item.look = Look::Frame;
@@ -203,13 +215,13 @@ impl Files<'_> {
             changed: more.changed + changed.count(),
         };
         let below = self.files_below(at).len();
-        item.text = (!is_left && below > 0).then(|| {
-            let used = all + group.named.len();
-            format!("{used} of {below} used here")
+        // The files of a folder of templates are no parts: it says how many.
+        let is_whole = files.iter().chain(named).any(|&own| self.is_folder(own));
+        item.text = Some(match (is_whole, is_left) {
+            (true, _) => self.holds(at),
+            (_, true) => format!("{all} of {below} use it"),
+            _ => format!("{} of {below} used here", all + group.named.len()),
         });
-        if is_left {
-            item.text = Some(format!("{all} of {below} use it"));
-        }
         item
     }
 

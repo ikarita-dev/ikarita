@@ -14,6 +14,8 @@ use crate::request::folders::urls;
 /// The most lines with no word: with more of them, a person cannot follow
 /// one.
 const MOST: usize = 18;
+/// The most rows of the open folder with a line of their own to one box.
+pub(super) const ROWS: usize = 6;
 /// The most lines of a picture to each file outside.
 const MOST_SHOWN: usize = 26;
 
@@ -116,30 +118,35 @@ impl Files<'_> {
 
     /// A box outside that uses many rows has one line, to the folder: a closed
     /// folder says how many files use it, and the code before the routes runs
-    /// for each URL.
+    /// for each URL. The same for a closed box that many rows use.
     fn join_callers(&self, drawn: &Drawn, found: &mut Lines) {
         let closed = drawn.iter().filter(|(_, is_frame)| !**is_frame);
         let closed = closed.map(|(name, _)| name);
         for name in closed.filter(|name| !self.is_own(name)) {
-            let is_shown = |(pair, line): (&(StableName, StableName), &Line)| {
-                (pair.0 == *name && self.is_own(&pair.1) && !line.look.quiet).then(|| pair.clone())
-            };
-            let pairs: Vec<_> = found.pairs.iter().filter_map(is_shown).collect();
-            if pairs.len() <= REQUESTS {
-                continue;
-            }
-            let open = self.index.name(self.open).clone();
-            for pair in pairs {
-                let Some(line) = found.pairs.remove(&pair) else {
-                    continue;
+            let open = self.index.name(self.open);
+            for (is_caller, most) in [(true, REQUESTS), (false, ROWS)] {
+                let is_shown = |(pair, line): (&(StableName, StableName), &Line)| {
+                    let (outside, row) = match is_caller {
+                        true => (&pair.0, &pair.1),
+                        false => (&pair.1, &pair.0),
+                    };
+                    let is_one = outside == name && self.is_own(row) && !line.look.quiet;
+                    is_one.then(|| pair.clone())
                 };
-                for number in line.behind {
-                    add(
-                        found,
-                        (name.clone(), open.clone()),
-                        number,
-                        line.look.clone(),
-                    );
+                let pairs: Vec<_> = found.pairs.iter().filter_map(is_shown).collect();
+                if pairs.len() <= most {
+                    continue;
+                }
+                let joined = match is_caller {
+                    true => (name.clone(), open.clone()),
+                    false => (open.clone(), name.clone()),
+                };
+                let lines = pairs.iter().map(|pair| found.pairs.remove(pair));
+                let lines: Vec<Line> = lines.flatten().collect();
+                for line in lines {
+                    for number in line.behind {
+                        add(found, joined.clone(), number, line.look.clone());
+                    }
                 }
             }
         }

@@ -308,7 +308,7 @@
     {
       "open": "js-folder:app",
       "width": 864,
-      "height": 696,
+      "height": 564,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -462,7 +462,7 @@
           "changeOnly": false,
           "row": 1,
           "x": 600,
-          "y": 576,
+          "y": 240,
           "width": 204,
           "height": 96
         }
@@ -472,21 +472,21 @@
           "from": "js-file:app/learn/page.tsx",
           "to": "js-file:lib/content.ts",
           "removed": false,
-          "path": "M384 396L616 396Q624 396 624 388L624 166",
+          "path": "M384 396L580 396Q588 396 588 388L588 150Q588 144 594 144L593 144",
           "arrow": {
-            "x": 624,
-            "y": 159,
-            "direction": "up"
+            "x": 600,
+            "y": 144,
+            "direction": "right"
           }
         },
         {
           "from": "js-file:lib/content.ts",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M696 159L696 569",
+          "path": "M696 159L696 233",
           "arrow": {
             "x": 696,
-            "y": 576,
+            "y": 240,
             "direction": "down"
           }
         },
@@ -494,22 +494,22 @@
           "from": "js-folder:app/api/search",
           "to": "js-file:lib/content.ts",
           "removed": false,
-          "path": "M384 276L604 276Q612 276 612 268L612 166",
+          "path": "M384 276L580 276Q588 276 588 268L588 150Q588 144 594 144L593 144",
           "arrow": {
-            "x": 612,
-            "y": 159,
-            "direction": "up"
+            "x": 600,
+            "y": 144,
+            "direction": "right"
           }
         },
         {
           "from": "js-folder:app/learn/[slug]",
           "to": "js-file:lib/content.ts",
           "removed": false,
-          "path": "M384 456L628 456Q636 456 636 448L636 166",
+          "path": "M384 456L580 456Q588 456 588 448L588 150Q588 144 594 144L593 144",
           "arrow": {
-            "x": 636,
-            "y": 159,
-            "direction": "up"
+            "x": 600,
+            "y": 144,
+            "direction": "right"
           }
         }
       ],
@@ -778,7 +778,7 @@
           "height": 34
         }
       ],
-      "contains": "M427.8 58V84",
+      "contains": "M427.8 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/api/search/route.ts",
@@ -1121,7 +1121,7 @@
           "height": 34
         }
       ],
-      "contains": "M427.8 58V84",
+      "contains": "M427.8 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/learn/[slug]/page.tsx",

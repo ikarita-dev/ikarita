@@ -136,7 +136,7 @@
     },
     {
       "open": "js-folder:app/javascript",
-      "width": 468,
+      "width": 531,
       "height": 300,
       "rowCount": 1,
       "frame": {
@@ -157,7 +157,7 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 10.5,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -165,7 +165,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 185.5,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -173,7 +173,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 291.5,
+          "x": 293,
           "y": 24,
           "width": 72,
           "height": 34
@@ -181,13 +181,13 @@
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 397.5,
+          "x": 399,
           "y": 24,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M457.5 58V84",
+      "contains": "M459 58V70H420V84",
       "boxes": [
         {
           "part": "js-folder:app/javascript/controllers",
@@ -234,7 +234,7 @@
     },
     {
       "open": "js-folder:app/javascript/controllers",
-      "width": 432,
+      "width": 675,
       "height": 240,
       "rowCount": 1,
       "frame": {
@@ -255,7 +255,7 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": -79.4,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -263,7 +263,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 95.6,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -271,7 +271,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 201.6,
+          "x": 293,
           "y": 24,
           "width": 72,
           "height": 34
@@ -279,7 +279,7 @@
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 307.6,
+          "x": 399,
           "y": 24,
           "width": 102,
           "height": 34
@@ -287,13 +287,13 @@
         {
           "name": "js-folder:app/javascript/controllers",
           "text": "controllers",
-          "x": 443.6,
+          "x": 535,
           "y": 24,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M507.5 58V84",
+      "contains": "M598.9 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/controllers/cart_controller.js",
@@ -517,7 +517,7 @@
     {
       "open": "ruby-folder:app",
       "width": 924,
-      "height": 744,
+      "height": 612,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -705,8 +705,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 84,
-          "y": 624,
+          "x": 624,
+          "y": 240,
           "width": 204,
           "height": 96
         },
@@ -716,8 +716,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 324,
-          "y": 624,
+          "x": 624,
+          "y": 372,
           "width": 192,
           "height": 54
         },
@@ -727,8 +727,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 552,
-          "y": 624,
+          "x": 624,
+          "y": 468,
           "width": 180,
           "height": 54
         }
@@ -773,8 +773,8 @@
           },
           "word": {
             "text": "asks",
-            "x": 58,
-            "y": 376
+            "x": 104,
+            "y": 448
           }
         },
         {
@@ -789,44 +789,44 @@
           },
           "word": {
             "text": "shows",
-            "x": 459,
-            "y": 460
+            "x": 512,
+            "y": 400
           }
         },
         {
           "from": "ruby-folder:app/jobs",
           "to": "service:s3",
           "removed": false,
-          "path": "M480 384L532 384Q540 384 540 392L540 628Q540 636 532 636L523 636",
+          "path": "M480 384L617 384",
           "arrow": {
-            "x": 516,
-            "y": 636,
-            "direction": "left"
+            "x": 624,
+            "y": 384,
+            "direction": "right"
           },
           "word": {
             "text": "keeps files",
-            "x": 450,
-            "y": 580
+            "x": 523,
+            "y": 375
           }
         },
         {
           "from": "ruby-folder:app/models",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M120 420L114 420Q108 420 108 426L108 617",
+          "path": "M468 435L468 440Q468 444 472 444L604 444Q612 444 612 436L612 330Q612 324 618 324L617 324",
           "arrow": {
-            "x": 108,
-            "y": 624,
-            "direction": "down"
+            "x": 624,
+            "y": 324,
+            "direction": "right"
           }
         },
         {
           "from": "ruby-folder:app/models",
           "to": "ruby-file:lib/tax_table.rb",
           "removed": false,
-          "path": "M468 435L468 440Q468 444 472 444L664 444Q672 444 672 436L672 166",
+          "path": "M456 435L456 448Q456 456 464 456L832 456Q840 456 840 448L840 166",
           "arrow": {
-            "x": 672,
+            "x": 840,
             "y": 159,
             "direction": "up"
           }
@@ -846,16 +846,16 @@
           "from": "ruby-folder:app/services",
           "to": "service:stripe",
           "removed": false,
-          "path": "M480 480L556 480Q564 480 564 488L564 617",
+          "path": "M480 480L617 480",
           "arrow": {
-            "x": 564,
-            "y": 624,
-            "direction": "down"
+            "x": 624,
+            "y": 480,
+            "direction": "right"
           },
           "word": {
             "text": "takes payments",
-            "x": 572,
-            "y": 556
+            "x": 506,
+            "y": 471
           }
         }
       ],
@@ -896,7 +896,7 @@
         {
           "name": null,
           "text": "ruby-rails-shop",
-          "x": 6.6,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -904,7 +904,7 @@
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 181.6,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -912,7 +912,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 287.6,
+          "x": 293,
           "y": 24,
           "width": 72,
           "height": 34
@@ -920,13 +920,13 @@
         {
           "name": "ruby-folder:app/controllers",
           "text": "controllers",
-          "x": 393.6,
+          "x": 399,
           "y": 24,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M457.5 58V84",
+      "contains": "M462.9 58V70H420V84",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
@@ -1051,7 +1051,8 @@
           "width": 372,
           "height": 96,
           "look": "frame",
-          "name": "app/views/"
+          "name": "app/views/",
+          "text": "2 files"
         },
         {
           "part": "template-folder:app/views/orders",
@@ -1145,7 +1146,7 @@
     },
     {
       "open": "ruby-folder:app/jobs",
-      "width": 1008,
+      "width": 1023,
       "height": 390,
       "rowCount": 2,
       "frame": {
@@ -1196,7 +1197,7 @@
           "height": 34
         }
       ],
-      "contains": "M973.5 58V84",
+      "contains": "M973.5 58V70H960V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -1627,7 +1628,7 @@
     },
     {
       "open": "ruby-folder:app/models/concerns",
-      "width": 864,
+      "width": 977,
       "height": 240,
       "rowCount": 1,
       "frame": {
@@ -1686,7 +1687,7 @@
           "height": 34
         }
       ],
-      "contains": "M912.5 58V84",
+      "contains": "M912.5 58V70H816V84",
       "boxes": [
         {
           "part": "ruby-file:app/models/order.rb",
@@ -1797,7 +1798,7 @@
           "height": 34
         }
       ],
-      "contains": "M973.5 58V84",
+      "contains": "M973.5 58V70H960V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -2015,7 +2016,7 @@
           "height": 34
         }
       ],
-      "contains": "M997.7 58V84",
+      "contains": "M997.7 58V70H888V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -2161,7 +2162,7 @@
     },
     {
       "open": "ruby-folder:lib",
-      "width": 888,
+      "width": 891,
       "height": 252,
       "rowCount": 1,
       "frame": {
@@ -2204,7 +2205,7 @@
           "height": 34
         }
       ],
-      "contains": "M842.5 58V84",
+      "contains": "M842.5 58V70H840V84",
       "boxes": [
         {
           "part": "ruby-folder:app",
@@ -2278,7 +2279,7 @@
     },
     {
       "open": "template-folder:app/views",
-      "width": 924,
+      "width": 984,
       "height": 252,
       "rowCount": 1,
       "frame": {
@@ -2329,7 +2330,7 @@
           "height": 34
         }
       ],
-      "contains": "M931.5 58V84",
+      "contains": "M931.5 58V70H876V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",

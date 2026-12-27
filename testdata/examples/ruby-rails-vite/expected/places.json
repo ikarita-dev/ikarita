@@ -47,7 +47,7 @@
     },
     {
       "open": "js-folder:app/javascript",
-      "width": 432,
+      "width": 459,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -90,7 +90,7 @@
           "height": 34
         }
       ],
-      "contains": "M386.5 58V84",
+      "contains": "M386.5 58V70H384V84",
       "boxes": [
         {
           "part": "js-folder:app/javascript/entrypoints",
@@ -136,7 +136,7 @@
     },
     {
       "open": "js-folder:app/javascript/entrypoints",
-      "width": 432,
+      "width": 569,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -157,7 +157,7 @@
         {
           "name": null,
           "text": "ruby-rails-vite",
-          "x": -26.4,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -165,7 +165,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 148.6,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -173,7 +173,7 @@
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 254.6,
+          "x": 293,
           "y": 24,
           "width": 102,
           "height": 34
@@ -181,13 +181,13 @@
         {
           "name": "js-folder:app/javascript/entrypoints",
           "text": "entrypoints",
-          "x": 390.6,
+          "x": 429,
           "y": 24,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M454.5 58V84",
+      "contains": "M492.9 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/entrypoints/application.js",
@@ -385,7 +385,7 @@
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 432,
+      "width": 443,
       "height": 240,
       "rowCount": 1,
       "frame": {
@@ -428,7 +428,7 @@
           "height": 34
         }
       ],
-      "contains": "M386.5 58V84",
+      "contains": "M386.5 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:app/models/plant.rb",

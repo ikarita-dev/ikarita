@@ -33,17 +33,6 @@ impl Files<'_> {
                 }
             }
         }
-        // The models that the code of the folder uses. The associations of a
-        // model do not say that this one asks the table of the other one.
-        for own in self.uses() {
-            if !self.own.contains(&own.from) || self.own.contains(&own.to) {
-                continue;
-            }
-            if self.is_model(own.to) && !self.is_model(own.from) {
-                let tables = self.tables(own.to).cloned().unwrap_or_default();
-                found.tables.insert(own.to, tables);
-            }
-        }
         let own = self.own.iter().filter(|at| !self.is_folder(**at));
         let paths = own.map(|&at| self.part(at).code.path.as_str());
         for (path, ask) in self.work.onward.asks(paths) {
@@ -64,6 +53,24 @@ impl Files<'_> {
                         found.services.entry(to).or_default().insert(at);
                     }
                 }
+            }
+        }
+        // A model that the folder uses, when the map does not know what it
+        // asks for this folder: its own table. The associations of a model do
+        // not say that this one asks the table of the other one.
+        for own in self.uses() {
+            if !self.own.contains(&own.from) || self.own.contains(&own.to) || !self.has_models() {
+                continue;
+            }
+            let path = &self.part(own.to).code.path;
+            if let Some(tables) = self.work.models.get(path)
+                && !self
+                    .work
+                    .models
+                    .contains_key(&self.part(own.from).code.path)
+            {
+                let tables = || tables.clone();
+                found.tables.entry(own.to).or_insert_with(tables);
             }
         }
         found

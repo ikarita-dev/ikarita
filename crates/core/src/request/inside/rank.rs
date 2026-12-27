@@ -49,11 +49,20 @@ impl Files<'_> {
         if let Some(place) = helper.map(|(place, _)| *place).min() {
             return (0, place, Reverse(0), Reverse(0));
         }
-        let tables = self.tables(at).map_or(0, BTreeMap::len);
-        let services = self.from(at);
-        let services = services.filter(|own| self.part(own.to).role == Role::Outside);
-        let asks = Reverse(tables + services.count());
-        let users = Reverse(self.users(at));
+        // A folder: how many of its files ask the data or a service.
+        let asks = |at: usize| {
+            let services = self.from(at);
+            let services = services.filter(|own| self.part(own.to).role == Role::Outside);
+            self.tables(at).map_or(0, BTreeMap::len) + services.count()
+        };
+        let asks = Reverse(match self.is_folder(at) {
+            true => files.iter().filter(|&&at| asks(at) > 0).count(),
+            false => asks(at),
+        });
+        let users = Reverse(match self.is_folder(at) {
+            true => self.users(at) + files.iter().map(|&at| self.users(at)).sum::<usize>(),
+            false => self.users(at),
+        });
         let kind = if files.iter().any(|&at| !urls(self.part(at)).is_empty()) {
             return (1, usize::from(self.is_folder(at)), Reverse(0), Reverse(0));
         } else if self.is_folder(at) {

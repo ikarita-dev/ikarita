@@ -293,7 +293,7 @@
           "height": 34
         }
       ],
-      "contains": "M397.6 58V84",
+      "contains": "M397.6 58V70H384V84",
       "boxes": [
         {
           "part": "route-file:gems/members/config/routes.rb",
@@ -1371,7 +1371,8 @@
           "width": 336,
           "height": 96,
           "look": "frame",
-          "name": "app/views/"
+          "name": "app/views/",
+          "text": "4 files"
         },
         {
           "part": "template-folder:app/views/concerts",
@@ -1675,7 +1676,7 @@
     },
     {
       "open": "ruby-folder:gems/members/app",
-      "width": 816,
+      "width": 818,
       "height": 396,
       "rowCount": 1,
       "frame": {
@@ -1718,7 +1719,7 @@
           "height": 34
         }
       ],
-      "contains": "M769.6 58V84",
+      "contains": "M769.6 58V70H768V84",
       "boxes": [
         {
           "part": "route-file:gems/members/config/routes.rb",
@@ -1891,7 +1892,7 @@
           "height": 34
         }
       ],
-      "contains": "M870.6 58V84",
+      "contains": "M870.6 58V70H864V84",
       "boxes": [
         {
           "part": "route-file:gems/members/config/routes.rb",
@@ -1946,7 +1947,8 @@
           "width": 300,
           "height": 96,
           "look": "frame",
-          "name": "app/views/"
+          "name": "app/views/",
+          "text": "3 files"
         },
         {
           "part": "template-folder:gems/members/app/views/members/voices",
@@ -2073,7 +2075,7 @@
           "height": 34
         }
       ],
-      "contains": "M906.5 58V84",
+      "contains": "M906.5 58V70H792V84",
       "boxes": [
         {
           "part": "route-file:gems/members/config/routes.rb",
@@ -2115,7 +2117,8 @@
           "width": 300,
           "height": 96,
           "look": "frame",
-          "name": "app/views/"
+          "name": "app/views/",
+          "text": "3 files"
         },
         {
           "part": "template-folder:gems/members/app/views/members/voices",
@@ -2183,13 +2186,13 @@
     },
     {
       "open": "ruby-folder:gems/members/lib",
-      "width": 636,
+      "width": 648,
       "height": 360,
       "rowCount": 1,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 528,
+        "width": 540,
         "height": 252,
         "heightNow": 252
       },
@@ -2204,7 +2207,7 @@
         {
           "name": null,
           "text": "ruby-rails-mounts",
-          "x": 160.4,
+          "x": 166.4,
           "y": 24,
           "width": 156.6,
           "height": 34
@@ -2212,7 +2215,7 @@
         {
           "name": "ruby-app:gems/members",
           "text": "members",
-          "x": 351,
+          "x": 357,
           "y": 24,
           "width": 78.6,
           "height": 34
@@ -2220,13 +2223,13 @@
         {
           "name": "ruby-folder:gems/members/lib",
           "text": "lib",
-          "x": 463.6,
+          "x": 469.6,
           "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M499.6 58V84",
+      "contains": "M505.6 58V84",
       "boxes": [
         {
           "part": "ruby-file:gems/members/lib/members.rb",
@@ -2236,7 +2239,7 @@
           "row": 0,
           "x": 120,
           "y": 129,
-          "width": 456,
+          "width": 468,
           "height": 30,
           "look": "small",
           "name": "members.rb"
@@ -2249,7 +2252,7 @@
           "row": 0,
           "x": 120,
           "y": 192,
-          "width": 456,
+          "width": 468,
           "height": 120,
           "look": "frame",
           "name": "members/"
@@ -2262,7 +2265,7 @@
           "row": 0,
           "x": 156,
           "y": 237,
-          "width": 384,
+          "width": 396,
           "height": 54,
           "look": "small",
           "name": "engine.rb",
@@ -2285,9 +2288,9 @@
           "from": "ruby-file:gems/members/lib/members/engine.rb",
           "to": "ruby-file:gems/members/lib/members.rb",
           "removed": false,
-          "path": "M540 252L556 252Q564 252 564 244L564 166",
+          "path": "M552 252L568 252Q576 252 576 244L576 166",
           "arrow": {
-            "x": 564,
+            "x": 576,
             "y": 159,
             "direction": "up"
           }
@@ -2431,7 +2434,7 @@
     },
     {
       "open": "template-folder:app/views",
-      "width": 900,
+      "width": 915,
       "height": 252,
       "rowCount": 1,
       "frame": {
@@ -2474,7 +2477,7 @@
           "height": 34
         }
       ],
-      "contains": "M862.3 58V84",
+      "contains": "M862.3 58V70H852V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -2553,7 +2556,7 @@
     },
     {
       "open": "template-folder:gems/members/app/views",
-      "width": 984,
+      "width": 1056,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -2604,7 +2607,7 @@
           "height": 34
         }
       ],
-      "contains": "M1002.6 58V84",
+      "contains": "M1002.6 58V70H936V84",
       "boxes": [
         {
           "part": "ruby-folder:gems/members/app/controllers",
@@ -2696,7 +2699,7 @@
     },
     {
       "open": "template-folder:gems/members/app/views/members",
-      "width": 984,
+      "width": 1116,
       "height": 252,
       "rowCount": 1,
       "frame": {
@@ -2755,7 +2758,7 @@
           "height": 34
         }
       ],
-      "contains": "M1055.6 58V84",
+      "contains": "M1055.6 58V70H936V84",
       "boxes": [
         {
           "part": "ruby-folder:gems/members/app/controllers",

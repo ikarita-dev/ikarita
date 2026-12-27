@@ -1209,7 +1209,8 @@
           "width": 348,
           "height": 96,
           "look": "frame",
-          "name": "app/views/"
+          "name": "app/views/",
+          "text": "4 files"
         },
         {
           "part": "template-folder:app/views/concerts",
@@ -1529,7 +1530,7 @@
     },
     {
       "open": "ruby-folder:app/services",
-      "width": 924,
+      "width": 947,
       "height": 366,
       "rowCount": 2,
       "frame": {
@@ -1572,7 +1573,7 @@
           "height": 34
         }
       ],
-      "contains": "M882.1 58V84",
+      "contains": "M882.1 58V70H876V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -1679,7 +1680,7 @@
     },
     {
       "open": "template-folder:app/views",
-      "width": 900,
+      "width": 923,
       "height": 252,
       "rowCount": 1,
       "frame": {
@@ -1722,7 +1723,7 @@
           "height": 34
         }
       ],
-      "contains": "M870.1 58V84",
+      "contains": "M870.1 58V70H852V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",

@@ -241,7 +241,7 @@
     },
     {
       "open": "js-folder:agent",
-      "width": 540,
+      "width": 571,
       "height": 354,
       "rowCount": 2,
       "frame": {
@@ -284,7 +284,7 @@
           "height": 34
         }
       ],
-      "contains": "M517.9 58V84",
+      "contains": "M517.9 58V70H492V84",
       "boxes": [
         {
           "part": "js-file:agent/server.js",
@@ -347,7 +347,7 @@
     },
     {
       "open": "js-folder:app/javascript",
-      "width": 456,
+      "width": 502,
       "height": 360,
       "rowCount": 1,
       "frame": {
@@ -390,7 +390,7 @@
           "height": 34
         }
       ],
-      "contains": "M429.7 58V84",
+      "contains": "M429.7 58V70H408V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/application.js",
@@ -462,7 +462,7 @@
     },
     {
       "open": "js-folder:app/javascript/controllers",
-      "width": 996,
+      "width": 1126,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -513,7 +513,7 @@
           "height": 34
         }
       ],
-      "contains": "M1049.7 58V84",
+      "contains": "M1049.7 58V70H948V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/application.js",
@@ -943,7 +943,7 @@
           "height": 34
         }
       ],
-      "contains": "M429.7 58V84",
+      "contains": "M429.7 58V70H408V84",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
@@ -1028,7 +1028,7 @@
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 912,
+      "width": 955,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -1071,7 +1071,7 @@
           "height": 34
         }
       ],
-      "contains": "M897.7 58V84",
+      "contains": "M897.7 58V70H864V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",

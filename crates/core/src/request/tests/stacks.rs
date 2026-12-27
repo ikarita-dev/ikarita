@@ -186,3 +186,41 @@ fn the_models_of_the_readers_are_the_tables_of_their_files() {
     let work = crate::request::work::work(&[facts]);
     assert!(work.models["app/models/room.rb"].contains_key("rooms"));
 }
+
+#[test]
+fn the_database_is_beside_a_tall_folder_and_the_path_is_never_cut() {
+    let core = rails();
+    let models = drawn(&core, "ruby-folder:app/models");
+    let place = |part: &str| {
+        let part = name(part);
+        let item = models.boxes.iter().find(|item| item.part == part);
+        let item = item.expect("the box");
+        (item.x.value(), item.y.value())
+    };
+    // A small picture has its database below, as the first picture.
+    let (database, last) = (
+        place("database:postgresql"),
+        place("ruby-file:app/models/room.rb"),
+    );
+    assert!(database.1 > last.1);
+    assert!(models.path.iter().all(|item| item.x.value() > 0.0));
+
+    // Beside a tall folder with nothing at its right, it is at the right.
+    let mut map = desk();
+    let base = "ruby-folder:app/models";
+    for at in 0..12 {
+        let path = format!("app/models/m{at:02}.rb");
+        map.parts.push(file(&path, base));
+    }
+    let mut tall = super::changed::core(made(map.parts, map.relations), &[]);
+    for at in 0..12 {
+        let own = [(format!("table_{at}"), Access::default())];
+        let path = format!("app/models/m{at:02}.rb");
+        tall.work.models.insert(path, own.into_iter().collect());
+    }
+    let tall = drawn(&tall, base);
+    let find = |part: &str| tall.boxes.iter().find(|item| item.part == name(part));
+    let database = find("database:postgresql").expect("the database");
+    let frame = tall.frame.as_ref().expect("the frame");
+    assert!(database.x.value() > frame.x.value() + frame.width.value());
+}

@@ -374,7 +374,7 @@
     },
     {
       "open": "js-folder:apps/web/app",
-      "width": 432,
+      "width": 434,
       "height": 330,
       "rowCount": 2,
       "frame": {
@@ -417,7 +417,7 @@
           "height": 34
         }
       ],
-      "contains": "M385.9 58V84",
+      "contains": "M385.9 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/web/app/page.tsx",

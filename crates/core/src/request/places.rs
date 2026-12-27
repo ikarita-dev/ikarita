@@ -2,7 +2,7 @@
 //! draws them.
 
 use super::drawing::Drawing;
-use super::shapes::{Rect, text_width};
+use super::shapes::{GRID, Rect, text_width};
 use super::{Item, Request};
 use crate::levels::{Band, LevelPicture};
 use crate::places::{
@@ -118,10 +118,29 @@ impl Drawing<'_> {
         };
         // The path is above the middle of the frame.
         let middle = f64::from(frame.x + frame.width / 2);
-        let path = path_places(self.picture, middle, 24.0);
+        let mut path = path_places(self.picture, middle, 24.0);
+        // A long path above a small folder starts at the left border.
+        let first = path.first().map_or(0.0, |first| first.x.value());
+        let cut = f64::from(GRID) - first;
+        if self.request.inside.is_some() && cut > 0.0 {
+            for item in &mut path {
+                item.x = Decimal::of(item.x.value() + cut);
+            }
+        }
+        let ends = path
+            .last()
+            .map_or(0.0, |last| last.x.value() + last.width.value());
+        #[allow(clippy::cast_possible_truncation)]
+        let width = width.max(ends.ceil() as i32 + GRID);
         let contains = path.last().map(|last| {
-            let x = Decimal::of(last.x.value() + last.width.value() / 2.0);
-            format!("M{x} {}V{}", last.y.value() + last.height.value(), frame.y)
+            let x = last.x.value() + last.width.value() / 2.0;
+            let y = last.y.value() + last.height.value();
+            let to = x.min(f64::from(frame.right() - 2 * GRID));
+            let turn = match to < x {
+                true => format!("V{}H{}", y + f64::from(GRID), Decimal::of(to)),
+                false => String::new(),
+            };
+            format!("M{} {y}{turn}V{}", Decimal::of(x), frame.y)
         });
         let rows = &self.layout.rows;
         let mut requests = routed.requests.iter().map(|own| {

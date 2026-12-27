@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:02:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:23:00+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -36,6 +36,15 @@ From the left to the right:
    the folder asks, with `read`, `written` or `read and written`, and `3 of 6
    tables`. The number is for all files of the folder and of the folders in it,
    also the ones with no row.
+
+The picture must fit a screen, so the text stays large. The tables and the
+services leave their place below when the picture is at least 5 % larger then:
+
+- below the open folder, beside a tall column of files at the right;
+- at the right, or below the files at the right, when there is room.
+
+The path above a small folder starts at the left border when it is longer than
+the picture.
 
 A row that says nothing new has no words. The map never guesses: a word is
 there only when a fact of a reader says it.
@@ -70,7 +79,8 @@ again. The order of the rows is:
 2. the files and the folders with a URL;
 3. the files with a word, the ones that ask the most tables and services first,
    then the ones that the most files use;
-4. the folders in it;
+4. the folders in it: the ones with the most files that ask a table or a
+   service first, then the ones that the most files use;
 5. the files with no word. A row says `14 files use it` when it says nothing
    else.
 
@@ -119,8 +129,9 @@ to each file. The card keeps the complete lists (D1086).
 | rows of the open folder | 12 | `+N more` |
 | rows of a folder in it | 6 | `+N more` |
 | files of one folder outside | 6 | `+N more` |
-| files outside in all | 14 | the folder is one box |
+| files outside in all | 14; fewer with more than six folders outside, so the picture is not too tall | the folder is one box |
 | lines of a request or `runs`, one for each row | 4 | one line to the folder |
+| lines of the rows to one database or to one closed box | 6 | one line from the folder |
 | names of tables on the database | 8 | `+N more`, and all of them on the card |
 | services that only files outside ask | 8 with the other ones | `N more outside, in the list` |
 | lines of one box outside to the rows, and of the rows of one folder outside to a database | 4 | one line to or from the folder |

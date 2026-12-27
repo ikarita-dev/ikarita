@@ -154,7 +154,7 @@
           "height": 34
         }
       ],
-      "contains": "M435.6 58V84",
+      "contains": "M435.6 58V70H384V84",
       "boxes": [
         {
           "part": "route-file:apps/help/config/routes.rb",
@@ -342,7 +342,7 @@
     },
     {
       "open": "js-app:apps/web",
-      "width": 384,
+      "width": 407,
       "height": 414,
       "rowCount": 2,
       "frame": {
@@ -385,7 +385,7 @@
           "height": 34
         }
       ],
-      "contains": "M358.6 58V84",
+      "contains": "M358.6 58V70H336V84",
       "boxes": [
         {
           "part": "js-folder:apps/web/app",
@@ -565,8 +565,8 @@
     },
     {
       "open": "js-folder:apps/web/app",
-      "width": 444,
-      "height": 546,
+      "width": 780,
+      "height": 300,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -616,7 +616,7 @@
           "height": 34
         }
       ],
-      "contains": "M441.6 58V84",
+      "contains": "M441.6 58V70H396V84",
       "boxes": [
         {
           "part": "js-folder:apps/web/app/learn",
@@ -652,8 +652,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 144,
-          "y": 336,
+          "x": 552,
+          "y": 84,
           "width": 204,
           "height": 96
         },
@@ -663,8 +663,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 132,
-          "y": 468,
+          "x": 528,
+          "y": 216,
           "width": 228,
           "height": 54
         }
@@ -674,10 +674,10 @@
           "from": "js-app:packages/lessons",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M252 468L252 439",
+          "path": "M648 216L648 187",
           "arrow": {
-            "x": 252,
-            "y": 432,
+            "x": 648,
+            "y": 180,
             "direction": "up"
           }
         },
@@ -685,11 +685,11 @@
           "from": "js-file:apps/web/app/learn/page.tsx",
           "to": "js-app:packages/lessons",
           "removed": false,
-          "path": "M348 216L364 216Q372 216 372 224L372 474Q372 480 366 480L367 480",
+          "path": "M348 204L534 204Q540 204 540 210L540 209",
           "arrow": {
-            "x": 360,
-            "y": 480,
-            "direction": "left"
+            "x": 540,
+            "y": 216,
+            "direction": "down"
           }
         }
       ],
@@ -710,7 +710,7 @@
     },
     {
       "open": "js-folder:apps/web/app/learn",
-      "width": 432,
+      "width": 591,
       "height": 486,
       "rowCount": 2,
       "frame": {
@@ -731,7 +731,7 @@
         {
           "name": null,
           "text": "content-shared",
-          "x": -37.1,
+          "x": 12,
           "y": 24,
           "width": 133.2,
           "height": 34
@@ -739,7 +739,7 @@
         {
           "name": "dir:apps",
           "text": "apps/",
-          "x": 130.1,
+          "x": 179.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -747,7 +747,7 @@
         {
           "name": "js-app:apps/web",
           "text": "web",
-          "x": 236.1,
+          "x": 285.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -755,7 +755,7 @@
         {
           "name": "js-folder:apps/web/app",
           "text": "app",
-          "x": 342.1,
+          "x": 391.2,
           "y": 24,
           "width": 72,
           "height": 34
@@ -763,13 +763,13 @@
         {
           "name": "js-folder:apps/web/app/learn",
           "text": "learn",
-          "x": 448.1,
+          "x": 497.2,
           "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M488.6 58V84",
+      "contains": "M537.7 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:apps/web/app/learn/page.tsx",
@@ -1290,7 +1290,7 @@
           "height": 34
         }
       ],
-      "contains": "M860.6 58V84",
+      "contains": "M860.6 58V70H768V84",
       "boxes": [
         {
           "part": "route-file:apps/help/config/routes.rb",
@@ -1417,7 +1417,7 @@
     },
     {
       "open": "ruby-folder:apps/help/app/models",
-      "width": 972,
+      "width": 1049,
       "height": 408,
       "rowCount": 2,
       "frame": {
@@ -1476,7 +1476,7 @@
           "height": 34
         }
       ],
-      "contains": "M992.6 58V84",
+      "contains": "M992.6 58V70H924V84",
       "boxes": [
         {
           "part": "ruby-folder:apps/help/app/controllers",

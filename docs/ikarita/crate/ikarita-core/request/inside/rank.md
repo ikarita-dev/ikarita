@@ -18,7 +18,7 @@ The description file:
 
 > Orders the rows of a full folder: the rows of the first picture, then URLs, then the files that ask the most, and last the ones with no word.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81.
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81. The code changed after this text.
 
 The doc comment:
 

@@ -83,7 +83,7 @@ impl Files<'_> {
     }
 
     /// `181 URLs`: a file that only names the routes.
-    fn names_urls(&self, at: usize) -> Option<String> {
+    pub(super) fn names_urls(&self, at: usize) -> Option<String> {
         let part = (!self.index.is_folder(at)).then(|| self.part(at))?;
         let mut facts = part.facts.iter();
         let names = facts.any(|fact| fact.name == FactName::Urls);

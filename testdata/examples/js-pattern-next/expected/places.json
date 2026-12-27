@@ -639,7 +639,7 @@
     {
       "open": "js-folder:app",
       "width": 876,
-      "height": 690,
+      "height": 600,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -845,8 +845,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 144,
-          "y": 612,
+          "x": 516,
+          "y": 276,
           "width": 204,
           "height": 54
         }
@@ -867,7 +867,7 @@
           "from": "js-file:components/Form.tsx",
           "to": "js-folder:app/api",
           "removed": false,
-          "path": "M564 129L564 124Q564 120 560 120L440 120Q432 120 432 128L432 364Q432 372 424 372L364 372Q360 372 360 376L360 374",
+          "path": "M816 144L822 144Q828 144 828 150L828 364Q828 372 820 372L364 372Q360 372 360 376L360 374",
           "arrow": {
             "x": 360,
             "y": 381,
@@ -875,30 +875,30 @@
           },
           "word": {
             "text": "requests",
-            "x": 440,
-            "y": 250
+            "x": 564,
+            "y": 363
           }
         },
         {
           "from": "js-folder:app/api",
           "to": "js-file:components/auth.ts",
           "removed": false,
-          "path": "M372 396L556 396Q564 396 564 388L564 202",
+          "path": "M372 396L424 396Q432 396 432 388L432 188Q432 180 440 180L545 180",
           "arrow": {
-            "x": 564,
-            "y": 195,
-            "direction": "up"
+            "x": 552,
+            "y": 180,
+            "direction": "right"
           }
         },
         {
           "from": "vercel-cron:/api/orders",
           "to": "js-folder:app/api",
           "removed": false,
-          "path": "M144 624L116 624Q108 624 108 616L108 402Q108 396 114 396L113 396",
+          "path": "M516 324L452 324Q444 324 444 332L444 364Q444 372 436 372L364 372Q360 372 360 376L360 374",
           "arrow": {
-            "x": 120,
-            "y": 396,
-            "direction": "right"
+            "x": 360,
+            "y": 381,
+            "direction": "down"
           }
         }
       ],
@@ -935,7 +935,7 @@
     },
     {
       "open": "js-folder:app/(shop)",
-      "width": 432,
+      "width": 443,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -978,7 +978,7 @@
           "height": 34
         }
       ],
-      "contains": "M386.5 58V84",
+      "contains": "M386.5 58V70H384V84",
       "boxes": [
         {
           "part": "js-folder:app/(shop)/cart",
@@ -1026,7 +1026,7 @@
     },
     {
       "open": "js-folder:app/(shop)/cart",
-      "width": 432,
+      "width": 489,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -1077,7 +1077,7 @@
           "height": 34
         }
       ],
-      "contains": "M439.5 58V84",
+      "contains": "M439.5 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/(shop)/cart/page.tsx",
@@ -1112,7 +1112,7 @@
     },
     {
       "open": "js-folder:app/@modal",
-      "width": 432,
+      "width": 443,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -1155,7 +1155,7 @@
           "height": 34
         }
       ],
-      "contains": "M386.5 58V84",
+      "contains": "M386.5 58V70H384V84",
       "boxes": [
         {
           "part": "js-folder:app/@modal/(.)photo",
@@ -1202,7 +1202,7 @@
     },
     {
       "open": "js-folder:app/@modal/(.)photo",
-      "width": 432,
+      "width": 516,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -1223,7 +1223,7 @@
         {
           "name": null,
           "text": "js-pattern-next",
-          "x": 0.3,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -1231,7 +1231,7 @@
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 175.3,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1239,7 +1239,7 @@
         {
           "name": "js-folder:app/@modal",
           "text": "@modal",
-          "x": 281.3,
+          "x": 293,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1247,13 +1247,13 @@
         {
           "name": "js-folder:app/@modal/(.)photo",
           "text": "(.)photo",
-          "x": 387.3,
+          "x": 399,
           "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M439.5 58V84",
+      "contains": "M451.2 58V70H384V84",
       "boxes": [
         {
           "part": "js-folder:app/@modal/(.)photo/[id]",
@@ -1299,7 +1299,7 @@
     },
     {
       "open": "js-folder:app/@modal/(.)photo/[id]",
-      "width": 432,
+      "width": 605,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -1320,7 +1320,7 @@
         {
           "name": null,
           "text": "js-pattern-next",
-          "x": -44.3,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -1328,7 +1328,7 @@
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 130.7,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1336,7 +1336,7 @@
         {
           "name": "js-folder:app/@modal",
           "text": "@modal",
-          "x": 236.7,
+          "x": 293,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1344,7 +1344,7 @@
         {
           "name": "js-folder:app/@modal/(.)photo",
           "text": "(.)photo",
-          "x": 342.7,
+          "x": 399,
           "y": 24,
           "width": 86.4,
           "height": 34
@@ -1352,13 +1352,13 @@
         {
           "name": "js-folder:app/@modal/(.)photo/[id]",
           "text": "[id]",
-          "x": 463.1,
+          "x": 519.4,
           "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M499.7 58V84",
+      "contains": "M556 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/@modal/(.)photo/[id]/page.tsx",
@@ -1391,7 +1391,7 @@
     },
     {
       "open": "js-folder:app/_lib",
-      "width": 432,
+      "width": 436,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -1434,7 +1434,7 @@
           "height": 34
         }
       ],
-      "contains": "M386.5 58V84",
+      "contains": "M386.5 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/_lib/page.tsx",
@@ -1846,7 +1846,7 @@
         {
           "name": null,
           "text": "js-pattern-next",
-          "x": -22.7,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -1854,7 +1854,7 @@
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 152.3,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1862,7 +1862,7 @@
         {
           "name": "js-folder:app/api",
           "text": "api",
-          "x": 258.3,
+          "x": 293,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1870,7 +1870,7 @@
         {
           "name": "js-folder:app/api/auth",
           "text": "auth",
-          "x": 364.3,
+          "x": 399,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1878,13 +1878,13 @@
         {
           "name": "js-folder:app/api/auth/[...all]",
           "text": "[...all]",
-          "x": 470.3,
+          "x": 505,
           "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M522.5 58V84",
+      "contains": "M557.2 58V70H444V84",
       "boxes": [
         {
           "part": "js-file:app/api/auth/[...all]/route.ts",
@@ -1958,7 +1958,7 @@
     },
     {
       "open": "js-folder:app/api/broken",
-      "width": 432,
+      "width": 500,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -1979,7 +1979,7 @@
         {
           "name": null,
           "text": "js-pattern-next",
-          "x": 8.1,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -1987,7 +1987,7 @@
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 183.1,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -1995,7 +1995,7 @@
         {
           "name": "js-folder:app/api",
           "text": "api",
-          "x": 289.1,
+          "x": 293,
           "y": 24,
           "width": 72,
           "height": 34
@@ -2003,13 +2003,13 @@
         {
           "name": "js-folder:app/api/broken",
           "text": "broken",
-          "x": 395.1,
+          "x": 399,
           "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M439.5 58V84",
+      "contains": "M443.4 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/api/broken/route.ts",
@@ -2067,7 +2067,7 @@
     },
     {
       "open": "js-folder:app/api/orders",
-      "width": 888,
+      "width": 946,
       "height": 366,
       "rowCount": 2,
       "frame": {
@@ -2118,7 +2118,7 @@
           "height": 34
         }
       ],
-      "contains": "M889.5 58V84",
+      "contains": "M889.5 58V70H840V84",
       "boxes": [
         {
           "part": "js-folder:components",
@@ -2311,7 +2311,7 @@
     },
     {
       "open": "js-folder:app/blog/[slug]",
-      "width": 432,
+      "width": 500,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -2332,7 +2332,7 @@
         {
           "name": null,
           "text": "js-pattern-next",
-          "x": 8.1,
+          "x": 12,
           "y": 24,
           "width": 141,
           "height": 34
@@ -2340,7 +2340,7 @@
         {
           "name": "js-folder:app",
           "text": "app",
-          "x": 183.1,
+          "x": 187,
           "y": 24,
           "width": 72,
           "height": 34
@@ -2348,7 +2348,7 @@
         {
           "name": "js-folder:app/blog",
           "text": "blog",
-          "x": 289.1,
+          "x": 293,
           "y": 24,
           "width": 72,
           "height": 34
@@ -2356,13 +2356,13 @@
         {
           "name": "js-folder:app/blog/[slug]",
           "text": "[slug]",
-          "x": 395.1,
+          "x": 399,
           "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M439.5 58V84",
+      "contains": "M443.4 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/blog/[slug]/page.tsx",
@@ -2730,7 +2730,7 @@
     },
     {
       "open": "js-folder:legacy/pages/api",
-      "width": 432,
+      "width": 488,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -2781,7 +2781,7 @@
           "height": 34
         }
       ],
-      "contains": "M439.5 58V84",
+      "contains": "M439.5 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:legacy/pages/api/hello.ts",
@@ -2816,7 +2816,7 @@
     },
     {
       "open": "js-folder:legacy/pages/blog",
-      "width": 432,
+      "width": 489,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -2867,7 +2867,7 @@
           "height": 34
         }
       ],
-      "contains": "M439.5 58V84",
+      "contains": "M439.5 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:legacy/pages/blog/[id].tsx",

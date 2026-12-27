@@ -38,8 +38,8 @@ pub struct Work {
     pub tables: BTreeMap<String, Vec<String>>,
     /// The tables that each file reads and writes itself (33i).
     pub asked: BTreeMap<String, BTreeMap<String, Access>>,
-    /// The tables that each class of a model stands for (33f); its reader
-    /// does not say which code reads or writes them.
+    /// The tables that each class of a model stands for (33f): this does not
+    /// say which code reads or writes them.
     pub models: BTreeMap<String, BTreeMap<String, Access>>,
     /// The files that a request passes from one to the next (33i).
     pub steps: BTreeMap<String, BTreeSet<String>>,
@@ -90,7 +90,8 @@ impl Access {
 impl Work {
     /// True for an App whose folders have the picture of 33i.
     pub(super) fn opens(&self, app: &Part) -> bool {
-        ["Next.js app", "Rails app", "Rails engine"].contains(&app.word.as_str())
+        let stacks = ["Next.js app", "Rails app", "Rails engine"];
+        stacks.contains(&app.word.as_str())
     }
 
     /// True when no request goes from one file to the other: the code only
@@ -134,7 +135,7 @@ fn files(found: &mut Work, all: &[ReaderFacts]) {
     found.schemas = paths;
     for own in all.iter().flat_map(|own| &own.facts.model_tables) {
         let path = &own.path;
-        if !found.asked.contains_key(path) && !found.schemas.contains_key(path) {
+        if !found.schemas.contains_key(path) {
             let tables = found.models.entry(path.clone()).or_default();
             tables.insert(own.table.clone(), Access::default());
         }

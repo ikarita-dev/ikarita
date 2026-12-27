@@ -47,7 +47,7 @@
     },
     {
       "open": "js-folder:app/javascript",
-      "width": 480,
+      "width": 502,
       "height": 360,
       "rowCount": 1,
       "frame": {
@@ -162,7 +162,7 @@
     },
     {
       "open": "js-folder:app/javascript/controllers",
-      "width": 1008,
+      "width": 1126,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -213,7 +213,7 @@
           "height": 34
         }
       ],
-      "contains": "M1050 58V84",
+      "contains": "M1050 58V70H960V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/application.js",
@@ -619,7 +619,7 @@
     },
     {
       "open": "ruby-folder:app/channels/application_cable",
-      "width": 432,
+      "width": 639,
       "height": 252,
       "rowCount": 1,
       "frame": {
@@ -640,7 +640,7 @@
         {
           "name": null,
           "text": "ruby-rails-importmap",
-          "x": -61.5,
+          "x": 12,
           "y": 24,
           "width": 180,
           "height": 34
@@ -648,7 +648,7 @@
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 152.5,
+          "x": 226,
           "y": 24,
           "width": 72,
           "height": 34
@@ -656,7 +656,7 @@
         {
           "name": "ruby-folder:app/channels",
           "text": "channels",
-          "x": 258.5,
+          "x": 332,
           "y": 24,
           "width": 86.4,
           "height": 34
@@ -664,13 +664,13 @@
         {
           "name": "ruby-folder:app/channels/application_cable",
           "text": "application_cable",
-          "x": 378.9,
+          "x": 452.4,
           "y": 24,
           "width": 174.6,
           "height": 34
         }
       ],
-      "contains": "M466.2 58V84",
+      "contains": "M539.7 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:app/channels/application_cable/channel.rb",
@@ -759,7 +759,7 @@
           "height": 34
         }
       ],
-      "contains": "M418 58V84",
+      "contains": "M418 58V70H408V84",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
@@ -844,7 +844,7 @@
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 912,
+      "width": 943,
       "height": 276,
       "rowCount": 1,
       "frame": {
@@ -887,7 +887,7 @@
           "height": 34
         }
       ],
-      "contains": "M886 58V84",
+      "contains": "M886 58V70H864V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
