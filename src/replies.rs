@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::thread;
+use std::time::SystemTime;
 
 use ikarita_exec::{Shelf, Shelves, Source};
 use ikarita_git::Git;
@@ -31,6 +32,9 @@ const THREADS: usize = 8;
 
 /// A larger file goes to the parse child: it says why it refuses the file.
 const LARGEST: u64 = 16 << 20;
+
+/// The most bytes of the replies of one repository, for all its readers.
+const MOST: u64 = 128 << 20;
 
 /// The programs whose replies stay: this one and the one before it.
 const PROGRAMS: usize = 2;
@@ -240,30 +244,45 @@ impl Drop for ReaderShelf {
                 let _ = self.opened.kept.file(&file).write(&bytes, false);
             }
         });
-        remove_old_programs(&self.opened);
+        remove_old(&self.opened.kept, &self.opened.program.hash, MOST);
     }
 }
 
-/// Deletes the replies of the programs that ran before the last ones.
-fn remove_old_programs(opened: &Opened) {
-    let kept = &opened.kept;
-    let mut others = Vec::new();
+/// Deletes the replies of the programs that ran before the last ones, then the
+/// oldest files over the limit of the repository.
+fn remove_old(kept: &KeptFiles, program: &str, most: u64) {
+    let mut programs = Vec::new();
     for (name, is_folder) in kept.names(FOLDER) {
-        if !is_folder || name == opened.program.hash {
+        if !is_folder {
             continue;
         }
-        let files = kept.names(&format!("{FOLDER}/{name}")).into_iter();
-        let files: Vec<String> = files
-            .map(|(file, _)| format!("{FOLDER}/{name}/{file}"))
-            .collect();
-        let time = files.iter().filter_map(|file| kept.file(file).modified());
-        others.push((time.max(), name, files));
+        let folder = format!("{FOLDER}/{name}");
+        let files = kept.names(&folder).into_iter().filter_map(|(file, _)| {
+            let path = format!("{folder}/{file}");
+            let (time, size) = kept.file(&path).time_and_size()?;
+            Some((time, size, path))
+        });
+        let files: Vec<(SystemTime, u64, String)> = files.collect();
+        let last = files.iter().map(|(time, ..)| *time).max();
+        programs.push((name == program, last, folder, files));
     }
-    others.sort();
-    let extra = (others.len() + 1).saturating_sub(PROGRAMS);
-    for (_, name, files) in others.into_iter().take(extra) {
-        files.iter().for_each(|file| kept.file(file).remove());
-        kept.remove_empty(&format!("{FOLDER}/{name}"));
+    programs.sort();
+    let extra = programs.len().saturating_sub(PROGRAMS);
+    for (.., folder, files) in programs.drain(..extra) {
+        for (.., path) in &files {
+            kept.file(path).remove();
+        }
+        kept.remove_empty(&folder);
+    }
+    let mut files: Vec<_> = programs.into_iter().flat_map(|(.., files)| files).collect();
+    files.sort();
+    let mut size: u64 = files.iter().map(|(_, size, _)| size).sum();
+    for (_, own, path) in files {
+        if size <= most {
+            return;
+        }
+        kept.file(&path).remove();
+        size -= own;
     }
 }
 
@@ -284,3 +303,6 @@ fn source_of(path: &Path) -> Option<Source> {
 fn lock<T>(value: &Mutex<T>) -> MutexGuard<'_, T> {
     value.lock().unwrap_or_else(PoisonError::into_inner)
 }
+
+#[cfg(test)]
+mod tests;

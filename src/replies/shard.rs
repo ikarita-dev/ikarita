@@ -12,7 +12,7 @@ use ikarita_exec::Source;
 /// The most bytes of the replies of one file, before the compression.
 const MOST: usize = 16 << 20;
 
-/// The most bytes of one file: 128 MB for all the files of a reader.
+/// The most bytes of one file.
 const MOST_ON_DISK: usize = 4 << 20;
 
 /// The bytes of replies that this run did not use and that can stay in a

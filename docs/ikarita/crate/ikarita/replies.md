@@ -24,11 +24,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, and 1 relation of a part inside · [`src/replies.rs:14`](../../../../src/replies.rs#L14)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line · [`src/replies.rs:15`](../../../../src/replies.rs#L15)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/replies.rs:16`](../../../../src/replies.rs#L16)
-- [module `ikarita::history`](history.md) · approximate · `use` line, path in the code · [`src/replies.rs:20`](../../../../src/replies.rs#L20)
-- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/replies.rs:80`](../../../../src/replies.rs#L80)
+- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, and 1 relation of a part inside · [`src/replies.rs:15`](../../../../src/replies.rs#L15)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line · [`src/replies.rs:16`](../../../../src/replies.rs#L16)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/replies.rs:17`](../../../../src/replies.rs#L17)
+- [module `ikarita::history`](history.md) · approximate · `use` line, path in the code · [`src/replies.rs:21`](../../../../src/replies.rs#L21)
+- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/replies.rs:84`](../../../../src/replies.rs#L84)
 
 Indirect: 47 more parts, through the parts above.
 

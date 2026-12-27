@@ -167,9 +167,16 @@ impl Kept<'_> {
 
     /// The modification time of the file, when it is a regular one.
     pub fn modified(&self) -> Option<SystemTime> {
+        self.time_and_size().map(|(time, _)| time)
+    }
+
+    /// The modification time and the bytes of the file, when it is a regular
+    /// one.
+    pub fn time_and_size(&self) -> Option<(SystemTime, u64)> {
         let place = Place::open(&self.files.common, &self.path).ok()?;
         let file = place.open_file(OFlags::RDONLY).ok()??;
-        file.metadata().ok()?.modified().ok()
+        let meta = file.metadata().ok()?;
+        Some((meta.modified().ok()?, meta.len()))
     }
 
     /// Sets the modification time to now; a failure is ignored.

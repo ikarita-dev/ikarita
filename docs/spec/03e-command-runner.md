@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments; and the parse child, in which the Rust and Go readers parse their files."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:26:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:44:43+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -279,8 +279,9 @@ when the request and the bytes of the file are the same:
   ignored: the run parses.
 - **The size.** The replies that the last run used, and older ones of at most
   the same size (or 512 KB for each file, before the compression, when that is
-  more); at most 4 contents of one code file. A file has at most 4 MB, so a
-  reader has at most 128 MB. Measured: 0.6 MB for 850 files of a usual web app
+  more); at most 4 contents of one code file. A file has at most 4 MB, and all
+  the files of a repository together at most **128 MB**: after a write, the
+  oldest files over it go. Measured: 0.6 MB for 850 files of a usual web app
   and 14 MB for 10 000 files of 5 KB.
 - With no secret of the user (13a) and with the variable of the tests, the run
   keeps nothing and finds nothing.

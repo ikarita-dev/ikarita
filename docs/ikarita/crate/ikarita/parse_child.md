@@ -39,7 +39,7 @@ Indirect: 48 more parts, through the parts above.
 - [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:13`](../../../../src/main.rs#L13)
 - [module `ikarita::commands`](commands.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands.rs:180`](../../../../src/commands.rs#L180)
 - [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:61`](../../../../src/comment_reader.rs#L61)
-- [module `ikarita::replies`](replies.md) · approximate · path in the code · [`src/replies.rs:80`](../../../../src/replies.rs#L80)
+- [module `ikarita::replies`](replies.md) · approximate · path in the code · [`src/replies.rs:84`](../../../../src/replies.rs#L84)
 
 Indirect: 24 more parts, through the parts above.
 
