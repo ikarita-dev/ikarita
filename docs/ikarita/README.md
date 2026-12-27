@@ -51,7 +51,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/compare.rs:84`](../../src/compare.rs#L84)
   - [`src/description_file.rs:142`](../../src/description_file.rs#L142)
   - [`src/description_file/conflict.rs:15`](../../src/description_file/conflict.rs#L15)
-  - [`src/folder.rs:210`](../../src/folder.rs#L210)
+  - [`src/folder.rs:232`](../../src/folder.rs#L232)
   - [`src/history/old_map.rs:129`](../../src/history/old_map.rs#L129)
   - [`src/replies.rs:117`](../../src/replies.rs#L117)
   - [`src/sharing/record.rs:120`](../../src/sharing/record.rs#L120)
@@ -87,7 +87,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 953 parts have no description.
+0 of 954 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

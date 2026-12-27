@@ -2,7 +2,7 @@
 //! action of each file for `map`, with the checks 1 and 2 of the safety
 //! rule, and the group of each file for `check`.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fs;
 use std::path::Path;
 
@@ -113,6 +113,14 @@ fn full(file: &MapFile) -> String {
     format!("{}/{}", map_folder(), file.path)
 }
 
+/// The bytes of the files of the tool that the list read, by their path.
+fn bytes_of(listed: &[FolderFile]) -> HashMap<&str, &[u8]> {
+    let read = listed
+        .iter()
+        .filter_map(|file| Some((file.path.as_str(), file.bytes.as_deref()?)));
+    read.collect()
+}
+
 /// Makes the plan of `map`, after the checks 1 and 2 of the safety rule.
 /// `listed` are the files of the tree in the folder; `disk` what the walk
 /// of the folder found; `gitlinks` the gitlinks of the index at `docs`
@@ -159,10 +167,17 @@ pub fn plan(
     if let Some(path) = repository {
         return Err(Blocked::RepositoryInside(path.clone()));
     }
+    let read = bytes_of(listed);
     let mut plan = Plan::default();
     let mut actions = BTreeMap::new();
     for file in files {
         let path = full(file);
+        // The list saw a file of the tool with these bytes: nothing to write.
+        if read.get(path.as_str()) == Some(&file.bytes.as_slice()) {
+            actions.insert(path, Action::Unchanged);
+            continue;
+        }
+        // The tool writes here: look again what is there now.
         check_place(root, &path)?;
         let action = if has_bytes(root, &path, &file.bytes) {
             Action::Unchanged
@@ -267,6 +282,11 @@ pub fn groups(
         .iter()
         .map(|file| (file.path.as_str(), file.kind))
         .collect();
+    let read = bytes_of(listed);
+    let is_same = |path: &str, bytes: &[u8]| match read.get(path) {
+        Some(found) => *found == bytes,
+        None => has_bytes(root, path, bytes),
+    };
     let mut found = BTreeMap::new();
     let mut same = 0;
     let mut map_paths = BTreeSet::new();
@@ -276,7 +296,7 @@ pub fn groups(
             None => Some(Group::Missing),
             Some(Kind::Foreign | Kind::Descriptions) => Some(Group::Foreign),
             Some(_) if different.contains(&path) => Some(Group::Different),
-            Some(_) if has_bytes(root, &path, &file.bytes) => None,
+            Some(_) if is_same(&path, &file.bytes) => None,
             Some(_) => Some(Group::Different),
         };
         match group {

@@ -226,3 +226,16 @@ fn only_the_files_of_the_tree_count_for_check() {
     );
     assert_eq!(same, 0);
 }
+
+#[test]
+fn a_file_that_a_person_wrote_after_the_list_is_not_overwritten() {
+    let root = Root::new();
+    root.write("docs/ikarita/a.md", PAGE);
+    let listed = listed(&root.0, &paths(&root.0));
+    root.write("docs/ikarita/a.md", "a person wrote it");
+    let files = [file("a.md", "new bytes")];
+    assert_eq!(
+        plan(&root.0, &files, &listed, &OnDisk::default(), &[]),
+        Err(Blocked::Foreign("docs/ikarita/a.md".to_owned()))
+    );
+}

@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- `map`, `check` and the hook read each file of the committed map one time ([09a](/spec/09a-committed-map.md), D1106), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 - `open` in a terminal answers before it starts the browser ([23b](/spec/23b-local-server.md), D1105), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 - A run keeps the replies of the parse children and parses only the files that changed ([03e](/spec/03e-command-runner.md), D1104), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 - The maps, ages and looks that ikarita keeps in the git folder have a code with a secret of the user, so a false one of somebody else counts as missing ([13a](/spec/13a-compared-point.md), D1103), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.

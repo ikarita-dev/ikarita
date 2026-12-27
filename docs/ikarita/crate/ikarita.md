@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 45 parts inside, 9 related parts outside and 276 relations.
+This part has 45 parts inside, 9 related parts outside and 277 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -110,7 +110,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::comment_reader`](ikarita/comment_reader.md) · The comments of the files of a tree for the hash of the code (29a, D595): asks the reader of each language, in its parse child when the tool has one (03e), as for the parse of the map. · uses 6, used by 3
 - [module `ikarita::compare`](ikarita/compare.md) · The map files against the folder (09a, "The safety rule"; 10b): the action of each file for `map`, with the checks 1 and 2 of the safety rule, and the group of each file for `check`. · uses 4, used by 3
 - [module `ikarita::defects`](ikarita/defects.md) · Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message. · uses 2, used by 3
-- [module `ikarita::folder`](ikarita/folder.md) · The files of the map folder `docs/<name>/` (09a, which files are files of the tool): each file of the tree in the folder is a file of the tool, a foreign file, or a temporary file that a run left. · uses 4, used by 7
+- [module `ikarita::folder`](ikarita/folder.md) · The files of the map folder `docs/<name>/` (09a, which files are files of the tool): each file of the tree in the folder is a file of the tool, a foreign file, or a temporary file that a run left. · uses 5, used by 7
 - [module `ikarita::merge_driver`](ikarita/merge_driver.md) · `<name> merge-driver <base> <current> <other> <path>` (11d): the merge driver of the map folder, which git runs for each file of `docs/<name>/` that both branches changed. · uses 4, used by 1
 - [module `ikarita::output`](ikarita/output.md) · Standard output and standard error (10a): the result on standard output, each error, warning and note on standard error with the prefix `<name>: `, colour only where it is allowed, and the items of `warnings` of the JSON result. · uses 4, used by 8
 - [module `ikarita::position`](ikarita/position.md) · The position text that `open` and `share` take (10a, "The position text"; 12f, "The text"): the strict check of its steps 1 to 4, and its canonical text, which becomes `start` of the snapshot (14a). · uses 2, used by 2
@@ -132,7 +132,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::json_edits`](ikarita/json_edits.md) · Finds the edits that make one JSON value from another one. · uses 0, used by 1
 - [module `ikarita::leaving`](ikarita/leaving.md) · Decides which new files a page or a share that leaves the computer must not name: each file in no commit, except the one that a part of code comes from and the file by which a reader finds an App. · uses 4, used by 2
 - [module `ikarita::levels_json`](ikarita/levels_json.md) · The JSON form of the levels (07b, "The lines of a level", "The data of a level for the views"): the names of the keys of 07b, in the form of the map data (02c). · uses 2, used by 1
-- [module `ikarita::place`](ikarita/place.md) · A file below a trusted folder, reached through the handle of each folder on its way (09a, 13a): no symbolic link is followed, so nothing is read, written or deleted outside of the trusted folder, also when a folder is replaced by a link during the run. · uses 0, used by 6
+- [module `ikarita::place`](ikarita/place.md) · A file below a trusted folder, reached through the handle of each folder on its way (09a, 13a): no symbolic link is followed, so nothing is read, written or deleted outside of the trusted folder, also when a folder is replaced by a link during the run. · uses 0, used by 7
 - [module `ikarita::places_json`](ikarita/places_json.md) · The JSON form of the places (08a, "The output"; 08b, "The text form"): the names of the keys of 08a, in the form of the map data (02c), and each number in the text form of 08b. · uses 2, used by 1
 - [module `ikarita::reach_json`](ikarita/reach_json.md) · Writes, in the data of the page, the routes that reach each file. · uses 2, used by 1
 - [module `ikarita::readers`](ikarita/readers.md) · The fixed list of readers (16a, 03a, D75): the core gets it as an argument, so it does not depend on a reader. · uses 1, used by 3

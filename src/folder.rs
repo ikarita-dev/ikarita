@@ -6,7 +6,8 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
-use crate::guarded::start_inside;
+use crate::guarded::{START, start_inside};
+use crate::place::Folders;
 use ikarita_core::map_folder;
 use ikarita_model::NAME;
 
@@ -29,6 +30,9 @@ pub enum Kind {
 pub struct FolderFile {
     pub path: String,
     pub kind: Kind,
+    /// The bytes of a file of the tool, as the list read them. None for a
+    /// file that is not of the tool or that is larger than the start.
+    pub bytes: Option<Vec<u8>>,
 }
 
 /// The prefix of each path in the map folder, from the root.
@@ -45,17 +49,27 @@ pub fn is_temporary_name(name: &str) -> bool {
 
 /// The files of the tree in the map folder: each path of the list that is
 /// in the folder and exists on the disk, with its kind, in the order of
-/// the list.
+/// the list. Each file is opened one time, and its bytes are also the ones
+/// that the plan and `check` compare.
 #[must_use]
 pub fn listed(root: &Path, paths: &[String]) -> Vec<FolderFile> {
     let prefix = prefix();
+    let mut folders = Folders::new(root);
     paths
         .iter()
         .filter(|path| path.starts_with(&prefix))
         .filter_map(|path| {
-            kind(root, path).map(|kind| FolderFile {
+            let name = path.rsplit('/').next().unwrap_or(path);
+            let read = folders.read(path, START);
+            let (kind, bytes) = match read.filter(|_| !is_temporary_name(name)) {
+                Some(bytes) => (kind_of(path, name, &bytes), Some(bytes)),
+                None => (kind(root, path)?, None),
+            };
+            let whole = |bytes: &Vec<u8>| kind == Kind::Own && bytes.len() as u64 <= START;
+            Some(FolderFile {
                 path: path.clone(),
                 kind,
+                bytes: bytes.filter(whole),
             })
         })
         .collect()
@@ -128,11 +142,19 @@ pub fn kind(root: &Path, relative: &str) -> Option<Kind> {
     if is_temporary_name(&name) {
         return Some(Kind::Temporary);
     }
-    Some(match start_inside(root, relative) {
-        Some(bytes) if is_own(&name, &bytes) => Kind::Own,
-        Some(bytes) if is_descriptions(relative, &bytes) => Kind::Descriptions,
-        _ => Kind::Foreign,
-    })
+    let start = start_inside(root, relative);
+    Some(start.map_or(Kind::Foreign, |bytes| kind_of(relative, &name, &bytes)))
+}
+
+/// The kind of a regular file by its first bytes.
+fn kind_of(path: &str, name: &str, bytes: &[u8]) -> Kind {
+    if is_own(name, bytes) {
+        Kind::Own
+    } else if is_descriptions(path, bytes) {
+        Kind::Descriptions
+    } else {
+        Kind::Foreign
+    }
 }
 
 /// True for a description file (29a, "The map folder and its files"): a

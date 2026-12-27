@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:58:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:04:26+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -157,6 +157,12 @@ it computed the map files, `map` does these steps:
    files and its new empty folders by their paths.
 5. Leave each foreign file as it is; print one warning for each, with its
    path from the root.
+   The read of the folder opens each file of the tree one time (D1106): the
+   handle of a folder stays open for all the files in it, and the bytes that
+   say what a file is are also the bytes that step 3 and `check` compare. A
+   file on a link, in another git repository, over 64 000 bytes, or with
+   other bytes than its page is looked at again by itself when the tool makes
+   the plan. So the tool does not use an old look to replace a file.
 6. Remove each empty folder inside `docs/ikarita/`, the deepest first; not
    `docs/ikarita/` itself. Never touch a file or a folder outside it.
    The walks of the folder (the temporary files, the empty folders) never

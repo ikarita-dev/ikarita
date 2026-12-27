@@ -17,7 +17,7 @@ pub const OVER_MOST: &str = "it is larger than 16000000 bytes (16 MB)";
 /// The most bytes of a file in the git folder: a cache has the whole map.
 const MOST_KEPT: u64 = 256_000_000;
 /// The start of a file that says if it is one of the tool.
-const START: u64 = 64_000;
+pub const START: u64 = 64_000;
 
 /// The bytes of a file of the working folder, by its path from the root.
 ///

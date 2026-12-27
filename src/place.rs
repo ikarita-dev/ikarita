@@ -15,6 +15,10 @@ use rustix::io::Errno;
 /// The words of a folder on the way that is a link.
 pub const LINK_ON_WAY: &str = "a folder on its path is a symbolic link";
 
+mod folders;
+
+pub use folders::Folders;
+
 const FOLDER: OFlags = OFlags::RDONLY
     .union(OFlags::DIRECTORY)
     .union(OFlags::CLOEXEC);
@@ -50,6 +54,20 @@ fn enter(folder: &OwnedFd, name: &str) -> io::Result<OwnedFd> {
             Some(_) => io::Error::other("a file is where a folder must be"),
         }
     })
+}
+
+/// The regular file of the name in the open folder; `None` for a thing that is
+/// not a regular file.
+fn open_regular(folder: &OwnedFd, name: &str, access: OFlags) -> io::Result<Option<File>> {
+    match kind(folder, name) {
+        Some(FileType::Symlink) => return Err(io::Error::other("it is a symbolic link")),
+        // The type comes first: no open of a socket or a device.
+        Some(kind) if kind != FileType::RegularFile => return Ok(None),
+        _ => {}
+    }
+    let flags = access | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC | OFlags::NOCTTY;
+    let file = File::from(rustix::fs::openat(folder, name, flags, Mode::empty())?);
+    Ok(file.metadata()?.is_file().then_some(file))
 }
 
 impl Place {
@@ -157,16 +175,7 @@ impl Place {
     ///
     /// As `read`.
     pub fn open_file(&self, access: OFlags) -> io::Result<Option<File>> {
-        match kind(&self.folder, &self.name) {
-            Some(FileType::Symlink) => return Err(io::Error::other("it is a symbolic link")),
-            // The type comes first: no open of a socket or a device.
-            Some(kind) if kind != FileType::RegularFile => return Ok(None),
-            _ => {}
-        }
-        let flags = access | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC | OFlags::NOCTTY;
-        let file = rustix::fs::openat(&self.folder, &self.name, flags, Mode::empty())?;
-        let file = File::from(file);
-        Ok(file.metadata()?.is_file().then_some(file))
+        open_regular(&self.folder, &self.name, access)
     }
 
     /// Opens the file for a lock, and makes it when it is missing.
