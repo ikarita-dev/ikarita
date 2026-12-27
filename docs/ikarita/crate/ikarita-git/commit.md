@@ -24,6 +24,8 @@ None.
 
 - [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/commit.rs:6`](../../../../crates/git/src/commit.rs#L6)
 
+Indirect: 2 more parts, through the parts above.
+
 ## Used by
 
 None.

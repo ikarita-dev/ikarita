@@ -44,7 +44,9 @@ None.
 
 ## Uses
 
-None.
+- [module `ikarita-git::reading`](reading.md) · approximate · `use` line · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -62,9 +64,11 @@ flowchart TB
   crate__ikarita_git__commit["module commit"]
   crate__ikarita_git__gitlinks["module gitlinks"]
   crate__ikarita_git__history["module history"]:::this
+  crate__ikarita_git__reading["module reading"]
   crate__ikarita_git__changes -.-> crate__ikarita_git__history
   crate__ikarita_git__commit -.-> crate__ikarita_git__history
   crate__ikarita_git__gitlinks -.-> crate__ikarita_git__history
+  crate__ikarita_git__history -.-> crate__ikarita_git__reading
   classDef this stroke-width:3px
 ```
 

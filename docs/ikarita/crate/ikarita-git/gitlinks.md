@@ -26,6 +26,8 @@ None.
 
 - [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/gitlinks.rs:7`](../../../../crates/git/src/gitlinks.rs#L7)
 
+Indirect: 2 more parts, through the parts above.
+
 ## Used by
 
 None.

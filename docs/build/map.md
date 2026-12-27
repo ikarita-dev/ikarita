@@ -201,7 +201,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.44` is the addresses of the Livewire components of a Laravel app (`33b`, D1060 to
   D1063): it is released, with no new crate.
   `0.1.0-alpha.45` is the first picture that starts at the main file of the routes, with true numbers
-  of URLs (`33b`, `33c`, D1070 to D1074): it is prepared, with no new crate.
+  of URLs (`33b`, `33c`, D1070 to D1074): it is released, with no new crate.
   `0.1.0-alpha.46` is the comment in a pull request (`37a`, `37b`, D1040 to D1057): it is prepared, with
   no new crate.
   `0.1.0-alpha.47` is a legend that is easy to close (`12c`, D1075), only a repair: it is in build, with

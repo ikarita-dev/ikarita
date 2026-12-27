@@ -74,7 +74,7 @@ impl Git {
         }
         let args = ["diff", "--quiet", "--no-ext-diff", "HEAD", "--", path];
         let more = variables(&LITERAL);
-        let finished = self.call_with(top, &args, COMMAND, &more, None)?;
+        let finished = self.diff_working(top, &args, &more)?;
         match finished.code {
             Some(0) => Ok(true),
             Some(1) => Ok(false),
