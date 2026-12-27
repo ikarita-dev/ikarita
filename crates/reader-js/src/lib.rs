@@ -26,6 +26,7 @@ mod doc;
 mod entries;
 mod entry;
 mod env;
+mod exact;
 mod exports;
 mod facts;
 mod framework;

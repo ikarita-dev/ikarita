@@ -61,7 +61,7 @@ flowchart TB
 
 ## Inside
 
-This part has 54 parts inside, 2 related parts outside and 256 relations.
+This part has 55 parts inside, 2 related parts outside and 256 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -70,6 +70,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-js::comments`](ikarita-reader-js/comments.md) · The comments of a TypeScript or JavaScript file and of a component file (29a, D595), from the tree of its parse. · uses 3, used by 0
+- [module `ikarita-reader-js::exact`](ikarita-reader-js/exact.md) · The lists of the facts with no spare room. · uses 0, used by 0
 - [module `ikarita-reader-js::facts`](ikarita-reader-js/facts.md) · The facts of a run (19a to 19c): the parts, the relations of the imports and of the `package.json` files, the files that are not owned, and what the map did not look for. · uses 22, used by 0
 
 ### Row 2

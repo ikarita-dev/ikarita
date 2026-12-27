@@ -162,7 +162,7 @@ impl ReaderShelf {
         let mut shard = lock(&self.shards[number]);
         if !shard.is_read() {
             let bytes = self.opened.kept.file(&self.path(number)).read();
-            *shard = Shard::from_bytes(&bytes.unwrap_or_default());
+            *shard = Shard::from_bytes(bytes.unwrap_or_default());
         }
         shard
     }
@@ -218,6 +218,7 @@ impl Shelf for ReaderShelf {
                     None => lock(&missing).push(*at),
                 }
             }
+            shard.free();
         });
         let mut missing = missing.into_inner().unwrap_or_else(PoisonError::into_inner);
         missing.sort_unstable();
@@ -239,7 +240,7 @@ impl Drop for ReaderShelf {
             return;
         }
         self.each(|number| {
-            if let Some(bytes) = lock(&self.shards[number]).to_bytes() {
+            if let Some(bytes) = lock(&self.shards[number]).packed() {
                 let file = self.path(number);
                 let _ = self.opened.kept.file(&file).write(&bytes, false);
             }

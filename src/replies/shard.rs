@@ -33,31 +33,58 @@ pub(super) struct Shard {
     /// The entries of each request, by its hash.
     slots: HashMap<Source, Vec<usize>>,
     changed: bool,
+    /// The bytes of the file, still compressed, and the number of its entries:
+    /// they are the first ones.
+    file: Vec<u8>,
+    of_file: usize,
 }
 
 struct Entry {
     slot: Source,
     source: Source,
-    reply: Vec<u8>,
+    /// None: the text is only in the bytes of the file (`free`).
+    reply: Option<Vec<u8>>,
     used: bool,
 }
 
 impl Shard {
     /// The entries of a file; none for one that is not whole.
-    pub(super) fn from_bytes(bytes: &[u8]) -> Shard {
+    pub(super) fn from_bytes(file: Vec<u8>) -> Shard {
+        let found = decode(&file).unwrap_or_default();
         let mut shard = Shard {
             entries: Some(Vec::new()),
+            of_file: found.len(),
+            file,
             ..Shard::default()
         };
-        for (slot, source, reply) in decode(bytes).unwrap_or_default() {
+        for (slot, source, reply) in found {
             shard.add(Entry {
                 slot,
                 source,
-                reply,
+                reply: Some(reply),
                 used: false,
             });
         }
         shard
+    }
+
+    /// Frees the texts that are in the file: a reader takes each one time.
+    pub(super) fn free(&mut self) {
+        for entry in self.entries.iter_mut().flatten().take(self.of_file) {
+            entry.reply = None;
+        }
+    }
+
+    /// Reads the freed texts again, from the same bytes.
+    fn fill(&mut self) {
+        let entries = self.entries.as_deref_mut().unwrap_or_default();
+        if entries.iter().all(|entry| entry.reply.is_some()) {
+            return;
+        }
+        let found = decode(&self.file).unwrap_or_default();
+        for (entry, (_, _, reply)) in entries.iter_mut().zip(found) {
+            entry.reply.get_or_insert(reply);
+        }
     }
 
     pub(super) fn is_read(&self) -> bool {
@@ -75,24 +102,29 @@ impl Shard {
 
     /// The reply to the request for this content.
     pub(super) fn reply(&mut self, slot: &Source, source: &Source) -> Option<Vec<u8>> {
-        let entries = self.entries.as_mut()?;
-        let at = self.slots.get(slot)?;
-        let at = at.iter().find(|at| entries[**at].source == *source)?;
-        let entry = &mut entries[*at];
+        let at = self.find(slot, source)?;
+        self.fill();
+        let entry = self.entries.as_mut()?.get_mut(at)?;
         entry.used = true;
-        Some(entry.reply.clone())
+        entry.reply.clone()
+    }
+
+    fn find(&self, slot: &Source, source: &Source) -> Option<usize> {
+        let entries = self.entries.as_ref()?;
+        let mut same = self.slots.get(slot)?.iter();
+        same.find(|at| entries[**at].source == *source).copied()
     }
 
     /// Keeps a new reply.
     pub(super) fn keep(&mut self, slot: Source, source: Source, reply: &[u8]) {
-        if self.reply(&slot, &source).is_some() {
+        if self.find(&slot, &source).is_some() {
             return;
         }
         self.changed = true;
         self.add(Entry {
             slot,
             source,
-            reply: reply.to_owned(),
+            reply: Some(reply.to_owned()),
             used: true,
         });
     }
@@ -108,11 +140,15 @@ impl Shard {
 
     /// The bytes of the file, when it changes: the entries of this run, then
     /// the older ones that have room.
-    pub(super) fn to_bytes(&self) -> Option<Vec<u8>> {
-        let entries = self.entries.as_ref().filter(|_| self.changed)?;
+    pub(super) fn packed(&mut self) -> Option<Vec<u8>> {
+        if !self.changed {
+            return None;
+        }
+        self.fill();
+        let entries = self.entries.as_ref()?;
         let mut most = MOST;
         loop {
-            let bytes = packed(entries, most)?;
+            let bytes = pack(entries, most)?;
             if bytes.len() <= MOST_ON_DISK {
                 return Some(bytes);
             }
@@ -122,8 +158,8 @@ impl Shard {
 }
 
 /// The compressed entries that have room in `most` bytes.
-fn packed(entries: &[Entry], most: usize) -> Option<Vec<u8>> {
-    let size = |entry: &Entry| HEAD + entry.reply.len();
+fn pack(entries: &[Entry], most: usize) -> Option<Vec<u8>> {
+    let size = |entry: &Entry| HEAD + entry.reply.as_ref().map_or(0, Vec::len);
     let (used, old): (Vec<_>, Vec<_>) = entries.iter().partition(|entry| entry.used);
     let used_bytes: usize = used.iter().map(|entry| size(entry)).sum();
     let mut room = most.min(used_bytes + used_bytes.max(OLD));
@@ -136,8 +172,9 @@ fn packed(entries: &[Entry], most: usize) -> Option<Vec<u8>> {
             continue;
         }
         room -= size(entry);
-        let length = u32::try_from(entry.reply.len()).ok()?.to_le_bytes();
-        for part in [&entry.slot[..], &entry.source, &length, &entry.reply] {
+        let reply = entry.reply.as_deref()?;
+        let length = u32::try_from(reply.len()).ok()?.to_le_bytes();
+        for part in [&entry.slot[..], &entry.source, &length, reply] {
             out.write_all(part).ok()?;
         }
     }

@@ -37,6 +37,7 @@ pub(crate) struct Import {
 /// What the reader takes from one code file.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct JsFile {
+    #[serde(deserialize_with = "crate::exact::list")]
     pub imports: Vec<Import>,
     /// The first line of an import whose module is not a fixed text.
     pub dynamic: Option<u32>,
@@ -83,6 +84,7 @@ pub(crate) struct JsFile {
     pub default_export: Option<u32>,
     /// Its statements at the top, and the names that it gives from another
     /// place.
+    #[serde(deserialize_with = "crate::exact::list")]
     pub blocks: Vec<crate::blocks::Block>,
     pub exports: Vec<crate::blocks::Export>,
     /// The line of the tag of the first script block of a component file

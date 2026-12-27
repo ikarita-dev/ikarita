@@ -31,10 +31,12 @@ pub(crate) struct Block {
     /// The names that it declares; `default` for `export default`. A
     /// statement with no name runs when the file loads.
     #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(deserialize_with = "crate::exact::list")]
     pub names: Vec<String>,
     /// The names of the file that its code uses: `repairs`, or `db.find` for a
     /// name of a whole module.
     #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(deserialize_with = "crate::exact::list")]
     pub uses: Vec<String>,
     /// The modules that it loads by a call, `import("./x")`.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -46,6 +48,7 @@ pub(crate) struct Block {
     /// `users.find` for each name of the file with a member, `users` for one
     /// with none.
     #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(deserialize_with = "crate::exact::list")]
     pub members: Vec<String>,
     /// It gives an address to a library: `new OpenAI({ baseURL })`.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
