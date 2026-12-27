@@ -32,6 +32,8 @@ None.
 
 - [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/changes.rs:13`](../../../../crates/git/src/changes.rs#L13)
 
+Indirect: 2 more parts, through the parts above.
+
 ## Used by
 
 - [module `ikarita-git::renames`](renames.md) · approximate · `use` line, path in the code · [`crates/git/src/renames.rs:5`](../../../../crates/git/src/renames.rs#L5)

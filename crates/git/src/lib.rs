@@ -22,6 +22,7 @@ mod history;
 mod hooks;
 mod ignore;
 mod index;
+mod reading;
 mod reasons;
 mod renames;
 mod replace;
@@ -33,6 +34,7 @@ mod working;
 use std::ffi::{OsStr, OsString};
 use std::os::unix::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
 use ikarita_exec::{Call, CallError, Finished, find_program};
@@ -68,6 +70,8 @@ pub struct Git {
     /// The name of the tool, the start of the name of each temporary
     /// folder of the tool (13a).
     name: String,
+    /// A working folder and its index, when a call needed it (`reading`).
+    index: Arc<OnceLock<(PathBuf, PathBuf)>>,
 }
 
 impl Git {
@@ -98,6 +102,7 @@ impl Git {
             env: clean,
             limit: LIMIT,
             name: String::from("tool"),
+            index: Arc::default(),
         })
     }
 
@@ -289,6 +294,8 @@ mod gitlinks_tests;
 mod history_tests;
 #[cfg(test)]
 mod paths_tests;
+#[cfg(test)]
+mod reading_tests;
 #[cfg(test)]
 mod repair_tests;
 #[cfg(test)]

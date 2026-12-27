@@ -14,6 +14,13 @@ at = 2026-12-26T11:39:24+09:00
 commit = "7ed8f6b94a406a972b376f01a459e308975a4638"
 code = "sha256:051e5a4cf93823b6"
 
+["module:ikarita-git::reading"]
+text = "Compares the working folder with a commit and leaves the git index of the person as it is. It gives git a copy of the index to read, because git diff can write the index."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-27T20:18:15+09:00
+commit = "040637698e1c1bb522303c3f9bb4fc62753ed1ef"
+code = "sha256:56689b0d66a01143"
+
 ["module:ikarita-git::reasons"]
 text = "Reads the commits between two points from git, with the words that their authors wrote and the files of each one, so that the view Change can say why the code changed."
 by = "claude-code/claude-opus-5-6"

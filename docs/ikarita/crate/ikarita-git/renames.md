@@ -24,7 +24,7 @@ None.
 
 - [module `ikarita-git::changes`](changes.md) · approximate · `use` line, path in the code · [`crates/git/src/renames.rs:5`](../../../../crates/git/src/renames.rs#L5)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

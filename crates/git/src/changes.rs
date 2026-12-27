@@ -78,7 +78,11 @@ impl Git {
                     args.push("--cached");
                 }
                 args.extend([base, "--"]);
-                let finished = succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
+                let finished = match side {
+                    Side::Working => self.diff_working(top, &args, &[])?,
+                    Side::Index => self.call(top, &args, COMMAND)?,
+                };
+                let finished = succeeded(finished, COMMAND)?;
                 let mut paths = split_paths(&finished.stdout);
                 if side == Side::Working {
                     const OTHERS: &str = "git ls-files";
@@ -108,7 +112,7 @@ impl Git {
         let mut args = vec!["diff", "--name-status", "-z", "--no-renames"];
         args.extend(["--no-relative", "--no-ext-diff", "--no-textconv"]);
         args.extend(["--ignore-submodules", base, "--"]);
-        let finished = succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
+        let finished = succeeded(self.diff_working(top, &args, &[])?, COMMAND)?;
         let fields = split_paths(&finished.stdout);
         Ok(fields
             .as_chunks::<2>()
@@ -146,7 +150,10 @@ impl Git {
         }
         args.extend([base, "--", path]);
         let more = variables(&LITERAL);
-        let finished = succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
-        Ok(finished.stdout)
+        let finished = match side {
+            Side::Working => self.diff_working(top, &args, &more)?,
+            Side::Index => self.call_with(top, &args, COMMAND, &more, None)?,
+        };
+        Ok(succeeded(finished, COMMAND)?.stdout)
     }
 }

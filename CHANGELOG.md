@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T09:54:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T20:18:00+09:00" }
 ---
 
 # Changelog
@@ -66,6 +66,11 @@ jobs with a stand-in for GitHub on the same computer. GitHub Enterprise Server i
   When the app has a route call that ikarita does not know, for example `.typed_get`, the number of
   the URLs has `more are not read` beside it.
 - In Change, the card of an app could say two times that no address uses it. Now it says it one time.
+
+**A repair for all commands that only read:** `ikarita open`, `comment`, `check` and `map` could write
+the index of git (`.git/index`), for example after an editor saved a file with no change. A `git add`
+at the same moment could then stop with `Unable to create '.git/index.lock': File exists`. The older
+versions have this fault too. Now ikarita leaves the index as it is.
 
 ### When you update from `0.1.0-alpha.45`
 

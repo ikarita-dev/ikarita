@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:05:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T20:18:00+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -71,6 +71,16 @@ its button `Share`, and only to send the locked map to its share service
    variable with the real git: the tool sees the same files as
    `git ls-files` that the person runs in the same folder with the same
    environment. The tool reads git only with `git`.
+
+   A command that only reads never writes the index of the person: `git
+   status` runs with `GIT_OPTIONAL_LOCKS=0`, and `git diff` with the
+   working folder reads a temporary copy of the index that has the time of
+   the index (git finds a change in the same second with it). Neither
+   `GIT_OPTIONAL_LOCKS=0` nor `diff.autoRefreshIndex=false` is enough for
+   `git diff`: with the first it still writes the index when a file has a
+   new time and the same content, and with the second it names this file as
+   changed. Tested with git 2.31.8 and 2.54.0. The hook `pre-commit` is a
+   part of a commit, so its fast path can write the index.
 3. Each path that a command prints, in text or in JSON, is relative to the
    root, with `/`, for example `docs/ikarita/README.md`. These paths are
    absolute: the page of `open`; the file of `open --out` in JSON; each

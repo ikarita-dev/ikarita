@@ -25,6 +25,7 @@
 use std::ffi::OsStr;
 use std::path::Path;
 
+use super::reading::NO_LOCKS;
 use super::{Git, GitError, succeeded};
 
 mod ancestry;
@@ -139,7 +140,8 @@ impl Git {
             "--",
         ];
         args.extend(paths);
-        let more = variables(&NO_GLOBAL_MAGIC);
+        let mut more = variables(&NO_GLOBAL_MAGIC);
+        more.extend(variables(&[NO_LOCKS]));
         let finished = succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
         let mut fields = finished.stdout.split(|byte| *byte == 0);
         let mut entries = Vec::new();
@@ -227,7 +229,7 @@ impl Git {
         args.extend(["HEAD", "--"]);
         args.extend(paths);
         let more = variables(&LITERAL);
-        let finished = succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
+        let finished = succeeded(self.diff_working(top, &args, &more)?, COMMAND)?;
         Ok(finished.stdout)
     }
 

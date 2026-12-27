@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- A command that only reads no longer writes the index of the person ([10a](/spec/10a-commands.md)), on `fix/read-commands-keep-the-index`, for `0.1.0-alpha.46`; nothing is published. The job `git-2.31` found it: `git status` and `git diff` write the index when it helps them, with each version of git, and the published versions have the fault too. In this job the bytes also changed, because git before 2.36 reads the setting `core.fsmonitor=false` of the tests as the name of a program, and then keeps a time in the index.
 - The release `0.1.0-alpha.45` is published (run 52094575542, the tag on 0e55ffebb): the first picture starts at the main file of the routes, and its numbers are true.
 - The release `0.1.0-alpha.44` is published (run 52070254680, the tag on e174bc8d6): the addresses of the Livewire components of a Laravel app.
 - The release `0.1.0-alpha.43` is published (run 52031838111, the tag on 7973d86f8): the list of the commits in the map that an agent opens, and the secret address of the local server.

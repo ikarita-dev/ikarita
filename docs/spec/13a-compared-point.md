@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T20:18:00+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -33,7 +33,8 @@ path runs with `GIT_LITERAL_PATHSPECS=1` and `GIT_GLOB_PATHSPECS`,
 `GIT_NOGLOB_PATHSPECS` and `GIT_ICASE_PATHSPECS` set to `0`, so that a
 path is never an option and never pathspec magic, and never matches
 another file; `git status` sets the four to `0` and writes its own magic.
-The calls are the functions of `ikarita-git` in `history.rs`.
+The calls are the functions of `ikarita-git` in `history.rs`. They never
+write the index of the person ([The commands: the common rules](/spec/10a-commands.md)).
 
 # Now
 
