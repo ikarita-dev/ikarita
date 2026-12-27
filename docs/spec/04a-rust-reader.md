@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, manifests, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, reads the manifests with no cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:26:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -312,6 +312,9 @@ weaker guard safe by itself, because the depth of a stack overflow
 differs between builds and versions of `syn`, the map would then differ
 between computers, and each such file would cost a crash of a child. The
 README names it in "Known limits".
+
+A `Cargo.toml` over 10 000 000 bytes is not read: its crate is not on the
+map, and `manifest-unread` says why (D1080).
 
 ## The output
 

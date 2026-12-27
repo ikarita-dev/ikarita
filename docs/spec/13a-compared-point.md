@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T20:18:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -269,7 +269,8 @@ it works for a commit made before ikarita was installed.
 The export is one function of the crate `ikarita-git`. The hook uses the
 same function for the index ([Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 It sets `GIT_INDEX_FILE` only to its own temporary index, as an absolute
-path; it never sets or removes it for the index of the worktree.
+path; it never sets or removes it for the index of the worktree. Each call
+turns the programs of the repository off (below).
 
 1. Make a new folder `<tmp>` in the temporary folder of the system
    (`$TMPDIR` when it is absolute and its real path is outside the real
@@ -284,13 +285,15 @@ path; it never sets or removes it for the index of the worktree.
    symbolic link (`120000`) and a submodule (`160000`) are not exported
    and are not in the list of files (`03a`).
 4. Find the filters of the git configuration:
-   `git config -z --name-only --get-regexp '^filter\..+\.(clean|smudge|process|required)$'`.
-   The name of a filter is the text between `filter.` and the last `.`.
+   `git config -z --name-only --list`. The name of a filter is the text
+   between `filter.` and the last `.`, as bytes: it can be empty, hold `=`
+   or `.`, or be no valid UTF-8.
 5. `GIT_INDEX_FILE=<tmp>/index GIT_LFS_SKIP_SMUDGE=1 git <off> checkout-index -z --stdin --prefix=<tmp>/tree/`,
    with the paths of step 3 on standard input, each ending with a NUL
-   byte, without the files that are not written (below). `<off>` is, for each filter name N of step 4,
-   `-c filter.N.smudge= -c filter.N.process=`, and also
-   `-c filter.N.required=false` when N is `lfs`.
+   byte, without the files that are not written (below). `<off>` sets, for each filter name N of step 4, `filter.N.smudge` and
+   `filter.N.process` to an empty value, and also `filter.N.required` to
+   `false` when N is `lfs`. A different filter that is required stops the
+   export, because its files would be wrong.
 6. The tree is the root folder `<tmp>/tree` and the paths of step 3,
    sorted in byte order. The readers run on it as on the working folder
    ([The core: the map data](/spec/07a-core-map.md)).
@@ -310,6 +313,44 @@ with the message of git (see "When the old tree cannot be read"). A filter
 that is not required and that is turned off can give bytes that are not
 the bytes of the working folder (for example an encrypted file): such a
 file shows as changed.
+
+## No program of the repository
+
+The configuration in the git folder of a repository can name programs, and
+git starts them also in a command that only reads (D59, D1078). Each call of
+git that only reads turns them off:
+
+- **The options.** `--config-env=<key>=<variable>`, not `-c <key>=<value>`:
+  `-c` ends the key at the first `=`, which the name of a filter can have.
+  This option exists from git 2.31, and it wins over each other setting.
+- **The watcher of files.** `core.fsmonitor` gets an empty value. `false` is
+  the name of a program for a git before 2.36.
+- **The hooks.** `core.hooksPath` is `/dev/null`, and each `hook.<name>` of the
+  configuration is off: git runs a hook also when it writes a temporary index.
+- **The filters.** `clean`, `smudge` and `process` of each filter get an empty
+  value, in the calls that compare the working folder or write files.
+- **The network.** In a partial clone git gets a missing object from the
+  remote, and the setting can name the program for it. `GIT_ALLOW_PROTOCOL=none`
+  and `GIT_NO_LAZY_FETCH=1` stop it. Then the command stops with `git-failed`,
+  which says how to get the old files.
+
+A commit of the person is not in this rule: `git add` and `git commit` (Commit
+in the card, and the hook `pre-commit`) run the hooks and the filters of the
+person, as the `git commit` of the person does.
+
+**A file with a filter (D1079).** With no filter, git compares the text of the
+working folder with the filtered text of the commit, so it can name a file as
+changed that is the same. ikarita takes the answer of the index then: when the
+size and the time of the file are still those in the index, and the file is not
+newer than the index, the file is as in the index, and the content of the index
+decides (its letter, its lines). Git LFS and a line-end filter so give the same
+map as before. One limit: a file that a program wrote again with no change counts
+as changed until the next `git status` of the person. For Git LFS the map also
+compares the pointer, so there this limit does not show.
+
+**A very large file (D1084).** A file over 20 MB in one of the two points has no
+hunks (`core.bigFileThreshold=20m`): each of its lines counts as changed. Else
+git and ikarita keep all its lines in memory.
 
 ## The files that are not written
 
@@ -430,6 +471,7 @@ compare (the case "shallow").
 | --- | --- |
 | D8 | The looks; The compared point |
 | D59 | The export (no program of the user, no network); When the old tree cannot be read |
+| D1078, D1079, D1084 | No program of the repository |
 | D69 | The looks; Commands and the git history |
 | D80 | The compared point (a snapshot keeps it, see the age file) |
 | D82 | When a look is recorded |

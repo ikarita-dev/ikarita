@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T20:18:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 # Changelog
@@ -72,6 +72,28 @@ the index of git (`.git/index`), for example after an editor saved a file with n
 at the same moment could then stop with `Unable to create '.git/index.lock': File exists`. The older
 versions have this fault too. Now ikarita leaves the index as it is.
 
+**Security: please update.** All older versions have these faults. We know of no use of them.
+
+- **A repository that you got with its `.git` folder** (for example in an archive or on a shared disk)
+  could run its own programs when you used ikarita in it. A normal `git clone` does not copy these
+  settings. Now a command that only reads starts no program of the repository and uses no network. A
+  commit still runs your hooks and filters.
+- **When your `PATH` has a relative folder**, for example `node_modules/.bin`, a commit or a merge
+  could run a file of the repository with the name `ikarita`. The next `ikarita map` writes the hooks and
+  the merge driver again. If you put the line of ikarita in a file of husky, lefthook or pre-commit, run
+  `ikarita hooks`: it gives you the new line.
+- **A repository from somebody else** could have a link in the place of `ikarita.toml` or of a
+  description, and the map then used the text of a file outside of the repository. ikarita no longer
+  follows such a link.
+- A very large manifest or changed file could use all the memory. Now a manifest has a limit of 10 MB,
+  and ikarita says when it does not read one.
+- `.gitattributes` could name the merge driver of ikarita for a page that is not in `docs/ikarita/`, and
+  a merge then lost the change of the other branch.
+
+Two things that you can see: in a clone with `--filter` (a partial clone), `ikarita open` and
+`ikarita comment` do not download old files any more, and say which command gets them. And with a git filter that is not Git LFS,
+a file that a program wrote again with no change can show as changed until your next `git status`.
+
 ### When you update from `0.1.0-alpha.45`
 
 In most maps only the version changes. In an app with Axum and `axum-extra`, the new routes are on
@@ -84,6 +106,7 @@ their pages: in docs.rs, 44 of 268 pages change. You get no comment and no new f
   `ikarita map`, or commit, one time. Commit `docs/ikarita/`, `AGENTS.md`
   and the CI job file together.
 - After you turn the comment on, each later update changes the version in the two CI job files.
+- The first `ikarita map` prints that it installed the git hooks and set the merge driver again.
 - Your descriptions stay as they are.
 - Then each person of the team needs `0.1.0-alpha.46`: an older ikarita
   never writes over the map of a newer one, and its `ikarita check` says

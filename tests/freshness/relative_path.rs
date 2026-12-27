@@ -180,7 +180,7 @@ fn the_command_hooks_gives_the_new_line_for_an_earlier_one() {
     assert_eq!(hooks.code, Some(0), "{hooks:?}");
     let line = line_with(
         &hooks.stderr,
-        "the git hook post-merge in .husky/post-merge",
+        "the git hook post-merge has the line of an earlier version in .husky/post-merge.",
     );
     assert!(line.ends_with(&hook_line("post-merge")), "{line}");
     assert_eq!(hooks.stderr.lines().count(), 4, "{hooks:?}");

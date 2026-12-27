@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:28:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -903,6 +903,13 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1072 | 2026-12-27 | **The number says when more routes are not read** (33c, 33d): `5 URLs · more are not read`, in the box and at the bottom, when the App uses a router library that the reader does not read. The comment in a pull request says the same for such an app: `ikarita does not know which URLs use it`. An app of the same workspace with no such library does not say it. The owner has not confirmed it yet. |
 | D1073 | 2026-12-27 | **The map says that it does not follow an address through a function of the app** (22a). It has one more general entry: `services at an address that the code gives to a function of its own, which sends the request`. In miniflux, Notion, Raindrop and Readwise have no box for this reason, and the map did not say it. The map does not follow the function: this would be a new feature. The owner has not confirmed it yet. |
 | D1074 | 2026-12-27 | **A request comes to the plugins too** (33a, 33b). A large box or an open folder beside the way in, whose files declare URLs, has a line `request` of its own. It must hold neither the way in nor the code that answers. In cakephp-sandbox `plugins/` has 344 of the 376 URLs, and no line said how a request comes there. With one address or one commit, only the line to its place is bright. A quiet box has no line, as before. It keeps its reason beside its number: `part of the Laravel app · 1 URL`. The owner has not confirmed it yet. |
+| D1078 | 2026-12-27 | **A command that only reads starts no program of the repository** (13a). The git configuration of a repository can name a watcher of files, filters, hooks and a program for the network. A person who got a complete git folder from somebody else ran them with `ikarita map`. Each call that only reads now turns all of them off, with an option that also takes a filter name with `=`. A commit of the person keeps its hooks and filters. The owner has not confirmed it yet. |
+| D1079 | 2026-12-27 | **A file with a filter is as in the index when its size and time say so** (13a). No filter runs, so git cannot compare the content of such a file. A file that a program wrote again with no change counts as changed until the next `git status`. The other choice, the filter of only Git LFS, would run a program that a repository can name. The owner has not confirmed it yet. |
+| D1080 | 2026-12-27 | **No read of a repository follows a link or has no limit** (03a). `ikarita.toml` and a description file could be a link to a file outside of the repository. A manifest has at most 10 MB, a description file 16 MB, and the message says so. The owner has not confirmed it yet. |
+| D1081 | 2026-12-27 | **A word with an address at any place is code in the comment** (37a), also after a sign, as in `x(www.a.example)`. The owner has not confirmed it yet. |
+| D1082 | 2026-12-27 | **git finds `ikarita` only in the absolute folders of the `PATH`** (11b): in the hooks (hook script 6), in the merge driver and in the line of a hook manager. The next `map` writes the hooks and the driver again. A line in a file of the person stays, and `ikarita hooks` gives the new one: `map` says nothing, because only a `PATH` with a relative folder has the fault. The owner has not confirmed it yet. |
+| D1083 | 2026-12-27 | **The merge driver keeps the page of the current branch only in `docs/ikarita/`** (11d). The attributes of a repository could name it for another file, and the change of the other branch was lost with no message. The owner has not confirmed it yet. |
+| D1084 | 2026-12-27 | **A changed file over 20 MB has no hunks** (13a): each of its lines counts as changed. `open` used more than 800 MB for a file of 300 MB. The owner has not confirmed it yet. |
 
 # Notes
 

@@ -92,7 +92,7 @@ pub fn hook_line_old(event: &str, file: &str, pre_commit: bool) -> Notice {
     Notice {
         code: "hook-line-old",
         message: format!(
-            "the {what} of the git hook {event} in {file} is from an earlier version. When your PATH has a relative folder, it can run a file of the repository as {NAME}. Put this {what} in its place: {new}"
+            "the git hook {event} has the {what} of an earlier version in {file}. When your PATH has a relative folder, it can run a file of the repository as {NAME}. Put this {what} in its place: {new}"
         ),
     }
 }

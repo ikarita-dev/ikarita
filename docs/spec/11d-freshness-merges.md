@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: merges"
 description: "Specifies the merge driver of the map folder, what git does with the map folder when two branches both changed the map, the one case that still gives a conflict (D122), and the repair after a conflict."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:29:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 This file specifies what happens to `docs/ikarita/` at a merge: the
@@ -39,14 +39,16 @@ changed, also for a file that both added. The driver command
 the three versions in temporary files and `<path>` is the path of the
 file from the root:
 
-1. When the current version and the other version are both **map files
-   by their header** (the rule of "Which files are files of ikarita" in
+1. When `<path>` is in `docs/ikarita/` (the attributes of a repository can name
+   this driver for each file, D1083), and the current version and the other
+   version are both **map files by their header** (the rule of "Which files are files of ikarita" in
    `09a`, for the file name of `<path>`: a `.md` with `x-ikarita-format`
    in its header, or `.gitattributes` whose first line starts with
    `# x-ikarita-format:`), it keeps the current version and exits 0. The
    content does not matter: the hook makes the whole map again from the
    merged code (D72).
-2. Else (a **foreign file**, or a map page against a foreign file), it
+2. Else (a file outside of the folder, a **foreign file**, or a map page against
+   a foreign file), it
    does the normal text merge, `git merge-file -L current -L base -L other`,
    and exits 0 when it merged with no conflict, else 1. A conflict
    leaves the markers in the file and the three versions in the index,
@@ -119,6 +121,7 @@ unmerged path it does not change the index.
 | --- | --- |
 | D72 | The attribute file and the driver; The cases; The repair after a conflict in the map folder |
 | D122 | The cases; The repair after a conflict in the map folder |
+| D1083 | The driver |
 
 # Related
 

@@ -4,7 +4,7 @@ title: "ikarita spec 37a — a comment in the pull request"
 description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map with its own yes, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
 tags: [ikarita, spec, change, pull-request, ci]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:27:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 An engineer who never installed ikarita opens a pull request that an agent
@@ -191,8 +191,10 @@ A name, a description or a URL can have any sign. An attacker can choose it.
 
 - **A name, a path, a URL** is code. The fence has one more backtick than the
   longest run in the text. A `|` in a table has a `\`.
-- **A description**: a word with `@`, `#`, `://` or `www.` at its start becomes code, so it calls
-  no person and makes no link. An HTML entity for `@` is not enough: GitHub can look for
+- **A description**: a word with `@`, `#`, `://` or `www.` at any place in it becomes code, so it
+  calls no person and makes no link (D1081). GitHub makes a link after a sign too, as in
+  `x(www.a.example)`. An e-mail address, `mailto:` and `xmpp:` need an `@`. A number of a commit or
+  of an issue (`GH-12`) after a sign is code too. An HTML entity for `@` is not enough: GitHub can look for
   names after it makes the HTML. `&`, `<` and `>` become entities. The other signs of
   Markdown get a `\`.
 - Line ends become one space. Control signs and signs that turn the direction of the text go
