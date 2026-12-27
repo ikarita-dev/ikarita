@@ -97,7 +97,9 @@ pub fn of_git(error: &GitError) -> ErrorMessage {
         } => ErrorMessage::new(
             "git-failed",
             &format!("\"{command}\" failed: {message}"),
-            "This clone can lack old files (a partial clone), and ikarita does not use the network. Get them with \"git fetch --refetch --no-filter\" (git 2.36 or later), then run the command again.",
+            &format!(
+                "This clone can lack old files (a partial clone), and {NAME} does not use the network. Get them with \"git fetch --refetch --no-filter\" (git 2.36 or later), then run the command again."
+            ),
             details.clone(),
         ),
         GitError::Write { path, message } => ErrorMessage::new(
