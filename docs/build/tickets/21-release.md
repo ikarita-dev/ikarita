@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:25:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:53:04+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,27 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.47` is prepared on `feat/fold-the-card`, on 2026-12-27; nothing is published.
+You can look behind the card, follow a URL from the card of its page, and close the legend (D1075 in
+[12c](/spec/12c-page-views.md), D1076 in [12e](/spec/12e-page-card.md), D1077 in
+[35a](/spec/35a-follow-one-address.md)). The owner asked for the three. The release adds no crate. The map
+data keeps format 10 and the snapshot keeps version 20.
+
+- **The folded line.** The first version cut a short kind although there was room: `app FOLD…`. Now a word is cut
+  only when the line is full, and a long name has more room than a long kind. A test measures it in the
+  three browsers, at 1440 px and at 390 px.
+- **The picture stays.** The public example pages were compared before and after the change, before the last
+  repairs of the texts of the card: 0 of 427 positions and 0 words of the picture are different.
+- **The guide.** It says how to fold the card, how to close the legend and where `Follow` is. All its pictures were
+  made again. They showed one more fault: in a list of addresses, a method on its own line started one
+  character too far to the right. It is repaired.
+- **The page.** The space came from repeated code. The style and the script of the local page have
+  223 964 bytes (224 000): the next change of the page must make space first.
+- **Not done.** The update of the examples from `0.1.0-alpha.46` did not run: no reader changed.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 611 pass and 13 are
+  skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci`
+  runs as the last step, on the last commit itself.
 
 The release `0.1.0-alpha.46` is prepared on `release/0.1.0-alpha.46`, on
 2026-12-27; nothing is published. `ikarita comment` says what a change does and which URLs to check,

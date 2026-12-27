@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:53:04+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -23,7 +23,7 @@ and the newest entries of the [log](/log.md).
   pull request, with `feat/pull-request-comment`. The first real comment on GitHub waits for the owner.
 - **In build after that:** `0.1.0-alpha.47` on `feat/fold-the-card`: the card folds to one line, a URL in
   the card of its page is a button `Follow <URL>`, and the legend has a button `Close`. All are wishes of
-  the owner. The complete tests, the site and its pictures are still to do.
+  the owner. The site and its pictures are made again. It waits for the merge of `0.1.0-alpha.46`.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
   pull request. Then comes the feedback of other engineers.
 - **Waits for the owner:** the page Examples with maps of public projects, on
