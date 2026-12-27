@@ -24,8 +24,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/exec/src/child/pool.rs:10`](../../../../../crates/exec/src/child/pool.rs#L10)
-- [module `ikarita-exec::child::kept`](kept.md) · approximate · `use` line · [`crates/exec/src/child/pool.rs:12`](../../../../../crates/exec/src/child/pool.rs#L12)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/exec/src/child/pool.rs:11`](../../../../../crates/exec/src/child/pool.rs#L11)
+- [module `ikarita-exec::child::kept`](kept.md) · approximate · `use` line · [`crates/exec/src/child/pool.rs:13`](../../../../../crates/exec/src/child/pool.rs#L13)
 
 ## Used by
 

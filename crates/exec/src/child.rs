@@ -27,6 +27,7 @@ pub mod serve;
 
 use kept::Source;
 pub use pool::ParseChildren;
+pub(crate) use pool::use_half;
 
 /// The version of the messages between the tool and its parse child.
 pub const PROTOCOL: u32 = 2;

@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 mod arguments;
+mod background;
 mod call;
 mod child;
 mod language;
@@ -15,6 +16,7 @@ mod regular;
 mod search;
 mod strip;
 
+pub use background::{Background, be_in_background};
 pub use call::{Call, CallError, Finished, find_program, kill_children_and};
 pub use child::kept::{Shelf, Shelves, Source};
 pub use child::serve::{MEMORY, serve};

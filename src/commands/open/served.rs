@@ -10,6 +10,7 @@ use serde_json::json;
 
 use super::browser::open_address;
 use super::differs::{Made, answer, tables_json};
+use super::next_map::NextMap;
 use super::reasons::reasons;
 use crate::commands::Run;
 use crate::commands::now::Now;
@@ -59,13 +60,16 @@ pub fn serve_page(run: &mut Run, page: Page) -> Result<i32, ErrorMessage> {
     let (env, version) = (run.env, run.version);
     let own = (port, key, door);
     let never = AtomicBool::new(false);
-    with_site((env, version), page, own, false, |site, later| {
+    with_site((env, version), page, own, false, |site, later, next| {
         std::thread::scope(|scope| {
             // First the answers: the program that opens the browser can stay
             // until the browser ends, and the browser asks for the page.
             scope.spawn(|| accept(&listener, site, &never));
             let opened = open_address(&ticket, root, env);
-            scope.spawn(later);
+            scope.spawn(|| {
+                later();
+                next();
+            });
             let words = served_lines(&repository_name, &place, opened);
             start(|| run.output.result(&words));
         });
@@ -80,14 +84,16 @@ pub fn address(port: u16, path: &str) -> String {
 
 /// Makes the site of the page for `act`. `stops` is true for a server with
 /// no terminal. `act` also gets the work that waits for the first picture: it
-/// reads the code of the functions (36b) and the ages.
+/// reads the code of the functions (36b) and the ages; and the work after it,
+/// for the next `open` (13a).
 pub fn with_site<T>(
     (env, version): (&[(OsString, OsString)], &str),
     options: Page,
     (port, key, door): (u16, String, Door),
     stops: bool,
-    act: impl FnOnce(&Site, &(dyn Fn() + Sync)) -> T,
+    act: impl FnOnce(&Site, &(dyn Fn() + Sync), &(dyn Fn() + Sync)) -> T,
 ) -> T {
+    let next_map = NextMap::default();
     let Page {
         now,
         repository,
@@ -131,17 +137,20 @@ pub fn with_site<T>(
             None => json!({ "ages": now.ages_to_share() }),
         }),
         tables: tables_json(&now.map.tables_made),
-        differs: Box::new(|commit| answer(now, &repository.root, &made_differs, made, commit)),
+        differs: Box::new(|commit| {
+            next_map.after(|| answer(now, &repository.root, &made_differs, made, commit))
+        }),
         signs: Signs::default(),
         stops,
         door,
     };
-    act(&site, &|| {
+    let later = || {
         std::thread::scope(|scope| {
             scope.spawn(|| made_differs.read_now(now, &repository.root));
             scope.spawn(|| now.all_ages.in_background());
         });
-    })
+    };
+    act(&site, &later, &|| next_map.keep(&options, env))
 }
 
 /// The call of the share service with the share client of the tool (14c),

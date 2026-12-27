@@ -33,6 +33,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-exec::background`](background.md) · approximate · `use` line · [`crates/exec/src/background.rs:13`](../../../../crates/exec/src/background.rs#L13)
 - [module `ikarita-exec::child`](child.md) · approximate · `use` line · [`crates/exec/src/child.rs:21`](../../../../crates/exec/src/child.rs#L21)
 - [module `ikarita-exec::language`](language.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:14`](../../../../crates/exec/src/language.rs#L14)
 - [module `ikarita-exec::search`](search.md) · approximate · `use` line · [`crates/exec/src/search.rs:12`](../../../../crates/exec/src/search.rs#L12)
@@ -41,10 +42,12 @@ None.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_exec__background["module background"]
   crate__ikarita_exec__call["module call"]:::this
   crate__ikarita_exec__child["module child"]
   crate__ikarita_exec__language["module language"]
   crate__ikarita_exec__search["module search"]
+  crate__ikarita_exec__background -.-> crate__ikarita_exec__call
   crate__ikarita_exec__call -.-> crate__ikarita_exec__search
   crate__ikarita_exec__child -.-> crate__ikarita_exec__call
   crate__ikarita_exec__language -.-> crate__ikarita_exec__call

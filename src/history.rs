@@ -218,6 +218,12 @@ impl<'a> History<'a> {
         )
     }
 
+    /// True when a run can keep the map of the commit and has not done it.
+    #[must_use]
+    pub fn needs_map(&self, commit: &str) -> bool {
+        self.kept.keeps() && !map_cache::is_kept(&self.kept, self.version, commit)
+    }
+
     /// The first parent of a commit; none for a commit with no parent.
     ///
     /// # Errors

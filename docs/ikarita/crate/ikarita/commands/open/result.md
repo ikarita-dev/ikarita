@@ -31,7 +31,7 @@ None.
 - [module `ikarita::shown`](../../shown.md) · approximate · `use` line · [`src/commands/open/result.rs:14`](../../../../../../src/commands/open/result.rs#L14)
 - [module `ikarita::snapshot`](../../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/open/result.rs:15`](../../../../../../src/commands/open/result.rs#L15)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 

@@ -43,9 +43,9 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:13`](../../../../../../src/commands/open/served.rs#L13)
+- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:14`](../../../../../../src/commands/open/served.rs#L14)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

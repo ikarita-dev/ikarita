@@ -5,6 +5,7 @@
 pub mod background;
 mod browser;
 mod differs;
+pub mod next_map;
 mod page_file;
 mod reasons;
 mod result;

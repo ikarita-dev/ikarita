@@ -96,7 +96,7 @@ pub fn serve_and_leave(
     let closed = AtomicBool::new(false);
     let ticket = address(port, &door.ticket_path());
     let own = (port, key.clone(), door);
-    with_site((env, version), page, own, true, |site, later| {
+    with_site((env, version), page, own, true, |site, later, next| {
         std::thread::scope(|scope| {
             scope.spawn(|| accept(&listener, site, &closed));
             let server = Server {
@@ -125,6 +125,7 @@ pub fn serve_and_leave(
                     // The file of a newer server stays.
                     if !site.signs.is_ended() {
                         complete();
+                        next();
                     }
                 });
                 site.signs.wait_for_end(time("TEST_QUIET_MS", QUIET));

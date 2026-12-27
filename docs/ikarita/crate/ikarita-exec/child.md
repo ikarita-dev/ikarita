@@ -34,6 +34,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
+- [module `ikarita-exec::background`](background.md) · approximate · `use` line · [`crates/exec/src/background.rs:14`](../../../../crates/exec/src/background.rs#L14)
 - [module `ikarita-exec::language`](language.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/exec/src/language.rs:16`](../../../../crates/exec/src/language.rs#L16)
 
 ## Neighbours
@@ -41,9 +42,11 @@ Indirect: 1 more part, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_exec__background["module background"]
   crate__ikarita_exec__call["module call"]
   crate__ikarita_exec__child["module child"]:::this
   crate__ikarita_exec__language["module language"]
+  crate__ikarita_exec__background -.-> crate__ikarita_exec__child
   crate__ikarita_exec__child -.-> crate__ikarita_model
   crate__ikarita_exec__child -.-> crate__ikarita_exec__call
   crate__ikarita_exec__language -.-> crate__ikarita_exec__child

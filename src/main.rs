@@ -16,10 +16,14 @@ fn main() {
     if let Ok(program) = std::env::current_exe() {
         ikarita::parse_child::turn_on(program, version, test);
     }
+    // The run that keeps a map for the next `open` (13a).
+    ikarita::stop_on_signals();
+    if let Some(code) = ikarita::commands::open::next_map::keep_when_asked(&args, version) {
+        std::process::exit(code);
+    }
     // The second run of `open` for an agent (23c).
     let waiting = ikarita::commands::open::background::second_run(&mut args);
     ikarita::defects::quiet_panics();
-    ikarita::stop_on_signals();
     let folder = std::env::current_dir().unwrap_or_default();
     let stdout = std::io::stdout();
     let stderr = std::io::stderr();

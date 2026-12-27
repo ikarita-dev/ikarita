@@ -35,11 +35,11 @@ None.
 - [module `ikarita::setup`](../../setup.md) · approximate · `use` line · [`src/commands/open/background.rs:21`](../../../../../../src/commands/open/background.rs#L21)
 - [module `ikarita::write`](../../write.md) · approximate · path in the code · [`src/commands/open/background.rs:115`](../../../../../../src/commands/open/background.rs#L115)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 
-- [binary `src/main.rs`](../../binary-ikarita.md) · approximate · path in the code · [`src/main.rs:20`](../../../../../../src/main.rs#L20)
+- [binary `src/main.rs`](../../binary-ikarita.md) · approximate · path in the code · [`src/main.rs:25`](../../../../../../src/main.rs#L25)
 - [module `ikarita::cli`](../../cli.md) · approximate · `use` line · [`src/cli.rs:17`](../../../../../../src/cli.rs#L17)
 - [module `ikarita::commands::open::result`](result.md) · approximate · `use` line · [`src/commands/open/result.rs:8`](../../../../../../src/commands/open/result.rs#L8)
 

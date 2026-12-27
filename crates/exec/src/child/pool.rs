@@ -3,6 +3,7 @@
 //! computer, when there is work for them.
 
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::thread;
 use std::time::Duration;
@@ -29,6 +30,24 @@ const BYTES_TO_KEEP: u64 = 256_000;
 
 /// The added children that run now.
 static ADDED: Mutex<usize> = Mutex::new(0);
+
+/// True in a run that nobody waits for: it takes half of the children (D1107).
+static HALF: AtomicBool = AtomicBool::new(false);
+
+/// From now on, this process uses at most half of the parse children.
+pub(crate) fn use_half() {
+    HALF.store(true, Ordering::Relaxed);
+}
+
+/// The most children of all readers together, over their first ones, and one.
+fn most(cores: usize) -> usize {
+    let most = cores.min(MOST);
+    if HALF.load(Ordering::Relaxed) {
+        (most / 2).max(1)
+    } else {
+        most
+    }
+}
 
 /// The channel of one reader to its parse children.
 pub struct ParseChildren {
@@ -156,7 +175,7 @@ impl Added {
         let worth = usize::try_from(bytes / BYTES_FOR_A_CHILD).unwrap_or(usize::MAX);
         let cores = thread::available_parallelism().map_or(1, usize::from);
         let mut now = lock(&ADDED);
-        let added = worth.min((cores.min(MOST) - 1).saturating_sub(*now));
+        let added = worth.min((most(cores) - 1).saturating_sub(*now));
         *now += added;
         Added(added)
     }

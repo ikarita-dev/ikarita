@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:26:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:11:03+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -438,6 +438,20 @@ code ("The kept files"):
   have their own limit of 5 (`13b`). An empty version folder is deleted.
 - Only a map that was made with no error is kept. The empty map of a
   commit with nothing to map is not kept. The map of now is never kept.
+- **The map of the next compared point** (D1107). The look of an `open` is at
+  `HEAD`, so the next `open` after a commit compares with this commit. When the
+  page is there and all ages are known, the local server starts the tool one
+  more time, and that run makes and keeps the map of `HEAD`, from an export as
+  each other one. The map of now does not take its place, also in a clean
+  working folder: a filter, a sparse checkout or a file that git was told to
+  ignore can make it another map.
+  - It does not start when the map is kept or when the tool can keep nothing.
+  - It has a low priority and at most half of the parse children (03e). Nothing
+    of it goes to the page or to the terminal.
+  - It stops when the server ends, in any way, and when a request reads code
+    (36b); after that request it starts again. It then ends its children and
+    deletes its temporary folder first. Such a run keeps nothing: the next
+    `open` makes the map, as before.
 - A failure to read or to write the cache never stops the command.
 
 ## The kept files

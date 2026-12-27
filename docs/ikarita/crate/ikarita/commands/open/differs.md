@@ -34,7 +34,7 @@ None.
 
 - [module `ikarita::commands::open::served`](served.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:12`](../../../../../../src/commands/open/served.rs#L12)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

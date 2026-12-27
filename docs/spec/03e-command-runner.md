@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments; and the parse child, in which the Rust and Go readers parse their files."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:44:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:11:03+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -247,6 +247,9 @@ at the same time (D1101):
 
 There is no option for it.
 
+The run that prepares a map for the next `open` (13a, D1107) uses at most half of
+these children, and all of it has the low priority.
+
 ## The kept replies
 
 A run parses only the files that changed since an earlier run (D1104). The
@@ -360,7 +363,7 @@ or `abort:["b/c.go",false]`.
 | D75 | The outside commands; The rules of the runner |
 | D156 | The parse child |
 | D163 | The parse child (When a child stops) |
-| D1100, D1101 | The messages; More than one child |
+| D1100, D1101, D1107 | The messages; More than one child |
 | D1104 | The kept replies |
 | D986 | The outside commands (no `cargo`) |
 

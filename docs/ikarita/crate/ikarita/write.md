@@ -40,7 +40,7 @@ Indirect: 44 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/map.rs:31`](../../../../src/commands/map.rs#L31)
+- [module `ikarita::commands`](commands.md) · approximate · 4 relations of parts inside · [`src/commands/map.rs:31`](../../../../src/commands/map.rs#L31)
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/kept.rs:18`](../../../../src/history/kept.rs#L18)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
 - [module `ikarita::secret`](secret.md) · approximate · `use` line · [`src/secret.rs:19`](../../../../src/secret.rs#L19)

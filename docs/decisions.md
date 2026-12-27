@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:04:14+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:11:03+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -926,6 +926,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1104 | 2026-12-28 | **A run parses only the files that changed** (03e). The tool keeps the replies of the parse children in the git folder, signed as each kept file (D1103), by the program, the request and the hash of the bytes that the child read. From 256 000 bytes of files of a reader, at most 128 MB for each repository, and usually about 0.1 MB for 100 files. A Go package is parsed each time: its reply depends on more than one file. There is no option. The owner has not confirmed it yet. |
 | D1105 | 2026-12-28 | **`open` in a terminal answers before it starts the browser** (23b), as `open` with no terminal does. On a Linux with no desktop the page came 5 seconds late. The owner has not confirmed it yet. |
 | D1106 | 2026-12-28 | **The tool reads each file of the committed map one time** (09a). It read each one three times and opened each folder on its way again each time: 1.6 s of the 2.3 s of a map with 10 205 files and no change. The rules stay: no symbolic link, no other git repository, and each write opens and checks its place again. The owner has not confirmed it yet. |
+| D1107 | 2026-12-28 | **The local server prepares the map that the next `open` compares with** (13a). `open` after a commit made the map of the commit of the last look again, and the person waited for two maps. Now a run in the background makes it while the person reads the page: from an export of the commit, so it is exact, with a low priority and half of the parse children, and it stops when the server or the person needs the computer. The owner has not confirmed it yet. |
 
 # Notes
 

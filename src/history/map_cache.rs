@@ -52,6 +52,11 @@ fn cache_file<'a>(kept: &'a KeptFiles, version: &str, commit: &str) -> Kept<'a> 
     kept.file(&format!("cache/{version}/{commit}.json"))
 }
 
+/// True when this user kept a map of the commit.
+pub(super) fn is_kept(kept: &KeptFiles, version: &str, commit: &str) -> bool {
+    cache_file(kept, version, commit).read().is_ok()
+}
+
 /// The kept map of the commit, when its file is valid; the read sets the
 /// modification time of the file to now.
 pub(super) fn read(kept: &KeptFiles, version: &str, commit: &str) -> Option<OldMap> {
