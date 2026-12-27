@@ -76,7 +76,7 @@ pub fn of_git(error: &GitError) -> ErrorMessage {
     match error {
         GitError::Missing => ErrorMessage::new(
             "git-missing",
-            "the command \"git\" was not found",
+            "the command \"git\" was not found in your PATH (a folder of this repository does not count)",
             "Install git 2.31 or later, then run the command again.",
             Vec::new(),
         ),

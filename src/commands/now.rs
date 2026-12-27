@@ -77,7 +77,7 @@ impl<'a> Now<'a> {
         // The map of now (the page does not show the version of the map
         // files, so the version of the tool stands for it).
         let code = CodeTree::working(repository);
-        let (mut now, _) = map_of_tree_with(&code, run.var("PATH").cloned(), run.version)?;
+        let (mut now, _) = map_of_tree_with(&code, run.search_path(), run.version)?;
         for warning in manifests_unread(&now.unread) {
             run.output.warning(warning);
         }

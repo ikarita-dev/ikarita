@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::setup::search_path"
-description: "The search of a program by the texts that git runs with `sh` (11b): the hook scripts, the line of a hook manager and the merge driver."
+description: "The search of a program by the texts that git runs with `sh` (11b, D1082): the hook scripts, the line of a hook manager and the merge driver."
 x-ikarita-format: "1"
 ---
 
@@ -14,12 +14,13 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The search of a program by the texts that git runs with `sh` (11b): the
-> hook scripts, the line of a hook manager and the merge driver. A folder
-> of the `PATH` that is empty or relative names a folder of the repository,
-> so a file of the repository could run as the tool at each commit. The
-> texts take it out first, as `ikarita_exec::find_program` does. The result
-> of `command -v` is no help: some shells make it absolute.
+> The search of a program by the texts that git runs with `sh` (11b,
+> D1082): the hook scripts, the line of a hook manager and the merge driver.
+> A file of the repository must not run as the tool at each commit. So the
+> texts first take out each folder of the `PATH` that is empty or relative,
+> or that is in the repository (`npm run` puts
+> `<repository>/node_modules/.bin` there), as `ikarita_exec::search_path`
+> does. The result of `command -v` is no help: some shells make it absolute.
 
 ## Entry points and pages
 

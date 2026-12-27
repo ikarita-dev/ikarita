@@ -36,7 +36,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 13 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 15 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, `use` line, path in the code, and 1 relation of a part inside · [`crates/git/Cargo.toml:11`](../../../crates/git/Cargo.toml#L11)
 
 ## Neighbours
@@ -55,46 +55,26 @@ flowchart TB
 
 ## Inside
 
-This part has 8 parts inside, 2 related parts outside and 9 relations.
+This part has 9 parts inside, 2 related parts outside and 11 relations.
 
-```mermaid
-flowchart TB
-  crate__ikarita("crate ikarita · library, binary"):::outside
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  subgraph crate__ikarita_exec ["crate ikarita-exec · library"]
-    crate__ikarita_exec__arguments["module arguments"]
-    crate__ikarita_exec__call["module call"]
-    crate__ikarita_exec__child["module child"]
-    crate__ikarita_exec__language["module language"]
-    crate__ikarita_exec__launch["module launch"]
-    crate__ikarita_exec__leave["module leave"]
-    crate__ikarita_exec__regular["module regular"]
-    crate__ikarita_exec__strip["module strip"]
-  end
-  crate__ikarita -.-> crate__ikarita_exec__launch
-  crate__ikarita_exec__arguments -.-> crate__ikarita_model
-  crate__ikarita_exec__child -.-> crate__ikarita_model
-  crate__ikarita_exec__child -.-> crate__ikarita_exec__call
-  crate__ikarita_exec__language -.-> crate__ikarita_model
-  crate__ikarita_exec__language -.-> crate__ikarita_exec__arguments
-  crate__ikarita_exec__language -.-> crate__ikarita_exec__call
-  crate__ikarita_exec__language -.-> crate__ikarita_exec__child
-  crate__ikarita_exec__language -.-> crate__ikarita_exec__strip
-  classDef outside stroke-dasharray:4 3
-```
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [module `ikarita-exec::language`](ikarita-exec/language.md) · The `CommandRunner` of `go` (03e): the permitted arguments, the search on the PATH, the folder of the tree, the environment, the time limit of 60 seconds, and the removal of the root from the standard error. · uses 5, used by 0
+- [module `ikarita-exec::language`](ikarita-exec/language.md) · The `CommandRunner` of `go` (03e): the permitted arguments, the search on the PATH, the folder of the tree, the environment, the time limit of 60 seconds, and the removal of the root from the standard error. · uses 6, used by 0
 - [module `ikarita-exec::launch`](ikarita-exec/launch.md) · The start of a program that may keep running, for the program that opens the browser (10c, "The browser"): an empty standard input, the output to nowhere, and a wait of at most a time. · uses 0, used by 1
 - [module `ikarita-exec::leave`](ikarita-exec/leave.md) · A run of the tool that continues after the command returns (23c): the command starts the tool again and waits; the second run prints the result, leaves the terminal and the streams of the command, and says so. · uses 0, used by 0
 - [module `ikarita-exec::regular`](ikarita-exec/regular.md) · The read of a small regular file that can be hostile: a symbolic link, a FIFO, a socket or a device at its path is not read, the read never waits, and it stops after the limit. · uses 0, used by 0
 
 ### Row 2
 
-- [module `ikarita-exec::arguments`](ikarita-exec/arguments.md) · The arguments that the runner permits (03e), and the name of a call. · uses 1, used by 1
-- [module `ikarita-exec::call`](ikarita-exec/call.md) · The general runner (16a, 10a): it starts one outside program, found on the PATH, in a folder, with an empty standard input, the environment of the person plus the variables of the call, and a time limit. · uses 0, used by 2
 - [module `ikarita-exec::child`](ikarita-exec/child.md) · The parse child, on the side of the tool (03e, "The parse child"; D156, D163): the tool starts itself as a child, sends it the requests of a reader one at a time, and reads each reply, with a time limit. · uses 2, used by 1
+
+### Row 3
+
+- [module `ikarita-exec::arguments`](ikarita-exec/arguments.md) · The arguments that the runner permits (03e), and the name of a call. · uses 1, used by 1
+- [module `ikarita-exec::call`](ikarita-exec/call.md) · The general runner (16a, 10a): it starts one outside program, found on the PATH, in a folder, with an empty standard input, the environment of the person plus the variables of the call, and a time limit. · uses 1, used by 2
+- [module `ikarita-exec::search`](ikarita-exec/search.md) · The folders where the tool looks for a program (03e, 11b, D1082): the absolute folders of the `PATH` that are not in the repository. · uses 0, used by 2
 - [module `ikarita-exec::strip`](ikarita-exec/strip.md) · The removal of the root of the tree from a text (03a, 03e): each occurrence of the root followed by `/`, and of the root after its symbolic links are resolved. · uses 0, used by 1

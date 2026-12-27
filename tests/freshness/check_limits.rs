@@ -201,7 +201,7 @@ fn the_old_line_warns_and_the_guarded_line_says_when_ikarita_is_missing() {
     // script 4 (audit of M2, finding 19).
     assert_eq!(
         stderr
-            .matches("ikarita: the map was not updated: the command \"ikarita\" was not found.")
+            .matches("ikarita: the map was not updated: the command \"ikarita\" was not found in your PATH")
             .count(),
         1,
         "{stderr}"

@@ -19,7 +19,7 @@ if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
 (
-folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -27,7 +27,7 @@ elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
 elif command -v ikarita >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 else
-  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found in your PATH (a folder of this repository does not count). Install it, then run "ikarita map" and commit.' >&2
 fi
 )
 exit 0
@@ -44,7 +44,7 @@ here="${0%/*}"
 [ "$here" = "$0" ] && here=.
 kept="$here/before-ikarita/post-commit"
 (
-folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -95,7 +95,7 @@ if [ -f "$kept" ] && [ -x "$kept" ]; then
 fi
 if [ -f docs/ikarita/README.md ]; then
 (
-folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -103,7 +103,7 @@ elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
 elif command -v ikarita >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 else
-  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found in your PATH (a folder of this repository does not count). Install it, then run "ikarita map" and commit.' >&2
 fi
 )
 fi
@@ -123,7 +123,7 @@ here="${0%/*}"
 kept="$here/before-ikarita/post-commit"
 if [ -f docs/ikarita/README.md ]; then
 (
-folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then

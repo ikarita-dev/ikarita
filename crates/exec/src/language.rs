@@ -10,8 +10,9 @@ use std::time::Duration;
 use ikarita_model::{CommandRunner, Folder, ParseChannel, Program, ReaderId, RunError, RunOutput};
 
 use crate::arguments;
-use crate::call::{Call, CallError, absolute_folders, find_program};
+use crate::call::{Call, CallError, find_program};
 use crate::child::{ChildProgram, ParseChild};
+use crate::search::search_path;
 use crate::strip::RootText;
 
 /// The time limit of each run of `go` (03e, 10a).
@@ -39,9 +40,9 @@ pub struct LanguageRunner {
     root: PathBuf,
     /// The root after its symbolic links are resolved.
     resolved: PathBuf,
-    path: Option<OsString>,
-    /// The `PATH` of the child: only the absolute folders of `path`.
-    child_path: OsString,
+    /// The `PATH` of the search and of the child, with no folder of the tree
+    /// when it is a repository.
+    path: OsString,
     root_text: RootText,
     limit: Duration,
     /// The program of the parse children; none: each reader parses in
@@ -78,15 +79,12 @@ impl LanguageRunner {
         let resolved = root.canonicalize().map_err(|error| {
             internal(format!("the root of the tree cannot be resolved: {error}"))
         })?;
-        let folders = path.as_deref().map(absolute_folders).unwrap_or_default();
-        // The folders come from a PATH, so they can be joined again.
-        let child_path = std::env::join_paths(folders).unwrap_or_default();
+        let path = path.map(|path| search_path(&path, &root));
         Ok(LanguageRunner {
             root_text: RootText::new(&root, Some(&resolved)),
             root,
             resolved,
-            path,
-            child_path,
+            path: path.unwrap_or_default(),
             limit: LIMIT,
             children: None,
         })
@@ -145,13 +143,13 @@ impl CommandRunner for LanguageRunner {
     fn run(&self, program: Program, args: &[&str], folder: &Folder) -> Result<RunOutput, RunError> {
         let command = arguments::check(program, args)?;
         let directory = self.directory(command, folder)?;
-        let Some(found) = find_program(program.as_str(), self.path.as_deref()) else {
+        let Some(found) = find_program(program.as_str(), Some(self.path.as_os_str())) else {
             return Err(RunError::MissingCommand { command: program });
         };
         let call = GO.iter().fold(
             Call::new(found, directory, self.limit)
                 .args(args.iter().map(OsString::from))
-                .env("PATH", &self.child_path),
+                .env("PATH", &self.path),
             |call, (key, value)| call.env(key, value),
         );
         match call.run() {

@@ -51,7 +51,11 @@ pub fn serve_page(run: &mut Run, page: Page) -> Result<i32, ErrorMessage> {
         run.output.warning(look_not_recorded(&reason));
     }
     let door = Door::new().map_err(failed)?;
-    let opened = open_address(&address(port, &door.ticket_path()), run.env);
+    let opened = open_address(
+        &address(port, &door.ticket_path()),
+        &page.repository.root,
+        run.env,
+    );
     let repository_name = crate::shown::shown(&page.now.repository);
     let words = served_lines(&repository_name, &address(port, &door.path()), opened);
     let (env, version) = (run.env, run.version);

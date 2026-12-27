@@ -196,7 +196,7 @@ pub fn hook_failed(error: &ErrorMessage) -> Notice {
 #[must_use]
 pub fn hook_no_tool() -> String {
     format!(
-        "the map was not updated: the command \"{NAME}\" was not found. Install it, then run \"{NAME} map\" and commit."
+        "the map was not updated: the command \"{NAME}\" was not found in your PATH (a folder of this repository does not count). Install it, then run \"{NAME} map\" and commit."
     )
 }
 

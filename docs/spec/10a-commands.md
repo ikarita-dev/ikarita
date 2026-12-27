@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T20:18:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -71,6 +71,12 @@ its button `Share`, and only to send the locked map to its share service
    variable with the real git: the tool sees the same files as
    `git ls-files` that the person runs in the same folder with the same
    environment. The tool reads git only with `git`.
+
+   The tool looks for `git`, for `go` and for the program of the browser only in
+   the folders of the `PATH` that are absolute and not in the repository of the
+   current folder (D1082). In a linked worktree, the main working folder counts as the
+   repository too. So a file `node_modules/.bin/git` never runs, also with
+   `npm run`.
 
    A command that only reads never writes the index of the person: `git
    status` runs with `GIT_OPTIONAL_LOCKS=0`, and `git diff` with the

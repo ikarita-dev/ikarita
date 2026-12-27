@@ -25,10 +25,10 @@ fn the_child_gets_only_the_absolute_folders_of_the_path() {
     let setup = Setup::new();
     setup.program("go", "echo \"$PATH\"");
     let bin = setup.bin.path().display().to_string();
-    let path = OsString::from(format!("relative::{bin}:.:/nowhere"));
+    let path = OsString::from(format!("relative::{bin}:.:/nowhere:/usr"));
     let runner = LanguageRunner::with_path(setup.tree.path(), Some(path)).expect("a runner");
     let output = run(&runner, Program::Go, &["list"], ".").expect("an output");
-    assert_eq!(lines(&output.stdout), [format!("{bin}:/nowhere")]);
+    assert_eq!(lines(&output.stdout), [format!("{bin}:/usr")]);
 }
 
 #[test]

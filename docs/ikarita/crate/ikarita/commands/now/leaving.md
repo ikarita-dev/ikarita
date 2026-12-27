@@ -18,7 +18,7 @@ The description file:
 
 > Makes the map that leaves the computer, for a share or a file: it names no file that is in no commit.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 7ed8f6b.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 7ed8f6b. The code changed after this text.
 
 The doc comment:
 

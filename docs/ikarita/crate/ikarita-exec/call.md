@@ -29,7 +29,7 @@ None.
 
 ## Uses
 
-None.
+- [module `ikarita-exec::search`](search.md) · approximate · `use` line · [`crates/exec/src/call.rs:21`](../../../../crates/exec/src/call.rs#L21)
 
 ## Used by
 
@@ -43,6 +43,8 @@ flowchart TB
   crate__ikarita_exec__call["module call"]:::this
   crate__ikarita_exec__child["module child"]
   crate__ikarita_exec__language["module language"]
+  crate__ikarita_exec__search["module search"]
+  crate__ikarita_exec__call -.-> crate__ikarita_exec__search
   crate__ikarita_exec__child -.-> crate__ikarita_exec__call
   crate__ikarita_exec__language -.-> crate__ikarita_exec__call
   classDef this stroke-width:3px

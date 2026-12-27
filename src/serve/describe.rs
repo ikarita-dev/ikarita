@@ -160,7 +160,7 @@ impl Editor {
             .iter()
             .rev()
             .find(|(key, _)| key == "PATH")
-            .map(|(_, value)| value.clone());
+            .map(|(_, value)| ikarita_exec::search_path(value, &self.root));
         // A file that changed after the page loaded is never written over.
         if revision_of(&self.root, file) != base {
             return Ok(self.changed(&repository, name));

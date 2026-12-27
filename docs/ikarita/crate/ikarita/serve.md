@@ -27,6 +27,7 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:9`](../../../../src/serve/describe.rs#L9)
+- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:163`](../../../../src/serve/describe.rs#L163)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:10`](../../../../src/serve/describe.rs#L10)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 4 relations of parts inside · [`src/serve/describe.rs:12`](../../../../src/serve/describe.rs#L12)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:268`](../../../../src/serve/routes.rs#L268)
@@ -42,7 +43,7 @@ None.
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:23`](../../../../src/serve/describe.rs#L23)
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:24`](../../../../src/serve/describe.rs#L24)
 
-Indirect: 34 more parts, through the parts above.
+Indirect: 33 more parts, through the parts above.
 
 ## Used by
 
@@ -57,7 +58,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 16 related parts outside and 37 relations.
+This part has 6 parts inside, 17 related parts outside and 38 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,7 +66,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::serve::describe`](serve/describe.md) · Save and Commit of a description in the page (29c, D524, D525): `POST /description` writes one entry, `POST /commit` commits its one file. · uses 13, used by 2
+- [module `ikarita::serve::describe`](serve/describe.md) · Save and Commit of a description in the page (29c, D524, D525): `POST /description` writes one entry, `POST /commit` commits its one file. · uses 14, used by 2
 
 ### Row 2
 

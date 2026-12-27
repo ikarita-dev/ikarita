@@ -12,6 +12,7 @@ mod language;
 mod launch;
 mod leave;
 mod regular;
+mod search;
 mod strip;
 
 pub use call::{Call, CallError, Finished, find_program, kill_children_and};
@@ -21,6 +22,7 @@ pub use language::{LIMIT, LanguageRunner};
 pub use launch::{Launched, launch};
 pub use leave::{Waiting, start_and_wait};
 pub use regular::read_regular;
+pub use search::search_path;
 
 #[cfg(test)]
 mod support;

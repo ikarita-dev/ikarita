@@ -10,7 +10,7 @@ use ikarita_exec::read_regular;
 use ikarita_model::NAME;
 
 use super::script::is_script;
-use super::search_path::ONLY_ABSOLUTE;
+use super::search_path::ONLY_OUTSIDE;
 use crate::messages::{earlier_pre_commit_item, pre_commit_item};
 
 /// The largest hook or configuration file that the tool reads: a larger
@@ -151,14 +151,14 @@ pub fn calls(bytes: &[u8], event: &str) -> bool {
 }
 
 /// True when a line that calls the tool for the event is one of an
-/// earlier version, which searches the relative folders of the `PATH` too.
+/// earlier version, which searches the folders of the repository too.
 /// The scripts of the tool are not in it: the tool writes them again.
 #[must_use]
 pub fn has_old_line(bytes: &[u8], event: &str) -> bool {
     !is_script(bytes)
         && lines(bytes)
             .filter(|line| calls(line, event))
-            .any(|line| !contains(line, ONLY_ABSOLUTE.as_bytes()))
+            .any(|line| !contains(line, ONLY_OUTSIDE.as_bytes()))
 }
 
 /// True when a configuration file of the manager calls the tool for the

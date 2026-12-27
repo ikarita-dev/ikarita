@@ -133,7 +133,7 @@ fn git_missing_and_too_old() {
             &text,
             &json,
             "git-missing",
-            "the command \"git\" was not found. Install git 2.31 or later, then run the command again.",
+            "the command \"git\" was not found in your PATH (a folder of this repository does not count). Install git 2.31 or later, then run the command again.",
         );
     }
     let old = fake_git(&repo, "echo 'git version 2.30.0'");

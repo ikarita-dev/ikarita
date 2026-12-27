@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:31:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -325,7 +325,7 @@ of git often has one) is removed, so the line has one period. Examples:
 | No write access | `ikarita: the map was not updated: docs/ikarita/README.md cannot be written (<system message>). Run "ikarita map" for the details, then commit.` |
 | The replacement of a commit fails (`commit-not-replaced`) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` |
 | The commit was replaced, then a step on the real index fails (`index-not-updated`, for example a lock of the index) | `ikarita: the commit <short new> has the map, but the index still has the old map: <reason>. Run "git reset -q -- docs/ikarita".` (with `.github/workflows/ikarita.yml` after `docs/ikarita` when the hook raised the version) |
-| `ikarita` is not found (the script, `11b`) | `ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.` |
+| `ikarita` is not found (the script, `11b`) | `ikarita: the map was not updated: the command "ikarita" was not found in your PATH (a folder of this repository does not count). Install it, then run "ikarita map" and commit.` |
 
 A file in `docs/ikarita/` that ikarita did not make does not stop the
 hook. The hook writes the map, keeps the file, does not add it, and prints

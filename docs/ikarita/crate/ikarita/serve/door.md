@@ -30,7 +30,7 @@ None.
 - [module `ikarita::serve::http`](http.md) · approximate · `use` line, path in the code · [`src/serve/door.rs:12`](../../../../../src/serve/door.rs#L12)
 - [module `ikarita::serve::routes`](routes.md) · approximate · `use` line · [`src/serve/door.rs:14`](../../../../../src/serve/door.rs#L14)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 

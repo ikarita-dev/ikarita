@@ -23,6 +23,7 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/serve/describe.rs:9`](../../../../../src/serve/describe.rs#L9)
+- [crate `ikarita-exec`](../../ikarita-exec.md) · approximate · path in the code · [`src/serve/describe.rs:163`](../../../../../src/serve/describe.rs#L163)
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/serve/describe.rs:10`](../../../../../src/serve/describe.rs#L10)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`src/serve/describe.rs:12`](../../../../../src/serve/describe.rs#L12)
 - [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/serve/describe.rs:17`](../../../../../src/serve/describe.rs#L17)

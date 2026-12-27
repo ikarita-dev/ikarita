@@ -30,6 +30,8 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/exec/src/child.rs:17`](../../../../crates/exec/src/child.rs#L17)
 - [module `ikarita-exec::call`](call.md) · approximate · `use` line · [`crates/exec/src/child.rs:22`](../../../../crates/exec/src/child.rs#L22)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-exec::language`](language.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:14`](../../../../crates/exec/src/language.rs#L14)

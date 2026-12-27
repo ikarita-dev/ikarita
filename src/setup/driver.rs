@@ -3,8 +3,8 @@
 //! `merge.<name>.driver`. They are set when the four hooks call the tool,
 //! and the keys with a value of the tool are removed when they do not
 //! (audit of M2, findings 4 and 20). The driver is a command for `sh`:
-//! `<name> merge-driver` from the absolute folders of the `PATH`, else
-//! from the path of the binary that set it, else the normal text merge of
+//! `<name> merge-driver` from the folders of the `PATH` outside of the
+//! repository, else from the path of the binary that set it, else the normal text merge of
 //! git (`git merge-file`), so a merge with no tool never loses a change
 //! (finding 5). `merge-driver`
 //! exits 0 (merged) or 1 (a conflict); each other exit (an older tool
@@ -18,7 +18,7 @@ use std::path::{Path, PathBuf};
 use ikarita_model::NAME;
 
 use super::script::{quoted, unquoted};
-use super::search_path::ONLY_ABSOLUTE;
+use super::search_path::ONLY_OUTSIDE;
 use crate::messages::{hooks_not_installed, merge_driver_removed, merge_driver_set};
 use crate::output::Output;
 use crate::repository::Repository;
@@ -51,11 +51,11 @@ fn shown(program: &Path) -> String {
 /// The value of `merge.<name>.driver` for the binary at the path.
 #[must_use]
 pub fn driver_value(program: &Path) -> String {
-    format!("{ONLY_ABSOLUTE}; {}", relative_driver_value(program))
+    format!("{ONLY_OUTSIDE}; {}", relative_driver_value(program))
 }
 
 /// The value that 0.1.0-alpha.45 and earlier versions set for the path: the
-/// tool of a relative folder of the `PATH` ran too (D1082).
+/// tool of a folder of the repository ran too (D1082).
 fn relative_driver_value(program: &Path) -> String {
     let path = shown(program);
     let result = "2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi";
@@ -191,7 +191,7 @@ mod tests {
         assert_eq!(
             value,
             format!(
-                "{ONLY_ABSOLUTE}; if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '/opt/it'\\''s/tool' ]; then '/opt/it'\\''s/tool' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B"
+                "{ONLY_OUTSIDE}; if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '/opt/it'\\''s/tool' ]; then '/opt/it'\\''s/tool' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B"
             )
         );
         let tool = Some(PathBuf::from("/opt/it's/tool"));

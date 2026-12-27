@@ -40,7 +40,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
-use ikarita_exec::{Call, CallError, Finished, find_program};
+use ikarita_exec::{Call, CallError, Finished, find_program, search_path};
 
 pub use blob::IndexBlob;
 pub use changes::Side;
@@ -83,7 +83,8 @@ pub struct Git {
 }
 
 impl Git {
-    /// Finds `git` on the `PATH` of the environment. The environment is the
+    /// Finds `git` on the `PATH` of the environment, but in no folder of the
+    /// repository of `current` (D1082). The environment is the
     /// one of the process (or of a test), and `current` its current folder;
     /// the calls get the environment as it is, with `LC_ALL=C`, and with
     /// each relative path of a variable of git made absolute from
@@ -97,8 +98,8 @@ impl Git {
             .iter()
             .rev()
             .find(|(key, _)| key == "PATH")
-            .map(|(_, value)| value.as_os_str());
-        let program = find_program("git", path).ok_or(GitError::Missing)?;
+            .map(|(_, value)| search_path(value, current));
+        let program = find_program("git", path.as_deref()).ok_or(GitError::Missing)?;
         let mut clean: Vec<(OsString, OsString)> = env
             .iter()
             .filter(|(key, _)| key != "LC_ALL")

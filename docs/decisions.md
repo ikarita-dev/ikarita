@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -907,7 +907,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1079 | 2026-12-27 | **A file with a filter is as in the index when its size and time say so** (13a). No filter runs, so git cannot compare the content of such a file. A file that a program wrote again with no change counts as changed until the next `git status`. The other choice, the filter of only Git LFS, would run a program that a repository can name. The owner has not confirmed it yet. |
 | D1080 | 2026-12-27 | **No read of a repository follows a link or has no limit** (03a). `ikarita.toml` and a description file could be a link to a file outside of the repository. A manifest has at most 10 MB, a description file 16 MB, and the message says so. The owner has not confirmed it yet. |
 | D1081 | 2026-12-27 | **A word with an address at any place is code in the comment** (37a), also after a sign, as in `x(www.a.example)`. The owner has not confirmed it yet. |
-| D1082 | 2026-12-27 | **git finds `ikarita` only in the absolute folders of the `PATH`** (11b): in the hooks (hook script 6), in the merge driver and in the line of a hook manager. The next `map` writes the hooks and the driver again. A line in a file of the person stays, and `ikarita hooks` gives the new one: `map` says nothing, because only a `PATH` with a relative folder has the fault. The owner has not confirmed it yet. |
+| D1082 | 2026-12-27 | **No file of the repository runs as `ikarita`, `git`, `go` or the browser from the `PATH`** (11b, 10a, 03e). The hooks (hook script 6), the merge driver, the line of a hook manager and `ikarita` itself use only the folders of the `PATH` that are absolute and outside of the repository: `npm run` adds `<repository>/node_modules/.bin` with its absolute path. The next `map` writes the hooks and the driver again. A line in a file of the person stays, and `ikarita hooks` gives the new one: `map` says nothing, because only a `PATH` with a folder of the repository has the fault. An `ikarita` in the repository on purpose still runs in the hooks and the driver, by the path of the binary that wrote them; with the line of a hook manager it does not, and the line says it. The owner has not confirmed it yet. |
 | D1083 | 2026-12-27 | **The merge driver keeps the page of the current branch only in `docs/ikarita/`** (11d). The attributes of a repository could name it for another file, and the change of the other branch was lost with no message. The owner has not confirmed it yet. |
 | D1084 | 2026-12-27 | **A changed file over 20 MB has no hunks** (13a): each of its lines counts as changed. `open` used more than 800 MB for a file of 300 MB. The owner has not confirmed it yet. |
 

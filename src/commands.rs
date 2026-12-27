@@ -58,6 +58,14 @@ impl Run<'_, '_> {
             .find(|(key, _)| key == name)
             .map(|(_, value)| value)
     }
+
+    /// The `PATH` for the search of a program, with no folder of the
+    /// repository (11b, D1082).
+    #[must_use]
+    pub fn search_path(&self) -> Option<OsString> {
+        self.var("PATH")
+            .map(|path| ikarita_exec::search_path(path, self.folder))
+    }
 }
 
 /// The map of a tree (the working folder, or a tree that the export of
@@ -72,7 +80,7 @@ pub fn map_of_tree(
     run: &Run,
     stamp: &str,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    let made = code_map_of_tree(code, run.var("PATH").cloned())?;
+    let made = code_map_of_tree(code, run.search_path())?;
     with_texts(code, made, stamp)
 }
 

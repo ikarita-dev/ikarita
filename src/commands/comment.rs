@@ -56,7 +56,7 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     let paths: BTreeSet<String> = files.iter().map(|(_, path)| path.clone()).collect();
 
     let code = CodeTree::working(&repository);
-    let path = run.var("PATH").cloned();
+    let path = run.search_path();
     let (before, now) = std::thread::scope(|scope| {
         let before = scope.spawn(|| history.map_and_addresses(&base, &paths));
         let now = code_map_of_tree(&code, path);
@@ -123,7 +123,7 @@ pub fn turn_on(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
     }
     let repository = Repository::open(run.folder, run.env)?;
     let code = CodeTree::working(&repository);
-    let map = code_map_of_tree(&code, run.var("PATH").cloned())?.map;
+    let map = code_map_of_tree(&code, run.search_path())?.map;
     let root = &repository.root;
     let text = comment_job_of(root, run.version, &map);
     let done = write_job(root, &path, &text, false);
