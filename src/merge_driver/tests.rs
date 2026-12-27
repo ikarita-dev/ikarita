@@ -118,3 +118,18 @@ fn wrong_arguments_or_a_missing_git_give_a_conflict() {
         "y\n"
     );
 }
+
+/// The attributes of a repository can give this driver to another file: a
+/// change of the other branch to it is never lost (D1083).
+#[test]
+fn a_file_outside_of_the_map_folder_gets_the_normal_merge() {
+    let merge = Merge::new("outside");
+    for path in [
+        "NOTES.md".to_owned(),
+        format!("docs/{NAME}-notes/a.md"),
+        format!("app/docs/{NAME}/a.md"),
+    ] {
+        let (code, text) = merge.run(&path, &page("a\nb\nc"), &page("A\nb\nc"), &page("a\nb\nC"));
+        assert_eq!((code, text), (0, page("A\nb\nC")), "{path}");
+    }
+}
