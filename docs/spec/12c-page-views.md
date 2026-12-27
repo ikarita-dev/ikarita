@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:42:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:06:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -238,14 +238,18 @@ indirectly are only on the card.
 | Case | Words |
 | --- | --- |
 | n > 0 | `▲ If you change X, <n> parts that use it may break.` (n = 1: `1 part that uses it`); with i > 0, `, and <i> more through them` before the full stop |
-| n = 0 | `Nothing on the map uses X.` |
+| n = 0 | `Nothing in this picture uses X.` |
 | m > 0 | then ` ▼ It uses <m> parts.` (m = 1: `1 part`) |
-| m = 0 | then ` It uses no other part on the map.` |
+| m = 0 | then ` It uses no other part in this picture.` |
+
+The counts are the ones of the lines of the picture, so a sentence with 0 says
+`in this picture`. A picture of a folder does not draw each relation, and
+`on the map` was then false.
 
 The text is `--soft`. The signs `▲` and `▼` are 700, in `--usedby` and
 `--uses`, and hidden from a screen reader (`aria-hidden`): the words say
 the same. For example: `▲ If you change shop-core, 5 parts that use it
-may break. It uses no other part on the map.`
+may break. It uses no other part in this picture.`
 
 # The marks in the tree
 
