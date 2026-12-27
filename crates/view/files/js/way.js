@@ -184,6 +184,7 @@ function isSureLine(from, to, says, world) {
 // `title` is the address in the words of its row. The boxes of the way, for
 // the camera.
 function paintWay(svg, way, title, places, world) {
+  svg.drawHidden?.();
   const { on, hidden } = wayBoxes(svg, way, places, world);
   svg.classList.add('follows');
   for (const own of on) paintBox(own, way, title);

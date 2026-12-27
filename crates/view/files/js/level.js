@@ -124,7 +124,18 @@ function drawLevel(svg, view, entering) {
   const all = view.view === 'change';
   const lines = svgNode('g', { class: 'lines' });
   // A line to a box that `+N more` hides has no route (33c).
-  for (const place of places.lines) if (place.path) lines.appendChild(lineGroup(place, parts, relations));
+  const routed = places.lines.filter((place) => place.path);
+  const draw = (quiet) => {
+    for (const place of routed) if (Boolean(place.quiet) === quiet) lines.appendChild(lineGroup(place, parts, relations));
+  };
+  draw(false);
+  // A hidden line gets its drawing when something can show it: the first
+  // picture comes faster.
+  svg.drawHidden = () => {
+    draw(true);
+    svg.drawHidden = null;
+  };
+  if (view.view !== 'structure') svg.drawHidden();
   const shown = [...places.boxes].sort((a, b) => a.y - b.y || a.x - b.x);
   const boxes = svgNode('g', { class: 'boxes' });
   const frames = svgNode('g', { class: 'frames' });
@@ -166,7 +177,7 @@ function drawLevel(svg, view, entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
-  const full = lines.childNodes.length > FULL_LINES;
+  const full = routed.length > FULL_LINES;
   const isRequest = places.request || places.flow;
   put(svg, 'class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? (isRequest ? ' many-pairs' : ' many-lines') : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
@@ -177,6 +188,7 @@ function boxesOf(svg, name) {
 }
 
 function linesOf(svg, name) {
+  svg.drawHidden?.();
   return nodes(svg, '.line')
     .filter((line) => line.dataset.from === name || line.dataset.to === name);
 }

@@ -58,8 +58,8 @@ test('a click on `+N more` opens the folder', async ({ page }) => {
 test('the line of a small box shows only with it', async ({ page }) => {
   await open(page, pages().orders);
   const quiet = page.locator('#map .quiet-line');
-  expect(await quiet.count()).toBeGreaterThan(0);
-  expect(await quiet.evaluateAll((lines) => lines.every((line) => getComputedStyle(line).display === 'none'))).toBe(true);
+  await expect(page.locator('#map .line').first()).toBeAttached();
+  await expect(quiet).toHaveCount(0);
   await box(page, 'template-folder:resources/views/orders').click();
   expect(await quiet.evaluateAll((lines) => lines.some((line) => getComputedStyle(line).display !== 'none'))).toBe(true);
 });
