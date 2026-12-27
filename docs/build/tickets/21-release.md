@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T09:54:23+09:00" }
 ---
 
 ## Question
@@ -935,8 +935,8 @@ crate. The map data keeps format 10 and the snapshot keeps version 20.
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
-The release `0.1.0-alpha.43` is prepared on `release/0.1.0-alpha.43`, on
-2026-12-27; nothing is published. The map that an agent opens has the list of the commits (I33,
+The release `0.1.0-alpha.43` is published on 2026-12-27 (run 52031838111, the tag
+on 7973d86f8). The map that an agent opens has the list of the commits (I33,
 D1021), and the local server gives the map only at an address with a secret (D1022), both in `23c`.
 The release adds no crate. The map data keeps format 10 and the snapshot keeps version 20.
 
