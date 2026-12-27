@@ -24,9 +24,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/checks/request.rs:329`](../../../../../crates/core/src/places/checks/request.rs#L329)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/checks/request.rs:330`](../../../../../crates/core/src/places/checks/request.rs#L330)
 - [module `ikarita-core::levels`](../levels.md) · approximate · 2 relations of parts inside · [`crates/core/src/places/checks/request.rs:7`](../../../../../crates/core/src/places/checks/request.rs#L7)
-- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/places/checks.rs:14`](../../../../../crates/core/src/places/checks.rs#L14)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/places/checks.rs:15`](../../../../../crates/core/src/places/checks.rs#L15)
 
 ## Used by
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 3 parts inside, 3 related parts outside and 5 relations.
+This part has 4 parts inside, 3 related parts outside and 7 relations.
 
 ```mermaid
 flowchart TB
@@ -57,12 +57,15 @@ flowchart TB
   crate__ikarita_core__levels["module levels"]:::outside
   crate__ikarita_core__request["module request"]:::outside
   subgraph crate__ikarita_core__places__checks ["module checks"]
+    crate__ikarita_core__places__checks__groups["module groups"]
     crate__ikarita_core__places__checks__request["module request"]
     crate__ikarita_core__places__checks__route["module route"]
     crate__ikarita_core__places__checks__words["module words"]
   end
+  crate__ikarita_core__places__checks__groups -.-> crate__ikarita_core__places__checks__request
   crate__ikarita_core__places__checks__request -.-> crate__ikarita_model
   crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__levels
+  crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__places__checks__groups
   crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__request
   crate__ikarita_core__places__checks__words -.-> crate__ikarita_core__levels
   crate__ikarita_core__places__checks__words -.-> crate__ikarita_core__places__checks__route
@@ -73,9 +76,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::places::checks::request`](checks/request.md) · The rules of the picture of a request that the tests check (33b, "The tests"): each part is in the frame of its folder and in no other, no line crosses a box or a row, and no word is on a line, a box or a word. · uses 3, used by 0
+- [module `ikarita-core::places::checks::groups`](checks/groups.md) · The rule of the quiet frames of the first picture of a repository (33j): each one is around its rows, and on no other box. · uses 1, used by 1
 - [module `ikarita-core::places::checks::words`](checks/words.md) · The rule of the words of a mark (12b, "Where a line meets a box"; 12c, "A mark on a box"): no line ends under, or passes under, the word of a mark or the word `description not updated` of any box, in any view, so each arrow head is seen whole. · uses 2, used by 0
 
 ### Row 2
 
+- [module `ikarita-core::places::checks::request`](checks/request.md) · The rules of the picture of a request that the tests check (33b, "The tests"): each part is in the frame of its folder and in no other, no line crosses a box or a row, and no word is on a line, a box or a word. · uses 4, used by 1
 - [module `ikarita-core::places::checks::route`](checks/route.md) · The path of a line, read back from its text, and the exact test of each of its parts against the area of a box (08b, "Tests", check 3): a straight part is clipped to the box, and a curve is split until each piece is clearly outside, clearly inside, or a straight piece shorter than `FINE`. · uses 0, used by 1

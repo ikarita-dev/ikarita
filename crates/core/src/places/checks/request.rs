@@ -3,7 +3,7 @@
 //! line crosses a box or a row, and no word is on a line, a box or a word.
 
 use super::super::{BoxPlace, LevelPlaces, LinePlace, QUIET_HEIGHT, WordPlace};
-use super::{Rect, near};
+use super::{Rect, groups, near};
 use crate::levels::Band;
 use crate::request::Look;
 
@@ -310,6 +310,7 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
             }
         }
     }
+    problems.extend(groups::problems(placed));
     problems
 }
 
@@ -334,14 +335,12 @@ fn ends(placed: &LevelPlaces, line: &LinePlace, points: &[(f64, f64)], name: &st
             .chain(frame.into_iter().filter(|_| is_app));
         rects.into_iter().any(|rect| is_on(rect, at))
     };
-    // The line to the libraries of a folder ends beside them (33j).
+    // A joined line ends at a quiet frame (33j).
     let last = points[points.len() - 1];
-    let is_in = |rect: Rect| rect.x < last.0 && last.0 < rect.right();
-    let mut to = placed.boxes.iter().filter(|own| own.part == line.to);
-    let to_rows = placed.open.is_none()
-        && to.any(|own| own.look == Some(Look::Frame) && is_in(Rect::of(own)));
+    let mut groups = placed.groups.iter().map(groups::rect);
+    let to_group = groups.any(|rect| is_on(rect, last));
     let mut problems = Vec::new();
-    if !on_side(&line.from, points[0]) || !(to_rows || on_side(&line.to, last)) {
+    if !on_side(&line.from, points[0]) || !(to_group || on_side(&line.to, last)) {
         problems.push(format!("{name} does not start and end on its boxes"));
     }
     problems

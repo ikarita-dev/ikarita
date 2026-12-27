@@ -2,8 +2,8 @@
   "now": [
     {
       "open": null,
-      "width": 996,
-      "height": 570,
+      "width": 648,
+      "height": 612,
       "rowCount": 2,
       "frame": null,
       "head": {
@@ -52,10 +52,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 84,
-          "y": 300,
-          "width": 180,
-          "height": 54
+          "x": 96,
+          "y": 336,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "text": "postcards"
         },
         {
           "part": "service:telegram",
@@ -63,10 +65,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 300,
-          "y": 300,
-          "width": 180,
-          "height": 54
+          "x": 96,
+          "y": 372,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "text": "postcards"
         },
         {
           "part": "web-address:card-printer.dev",
@@ -74,10 +78,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 516,
-          "y": 300,
-          "width": 276,
-          "height": 54
+          "x": 96,
+          "y": 408,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "text": "postcards"
         },
         {
           "part": "web-address:fast-paper.dev",
@@ -85,10 +91,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 84,
-          "y": 396,
-          "width": 276,
-          "height": 54
+          "x": 96,
+          "y": 444,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "text": "postcards"
         },
         {
           "part": "web-address:slow-mail.dev",
@@ -96,10 +104,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 396,
-          "y": 396,
-          "width": 216,
-          "height": 54
+          "x": 96,
+          "y": 480,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "text": "postcards"
         },
         {
           "part": "web-address:small-lab.dev",
@@ -107,10 +117,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 648,
-          "y": 396,
-          "width": 276,
-          "height": 54
+          "x": 96,
+          "y": 516,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "text": "postcards"
         },
         {
           "part": "web-address:stamps-of-the-world.dev",
@@ -119,9 +131,11 @@
           "changeOnly": false,
           "row": 1,
           "x": 96,
-          "y": 492,
-          "width": 324,
-          "height": 54
+          "y": 552,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "text": "postcards"
         }
       ],
       "lines": [
@@ -145,31 +159,39 @@
           "from": "python-app:web",
           "to": "service:openai",
           "removed": false,
-          "path": "M252 240L252 293",
+          "path": "M108 228L80 228Q72 228 72 236L72 340Q72 348 80 348L89 348",
           "arrow": {
-            "x": 252,
-            "y": 300,
-            "direction": "down"
+            "x": 96,
+            "y": 348,
+            "direction": "right"
           },
-          "word": {
-            "text": "asks",
-            "x": 214,
-            "y": 274
-          }
+          "quiet": true
         },
         {
           "from": "python-app:web",
           "to": "service:telegram",
           "removed": false,
-          "path": "M312 240L312 293",
+          "path": "M420 228L532 228Q540 228 540 236L540 376Q540 384 532 384L523 384",
           "arrow": {
-            "x": 312,
+            "x": 516,
+            "y": 384,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-app:web",
+          "to": "services outside",
+          "removed": false,
+          "path": "M264 240L264 293",
+          "arrow": {
+            "x": 264,
             "y": 300,
             "direction": "down"
           },
           "word": {
-            "text": "calls",
-            "x": 320,
+            "text": "calls 7 of 7",
+            "x": 272,
             "y": 274
           }
         },
@@ -177,81 +199,61 @@
           "from": "python-app:web",
           "to": "web-address:card-printer.dev",
           "removed": false,
-          "path": "M420 228L520 228Q528 228 528 236L528 293",
+          "path": "M420 216L544 216Q552 216 552 224L552 412Q552 420 544 420L523 420",
           "arrow": {
-            "x": 528,
-            "y": 300,
-            "direction": "down"
+            "x": 516,
+            "y": 420,
+            "direction": "left"
           },
-          "word": {
-            "text": "calls",
-            "x": 536,
-            "y": 268
-          }
+          "quiet": true
         },
         {
           "from": "python-app:web",
           "to": "web-address:fast-paper.dev",
           "removed": false,
-          "path": "M276 240L276 389",
+          "path": "M420 204L556 204Q564 204 564 212L564 448Q564 456 556 456L523 456",
           "arrow": {
-            "x": 276,
-            "y": 396,
-            "direction": "down"
+            "x": 516,
+            "y": 456,
+            "direction": "left"
           },
-          "word": {
-            "text": "calls",
-            "x": 284,
-            "y": 370
-          }
+          "quiet": true
         },
         {
           "from": "python-app:web",
           "to": "web-address:slow-mail.dev",
           "removed": false,
-          "path": "M420 216L484 216Q492 216 492 224L492 389",
+          "path": "M420 192L568 192Q576 192 576 200L576 484Q576 492 568 492L523 492",
           "arrow": {
-            "x": 492,
-            "y": 396,
-            "direction": "down"
+            "x": 516,
+            "y": 492,
+            "direction": "left"
           },
-          "word": {
-            "text": "calls",
-            "x": 447,
-            "y": 292
-          }
+          "quiet": true
         },
         {
           "from": "python-app:web",
           "to": "web-address:small-lab.dev",
           "removed": false,
-          "path": "M420 204L796 204Q804 204 804 212L804 389",
+          "path": "M420 180L580 180Q588 180 588 188L588 520Q588 528 580 528L523 528",
           "arrow": {
-            "x": 804,
-            "y": 396,
-            "direction": "down"
+            "x": 516,
+            "y": 528,
+            "direction": "left"
           },
-          "word": {
-            "text": "calls",
-            "x": 594,
-            "y": 195
-          }
+          "quiet": true
         },
         {
           "from": "python-app:web",
           "to": "web-address:stamps-of-the-world.dev",
           "removed": false,
-          "path": "M108 228L80 228Q72 228 72 236L72 496Q72 504 80 504L89 504",
+          "path": "M420 168L592 168Q600 168 600 176L600 556Q600 564 592 564L523 564",
           "arrow": {
-            "x": 96,
-            "y": 504,
-            "direction": "right"
+            "x": 516,
+            "y": 564,
+            "direction": "left"
           },
-          "word": {
-            "text": "calls",
-            "x": 80,
-            "y": 370
-          }
+          "quiet": true
         }
       ],
       "request": {
@@ -283,7 +285,16 @@
             }
           }
         ]
-      }
+      },
+      "groups": [
+        {
+          "text": "Services outside · 7",
+          "x": 84,
+          "y": 300,
+          "width": 444,
+          "height": 288
+        }
+      ]
     },
     {
       "open": "python-app:cropper",
