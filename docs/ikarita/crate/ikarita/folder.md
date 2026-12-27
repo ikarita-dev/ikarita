@@ -29,7 +29,7 @@ None.
 - [module `ikarita::description_file`](description_file.md) · approximate · path in the code · [`src/folder.rs:142`](../../../../src/folder.rs#L142)
 - [module `ikarita::guarded`](guarded.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
 
-Indirect: 46 more parts, through the parts above.
+Indirect: 47 more parts, through the parts above.
 
 ## Used by
 
@@ -41,7 +41,7 @@ Indirect: 46 more parts, through the parts above.
 - [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Neighbours
 

@@ -237,6 +237,23 @@ impl Place {
         )?)
     }
 
+    /// Gives the file `from` of the same folder this name too, and never
+    /// replaces what is there.
+    ///
+    /// # Errors
+    ///
+    /// `AlreadyExists`; the error of the system.
+    pub fn link_from(&self, from: &str) -> io::Result<()> {
+        let flags = AtFlags::empty();
+        Ok(rustix::fs::linkat(
+            &self.folder,
+            from,
+            &self.folder,
+            &self.name,
+            flags,
+        )?)
+    }
+
     /// Deletes the file, or the link.
     ///
     /// # Errors

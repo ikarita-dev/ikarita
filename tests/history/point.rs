@@ -6,7 +6,7 @@ use std::fs;
 
 use ikarita::history::{Case, ComparedPoint};
 
-use crate::history::support::{Hist, VERSION, history};
+use crate::history::support::{Hist, VERSION, history, kept_text};
 
 /// 2026-12-10T08:00:00Z.
 const TIME: i64 = 1_796_889_600;
@@ -148,9 +148,9 @@ fn a_look_whose_commit_is_gone_is_skipped() {
     look(&hist, TIME);
     change(&hist, "a", "2026-11-02T00:00:00Z");
     let looks = hist.tool_folder().join("looks");
-    let mut text = fs::read_to_string(&looks).expect("the looks");
+    let mut text = kept_text(&looks);
     text.push_str(&format!("{:040x} 2026-12-11T00:00:00Z\n", 9));
-    fs::write(&looks, text).expect("the looks");
+    hist.sign(&looks, &text);
     let point = point(&hist, None);
     assert_eq!(point.case, Case::Look);
     assert_eq!(point.commit.as_deref(), Some(base.as_str()));

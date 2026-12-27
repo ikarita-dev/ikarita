@@ -4,7 +4,7 @@
 //! that opens, and makes the others in the background.
 
 use std::collections::{HashMap, HashSet};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::{Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::Duration;
@@ -16,6 +16,7 @@ use super::calls::{Found, LastChange, run_job, shallow_commits};
 use super::pass::{FEW, Known, one_pass};
 use super::prepare::Job;
 use super::{AgeState, DescriptionAge, cache};
+use crate::history::kept::KeptFiles;
 
 /// The most git calls at the same time.
 const MOST_AT_ONCE: usize = 8;
@@ -56,7 +57,7 @@ pub(super) struct Head {
 pub struct Ages<'a> {
     git: Git,
     top: &'a Path,
-    common: PathBuf,
+    kept_files: KeptFiles,
     version: &'a str,
     /// None in a repository with no commit: then no job is left.
     head: Option<Head>,
@@ -81,7 +82,7 @@ impl<'a> Ages<'a> {
     pub(super) fn new(
         git: Git,
         top: &'a Path,
-        common: &Path,
+        kept_files: &KeptFiles,
         version: &'a str,
         head: Option<String>,
         ready: Vec<DescriptionAge>,
@@ -92,7 +93,7 @@ impl<'a> Ages<'a> {
             commit,
         });
         let kept = head.as_ref().map_or_else(cache::Kept::default, |head| {
-            cache::load(&git, top, common, version, &head.commit)
+            cache::load(&git, top, kept_files, version, &head.commit)
         });
         let slots: Vec<Slot> = jobs
             .iter()
@@ -105,7 +106,7 @@ impl<'a> Ages<'a> {
         let ages = Ages {
             git,
             top,
-            common: common.to_owned(),
+            kept_files: kept_files.clone(),
             version,
             head,
             ready,
@@ -322,7 +323,7 @@ impl<'a> Ages<'a> {
             })
             .collect();
         if let Some(head) = &self.head {
-            cache::save(&self.common, self.version, &head.commit, &made);
+            cache::save(&self.kept_files, self.version, &head.commit, &made);
         }
     }
 }

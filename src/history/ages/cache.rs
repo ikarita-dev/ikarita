@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use super::calls::Found;
 use super::prepare::{Count, Job, Range};
-use crate::history::kept::{Kept as KeptFile, names};
+use crate::history::kept::{Kept as KeptFile, KeptFiles};
 use crate::history::map_cache::prune;
 
 /// At most this many files of ages, in all version folders.
@@ -66,8 +66,8 @@ fn key(job: &Job) -> Key {
     }
 }
 
-fn ages_file<'a>(common: &'a Path, version: &str, head: &str) -> KeptFile<'a> {
-    KeptFile::new(common, &format!("cache/{version}/ages-{head}.json"))
+fn ages_file<'a>(kept: &'a KeptFiles, version: &str, head: &str) -> KeptFile<'a> {
+    kept.file(&format!("cache/{version}/ages-{head}.json"))
 }
 
 /// The kept ages, by the key of their job.
@@ -106,8 +106,8 @@ impl Kept {
 }
 
 /// The entries of the file of one commit; `None` when it is not valid.
-fn read(common: &Path, version: &str, head: &str) -> Option<Vec<Entry>> {
-    let bytes = ages_file(common, version, head).read().ok()?;
+fn read(kept: &KeptFiles, version: &str, head: &str) -> Option<Vec<Entry>> {
+    let bytes = ages_file(kept, version, head).read().ok()?;
     let file: AgesFile = serde_json::from_slice(&bytes).ok()?;
     let valid = file.cache == 1 && file.tool == version && file.head == head;
     valid.then_some(file.ages)
@@ -115,15 +115,15 @@ fn read(common: &Path, version: &str, head: &str) -> Option<Vec<Entry>> {
 
 /// The kept ages of `HEAD`; with no valid file, the ones of an older `HEAD`
 /// that are the same now.
-pub(crate) fn load(git: &Git, top: &Path, common: &Path, version: &str, head: &str) -> Kept {
-    if let Some(entries) = read(common, version, head) {
-        ages_file(common, version, head).touch();
+pub(crate) fn load(git: &Git, top: &Path, kept: &KeptFiles, version: &str, head: &str) -> Kept {
+    if let Some(entries) = read(kept, version, head) {
+        ages_file(kept, version, head).touch();
         return Kept::of(entries, false);
     }
-    older(common, version)
+    older(kept, version)
         .iter()
         .find_map(|old| {
-            let entries = read(common, version, old)?;
+            let entries = read(kept, version, old)?;
             let changed = git.first_parent_changes(top, old, head).ok()??;
             Some(Kept::of(same_after(entries, &changed), true))
         })
@@ -147,13 +147,13 @@ fn same_after(mut entries: Vec<Entry>, changed: &HashSet<String>) -> Vec<Entry> 
 
 /// The commits that have a file of ages of this version, the newest file
 /// first.
-fn older(common: &Path, version: &str) -> Vec<String> {
-    let files = names(common, &format!("cache/{version}")).into_iter();
+fn older(kept: &KeptFiles, version: &str) -> Vec<String> {
+    let files = kept.names(&format!("cache/{version}")).into_iter();
     let mut found: Vec<(SystemTime, String)> = files
         .filter_map(|(name, _)| {
             let commit = name.strip_prefix("ages-")?.strip_suffix(".json")?;
             let hex = commit.bytes().all(|byte| byte.is_ascii_hexdigit());
-            let time = ages_file(common, version, commit).modified()?;
+            let time = ages_file(kept, version, commit).modified()?;
             (hex && commit.len() >= 40).then(|| (time, commit.to_owned()))
         })
         .collect();
@@ -163,7 +163,7 @@ fn older(common: &Path, version: &str) -> Vec<String> {
 
 /// Keeps the results of `HEAD`, sorted by their ranges, then deletes the
 /// oldest files of ages over the limit. A failure is ignored.
-pub(crate) fn save(common: &Path, version: &str, head: &str, results: &[(&Job, &Found)]) {
+pub(crate) fn save(kept: &KeptFiles, version: &str, head: &str, results: &[(&Job, &Found)]) {
     let mut ages: Vec<Entry> = results
         .iter()
         .map(|(job, found)| {
@@ -190,8 +190,8 @@ pub(crate) fn save(common: &Path, version: &str, head: &str, results: &[(&Job, &
     let Ok(bytes) = serde_json::to_vec(&file) else {
         return;
     };
-    let _ = ages_file(common, version, head).write(&bytes, false);
-    prune(common, MOST, |name| {
+    let _ = ages_file(kept, version, head).write(&bytes, false);
+    prune(kept, MOST, |name| {
         name.starts_with("ages-") && name.ends_with(".json")
     });
 }

@@ -7,6 +7,7 @@ use std::path::Path;
 use ikarita_git::{Git, GitError};
 use serde::Serialize;
 
+use super::kept::KeptFiles;
 use super::looks::read_looks;
 use super::time::{utc_date, utc_time};
 use crate::errors::ErrorMessage;
@@ -148,7 +149,7 @@ fn nothing(head: Option<String>, case: Case) -> ComparedPoint {
 pub fn compared_point(
     git: &Git,
     top: &Path,
-    common: &Path,
+    kept: &KeptFiles,
     since: Option<&str>,
 ) -> Result<ComparedPoint, ErrorMessage> {
     let git_error = |error: GitError| of_git(&error);
@@ -174,7 +175,7 @@ pub fn compared_point(
     };
     // The looks from the newest, without `HEAD`; their ancestors of
     // `HEAD` with a fixed number of calls. A failure skips the looks.
-    let looks: Vec<_> = read_looks(common)
+    let looks: Vec<_> = read_looks(kept)
         .into_iter()
         .rev()
         .filter(|look| look.commit != head_commit)

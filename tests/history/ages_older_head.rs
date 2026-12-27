@@ -7,7 +7,7 @@ use std::fs;
 use ikarita::history::DescriptionAge;
 
 use crate::history::ages::{ages, change_lib, in_one_pass};
-use crate::history::support::{Hist, VERSION};
+use crate::history::support::{Hist, VERSION, kept_text};
 
 fn cache(hist: &Hist) -> std::path::PathBuf {
     hist.tool_folder().join("cache").join(VERSION)
@@ -28,13 +28,13 @@ pub fn same(hist: &Hist) -> Vec<DescriptionAge> {
 /// Marks each count of the kept files: a marked age was not asked again.
 fn mark(hist: &Hist) {
     for file in fs::read_dir(cache(hist)).expect("the cache").flatten() {
-        let text = fs::read_to_string(file.path()).expect("a file");
+        let text = kept_text(&file.path());
         let mut json: serde_json::Value = serde_json::from_str(&text).expect("JSON");
         if let Some(entries) = json["ages"].as_array_mut() {
             entries
                 .iter_mut()
                 .for_each(|entry| entry["after"] = 77.into());
-            fs::write(file.path(), json.to_string()).expect("a file");
+            hist.sign(&file.path(), &json.to_string());
         }
     }
 }

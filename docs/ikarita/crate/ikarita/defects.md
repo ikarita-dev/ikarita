@@ -42,7 +42,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Neighbours
 

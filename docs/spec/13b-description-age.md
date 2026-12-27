@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:43:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:07:10+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -169,7 +169,8 @@ The tool:
    known". A failure of a call never stops `open` or `share`; when the
    call of `HEAD` fails, each age is "not known".
 4. Keeps the results for one `HEAD` in
-   `<common>/ikarita/cache/<tool version>/ages-<HEAD>.json`:
+   `<common>/ikarita/cache/<tool version>/ages-<HEAD>.json`, after the line of
+   its code (13a, "Who wrote a kept file"):
 
    ```text
    { "cache": 1, "tool": "<tool version>", "head": "<full commit>",

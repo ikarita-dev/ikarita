@@ -7,8 +7,9 @@ use std::path::{Path, PathBuf};
 
 use ikarita::code_tree::CodeTree;
 use ikarita::commands::map_of_tree_with;
-use ikarita::history::History;
+use ikarita::history::{History, KeptFiles};
 use ikarita::repository::Repository;
+use ikarita::secret::{Secret, cache_folder};
 use ikarita_model::Map;
 
 use crate::harness::TestRepo;
@@ -88,6 +89,28 @@ impl Hist {
         self.common().join("ikarita")
     }
 
+    /// The secret of the user of the tests.
+    pub fn secret(&self) -> Secret {
+        let cache = cache_folder(&self.env(), self.root()).expect("a cache folder");
+        Secret::in_cache(&cache, &[]).expect("a secret")
+    }
+
+    /// The kept files of the repository, as the tool opens them.
+    pub fn kept(&self) -> KeptFiles {
+        KeptFiles::new(self.common(), Some(self.secret()))
+    }
+
+    /// Writes a kept file with this text, as this user would.
+    pub fn sign(&self, path: &Path, text: &str) {
+        let name = path.strip_prefix(self.common()).expect("a kept file");
+        let name = name.to_str().expect("UTF-8").as_bytes();
+        let parts = [b"kept file 1".as_slice(), name, text.as_bytes()];
+        let code = self.secret().code(&parts).expect("a code");
+        let code: String = code.iter().map(|byte| format!("{byte:02x}")).collect();
+        fs::create_dir_all(path.parent().expect("a folder")).expect("a folder");
+        fs::write(path, format!("{code}\n{text}")).expect("a kept file");
+    }
+
     /// The `TMPDIR` of the tests.
     pub fn tmp(&self) -> PathBuf {
         self.repo.folder().join("tmp")
@@ -111,6 +134,14 @@ impl Hist {
             .0
             .map
     }
+}
+
+/// The text of a kept file, without the line of its code.
+pub fn kept_text(path: &Path) -> String {
+    let text = fs::read_to_string(path).expect("a kept file");
+    let (code, text) = text.split_once('\n').expect("a code");
+    assert_eq!(code.len(), 64);
+    text.to_owned()
 }
 
 /// The history of a repository with the environment of the test.

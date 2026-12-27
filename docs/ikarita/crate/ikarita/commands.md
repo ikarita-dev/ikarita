@@ -49,12 +49,13 @@ None.
 - [module `ikarita::position`](position.md) · approximate · 3 relations of parts inside · [`src/commands/now.rs:20`](../../../../src/commands/now.rs#L20)
 - [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/commands.rs:191`](../../../../src/commands.rs#L191)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 13 relations of parts inside · [`src/commands.rs:38`](../../../../src/commands.rs#L38)
+- [module `ikarita::secret`](secret.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:18`](../../../../src/commands/open/page_file.rs#L18)
 - [module `ikarita::serve`](serve.md) · approximate · 12 relations of parts inside · [`src/commands/open/background.rs:20`](../../../../src/commands/open/background.rs#L20)
 - [module `ikarita::settings`](settings.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:24`](../../../../src/commands/check.rs#L24)
 - [module `ikarita::setup`](setup.md) · approximate · 17 relations of parts inside · [`src/commands/check.rs:25`](../../../../src/commands/check.rs#L25)
 - [module `ikarita::sharing`](sharing.md) · approximate · 14 relations of parts inside · [`src/commands/open.rs:26`](../../../../src/commands/open.rs#L26)
 - [module `ikarita::shown`](shown.md) · approximate · 7 relations of parts inside · [`src/commands/describe.rs:21`](../../../../src/commands/describe.rs#L21)
-- [module `ikarita::skill`](skill.md) · approximate · 8 relations of parts inside · [`src/commands/first_map.rs:22`](../../../../src/commands/first_map.rs#L22)
+- [module `ikarita::skill`](skill.md) · approximate · 7 relations of parts inside · [`src/commands/first_map.rs:22`](../../../../src/commands/first_map.rs#L22)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 8 relations of parts inside · [`src/commands/comment.rs:23`](../../../../src/commands/comment.rs#L23)
 - [module `ikarita::tree_json`](tree_json.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:23`](../../../../src/commands/now.rs#L23)
 - [module `ikarita::unread_json`](unread_json.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
@@ -72,7 +73,7 @@ Indirect: 14 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 6 relations of parts inside · [`src/hook.rs:15`](../../../../src/hook.rs#L15)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:29`](../../../../src/setup.rs#L29)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Neighbours
 
@@ -80,7 +81,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 13 parts inside, 37 related parts outside and 163 relations.
+This part has 13 parts inside, 38 related parts outside and 164 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -93,7 +94,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::commands::describe`](commands/describe.md) · `<name> describe` (29b, D521): writes, removes, lists, imports and prunes the entries of the description files. · uses 10, used by 1
 - [module `ikarita::commands::hooks`](commands/hooks.md) · `<name> hooks` (11b, "The command hooks", D188 to D190): makes the git hooks that git uses in this repository run the tool. · uses 8, used by 1
 - [module `ikarita::commands::map`](commands/map.md) · `<name> map` (10b): writes the committed map of the working folder in `docs/<name>/`, or with `--dry-run` only says what it would write. · uses 21, used by 1
-- [module `ikarita::commands::open`](commands/open.md) · `<name> open` (10c): writes the interactive page of the working folder, with the changes that are not committed, and opens it in the browser (D61, D89): from the local server, or as one file. · uses 21, used by 2
+- [module `ikarita::commands::open`](commands/open.md) · `<name> open` (10c): writes the interactive page of the working folder, with the changes that are not committed, and opens it in the browser (D61, D89): from the local server, or as one file. · uses 22, used by 2
 - [module `ikarita::commands::share`](commands/share.md) · `<name> share` (14c, 10c): makes the snapshot of now with the code of `open`, locks it on this computer, sends the locked bytes to the share service, records the delete token, and prints the link with the key after `#`. · uses 13, used by 1
 
 ### Row 2

@@ -15,7 +15,7 @@ use sha2::{Digest, Sha256};
 
 use crate::errors::ErrorMessage;
 use crate::messages::{no_cache_folder, out_in_map_folder, out_is_folder, write_failed};
-use crate::skill::home;
+use crate::secret::cache_folder;
 use crate::write::Temporary;
 
 /// A page older than this is deleted after a write (10c).
@@ -27,17 +27,7 @@ const OLD_PAGE: Duration = Duration::from_secs(30 * 24 * 3600);
 ///
 /// `no-cache-folder` when `HOME` is not set or is empty.
 pub fn pages_folder(env: &[(OsString, OsString)], folder: &Path) -> Result<PathBuf, ErrorMessage> {
-    let home = home(env, folder).ok_or_else(no_cache_folder)?;
-    let cache = if cfg!(target_os = "macos") {
-        home.join("Library/Caches")
-    } else {
-        env.iter()
-            .rev()
-            .find(|(key, _)| key == "XDG_CACHE_HOME")
-            .map(|(_, value)| PathBuf::from(value))
-            .filter(|path| path.is_absolute())
-            .unwrap_or_else(|| home.join(".cache"))
-    };
+    let cache = cache_folder(env, folder).ok_or_else(no_cache_folder)?;
     Ok(cache.join(NAME).join("pages"))
 }
 

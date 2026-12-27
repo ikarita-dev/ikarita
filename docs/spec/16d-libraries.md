@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T01:40:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:04:35+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -79,7 +79,8 @@ licence of the version in `Cargo.lock` counts.
 | `tree-sitter-ruby` 0.23.1 (from `0.1.0-alpha.13`) | reader-ruby | Ruby files (`27a`) | `MIT` |
 | `tree-sitter-php` 0.25.2 (from `0.1.0-alpha.20`) | reader-php | PHP files; its tables are 1.09 MB of the binary (`31a`, D557) | `MIT` |
 | `tree-sitter-python` 0.25.0 (from the Python reader) | reader-python | Python files; its tables are 0.50 MB of the binary (`32e`, D628) | `MIT` |
-| `sha2` | core, share, view, service | the hash of a file, a page name, the delete token, the hashes of the content policy of the local page (`12g`) | `MIT OR Apache-2.0` |
+| `sha2` | core, share, view, service, ikarita | the hash of a file, a page name, the delete token, the hashes of the content policy of the local page (`12g`) | `MIT OR Apache-2.0` |
+| `hmac` 0.13 | ikarita | the code of each kept file (`13a`, D1103), with its comparison in constant time | `MIT OR Apache-2.0` |
 | `flate2` 1.1 (back end `miniz_oxide`) | share (`lock`) | raw DEFLATE | `MIT OR Apache-2.0` |
 | `aes-gcm` 0.11 (features `aes`, `alloc` only) | share (`lock`) | AES-256-GCM | `Apache-2.0 OR MIT` |
 | `getrandom` | share, ikarita, service (`wasm_js`) | the key, the nonce, the token, the identifier, temporary names; in 0.4 the feature `wasm_js` alone selects the random source of the Workers runtime on `wasm32-unknown-unknown`, with no `rustflags` (the README and the CHANGELOG of 0.4.4) | `MIT OR Apache-2.0` |

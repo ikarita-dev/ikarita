@@ -25,10 +25,11 @@ None.
 ## Uses
 
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/history/point.rs:7`](../../../../../src/history/point.rs#L7)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/history/point.rs:12`](../../../../../src/history/point.rs#L12)
-- [module `ikarita::history::looks`](looks.md) · approximate · `use` line · [`src/history/point.rs:10`](../../../../../src/history/point.rs#L10)
-- [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/point.rs:11`](../../../../../src/history/point.rs#L11)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/point.rs:13`](../../../../../src/history/point.rs#L13)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/history/point.rs:13`](../../../../../src/history/point.rs#L13)
+- [module `ikarita::history::kept`](kept.md) · approximate · `use` line · [`src/history/point.rs:10`](../../../../../src/history/point.rs#L10)
+- [module `ikarita::history::looks`](looks.md) · approximate · `use` line · [`src/history/point.rs:11`](../../../../../src/history/point.rs#L11)
+- [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/point.rs:12`](../../../../../src/history/point.rs#L12)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/point.rs:14`](../../../../../src/history/point.rs#L14)
 
 Indirect: 4 more parts, through the parts above.
 
@@ -38,19 +39,4 @@ None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_git("crate ikarita-git · library"):::outside
-  crate__ikarita__errors["module errors"]:::outside
-  crate__ikarita__history__looks["module looks"]
-  crate__ikarita__history__point["module point"]:::this
-  crate__ikarita__history__time["module time"]
-  crate__ikarita__messages["module messages"]:::outside
-  crate__ikarita__history__point -.-> crate__ikarita_git
-  crate__ikarita__history__point -.-> crate__ikarita__errors
-  crate__ikarita__history__point -.-> crate__ikarita__history__looks
-  crate__ikarita__history__point -.-> crate__ikarita__history__time
-  crate__ikarita__history__point -.-> crate__ikarita__messages
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

@@ -35,6 +35,7 @@ pub mod position;
 pub mod reach_json;
 pub mod readers;
 pub mod repository;
+pub mod secret;
 pub mod serve;
 pub mod settings;
 pub mod setup;

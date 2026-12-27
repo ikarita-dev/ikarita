@@ -39,8 +39,9 @@ None.
 - [module `ikarita::history::ages::calls`](calls.md) · approximate · `use` line · [`src/history/ages/store.rs:15`](../../../../../../src/history/ages/store.rs#L15)
 - [module `ikarita::history::ages::pass`](pass.md) · approximate · `use` line, path in the code · [`src/history/ages/store.rs:16`](../../../../../../src/history/ages/store.rs#L16)
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line · [`src/history/ages/store.rs:17`](../../../../../../src/history/ages/store.rs#L17)
+- [module `ikarita::history::kept`](../kept.md) · approximate · `use` line · [`src/history/ages/store.rs:19`](../../../../../../src/history/ages/store.rs#L19)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

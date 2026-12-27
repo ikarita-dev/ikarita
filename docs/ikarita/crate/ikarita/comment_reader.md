@@ -34,7 +34,7 @@ None.
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/addresses.rs:12`](../../../../src/history/addresses.rs#L12)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · `use` line · [`src/parse_child.rs:16`](../../../../src/parse_child.rs#L16)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 

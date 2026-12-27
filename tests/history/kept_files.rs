@@ -10,9 +10,12 @@ use std::process::Command;
 use std::time::{Duration, SystemTime};
 
 use ikarita::history::looks::{read_looks, record};
+use ikarita::history::{History, KeptFiles};
+
+use ikarita::secret::Secret;
 
 use super::ages::ages;
-use super::support::{Hist, VERSION, history};
+use super::support::{Hist, VERSION, history, kept_text};
 use crate::harness::files;
 
 const DATE: &str = "2026-11-01T00:00:00Z";
@@ -49,7 +52,7 @@ fn use_all(hist: &Hist) -> bool {
     let map = history.old_map(&head).expect("the old map");
     assert!(!map.map.parts.is_empty());
     assert!(!ages(hist).is_empty());
-    record(&hist.common(), &head, 0).is_ok()
+    record(&hist.kept(), &head, 0).is_ok()
 }
 
 fn kept(hist: &Hist) -> PathBuf {
@@ -163,7 +166,84 @@ fn the_kept_files_of_each_kind_of_repository() {
         assert!(file.is_file(), "{}", root.display());
         let look = history(&hist, &repository).record_look_at(0);
         assert!(look.expect("a look").is_some());
-        assert_eq!(read_looks(&git).len(), 1);
+        assert_eq!(
+            read_looks(&KeptFiles::new(git.clone(), Some(hist.secret()))).len(),
+            1
+        );
         fs::remove_dir_all(git.join("ikarita")).expect("a delete");
     }
+}
+
+/// The files of somebody else: text in the folder of the tool with no code,
+/// or with the code of another user, another file or another text.
+#[test]
+fn a_kept_file_that_this_user_did_not_write_counts_as_missing() {
+    let hist = Hist::with_example("rust-module-files", DATE);
+    assert!(use_all(&hist));
+    let folder = hist.tool_folder();
+    let good = files(&folder);
+    let head = hist.rev("HEAD");
+    let looks = folder.join("looks");
+    let (map, ages) = (
+        kept(&hist),
+        folder.join(format!("cache/{VERSION}/ages-{head}.json")),
+    );
+    let false_text = |path: &Path| {
+        let text = kept_text(path);
+        text.replace("shop-files", "false-name")
+            .replace("\"after\":0", "\"after\":7")
+            .replace("1970", "1971")
+    };
+    let bytes = |path: &Path| fs::read_to_string(path).expect("a file");
+    let code = |path: &Path| bytes(path)[..65].to_owned();
+    type Forge<'a> = &'a dyn Fn(&Path) -> String;
+    let forged: [Forge; 5] = [
+        &|path| false_text(path),
+        &|path| format!("{}{}", code(path), false_text(path)),
+        &|path| format!("{}\n{}", "0".repeat(64), false_text(path)),
+        // The code of another file.
+        &|path| {
+            format!(
+                "{}{}",
+                code(if path == map { &ages } else { &map }),
+                kept_text(path)
+            )
+        },
+        &|path| bytes(path)[..40].to_owned(),
+    ];
+    for (at, forge) in forged.iter().enumerate() {
+        for path in [&map, &ages, &looks] {
+            let text = forge(path);
+            fs::write(path, text).expect("a file");
+        }
+        assert_eq!(read_looks(&hist.kept()), [], "{at}");
+        assert!(use_all(&hist), "{at}");
+        assert_eq!(files(&folder), good, "{at}");
+    }
+    // Another user reads no file of this one, and its own secret stays there.
+    let other = KeptFiles::new(hist.common(), Some(Secret::from_bytes([1; 32])));
+    assert_eq!(read_looks(&other), []);
+}
+
+/// A sandbox with a home that cannot be written: the run keeps nothing.
+#[test]
+fn a_run_with_no_secret_keeps_and_believes_nothing() {
+    let hist = Hist::with_example("rust-module-files", DATE);
+    assert!(use_all(&hist));
+    let good = files(&hist.tool_folder());
+    let mut env = hist.env();
+    env.retain(|(key, _)| key != "HOME");
+    let repository = hist.repository();
+    let run = |hist: &Hist| {
+        let history = History::new(&repository, &env, VERSION).expect("a history");
+        let map = history.old_map(&hist.rev("HEAD")).expect("the old map");
+        assert!(!map.map.parts.is_empty());
+        assert!(history.looks().is_empty());
+        assert!(history.record_look_at(0).is_ok());
+    };
+    run(&hist);
+    assert_eq!(files(&hist.tool_folder()), good);
+    fs::remove_dir_all(hist.tool_folder()).expect("a delete");
+    run(&hist);
+    assert!(!hist.tool_folder().exists());
 }

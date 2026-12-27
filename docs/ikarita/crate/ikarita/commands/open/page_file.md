@@ -29,7 +29,7 @@ None.
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`src/commands/open/page_file.rs:13`](../../../../../../src/commands/open/page_file.rs#L13)
 - [module `ikarita::errors`](../../errors.md) · approximate · `use` line · [`src/commands/open/page_file.rs:16`](../../../../../../src/commands/open/page_file.rs#L16)
 - [module `ikarita::messages`](../../messages.md) · approximate · `use` line · [`src/commands/open/page_file.rs:17`](../../../../../../src/commands/open/page_file.rs#L17)
-- [module `ikarita::skill`](../../skill.md) · approximate · `use` line · [`src/commands/open/page_file.rs:18`](../../../../../../src/commands/open/page_file.rs#L18)
+- [module `ikarita::secret`](../../secret.md) · approximate · `use` line · [`src/commands/open/page_file.rs:18`](../../../../../../src/commands/open/page_file.rs#L18)
 - [module `ikarita::write`](../../write.md) · approximate · `use` line, path in the code · [`src/commands/open/page_file.rs:19`](../../../../../../src/commands/open/page_file.rs#L19)
 
 ## Used by

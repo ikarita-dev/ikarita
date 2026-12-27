@@ -32,7 +32,8 @@ None.
 
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code · [`src/description_file.rs:27`](../../../../src/description_file.rs#L27)
 - [module `ikarita::guarded`](guarded.md) · approximate · `use` line, path in the code · [`src/guarded.rs:11`](../../../../src/guarded.rs#L11)
-- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/kept.rs:14`](../../../../src/history/kept.rs#L14)
+- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/kept.rs:15`](../../../../src/history/kept.rs#L15)
+- [module `ikarita::secret`](secret.md) · approximate · `use` line, path in the code · [`src/secret.rs:17`](../../../../src/secret.rs#L17)
 - [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/safe_write.rs:13`](../../../../src/setup/safe_write.rs#L13)
 - [module `ikarita::write`](write.md) · approximate · `use` line, path in the code · [`src/write.rs:20`](../../../../src/write.rs#L20)
 
@@ -40,18 +41,4 @@ Indirect: 21 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita__description_Ufile["module description_file"]
-  crate__ikarita__guarded["module guarded"]
-  crate__ikarita__history["module history"]
-  crate__ikarita__place["module place"]:::this
-  crate__ikarita__setup["module setup"]
-  crate__ikarita__write["module write"]
-  crate__ikarita__description_Ufile -.-> crate__ikarita__place
-  crate__ikarita__guarded -.-> crate__ikarita__place
-  crate__ikarita__history -.-> crate__ikarita__place
-  crate__ikarita__setup -.-> crate__ikarita__place
-  crate__ikarita__write -.-> crate__ikarita__place
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

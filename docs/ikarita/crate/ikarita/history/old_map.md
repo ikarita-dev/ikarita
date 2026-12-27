@@ -28,17 +28,18 @@ None.
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:12`](../../../../../src/history/old_map.rs#L12)
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:13`](../../../../../src/history/old_map.rs#L13)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/old_map.rs:14`](../../../../../src/history/old_map.rs#L14)
-- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:17`](../../../../../src/history/old_map.rs#L17)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/history/old_map.rs:18`](../../../../../src/history/old_map.rs#L18)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/history/old_map.rs:19`](../../../../../src/history/old_map.rs#L19)
-- [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:16`](../../../../../src/history/old_map.rs#L16)
+- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:18`](../../../../../src/history/old_map.rs#L18)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/history/old_map.rs:19`](../../../../../src/history/old_map.rs#L19)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/history/old_map.rs:20`](../../../../../src/history/old_map.rs#L20)
+- [module `ikarita::history::kept`](kept.md) · approximate · `use` line · [`src/history/old_map.rs:16`](../../../../../src/history/old_map.rs#L16)
+- [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:17`](../../../../../src/history/old_map.rs#L17)
 
 Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::history::addresses`](addresses.md) · approximate · path in the code · [`src/history/addresses.rs:58`](../../../../../src/history/addresses.rs#L58)
-- [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line · [`src/history/map_cache.rs:15`](../../../../../src/history/map_cache.rs#L15)
+- [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line · [`src/history/map_cache.rs:14`](../../../../../src/history/map_cache.rs#L14)
 
 Indirect: 2 more parts, through the parts above.
 

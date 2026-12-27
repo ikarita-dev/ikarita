@@ -30,7 +30,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
 - [module `ikarita::shown`](shown.md) · approximate · `use` line · [`src/output.rs:14`](../../../../src/output.rs#L14)
 
-Indirect: 46 more parts, through the parts above.
+Indirect: 47 more parts, through the parts above.
 
 ## Used by
 
@@ -43,7 +43,7 @@ Indirect: 46 more parts, through the parts above.
 - [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/settings.rs:18`](../../../../src/settings.rs#L18)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:32`](../../../../src/setup.rs#L32)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 

@@ -16,6 +16,7 @@ use ikarita_model::{Map, StableName};
 use serde::{Serialize, Serializer};
 
 use super::time::{utc_date, utc_time};
+use crate::history::kept::KeptFiles;
 use crate::messages::short;
 use calls::Found;
 use prepare::{Job, Prepare, Prepared};
@@ -124,7 +125,7 @@ impl DescriptionAge {
 pub(super) fn ages<'a>(
     git: Git,
     top: &'a Path,
-    common: &Path,
+    kept: &KeptFiles,
     version: &'a str,
     map: &Map,
     status: &[StatusEntry],
@@ -149,5 +150,5 @@ pub(super) fn ages<'a>(
     }
     drop(prepare);
     let head = head.ok().flatten();
-    Ages::new(git, top, common, version, head, ready, jobs)
+    Ages::new(git, top, kept, version, head, ready, jobs)
 }

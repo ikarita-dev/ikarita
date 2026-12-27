@@ -93,6 +93,8 @@ ikarita-share = { path = "crates/share", version = "=0.1.0-alpha.47", features =
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"
+# The code of each kept file, with the secret of the user (13a).
+hmac = "0.13.0"
 getrandom = "0.4.4"
 signal-hook = "0.4.6"
 # The lock of the installation of the hooks: an open with no link followed (11b).

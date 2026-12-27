@@ -28,7 +28,7 @@ None.
 - [crate `ikarita-git`](../../../ikarita-git.md) · approximate · `use` line · [`src/history/ages/cache.rs:10`](../../../../../../src/history/ages/cache.rs#L10)
 - [module `ikarita::history::ages::calls`](calls.md) · approximate · `use` line · [`src/history/ages/cache.rs:13`](../../../../../../src/history/ages/cache.rs#L13)
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line, path in the code · [`src/history/ages/cache.rs:14`](../../../../../../src/history/ages/cache.rs#L14)
-- [module `ikarita::history::kept`](../kept.md) · approximate · `use` line, path in the code · [`src/history/ages/cache.rs:15`](../../../../../../src/history/ages/cache.rs#L15)
+- [module `ikarita::history::kept`](../kept.md) · approximate · `use` line · [`src/history/ages/cache.rs:15`](../../../../../../src/history/ages/cache.rs#L15)
 - [module `ikarita::history::map_cache`](../map_cache.md) · approximate · `use` line · [`src/history/ages/cache.rs:16`](../../../../../../src/history/ages/cache.rs#L16)
 
 Indirect: 5 more parts, through the parts above.

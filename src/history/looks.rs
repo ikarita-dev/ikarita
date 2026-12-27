@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 
 use ikarita_model::NAME;
 
-use super::kept::Kept;
+use super::kept::KeptFiles;
 use super::time::{parse_utc_time, utc_time};
 use crate::messages::system_message;
 
@@ -92,8 +92,8 @@ pub fn render_looks(looks: &[Look]) -> String {
 /// The looks of the clone, the oldest first; none when the file does not
 /// exist or cannot be read.
 #[must_use]
-pub fn read_looks(common: &Path) -> Vec<Look> {
-    Kept::new(common, "looks")
+pub fn read_looks(kept: &KeptFiles) -> Vec<Look> {
+    kept.file("looks")
         .read()
         .map(|bytes| parse_looks(&String::from_utf8_lossy(&bytes)))
         .unwrap_or_default()
@@ -138,13 +138,17 @@ fn take_lock(file: &File) -> Result<(), String> {
 ///
 /// The reason, for the line `look-not-recorded`, when a step fails; then
 /// the file of the looks did not change.
-pub fn record(common: &Path, commit: &str, time: i64) -> Result<(), String> {
-    let lock_file = Kept::new(common, "looks.lock");
+pub fn record(kept: &KeptFiles, commit: &str, time: i64) -> Result<(), String> {
+    // With no secret, no later run could believe the look.
+    if !kept.keeps() {
+        return Ok(());
+    }
+    let lock_file = kept.file("looks.lock");
     let lock_path = lock_file.full();
     let lock = lock_file.place().and_then(|place| place.open_lock());
     let lock = lock.map_err(|error| reason(&lock_path, &error))?;
     take_lock(&lock)?;
-    let file = Kept::new(common, "looks");
+    let file = kept.file("looks");
     let mut looks = match file.read() {
         Ok(bytes) => parse_looks(&String::from_utf8_lossy(&bytes)),
         Err(error) if error.kind() == io::ErrorKind::NotFound => Vec::new(),

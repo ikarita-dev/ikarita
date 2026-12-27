@@ -13,6 +13,7 @@ use ikarita_core::{CoreMap, PartContent, TreeFacts};
 use ikarita_git::{Git, Source};
 use ikarita_model::{FORMAT, Map, NAME, Unread};
 
+use super::kept::KeptFiles;
 use super::map_cache;
 use crate::code_tree::CodeTree;
 use crate::commands::map_of_tree_with;
@@ -72,12 +73,12 @@ pub(super) fn empty() -> OldMap {
 pub(super) fn old_map(
     git: &Git,
     top: &Path,
-    common: &Path,
+    kept: &KeptFiles,
     version: &str,
     path: Option<OsString>,
     commit: &str,
 ) -> Result<OldMap, ErrorMessage> {
-    if let Some(cached) = map_cache::read(common, version, commit) {
+    if let Some(cached) = map_cache::read(kept, version, commit) {
         return Ok(cached);
     }
     let code = CodeTree::export(git, top, Source::Commit(commit))?;
@@ -92,7 +93,7 @@ pub(super) fn old_map(
                 tree: made.tree,
                 unread: made.unread,
             };
-            map_cache::write(common, version, commit, &old);
+            map_cache::write(kept, version, commit, &old);
             Ok(old)
         }
         Err(error) if error.code == "nothing-to-map" => Ok(empty()),

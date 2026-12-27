@@ -26,16 +26,16 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/looks.rs:12`](../../../../../src/history/looks.rs#L12)
-- [module `ikarita::history::kept`](kept.md) · approximate · `use` line, path in the code · [`src/history/looks.rs:14`](../../../../../src/history/looks.rs#L14)
+- [module `ikarita::history::kept`](kept.md) · approximate · `use` line · [`src/history/looks.rs:14`](../../../../../src/history/looks.rs#L14)
 - [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/looks.rs:15`](../../../../../src/history/looks.rs#L15)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/looks.rs:16`](../../../../../src/history/looks.rs#L16)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line · [`src/history/map_cache.rs:14`](../../../../../src/history/map_cache.rs#L14)
-- [module `ikarita::history::point`](point.md) · approximate · `use` line · [`src/history/point.rs:10`](../../../../../src/history/point.rs#L10)
+- [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line · [`src/history/map_cache.rs:13`](../../../../../src/history/map_cache.rs#L13)
+- [module `ikarita::history::point`](point.md) · approximate · `use` line · [`src/history/point.rs:11`](../../../../../src/history/point.rs#L11)
 
 Indirect: 4 more parts, through the parts above.
 

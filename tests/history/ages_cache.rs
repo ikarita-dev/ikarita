@@ -8,7 +8,7 @@ use serde_json::Value;
 use ikarita::history::AgeState;
 
 use crate::history::ages::{age_of, ages};
-use crate::history::support::{Hist, VERSION};
+use crate::history::support::{Hist, VERSION, kept_text};
 
 fn ages_file(hist: &Hist) -> std::path::PathBuf {
     hist.tool_folder()
@@ -26,8 +26,7 @@ fn the_ages_of_head_are_kept_and_read_again() {
     hist.repo.write("src/lib.rs", &format!("{lib}mod fresh;\n"));
     let first = ages(&hist);
     let path = ages_file(&hist);
-    let mut json: Value =
-        serde_json::from_str(&fs::read_to_string(&path).expect("the file")).expect("JSON");
+    let mut json: Value = serde_json::from_str(&kept_text(&path)).expect("JSON");
     assert_eq!(json["cache"], 1);
     assert_eq!(json["tool"], VERSION);
     assert_eq!(json["head"], head.as_str());
@@ -66,7 +65,7 @@ fn the_ages_of_head_are_kept_and_read_again() {
     for entry in json["ages"].as_array_mut().expect("a list") {
         entry["after"] = Value::from(42);
     }
-    fs::write(&path, json.to_string()).expect("the file");
+    hist.sign(&path, &json.to_string());
     let second = ages(&hist);
     let billing = age_of(&second, "module:shop-files::billing::lines");
     assert_eq!(billing.after, Some(42));
@@ -75,7 +74,7 @@ fn the_ages_of_head_are_kept_and_read_again() {
         AgeState::NotCommitted
     );
     // An invalid file is ignored and made again.
-    fs::write(&path, "{\"cache\": 1}").expect("the file");
+    hist.sign(&path, "{\"cache\": 1}");
     let third = ages(&hist);
     assert_eq!(third, first);
     assert!(

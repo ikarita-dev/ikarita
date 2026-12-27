@@ -3,14 +3,13 @@
 //! is valid and of this version, written with a rename, at most 50 files.
 
 use std::collections::BTreeMap;
-use std::path::Path;
 use std::time::SystemTime;
 
 use ikarita_core::{FileHash, PartContent, TreeFacts};
 use ikarita_model::{FORMAT, Map, StableName, Unread};
 use serde::{Deserialize, Serialize};
 
-use super::kept::{Kept, names, remove_empty};
+use super::kept::{Kept, KeptFiles};
 use super::looks::is_full_commit;
 use super::old_map::OldMap;
 
@@ -49,14 +48,14 @@ struct FileJson {
     sha256: String,
 }
 
-fn cache_file<'a>(common: &'a Path, version: &str, commit: &str) -> Kept<'a> {
-    Kept::new(common, &format!("cache/{version}/{commit}.json"))
+fn cache_file<'a>(kept: &'a KeptFiles, version: &str, commit: &str) -> Kept<'a> {
+    kept.file(&format!("cache/{version}/{commit}.json"))
 }
 
 /// The kept map of the commit, when its file is valid; the read sets the
 /// modification time of the file to now.
-pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap> {
-    let kept = cache_file(common, version, commit);
+pub(super) fn read(kept: &KeptFiles, version: &str, commit: &str) -> Option<OldMap> {
+    let kept = cache_file(kept, version, commit);
     let file: CacheFile = serde_json::from_slice(&kept.read().ok()?).ok()?;
     if file.cache != CACHE || file.tool != version || file.commit != commit {
         return None;
@@ -96,7 +95,7 @@ pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap>
 
 /// Keeps the map of the commit, then deletes the oldest maps over the
 /// limit. A failure is ignored: the cache never stops a command.
-pub(super) fn write(common: &Path, version: &str, commit: &str, old: &OldMap) {
+pub(super) fn write(kept: &KeptFiles, version: &str, commit: &str, old: &OldMap) {
     let file = CacheFile {
         cache: CACHE,
         tool: version.to_owned(),
@@ -124,8 +123,8 @@ pub(super) fn write(common: &Path, version: &str, commit: &str, old: &OldMap) {
     let Ok(bytes) = serde_json::to_vec(&file) else {
         return;
     };
-    let _ = cache_file(common, version, commit).write(&bytes, false);
-    prune(common, MOST, |name| {
+    let _ = cache_file(kept, version, commit).write(&bytes, false);
+    prune(kept, MOST, |name| {
         name.strip_suffix(".json").is_some_and(is_full_commit)
     });
 }
@@ -133,18 +132,18 @@ pub(super) fn write(common: &Path, version: &str, commit: &str, old: &OldMap) {
 /// Deletes the oldest files (by modification time) whose name `counts`,
 /// in all version folders of the cache, until at most `most` stay; then
 /// deletes each empty version folder. It never enters a linked folder.
-pub(super) fn prune(common: &Path, most: usize, counts: impl Fn(&str) -> bool) {
-    let folders = names(common, "cache").into_iter();
+pub(super) fn prune(kept: &KeptFiles, most: usize, counts: impl Fn(&str) -> bool) {
+    let folders = kept.names("cache").into_iter();
     let folders: Vec<String> = folders
         .filter(|(_, is_folder)| *is_folder)
         .map(|(name, _)| format!("cache/{name}"))
         .collect();
     let mut files: Vec<(SystemTime, String)> = Vec::new();
     for folder in &folders {
-        for (name, _) in names(common, folder) {
+        for (name, _) in kept.names(folder) {
             if counts(&name) {
                 let path = format!("{folder}/{name}");
-                if let Some(time) = Kept::new(common, &path).modified() {
+                if let Some(time) = kept.file(&path).modified() {
                     files.push((time, path));
                 }
             }
@@ -153,10 +152,10 @@ pub(super) fn prune(common: &Path, most: usize, counts: impl Fn(&str) -> bool) {
     files.sort();
     let extra = files.len().saturating_sub(most);
     for (_, path) in &files[..extra] {
-        Kept::new(common, path).remove();
+        kept.file(path).remove();
     }
     for folder in &folders {
         // Only an empty folder is removed.
-        remove_empty(common, folder);
+        kept.remove_empty(folder);
     }
 }

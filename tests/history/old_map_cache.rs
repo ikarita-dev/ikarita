@@ -6,7 +6,7 @@ use std::time::{Duration, SystemTime};
 
 use serde_json::Value;
 
-use crate::history::support::{Hist, VERSION, history};
+use crate::history::support::{Hist, VERSION, history, kept_text};
 
 fn cache_file(hist: &Hist, commit: &str) -> std::path::PathBuf {
     hist.tool_folder()
@@ -16,7 +16,7 @@ fn cache_file(hist: &Hist, commit: &str) -> std::path::PathBuf {
 }
 
 fn read_json(path: &Path) -> Value {
-    serde_json::from_str(&fs::read_to_string(path).expect("a cache file")).expect("JSON")
+    serde_json::from_str(&kept_text(path)).expect("JSON")
 }
 
 #[test]
@@ -46,7 +46,7 @@ fn the_map_of_a_commit_is_kept_and_read_again() {
     assert!(content["span"].is_null());
     // A second run reads the file: a label changed in the file shows.
     json["map"]["parts"][0]["label"] = Value::from("from the cache");
-    fs::write(&path, json.to_string()).expect("a cache file");
+    hist.sign(&path, &json.to_string());
     let old_time = SystemTime::now() - Duration::from_secs(3600);
     File::open(&path)
         .expect("a file")
@@ -89,7 +89,7 @@ fn an_invalid_cache_file_is_ignored_and_made_again() {
     older["map"]["format"] = Value::from(1);
     cases.push(older.to_string());
     for case in cases {
-        fs::write(&path, &case).expect("a cache file");
+        hist.sign(&path, &case);
         let again = history.old_map(&first).expect("the old map");
         assert_eq!(again.map, made.map, "{case}");
         assert_eq!(read_json(&path), good, "{case}");

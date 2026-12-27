@@ -40,7 +40,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita::commands`](commands.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands.rs:178`](../../../../src/commands.rs#L178)
 - [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:55`](../../../../src/comment_reader.rs#L55)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 

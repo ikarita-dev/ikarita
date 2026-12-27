@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:59:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:04:35+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -78,6 +78,8 @@ looks. The file is inside the git folder, so it is never in a commit
 (D69). Each clone has its own looks.
 
 ## The format
+
+After the line of its code ("The kept files"), the file has:
 
 ```text
 ikarita looks 1
@@ -404,7 +406,8 @@ git and reads nothing (`07a`, "The files that no reader reads").
 ## The cache
 
 The core keeps the map of a commit in
-`<common>/ikarita/cache/<tool version>/<commit>.json`:
+`<common>/ikarita/cache/<tool version>/<commit>.json`, after the line of its
+code ("The kept files"):
 
 ```text
 { "cache": 5, "tool": "<tool version>", "commit": "<full commit>",
@@ -459,11 +462,34 @@ archive, and that folder can hold anything in `<common>/ikarita/`. So (D1093):
   files has about 11 MB.
 - The tool lists and deletes only in real folders.
 
-**Known, not repaired yet:** the tool does not know who wrote a kept file. A
-git folder from somebody else can hold a false map of an earlier commit, a
-false age or a false look. The page then shows a false text for "before". It is
-only text: it runs nothing. A `git clone` never copies these files. To be sure,
-make a clone, or delete `<common>/ikarita/`.
+### Who wrote a kept file
+
+The tool believes only what the same user kept (D1103):
+
+- **The secret.** The first run that keeps a file makes 32 random bytes in
+  `<cache folder of the user>/ikarita/secret` (the cache folder of
+  [the page file](/spec/10c-commands-open-skill.md)): a file with the mode 600
+  in a folder with the mode 700, which no repository has. It is written to a
+  temporary file, then linked to its name, so two first runs end with one
+  secret. No output and no message shows it.
+- **The code.** The first line of each kept file is its code: 64 hexadecimal
+  digits of the HMAC-SHA-256, with the secret, of the path of the file from the
+  common git folder and of all bytes after the line. The tool compares it in
+  constant time, before it reads anything of the text.
+- A file with no code or with another one counts as missing: the tool makes
+  it again. So a false map, a false age and a false look of somebody else are
+  never shown. This is also so for the files of a version before
+  `0.1.0-alpha.49`: the first `open` after the update compares as if there was
+  no look before.
+- **With no secret** the run keeps nothing, believes nothing that is kept and
+  says nothing: no `HOME`, a cache folder that cannot be read or written (the
+  sandbox of an agent), a `secret` that is a link, or a cache folder inside the
+  repository (its files can come from somebody else). The command does its
+  work, only slower.
+- A `secret` that is too short or that another user can read is deleted and
+  made again; then the kept files are made again too.
+- The secret does not protect from a program that this user runs: it can read
+  the same files.
 
 ## When the old tree cannot be read
 

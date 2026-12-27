@@ -27,12 +27,12 @@ None.
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, and 6 relations of parts inside · [`src/history/ages.rs:14`](../../../../../src/history/ages.rs#L14)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history/ages.rs:15`](../../../../../src/history/ages.rs#L15)
 - [module `ikarita::guarded`](../guarded.md) · approximate · 1 relation of a part inside · [`src/history/ages/calls.rs:11`](../../../../../src/history/ages/calls.rs#L11)
-- [module `ikarita::history::kept`](kept.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:15`](../../../../../src/history/ages/cache.rs#L15)
+- [module `ikarita::history::kept`](kept.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history/ages.rs:19`](../../../../../src/history/ages.rs#L19)
 - [module `ikarita::history::map_cache`](map_cache.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
 - [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/ages.rs:18`](../../../../../src/history/ages.rs#L18)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/ages.rs:19`](../../../../../src/history/ages.rs#L19)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/ages.rs:20`](../../../../../src/history/ages.rs#L20)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
@@ -44,7 +44,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 6 related parts outside and 24 relations.
+This part has 6 parts inside, 6 related parts outside and 25 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -61,7 +61,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita::history::ages::pass`](ages/pass.md) · The ages from one pass over the history (13b, "One pass for many ages"): the same results as the two git calls of each part, only where the pass proves them. · uses 5, used by 1
-- [module `ikarita::history::ages::store`](ages/store.md) · Holds the age of each description, so that the page opens before git gives them: a card gets its own first, the rest comes in the background, and Share or a file gets all. · uses 6, used by 2
+- [module `ikarita::history::ages::store`](ages/store.md) · Holds the age of each description, so that the page opens before git gives them: a card gets its own first, the rest comes in the background, and Share or a file gets all. · uses 7, used by 2
 
 ### Row 4
 

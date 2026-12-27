@@ -46,13 +46,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/reader-wrangler/src/lib.rs:196`](../../crates/reader-wrangler/src/lib.rs#L196)
   - [`src/code_tree.rs:123`](../../src/code_tree.rs#L123)
   - [`src/commands/open/browser.rs:82`](../../src/commands/open/browser.rs#L82)
-  - [`src/commands/open/page_file.rs:107`](../../src/commands/open/page_file.rs#L107)
+  - [`src/commands/open/page_file.rs:97`](../../src/commands/open/page_file.rs#L97)
   - [`src/commands/open/running.rs:45`](../../src/commands/open/running.rs#L45)
   - [`src/compare.rs:84`](../../src/compare.rs#L84)
   - [`src/description_file.rs:142`](../../src/description_file.rs#L142)
   - [`src/description_file/conflict.rs:15`](../../src/description_file/conflict.rs#L15)
   - [`src/folder.rs:210`](../../src/folder.rs#L210)
-  - [`src/history/old_map.rs:128`](../../src/history/old_map.rs#L128)
+  - [`src/history/old_map.rs:129`](../../src/history/old_map.rs#L129)
   - [`src/sharing/record.rs:120`](../../src/sharing/record.rs#L120)
   - [`xtask/src/ci/oldest.rs:15`](../../xtask/src/ci/oldest.rs#L15)
   - [`xtask/src/exceptions.rs:30`](../../xtask/src/exceptions.rs#L30)
@@ -86,7 +86,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 949 parts have no description.
+0 of 950 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

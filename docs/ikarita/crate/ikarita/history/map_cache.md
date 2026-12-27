@@ -24,18 +24,18 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/history/map_cache.rs:9`](../../../../../src/history/map_cache.rs#L9)
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/map_cache.rs:10`](../../../../../src/history/map_cache.rs#L10)
-- [module `ikarita::history::kept`](kept.md) · approximate · `use` line, path in the code · [`src/history/map_cache.rs:13`](../../../../../src/history/map_cache.rs#L13)
-- [module `ikarita::history::looks`](looks.md) · approximate · `use` line · [`src/history/map_cache.rs:14`](../../../../../src/history/map_cache.rs#L14)
-- [module `ikarita::history::old_map`](old_map.md) · approximate · `use` line · [`src/history/map_cache.rs:15`](../../../../../src/history/map_cache.rs#L15)
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/history/map_cache.rs:8`](../../../../../src/history/map_cache.rs#L8)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/map_cache.rs:9`](../../../../../src/history/map_cache.rs#L9)
+- [module `ikarita::history::kept`](kept.md) · approximate · `use` line · [`src/history/map_cache.rs:12`](../../../../../src/history/map_cache.rs#L12)
+- [module `ikarita::history::looks`](looks.md) · approximate · `use` line · [`src/history/map_cache.rs:13`](../../../../../src/history/map_cache.rs#L13)
+- [module `ikarita::history::old_map`](old_map.md) · approximate · `use` line · [`src/history/map_cache.rs:14`](../../../../../src/history/map_cache.rs#L14)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::history::ages`](ages.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
-- [module `ikarita::history::old_map`](old_map.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:16`](../../../../../src/history/old_map.rs#L16)
+- [module `ikarita::history::old_map`](old_map.md) · approximate · `use` line, path in the code · [`src/history/old_map.rs:17`](../../../../../src/history/old_map.rs#L17)
 
 Indirect: 2 more parts, through the parts above.
 

@@ -31,7 +31,7 @@ None.
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/comment.rs:11`](../../../../src/commands/comment.rs#L11)
 - [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:10`](../../../../src/setup/comment_job.rs#L10)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 

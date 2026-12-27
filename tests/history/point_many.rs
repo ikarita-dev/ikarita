@@ -94,8 +94,7 @@ fn with_200_looks_the_newest_ancestor_and_a_fixed_number_of_git_calls() {
             time: TIME + number,
         })
         .collect();
-    fs::create_dir_all(hist.tool_folder()).expect("a folder");
-    fs::write(hist.tool_folder().join("looks"), render_looks(&looks)).expect("the looks");
+    hist.sign(&hist.tool_folder().join("looks"), &render_looks(&looks));
 
     let log = hist.repo.folder().join("git-calls");
     let env = counting_env(&hist, &log);
@@ -115,7 +114,7 @@ fn with_200_looks_the_newest_ancestor_and_a_fixed_number_of_git_calls() {
         .into_iter()
         .filter(|look| look.commit != chosen)
         .collect();
-    fs::write(hist.tool_folder().join("looks"), render_looks(&without)).expect("the looks");
+    hist.sign(&hist.tool_folder().join("looks"), &render_looks(&without));
     let point = history.compared_point(None).expect("a compared point");
     assert_eq!(point.commit.as_deref(), Some(first.as_str()));
     assert_eq!(point.time, Some(TIME));

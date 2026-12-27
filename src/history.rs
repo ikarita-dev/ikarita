@@ -17,7 +17,7 @@
 
 mod addresses;
 pub(crate) mod ages;
-mod kept;
+pub mod kept;
 pub(crate) mod links;
 pub mod looks;
 mod map_cache;
@@ -27,7 +27,7 @@ pub mod time;
 
 use std::collections::BTreeSet;
 use std::ffi::OsString;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::thread;
 use std::time::Duration;
 
@@ -38,9 +38,11 @@ use ikarita_model::Map;
 use crate::errors::ErrorMessage;
 use crate::messages::of_git;
 use crate::repository::Repository;
+use crate::secret::{Secret, cache_folder};
 
 pub use addresses::of_map as addresses_of_map;
 pub use ages::{AgeState, Ages, DescriptionAge};
+pub use kept::KeptFiles;
 pub use looks::Look;
 pub use old_map::OldMap;
 pub use point::{Case, Compared, ComparedPoint};
@@ -52,8 +54,9 @@ pub const AGE_LIMIT: Duration = Duration::from_secs(10);
 pub struct History<'a> {
     git: &'a Git,
     top: &'a Path,
-    /// The common git folder of the clone, shared by all its worktrees.
-    common: PathBuf,
+    /// What the tool keeps in the common git folder of the clone, which all
+    /// its worktrees share.
+    kept: KeptFiles,
     /// The version of the tool: the name of the cache folder.
     version: &'a str,
     /// The `PATH` of the readers in an exported tree.
@@ -77,6 +80,10 @@ impl<'a> History<'a> {
         let git = repository.git();
         let top = repository.root.as_path();
         let common = git.common_dir(top).map_err(|error| of_git(&error))?;
+        let cache = std::env::current_dir().ok();
+        let cache = cache.and_then(|folder| cache_folder(env, &folder));
+        let secret = cache.and_then(|cache| Secret::in_cache(&cache, &[top, &common]));
+        let kept = KeptFiles::new(common, secret);
         let path = env
             .iter()
             .rev()
@@ -85,7 +92,7 @@ impl<'a> History<'a> {
         Ok(History {
             git,
             top,
-            common,
+            kept,
             version,
             path,
             age_git: git.clone().with_limit(AGE_LIMIT),
@@ -103,7 +110,7 @@ impl<'a> History<'a> {
     /// The common git folder of the clone.
     #[must_use]
     pub fn common(&self) -> &Path {
-        &self.common
+        self.kept.common()
     }
 
     /// The full commit of `HEAD`, or none in a repository with no commit.
@@ -159,7 +166,7 @@ impl<'a> History<'a> {
     ///
     /// `since-not-commit`; `git-failed` when a git call of the rule fails.
     pub fn compared_point(&self, since: Option<&str>) -> Result<ComparedPoint, ErrorMessage> {
-        point::compared_point(self.git, self.top, &self.common, since)
+        point::compared_point(self.git, self.top, &self.kept, since)
     }
 
     /// Records a look at `HEAD`, now (13a). `open` calls it after it wrote
@@ -182,14 +189,14 @@ impl<'a> History<'a> {
         let Some(commit) = head else {
             return Ok(None);
         };
-        looks::record(&self.common, &commit, time)?;
+        looks::record(&self.kept, &commit, time)?;
         Ok(Some(Look { commit, time }))
     }
 
     /// The looks of the clone, the oldest first.
     #[must_use]
     pub fn looks(&self) -> Vec<Look> {
-        looks::read_looks(&self.common)
+        looks::read_looks(&self.kept)
     }
 
     /// The map of a commit (13a, "The map of the compared point").
@@ -202,7 +209,7 @@ impl<'a> History<'a> {
         old_map::old_map(
             self.git,
             self.top,
-            &self.common,
+            &self.kept,
             self.version,
             self.path.clone(),
             commit,
@@ -251,7 +258,7 @@ impl<'a> History<'a> {
     #[must_use]
     pub fn ages(&self, now: &Map, status: &[StatusEntry]) -> Ages<'a> {
         let git = self.age_git.clone();
-        ages::ages(git, self.top, &self.common, self.version, now, status)
+        ages::ages(git, self.top, &self.kept, self.version, now, status)
     }
 
     /// The map of the compared commit and the ages, made at the same time

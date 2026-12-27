@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 use ikarita::history::looks::{Look, read_looks, record};
 use ikarita::messages::look_not_recorded;
 
-use crate::history::support::{Hist, history};
+use crate::history::support::{Hist, history, kept_text};
 
 /// 2026-12-10T08:00:00Z.
 const TIME: i64 = 1_796_889_600;
@@ -39,7 +39,7 @@ fn a_look_is_the_commit_of_head_and_the_time_in_utc() {
     let history_again = crate::history::support::history(&hist, &repository);
     hist.repo.git(&["checkout", "-q", &first]);
     history_again.record_look_at(TIME + 120).expect("a look");
-    let text = fs::read_to_string(hist.tool_folder().join("looks")).expect("the looks");
+    let text = kept_text(&hist.tool_folder().join("looks"));
     assert_eq!(
         text,
         format!("ikarita looks 1\n{second} 2026-12-10T08:01:00Z\n{first} 2026-12-10T08:02:00Z\n")
@@ -79,9 +79,9 @@ fn a_line_that_has_not_the_form_is_ignored_and_not_written_again() {
         hex(3),
         hex(4),
     );
-    fs::write(hist.tool_folder().join("looks"), text).expect("the looks");
+    hist.sign(&hist.tool_folder().join("looks"), &text);
     assert_eq!(
-        read_looks(&hist.common()),
+        read_looks(&hist.kept()),
         [Look {
             commit: good.clone(),
             time: 1_796_083_200
@@ -91,20 +91,19 @@ fn a_line_that_has_not_the_form_is_ignored_and_not_written_again() {
     history(&hist, &repository)
         .record_look_at(TIME)
         .expect("a look");
-    let text = fs::read_to_string(hist.tool_folder().join("looks")).expect("the looks");
+    let text = kept_text(&hist.tool_folder().join("looks"));
     assert_eq!(
         text,
         format!("ikarita looks 1\n{good} 2026-12-01T00:00:00Z\n{head} 2026-12-10T08:00:00Z\n")
     );
     // With no header, the tool reads no look.
-    fs::write(
-        hist.tool_folder().join("looks"),
-        format!("ikarita looks 2\n{good} 2026-12-01T00:00:00Z\n"),
-    )
-    .expect("the looks");
-    assert_eq!(read_looks(&hist.common()), []);
-    record(&hist.common(), &head, TIME).expect("a look");
-    let text = fs::read_to_string(hist.tool_folder().join("looks")).expect("the looks");
+    hist.sign(
+        &hist.tool_folder().join("looks"),
+        &format!("ikarita looks 2\n{good} 2026-12-01T00:00:00Z\n"),
+    );
+    assert_eq!(read_looks(&hist.kept()), []);
+    record(&hist.kept(), &head, TIME).expect("a look");
+    let text = kept_text(&hist.tool_folder().join("looks"));
     assert_eq!(
         text,
         format!("ikarita looks 1\n{head} 2026-12-10T08:00:00Z\n")
@@ -119,10 +118,10 @@ fn at_most_200_looks_and_the_oldest_goes() {
     for number in 0..200 {
         text.push_str(&format!("{} 2026-12-01T00:00:00Z\n", hex(number)));
     }
-    fs::write(hist.tool_folder().join("looks"), text).expect("the looks");
+    hist.sign(&hist.tool_folder().join("looks"), &text);
     let sha256 = format!("{:064x}", 7);
-    record(&hist.common(), &sha256, TIME).expect("a look");
-    let looks = read_looks(&hist.common());
+    record(&hist.kept(), &sha256, TIME).expect("a look");
+    let looks = read_looks(&hist.kept());
     assert_eq!(looks.len(), 200);
     assert_eq!(looks[0].commit, hex(1));
     assert_eq!(looks[199].commit, sha256);
@@ -139,7 +138,7 @@ fn the_worktrees_of_a_clone_share_the_looks() {
     history(&hist, &repository)
         .record_look_at(TIME)
         .expect("a look");
-    let looks = read_looks(&hist.common());
+    let looks = read_looks(&hist.kept());
     assert_eq!(looks.len(), 1);
     assert_eq!(looks[0].commit, hist.rev("HEAD"));
 }
@@ -147,7 +146,7 @@ fn the_worktrees_of_a_clone_share_the_looks() {
 #[test]
 fn two_records_at_the_same_time_lose_no_look() {
     let hist = Hist::new();
-    let common = hist.common();
+    let common = hist.kept();
     std::thread::scope(|scope| {
         for start in [0, 1] {
             let common = &common;
@@ -173,7 +172,7 @@ fn a_lock_that_stays_taken_fails_after_two_seconds() {
     let lock = File::create(hist.tool_folder().join("looks.lock")).expect("a lock file");
     lock.lock().expect("the lock");
     let start = Instant::now();
-    let reason = record(&hist.common(), &hex(1), TIME).expect_err("no look");
+    let reason = record(&hist.kept(), &hex(1), TIME).expect_err("no look");
     assert!(start.elapsed() >= Duration::from_secs(2));
     assert_eq!(reason, "the file of the looks is locked by another run");
     assert!(!hist.tool_folder().join("looks").exists());
@@ -190,7 +189,7 @@ fn a_folder_that_cannot_be_written_gives_the_reason() {
     let hist = Hist::new();
     let common = hist.common();
     fs::set_permissions(&common, fs::Permissions::from_mode(0o555)).expect("a mode");
-    let result = record(&common, &hex(1), TIME);
+    let result = record(&hist.kept(), &hex(1), TIME);
     fs::set_permissions(&common, fs::Permissions::from_mode(0o755)).expect("a mode");
     let Err(reason) = result else {
         // The tests run as a user who can write each folder (root).
