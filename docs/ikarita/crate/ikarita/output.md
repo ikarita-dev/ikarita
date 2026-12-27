@@ -41,7 +41,7 @@ Indirect: 45 more parts, through the parts above.
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:24`](../../../../src/descriptions.rs#L24)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:19`](../../../../src/hook.rs#L19)
 - [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/settings.rs:18`](../../../../src/settings.rs#L18)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:31`](../../../../src/setup.rs#L31)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:32`](../../../../src/setup.rs#L32)
 
 Indirect: 16 more parts, through the parts above.
 

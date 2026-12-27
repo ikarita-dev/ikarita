@@ -16,6 +16,7 @@ mod plan;
 mod probe;
 pub mod safe_write;
 pub mod script;
+pub mod search_path;
 pub mod shared;
 
 use std::ffi::OsString;

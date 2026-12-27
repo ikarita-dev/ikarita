@@ -3,7 +3,8 @@
 //! or a configuration file of its hook manager, must call the tool (see
 //! `manager::calls`). When an event fails, `map` and `check` print the
 //! one short line `hooks-missing` at each run, `hooks` prints the line to
-//! add for each event (`hook-line-needed`), and `open` and `share` print
+//! add for each event (`hook-line-needed`) and the line that is from an
+//! earlier version (`hook-line-old`), and `open` and `share` print
 //! nothing (D188). A search of the lines, no parse; each file is read
 //! with a limit, never a FIFO or a device.
 
@@ -12,9 +13,11 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
 use super::install::shown_path;
-use super::manager::{Manager, calls, config_calls, config_files, read_after_links, recognise};
+use super::manager::{
+    Manager, calls, config_calls, config_files, has_old_line, read_after_links, recognise,
+};
 use super::shared::{inside, shown_folder};
-use crate::messages::{EVENTS, hook_line_needed, hooks_missing};
+use crate::messages::{EVENTS, hook_line_needed, hook_line_old, hooks_missing};
 use crate::output::Output;
 use crate::repository::Repository;
 
@@ -57,11 +60,19 @@ struct Missing {
     writable: bool,
 }
 
+/// What the hook of one event does.
+enum Found {
+    Calls,
+    /// It calls the tool with the line of an earlier version, in this file.
+    Old(String, bool),
+    Missing(Missing),
+}
+
 /// What the check finds: the folder of the hooks that git uses (when git
-/// gives it), and for each event, in the order of `EVENTS`, `None` when
-/// its hook calls the tool. A failure of git counts as a hook that does
+/// gives it), and for each event, in the order of `EVENTS`, what its
+/// hook does. A failure of git counts as a hook that does
 /// not call the tool: the folder of the hooks is not known.
-fn missing_files(repository: &Repository) -> (Option<PathBuf>, [Option<Missing>; 4]) {
+fn missing_files(repository: &Repository) -> (Option<PathBuf>, [Found; 4]) {
     let git = repository.git();
     let root = &repository.root;
     let folder = git.git_path(root, "hooks").ok();
@@ -72,7 +83,7 @@ fn missing_files(repository: &Repository) -> (Option<PathBuf>, [Option<Missing>;
     let events = EVENTS.map(|event| {
         let Some(folder) = &folder else {
             let file = format!(".git/hooks/{event}");
-            return Some(Missing {
+            return Found::Missing(Missing {
                 file,
                 pre_commit: false,
                 writable: false,
@@ -84,17 +95,24 @@ fn missing_files(repository: &Repository) -> (Option<PathBuf>, [Option<Missing>;
         let found = manager.map(|manager| (manager, config_files(root, manager, event)));
         let runs = fs::metadata(&file)
             .is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0);
-        let called = calls(&hook, event)
-            || found.as_ref().is_some_and(|(manager, (files, _))| {
-                files.iter().any(|name| {
-                    read_after_links(&root.join(name))
-                        .is_some_and(|bytes| config_calls(*manager, &bytes, event))
-                })
+        let named = found.iter().flat_map(|(manager, (files, _))| {
+            files
+                .iter()
+                .filter_map(|name| Some((name, read_after_links(&root.join(name))?)))
+                .filter(|(_, bytes)| config_calls(*manager, bytes, event))
+        });
+        let named: Vec<(&String, Vec<u8>)> = named.collect();
+        if runs && (calls(&hook, event) || !named.is_empty()) {
+            let own = has_old_line(&hook, event).then(|| shown_path(root, &file));
+            let old = own.or_else(|| {
+                let old = named.iter().find(|(_, bytes)| has_old_line(bytes, event));
+                old.map(|(name, _)| (*name).clone())
             });
-        if runs && called {
-            return None;
+            return old.map_or(Found::Calls, |file| {
+                Found::Old(file, manager == Some(Manager::PreCommit))
+            });
         }
-        Some(Missing {
+        Found::Missing(Missing {
             pre_commit: manager == Some(Manager::PreCommit),
             writable: outside && manager.is_none(),
             file: found.map_or_else(|| shown_path(root, &file), |(_, (_, named))| named),
@@ -108,7 +126,9 @@ fn missing_files(repository: &Repository) -> (Option<PathBuf>, [Option<Missing>;
 /// merge setting follows it (11b, "Installing the hooks", step 4).
 #[must_use]
 pub fn calls_tool(repository: &Repository) -> [bool; 4] {
-    missing_files(repository).1.map(|missing| missing.is_none())
+    missing_files(repository)
+        .1
+        .map(|found| !matches!(found, Found::Missing(_)))
 }
 
 /// How the check of the hooks reports the events whose hook does not
@@ -136,7 +156,16 @@ pub fn check_hooks(
     let mut missing = Vec::new();
     let mut short = None;
     for (event, file) in EVENTS.iter().zip(found) {
-        let Some(file) = file else { continue };
+        let file = match file {
+            Found::Calls => continue,
+            Found::Old(file, pre_commit) => {
+                if report == Report::Lines {
+                    output.warning(hook_line_old(event, &file, pre_commit));
+                }
+                continue;
+            }
+            Found::Missing(file) => file,
+        };
         missing.push((*event).to_owned());
         match report {
             Report::Lines => output.warning(hook_line_needed(event, &file.file, file.pre_commit)),

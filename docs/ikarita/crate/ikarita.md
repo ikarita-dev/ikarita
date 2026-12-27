@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 42 parts inside, 9 related parts outside and 251 relations.
+This part has 42 parts inside, 9 related parts outside and 252 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -81,13 +81,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 4
 
-- [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 8, used by 18
+- [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 9, used by 18
 - [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` (23b, 23c; D347 to D350, D1021): only the standard library, `127.0.0.1` only, one thread for each connection, the page as one complete file. · uses 15, used by 2
 
 ### Row 5
 
 - [module `ikarita::description_file`](ikarita/description_file.md) · The description files of `docs/<name>/descriptions/` (29a, D513): descriptions of parts outside the code files, with who wrote each text, when, and for which code. · uses 16, used by 6
-- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 12, used by 5
+- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 12, used by 6
 - [module `ikarita::sharing`](ikarita/sharing.md) · What `share` and `unshare` need besides the snapshot and the lock (14a, 14c): the address of the service and the argument of `unshare`, the requests to the service, the local record of the shares, and the delete token. · uses 7, used by 2
 
 ### Row 6

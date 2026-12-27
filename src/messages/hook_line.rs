@@ -7,6 +7,7 @@
 use ikarita_model::NAME;
 
 use super::{Notice, hook_no_tool};
+use crate::setup::search_path::ONLY_ABSOLUTE;
 
 /// True for an event after the commit: its line prints no line of a
 /// missing tool, so a commit or a merge prints it one time (hook script
@@ -16,11 +17,18 @@ fn after_commit(event: &str) -> bool {
 }
 
 /// The line that a hook of the repository needs for the event (11b): it
-/// runs the tool when it is on the `PATH`, else, before a commit, prints
-/// the line `hook-no-tool`; it never fails (D73). It holds no `'`, so it
-/// fits in a single-quoted YAML scalar unchanged.
+/// runs the tool of an absolute folder of the `PATH`, else, before a commit,
+/// prints the line `hook-no-tool`; it never fails (D73). It is a subshell, so
+/// the rest of the hook keeps its `PATH`. It holds no `'`, so it fits in a
+/// single-quoted YAML scalar unchanged.
 #[must_use]
 pub fn hook_line(event: &str) -> String {
+    format!("({ONLY_ABSOLUTE}; {})", earlier_hook_line(event))
+}
+
+/// The line of 0.1.0-alpha.45 and earlier versions: it runs the tool of a
+/// relative folder of the `PATH` too (D1082).
+fn earlier_hook_line(event: &str) -> String {
     let run = format!(
         "if command -v {NAME} >/dev/null 2>&1; then {NAME} hook {event} \"$@\" </dev/null || true;"
     );
@@ -36,9 +44,18 @@ pub fn hook_line(event: &str) -> String {
 /// words and runs no shell, so the line goes to `sh -c` as one argument.
 #[must_use]
 pub fn pre_commit_item(event: &str) -> String {
+    item(event, &hook_line(event))
+}
+
+/// The item with the line of an earlier version.
+#[must_use]
+pub fn earlier_pre_commit_item(event: &str) -> String {
+    item(event, &earlier_hook_line(event))
+}
+
+fn item(event: &str, line: &str) -> String {
     format!(
-        "- {{repo: local, hooks: [{{id: {NAME}-{event}, name: {NAME} {event}, entry: sh -c, args: ['{}'], language: system, pass_filenames: false, always_run: true, verbose: true, stages: [{event}]}}]}}",
-        hook_line(event)
+        "- {{repo: local, hooks: [{{id: {NAME}-{event}, name: {NAME} {event}, entry: sh -c, args: ['{line}'], language: system, pass_filenames: false, always_run: true, verbose: true, stages: [{event}]}}]}}"
     )
 }
 
@@ -59,6 +76,23 @@ pub fn hook_line_needed(event: &str, file: &str, pre_commit: bool) -> Notice {
         code: "hook-line-needed",
         message: format!(
             "the git hook {event} does not run {NAME}, so the map does not stay current. Add {what}"
+        ),
+    }
+}
+
+/// The warning `hook-line-old` of `hooks` (11b, D1082): the hook runs the
+/// tool with the line of an earlier version.
+#[must_use]
+pub fn hook_line_old(event: &str, file: &str, pre_commit: bool) -> Notice {
+    let (what, new) = if pre_commit {
+        ("item", pre_commit_item(event))
+    } else {
+        ("line", hook_line(event))
+    };
+    Notice {
+        code: "hook-line-old",
+        message: format!(
+            "the {what} of the git hook {event} in {file} is from an earlier version. When your PATH has a relative folder, it can run a file of the repository as {NAME}. Put this {what} in its place: {new}"
         ),
     }
 }
@@ -93,7 +127,8 @@ mod tests {
             let line = hook_line(event);
             assert!(!line.contains('\''), "{line}");
             assert!(!line.contains('`'), "{line}");
-            assert_eq!(line.matches('$').count(), 1, "{line}");
+            assert_eq!(line.matches("$@").count(), 1, "{line}");
+            assert!(!line.contains("$("), "{line}");
             assert!(pre_commit_item(event).contains(&format!("args: ['{line}']")));
         }
         assert!(hook_line("pre-commit").contains("else echo"));

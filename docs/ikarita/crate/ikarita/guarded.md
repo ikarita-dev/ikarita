@@ -37,7 +37,7 @@ None.
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
 - [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/settings.rs:14`](../../../../src/settings.rs#L14)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:31`](../../../../src/setup.rs#L31)
 
 Indirect: 15 more parts, through the parts above.
 

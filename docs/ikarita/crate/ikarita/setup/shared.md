@@ -38,12 +38,12 @@ None.
 - [module `ikarita::setup::plan`](plan.md) · approximate · `use` line · [`src/setup/shared.rs:17`](../../../../../src/setup/shared.rs#L17)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/shared.rs:18`](../../../../../src/setup/shared.rs#L18)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/hooks.rs:18`](../../../../../src/commands/hooks.rs#L18)
-- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/probe.rs:16`](../../../../../src/setup/probe.rs#L16)
+- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/probe.rs:19`](../../../../../src/setup/probe.rs#L19)
 
 Indirect: 6 more parts, through the parts above.
 

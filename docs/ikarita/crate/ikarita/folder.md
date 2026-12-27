@@ -38,7 +38,7 @@ Indirect: 45 more parts, through the parts above.
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/description_file.rs:24`](../../../../src/description_file.rs#L24)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
 - [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/merge_driver.rs:16`](../../../../src/merge_driver.rs#L16)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:29`](../../../../src/setup.rs#L29)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 
 Indirect: 17 more parts, through the parts above.

@@ -30,7 +30,7 @@ None.
 - [module `ikarita::setup::manager`](manager.md) · approximate · `use` line · [`src/setup/plan.rs:14`](../../../../../src/setup/plan.rs#L14)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/plan.rs:15`](../../../../../src/setup/plan.rs#L15)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 

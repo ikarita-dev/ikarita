@@ -39,7 +39,7 @@ Indirect: 45 more parts, through the parts above.
 - [module `ikarita::history`](history.md) · approximate · `use` line · [`src/history.rs:39`](../../../../src/history.rs#L39)
 - [module `ikarita::hook`](hook.md) · approximate · 5 relations of parts inside · [`src/hook/agents.rs:14`](../../../../src/hook/agents.rs#L14)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:32`](../../../../src/setup.rs#L32)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:33`](../../../../src/setup.rs#L33)
 
 Indirect: 16 more parts, through the parts above.
 

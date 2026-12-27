@@ -41,12 +41,12 @@ None.
 - [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/install.rs:19`](../../../../../src/setup/install.rs#L19)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/install.rs:20`](../../../../../src/setup/install.rs#L20)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](../commands.md) · approximate · 2 relations of parts inside · [`src/commands/first_map.rs:20`](../../../../../src/commands/first_map.rs#L20)
-- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/probe.rs:14`](../../../../../src/setup/probe.rs#L14)
+- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/probe.rs:15`](../../../../../src/setup/probe.rs#L15)
 - [module `ikarita::setup::shared`](shared.md) · approximate · `use` line · [`src/setup/shared.rs:15`](../../../../../src/setup/shared.rs#L15)
 
 Indirect: 5 more parts, through the parts above.

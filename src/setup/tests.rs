@@ -7,15 +7,19 @@ use super::script::{is_script, script, shared_script};
 
 /// The exact text of 11b for `pre-commit`: the kept hook first.
 const SPEC: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 5). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 6). Do not edit: ikarita writes this file again.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/before-ikarita/pre-commit"
+here="${0%/*}"
+[ "$here" = "$0" ] && here=.
+kept="$here/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
+(
+folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -25,22 +29,28 @@ elif command -v ikarita >/dev/null 2>&1; then
 else
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
+)
 exit 0
 "#;
 
 /// The exact text of 11b for `post-commit`: ikarita first.
 const SPEC_POST: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 5). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 6). Do not edit: ikarita writes this file again.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/before-ikarita/post-commit"
+here="${0%/*}"
+[ "$here" = "$0" ] && here=.
+kept="$here/before-ikarita/post-commit"
+(
+folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
 fi
+)
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
@@ -71,17 +81,21 @@ fn the_script_of_the_spec() {
 /// The exact text of 11b for `pre-commit` in a shared folder of hooks
 /// (D189): the part of ikarita runs only in a repository with the map.
 const SPEC_SHARED: &str = r#"#!/bin/sh
-# Written by ikarita (shared hook script 1). Do not edit: ikarita writes this file again.
+# Written by ikarita (shared hook script 2). Do not edit: ikarita writes this file again.
 # In a repository with no docs/ikarita/README.md, only the kept hook runs.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/before-ikarita/pre-commit"
+here="${0%/*}"
+[ "$here" = "$0" ] && here=.
+kept="$here/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
 if [ -f docs/ikarita/README.md ]; then
+(
+folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -91,25 +105,31 @@ elif command -v ikarita >/dev/null 2>&1; then
 else
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
+)
 fi
 exit 0
 "#;
 
 /// The exact text of 11b for `post-commit` in a shared folder of hooks.
 const SPEC_SHARED_POST: &str = r#"#!/bin/sh
-# Written by ikarita (shared hook script 1). Do not edit: ikarita writes this file again.
+# Written by ikarita (shared hook script 2). Do not edit: ikarita writes this file again.
 # In a repository with no docs/ikarita/README.md, only the kept hook runs.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/before-ikarita/post-commit"
+here="${0%/*}"
+[ "$here" = "$0" ] && here=.
+kept="$here/before-ikarita/post-commit"
 if [ -f docs/ikarita/README.md ]; then
+(
+folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
 fi
+)
 fi
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
