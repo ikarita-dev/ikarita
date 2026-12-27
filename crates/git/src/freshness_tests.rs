@@ -178,6 +178,34 @@ fn adds_and_removes_only_the_paths_that_it_names() {
     assert!(temporary(&folder).is_empty());
 }
 
+/// Each edit is found, also one with the same size in the same second.
+#[test]
+fn names_each_path_that_git_add_would_change() {
+    let folder = Folder::new();
+    let repo = repository(&folder);
+    fs::create_dir_all(repo.join("docs/map/x")).expect("a folder");
+    for name in ["a", "b", "x/c", "gone"] {
+        fs::write(repo.join("docs/map").join(name), "old\n").expect("a file");
+    }
+    setup(&repo, &["add", "-A"]);
+    let git = git(&folder.0);
+    let changed = |index| git.unstaged_paths(&repo, index, "docs/map").expect("paths");
+    assert_eq!(changed(None), Vec::<String>::new());
+    fs::write(repo.join("docs/map/b"), "new\n").expect("a file");
+    fs::write(repo.join("docs/map/x/c"), "longer\n").expect("a file");
+    fs::write(repo.join("docs/map/new"), "new\n").expect("a file");
+    fs::write(repo.join("a.txt"), "outside of the folder\n").expect("a file");
+    fs::remove_file(repo.join("docs/map/gone")).expect("a delete");
+    let all = ["docs/map/b", "docs/map/gone", "docs/map/x/c"];
+    assert_eq!(changed(None), all);
+    // The index that the call names.
+    let other = folder.0.join("other-index");
+    fs::copy(repo.join(".git/index"), &other).expect("a copy");
+    setup(&repo, &["add", "docs/map/b"]);
+    assert_eq!(changed(None), all[1..]);
+    assert_eq!(changed(Some(&other)), all);
+}
+
 #[test]
 fn replaces_head_with_a_tree_and_keeps_the_message_and_the_author() {
     let folder = Folder::new();

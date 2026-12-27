@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:02:47+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -184,9 +184,17 @@ add -A -- docs/ikarita`:
    file of ikarita that the index has under `docs/ikarita/` and that is not
    a map file (the files that this run deleted, or that were already
    absent from the working folder).
-2. `git add --pathspec-from-file=<file> --pathspec-file-nul`, with the
-   paths of `M`, each ending with a NUL byte. A map file whose bytes are
-   already in the index changes nothing.
+2. `git add --pathspec-from-file=<file> --pathspec-file-nul`, with paths
+   of `M`, each ending with a NUL byte: only the ones that are not in the index, and the
+   ones that this call prints (D1092). With no such path there is no `git add`:
+
+   ```text
+   git --literal-pathspecs diff-files --name-only -z --no-renames --no-relative --no-ext-diff -- docs/ikarita
+   ```
+
+   The bytes of each other map file are already in the index. `git add` compares each path with
+   each file of the repository, so with all paths its time grows with the square of
+   the map.
 3. When `D` is not empty:
    `git rm --cached -q --ignore-unmatch --pathspec-from-file=<file> --pathspec-file-nul`
    with the paths of `D`.

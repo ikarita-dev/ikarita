@@ -99,6 +99,38 @@ impl Git {
         Ok(nul_paths(&finished.stdout))
     }
 
+    /// The paths of the index at the path or below it whose file in the
+    /// working folder can differ from the index (`git diff-files`): the ones
+    /// that `git add` of the path would add again. A file that is not in the
+    /// index is not one of them.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn unstaged_paths(
+        &self,
+        top: &Path,
+        index: Option<&Path>,
+        path: &str,
+    ) -> Result<Vec<String>, GitError> {
+        const COMMAND: &str = "git diff-files";
+        let more = Self::index_var(index);
+        let args = [
+            "--literal-pathspecs",
+            "diff-files",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "--no-relative",
+            "--no-ext-diff",
+            "--",
+            path,
+        ];
+        // The filters of `git add`: git compares the bytes after them.
+        let finished = self.call_as(Programs::Kept, top, &args, COMMAND, &more, None)?;
+        Ok(nul_paths(&succeeded(finished, COMMAND)?.stdout))
+    }
+
     /// True when a path at the path or below it is unmerged
     /// (`git ls-files -u -z -- <path>` prints a path, 10b step 9).
     ///

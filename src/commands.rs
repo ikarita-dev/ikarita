@@ -16,6 +16,7 @@ pub mod skill;
 mod to_commit;
 pub mod unshare;
 
+use std::collections::BTreeSet;
 use std::ffi::OsString;
 use std::fs;
 use std::path::Path;
@@ -221,7 +222,8 @@ pub fn warn_when_ignored(repository: &Repository, files: &[MapFile], output: &mu
     }
 }
 
-/// "The paths that the tool adds" (11a): `git add` of each map file, and
+/// "The paths that the tool adds" (11a): `git add` of each map file that the
+/// index does not have as it is in the working folder, and
 /// `git rm --cached` of each path of the index under the map folder that
 /// is not a map file and is not in the working folder (the files of the
 /// tool that the run deleted, or that were already absent). A description
@@ -240,15 +242,26 @@ pub fn add_map(
 ) -> Result<(), ErrorMessage> {
     let git = repository.git();
     let root = &repository.root;
-    let add: Vec<String> = files
+    let pages = files
         .iter()
-        .map(|file| format!("{}{}", prefix(), file.path))
-        .collect();
-    let remove: Vec<String> = git
+        .map(|file| format!("{}{}", prefix(), file.path));
+    let pages: BTreeSet<String> = pages.collect();
+    let staged = git
         .index_paths(root, index, &map_folder())
-        .map_err(|error| of_git(&error))?
+        .map_err(|error| of_git(&error))?;
+    let changed = git
+        .unstaged_paths(root, index, &map_folder())
+        .map_err(|error| of_git(&error))?;
+    let is_same =
+        |path: &&String| staged.binary_search(path).is_ok() && changed.binary_search(path).is_err();
+    let add: Vec<String> = pages
+        .iter()
+        .filter(|path| !is_same(path))
+        .cloned()
+        .collect();
+    let remove: Vec<String> = staged
         .into_iter()
-        .filter(|path| !add.contains(path))
+        .filter(|path| !pages.contains(path))
         .filter(|path| !path.starts_with(&crate::description_file::folder()))
         .filter(|path| fs::symlink_metadata(root.join(path)).is_err())
         .collect();
