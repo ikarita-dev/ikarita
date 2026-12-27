@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The release `0.1.0-alpha.45` is published (run 52094575542, the tag on 0e55ffebb): the first picture starts at the main file of the routes, and its numbers are true.
 - The release `0.1.0-alpha.44` is published (run 52070254680, the tag on e174bc8d6): the addresses of the Livewire components of a Laravel app.
 - The release `0.1.0-alpha.43` is published (run 52031838111, the tag on 7973d86f8): the list of the commits in the map that an agent opens, and the secret address of the local server.
 - The final `0.1.0-alpha.45` with its repairs is merged into `0.1.0-alpha.46`, on `merge/45-into-46`; nothing is published. The view and the pictures are made again.

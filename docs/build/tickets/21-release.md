@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T15:41:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:25:12+09:00" }
 ---
 
 ## Question
@@ -906,8 +906,8 @@ data keeps format 10 and the snapshot keeps version 20.
   skipped. The tests of the share service (34) and of `share` (29) pass. `cargo xtask ci` runs as the
   last step, on the last commit itself.
 
-The release `0.1.0-alpha.45` is prepared on `release/0.1.0-alpha.45`, on
-2026-12-27; nothing is published. The first picture starts at the main file of the routes, and each
+The release `0.1.0-alpha.45` is published on 2026-12-27 (run 52094575542, the tag
+on 0e55ffebb). The first picture starts at the main file of the routes, and each
 box says only the URLs of its own files (D1070 to D1074, in `33a`, `33b` and `33c`). The release adds
 no crate. The map data keeps format 10 and the snapshot keeps version 20, with one new optional key,
 `request.others`.
