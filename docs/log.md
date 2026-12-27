@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- `open --out` and `share` read the history one time for the ages of many descriptions, in place of two git calls for each part ([13b](/spec/13b-description-age.md), D1091), on the same branch; nothing is published.
 - `open` with no terminal shows the page before git gives the ages of the descriptions ([13b](/spec/13b-description-age.md), D1090), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 
 ## 2026-12-27

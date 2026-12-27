@@ -42,7 +42,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 32 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 34 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
 
 ## Neighbours
 
@@ -58,7 +58,7 @@ flowchart TB
 
 ## Inside
 
-This part has 21 parts inside, 1 related part outside and 31 relations.
+This part has 21 parts inside, 1 related part outside and 32 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -89,13 +89,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 4
 
 - [module `ikarita-git::changes`](ikarita-git/changes.md) · The calls of the rule of the descriptions (10b, 11a, D341): the commit of a base, the paths that a change touches, and the hunks of one file. · uses 1, used by 2
-- [module `ikarita-git::export`](ikarita-git/export.md) · The export of a tree (13a, "The export"): the regular files of a commit, or of an index, written to a new temporary folder outside the repository, with each filter of the git configuration turned off, so that no program of the user runs and no network is used (D59). · uses 3, used by 1
-- [module `ikarita-git::history`](ikarita-git/history.md) · The calls of the git history for the change view (13a, 13b): the changes that are not committed, the looks that are ancestors of `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the hunks of a file against `HEAD`, the last change of the lines of a description, the counts of the commits after it, and the reads of the links to the code (`links`). · uses 3, used by 3
 
 ### Row 5
 
+- [module `ikarita-git::history`](ikarita-git/history.md) · The calls of the git history for the change view (13a, 13b): the changes that are not committed, the looks that are ancestors of `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the hunks of a file against `HEAD`, the last change of the lines of a description, the counts of the commits after it, and the reads of the links to the code (`links`). · uses 4, used by 3
+- [module `ikarita-git::unwritten`](ikarita-git/unwritten.md) · Decides which files of a commit the export leaves empty, and gives their content from git when something asks for it. · uses 2, used by 4
+
+### Row 6
+
+- [module `ikarita-git::export`](ikarita-git/export.md) · The export of a tree (13a, "The export"): the regular files of a commit, or of an index, written to a new temporary folder outside the repository, with each filter of the git configuration turned off, so that no program of the user runs and no network is used (D59). · uses 3, used by 1
 - [module `ikarita-git::index`](ikarita-git/~69ndex.md) · The calls on an index (11a, 11d): the fast path of the hook, the tree of an index, the paths that the tool adds, the unmerged paths, and the repair of the index after `git commit <paths>`. · uses 2, used by 2
 - [module `ikarita-git::programs`](ikarita-git/programs.md) · The programs that a repository can name for git (13a, "No program of the repository"; D1078). · uses 0, used by 10
 - [module `ikarita-git::reading`](ikarita-git/reading.md) · Compares the working folder with a commit and leaves the git index of the person as it is. · uses 2, used by 2
 - [module `ikarita-git::temp`](ikarita-git/temp.md) · The temporary folders of the tool (13a, "The export", "The cleanup"): `<name>-<16 random hexadecimal digits>` with mode 700 in the temporary folder of the system, never inside the repository. · uses 0, used by 7
-- [module `ikarita-git::unwritten`](ikarita-git/unwritten.md) · Decides which files of a commit the export leaves empty, and gives their content from git when something asks for it. · uses 2, used by 3

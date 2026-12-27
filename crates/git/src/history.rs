@@ -35,6 +35,9 @@ mod first_parent;
 mod links;
 #[cfg(test)]
 mod links_tests;
+mod pass;
+
+pub use pass::{Hunks, PassedCommit, RawChange, in_calls};
 
 /// The lines `first` to `last` (from 1, both included) of a file, from
 /// the root of the worktree.

@@ -5,6 +5,7 @@
 mod cache;
 mod calls;
 pub(crate) mod hunks;
+mod pass;
 mod prepare;
 mod store;
 

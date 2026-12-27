@@ -95,6 +95,30 @@ fn the_first_page_asks_git_for_no_age_and_a_card_only_for_its_own() {
     assert_eq!(stop(child), Some(0));
 }
 
+/// A file needs all ages: one pass over the history gives them, and no part
+/// has calls of its own (D1091).
+#[test]
+fn a_file_of_many_parts_asks_git_for_no_part_alone() {
+    let counted = Counted::new(false);
+    let mut modules = counted.repo.read("src/lib.rs");
+    for at in 0..60 {
+        let text = format!("//! The part {at}.\n\npub fn run() {{}}\n");
+        counted.repo.write(&format!("src/many{at}.rs"), &text);
+        modules.push_str(&format!("pub mod many{at};\n"));
+    }
+    counted.repo.write("src/lib.rs", &modules);
+    counted.repo.commit_all();
+    let path = std::env::var("PATH").expect("a PATH");
+    let bin = counted.repo.folder().join("count-bin");
+    let path = std::ffi::OsString::from(format!("{}:{path}", bin.display()));
+    let args = ["open", "--out", "out.html"];
+    let ran = counted.repo.run_with(&args, &[("PATH", &path)]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    let page = counted.repo.read("out.html");
+    assert!(page.matches("\"state\":\"committed\"").count() >= 60);
+    assert_eq!(counted.calls(), Vec::<String>::new());
+}
+
 /// The button Share sends the ages of `/ages`: the same as in a file.
 #[test]
 fn all_ages_for_a_share_are_the_ones_of_a_file() {

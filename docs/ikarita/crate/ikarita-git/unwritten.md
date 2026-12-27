@@ -41,7 +41,10 @@ Indirect: 1 more part, through the parts above.
 
 - [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/export.rs:16`](../../../../crates/git/src/export.rs#L16)
 - [module `ikarita-git::filtered`](filtered.md) · approximate · `use` line · [`crates/git/src/filtered.rs:20`](../../../../crates/git/src/filtered.rs#L20)
+- [module `ikarita-git::history`](history.md) · approximate · 1 relation of a part inside · [`crates/git/src/history/pass.rs:16`](../../../../crates/git/src/history/pass.rs#L16)
 - [module `ikarita-git::working`](working.md) · approximate · `use` line · [`crates/git/src/working.rs:9`](../../../../crates/git/src/working.rs#L9)
+
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
@@ -49,11 +52,13 @@ Indirect: 1 more part, through the parts above.
 flowchart TB
   crate__ikarita_git__export["module export"]
   crate__ikarita_git__filtered["module filtered"]
+  crate__ikarita_git__history["module history"]
   crate__ikarita_git__temp["module temp"]
   crate__ikarita_git__unwritten["module unwritten"]:::this
   crate__ikarita_git__working["module working"]
   crate__ikarita_git__export -.-> crate__ikarita_git__unwritten
   crate__ikarita_git__filtered -.-> crate__ikarita_git__unwritten
+  crate__ikarita_git__history -.-> crate__ikarita_git__unwritten
   crate__ikarita_git__unwritten -.-> crate__ikarita_git__export
   crate__ikarita_git__unwritten -.-> crate__ikarita_git__temp
   crate__ikarita_git__working -.-> crate__ikarita_git__unwritten

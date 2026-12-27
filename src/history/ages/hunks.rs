@@ -80,7 +80,7 @@ fn ends_before(hunk: &Hunk, line: i64) -> bool {
 
 /// The shift of a line of now to its line at `HEAD`: the sum of `b - d`
 /// of the hunks that end before it.
-fn shift(hunks: &[Hunk], line: i64) -> i64 {
+pub(crate) fn shift(hunks: &[Hunk], line: i64) -> i64 {
     hunks
         .iter()
         .filter(|hunk| ends_before(hunk, line))

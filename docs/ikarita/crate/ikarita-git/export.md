@@ -35,7 +35,7 @@ None.
 
 - [module `ikarita-git::unwritten`](unwritten.md) · approximate · `use` line · [`crates/git/src/unwritten.rs:12`](../../../../crates/git/src/unwritten.rs#L12)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 

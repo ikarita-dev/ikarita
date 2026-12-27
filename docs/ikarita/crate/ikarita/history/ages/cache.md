@@ -35,7 +35,9 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::history::ages::store`](store.md) · approximate · `use` line, path in the code · [`src/history/ages/store.rs:17`](../../../../../../src/history/ages/store.rs#L17)
+- [module `ikarita::history::ages::store`](store.md) · approximate · `use` line, path in the code · [`src/history/ages/store.rs:18`](../../../../../../src/history/ages/store.rs#L18)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

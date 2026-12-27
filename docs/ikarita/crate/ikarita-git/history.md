@@ -44,11 +44,12 @@ None.
 
 ## Uses
 
-- [module `ikarita-git::changes`](changes.md) · approximate · `use` line · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
+- [module `ikarita-git::changes`](changes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
 - [module `ikarita-git::programs`](programs.md) · approximate · `use` line, path in the code · [`crates/git/src/history.rs:29`](../../../../crates/git/src/history.rs#L29)
 - [module `ikarita-git::reading`](reading.md) · approximate · `use` line · [`crates/git/src/history.rs:30`](../../../../crates/git/src/history.rs#L30)
+- [module `ikarita-git::unwritten`](unwritten.md) · approximate · 1 relation of a part inside · [`crates/git/src/history/pass.rs:16`](../../../../crates/git/src/history/pass.rs#L16)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
@@ -68,26 +69,34 @@ flowchart TB
   crate__ikarita_git__history["module history"]:::this
   crate__ikarita_git__programs["module programs"]
   crate__ikarita_git__reading["module reading"]
+  crate__ikarita_git__unwritten["module unwritten"]
   crate__ikarita_git__changes -.-> crate__ikarita_git__history
   crate__ikarita_git__commit -.-> crate__ikarita_git__history
   crate__ikarita_git__gitlinks -.-> crate__ikarita_git__history
   crate__ikarita_git__history -.-> crate__ikarita_git__changes
   crate__ikarita_git__history -.-> crate__ikarita_git__programs
   crate__ikarita_git__history -.-> crate__ikarita_git__reading
+  crate__ikarita_git__history -.-> crate__ikarita_git__unwritten
   classDef this stroke-width:3px
 ```
 
 ## Inside
 
-This part has 3 parts inside, 0 related parts outside and 0 relations.
+This part has 4 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_git__changes["module changes"]:::outside
+  crate__ikarita_git__unwritten["module unwritten"]:::outside
   subgraph crate__ikarita_git__history ["module history"]
     crate__ikarita_git__history__ancestry["module ancestry"]
     crate__ikarita_git__history__first_Uparent["module first_parent"]
     crate__ikarita_git__history__links["module links"]
+    crate__ikarita_git__history__pass["module pass"]
   end
+  crate__ikarita_git__history__pass -.-> crate__ikarita_git__changes
+  crate__ikarita_git__history__pass -.-> crate__ikarita_git__unwritten
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -97,3 +106,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-git::history::ancestry`](history/ancestry.md) · The commits of a list that are ancestors of a commit (13a, "The default rule"), with at most three git calls whatever the length of the list (audit of M3, finding 5): · uses 0, used by 0
 - [module `ikarita-git::history::first_parent`](history/first_parent.md) · Lists the files that changed since an older commit, so that the ages of the other descriptions are used again after a commit. · uses 0, used by 0
 - [module `ikarita-git::history::links`](history/links.md) · The calls for the links to the code (12e, "A place in the code"): the address of the remote `origin`, and whether a branch of `origin` contains a commit. · uses 0, used by 0
+- [module `ikarita-git::history::pass`](history/pass.md) · One pass over the history (13b, "One pass for many ages"): the commits before `HEAD`, the files that each one changes against each parent, the hunks of some of these changes, and the number of lines of a file. · uses 2, used by 0

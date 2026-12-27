@@ -18,6 +18,9 @@ pub(crate) struct Found {
     pub after: u64,
 }
 
+/// The commit of the last change of a description, and its author time.
+pub(crate) type LastChange = (String, i64);
+
 fn lines(range: &Range) -> Lines<'_> {
     Lines {
         path: &range.path,
@@ -39,15 +42,20 @@ pub(crate) fn shallow_commits(git: &Git, top: &Path) -> HashSet<String> {
         .unwrap_or_default()
 }
 
-/// The calls of one part; `None` when a call fails or gives no commit.
+/// The calls of one part, with no call for a last change that is `known`;
+/// `None` when a call fails or gives no commit.
 pub(crate) fn run_job(
     git: &Git,
     top: &Path,
     job: &Job,
     shallow: &HashSet<String>,
+    known: Option<LastChange>,
 ) -> Option<Found> {
     let ranges: Vec<Lines> = job.ranges.iter().map(lines).collect();
-    let (commit, time) = git.last_change(top, &ranges).ok()??;
+    let (commit, time) = match known {
+        Some(known) => known,
+        None => git.last_change(top, &ranges).ok()??,
+    };
     let after = match &job.count {
         Count::Files(files) => {
             let files: Vec<&str> = files.iter().map(String::as_str).collect();

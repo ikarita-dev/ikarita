@@ -19,6 +19,7 @@ mod history {
     pub mod ages;
     pub mod ages_cache;
     pub mod ages_older_head;
+    pub mod ages_one_pass;
     pub mod ages_uncommitted;
     pub mod looks;
     pub mod old_map;

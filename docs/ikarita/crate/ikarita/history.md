@@ -39,7 +39,7 @@ None.
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 4 relations of parts inside · [`src/history.rs:33`](../../../../src/history.rs#L33)
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · path in the code · [`src/history.rs:83`](../../../../src/history.rs#L83)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, and 9 relations of parts inside · [`src/history.rs:34`](../../../../src/history.rs#L34)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, and 11 relations of parts inside · [`src/history.rs:34`](../../../../src/history.rs#L34)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 7 relations of parts inside · [`src/history.rs:35`](../../../../src/history.rs#L35)
 - [module `ikarita::code_tree`](code_tree.md) · approximate · 2 relations of parts inside · [`src/history/addresses.rs:10`](../../../../src/history/addresses.rs#L10)
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/history/addresses.rs:11`](../../../../src/history/addresses.rs#L11)

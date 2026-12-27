@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:34:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:00:45+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -914,6 +914,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1083 | 2026-12-27 | **The merge driver keeps the page of the current branch only in `docs/ikarita/`** (11d). The attributes of a repository could name it for another file, and the change of the other branch was lost with no message. The owner has not confirmed it yet. |
 | D1084 | 2026-12-27 | **A changed file over 20 MB has no hunks** (13a): each of its lines counts as changed. `open` used more than 800 MB for a file of 300 MB. The owner has not confirmed it yet. |
 | D1090 | 2026-12-28 | **`open` with no terminal does not wait for the ages of the descriptions** (13b; it changes D974 for this case). The browser gets the page first, as in a terminal. The page file says "not known" for each age that git did not give yet, and the server writes the file again when all are there. With no server, the file waits for them. The owner has not confirmed it yet. |
+| D1091 | 2026-12-28 | **One pass over the history gives the ages when many are missing** (13b). It replaces two git calls for each part, and only where the tool proves that git gives the same answer; git still answers for a possible new name, for removed lines at a description, and for a merge that no parent explains. The owner has not confirmed it yet. |
 
 # Notes
 

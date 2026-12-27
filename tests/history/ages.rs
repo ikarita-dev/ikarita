@@ -18,6 +18,17 @@ pub fn ages(hist: &Hist) -> Vec<DescriptionAge> {
     history.ages(&map, &status).all()
 }
 
+/// The ages with no cache, of one pass over the history.
+pub fn in_one_pass(hist: &Hist) -> Vec<DescriptionAge> {
+    let repository = hist.repository();
+    let history = history(hist, &repository);
+    let map = hist.map_now(&repository);
+    let status = history.uncommitted().expect("the status");
+    fs::remove_dir_all(hist.tool_folder().join("cache")).expect("the cache");
+    let ages = history.ages(&map, &status);
+    ages.always_in_one_pass().all()
+}
+
 /// The age of one part.
 pub fn age_of(ages: &[DescriptionAge], part: &str) -> DescriptionAge {
     ages.iter()

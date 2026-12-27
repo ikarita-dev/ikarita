@@ -6,20 +6,22 @@ use std::fs;
 
 use ikarita::history::DescriptionAge;
 
-use crate::history::ages::{ages, change_lib};
+use crate::history::ages::{ages, change_lib, in_one_pass};
 use crate::history::support::{Hist, VERSION};
 
 fn cache(hist: &Hist) -> std::path::PathBuf {
     hist.tool_folder().join("cache").join(VERSION)
 }
 
-/// The ages after the commits before this call; the ones with the cache are
-/// the same as the ones with none. Then the cache is the one of `HEAD`.
-fn same(hist: &Hist) -> Vec<DescriptionAge> {
+/// The ages after the commits before this call; the ones with the cache, the
+/// ones with none and the ones of one pass over the history are the same. Then
+/// the cache is the one of `HEAD`.
+pub fn same(hist: &Hist) -> Vec<DescriptionAge> {
     let with = ages(hist);
     fs::remove_dir_all(cache(hist)).expect("the cache");
     let without = ages(hist);
     assert_eq!(with, without);
+    assert_eq!(in_one_pass(hist), without);
     without
 }
 
@@ -46,9 +48,9 @@ fn kept(hist: &Hist) -> Vec<String> {
     kept
 }
 
-const LINES: &str = "src/billing/lines.rs";
+pub const LINES: &str = "src/billing/lines.rs";
 
-fn add(hist: &Hist, path: &str, text: &str) {
+pub fn add(hist: &Hist, path: &str, text: &str) {
     let old = hist.repo.read(path);
     hist.repo.write(path, &format!("{old}{text}"));
 }

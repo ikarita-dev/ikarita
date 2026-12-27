@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:34:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:00:45+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -280,6 +280,54 @@ It was compared with the ages with no cache at 320 commits of five
 repositories, one of them also as a shallow clone, in the order of a person who
 works, changes the branch and goes back: all were the same.
 
+## One pass for many ages
+
+**(D1091)** Two calls for each part read the same history again and again. When
+all ages are asked for and at least 50 of them are missing, the tool first reads the history one
+time. It uses a result of this pass only when the rules below prove that git
+gives the same one. Each other part gets its calls as before.
+
+The calls, with the same clean environment and time limit; `<paths>` are literal
+paths, at most 64 KB in one call:
+
+```text
+git log --no-show-signature --no-color -n 50000 --format=%H %at %P <HEAD> --
+git diff-tree -r --numstat -z --no-renames … <no file> <HEAD> -- <paths of the ranges>
+git config --get diff.renames
+git diff-tree --stdin --always -r --root --no-renames --raw -z --no-abbrev … --
+git diff-tree --stdin --always -r --root --no-renames -p -U0 --full-index --diff-algorithm=myers --no-indent-heuristic … -- <paths>
+```
+
+The last two calls read one line for each commit and each parent of it, for 1 000 commits
+at a time. The tool reads the next 1 000 only when at least 50 parts still have no
+answer. The last call has only the pairs that change a file of a range. When a call
+fails, the pass stops, and git gets the parts that wait.
+
+**The last change.** The tool goes from `HEAD` back, with the lines of the ranges, as `git log
+-L` does. A commit with one parent that changes no range gives its lines to
+the parent. At a merge, the first parent against which no range changes takes the
+lines, and no other parent is read; with no such parent the merge is the change. So
+until the first change there is only one line of commits. Git gets the part when:
+
+- a commit adds a file of a range and also removes a file, so that it can be a
+  new name (with `diff.renames=copies`, also when it changes another file);
+- a hunk only removes lines, inside a range or beside it;
+- git shows no hunks for the file: a binary file, or another type of file;
+- a range ends after the last line of the file at `HEAD` (a filter of git can make the
+  file of the working folder longer).
+
+**The count.** The tool goes from `HEAD` to the commit of the last change and counts
+each commit that changes a file of the count. At a merge it goes to the first parent
+with the same files, and does not count the merge. This is the default simplification of
+`git rev-list` when only one line is possible. Git counts when a merge has no such parent, and when
+the line does not come to the commit. For a span, the pass proves only the count 0.
+
+It was compared with the two calls for each part at about 1 000 commits: a merge history of 1 700
+commits, two private applications, a shallow clone, and eight histories made by chance
+with merges, new names, removed files and changes around the descriptions, two of
+them with git 2.31. Of about 73 000 ages, all were the same but two: git refuses
+an empty list of commits for a span, and the tool then said "not known".
+
 ## Measured
 
 On a laptop, on 2026-12-26; other programs ran at some of the times. The generated
@@ -296,7 +344,12 @@ repositories have one comment in each PHP file and 404 commits.
 | `open --out` after a commit that changes one file, now | 1.0 to 1.1 s | - |
 | calls for the ages after such a commit, before and now | 1 000, 2 | - |
 
-`open --out` with no cache takes the same time as before.
+The one pass (D1091) then made `open --out` with no cache faster, on 2026-12-28:
+
+| `open --out`, no kept age | before | now |
+| --- | --- | --- |
+| 2 000 files, 401 commits | 7.0 to 8.4 s | 1.1 to 1.7 s |
+| a history of 1 700 commits with 358 merges, about 450 ages | 5.1 s | 2.6 s |
 
 With no terminal, on 2026-12-28, in a generated repository of 2 000 files with 401 commits
 and no kept age: the page comes after 1.8 to 2.6 s, before after 7.3 to 10.3 s.
@@ -346,6 +399,7 @@ compared (D80). The format is owned by
 | D141 | When the description last changed; The words of the card |
 | D974 | The local server asks later; The ages of an older `HEAD` |
 | D1090 | The local server asks later |
+| D1091 | One pass for many ages |
 
 # Related
 

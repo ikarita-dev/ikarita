@@ -47,7 +47,7 @@ pub use changes::Side;
 pub use commit::{CommitError, Committed};
 pub use error::GitError;
 pub use export::{Export, Source};
-pub use history::{Lines, StatusEntry};
+pub use history::{Hunks, Lines, PassedCommit, RawChange, StatusEntry, in_calls};
 pub use reasons::Reason;
 pub use renames::Renames;
 pub use replace::{ReplaceError, Replaced};
