@@ -28,23 +28,26 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/write.rs:13`](../../../../src/write.rs#L13)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · path in the code · [`src/write.rs:49`](../../../../src/write.rs#L49)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · path in the code · [`src/write.rs:50`](../../../../src/write.rs#L50)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/write.rs:14`](../../../../src/write.rs#L14)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line · [`src/write.rs:16`](../../../../src/write.rs#L16)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
+- [module `ikarita::place`](place.md) · approximate · `use` line, path in the code · [`src/write.rs:20`](../../../../src/write.rs#L20)
 
 Indirect: 41 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/map.rs:31`](../../../../src/commands/map.rs#L31)
+- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/kept.rs:15`](../../../../src/history/kept.rs#L15)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
+- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/safe_write.rs:14`](../../../../src/setup/safe_write.rs#L14)
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/record.rs:21`](../../../../src/sharing/record.rs#L21)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Neighbours
 

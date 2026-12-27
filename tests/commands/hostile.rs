@@ -199,3 +199,62 @@ fn a_file_behind_a_linked_folder_is_not_on_the_map() {
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     assert!(!ran.stdout.contains("private text"), "{}", ran.stdout);
 }
+
+/// Git gives the paths of an index as they are, also one that git never
+/// writes: a file outside of the repository is not read, and the map is there.
+#[test]
+fn a_path_of_the_index_that_leaves_the_repository_is_not_read() {
+    for absolute in [false, true] {
+        let repo = demo();
+        let outside = repo.folder().join("outside");
+        let there = if absolute {
+            outside.to_string_lossy().into_owned()
+        } else {
+            "../outside".to_owned()
+        };
+        // A name of the same length and at the same place of the order, so
+        // only the bytes of the name change.
+        let inside = "#".repeat(there.len());
+        repo.write(
+            &format!("{inside}/Cargo.toml"),
+            &MANIFEST.replace("demo", "secret"),
+        );
+        repo.write(&format!("{inside}/src/lib.rs"), "//! A private text.\n");
+        repo.commit_all();
+        fs::rename(repo.root.join(&inside), &outside).expect("a move");
+        let index = repo.root.join(".git/index");
+        let mut bytes = fs::read(&index).expect("the index");
+        let wanted = inside.as_bytes();
+        while let Some(at) = bytes
+            .windows(wanted.len())
+            .position(|found| found == wanted)
+        {
+            bytes[at..at + wanted.len()].copy_from_slice(there.as_bytes());
+        }
+        fs::write(&index, bytes).expect("the index");
+        let listed = repo.git(&["ls-files"]);
+        assert!(listed.contains("outside/src/lib.rs"), "{listed}");
+        let page = repo.folder().join("page.html");
+        let page = page.to_str().expect("a path");
+        let index = index.into_os_string();
+        for args in [
+            &["map", "--json"][..],
+            &["check"],
+            &["open", "--out", page],
+            &["hook", "pre-commit"],
+        ] {
+            let ran = repo.run_with(args, &[("GIT_INDEX_FILE", &index)]);
+            assert_eq!(ran.code, Some(0), "{args:?}: {}", ran.stderr);
+            let all = format!("{}{}", ran.stdout, ran.stderr);
+            assert!(!all.contains("private text"), "{args:?}: {all}");
+            assert!(!all.contains("was not updated"), "{args:?}: {all}");
+        }
+        let page = fs::read_to_string(page).expect("the page");
+        assert!(!page.contains("private text") && !page.contains("crate:secret"));
+        assert_eq!(files_of(&outside), ["Cargo.toml", "src/lib.rs"]);
+    }
+}
+
+fn files_of(folder: &std::path::Path) -> Vec<String> {
+    super::harness::files(folder).into_keys().collect()
+}

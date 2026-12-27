@@ -20,6 +20,7 @@ mod history {
     pub mod ages_cache;
     pub mod ages_older_head;
     pub mod ages_uncommitted;
+    pub mod kept_files;
     pub mod looks;
     pub mod old_map;
     pub mod old_map_cache;

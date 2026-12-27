@@ -8,6 +8,8 @@ use std::path::Path;
 
 use ikarita_exec::read_regular;
 
+use crate::place::Place;
+
 /// The most bytes of a description file or a file of the setup.
 pub const MOST: u64 = 16_000_000;
 /// The words of a file over `MOST`.
@@ -59,21 +61,8 @@ pub fn read_kept(path: &Path) -> io::Result<Vec<u8>> {
 }
 
 fn open_inside(root: &Path, path: &str, limit: u64) -> io::Result<Vec<u8>> {
-    let mut at = root.to_path_buf();
-    let mut folders: Vec<&str> = path.split('/').collect();
-    folders.pop();
-    for folder in folders {
-        at.push(folder);
-        let meta = fs::symlink_metadata(&at)?;
-        if meta.is_symlink() {
-            return Err(io::Error::other("a folder on its path is a symbolic link"));
-        }
-    }
-    let full = root.join(path);
-    if fs::symlink_metadata(&full)?.is_symlink() {
-        return Err(io::Error::other("it is a symbolic link"));
-    }
-    read_regular(&full, limit)?.ok_or_else(|| io::Error::other("it is not a regular file"))
+    let bytes = Place::open(root, path)?.read(limit)?;
+    bytes.ok_or_else(|| io::Error::other("it is not a regular file"))
 }
 
 #[cfg(test)]

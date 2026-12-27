@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:18:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:59:45+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -126,7 +126,7 @@ the same time in two worktrees.
 3. Read `looks`, if it exists. Remove the line with the commit of this
    look, if there is one. Add this look at the end. Keep the last 200
    looks.
-4. Write the result to `<common>/ikarita/looks.tmp-<process id>`, flush
+4. Write the result to a new temporary file ("The kept files"), flush
    it to the disk, and rename it to `looks`. A rename replaces the file in
    one step, so a reader sees the old file or the new file, never a part.
 5. Release the lock. The lock file stays.
@@ -426,7 +426,7 @@ The core keeps the map of a commit in
   version of an older format, D543).
   Else it ignores the file, makes the map again and writes the file
   again.
-- Writes: to `<commit>.json.tmp-<process id>`, then a rename. Two runs at
+- Writes: to a new temporary file ("The kept files"), then a rename. Two runs at
   the same time write the same content, so no lock is needed.
 - A read sets the modification time of the file to the time of the read.
   After each write, when `<common>/ikarita/cache/` holds more than 50 files
@@ -436,6 +436,34 @@ The core keeps the map of a commit in
 - Only a map that was made with no error is kept. The empty map of a
   commit with nothing to map is not kept. The map of now is never kept.
 - A failure to read or to write the cache never stops the command.
+
+## The kept files
+
+The looks, the maps of commits and the ages (`13b`) are the kept files. A
+person can get a complete git folder from somebody else, for example in an
+archive, and that folder can hold anything in `<common>/ikarita/`. So (D1093):
+
+- The tool reaches each kept file from the common git folder through the
+  handle of each folder on the way (`openat`), and follows no symbolic link
+  below it. The common git folder itself can be a link or be below one: a
+  linked worktree, a submodule, a `.git` that is a file and a repository
+  below a linked folder (`/tmp` on macOS) work as before.
+- With a link in place of `ikarita/`, `cache/` or a version folder, the tool
+  keeps no map and no age there, and `open` is slower. It says nothing: this
+  is also so for a folder that the person linked. A look that cannot be
+  recorded has its line (`look-not-recorded`).
+- A temporary file has the name `.ikarita-<16 random hexadecimal digits>.tmp`
+  and is made only when nothing has that name. A kept file has the mode 600.
+- A read opens only a regular file, waits for nothing, and refuses a file over
+  64 MB before the read. The tool keeps no larger file. The map of 10 000
+  files has about 11 MB.
+- The tool lists and deletes only in real folders.
+
+**Known, not repaired yet:** the tool does not know who wrote a kept file. A
+git folder from somebody else can hold a false map of an earlier commit, a
+false age or a false look. The page then shows a false text for "before". It is
+only text: it runs nothing. A `git clone` never copies these files. To be sure,
+make a clone, or delete `<common>/ikarita/`.
 
 ## When the old tree cannot be read
 
@@ -473,6 +501,7 @@ compare (the case "shallow").
 | D8 | The looks; The compared point |
 | D59 | The export (no program of the user, no network); When the old tree cannot be read |
 | D1078, D1079, D1084 | No program of the repository |
+| D1093 | The kept files |
 | D69 | The looks; Commands and the git history |
 | D80 | The compared point (a snapshot keeps it, see the age file) |
 | D82 | When a look is recorded |

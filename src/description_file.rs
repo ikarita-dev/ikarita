@@ -24,7 +24,8 @@ use crate::errors::ErrorMessage;
 use crate::folder::{Kind, is_git_name, kind};
 use crate::guarded::read_inside;
 use crate::messages::{Notice, descriptions_bad, write_failed};
-use crate::setup::safe_write::{writable_place, write_file};
+use crate::place::Place;
+use crate::setup::safe_write::write_file;
 
 pub use edit::{Moment, Working, person};
 pub use format::{DescriptionFile, FileEntry, HEADER, by_rule};
@@ -266,8 +267,8 @@ pub fn write_changes(
     for (path, text) in changes {
         let done = match text {
             Some(text) => write_file(root, path, text.as_bytes(), 0o644),
-            None => writable_place(root, path)
-                .and_then(|()| fs::remove_file(root.join(path)))
+            None => Place::open(root, path)
+                .and_then(|place| place.is_for_a_file().and_then(|()| place.remove()))
                 .or_else(|error| match error.kind() {
                     io::ErrorKind::NotFound => Ok(()),
                     _ => Err(error),
@@ -278,7 +279,9 @@ pub fn write_changes(
             // Only an empty folder goes: another removal fails.
             let mut folder = Path::new(path).parent();
             while let Some(at) = folder.filter(|at| at.starts_with(folder_path())) {
-                if fs::remove_dir(root.join(at)).is_err() {
+                let removed = Place::open(root, &at.to_string_lossy())
+                    .and_then(|folder| folder.remove_folder());
+                if removed.is_err() {
                     break;
                 }
                 folder = at.parent();

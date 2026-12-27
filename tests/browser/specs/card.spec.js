@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('../support/test');
 const { NAME } = require('../support/repo');
-const { pages, snapshot, fileUrl, watch, open, shown, selectBox } = require('../support/page');
+const { pages, snapshot, snapshotText, fileUrl, watch, open, shown, selectBox } = require('../support/page');
 
 const headings = (page) => page.locator('.card .card-heading').evaluateAll((nodes) => nodes.map((node) => node.firstChild.textContent));
 
@@ -108,6 +108,23 @@ for (const [key, linked] of [['shopGithub', true], ['shop', false]]) {
       expect(await place.evaluate((node) => node.tagName)).toBe('SPAN');
     }
     expect(await watched.all()).toEqual([]);
+  });
+}
+
+// The map of a commit can come from a git folder that somebody else made: a
+// browser resolves `..`, also as `%2e%2e`, and the link leaves the repository.
+for (const [name, linked] of [['src/a..b.rs', true], ['src/.a/lib.rs', true], ['../../../../other/repo', false], ['src/..', false], ['./lib.rs', false]]) {
+  test(`a place ${name} is ${linked ? 'a link' : 'only text'}`, async ({ page }, info) => {
+    const from = pages().shopGithub;
+    const text = snapshotText(from);
+    const data = JSON.parse(text);
+    data.now.parts.find((part) => part.name === 'crate:shop-api').code = { path: name, line: null };
+    const file = info.outputPath('place.html');
+    fs.writeFileSync(file, fs.readFileSync(from, 'utf8').replace(text, () => JSON.stringify(data)));
+    await open(page, file, 'sel=crate:shop-api');
+    const place = page.locator('.card .code .place');
+    await expect(place).toHaveText(name);
+    expect(await place.evaluate((node) => node.href || null)).toBe(linked ? `${data.codeLinks.now}${name}` : null);
   });
 }
 

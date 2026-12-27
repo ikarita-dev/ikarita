@@ -15,7 +15,7 @@ use ikarita_model::{Map, NAME};
 use super::{Run, map_of_tree, prefix, readme_path};
 use crate::agents::{AGENTS, CLAUDE, Merged, merged};
 use crate::code_tree::CodeTree;
-use crate::guarded::has_bytes;
+use crate::guarded::{has_bytes, read_inside};
 use crate::repository::Repository;
 use crate::setup::ci_job::{go_mod_of, job_paths, job_text, raised_text};
 use crate::setup::comment_job::{comment_job_of, comment_job_path};
@@ -235,5 +235,5 @@ fn put(root: &Path, tree: &Path, path: &str) -> bool {
     let to = tree.join(path);
     to.parent()
         .is_some_and(|folder| fs::create_dir_all(folder).is_ok())
-        && fs::copy(root.join(path), to).is_ok()
+        && read_inside(root, path).is_ok_and(|bytes| fs::write(to, bytes).is_ok())
 }

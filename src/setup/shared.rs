@@ -5,10 +5,11 @@
 //! which all the repositories of a person use) gets the shared script of
 //! the tool, only when a person runs `hooks`: a hook that was there is
 //! kept as in the folder of the clone (see `kept`). A folder inside the
-//! worktree, and the folder of husky, get no write (D121).
+//! worktree, also one that is a link to another place, and the folder of
+//! husky, get no write (D121, D1094).
 
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use ikarita_git::GitError;
 
@@ -59,19 +60,71 @@ pub fn hooks_folder(repository: &Repository) -> Result<HooksFolder, GitError> {
     };
     let value = value.trim_end_matches('/');
     let husky = value.ends_with(".husky/_") || value.ends_with(".husky");
-    if husky || inside(root, &folder) {
+    if husky || is_of_repository(repository, &folder)? {
         Ok(HooksFolder::Repository(folder))
     } else {
         Ok(HooksFolder::Shared(folder))
     }
 }
 
+/// True when the folder of the hooks is one of the repository: inside the
+/// worktree or the main worktree, as `core.hooksPath` names it or after the
+/// symbolic links. A clone can bring a link at a folder of the first kind, so
+/// one of the two is enough.
+///
+/// # Errors
+///
+/// The error of git.
+pub fn is_of_repository(repository: &Repository, folder: &Path) -> Result<bool, GitError> {
+    let root = &repository.root;
+    let git = repository.git();
+    let named = git.config_path(root, "core.hooksPath")?;
+    let common = git.common_dir(root)?;
+    let common = fs::canonicalize(&common).unwrap_or(common);
+    let main = common
+        .parent()
+        .filter(|_| common.file_name().is_some_and(|name| name == ".git"));
+    let worktrees = [Some(root.as_path()), main];
+    Ok(worktrees.into_iter().flatten().any(|top| {
+        inside(top, folder)
+            || named
+                .as_ref()
+                // A path that is not absolute starts at the worktree.
+                .is_some_and(|named| inside_as_named(top, &root.join(named)))
+    }))
+}
+
 /// True when the folder is inside the worktree, after symbolic links (a
 /// folder that does not exist yet is compared as git gives it).
-#[must_use]
-pub fn inside(root: &Path, folder: &Path) -> bool {
+fn inside(top: &Path, folder: &Path) -> bool {
     let real = |path: &Path| fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-    real(folder).starts_with(real(root))
+    real(folder).starts_with(real(top))
+}
+
+/// True when the path goes into the worktree and does not leave it with `..`.
+/// The folder of the worktree is found by its identity, so another case of the
+/// letters or a link above it changes nothing.
+fn inside_as_named(top: &Path, path: &Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    let identity = |path: &Path| fs::metadata(path).ok().map(|meta| (meta.dev(), meta.ino()));
+    let Some(wanted) = identity(top) else {
+        return true;
+    };
+    let mut at = PathBuf::new();
+    // The folders below the worktree; `None` outside of it.
+    let mut below: Option<usize> = None;
+    for piece in path.components() {
+        at.push(piece);
+        below = match piece {
+            Component::ParentDir => below.and_then(|below| below.checked_sub(1)),
+            Component::CurDir => below,
+            _ => below.map(|below| below + 1),
+        };
+        if identity(&at) == Some(wanted) {
+            below = Some(0);
+        }
+    }
+    below.is_some()
 }
 
 /// The folder for a line of text: from the root when it is inside the
@@ -122,8 +175,46 @@ pub fn install_shared(
 
 #[cfg(test)]
 mod tests {
-    use super::shown_folder;
+    use super::{inside_as_named, shown_folder};
+    use std::fs;
+    use std::os::unix::fs::symlink;
     use std::path::Path;
+
+    /// The folder of the worktree is the same one with another spelling.
+    #[test]
+    fn a_folder_of_the_worktree_as_its_name_says() {
+        let name = format!("named-{}", std::process::id());
+        let base = std::env::temp_dir().join(name);
+        let _ = fs::remove_dir_all(&base);
+        for folder in ["real/Shop/sub", "outside/hooks"] {
+            fs::create_dir_all(base.join(folder)).expect("a folder");
+        }
+        symlink(base.join("outside/hooks"), base.join("real/Shop/link")).expect("a link");
+        symlink(base.join("real"), base.join("other-name")).expect("a link");
+        let top = base.join("real/Shop");
+        let is = |path: &str| inside_as_named(&top, &base.join(path));
+        for path in [
+            "real/Shop/link",
+            "real/Shop/not-there",
+            "real/Shop/sub/../link",
+            "real/../real/Shop/link",
+            "other-name/Shop/link",
+            "real/Shop",
+        ] {
+            assert!(is(path), "{path}");
+        }
+        for path in [
+            "outside/hooks",
+            "real/Shop/../../outside/hooks",
+            "real/Shop/sub/../../hooks",
+            "real/Shopping",
+        ] {
+            assert!(!is(path), "{path}");
+        }
+        // Where the file system has no case of letters.
+        assert_eq!(is("real/shop/link"), base.join("real/shop").exists());
+        let _ = fs::remove_dir_all(&base);
+    }
 
     #[test]
     fn the_folder_in_a_line() {
