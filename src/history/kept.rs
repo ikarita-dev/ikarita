@@ -5,6 +5,7 @@
 //! that is there. The first line of each file is its code with the secret of
 //! the user (D1103): a file that this user did not write counts as missing.
 
+use ikarita_git::{Git, GitError};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
@@ -13,7 +14,7 @@ use ikarita_model::NAME;
 use rustix::fs::OFlags;
 
 use crate::place::Place;
-use crate::secret::{LENGTH, Secret};
+use crate::secret::{LENGTH, Secret, cache_folder};
 use crate::write::random_name;
 
 /// The most bytes of a kept file. The map of 10 000 files has about 11 MB.
@@ -29,7 +30,7 @@ pub struct KeptFiles {
 }
 
 /// One kept file, by its path from the folder of the tool.
-pub(super) struct Kept<'a> {
+pub(crate) struct Kept<'a> {
     files: &'a KeptFiles,
     /// From the common git folder.
     path: String,
@@ -39,6 +40,20 @@ impl KeptFiles {
     #[must_use]
     pub fn new(common: PathBuf, secret: Option<Secret>) -> KeptFiles {
         KeptFiles { common, secret }
+    }
+
+    /// The kept files of the clone of the worktree at `top`, with the secret
+    /// of the user of the environment of git.
+    ///
+    /// # Errors
+    ///
+    /// The failure of git.
+    pub fn of(git: &Git, top: &Path) -> Result<KeptFiles, GitError> {
+        let common = git.common_dir(top)?;
+        let folder = std::env::current_dir().ok();
+        let cache = folder.and_then(|folder| cache_folder(git.env(), &folder));
+        let secret = cache.and_then(|cache| Secret::in_cache(&cache, &[top, &common]));
+        Ok(KeptFiles::new(common, secret))
     }
 
     /// The common git folder of the clone.
@@ -53,20 +68,20 @@ impl KeptFiles {
         self.secret.is_some()
     }
 
-    pub(super) fn file(&self, path: &str) -> Kept<'_> {
+    pub(crate) fn file(&self, path: &str) -> Kept<'_> {
         let path = format!("{NAME}/{path}");
         Kept { files: self, path }
     }
 
     /// The names in a folder of the tool (from the folder of the tool), each
     /// with true for a real folder; none when a symbolic link is on the way.
-    pub(super) fn names(&self, folder: &str) -> Vec<(String, bool)> {
+    pub(crate) fn names(&self, folder: &str) -> Vec<(String, bool)> {
         let place = Place::open(&self.common, &format!("{NAME}/{folder}"));
         place.map(|place| place.entries()).unwrap_or_default()
     }
 
     /// Deletes a folder of the tool when it is empty.
-    pub(super) fn remove_empty(&self, folder: &str) {
+    pub(crate) fn remove_empty(&self, folder: &str) {
         let place = Place::open(&self.common, &format!("{NAME}/{folder}"));
         let _ = place.and_then(|place| place.remove_folder());
     }

@@ -22,6 +22,7 @@ mod commands {
     pub mod hostile;
     pub mod index_stays;
     pub mod json;
+    pub mod kept_replies;
     pub mod map;
     pub mod map_folder_edges;
     pub mod messages;

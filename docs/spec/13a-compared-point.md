@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:04:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:26:19+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -527,7 +527,7 @@ compare (the case "shallow").
 | D8 | The looks; The compared point |
 | D59 | The export (no program of the user, no network); When the old tree cannot be read |
 | D1078, D1079, D1084 | No program of the repository |
-| D1093 | The kept files |
+| D1093, D1103 | The kept files |
 | D69 | The looks; Commands and the git history |
 | D80 | The compared point (a snapshot keeps it, see the age file) |
 | D82 | When a look is recorded |

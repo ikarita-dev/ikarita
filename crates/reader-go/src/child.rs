@@ -147,6 +147,8 @@ impl GoPackages {
         let sizes = sizes.map(|path| std::fs::metadata(self.here.root.join(path)));
         Ok(ParseUnit {
             request: serde_json::to_vec(&request).map_err(internal)?,
+            // The reply depends on each file of the package.
+            path: None,
             files: built.len() - refused.len(),
             bytes: sizes.map(|meta| meta.map_or(0, |meta| meta.len())).sum(),
         })
@@ -243,6 +245,7 @@ impl ParseServer for GoServer {
         };
         Served {
             reply: serde_json::to_vec(&reply).unwrap_or_default(),
+            source: None,
             work,
         }
     }

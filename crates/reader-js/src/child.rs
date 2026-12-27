@@ -85,6 +85,7 @@ impl JsFiles {
             let size = std::fs::metadata(self.here.root.join(path));
             units.push(ParseUnit {
                 request: serde_json::to_vec(&request).map_err(internal)?,
+                path: Some((*path).clone()),
                 files: 1,
                 bytes: size.map_or(0, |meta| meta.len().min(LIMIT + 1)),
             });
@@ -117,8 +118,8 @@ impl JsServer {
         JsServer { root, parser: None }
     }
 
-    /// The facts of one file, and its tokens.
-    fn file(&mut self, path: &str) -> (Result<Read, Failure>, usize) {
+    /// The facts of one file, its bytes when they are whole, and its tokens.
+    fn file(&mut self, path: &str) -> (Result<Read, Failure>, Option<Vec<u8>>, usize) {
         let full = self.root.join(path);
         let failed = |error: std::io::Error| Failure::ReadFailed {
             path: path.to_owned(),
@@ -128,9 +129,11 @@ impl JsServer {
         let read = std::fs::File::open(&full)
             .and_then(|file| file.take(LIMIT + 1).read_to_end(&mut bytes));
         if let Err(error) = read {
-            return (Err(failed(error)), 0);
+            return (Err(failed(error)), None, 0);
         }
-        self.content(path, &bytes)
+        let (reply, work) = self.content(path, &bytes);
+        let whole = reply.is_ok() && bytes.len() as u64 <= LIMIT;
+        (reply, whole.then_some(bytes), work)
     }
 
     /// The reply for a file of a test.
@@ -210,15 +213,16 @@ impl ParseServer for JsServer {
     }
 
     fn serve(&mut self, request: &[u8]) -> Served {
-        let (reply, work) = match serde_json::from_slice::<Request>(request) {
+        let (reply, source, work) = match serde_json::from_slice::<Request>(request) {
             Ok(request) => self.file(&request.path),
             Err(error) => {
                 let message = format!("a request that is not valid: {error}");
-                (Err(Failure::Internal { message }), 0)
+                (Err(Failure::Internal { message }), None, 0)
             }
         };
         Served {
             reply: serde_json::to_vec(&reply).unwrap_or_default(),
+            source,
             work,
         }
     }

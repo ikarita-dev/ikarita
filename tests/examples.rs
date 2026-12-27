@@ -13,6 +13,7 @@ mod examples {
     pub mod folders;
     pub mod harness;
     pub mod level_lines;
+    pub mod order_of_requests;
     pub mod packages;
     pub mod places;
     pub mod request;

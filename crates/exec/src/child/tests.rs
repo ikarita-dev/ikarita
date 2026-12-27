@@ -196,6 +196,7 @@ pub(super) fn replies(
         .iter()
         .map(|request| ParseUnit {
             request: request.as_bytes().to_vec(),
+            path: None,
             files: 1,
             bytes,
         })
@@ -255,4 +256,48 @@ fn a_child_that_does_not_start_gives_its_failure_to_each_request() {
     let replies = all(&mut channel, &["a"; 200]);
     let failed = |reply: &Result<_, _>| matches!(reply, Err(ParseStop::Failed { .. }));
     assert!(replies.iter().all(failed));
+}
+
+/// Finds nothing, and notes what it can keep.
+#[derive(Clone, Debug, Default)]
+struct Notes(std::sync::Arc<std::sync::Mutex<Vec<Note>>>);
+
+/// The end of a hash, and the reply.
+type Note = (u8, Vec<u8>);
+
+impl super::kept::Shelves for Notes {
+    fn of(&self, _: ReaderId) -> Option<Box<dyn super::kept::Shelf>> {
+        Some(Box::new(self.clone()))
+    }
+}
+
+impl super::kept::Shelf for Notes {
+    fn find(&self, _: &Path, units: &[ParseUnit], _: &ikarita_model::Give) -> Vec<usize> {
+        (0..units.len()).collect()
+    }
+
+    fn keep(&self, _: &ParseUnit, source: &super::Source, reply: &[u8]) {
+        let note = (source[31], reply.to_vec());
+        self.0.lock().expect("the notes").push(note);
+    }
+}
+
+#[test]
+fn only_a_reply_with_the_hash_of_its_file_is_kept() {
+    let folder = TempDir::new();
+    let hash = format!("{:064x}", 0x2a);
+    let body = format!(
+        "case $line in with) printf '+#{hash} \"%s\"\\n' \"$line\";; bad) printf '+#{} x\\n' 12;; stop) exit 1;; *) printf '+%s\\n' \"$line\";; esac",
+        "z".repeat(62)
+    );
+    let notes = Notes::default();
+    let channel = child(folder.path(), &first_line(VERSION), &body);
+    let mut channel = channel.with_shelves(Some(std::sync::Arc::new(notes.clone())));
+    let got = replies(&mut channel, &["with", "none", "bad", "stop"], 200_000);
+    assert_eq!(got[0].as_deref(), Ok("\"with\""));
+    assert_eq!(got[1].as_deref(), Ok("none"));
+    assert!(got[2].as_ref().is_ok_and(|reply| reply.starts_with('#')));
+    assert_eq!(got[3], Err(ParseStop::Stopped));
+    let kept = notes.0.lock().expect("the notes");
+    assert_eq!(*kept, [(0x2a, b"\"with\"".to_vec())]);
 }

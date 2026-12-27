@@ -38,7 +38,7 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::history::addresses`](addresses.md) · approximate · path in the code · [`src/history/addresses.rs:58`](../../../../../src/history/addresses.rs#L58)
+- [module `ikarita::history::addresses`](addresses.md) · approximate · path in the code · [`src/history/addresses.rs:59`](../../../../../src/history/addresses.rs#L59)
 - [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line · [`src/history/map_cache.rs:14`](../../../../../src/history/map_cache.rs#L14)
 
 Indirect: 2 more parts, through the parts above.

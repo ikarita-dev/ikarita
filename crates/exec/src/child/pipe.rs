@@ -8,11 +8,11 @@ use std::io::{self, Read, Write};
 use std::iter::Peekable;
 use std::time::{Duration, Instant};
 
-use ikarita_model::{Give, ParseStop};
+use ikarita_model::ParseStop;
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
 use rustix::fs::{OFlags, fcntl_getfl, fcntl_setfl};
 
-use super::{Ends, Lost, Running, Work, fill};
+use super::{Answer, Ends, Lost, Running, Take, Work, fill};
 
 /// The longest wait of one `poll`.
 const STEP: Duration = Duration::from_millis(500);
@@ -33,7 +33,7 @@ impl Running {
         &mut self,
         waiting: &mut VecDeque<Work<'u>>,
         next: &mut Peekable<&mut dyn Iterator<Item = Work<'u>>>,
-        give: &Give,
+        give: &Take,
     ) -> Result<Ends, Lost> {
         set_non_blocking(&self.input)?;
         let mut out = Vec::new();
@@ -53,7 +53,7 @@ impl Running {
                 if !matches!(mark, b'+' | b'.') {
                     return Err(Lost::Gone);
                 }
-                give(first.at, Ok(reply.to_vec()));
+                give(first.at, Ok(answer(reply)));
                 waiting.pop_front();
                 started = Instant::now();
                 if *mark == b'.' {
@@ -152,6 +152,23 @@ impl Running {
                 return Ok((ready(1), ready(0)));
             }
         }
+    }
+}
+
+/// The parts of a reply line after its mark: `#`, the hash of the file and a
+/// space, when the child gives it, then the reply.
+fn answer(line: &[u8]) -> Answer {
+    let source = line.strip_prefix(b"#").and_then(|line| {
+        let (digits, rest) = line.split_first_chunk::<64>()?;
+        let mut source = [0; 32];
+        for (byte, pair) in source.iter_mut().zip(digits.chunks(2)) {
+            *byte = u8::from_str_radix(std::str::from_utf8(pair).ok()?, 16).ok()?;
+        }
+        Some((source, rest.strip_prefix(b" ")?))
+    });
+    Answer {
+        reply: source.map_or(line, |(_, reply)| reply).to_vec(),
+        source: source.map(|(source, _)| source),
     }
 }
 

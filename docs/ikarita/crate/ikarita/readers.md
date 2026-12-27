@@ -28,11 +28,11 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:191`](../../../../src/commands.rs#L191)
-- [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:34`](../../../../src/comment_reader.rs#L34)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:195`](../../../../src/commands.rs#L195)
+- [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:38`](../../../../src/comment_reader.rs#L38)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/parse_child.rs:49`](../../../../src/parse_child.rs#L49)
 
-Indirect: 25 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Neighbours
 

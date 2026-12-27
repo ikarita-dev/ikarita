@@ -30,14 +30,14 @@ None.
 - [module `ikarita::skill`](skill.md) · approximate · `use` line · [`src/secret.rs:18`](../../../../src/secret.rs#L18)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/secret.rs:19`](../../../../src/secret.rs#L19)
 
-Indirect: 47 more parts, through the parts above.
+Indirect: 48 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/open/page_file.rs:18`](../../../../src/commands/open/page_file.rs#L18)
-- [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/history.rs:41`](../../../../src/history.rs#L41)
+- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/kept.rs:17`](../../../../src/history/kept.rs#L17)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Neighbours
 

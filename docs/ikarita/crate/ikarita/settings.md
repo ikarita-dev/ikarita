@@ -29,13 +29,13 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/settings.rs:16`](../../../../src/settings.rs#L16)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/settings.rs:18`](../../../../src/settings.rs#L18)
 
-Indirect: 47 more parts, through the parts above.
+Indirect: 48 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:24`](../../../../src/commands/check.rs#L24)
 
-Indirect: 24 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Neighbours
 

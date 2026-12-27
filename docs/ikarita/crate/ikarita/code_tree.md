@@ -18,7 +18,7 @@ The description file:
 
 > Gives the files of the working folder or of a commit to the map, and the content of a picture only when something asks for it. It holds the list of the endings that no reader reads.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 1e28fab.
+Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 1e28fab. The code changed after this text.
 
 The doc comment:
 
@@ -39,18 +39,19 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/code_tree.rs:13`](../../../../src/code_tree.rs#L13)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/code_tree.rs:15`](../../../../src/code_tree.rs#L15)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/code_tree.rs:16`](../../../../src/code_tree.rs#L16)
-- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/code_tree.rs:17`](../../../../src/code_tree.rs#L17)
+- [module `ikarita::replies`](replies.md) · approximate · `use` line, path in the code · [`src/code_tree.rs:17`](../../../../src/code_tree.rs#L17)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/code_tree.rs:18`](../../../../src/code_tree.rs#L18)
 
 Indirect: 45 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 6 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 6 relations of parts inside · [`src/commands.rs:30`](../../../../src/commands.rs#L30)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:21`](../../../../src/description_file.rs#L21)
 - [module `ikarita::history`](history.md) · approximate · 2 relations of parts inside · [`src/history/addresses.rs:10`](../../../../src/history/addresses.rs#L10)
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:17`](../../../../src/hook/events.rs#L17)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 

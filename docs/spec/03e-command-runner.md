@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments; and the parse child, in which the Rust and Go readers parse their files."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:18:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:26:44+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -161,8 +161,8 @@ it is the runner of this file (crate `ikarita-exec`).
   The child itself installs no handler of a signal.
 - **The first line.** The child first writes one line:
   `<name>-parse-child <protocol> <version>`, where `<name>` is the name of
-  the tool, the protocol is `1`, and the version is the version of the
-  tool, for example `ikarita-parse-child 1 0.1.0-alpha.2`. The runner
+  the tool, the protocol is `2`, and the version is the version of the
+  tool, for example `ikarita-parse-child 2 0.1.0-alpha.49`. The runner
   waits for it at most 60 seconds. When the line does not come, or is not
   exactly the line of this version of the tool (another version of the
   executable is now at the path), the request fails: the reader stops
@@ -178,8 +178,10 @@ it is the runner of this file (crate `ikarita-exec`).
   "The parse child"), or one file of each other language (D1100). The
   reply to a request depends only on the request and on the files that it
   names, never on another request.
-- A **reply** is one line: one first byte, then JSON, then a line feed.
-  The first byte is `+` when the child waits for the next request, and
+- A **reply** is one line: one first byte, then the hash of the file when
+  the reply can be kept ("The kept replies"), then JSON, then a line feed.
+  The hash is `#`, the 64 hexadecimal digits of the SHA-256 of the bytes that
+  the child read, and a space. The first byte is `+` when the child waits for the next request, and
   `.` when the child ends after this reply (its work is done, below). The
   JSON is `{"Ok": <the reply of the reader>}`, or `{"Err": "<message>"}`
   for a request that the child cannot serve (a defect of the tool): the
@@ -229,6 +231,11 @@ at the same time (D1101):
 - A file of **128 000 bytes** or more goes only to the first child: the
   parse of a large file can take much memory, and so each reader has only
   one of them in memory at a time.
+- **The worst case for the memory.** A repository made to use the most memory
+  (many files just under 128 000 bytes that are only tokens) takes **2.2 GB**
+  in all the children together for 2 seconds; with one child it takes 0.5 GB.
+  A repository of 10 000 usual files takes the same memory as with one child
+  (measured on 10 cores).
 - An added child has a lower priority (`nice` 10): the program that the
   person uses during a commit comes first. The added children end with the
   last reply; the first one stays for the next request.
@@ -239,6 +246,49 @@ at the same time (D1101):
   the map is the same byte for byte with one child and with eight.
 
 There is no option for it.
+
+## The kept replies
+
+A run parses only the files that changed since an earlier run (D1104). The
+tool keeps the reply of a child to a request for one file, and gives it again
+when the request and the bytes of the file are the same:
+
+- **Where.** `<common>/ikarita/replies/<program>/<reader>-<number>`, as the
+  other kept files of
+  [the compared point](/spec/13a-compared-point.md) ("The kept files"): only
+  what the same user wrote counts, and no write follows a symbolic link. The
+  worktrees of a clone share them, and a clone never gets them.
+- **The program** is the start of the SHA-256 of the program file of the tool:
+  another build can give another reply. When an update replaces the program
+  during a run, the run keeps nothing. The replies of this program and of the
+  one before it stay.
+- **The request** has the path of the file, so a file that moved is parsed
+  again. A map of a commit and the map of the working folder have the same
+  requests, so one uses the replies of the other.
+- **The bytes.** The tool reads each file and compares its SHA-256 with the
+  hash that the child gave for the bytes that it parsed. So a file that
+  changes during a run never gets the reply of its other content.
+- **Never kept:** a request with no reply (a child that stopped), an error, a
+  file over the limit of its reader, and a **Go package**, whose reply depends
+  on more than one file. So a Go repository is not faster on a second run.
+- **From 256 000 bytes** of files of one reader. The parse of less is faster
+  than the look for the replies, and a small repository gets no file.
+- **The files.** Each reader has 32 files, and a reply is in the one that the
+  hash of its request gives: a commit that changes one code file writes one
+  small file. A file is compressed (zlib). A failure to read or write one is
+  ignored: the run parses.
+- **The size.** The replies that the last run used, and older ones of at most
+  the same size (or 512 KB for each file, before the compression, when that is
+  more); at most 4 contents of one code file. A file has at most 4 MB, so a
+  reader has at most 128 MB. Measured: 0.6 MB for 850 files of a usual web app
+  and 14 MB for 10 000 files of 5 KB.
+- With no secret of the user (13a) and with the variable of the tests, the run
+  keeps nothing and finds nothing.
+
+The map is the same byte for byte with no kept reply, with all of them and
+with bad ones. A test sends each request of each example in another order, to
+be sure that a reply depends on nothing else. There is no option; a person can
+delete the folder at any time.
 
 ## The limits of a child
 
@@ -309,6 +359,8 @@ or `abort:["b/c.go",false]`.
 | D75 | The outside commands; The rules of the runner |
 | D156 | The parse child |
 | D163 | The parse child (When a child stops) |
+| D1100, D1101 | The messages; More than one child |
+| D1104 | The kept replies |
 | D986 | The outside commands (no `cargo`) |
 
 # Related

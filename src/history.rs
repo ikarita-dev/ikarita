@@ -37,8 +37,8 @@ use ikarita_model::Map;
 
 use crate::errors::ErrorMessage;
 use crate::messages::of_git;
+use crate::replies::Replies;
 use crate::repository::Repository;
-use crate::secret::{Secret, cache_folder};
 
 pub use addresses::of_map as addresses_of_map;
 pub use ages::{AgeState, Ages, DescriptionAge};
@@ -79,11 +79,7 @@ impl<'a> History<'a> {
     ) -> Result<History<'a>, ErrorMessage> {
         let git = repository.git();
         let top = repository.root.as_path();
-        let common = git.common_dir(top).map_err(|error| of_git(&error))?;
-        let cache = std::env::current_dir().ok();
-        let cache = cache.and_then(|folder| cache_folder(env, &folder));
-        let secret = cache.and_then(|cache| Secret::in_cache(&cache, &[top, &common]));
-        let kept = KeptFiles::new(common, secret);
+        let kept = KeptFiles::of(git, top).map_err(|error| of_git(&error))?;
         let path = env
             .iter()
             .rev()
@@ -105,6 +101,12 @@ impl<'a> History<'a> {
     pub fn with_age_limit(mut self, limit: Duration) -> History<'a> {
         self.age_git = self.git.clone().with_limit(limit);
         self
+    }
+
+    /// The kept replies of the parse of its files.
+    #[must_use]
+    pub fn replies(&self) -> Replies {
+        Replies::new(self.git, self.top)
     }
 
     /// The common git folder of the clone.

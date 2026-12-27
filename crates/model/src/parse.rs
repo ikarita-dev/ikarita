@@ -51,6 +51,10 @@ pub type Give<'g> = dyn Fn(usize, Result<Vec<u8>, ParseStop>) + Sync + 'g;
 pub struct ParseUnit {
     /// One line of JSON, with no line break.
     pub request: Vec<u8>,
+    /// The file, from the root of the tree, when the reply depends only on
+    /// the request and on the bytes of this one file: then the tool can keep
+    /// the reply for another run.
+    pub path: Option<String>,
     /// How many files it parses, for its time limit.
     pub files: usize,
     /// The bytes of these files, as a measure of the work; 0 when they are
@@ -86,6 +90,9 @@ pub trait ParseServer: Send {
 pub struct Served {
     /// One line of JSON, with no line break.
     pub reply: Vec<u8>,
+    /// The bytes of the file, when the reply depends only on the request and
+    /// on them; none for a failure and for a file that is not read whole.
+    pub source: Option<Vec<u8>>,
     /// The tokens of the files that the request parsed (03e).
     pub work: usize,
 }

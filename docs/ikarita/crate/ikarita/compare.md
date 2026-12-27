@@ -29,7 +29,7 @@ None.
 - [module `ikarita::guarded`](guarded.md) · approximate · `use` line · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/compare.rs:13`](../../../../src/compare.rs#L13)
 
-Indirect: 47 more parts, through the parts above.
+Indirect: 48 more parts, through the parts above.
 
 ## Used by
 
@@ -37,7 +37,7 @@ Indirect: 47 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/hook.rs:16`](../../../../src/hook.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:16`](../../../../src/write.rs#L16)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Neighbours
 

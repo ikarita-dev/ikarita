@@ -106,7 +106,7 @@ fn hashes(
         .iter()
         .filter(|part| wanted(part.name.as_str()))
         .collect();
-    let comments: &dyn CommentReader = &TreeComments::new(&code.tree.root);
+    let comments: &dyn CommentReader = &TreeComments::new(&code.tree.root, &code.replies());
     let found = code_hashes(&made.map, &parts, code, comments).unwrap_or_default();
     parts
         .iter()

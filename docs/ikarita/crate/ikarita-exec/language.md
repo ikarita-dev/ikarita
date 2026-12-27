@@ -25,12 +25,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:10`](../../../../crates/exec/src/language.rs#L10)
-- [module `ikarita-exec::arguments`](arguments.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:12`](../../../../crates/exec/src/language.rs#L12)
-- [module `ikarita-exec::call`](call.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:13`](../../../../crates/exec/src/language.rs#L13)
-- [module `ikarita-exec::child`](child.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:14`](../../../../crates/exec/src/language.rs#L14)
-- [module `ikarita-exec::search`](search.md) · approximate · `use` line · [`crates/exec/src/language.rs:15`](../../../../crates/exec/src/language.rs#L15)
-- [module `ikarita-exec::strip`](strip.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:16`](../../../../crates/exec/src/language.rs#L16)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:11`](../../../../crates/exec/src/language.rs#L11)
+- [module `ikarita-exec::arguments`](arguments.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:13`](../../../../crates/exec/src/language.rs#L13)
+- [module `ikarita-exec::call`](call.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:14`](../../../../crates/exec/src/language.rs#L14)
+- [module `ikarita-exec::child`](child.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/exec/src/language.rs:16`](../../../../crates/exec/src/language.rs#L16)
+- [module `ikarita-exec::search`](search.md) · approximate · `use` line · [`crates/exec/src/language.rs:17`](../../../../crates/exec/src/language.rs#L17)
+- [module `ikarita-exec::strip`](strip.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:18`](../../../../crates/exec/src/language.rs#L18)
 
 ## Used by
 

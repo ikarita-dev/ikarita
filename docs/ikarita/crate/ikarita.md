@@ -32,9 +32,9 @@ None.
 
 - [content folder `skill`](../data-store/content-folder-skill.md) · approximate · reads `skill`, 1 relation of a part inside · [`src/skill.rs:19`](../../../src/skill.rs#L19)
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 55 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
-- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 15 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
-- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 34 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 113 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 17 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 36 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 114 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:83`](../../../Cargo.toml#L83)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency · [`Cargo.toml:85`](../../../Cargo.toml#L85)
@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 44 parts inside, 9 related parts outside and 268 relations.
+This part has 45 parts inside, 9 related parts outside and 276 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -86,24 +86,28 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 5
 
+- [module `ikarita::code_tree`](ikarita/code_tree.md) · Gives the files of the working folder or of a commit to the map, and the content of a picture only when something asks for it. · uses 7, used by 4
 - [module `ikarita::description_file`](ikarita/description_file.md) · The description files of `docs/<name>/descriptions/` (29a, D513): descriptions of parts outside the code files, with who wrote each text, when, and for which code. · uses 17, used by 6
-- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 16, used by 6
-- [module `ikarita::sharing`](ikarita/sharing.md) · What `share` and `unshare` need besides the snapshot and the lock (14a, 14c): the address of the service and the argument of `unshare`, the requests to the service, the local record of the shares, and the delete token. · uses 7, used by 2
 
 ### Row 6
+
+- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 17, used by 7
+- [module `ikarita::replies`](ikarita/replies.md) · The kept replies of the parse children (03e, "The kept replies"; D1104): a run parses only the files that changed since an earlier run. · uses 5, used by 3
+- [module `ikarita::sharing`](ikarita/sharing.md) · What `share` and `unshare` need besides the snapshot and the lock (14a, 14c): the address of the service and the argument of `unshare`, the requests to the service, the local record of the shares, and the delete token. · uses 7, used by 2
+
+### Row 7
 
 - [module `ikarita::secret`](ikarita/secret.md) · The secret of the user (13a, "The kept files"; D1103): 32 random bytes in the cache folder of the user, outside of each repository. · uses 4, used by 2
 - [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 7, used by 4
 
-### Row 7
+### Row 8
 
 - [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 14, used by 6
 - [module `ikarita::write`](ikarita/write.md) · The writing of the map folder (09a, the steps 3, 4 and 6 of the safety rule; 10a, "No partial map"): the new bytes of each map file go to a temporary file in the same folder first; when each of them is written, the tool renames them, deletes the old files, and removes the empty folders. · uses 8, used by 7
 
-### Row 8
+### Row 9
 
-- [module `ikarita::code_tree`](ikarita/code_tree.md) · Gives the files of the working folder or of a commit to the map, and the content of a picture only when something asks for it. · uses 6, used by 4
-- [module `ikarita::comment_reader`](ikarita/comment_reader.md) · The comments of the files of a tree for the hash of the code (29a, D595): asks the reader of each language, in its parse child when the tool has one (03e), as for the parse of the map. · uses 5, used by 3
+- [module `ikarita::comment_reader`](ikarita/comment_reader.md) · The comments of the files of a tree for the hash of the code (29a, D595): asks the reader of each language, in its parse child when the tool has one (03e), as for the parse of the map. · uses 6, used by 3
 - [module `ikarita::compare`](ikarita/compare.md) · The map files against the folder (09a, "The safety rule"; 10b): the action of each file for `map`, with the checks 1 and 2 of the safety rule, and the group of each file for `check`. · uses 4, used by 3
 - [module `ikarita::defects`](ikarita/defects.md) · Turns each defect of the tool into the error internal with its place, so that a stop never comes without a message. · uses 2, used by 3
 - [module `ikarita::folder`](ikarita/folder.md) · The files of the map folder `docs/<name>/` (09a, which files are files of the tool): each file of the tree in the folder is a file of the tool, a foreign file, or a temporary file that a run left. · uses 4, used by 7
@@ -113,16 +117,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::repository`](ikarita/repository.md) · The repository of a command (10a, "The repository"; 03a): git and its version, the root of the working folder, and the list of its files. · uses 4, used by 8
 - [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 11, used by 3
 
-### Row 9
+### Row 10
 
 - [module `ikarita::change_json`](ikarita/change_json.md) · The JSON form of the change data (07c, "The data of the change"): the names of the JSON keys of 07c, in the form of the map data (02c). · uses 3, used by 1
 - [module `ikarita::comment`](ikarita/comment.md) · The comment of a pull request (37a): what a change touches, in Markdown, for a person who never installed the tool. · uses 3, used by 2
 - [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 3, used by 15
 - [module `ikarita::guarded`](ikarita/guarded.md) · The reads of the files of the tool and of its settings in a repository that somebody else made (03a, D1080): no symbolic link at the path or on the way to it, no wait on a FIFO or a device, and a limit of size. · uses 2, used by 10
-- [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `go` then starts the tool again as a child for the parse of the files of a language. · uses 4, used by 3
+- [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `go` then starts the tool again as a child for the parse of the files of a language. · uses 4, used by 4
 - [module `ikarita::tree_json`](ikarita/tree_json.md) · Gives the list "Parts" the paths and changes of git, and writes its rows into the snapshot of the page. · uses 3, used by 2
 
-### Row 10
+### Row 11
 
 - [module `ikarita::folders_json`](ikarita/folders_json.md) · Puts the folders of the map into the page, with the boxes inside each folder and the number of relations between them. · uses 2, used by 1
 - [module `ikarita::json_edits`](ikarita/json_edits.md) · Finds the edits that make one JSON value from another one. · uses 0, used by 1
@@ -134,8 +138,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::readers`](ikarita/readers.md) · The fixed list of readers (16a, 03a, D75): the core gets it as an argument, so it does not depend on a reader. · uses 1, used by 3
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 7
 - [module `ikarita::snapshot_map`](ikarita/snapshot_map.md) · The map data in a snapshot (14a, "The map data in the snapshot"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page. · uses 1, used by 3
-
-### Row 11
-
 - [module `ikarita::unread_json`](ikarita/unread_json.md) · Gives the page the files that a map could not read, with their line, so the person knows what is missing and why. · uses 1, used by 3
 - [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157). · uses 1, used by 6

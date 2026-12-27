@@ -12,6 +12,7 @@ use std::time::{Duration, SystemTime};
 use ikarita::history::looks::{read_looks, record};
 use ikarita::history::{History, KeptFiles};
 
+use ikarita::repository::Repository;
 use ikarita::secret::Secret;
 
 use super::ages::ages;
@@ -233,7 +234,7 @@ fn a_run_with_no_secret_keeps_and_believes_nothing() {
     let good = files(&hist.tool_folder());
     let mut env = hist.env();
     env.retain(|(key, _)| key != "HOME");
-    let repository = hist.repository();
+    let repository = Repository::open(hist.root(), &env).expect("a repository");
     let run = |hist: &Hist| {
         let history = History::new(&repository, &env, VERSION).expect("a history");
         let map = history.old_map(&hist.rev("HEAD")).expect("the old map");

@@ -101,7 +101,8 @@ impl Parser {
             .map(|(request, path)| ParseUnit {
                 request,
                 files: 1,
-                bytes: std::fs::metadata(self.root.join(path)).map_or(0, |data| data.len()),
+                bytes: std::fs::metadata(self.root.join(&path)).map_or(0, |data| data.len()),
+                path: Some(path),
             })
             .collect();
         let replies: Vec<_> = units.iter().map(|_| OnceLock::new()).collect();
@@ -223,35 +224,44 @@ impl ParseServer for RustServer {
 
 /// Serves one request for the tree at the root.
 pub(crate) fn serve_request(root: &Path, request: &[u8]) -> Served {
-    let answer = |reply: Result<Reply, String>, work| Served {
+    let answer = |reply: Result<Reply, String>, source, work| Served {
         reply: serde_json::to_vec(&reply).unwrap_or_default(),
+        source,
         work,
     };
     let request: Request = match serde_json::from_slice(request) {
         Ok(request) => request,
-        Err(error) => return answer(Err(format!("a request that is not valid: {error}")), 0),
+        Err(error) => {
+            return answer(
+                Err(format!("a request that is not valid: {error}")),
+                None,
+                0,
+            );
+        }
     };
     let mut used = Vec::new();
     for id in &request.patterns {
         match PATTERNS.iter().find(|pattern| pattern.id() == id) {
             Some(pattern) => used.push(*pattern),
-            None => return answer(Err(format!("a pattern that does not exist: {id}")), 0),
+            None => return answer(Err(format!("a pattern that does not exist: {id}")), None, 0),
         }
     }
     let full = root.join(&request.path);
     // A file over the limit of size is refused with no read (04b).
     let too_large = std::fs::metadata(&full).is_ok_and(|data| data.len() > LIMIT as u64);
-    let (reply, work) = if too_large {
+    let (reply, source, work) = if too_large {
         let reply = Reply {
             file: request.file.then(refused),
             ..Reply::default()
         };
-        (reply, 0)
+        (reply, None, 0)
     } else {
-        let bytes = std::fs::read(&full).unwrap_or_default();
-        reply_of(&request.path, &bytes, &used, request.file, request.outline)
+        let source = std::fs::read(&full).ok();
+        let bytes = source.as_deref().unwrap_or_default();
+        let (reply, work) = reply_of(&request.path, bytes, &used, request.file, request.outline);
+        (reply, source, work)
     };
-    answer(Ok(reply), work)
+    answer(Ok(reply), source, work)
 }
 
 /// The reply for the bytes of one file, and the tokens that its parse

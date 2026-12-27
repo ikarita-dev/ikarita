@@ -28,20 +28,20 @@ None.
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/repository.rs:13`](../../../../src/repository.rs#L13)
 
-Indirect: 47 more parts, through the parts above.
+Indirect: 48 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line · [`src/code_tree.rs:17`](../../../../src/code_tree.rs#L17)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 13 relations of parts inside · [`src/commands.rs:38`](../../../../src/commands.rs#L38)
+- [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line · [`src/code_tree.rs:18`](../../../../src/code_tree.rs#L18)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 13 relations of parts inside · [`src/commands.rs:39`](../../../../src/commands.rs#L39)
 - [module `ikarita::description_file`](description_file.md) · approximate · 3 relations of parts inside · [`src/description_file/edit.rs:18`](../../../../src/description_file/edit.rs#L18)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:25`](../../../../src/descriptions.rs#L25)
-- [module `ikarita::history`](history.md) · approximate · `use` line · [`src/history.rs:40`](../../../../src/history.rs#L40)
+- [module `ikarita::history`](history.md) · approximate · `use` line · [`src/history.rs:41`](../../../../src/history.rs#L41)
 - [module `ikarita::hook`](hook.md) · approximate · 5 relations of parts inside · [`src/hook/agents.rs:14`](../../../../src/hook/agents.rs#L14)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:33`](../../../../src/setup.rs#L33)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Neighbours
 

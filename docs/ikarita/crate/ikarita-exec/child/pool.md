@@ -25,6 +25,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/exec/src/child/pool.rs:10`](../../../../../crates/exec/src/child/pool.rs#L10)
+- [module `ikarita-exec::child::kept`](kept.md) · approximate · `use` line · [`crates/exec/src/child/pool.rs:12`](../../../../../crates/exec/src/child/pool.rs#L12)
 
 ## Used by
 
@@ -35,8 +36,10 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_exec__child__kept["module kept"]
   crate__ikarita_exec__child__pool["module pool"]:::this
   crate__ikarita_exec__child__pool -.-> crate__ikarita_model
+  crate__ikarita_exec__child__pool -.-> crate__ikarita_exec__child__kept
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -14,6 +14,7 @@ use ikarita_model::Tree;
 
 use crate::errors::ErrorMessage;
 use crate::messages::of_git;
+use crate::replies::Replies;
 use crate::repository::Repository;
 
 /// The endings of the files that no reader opens: pictures, fonts, sound,
@@ -78,6 +79,15 @@ impl<'a> CodeTree<'a> {
             },
             from: Content::Export(git, top, Box::new(export)),
         })
+    }
+
+    /// The kept replies of the parse of its files, also for an export.
+    #[must_use]
+    pub fn replies(&self) -> Replies {
+        match &self.from {
+            Content::Working(git) => Replies::new(git, &self.tree.root),
+            Content::Export(git, top, _) => Replies::new(git, top),
+        }
     }
 
     fn exported(&self) -> Option<&Export> {

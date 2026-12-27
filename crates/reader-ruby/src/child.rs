@@ -102,8 +102,8 @@ impl RbServer {
         RbServer { root, parser: None }
     }
 
-    /// The facts of one file, and its tokens.
-    fn file(&mut self, path: &str, kind: Kind) -> (Result<Read, Failure>, usize) {
+    /// The facts of one file, its bytes when they are whole, and its tokens.
+    fn file(&mut self, path: &str, kind: Kind) -> (Result<Read, Failure>, Option<Vec<u8>>, usize) {
         let mut bytes = Vec::new();
         let read = std::fs::File::open(self.root.join(path))
             .and_then(|file| file.take(LIMIT + 1).read_to_end(&mut bytes));
@@ -112,9 +112,11 @@ impl RbServer {
                 path: path.to_owned(),
                 message: error.to_string(),
             };
-            return (Err(failure), 0);
+            return (Err(failure), None, 0);
         }
-        self.content(path, kind, &bytes)
+        let (reply, work) = self.content(path, kind, &bytes);
+        let whole = reply.is_ok() && bytes.len() as u64 <= LIMIT;
+        (reply, whole.then_some(bytes), work)
     }
 
     /// The facts of the bytes of one file, and its tokens.
@@ -194,15 +196,16 @@ impl ParseServer for RbServer {
     }
 
     fn serve(&mut self, request: &[u8]) -> Served {
-        let (reply, work) = match serde_json::from_slice::<Request>(request) {
+        let (reply, source, work) = match serde_json::from_slice::<Request>(request) {
             Ok(request) => self.file(&request.path, request.kind),
             Err(error) => {
                 let message = format!("a request that is not valid: {error}");
-                (Err(Failure::Internal { message }), 0)
+                (Err(Failure::Internal { message }), None, 0)
             }
         };
         Served {
             reply: serde_json::to_vec(&reply).unwrap_or_default(),
+            source,
             work,
         }
     }

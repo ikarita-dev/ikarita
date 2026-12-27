@@ -7,6 +7,8 @@ use std::io::{self, BufRead, Write};
 
 use ikarita_model::{CHILD_WORK, ParseServer, on_large_stack};
 
+use sha2::{Digest, Sha256};
+
 use super::first_line;
 
 /// The most memory of a parse child on Linux: the address space, which
@@ -60,6 +62,13 @@ fn serve_all(
         work = work.saturating_add(served.work);
         let ends = work >= CHILD_WORK;
         output.write_all(if ends { b"." } else { b"+" })?;
+        if let Some(bytes) = &served.source {
+            output.write_all(b"#")?;
+            for byte in Sha256::digest(bytes) {
+                write!(output, "{byte:02x}")?;
+            }
+            output.write_all(b" ")?;
+        }
         output.write_all(&served.reply)?;
         output.write_all(b"\n")?;
         output.flush()?;

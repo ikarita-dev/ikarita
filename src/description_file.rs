@@ -234,8 +234,13 @@ impl EntryFiles {
             .into_iter()
             .filter_map(|name| Some((name, &self.entry(name, &homes)?.1.entry)))
             .collect();
-        put_entries(core, &entries, code, &TreeComments::new(&code.tree.root))
-            .map_err(|error| ErrorMessage::of_core(&error))
+        put_entries(
+            core,
+            &entries,
+            code,
+            &TreeComments::new(&code.tree.root, &code.replies()),
+        )
+        .map_err(|error| ErrorMessage::of_core(&error))
     }
 
     /// The bytes of each file that differs from `old`: `None` for a file

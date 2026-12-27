@@ -27,10 +27,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/kept.rs:12`](../../../../../src/history/kept.rs#L12)
-- [module `ikarita::place`](../place.md) · approximate · `use` line, path in the code · [`src/history/kept.rs:15`](../../../../../src/history/kept.rs#L15)
-- [module `ikarita::secret`](../secret.md) · approximate · `use` line · [`src/history/kept.rs:16`](../../../../../src/history/kept.rs#L16)
-- [module `ikarita::write`](../write.md) · approximate · `use` line · [`src/history/kept.rs:17`](../../../../../src/history/kept.rs#L17)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/history/kept.rs:8`](../../../../../src/history/kept.rs#L8)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/kept.rs:13`](../../../../../src/history/kept.rs#L13)
+- [module `ikarita::place`](../place.md) · approximate · `use` line, path in the code · [`src/history/kept.rs:16`](../../../../../src/history/kept.rs#L16)
+- [module `ikarita::secret`](../secret.md) · approximate · `use` line, path in the code · [`src/history/kept.rs:17`](../../../../../src/history/kept.rs#L17)
+- [module `ikarita::write`](../write.md) · approximate · `use` line · [`src/history/kept.rs:18`](../../../../../src/history/kept.rs#L18)
 
 ## Used by
 
@@ -46,6 +47,7 @@ Indirect: 2 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_git("crate ikarita-git · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__history__ages["module ages"]
   crate__ikarita__history__kept["module kept"]:::this
@@ -57,6 +59,7 @@ flowchart TB
   crate__ikarita__secret["module secret"]:::outside
   crate__ikarita__write["module write"]:::outside
   crate__ikarita__history__ages -.-> crate__ikarita__history__kept
+  crate__ikarita__history__kept -.-> crate__ikarita_git
   crate__ikarita__history__kept -.-> crate__ikarita_model
   crate__ikarita__history__kept -.-> crate__ikarita__place
   crate__ikarita__history__kept -.-> crate__ikarita__secret

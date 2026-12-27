@@ -25,8 +25,11 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/comment_reader.rs:6`](../../../../src/comment_reader.rs#L6)
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, path in the code · [`src/comment_reader.rs:7`](../../../../src/comment_reader.rs#L7)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/comment_reader.rs:9`](../../../../src/comment_reader.rs#L9)
-- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/comment_reader.rs:55`](../../../../src/comment_reader.rs#L55)
-- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/comment_reader.rs:34`](../../../../src/comment_reader.rs#L34)
+- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/comment_reader.rs:61`](../../../../src/comment_reader.rs#L61)
+- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/comment_reader.rs:38`](../../../../src/comment_reader.rs#L38)
+- [module `ikarita::replies`](replies.md) · approximate · `use` line · [`src/comment_reader.rs:13`](../../../../src/comment_reader.rs#L13)
+
+Indirect: 46 more parts, through the parts above.
 
 ## Used by
 
@@ -34,28 +37,8 @@ None.
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/addresses.rs:12`](../../../../src/history/addresses.rs#L12)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · `use` line · [`src/parse_child.rs:16`](../../../../src/parse_child.rs#L16)
 
-Indirect: 24 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_core("crate ikarita-core · library"):::outside
-  crate__ikarita_exec("crate ikarita-exec · library"):::outside
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__comment_Ureader["module comment_reader"]:::this
-  crate__ikarita__description_Ufile["module description_file"]
-  crate__ikarita__history["module history"]
-  crate__ikarita__parse_Uchild["module parse_child"]
-  crate__ikarita__readers["module readers"]
-  crate__ikarita__comment_Ureader -.-> crate__ikarita_core
-  crate__ikarita__comment_Ureader -.-> crate__ikarita_exec
-  crate__ikarita__comment_Ureader -.-> crate__ikarita_model
-  crate__ikarita__comment_Ureader -.-> crate__ikarita__parse_Uchild
-  crate__ikarita__comment_Ureader -.-> crate__ikarita__readers
-  crate__ikarita__description_Ufile -.-> crate__ikarita__comment_Ureader
-  crate__ikarita__history -.-> crate__ikarita__comment_Ureader
-  crate__ikarita__parse_Uchild -.-> crate__ikarita__comment_Ureader
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

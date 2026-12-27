@@ -95,6 +95,7 @@ To commit the map, you can run:
 <ol class="g-list">
 <li>Delete the four scripts that {{NAME}} wrote: <code>.git/hooks/pre-commit</code>, <code>pre-merge-commit</code>, <code>post-commit</code> and <code>post-merge</code>, each only when its second line starts with <code># Written by {{NAME}}</code>.</li>
 <li>Move each <code class="g-long">.git/hooks/before-{{NAME}}/&lt;event&gt;</code> back to <code>.git/hooks/&lt;event&gt;</code>.</li>
+<li>Delete the folder <code>.git/{{NAME}}</code>. There {{NAME}} keeps what makes the next run faster and the time of your last look. It is never in a commit, and you can delete it at any time.</li>
 <li>Remove the merge driver: <code class="g-long">git config --local --remove-section merge.{{NAME}}</code>.</li>
 </ol>
 <p>The next <code>{{NAME}} map</code>, <code>check</code>, <code>open</code> or <code>share</code> installs the hooks and the merge driver again while the repository has <code>docs/{{NAME}}/</code>. No option of {{NAME}} stops this.</p>

@@ -38,14 +38,14 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/leaving.rs:11`](../../../../src/leaving.rs#L11)
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/leaving.rs:14`](../../../../src/leaving.rs#L14)
 
-Indirect: 47 more parts, through the parts above.
+Indirect: 48 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/now.rs:18`](../../../../src/commands/now.rs#L18)
 - [module `ikarita::tree_json`](tree_json.md) · approximate · `use` line · [`src/tree_json.rs:13`](../../../../src/tree_json.rs#L13)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Neighbours
 

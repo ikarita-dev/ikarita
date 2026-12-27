@@ -109,6 +109,9 @@ impl From<Failure> for ReaderError {
 /// What the parse of a language gives for one file.
 pub type ReadOf<P> = CodeRead<<P as CodeParser>::File, <P as CodeParser>::Script>;
 
+/// The reply for one file, its bytes when they are whole, and its tokens.
+type ServedFile<P> = (Result<ReadOf<P>, Failure>, Option<Vec<u8>>, usize);
+
 /// The side of the reader in its parse child.
 pub struct CodeServer<P> {
     root: PathBuf,
@@ -122,8 +125,8 @@ impl<P: CodeParser> CodeServer<P> {
         CodeServer { root, parser: None }
     }
 
-    /// The facts of one file, and its tokens.
-    fn file(&mut self, path: &str, scripts: bool) -> (Result<ReadOf<P>, Failure>, usize) {
+    /// The facts of one file, its bytes when they are whole, and its tokens.
+    fn file(&mut self, path: &str, scripts: bool) -> ServedFile<P> {
         let mut bytes = Vec::new();
         let read = std::fs::File::open(self.root.join(path))
             .and_then(|file| file.take(P::limit(path) + 1).read_to_end(&mut bytes));
@@ -132,9 +135,11 @@ impl<P: CodeParser> CodeServer<P> {
                 path: path.to_owned(),
                 message: error.to_string(),
             };
-            return (Err(failure), 0);
+            return (Err(failure), None, 0);
         }
-        self.content(path, &bytes, scripts)
+        let (reply, work) = self.content(path, &bytes, scripts);
+        let whole = reply.is_ok() && bytes.len() as u64 <= P::limit(path);
+        (reply, whole.then_some(bytes), work)
     }
 
     /// The facts of the bytes of one file, and its tokens.
@@ -194,15 +199,16 @@ impl<P: CodeParser> ParseServer for CodeServer<P> {
     }
 
     fn serve(&mut self, request: &[u8]) -> Served {
-        let (reply, work) = match serde_json::from_slice::<Request>(request) {
+        let (reply, source, work) = match serde_json::from_slice::<Request>(request) {
             Ok(request) => self.file(&request.path, request.scripts),
             Err(error) => {
                 let message = format!("a request that is not valid: {error}");
-                (Err(Failure::Internal { message }), 0)
+                (Err(Failure::Internal { message }), None, 0)
             }
         };
         Served {
             reply: serde_json::to_vec(&reply).unwrap_or_default(),
+            source,
             work,
         }
     }

@@ -32,7 +32,7 @@ None.
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:21`](../../../../src/cli.rs#L21)
 - [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line · [`src/code_tree.rs:15`](../../../../src/code_tree.rs#L15)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 16 relations of parts inside · [`src/commands.rs:31`](../../../../src/commands.rs#L31)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 16 relations of parts inside · [`src/commands.rs:32`](../../../../src/commands.rs#L32)
 - [module `ikarita::defects`](defects.md) · approximate · `use` line, path in the code · [`src/defects.rs:9`](../../../../src/defects.rs#L9)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/description_file.rs:23`](../../../../src/description_file.rs#L23)
 - [module `ikarita::history`](history.md) · approximate · `use` line, and 3 relations of parts inside · [`src/history.rs:38`](../../../../src/history.rs#L38)
@@ -46,7 +46,7 @@ None.
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/answer.rs:8`](../../../../src/sharing/answer.rs#L8)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Neighbours
 

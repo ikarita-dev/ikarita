@@ -20,10 +20,11 @@ use std::collections::BTreeSet;
 use std::ffi::OsString;
 use std::fs;
 use std::path::Path;
+use std::sync::Arc;
 
 use ikarita_core::{CoreMap, FileBytes, MapFile, map_files, map_folder, map_tree};
 use ikarita_exec::LanguageRunner;
-use ikarita_model::{FromFiles, Map, Reader, RunError, Tree};
+use ikarita_model::{FromFiles, Map, Reader, RunError};
 use serde::Serialize;
 
 use crate::code_tree::CodeTree;
@@ -148,7 +149,7 @@ fn with_texts(
 ///
 /// The error of a reader or of the core.
 pub fn code_map_of_tree(code: &CodeTree, path: Option<OsString>) -> Result<CoreMap, ErrorMessage> {
-    let made = code_map(&code.tree, path, None)?;
+    let made = code_map(code, path, None)?;
     // A reader can skip a file that it cannot read: a map without that file
     // is wrong, so it stops the command.
     let files = made.map.parts.iter().flat_map(|part| &part.files);
@@ -166,17 +167,20 @@ pub fn code_map_with_contents(
     code: &CodeTree,
     path: Option<OsString>,
 ) -> Result<CoreMap, ErrorMessage> {
-    code_map(&code.tree, path, Some(code))
+    code_map(code, path, Some(code))
 }
 
 fn code_map(
-    tree: &Tree,
+    code: &CodeTree,
     path: Option<OsString>,
     contents: Option<&dyn FileBytes>,
 ) -> Result<CoreMap, ErrorMessage> {
+    let tree = &code.tree;
     let runner = LanguageRunner::with_path(&tree.root, path)
         .map(|runner| match crate::parse_child::program() {
-            Some(program) => runner.with_parse_children(program),
+            Some(program) => runner
+                .with_parse_children(program)
+                .with_shelves(Arc::new(code.replies())),
             None => runner,
         })
         .map_err(|error| match error {

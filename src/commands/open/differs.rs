@@ -37,7 +37,7 @@ impl Made {
     /// open, and the lines of the map would then be the ones of other code.
     pub fn read_now(&self, now: &Now, root: &Path) -> Option<Arc<Addresses>> {
         let read = || {
-            addresses_of_map(&now.map, root, &BTreeSet::new())
+            addresses_of_map(&now.map, (root, &now.history.replies()), &BTreeSet::new())
                 .ok()
                 .map(Arc::new)
         };

@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-js::child`](../child.md) · approximate · path in the code · [`crates/reader-js/src/child.rs:160`](../../../../../crates/reader-js/src/child.rs#L160)
+- [module `ikarita-reader-js::child`](../child.md) · approximate · path in the code · [`crates/reader-js/src/child.rs:163`](../../../../../crates/reader-js/src/child.rs#L163)
 - [module `ikarita-reader-js::comments`](../comments.md) · approximate · `use` line · [`crates/reader-js/src/comments.rs:6`](../../../../../crates/reader-js/src/comments.rs#L6)
 
 ## Neighbours

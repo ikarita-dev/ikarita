@@ -3,13 +3,14 @@
 //! computer, when there is work for them.
 
 use std::path::PathBuf;
-use std::sync::{Mutex, PoisonError};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::thread;
 use std::time::Duration;
 
 use ikarita_model::{Give, ParseChannel, ParseStop, ParseUnit, ReaderId};
 
-use super::{ChildProgram, ParseChild, Work};
+use super::kept::{Shelf, Shelves};
+use super::{Answer, ChildProgram, ParseChild, Take, Work};
 
 /// The most children that work for one reader; all the readers together add
 /// one less than this to their first ones (D1101).
@@ -22,12 +23,21 @@ const BYTES_FOR_A_CHILD: u64 = 256_000;
 /// much memory, and so only one of them is in memory at a time.
 const LARGE: u64 = 128_000;
 
+/// From so many bytes of files, a run keeps the replies: the parse of less is
+/// faster than the look for them.
+const BYTES_TO_KEEP: u64 = 256_000;
+
 /// The added children that run now.
 static ADDED: Mutex<usize> = Mutex::new(0);
 
 /// The channel of one reader to its parse children.
 pub struct ParseChildren {
     first: ParseChild,
+    /// Where the replies of an earlier run are, until the first use.
+    shelves: Option<Arc<dyn Shelves>>,
+    shelf: Option<Box<dyn Shelf>>,
+    /// The bytes of the files of all units.
+    asked: u64,
 }
 
 impl ParseChildren {
@@ -37,12 +47,22 @@ impl ParseChildren {
     pub fn new(program: ChildProgram, reader: ReaderId, folder: PathBuf) -> Self {
         ParseChildren {
             first: ParseChild::new(program, reader, folder, false),
+            shelves: None,
+            shelf: None,
+            asked: 0,
         }
+    }
+
+    /// The children of a reader whose replies the tool keeps.
+    #[must_use]
+    pub fn with_shelves(mut self, shelves: Option<Arc<dyn Shelves>>) -> Self {
+        self.shelves = shelves;
+        self
     }
 
     /// Serves the work with the first child, or says for each request why it
     /// cannot run.
-    fn serve<'u>(&mut self, next: &mut dyn Iterator<Item = Work<'u>>, give: &Give) {
+    fn serve<'u>(&mut self, next: &mut dyn Iterator<Item = Work<'u>>, give: &Take) {
         if let Err((stop, left)) = self.first.serve(next, give) {
             for work in left.into_iter().chain(next) {
                 give(work.at, Err(stop.clone()));
@@ -61,13 +81,42 @@ impl ParseChannel for ParseChildren {
             bytes: 0,
         };
         self.serve(&mut std::iter::once(work), &|_, reply| {
-            *lock(&answer) = reply
+            *lock(&answer) = reply.map(|answer: Answer| answer.reply)
         });
         answer.into_inner().unwrap_or_else(PoisonError::into_inner)
     }
 
     fn ask_all(&mut self, units: &[ParseUnit], give: &Give) {
-        let all = units.iter().enumerate().map(Work::of);
+        let bytes = units.iter().map(|unit| unit.bytes);
+        self.asked = bytes.fold(self.asked, u64::saturating_add);
+        if self.asked >= BYTES_TO_KEEP
+            && let Some(shelves) = self.shelves.take()
+        {
+            self.shelf = shelves.of(self.first.reader);
+        }
+        let shelf = self.shelf.take();
+        let missing = match &shelf {
+            Some(shelf) => shelf.find(&self.first.folder, units, give),
+            None => (0..units.len()).collect(),
+        };
+        let units_of = missing.into_iter().map(|at| (at, &units[at]));
+        self.parse(units_of, &|at, answer| {
+            let kept = shelf.as_ref().zip(units.get(at));
+            if let (Ok(answer), Some((shelf, unit))) = (&answer, kept)
+                && let Some(source) = &answer.source
+            {
+                shelf.keep(unit, source, &answer.reply);
+            }
+            give(at, answer.map(|answer| answer.reply));
+        });
+        self.shelf = shelf;
+    }
+}
+
+impl ParseChildren {
+    /// Parses the units with the children.
+    fn parse<'u>(&mut self, units: impl Iterator<Item = (usize, &'u ParseUnit)>, give: &Take) {
+        let all = units.map(Work::of);
         let (large, small): (Vec<_>, Vec<_>) = all.partition(|work| work.bytes >= LARGE);
         let added = Added::for_work(small.iter().map(|work| work.bytes).sum());
         let small = Mutex::new(small.into_iter());

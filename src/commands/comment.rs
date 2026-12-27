@@ -71,7 +71,7 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     run.warn_from_files(&now.from_files);
     let (texts, _) = EntryFiles::load(root, &repository.paths)?;
     texts.put_into(&mut now, &code)?;
-    let ways_now = addresses_of_map(&now, root, &paths)?;
+    let ways_now = addresses_of_map(&now, (root, &code.replies()), &paths)?;
     let found = touched(&Points {
         now: &now,
         before: &before,

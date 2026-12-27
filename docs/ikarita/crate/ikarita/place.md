@@ -32,12 +32,12 @@ None.
 
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code · [`src/description_file.rs:27`](../../../../src/description_file.rs#L27)
 - [module `ikarita::guarded`](guarded.md) · approximate · `use` line, path in the code · [`src/guarded.rs:11`](../../../../src/guarded.rs#L11)
-- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/kept.rs:15`](../../../../src/history/kept.rs#L15)
+- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/kept.rs:16`](../../../../src/history/kept.rs#L16)
 - [module `ikarita::secret`](secret.md) · approximate · `use` line, path in the code · [`src/secret.rs:17`](../../../../src/secret.rs#L17)
 - [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/safe_write.rs:13`](../../../../src/setup/safe_write.rs#L13)
 - [module `ikarita::write`](write.md) · approximate · `use` line, path in the code · [`src/write.rs:20`](../../../../src/write.rs#L20)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 

@@ -12,6 +12,7 @@ use crate::commands::code_map_of_tree;
 use crate::comment_reader::TreeComments;
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
+use crate::replies::Replies;
 
 /// The ways of the addresses of a map, with the code under `root`; each
 /// function of the files `whole` counts.
@@ -21,13 +22,13 @@ use crate::errors::ErrorMessage;
 /// The error of a file that cannot be read.
 pub fn of_map(
     map: &CoreMap,
-    root: &Path,
+    (root, replies): (&Path, &Replies),
     whole: &BTreeSet<String>,
 ) -> Result<Addresses, ErrorMessage> {
     addresses(
         map,
         &DiskFiles::new(root.to_owned()),
-        &TreeComments::new(root),
+        &TreeComments::new(root, replies),
         whole,
     )
     .map_err(|error| ErrorMessage::of_core(&error))
@@ -51,7 +52,7 @@ pub(super) fn of_commit(
         Ok(mut map) => {
             let (texts, _) = EntryFiles::load(&code.tree.root, &code.tree.files)?;
             texts.put_into(&mut map, &code)?;
-            let ways = of_map(&map, &code.tree.root, whole)?;
+            let ways = of_map(&map, (&code.tree.root, &code.replies()), whole)?;
             Ok((map, ways))
         }
         Err(error) if error.code == "nothing-to-map" => {

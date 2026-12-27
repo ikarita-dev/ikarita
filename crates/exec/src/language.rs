@@ -5,12 +5,14 @@
 
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::time::Duration;
 
 use ikarita_model::{CommandRunner, Folder, ParseChannel, Program, ReaderId, RunError, RunOutput};
 
 use crate::arguments;
 use crate::call::{Call, CallError, find_program};
+use crate::child::kept::Shelves;
 use crate::child::{ChildProgram, ParseChildren};
 use crate::search::search_path;
 use crate::strip::RootText;
@@ -48,6 +50,8 @@ pub struct LanguageRunner {
     /// The program of the parse children; none: each reader parses in
     /// its own process (03e, "The parse child").
     children: Option<ChildProgram>,
+    /// The replies that the tool keeps, if it keeps them.
+    shelves: Option<Arc<dyn Shelves>>,
 }
 
 impl LanguageRunner {
@@ -87,6 +91,7 @@ impl LanguageRunner {
             path: path.unwrap_or_default(),
             limit: LIMIT,
             children: None,
+            shelves: None,
         })
     }
 
@@ -94,6 +99,13 @@ impl LanguageRunner {
     #[must_use]
     pub fn with_parse_children(mut self, children: ChildProgram) -> Self {
         self.children = Some(children);
+        self
+    }
+
+    /// The runner whose children find the replies of an earlier run (03e).
+    #[must_use]
+    pub fn with_shelves(mut self, shelves: Arc<dyn Shelves>) -> Self {
+        self.shelves = Some(shelves);
         self
     }
 
@@ -133,11 +145,8 @@ impl LanguageRunner {
 impl CommandRunner for LanguageRunner {
     fn parse_channel(&self, reader: ReaderId) -> Option<Box<dyn ParseChannel>> {
         let children = self.children.clone()?;
-        Some(Box::new(ParseChildren::new(
-            children,
-            reader,
-            self.root.clone(),
-        )))
+        let children = ParseChildren::new(children, reader, self.root.clone());
+        Some(Box::new(children.with_shelves(self.shelves.clone())))
     }
 
     fn run(&self, program: Program, args: &[&str], folder: &Folder) -> Result<RunOutput, RunError> {

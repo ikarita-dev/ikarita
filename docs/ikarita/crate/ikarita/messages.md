@@ -35,14 +35,14 @@ None.
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/messages/describe_words.rs:5`](../../../../src/messages/describe_words.rs#L5)
 - [module `ikarita::version`](version.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:13`](../../../../src/messages.rs#L13)
 
-Indirect: 42 more parts, through the parts above.
+Indirect: 43 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:23`](../../../../src/agents.rs#L23)
 - [module `ikarita::cli`](cli.md) · approximate · 3 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
 - [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line · [`src/code_tree.rs:16`](../../../../src/code_tree.rs#L16)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 17 relations of parts inside · [`src/commands.rs:35`](../../../../src/commands.rs#L35)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 17 relations of parts inside · [`src/commands.rs:36`](../../../../src/commands.rs#L36)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:13`](../../../../src/compare.rs#L13)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:26`](../../../../src/description_file.rs#L26)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:23`](../../../../src/descriptions.rs#L23)
@@ -58,7 +58,7 @@ Indirect: 42 more parts, through the parts above.
 - [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/skill.rs:16`](../../../../src/skill.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

@@ -26,6 +26,12 @@ impl Git {
         Ok(PathBuf::from(OsString::from_vec(bytes)))
     }
 
+    /// The environment of the calls.
+    #[must_use]
+    pub fn env(&self) -> &[(OsString, OsString)] {
+        &self.env
+    }
+
     /// The common git folder of the clone (`git rev-parse
     /// --git-common-dir`), made absolute against `top`, with no symbolic
     /// link resolved (11b).

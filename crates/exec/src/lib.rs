@@ -16,6 +16,7 @@ mod search;
 mod strip;
 
 pub use call::{Call, CallError, Finished, find_program, kill_children_and};
+pub use child::kept::{Shelf, Shelves, Source};
 pub use child::serve::{MEMORY, serve};
 pub use child::{CHILD_ARGUMENT, ChildProgram, PROTOCOL, ParseChildren, first_line, test_variable};
 pub use language::{LIMIT, LanguageRunner};

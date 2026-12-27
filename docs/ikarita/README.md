@@ -31,20 +31,20 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/core/src/unread.rs:48`](../../crates/core/src/unread.rs#L48)
   - [`crates/exec/src/call.rs:167`](../../crates/exec/src/call.rs#L167)
   - [`crates/git/src/reading.rs:26`](../../crates/git/src/reading.rs#L26)
-  - [`crates/model/src/code_files.rs:128`](../../crates/model/src/code_files.rs#L128)
+  - [`crates/model/src/code_files.rs:131`](../../crates/model/src/code_files.rs#L131)
   - [`crates/model/src/code_files/files.rs:60`](../../crates/model/src/code_files/files.rs#L60)
   - [`crates/model/src/data_file.rs:24`](../../crates/model/src/data_file.rs#L24)
   - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)
   - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
-  - [`crates/reader-js/src/child.rs:128`](../../crates/reader-js/src/child.rs#L128)
+  - [`crates/reader-js/src/child.rs:129`](../../crates/reader-js/src/child.rs#L129)
   - [`crates/reader-js/src/lib.rs:151`](../../crates/reader-js/src/lib.rs#L151)
   - [`crates/reader-ruby/src/child.rs:108`](../../crates/reader-ruby/src/child.rs#L108)
   - [`crates/reader-ruby/src/child/files.rs:106`](../../crates/reader-ruby/src/child/files.rs#L106)
-  - [`crates/reader-rust/src/child.rs:251`](../../crates/reader-rust/src/child.rs#L251)
+  - [`crates/reader-rust/src/child.rs:259`](../../crates/reader-rust/src/child.rs#L259)
   - [`crates/reader-rust/src/workspaces/paths.rs:94`](../../crates/reader-rust/src/workspaces/paths.rs#L94)
   - [`crates/reader-wrangler/src/lib.rs:196`](../../crates/reader-wrangler/src/lib.rs#L196)
-  - [`src/code_tree.rs:123`](../../src/code_tree.rs#L123)
+  - [`src/code_tree.rs:133`](../../src/code_tree.rs#L133)
   - [`src/commands/open/browser.rs:82`](../../src/commands/open/browser.rs#L82)
   - [`src/commands/open/page_file.rs:97`](../../src/commands/open/page_file.rs#L97)
   - [`src/commands/open/running.rs:45`](../../src/commands/open/running.rs#L45)
@@ -53,6 +53,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/description_file/conflict.rs:15`](../../src/description_file/conflict.rs#L15)
   - [`src/folder.rs:210`](../../src/folder.rs#L210)
   - [`src/history/old_map.rs:129`](../../src/history/old_map.rs#L129)
+  - [`src/replies.rs:113`](../../src/replies.rs#L113)
   - [`src/sharing/record.rs:120`](../../src/sharing/record.rs#L120)
   - [`xtask/src/ci/oldest.rs:15`](../../xtask/src/ci/oldest.rs#L15)
   - [`xtask/src/exceptions.rs:30`](../../xtask/src/exceptions.rs#L30)
@@ -86,7 +87,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 950 parts have no description.
+0 of 953 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

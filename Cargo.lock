@@ -597,6 +597,7 @@ dependencies = [
 name = "ikarita"
 version = "0.1.0-alpha.47"
 dependencies = [
+ "flate2",
  "getrandom 0.4.4",
  "hmac",
  "ikarita-core",
@@ -639,6 +640,7 @@ version = "0.1.0-alpha.47"
 dependencies = [
  "ikarita-model",
  "rustix",
+ "sha2",
 ]
 
 [[package]]

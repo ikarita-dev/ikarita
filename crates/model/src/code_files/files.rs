@@ -174,6 +174,7 @@ impl<P: CodeParser> CodeFiles<P> {
             };
             units.push(ParseUnit {
                 request: serde_json::to_vec(&request).map_err(internal)?,
+                path: Some(path.clone()),
                 files: 1,
                 bytes: self.size(path),
             });

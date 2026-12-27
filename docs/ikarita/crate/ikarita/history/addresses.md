@@ -29,7 +29,8 @@ None.
 - [module `ikarita::comment_reader`](../comment_reader.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:12`](../../../../../src/history/addresses.rs#L12)
 - [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:13`](../../../../../src/history/addresses.rs#L13)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/history/addresses.rs:14`](../../../../../src/history/addresses.rs#L14)
-- [module `ikarita::history::old_map`](old_map.md) · approximate · path in the code · [`src/history/addresses.rs:58`](../../../../../src/history/addresses.rs#L58)
+- [module `ikarita::history::old_map`](old_map.md) · approximate · path in the code · [`src/history/addresses.rs:59`](../../../../../src/history/addresses.rs#L59)
+- [module `ikarita::replies`](../replies.md) · approximate · `use` line · [`src/history/addresses.rs:15`](../../../../../src/history/addresses.rs#L15)
 
 Indirect: 9 more parts, through the parts above.
 

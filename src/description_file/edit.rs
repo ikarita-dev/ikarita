@@ -58,7 +58,7 @@ impl<'r> Working<'r> {
     ///
     /// `read-failed`.
     pub fn hashes(&self, parts: &[&Part]) -> Result<Vec<String>, ErrorMessage> {
-        let comments = TreeComments::new(&self.repository.root);
+        let comments = TreeComments::new(&self.repository.root, &self.code.replies());
         code_hashes(&self.made.map, parts, &self.code, &comments)
             .map_err(|error| ErrorMessage::of_core(&error))
     }

@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- A run keeps the replies of the parse children and parses only the files that changed ([03e](/spec/03e-command-runner.md), D1104), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 - The maps, ages and looks that ikarita keeps in the git folder have a code with a secret of the user, so a false one of somebody else counts as missing ([13a](/spec/13a-compared-point.md), D1103), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 - A large repository is parsed on up to 8 cores ([03e](/spec/03e-command-runner.md), D1101), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 - A reader asks its parse child for one file in each request, and the requests go ahead of the replies ([03e](/spec/03e-command-runner.md), D1100), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.

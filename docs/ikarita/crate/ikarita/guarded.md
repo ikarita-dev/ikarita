@@ -30,7 +30,7 @@ None.
 ## Used by
 
 - [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:21`](../../../../src/agents.rs#L21)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands.rs:33`](../../../../src/commands.rs#L33)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands.rs:34`](../../../../src/commands.rs#L34)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 1 relation of a part inside · [`src/description_file.rs:25`](../../../../src/description_file.rs#L25)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
@@ -40,7 +40,7 @@ None.
 - [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/settings.rs:14`](../../../../src/settings.rs#L14)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:31`](../../../../src/setup.rs#L31)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Neighbours
 

@@ -15,19 +15,21 @@ use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
-use ikarita_model::{Give, NAME, ParseStop, ParseUnit, ReaderId, time_limit};
+use ikarita_model::{NAME, ParseStop, ParseUnit, ReaderId, time_limit};
 use rustix::process::{Pid, Signal, kill_process_group, setpriority_process};
 
 use crate::call::running_groups;
 
+pub mod kept;
 mod pipe;
 mod pool;
 pub mod serve;
 
+use kept::Source;
 pub use pool::ParseChildren;
 
 /// The version of the messages between the tool and its parse child.
-pub const PROTOCOL: u32 = 1;
+pub const PROTOCOL: u32 = 2;
 
 /// The argument that makes the tool a parse child; the second argument is
 /// the identifier of the reader.
@@ -91,6 +93,15 @@ struct Running {
     /// So many of them have no end of a line.
     searched: usize,
 }
+
+/// The reply of a child, and the hash of the file that it read.
+struct Answer {
+    reply: Vec<u8>,
+    source: Option<Source>,
+}
+
+/// Takes the answer to each request, by the number of its unit.
+type Take<'t> = dyn Fn(usize, Result<Answer, ParseStop>) + Sync + 't;
 
 /// Why one exchange with a child gave no reply.
 enum Lost {
@@ -233,7 +244,7 @@ impl ParseChild {
     fn serve<'u>(
         &mut self,
         next: &mut dyn Iterator<Item = Work<'u>>,
-        give: &Give,
+        give: &Take,
     ) -> Result<(), (ParseStop, Vec<Work<'u>>)> {
         let mut next = next.peekable();
         let mut waiting: VecDeque<Work> = VecDeque::new();
