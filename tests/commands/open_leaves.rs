@@ -256,7 +256,7 @@ fn the_page_does_not_wait_for_the_ages_and_the_file_gets_them() {
         states.collect::<Vec<_>>()
     };
     let first = states();
-    assert!(first.len() > 3 && first.iter().all(|state| state == "unknown"));
+    assert!(first.len() > 3 && first.iter().all(|state| state == "not-read"));
     // The page asks for the reasons after its picture.
     left.ask("/reasons", &left.key());
     std::fs::write(&gate, "").expect("the gate");
