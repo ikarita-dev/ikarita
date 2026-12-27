@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:18:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:52:53+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -345,12 +345,13 @@ up.
 The reader parses each Rust file in its parse child
 ([the command runner](/spec/03e-command-runner.md), "The parse child";
 D156, D163), one request for each file. The walk finds its files one after
-the other, so the reader first asks for the files of all the crates together
-(D1100): each Rust file below the folder of a root file, without the
-folders of another crate and without `tests`, `examples` and `benches` of
-cargo. The walk then takes these replies, and asks alone for a file that is
-not there (for example of a `#[path]`), or that a second crate has too. A file that the walk does not need
-gives nothing to the map, also when it stops a child:
+the other, because a file names the files below it. So that more than one
+child can work, the reader first **walks ahead** (D1100): it walks all the
+crates with the files that it has, notes each file that it does not have,
+parses all these files together, and starts again with the crates that
+missed a file, at most 16 times. The walk that makes the facts then has its
+files, and asks alone for a file that is not there. No file is parsed that
+the walk does not need, for example one that only a macro names:
 
 - **The request** is `{"path": <the path of the file>, "patterns":
   [<identifier>, …], "file": <bool>, "outline": <bool>}`: the patterns of the crate whose

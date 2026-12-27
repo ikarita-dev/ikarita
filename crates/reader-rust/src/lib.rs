@@ -39,7 +39,7 @@ use ikarita_model::{
     ReaderError, ReaderId, Tree,
 };
 
-use crate::child::{Ahead, Parser, RustServer};
+use crate::child::{Parser, RustServer};
 use crate::crates::Crate;
 use crate::dependencies::dependency_facts;
 use crate::entries::fixed_entries;
@@ -48,6 +48,7 @@ use crate::patterns::move_routes;
 use crate::source::Sources;
 use crate::stack::STACK;
 use crate::uses::{code_facts, handler_owners};
+use crate::walk::Walker;
 use crate::workspaces::{Paths, workspaces};
 use ikarita_model::on_large_stack;
 
@@ -123,11 +124,13 @@ impl ikarita_model::Reader for RustReader {
         // The parse runs in the parse child of the runner, or with none in
         // this process (03e); the walk and the visit of the Rust files run
         // on a large stack.
-        let mut parser = Parser::new(tree.root.clone(), run.parse_channel(ReaderId::Rust));
+        let channel = run.parse_channel(ReaderId::Rust);
         let parts = on_large_stack("rust-reader", STACK, || {
             let follow = request::followed(&found);
-            read_ahead(&mut parser, &found, &follow, &set);
-            let mut sources = Sources::with_parser(parser);
+            let mut sources = Sources::with_parser(Parser::new(tree.root.clone(), channel));
+            if sources.has_child() {
+                read_ahead(&mut sources, &found, &follow, &set);
+            }
             let mut facts = Facts::default();
             let mut codes = Vec::new();
             let mut handlers = Vec::new();
@@ -241,25 +244,34 @@ impl ikarita_model::Reader for RustReader {
     }
 }
 
-/// Parses together the files that the walk of the crates will need, each one
-/// for the first crate that has it.
-fn read_ahead(parser: &mut Parser, found: &[Crate], follow: &[bool], set: &BTreeSet<String>) {
-    let folders = found.iter().map(|item| item.folder.as_str()).collect();
-    let used: Vec<_> = found.iter().map(patterns::used).collect();
-    let mut seen = BTreeSet::new();
-    let mut files = Vec::new();
-    for ((item, used), outline) in found.iter().zip(&used).zip(follow) {
-        for path in crates::source_files(item, set, &folders) {
-            if seen.insert(path) {
-                files.push(Ahead {
-                    path,
-                    used,
-                    outline: *outline,
-                });
-            }
+/// The most rounds of `read_ahead`: the depth of the files of a usual crate
+/// is lower, and the walk asks alone for the files below.
+const ROUNDS: usize = 16;
+
+/// Parses together the files of the walks of the crates (04b, "The parse
+/// child"; D1100). A file names the files below it, so each round walks the
+/// crates that had a file with no parse, then parses all these files.
+fn read_ahead(sources: &mut Sources, found: &[Crate], follow: &[bool], set: &BTreeSet<String>) {
+    let mut open: Vec<_> = found.iter().zip(follow).collect();
+    for _ in 0..ROUNDS {
+        sources.walk_ahead(|sources| {
+            open.retain(|(item, follow)| {
+                sources.summarize(patterns::used(item));
+                sources.follow(**follow);
+                let before = sources.missing();
+                let mut walker = Walker::new(set, sources);
+                for target in item.targets.iter().filter(|at| set.contains(&at.root)) {
+                    walker.target(&target.root);
+                }
+                sources.missing() > before
+            });
+        });
+        if open.is_empty() {
+            break;
         }
     }
-    parser.read_ahead(&files);
+    sources.summarize(Vec::new());
+    sources.follow(false);
 }
 
 fn internal(error: NameError) -> ReaderError {
@@ -267,3 +279,6 @@ fn internal(error: NameError) -> ReaderError {
         message: format!("the Rust reader made a stable name that is not valid: {error}"),
     }
 }
+
+#[cfg(test)]
+mod ahead_tests;

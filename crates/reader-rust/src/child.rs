@@ -8,7 +8,8 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, PoisonError};
+use std::rc::Rc;
+use std::sync::OnceLock;
 
 use ikarita_model::{ParseChannel, ParseServer, ParseStop, ParseUnit, Served, time_limit};
 use serde::{Deserialize, Serialize};
@@ -48,21 +49,25 @@ pub(crate) struct Reply {
 pub(crate) struct Parser {
     root: PathBuf,
     channel: Option<Box<dyn ParseChannel>>,
-    /// The replies that the walk did not ask for yet, by their request.
-    ahead: HashMap<Vec<u8>, Result<Vec<u8>, ParseStop>>,
+    /// The files that the walk did not take yet, by their request.
+    ahead: HashMap<Vec<u8>, Parsed>,
     failure: Option<String>,
 }
 
-/// A file that the walk will ask for.
-pub(crate) struct Ahead<'a> {
-    pub path: &'a str,
-    /// The patterns of its crate.
-    pub used: &'a [&'static dyn RustPattern],
-    pub outline: bool,
+/// The parse of one file, for the walk.
+pub(crate) struct Parsed {
+    pub file: Rc<SourceFile>,
+    pub summaries: Option<Vec<Summary>>,
+    pub outline: Option<Outline>,
 }
 
 /// The request for one file, as bytes; `None` when it has no JSON.
-fn request_of(path: &str, used: &[&dyn RustPattern], file: bool, outline: bool) -> Option<Vec<u8>> {
+pub(crate) fn request_of(
+    path: &str,
+    used: &[&dyn RustPattern],
+    file: bool,
+    outline: bool,
+) -> Option<Vec<u8>> {
     let request = Request {
         path: path.to_owned(),
         patterns: used.iter().map(|pattern| pattern.id().to_owned()).collect(),
@@ -84,33 +89,64 @@ impl Parser {
         }
     }
 
-    /// Asks for the files that the walk of the crates will ask for, all
-    /// together (D1100). The walk finds its files one after the other, from
-    /// the content of the files before; the list can have a file that it
-    /// does not need, whose reply is then dropped, with its failure.
-    pub(crate) fn read_ahead(&mut self, files: &[Ahead]) {
-        let Some(channel) = &mut self.channel else {
-            return;
-        };
+    /// True when the files go to a parse child.
+    pub(crate) fn has_child(&self) -> bool {
+        self.channel.is_some()
+    }
+
+    /// Parses the files, a request with its path, all together (D1100).
+    pub(crate) fn read_ahead(&mut self, files: Vec<(Vec<u8>, String)>) {
         let units: Vec<ParseUnit> = files
-            .iter()
-            .filter_map(|file| {
-                let full = self.root.join(file.path);
-                Some(ParseUnit {
-                    request: request_of(file.path, file.used, true, file.outline)?,
-                    files: 1,
-                    bytes: std::fs::metadata(full).map_or(0, |data| data.len()),
-                })
+            .into_iter()
+            .map(|(request, path)| ParseUnit {
+                request,
+                files: 1,
+                bytes: std::fs::metadata(self.root.join(path)).map_or(0, |data| data.len()),
             })
             .collect();
-        let ahead = Mutex::new(HashMap::new());
-        channel.ask_all(&units, &|at, reply| {
-            if let Some(unit) = units.get(at) {
-                let mut ahead = ahead.lock().unwrap_or_else(PoisonError::into_inner);
-                ahead.insert(unit.request.clone(), reply);
+        let replies: Vec<_> = units.iter().map(|_| OnceLock::new()).collect();
+        if let Some(channel) = &mut self.channel {
+            channel.ask_all(&units, &|at, reply| {
+                if let Some(place) = replies.get(at) {
+                    let _ = place.set(reply);
+                }
+            });
+        }
+        // The value of a reply can be deep: this thread has the large stack.
+        for (unit, reply) in units.into_iter().zip(replies) {
+            let reply = reply.into_inner().unwrap_or(Err(ParseStop::Stopped));
+            let reply = self.reply(reply).unwrap_or_default();
+            let parsed = Parsed {
+                file: Rc::new(reply.file.unwrap_or_else(refused)),
+                summaries: reply.summaries,
+                outline: reply.outline,
+            };
+            self.ahead.insert(unit.request, parsed);
+        }
+    }
+
+    /// The file of the request, when it is parsed ahead.
+    pub(crate) fn seen_ahead(&self, request: &[u8]) -> Option<Rc<SourceFile>> {
+        Some(Rc::clone(&self.ahead.get(request)?.file))
+    }
+
+    /// The facts of one file for the walk.
+    pub(crate) fn walked(
+        &mut self,
+        path: &str,
+        used: &[&dyn RustPattern],
+        outline: bool,
+    ) -> Parsed {
+        let ahead =
+            request_of(path, used, true, outline).and_then(|request| self.ahead.remove(&request));
+        ahead.unwrap_or_else(|| {
+            let reply = self.parse(path, used, true, outline);
+            Parsed {
+                file: Rc::new(reply.file.unwrap_or_else(refused)),
+                summaries: reply.summaries,
+                outline: reply.outline,
             }
-        });
-        self.ahead = ahead.into_inner().unwrap_or_else(PoisonError::into_inner);
+        })
     }
 
     /// The first failure of the parse children.
@@ -134,32 +170,28 @@ impl Parser {
         let Some(bytes) = request_of(path, used, file, outline) else {
             return stopped;
         };
-        let reply = match (self.ahead.remove(&bytes), &mut self.channel) {
-            (Some(reply), _) => reply,
-            (None, None) => Ok(serve_request(&self.root, &bytes).reply),
-            (None, Some(channel)) => channel.ask(&bytes, time_limit(1)),
+        let reply = match &mut self.channel {
+            None => Ok(serve_request(&self.root, &bytes).reply),
+            Some(channel) => channel.ask(&bytes, time_limit(1)),
         };
-        let reply = match reply {
-            Ok(reply) => reply,
-            Err(ParseStop::Stopped) => return stopped,
-            Err(ParseStop::Failed { message }) => {
-                self.failure.get_or_insert(message);
-                return stopped;
-            }
-        };
-        match decode::<Result<Reply, String>>(&reply) {
-            Ok(Ok(reply)) => reply,
-            Ok(Err(message)) => {
-                self.failure.get_or_insert(message);
-                stopped
-            }
-            Err(error) => {
-                self.failure.get_or_insert(format!(
+        self.reply(reply).unwrap_or(stopped)
+    }
+
+    /// The value of a reply; `None` for a stop or a failure, which is kept.
+    fn reply(&mut self, reply: Result<Vec<u8>, ParseStop>) -> Option<Reply> {
+        let message = match reply {
+            Ok(reply) => match decode::<Result<Reply, String>>(&reply) {
+                Ok(Ok(reply)) => return Some(reply),
+                Ok(Err(message)) => message,
+                Err(error) => format!(
                     "the parse child of the Rust reader gave a reply that is not valid: {error}"
-                ));
-                stopped
-            }
-        }
+                ),
+            },
+            Err(ParseStop::Stopped) => return None,
+            Err(ParseStop::Failed { message }) => message,
+        };
+        self.failure.get_or_insert(message);
+        None
     }
 }
 
@@ -190,7 +222,7 @@ impl ParseServer for RustServer {
 }
 
 /// Serves one request for the tree at the root.
-fn serve_request(root: &Path, request: &[u8]) -> Served {
+pub(crate) fn serve_request(root: &Path, request: &[u8]) -> Served {
     let answer = |reply: Result<Reply, String>, work| Served {
         reply: serde_json::to_vec(&reply).unwrap_or_default(),
         work,

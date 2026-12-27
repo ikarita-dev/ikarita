@@ -30,7 +30,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-rust::copies`](copies.md) · approximate · `use` line · [`crates/reader-rust/src/copies.rs:10`](../../../../crates/reader-rust/src/copies.rs#L10)
-- [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/crates.rs:9`](../../../../crates/reader-rust/src/crates.rs#L9)
+- [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line · [`crates/reader-rust/src/crates.rs:9`](../../../../crates/reader-rust/src/crates.rs#L9)
 - [module `ikarita-reader-rust::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/walk.rs:16`](../../../../crates/reader-rust/src/walk.rs#L16)
 - [module `ikarita-reader-rust::workspaces`](workspaces.md) · approximate · path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/workspaces.rs:117`](../../../../crates/reader-rust/src/workspaces.rs#L117)
 

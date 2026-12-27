@@ -36,7 +36,7 @@ Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::child`](child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:18`](../../../../crates/reader-rust/src/child.rs#L18)
+- [module `ikarita-reader-rust::child`](child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:19`](../../../../crates/reader-rust/src/child.rs#L19)
 - [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-rust/src/code.rs:18`](../../../../crates/reader-rust/src/code.rs#L18)
 - [module `ikarita-reader-rust::comments`](comments.md) · approximate · `use` line · [`crates/reader-rust/src/comments.rs:11`](../../../../crates/reader-rust/src/comments.rs#L11)
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:17`](../../../../crates/reader-rust/src/parts.rs#L17)

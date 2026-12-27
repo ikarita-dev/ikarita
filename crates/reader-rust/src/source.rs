@@ -2,7 +2,7 @@
 //! `mod` items of each file, from `syn`, or from the token scan of a file
 //! with a syntax error. Each file is read and parsed one time.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 #[cfg(test)]
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -10,7 +10,7 @@ use std::rc::Rc;
 use syn::Attribute;
 
 use crate::attrs::{DocValue, is_cfg_test, is_test_item, path_value};
-use crate::child::{Parser, Reply};
+use crate::child::{Parsed, Parser, request_of};
 use crate::code::ScopeCode;
 use crate::patterns::{Origin, RustPattern, Summary};
 use crate::request::Outline;
@@ -113,6 +113,9 @@ pub(crate) struct Sources {
     follow: bool,
     /// The outlines of the files of the followed crates (33d).
     outlines: HashMap<String, Outline>,
+    /// While the reader finds the files of the walk ahead: the request and
+    /// the path of each file that is not parsed yet.
+    missing: Option<Vec<(Vec<u8>, String)>>,
 }
 
 impl Sources {
@@ -130,6 +133,7 @@ impl Sources {
             summaries: HashMap::new(),
             follow: false,
             outlines: HashMap::new(),
+            missing: None,
         }
     }
 
@@ -149,6 +153,26 @@ impl Sources {
     /// Takes the outline of each file parsed from now on, or not.
     pub(crate) fn follow(&mut self, follow: bool) {
         self.follow = follow;
+    }
+
+    /// Walks with the files that are parsed, without the ones that are not,
+    /// then parses these all together (D1100).
+    pub(crate) fn walk_ahead(&mut self, walk: impl FnOnce(&mut Self)) {
+        self.missing = Some(Vec::new());
+        walk(self);
+        // Two crates can have a file of the same path.
+        let missing: BTreeMap<_, _> = self.missing.take().into_iter().flatten().collect();
+        self.parser.read_ahead(missing.into_iter().collect());
+    }
+
+    /// How many files `walk_ahead` did not have until now.
+    pub(crate) fn missing(&self) -> usize {
+        self.missing.as_ref().map_or(0, Vec::len)
+    }
+
+    /// True when the files go to a parse child.
+    pub(crate) fn has_child(&self) -> bool {
+        self.parser.has_child()
     }
 
     /// The outlines of the files of the followed crates.
@@ -192,6 +216,13 @@ impl Sources {
     /// summaries of the patterns of the crate from its tree. A file that
     /// cannot be read gives no module, as a file that is not UTF-8.
     pub(crate) fn get(&mut self, path: &str) -> Rc<SourceFile> {
+        if let Some(missing) = &mut self.missing {
+            let request = request_of(path, &self.used, true, self.follow).unwrap_or_default();
+            return self.parser.seen_ahead(&request).unwrap_or_else(|| {
+                missing.push((request, path.to_owned()));
+                Rc::new(refused())
+            });
+        }
         if let Some(file) = self.files.get(path) {
             let file = Rc::clone(file);
             // A crate that the reader does not follow has the file too.
@@ -202,28 +233,32 @@ impl Sources {
             }
             return file;
         }
-        let reply = self.parser.parse(path, &self.used, true, self.follow);
-        self.insert(path, reply)
+        let parsed = self.parser.walked(path, &self.used, self.follow);
+        self.insert(path, parsed)
     }
 
     /// Parses a text as the file at the path, as `get` does, for the tests.
     #[cfg(test)]
     pub(crate) fn insert_text(&mut self, path: &str, text: &str) -> Rc<SourceFile> {
         let reply = crate::child::reply_of(path, text.as_bytes(), &self.used, true, self.follow).0;
-        self.insert(path, reply)
+        let parsed = Parsed {
+            file: Rc::new(reply.file.unwrap_or_else(refused)),
+            summaries: reply.summaries,
+            outline: reply.outline,
+        };
+        self.insert(path, parsed)
     }
 
     /// Adds a parsed file and the summaries of its tree.
-    fn insert(&mut self, path: &str, reply: Reply) -> Rc<SourceFile> {
-        if let (false, Some(summaries)) = (self.used.is_empty(), reply.summaries) {
+    fn insert(&mut self, path: &str, parsed: Parsed) -> Rc<SourceFile> {
+        if let (false, Some(summaries)) = (self.used.is_empty(), parsed.summaries) {
             self.summaries.insert(path.to_owned(), summaries);
         }
-        if let Some(outline) = reply.outline {
+        if let Some(outline) = parsed.outline {
             self.outlines.insert(path.to_owned(), outline);
         }
-        let file = Rc::new(reply.file.unwrap_or_else(refused));
-        self.files.insert(path.to_owned(), Rc::clone(&file));
-        file
+        self.files.insert(path.to_owned(), Rc::clone(&parsed.file));
+        parsed.file
     }
 }
 
