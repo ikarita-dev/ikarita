@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:58:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T04:23:35+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -916,6 +916,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1093 | 2026-12-28 | **No write and no delete follows a link** (13a, 09a). A person who got a complete git folder from somebody else could lose files outside of the repository, or get new ones there, when `ikarita open` kept its map of a commit. Each kept file and each file of the working folder is now reached through the handles of its folders; only this user can read a kept file. A cache folder that the person linked on purpose is not used any more: `open` is then slower. A false text in a kept file is known and stays for a later version. The owner has not confirmed it yet. |
 | D1094 | 2026-12-28 | **A `core.hooksPath` inside the repository is never a shared folder** (11b), also when a link leads outside. `ikarita hooks` wrote its hooks through such a link, which a clone can bring. It now writes nothing there and gives the lines to add. The person who linked such a folder on purpose adds the lines too. The owner has not confirmed it yet. |
 | D1095 | 2026-12-28 | **A path with `..` is no link in the page** (12e). A browser resolves it, and the link would go to another repository. The owner has not confirmed it yet. |
+| D1102 | 2026-12-28 | **A run whose output nobody reads does its work** (10a). Before, a standard output that was closed at the start stopped the command with exit 2 and no message. The tool cannot tell it from a `/dev/null` that a program opened for read and write (`subprocess.DEVNULL` of Python, and other tools that drop an output), so a command of an agent failed with no reason, and a commit with a dropped output did not update the map. The owner has not confirmed it yet. |
 
 # Notes
 
