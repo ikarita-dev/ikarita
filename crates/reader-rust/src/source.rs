@@ -2,7 +2,7 @@
 //! `mod` items of each file, from `syn`, or from the token scan of a file
 //! with a syntax error. Each file is read and parsed one time.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::HashMap;
 #[cfg(test)]
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -149,13 +149,6 @@ impl Sources {
     /// Takes the outline of each file parsed from now on, or not.
     pub(crate) fn follow(&mut self, follow: bool) {
         self.follow = follow;
-    }
-
-    /// Parses together the files that the walk of the crate will need.
-    pub(crate) fn read_ahead(&mut self, paths: &BTreeSet<&str>) {
-        let new = paths.iter().copied();
-        let new = new.filter(|path| !self.files.contains_key(*path));
-        self.parser.read_ahead(new, &self.used, self.follow);
     }
 
     /// The outlines of the files of the followed crates.

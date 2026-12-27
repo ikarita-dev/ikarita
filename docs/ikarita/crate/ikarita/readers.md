@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:191`](../../../../src/commands.rs#L191)
-- [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:33`](../../../../src/comment_reader.rs#L33)
+- [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:34`](../../../../src/comment_reader.rs#L34)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/parse_child.rs:49`](../../../../src/parse_child.rs#L49)
 
 Indirect: 24 more parts, through the parts above.

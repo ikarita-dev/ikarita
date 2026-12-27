@@ -15,13 +15,16 @@ use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
-use ikarita_model::{Give, NAME, ParseChannel, ParseStop, ParseUnit, ReaderId, time_limit};
-use rustix::process::{Pid, Signal, kill_process_group};
+use ikarita_model::{Give, NAME, ParseStop, ParseUnit, ReaderId, time_limit};
+use rustix::process::{Pid, Signal, kill_process_group, setpriority_process};
 
 use crate::call::running_groups;
 
 mod pipe;
+mod pool;
 pub mod serve;
+
+pub use pool::ParseChildren;
 
 /// The version of the messages between the tool and its parse child.
 pub const PROTOCOL: u32 = 1;
@@ -39,7 +42,11 @@ const AHEAD: usize = 64;
 
 /// The most bytes of the files of these requests, when they are more than
 /// one: a child that ends leaves little work to send again.
-const AHEAD_BYTES: u64 = 250_000;
+const AHEAD_BYTES: u64 = 64_000;
+
+/// The priority of a child that the tool adds to the first one: the program
+/// that the person uses now comes first.
+const LOW: i32 = 10;
 
 /// The first line of a child of this version of the tool.
 #[must_use]
@@ -64,11 +71,13 @@ pub struct ChildProgram {
     pub test: Option<OsString>,
 }
 
-/// The channel of one reader to its parse child.
-pub struct ParseChild {
+/// One place for a child of a reader: at most one child runs in it.
+struct ParseChild {
     program: ChildProgram,
     reader: ReaderId,
     folder: PathBuf,
+    /// The system gives its time to other programs first.
+    low: bool,
     running: Option<Running>,
 }
 
@@ -135,14 +144,14 @@ fn fill<'u>(
 }
 
 impl ParseChild {
-    /// The channel of the reader to children in the folder (the root of
-    /// the tree). No child starts before the first request.
-    #[must_use]
-    pub fn new(program: ChildProgram, reader: ReaderId, folder: PathBuf) -> Self {
+    /// Children of the reader in the folder (the root of the tree). No child
+    /// starts before the first request.
+    fn new(program: ChildProgram, reader: ReaderId, folder: PathBuf, low: bool) -> Self {
         ParseChild {
             program,
             reader,
             folder,
+            low,
             running: None,
         }
     }
@@ -171,6 +180,10 @@ impl ParseChild {
         let mut child = command.spawn().map_err(|error| failed(error.to_string()))?;
         groups.push(child.id());
         drop(groups);
+        if self.low {
+            // With no right to do it, the child has the usual priority.
+            let _ = setpriority_process(Some(Pid::from_child(&child)), LOW);
+        }
         let (Some(input), Some(output)) = (child.stdin.take(), child.stdout.take()) else {
             stop(&mut child);
             return Err(failed("it has no pipes".to_owned()));
@@ -209,28 +222,19 @@ impl ParseChild {
     }
 }
 
-impl ParseChannel for ParseChild {
-    fn ask(&mut self, request: &[u8], limit: Duration) -> Result<Vec<u8>, ParseStop> {
-        let mut answer = Err(ParseStop::Stopped);
-        let next = &mut std::iter::once(Work {
-            at: 0,
-            request,
-            limit,
-            bytes: 0,
-        });
-        self.serve(next, &mut |_, reply| answer = reply);
-        answer
-    }
-
-    fn ask_all(&mut self, units: &[ParseUnit], give: &mut Give) {
-        self.serve(&mut units.iter().enumerate().map(Work::of), give);
-    }
-}
-
 impl ParseChild {
     /// Sends the work and gives each reply. The child serves in the order of
     /// the requests, so the first one with no reply is the one that stops it.
-    fn serve<'u>(&mut self, next: &mut dyn Iterator<Item = Work<'u>>, give: &mut Give) {
+    ///
+    /// # Errors
+    ///
+    /// When no child can run: the reason, and the work that this call took
+    /// and that has no reply.
+    fn serve<'u>(
+        &mut self,
+        next: &mut dyn Iterator<Item = Work<'u>>,
+        give: &Give,
+    ) -> Result<(), (ParseStop, Vec<Work<'u>>)> {
         let mut next = next.peekable();
         let mut waiting: VecDeque<Work> = VecDeque::new();
         // The first of `waiting` stopped a child one time.
@@ -238,7 +242,7 @@ impl ParseChild {
         loop {
             fill(&mut waiting, &mut next);
             let Some(first) = waiting.front().map(|work| work.at) else {
-                return;
+                return Ok(());
             };
             let running = match self.running.take() {
                 Some(running) => Ok(self.running.insert(running)),
@@ -248,31 +252,24 @@ impl ParseChild {
                 Ok(running) => running.exchange(&mut waiting, &mut next, give),
                 Err(stop) => Err(Lost::Failed(stop)),
             };
+            if matches!(end, Ok(Ends::AllDone)) {
+                return Ok(());
+            }
+            self.end();
             let same = waiting.front().is_some_and(|work| work.at == first);
             match end {
-                Ok(Ends::AllDone) => return,
-                Ok(Ends::Child) => {
-                    self.end();
-                    again = false;
-                }
-                Err(Lost::Gone) if !(again && same) => {
-                    self.end();
-                    again = true;
-                }
+                Ok(_) => again = false,
+                Err(Lost::Gone) if !(again && same) => again = true,
                 Err(Lost::Gone | Lost::TimedOut) => {
-                    self.end();
                     again = false;
                     if let Some(work) = waiting.pop_front() {
                         give(work.at, Err(ParseStop::Stopped));
                     }
                 }
-                // A defect or the system: nothing more goes to a child.
+                // A defect or the system: nothing more goes to this child.
                 Err(Lost::Failed(stop)) => {
-                    self.end();
-                    for work in waiting.into_iter().chain(next) {
-                        give(work.at, Err(stop.clone()));
-                    }
-                    return;
+                    waiting.extend(next.next());
+                    return Err((stop, waiting.into()));
                 }
             }
         }

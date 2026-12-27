@@ -1,6 +1,7 @@
 //! The comments of the files of a tree for the hash of the code (29a, D595): asks the reader of each language, in its parse child when the tool has one (03e), as for the parse of the map.
 
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 use ikarita_core::CommentReader;
 use ikarita_exec::LanguageRunner;
@@ -78,17 +79,16 @@ fn ask(root: &Path, reader: &dyn Reader, paths: &[String]) -> Vec<Option<Comment
             bytes: std::fs::metadata(root.join(path)).map_or(0, |meta| meta.len()),
         })
         .collect();
-    let mut all: Vec<Option<Comments>> = paths.iter().map(|_| None).collect();
+    let all: Vec<OnceLock<Comments>> = paths.iter().map(|_| OnceLock::new()).collect();
     // A child that stops loses only the file that stops it.
-    channel.ask_all(&units, &mut |at, reply| {
-        let comments = reply
-            .ok()
-            .and_then(|reply| serde_json::from_slice(&reply).ok());
-        if let Some(place) = all.get_mut(at) {
-            *place = comments.flatten();
+    channel.ask_all(&units, &|at, reply| {
+        let comments = reply.ok();
+        let comments = comments.and_then(|reply| serde_json::from_slice(&reply).ok()?);
+        if let (Some(place), Some(comments)) = (all.get(at), comments) {
+            let _ = place.set(comments);
         }
     });
-    all
+    all.into_iter().map(OnceLock::into_inner).collect()
 }
 
 /// The comments of one file of the tree.

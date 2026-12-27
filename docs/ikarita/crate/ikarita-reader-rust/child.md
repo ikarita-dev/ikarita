@@ -28,11 +28,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/child.rs:12`](../../../../crates/reader-rust/src/child.rs#L12)
-- [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:15`](../../../../crates/reader-rust/src/child.rs#L15)
-- [module `ikarita-reader-rust::request`](request.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/child.rs:16`](../../../../crates/reader-rust/src/child.rs#L16)
-- [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:17`](../../../../crates/reader-rust/src/child.rs#L17)
-- [module `ikarita-reader-rust::stack`](stack.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:18`](../../../../crates/reader-rust/src/child.rs#L18)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/child.rs:13`](../../../../crates/reader-rust/src/child.rs#L13)
+- [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:16`](../../../../crates/reader-rust/src/child.rs#L16)
+- [module `ikarita-reader-rust::request`](request.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/child.rs:17`](../../../../crates/reader-rust/src/child.rs#L17)
+- [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:18`](../../../../crates/reader-rust/src/child.rs#L18)
+- [module `ikarita-reader-rust::stack`](stack.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:19`](../../../../crates/reader-rust/src/child.rs#L19)
 
 Indirect: 18 more parts, through the parts above.
 

@@ -39,7 +39,8 @@ use ikarita_model::{
     ReaderError, ReaderId, Tree,
 };
 
-use crate::child::{Parser, RustServer};
+use crate::child::{Ahead, Parser, RustServer};
+use crate::crates::Crate;
 use crate::dependencies::dependency_facts;
 use crate::entries::fixed_entries;
 use crate::parts::{TreeFiles, add_crate};
@@ -122,15 +123,15 @@ impl ikarita_model::Reader for RustReader {
         // The parse runs in the parse child of the runner, or with none in
         // this process (03e); the walk and the visit of the Rust files run
         // on a large stack.
-        let parser = Parser::new(tree.root.clone(), run.parse_channel(ReaderId::Rust));
+        let mut parser = Parser::new(tree.root.clone(), run.parse_channel(ReaderId::Rust));
         let parts = on_large_stack("rust-reader", STACK, || {
+            let follow = request::followed(&found);
+            read_ahead(&mut parser, &found, &follow, &set);
             let mut sources = Sources::with_parser(parser);
             let mut facts = Facts::default();
             let mut codes = Vec::new();
             let mut handlers = Vec::new();
-            let follow = request::followed(&found);
             let mut places = Vec::new();
-            let folders = found.iter().map(|item| item.folder.as_str()).collect();
             for (item, follow) in found.iter().zip(follow) {
                 let key = keys
                     .get(&item.manifest)
@@ -142,7 +143,6 @@ impl ikarita_model::Reader for RustReader {
                 // patterns of this crate, and dropped after them.
                 sources.summarize(patterns::used(item));
                 sources.follow(follow);
-                sources.read_ahead(&crates::source_files(item, &set, &folders));
                 let code =
                     add_crate(item, key, &files, &mut sources, &mut facts).map_err(internal)?;
                 let parts = facts.parts.get_mut(first..).unwrap_or_default();
@@ -239,6 +239,27 @@ impl ikarita_model::Reader for RustReader {
         facts.check_unique_names()?;
         Ok(facts)
     }
+}
+
+/// Parses together the files that the walk of the crates will need, each one
+/// for the first crate that has it.
+fn read_ahead(parser: &mut Parser, found: &[Crate], follow: &[bool], set: &BTreeSet<String>) {
+    let folders = found.iter().map(|item| item.folder.as_str()).collect();
+    let used: Vec<_> = found.iter().map(patterns::used).collect();
+    let mut seen = BTreeSet::new();
+    let mut files = Vec::new();
+    for ((item, used), outline) in found.iter().zip(&used).zip(follow) {
+        for path in crates::source_files(item, set, &folders) {
+            if seen.insert(path) {
+                files.push(Ahead {
+                    path,
+                    used,
+                    outline: *outline,
+                });
+            }
+        }
+    }
+    parser.read_ahead(&files);
 }
 
 fn internal(error: NameError) -> ReaderError {

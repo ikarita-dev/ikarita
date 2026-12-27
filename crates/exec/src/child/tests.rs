@@ -1,18 +1,19 @@
 use std::path::Path;
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 use ikarita_model::{ParseChannel, ParseStop, ParseUnit, ReaderId};
 
-use super::{ChildProgram, ParseChild, first_line};
+use super::{ChildProgram, ParseChildren, first_line};
 use crate::call::running_groups;
 use crate::support::{TempDir, write_program};
 
-const VERSION: &str = "9.8.7";
+pub(super) const VERSION: &str = "9.8.7";
 
 /// A fake parse child: it writes the first line `first`, notes its start
 /// and its number in the folder, then runs the body for each request
 /// `$line`.
-fn child(folder: &Path, first: &str, body: &str) -> ParseChild {
+pub(super) fn child(folder: &Path, first: &str, body: &str) -> ParseChildren {
     let script = format!(
         "echo x >> starts\necho $$ > pid\necho '{first}'\nwhile IFS= read -r line; do\n{body}\ndone"
     );
@@ -22,10 +23,10 @@ fn child(folder: &Path, first: &str, body: &str) -> ParseChild {
         version: VERSION.to_owned(),
         test: None,
     };
-    ParseChild::new(program, ReaderId::Rust, folder.to_owned())
+    ParseChildren::new(program, ReaderId::Rust, folder.to_owned())
 }
 
-fn starts(folder: &Path) -> usize {
+pub(super) fn starts(folder: &Path) -> usize {
     std::fs::read_to_string(folder.join("starts"))
         .unwrap_or_default()
         .lines()
@@ -151,7 +152,7 @@ fn a_child_of_another_version_or_none_fails() {
         version: VERSION.to_owned(),
         test: None,
     };
-    let mut channel = ParseChild::new(missing, ReaderId::Go, folder.path().to_owned());
+    let mut channel = ParseChildren::new(missing, ReaderId::Go, folder.path().to_owned());
     assert!(matches!(
         channel.ask(b"one", SECOND),
         Err(ParseStop::Failed { .. })
@@ -172,33 +173,40 @@ fn the_child_gets_its_arguments_the_folder_and_only_the_test_variable() {
         version: VERSION.to_owned(),
         test: Some("abort:x".into()),
     };
-    let mut channel = ParseChild::new(program, ReaderId::Go, folder.path().to_owned());
+    let mut channel = ParseChildren::new(program, ReaderId::Go, folder.path().to_owned());
     let reply = channel.ask(b"one", SECOND).expect("a reply");
     let resolved = folder.path().canonicalize().expect("the folder");
     let expected = format!("__parse-child go|{}|none|abort:x", resolved.display());
     assert_eq!(String::from_utf8_lossy(&reply), expected);
 }
 
-/// The replies of the channel for the requests, by their place, with a
-/// limit of 60 s for each file.
-fn all(channel: &mut ParseChild, requests: &[&str]) -> Vec<Result<String, ParseStop>> {
+/// The replies of the channel for the requests, by their place: each one is
+/// a small file.
+fn all(channel: &mut ParseChildren, requests: &[&str]) -> Vec<Result<String, ParseStop>> {
+    replies(channel, requests, 10)
+}
+
+/// The replies for the requests, each one for a file of so many bytes.
+pub(super) fn replies(
+    channel: &mut ParseChildren,
+    requests: &[&str],
+    bytes: u64,
+) -> Vec<Result<String, ParseStop>> {
     let units: Vec<ParseUnit> = requests
         .iter()
         .map(|request| ParseUnit {
             request: request.as_bytes().to_vec(),
             files: 1,
-            bytes: 10,
+            bytes,
         })
         .collect();
-    let mut replies: Vec<Option<Result<String, ParseStop>>> = vec![None; units.len()];
-    channel.ask_all(&units, &mut |at, reply| {
+    let replies = vec![OnceLock::new(); units.len()];
+    channel.ask_all(&units, &|at: usize, reply: Result<Vec<u8>, ParseStop>| {
         let reply = reply.map(|reply| String::from_utf8_lossy(&reply).into_owned());
-        assert!(replies[at].replace(reply).is_none(), "one reply for {at}");
+        assert!(replies[at].set(reply).is_ok(), "one reply for {at}");
     });
-    replies
-        .into_iter()
-        .map(|reply| reply.expect("a reply"))
-        .collect()
+    let replies = replies.into_iter().map(OnceLock::into_inner);
+    replies.map(|reply| reply.expect("a reply")).collect()
 }
 
 #[test]

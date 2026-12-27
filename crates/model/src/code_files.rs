@@ -23,11 +23,11 @@ pub const PARSE_STACK: usize = 256 << 20;
 /// The parser of one language, as its reader gives it.
 pub trait CodeParser: Sized + Send {
     /// The facts of one code file.
-    type File: Clone + std::fmt::Debug + PartialEq + Serialize + DeserializeOwned;
+    type File: Clone + std::fmt::Debug + PartialEq + Send + Serialize + DeserializeOwned;
 
     /// The calls of a file that the reader reads as a list of calls, for
     /// example a file of routes (31e); `()` for a language with none.
-    type Script: Clone + std::fmt::Debug + PartialEq + Serialize + DeserializeOwned;
+    type Script: Clone + std::fmt::Debug + PartialEq + Send + Serialize + DeserializeOwned;
 
     /// The name of the language in a message.
     const LANGUAGE: &'static str;

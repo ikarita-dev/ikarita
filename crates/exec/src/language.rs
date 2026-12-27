@@ -11,7 +11,7 @@ use ikarita_model::{CommandRunner, Folder, ParseChannel, Program, ReaderId, RunE
 
 use crate::arguments;
 use crate::call::{Call, CallError, find_program};
-use crate::child::{ChildProgram, ParseChild};
+use crate::child::{ChildProgram, ParseChildren};
 use crate::search::search_path;
 use crate::strip::RootText;
 
@@ -133,7 +133,7 @@ impl LanguageRunner {
 impl CommandRunner for LanguageRunner {
     fn parse_channel(&self, reader: ReaderId) -> Option<Box<dyn ParseChannel>> {
         let children = self.children.clone()?;
-        Some(Box::new(ParseChild::new(
+        Some(Box::new(ParseChildren::new(
             children,
             reader,
             self.root.clone(),

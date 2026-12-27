@@ -17,7 +17,7 @@ mod strip;
 
 pub use call::{Call, CallError, Finished, find_program, kill_children_and};
 pub use child::serve::{MEMORY, serve};
-pub use child::{CHILD_ARGUMENT, ChildProgram, PROTOCOL, ParseChild, first_line, test_variable};
+pub use child::{CHILD_ARGUMENT, ChildProgram, PROTOCOL, ParseChildren, first_line, test_variable};
 pub use language::{LIMIT, LanguageRunner};
 pub use launch::{Launched, launch};
 pub use leave::{Waiting, start_and_wait};

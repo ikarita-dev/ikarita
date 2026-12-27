@@ -94,7 +94,7 @@ impl ParseChannel for Fake {
         Ok(self.server.serve(request).reply)
     }
 
-    fn ask_all(&mut self, units: &[ParseUnit], give: &mut Give) {
+    fn ask_all(&mut self, units: &[ParseUnit], give: &Give) {
         for (at, unit) in units.iter().enumerate().rev() {
             assert_eq!(unit.files, 1);
             assert!(unit.bytes > 0);

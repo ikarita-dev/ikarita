@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments; and the parse child, in which the Rust and Go readers parse their files."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:58:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:18:52+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -140,8 +140,8 @@ it is the runner of this file (crate `ikarita-exec`).
 - Each run of a reader gets its own channel to a child from the runner
   (`parseChannel(reader)` of 03a). The runner starts a child at the first
   request of the channel, not before: a reader that parses nothing starts
-  no child. The Rust reader and the Go reader run at the same time, each
-  with its own child.
+  no child. The readers run at the same time, each with its own first
+  child, and more of them for a large work ("More than one child").
 
 ## How it starts
 
@@ -197,7 +197,7 @@ it is the runner of this file (crate `ikarita-exec`).
   its files gives all its requests together, and takes each reply at its
   place in the list, in any order. The runner writes the next requests
   while the child works: at most 64 of them wait at a child, and at most
-  250 000 bytes of their files (a larger file is alone). So the child never
+  64 000 bytes of their files (a larger file is alone). So the child never
   waits for the tool, also with many small files on a busy computer. The
   first request with no reply is the one that the child serves: when the
   child stops, only this request stops, and the ones after it go to the
@@ -214,6 +214,31 @@ the child, also the freed blocks that the allocator of macOS keeps
 (D156). A normal crate of a few hundred files needs one or a few
 children; a hostile file of about 2 000 000 tokens has a child for
 itself.
+
+## More than one child
+
+When a reader gives all its requests together, more children do the work
+at the same time (D1101):
+
+- One more child for each **256 000 bytes** of files, up to the cores that
+  the system gives, and at most **8** children for one reader. All the
+  readers together add at most 7 children to their first ones. A small
+  repository has one child, as before.
+- Each child takes the next requests of the list when it has place, so no
+  child waits while there is work.
+- A file of **128 000 bytes** or more goes only to the first child: the
+  parse of a large file can take much memory, and so each reader has only
+  one of them in memory at a time.
+- An added child has a lower priority (`nice` 10): the program that the
+  person uses during a commit comes first. The added children end with the
+  last reply; the first one stays for the next request.
+- When an added child cannot run (for example at the limit of processes of
+  the person), the first child does its work. Only a failure of the first
+  child stops the reader.
+- The replies come in any order, and the reader puts each one at its place:
+  the map is the same byte for byte with one child and with eight.
+
+There is no option for it.
 
 ## The limits of a child
 

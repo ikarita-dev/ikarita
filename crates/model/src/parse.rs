@@ -34,15 +34,16 @@ pub trait ParseChannel: Send {
     /// Asks for all the units, and gives the reply of each with its place in
     /// the list, one time, in any order. The reader knows its files before it
     /// asks, so the channel can choose how to get the replies (D1100).
-    fn ask_all(&mut self, units: &[ParseUnit], give: &mut Give) {
+    fn ask_all(&mut self, units: &[ParseUnit], give: &Give) {
         for (at, unit) in units.iter().enumerate() {
             give(at, self.ask(&unit.request, time_limit(unit.files)));
         }
     }
 }
 
-/// Takes the reply of the unit at a place of the list.
-pub type Give<'g> = dyn FnMut(usize, Result<Vec<u8>, ParseStop>) + 'g;
+/// Takes the reply of the unit at a place of the list, on any thread, so
+/// that the values of the replies are made on more than one core too.
+pub type Give<'g> = dyn Fn(usize, Result<Vec<u8>, ParseStop>) + Sync + 'g;
 
 /// One request whose reply depends only on its own bytes and on the files
 /// that it names, never on another request: one file, or one package.

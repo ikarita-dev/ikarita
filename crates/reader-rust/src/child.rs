@@ -8,6 +8,7 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, PoisonError};
 
 use ikarita_model::{ParseChannel, ParseServer, ParseStop, ParseUnit, Served, time_limit};
 use serde::{Deserialize, Serialize};
@@ -52,6 +53,14 @@ pub(crate) struct Parser {
     failure: Option<String>,
 }
 
+/// A file that the walk will ask for.
+pub(crate) struct Ahead<'a> {
+    pub path: &'a str,
+    /// The patterns of its crate.
+    pub used: &'a [&'static dyn RustPattern],
+    pub outline: bool,
+}
+
 /// The request for one file, as bytes; `None` when it has no JSON.
 fn request_of(path: &str, used: &[&dyn RustPattern], file: bool, outline: bool) -> Option<Vec<u8>> {
     let request = Request {
@@ -75,35 +84,33 @@ impl Parser {
         }
     }
 
-    /// Asks for the files that the walk of a crate will ask for, all
+    /// Asks for the files that the walk of the crates will ask for, all
     /// together (D1100). The walk finds its files one after the other, from
     /// the content of the files before; the list can have a file that it
     /// does not need, whose reply is then dropped, with its failure.
-    pub(crate) fn read_ahead<'p>(
-        &mut self,
-        paths: impl Iterator<Item = &'p str>,
-        used: &[&dyn RustPattern],
-        outline: bool,
-    ) {
-        self.ahead = HashMap::new();
+    pub(crate) fn read_ahead(&mut self, files: &[Ahead]) {
         let Some(channel) = &mut self.channel else {
             return;
         };
-        let units: Vec<ParseUnit> = paths
-            .filter_map(|path| {
+        let units: Vec<ParseUnit> = files
+            .iter()
+            .filter_map(|file| {
+                let full = self.root.join(file.path);
                 Some(ParseUnit {
-                    request: request_of(path, used, true, outline)?,
+                    request: request_of(file.path, file.used, true, file.outline)?,
                     files: 1,
-                    bytes: std::fs::metadata(self.root.join(path)).map_or(0, |data| data.len()),
+                    bytes: std::fs::metadata(full).map_or(0, |data| data.len()),
                 })
             })
             .collect();
-        let ahead = &mut self.ahead;
-        channel.ask_all(&units, &mut |at, reply| {
+        let ahead = Mutex::new(HashMap::new());
+        channel.ask_all(&units, &|at, reply| {
             if let Some(unit) = units.get(at) {
+                let mut ahead = ahead.lock().unwrap_or_else(PoisonError::into_inner);
                 ahead.insert(unit.request.clone(), reply);
             }
         });
+        self.ahead = ahead.into_inner().unwrap_or_else(PoisonError::into_inner);
     }
 
     /// The first failure of the parse children.

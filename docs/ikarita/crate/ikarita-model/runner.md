@@ -35,7 +35,7 @@ Indirect: 3 more parts, through the parts above.
 
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:27`](../../../../crates/model/src/boundary.rs#L27)
 - [module `ikarita-model::code_files`](code_files.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/model/src/code_files.rs:9`](../../../../crates/model/src/code_files.rs#L9)
-- [module `ikarita-model::parse_units`](parse_units.md) · approximate · `use` line, path in the code · [`crates/model/src/parse_units.rs:7`](../../../../crates/model/src/parse_units.rs#L7)
+- [module `ikarita-model::parse_units`](parse_units.md) · approximate · `use` line, path in the code · [`crates/model/src/parse_units.rs:9`](../../../../crates/model/src/parse_units.rs#L9)
 - [module `ikarita-model::stack`](stack.md) · approximate · `use` line, path in the code · [`crates/model/src/stack.rs:5`](../../../../crates/model/src/stack.rs#L5)
 
 ## Neighbours

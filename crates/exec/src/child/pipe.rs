@@ -33,7 +33,7 @@ impl Running {
         &mut self,
         waiting: &mut VecDeque<Work<'u>>,
         next: &mut Peekable<&mut dyn Iterator<Item = Work<'u>>>,
-        give: &mut Give,
+        give: &Give,
     ) -> Result<Ends, Lost> {
         set_non_blocking(&self.input)?;
         let mut out = Vec::new();

@@ -32,7 +32,7 @@ impl ParseChannel for Fake {
         Ok(self.server.serve(request).reply)
     }
 
-    fn ask_all(&mut self, units: &[ParseUnit], give: &mut Give) {
+    fn ask_all(&mut self, units: &[ParseUnit], give: &Give) {
         for (at, unit) in units.iter().enumerate().rev() {
             give(at, self.ask(&unit.request, Duration::from_secs(60)));
         }

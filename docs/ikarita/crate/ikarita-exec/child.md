@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/exec/src/child.rs:18`](../../../../crates/exec/src/child.rs#L18)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/exec/src/child.rs:18`](../../../../crates/exec/src/child.rs#L18)
 - [module `ikarita-exec::call`](call.md) · approximate · `use` line · [`crates/exec/src/child.rs:21`](../../../../crates/exec/src/child.rs#L21)
 
 Indirect: 1 more part, through the parts above.
@@ -53,16 +53,18 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 2 relations.
+This part has 3 parts inside, 1 related part outside and 3 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   subgraph crate__ikarita_exec__child ["module child"]
     crate__ikarita_exec__child__pipe["module pipe"]
+    crate__ikarita_exec__child__pool["module pool"]
     crate__ikarita_exec__child__serve["module serve"]
   end
   crate__ikarita_exec__child__pipe -.-> crate__ikarita_model
+  crate__ikarita_exec__child__pool -.-> crate__ikarita_model
   crate__ikarita_exec__child__serve -.-> crate__ikarita_model
   classDef outside stroke-dasharray:4 3
 ```
@@ -72,4 +74,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-exec::child::pipe`](child/pipe.md) · The two pipes of a parse child (03e, "The messages"): the tool writes the next requests while the child works, so the child never waits, and neither side waits for the other with a full pipe. · uses 1, used by 0
+- [module `ikarita-exec::child::pool`](child/pool.md) · The parse children of one reader (03e, "More than one child"; D1101): one child for a small repository, and more of them, up to the cores of the computer, when there is work for them. · uses 1, used by 0
 - [module `ikarita-exec::child::serve`](child/serve.md) · The parse child, on the side of the child (03e, "The parse child"): it limits its own memory where the system enforces it, writes its first line, serves the requests of one reader one at a time, and ends after the reply in which its work reaches `CHILD_WORK`. · uses 1, used by 0
