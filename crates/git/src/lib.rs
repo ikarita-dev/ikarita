@@ -223,9 +223,10 @@ impl Git {
     /// The paths of the working folder (03a): the tracked files and the
     /// files that git does not track and does not ignore
     /// (`git ls-files -z --cached --others --exclude-standard`), from the
-    /// root, sorted in byte order, with no duplicate. Each path is as git
-    /// gives it: the caller checks what is on the disk (a deleted file, a
-    /// symbolic link, a submodule).
+    /// root, sorted in byte order, with no duplicate, and only the paths
+    /// that `is_inside` accepts. Each path is as git gives it: the caller
+    /// checks what is on the disk (a deleted file, a symbolic link, a
+    /// submodule).
     ///
     /// # Errors
     ///
@@ -247,7 +248,7 @@ impl Git {
         let mut paths: Vec<Vec<u8>> = finished
             .stdout
             .split(|byte| *byte == 0)
-            .filter(|path| !path.is_empty())
+            .filter(|path| export::is_inside(path))
             .map(<[u8]>::to_vec)
             .collect();
         paths.sort();

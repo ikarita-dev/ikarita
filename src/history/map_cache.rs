@@ -3,17 +3,16 @@
 //! is valid and of this version, written with a rename, at most 50 files.
 
 use std::collections::BTreeMap;
-use std::fs::{self, File};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::time::SystemTime;
 
 use ikarita_core::{FileHash, PartContent, TreeFacts};
 use ikarita_model::{FORMAT, Map, StableName, Unread};
 use serde::{Deserialize, Serialize};
 
-use super::looks::{is_full_commit, tool_folder};
+use super::kept::{Kept, names, remove_empty};
+use super::looks::is_full_commit;
 use super::old_map::OldMap;
-use crate::guarded::read_kept;
 
 /// The version of the form of a cache file: 2 since the folders of the
 /// parts (12d), 3 since the blob of the files that no reader reads (D971),
@@ -50,23 +49,15 @@ struct FileJson {
     sha256: String,
 }
 
-/// The cache folder of the tool: `<common>/<name>/cache`.
-#[must_use]
-pub fn cache_root(common: &Path) -> PathBuf {
-    tool_folder(common).join("cache")
-}
-
-fn cache_path(common: &Path, version: &str, commit: &str) -> PathBuf {
-    cache_root(common)
-        .join(version)
-        .join(format!("{commit}.json"))
+fn cache_file<'a>(common: &'a Path, version: &str, commit: &str) -> Kept<'a> {
+    Kept::new(common, &format!("cache/{version}/{commit}.json"))
 }
 
 /// The kept map of the commit, when its file is valid; the read sets the
 /// modification time of the file to now.
 pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap> {
-    let path = cache_path(common, version, commit);
-    let file: CacheFile = serde_json::from_slice(&read_kept(&path).ok()?).ok()?;
+    let kept = cache_file(common, version, commit);
+    let file: CacheFile = serde_json::from_slice(&kept.read().ok()?).ok()?;
     if file.cache != CACHE || file.tool != version || file.commit != commit {
         return None;
     }
@@ -74,7 +65,7 @@ pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap>
     if file.map.format != FORMAT {
         return None;
     }
-    touch(&path);
+    kept.touch();
     let contents = file
         .content
         .into_iter()
@@ -101,13 +92,6 @@ pub(super) fn read(common: &Path, version: &str, commit: &str) -> Option<OldMap>
         },
         unread: file.unread,
     })
-}
-
-/// Sets the modification time of a file to now; a failure is ignored.
-pub(super) fn touch(path: &Path) {
-    if let Ok(file) = File::options().write(true).open(path) {
-        let _ = file.set_modified(SystemTime::now());
-    }
 }
 
 /// Keeps the map of the commit, then deletes the oldest maps over the
@@ -140,61 +124,39 @@ pub(super) fn write(common: &Path, version: &str, commit: &str, old: &OldMap) {
     let Ok(bytes) = serde_json::to_vec(&file) else {
         return;
     };
-    write_renamed(&cache_path(common, version, commit), &bytes);
-    prune(&cache_root(common), MOST, |name| {
+    let _ = cache_file(common, version, commit).write(&bytes, false);
+    prune(common, MOST, |name| {
         name.strip_suffix(".json").is_some_and(is_full_commit)
     });
 }
 
-/// Writes the bytes to `<path>.tmp-<process id>`, then renames it to the
-/// path. A failure is ignored.
-pub(super) fn write_renamed(path: &Path, bytes: &[u8]) {
-    let Some(folder) = path.parent() else {
-        return;
-    };
-    let mut temporary = path.as_os_str().to_owned();
-    temporary.push(format!(".tmp-{}", std::process::id()));
-    let temporary = PathBuf::from(temporary);
-    let written = fs::create_dir_all(folder)
-        .and_then(|()| fs::write(&temporary, bytes))
-        .and_then(|()| fs::rename(&temporary, path));
-    if written.is_err() {
-        let _ = fs::remove_file(&temporary);
-    }
-}
-
 /// Deletes the oldest files (by modification time) whose name `counts`,
 /// in all version folders of the cache, until at most `most` stay; then
-/// deletes each empty version folder.
-pub(super) fn prune(root: &Path, most: usize, counts: impl Fn(&str) -> bool) {
-    let Ok(folders) = fs::read_dir(root) else {
-        return;
-    };
-    let folders: Vec<PathBuf> = folders.flatten().map(|entry| entry.path()).collect();
-    let mut files: Vec<(SystemTime, PathBuf)> = Vec::new();
+/// deletes each empty version folder. It never enters a linked folder.
+pub(super) fn prune(common: &Path, most: usize, counts: impl Fn(&str) -> bool) {
+    let folders = names(common, "cache").into_iter();
+    let folders: Vec<String> = folders
+        .filter(|(_, is_folder)| *is_folder)
+        .map(|(name, _)| format!("cache/{name}"))
+        .collect();
+    let mut files: Vec<(SystemTime, String)> = Vec::new();
     for folder in &folders {
-        let Ok(entries) = fs::read_dir(folder) else {
-            continue;
-        };
-        for entry in entries.flatten() {
-            let name = entry.file_name();
-            let counted = name.to_str().is_some_and(&counts);
-            let meta = entry.metadata();
-            if let (true, Ok(meta)) = (counted, meta)
-                && meta.is_file()
-            {
-                let time = meta.modified().unwrap_or(SystemTime::UNIX_EPOCH);
-                files.push((time, entry.path()));
+        for (name, _) in names(common, folder) {
+            if counts(&name) {
+                let path = format!("{folder}/{name}");
+                if let Some(time) = Kept::new(common, &path).modified() {
+                    files.push((time, path));
+                }
             }
         }
     }
     files.sort();
     let extra = files.len().saturating_sub(most);
     for (_, path) in &files[..extra] {
-        let _ = fs::remove_file(path);
+        Kept::new(common, path).remove();
     }
     for folder in &folders {
         // Only an empty folder is removed.
-        let _ = fs::remove_dir(folder);
+        remove_empty(common, folder);
     }
 }

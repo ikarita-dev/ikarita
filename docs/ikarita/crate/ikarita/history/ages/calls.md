@@ -28,11 +28,11 @@ None.
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line, path in the code · [`src/history/ages/calls.rs:9`](../../../../../../src/history/ages/calls.rs#L9)
 - [module `ikarita::history::ages::store`](store.md) · approximate · `use` line · [`src/history/ages/calls.rs:10`](../../../../../../src/history/ages/calls.rs#L10)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::history::ages::cache`](cache.md) · approximate · `use` line · [`src/history/ages/cache.rs:14`](../../../../../../src/history/ages/cache.rs#L14)
+- [module `ikarita::history::ages::cache`](cache.md) · approximate · `use` line · [`src/history/ages/cache.rs:13`](../../../../../../src/history/ages/cache.rs#L13)
 - [module `ikarita::history::ages::pass`](pass.md) · approximate · `use` line · [`src/history/ages/pass.rs:13`](../../../../../../src/history/ages/pass.rs#L13)
 - [module `ikarita::history::ages::store`](store.md) · approximate · `use` line · [`src/history/ages/store.rs:15`](../../../../../../src/history/ages/store.rs#L15)
 

@@ -40,7 +40,7 @@ None.
 - [module `ikarita::history::ages::pass`](pass.md) · approximate · `use` line, path in the code · [`src/history/ages/store.rs:16`](../../../../../../src/history/ages/store.rs#L16)
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line · [`src/history/ages/store.rs:17`](../../../../../../src/history/ages/store.rs#L17)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

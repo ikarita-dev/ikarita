@@ -301,3 +301,22 @@ fn dir_writes_only_its_target() {
         .expect("the binary runs");
     assert_eq!(ran_of(output).code, Some(0));
 }
+
+/// The home folder is of the person: a program for dotfiles links the folders
+/// of an agent, and the skill goes through these links.
+#[test]
+fn a_linked_folder_in_the_home_folder_gets_the_skill() {
+    for place in [".claude", ".claude/skills"] {
+        let repo = TestRepo::new();
+        let own = repo.folder().join("dotfiles");
+        fs::create_dir_all(&own).expect("a folder");
+        let link = home(&repo).join(place);
+        fs::create_dir_all(link.parent().expect("a folder")).expect("a folder");
+        symlink(&own, &link).expect("a link");
+        let ran = skill(&repo, &["skill"]);
+        assert_eq!(ran.code, Some(0), "{ran:?}");
+        assert!(claude(&repo).is_file(), "{place}");
+        let meta = fs::symlink_metadata(&link).expect("the link");
+        assert!(meta.is_symlink(), "{place}");
+    }
+}

@@ -26,12 +26,13 @@ None.
 
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, and 6 relations of parts inside · [`src/history/ages.rs:14`](../../../../../src/history/ages.rs#L14)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history/ages.rs:15`](../../../../../src/history/ages.rs#L15)
-- [module `ikarita::guarded`](../guarded.md) · approximate · 2 relations of parts inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
-- [module `ikarita::history::map_cache`](map_cache.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:17`](../../../../../src/history/ages/cache.rs#L17)
+- [module `ikarita::guarded`](../guarded.md) · approximate · 1 relation of a part inside · [`src/history/ages/calls.rs:11`](../../../../../src/history/ages/calls.rs#L11)
+- [module `ikarita::history::kept`](kept.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:15`](../../../../../src/history/ages/cache.rs#L15)
+- [module `ikarita::history::map_cache`](map_cache.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
 - [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/ages.rs:18`](../../../../../src/history/ages.rs#L18)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/ages.rs:19`](../../../../../src/history/ages.rs#L19)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
@@ -43,7 +44,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 5 related parts outside and 24 relations.
+This part has 6 parts inside, 6 related parts outside and 24 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 

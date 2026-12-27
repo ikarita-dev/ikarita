@@ -4,8 +4,7 @@
 //! older `HEAD` that are the same now are used again.
 
 use std::collections::{HashMap, HashSet};
-use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::time::SystemTime;
 
 use ikarita_git::Git;
@@ -13,8 +12,8 @@ use serde::{Deserialize, Serialize};
 
 use super::calls::Found;
 use super::prepare::{Count, Job, Range};
-use crate::guarded::read_kept;
-use crate::history::map_cache::{cache_root, prune, touch, write_renamed};
+use crate::history::kept::{Kept as KeptFile, names};
+use crate::history::map_cache::prune;
 
 /// At most this many files of ages, in all version folders.
 const MOST: usize = 5;
@@ -67,10 +66,8 @@ fn key(job: &Job) -> Key {
     }
 }
 
-fn ages_path(common: &Path, version: &str, head: &str) -> PathBuf {
-    cache_root(common)
-        .join(version)
-        .join(format!("ages-{head}.json"))
+fn ages_file<'a>(common: &'a Path, version: &str, head: &str) -> KeptFile<'a> {
+    KeptFile::new(common, &format!("cache/{version}/ages-{head}.json"))
 }
 
 /// The kept ages, by the key of their job.
@@ -110,7 +107,7 @@ impl Kept {
 
 /// The entries of the file of one commit; `None` when it is not valid.
 fn read(common: &Path, version: &str, head: &str) -> Option<Vec<Entry>> {
-    let bytes = read_kept(&ages_path(common, version, head)).ok()?;
+    let bytes = ages_file(common, version, head).read().ok()?;
     let file: AgesFile = serde_json::from_slice(&bytes).ok()?;
     let valid = file.cache == 1 && file.tool == version && file.head == head;
     valid.then_some(file.ages)
@@ -120,7 +117,7 @@ fn read(common: &Path, version: &str, head: &str) -> Option<Vec<Entry>> {
 /// that are the same now.
 pub(crate) fn load(git: &Git, top: &Path, common: &Path, version: &str, head: &str) -> Kept {
     if let Some(entries) = read(common, version, head) {
-        touch(&ages_path(common, version, head));
+        ages_file(common, version, head).touch();
         return Kept::of(entries, false);
     }
     older(common, version)
@@ -151,19 +148,12 @@ fn same_after(mut entries: Vec<Entry>, changed: &HashSet<String>) -> Vec<Entry> 
 /// The commits that have a file of ages of this version, the newest file
 /// first.
 fn older(common: &Path, version: &str) -> Vec<String> {
-    let Ok(files) = fs::read_dir(cache_root(common).join(version)) else {
-        return Vec::new();
-    };
+    let files = names(common, &format!("cache/{version}")).into_iter();
     let mut found: Vec<(SystemTime, String)> = files
-        .flatten()
-        .filter_map(|file| {
-            let name = file.file_name();
-            let commit = name
-                .to_str()?
-                .strip_prefix("ages-")?
-                .strip_suffix(".json")?;
+        .filter_map(|(name, _)| {
+            let commit = name.strip_prefix("ages-")?.strip_suffix(".json")?;
             let hex = commit.bytes().all(|byte| byte.is_ascii_hexdigit());
-            let time = file.metadata().ok()?.modified().ok()?;
+            let time = ages_file(common, version, commit).modified()?;
             (hex && commit.len() >= 40).then(|| (time, commit.to_owned()))
         })
         .collect();
@@ -200,8 +190,8 @@ pub(crate) fn save(common: &Path, version: &str, head: &str, results: &[(&Job, &
     let Ok(bytes) = serde_json::to_vec(&file) else {
         return;
     };
-    write_renamed(&ages_path(common, version, head), &bytes);
-    prune(&cache_root(common), MOST, |name| {
+    let _ = ages_file(common, version, head).write(&bytes, false);
+    prune(common, MOST, |name| {
         name.starts_with("ages-") && name.ends_with(".json")
     });
 }

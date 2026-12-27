@@ -3,16 +3,16 @@
 //! records a look under a lock, so that two runs at the same time lose no
 //! look and never break the file.
 
-use std::fs::{self, File, OpenOptions, TryLockError};
-use std::io::{self, Write};
+use std::fs::{File, TryLockError};
+use std::io;
 use std::path::{Path, PathBuf};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
 use ikarita_model::NAME;
 
+use super::kept::Kept;
 use super::time::{parse_utc_time, utc_time};
-use crate::guarded::read_kept;
 use crate::messages::system_message;
 
 /// At most this many looks.
@@ -93,7 +93,8 @@ pub fn render_looks(looks: &[Look]) -> String {
 /// exist or cannot be read.
 #[must_use]
 pub fn read_looks(common: &Path) -> Vec<Look> {
-    read_kept(&tool_folder(common).join("looks"))
+    Kept::new(common, "looks")
+        .read()
         .map(|bytes| parse_looks(&String::from_utf8_lossy(&bytes)))
         .unwrap_or_default()
 }
@@ -138,21 +139,16 @@ fn take_lock(file: &File) -> Result<(), String> {
 /// The reason, for the line `look-not-recorded`, when a step fails; then
 /// the file of the looks did not change.
 pub fn record(common: &Path, commit: &str, time: i64) -> Result<(), String> {
-    let folder = tool_folder(common);
-    fs::create_dir_all(&folder).map_err(|error| reason(&folder, &error))?;
-    let lock_path = folder.join("looks.lock");
-    let lock = OpenOptions::new()
-        .create(true)
-        .truncate(false)
-        .write(true)
-        .open(&lock_path)
-        .map_err(|error| reason(&lock_path, &error))?;
+    let lock_file = Kept::new(common, "looks.lock");
+    let lock_path = lock_file.full();
+    let lock = lock_file.place().and_then(|place| place.open_lock());
+    let lock = lock.map_err(|error| reason(&lock_path, &error))?;
     take_lock(&lock)?;
-    let path = folder.join("looks");
-    let mut looks = match read_kept(&path) {
+    let file = Kept::new(common, "looks");
+    let mut looks = match file.read() {
         Ok(bytes) => parse_looks(&String::from_utf8_lossy(&bytes)),
         Err(error) if error.kind() == io::ErrorKind::NotFound => Vec::new(),
-        Err(error) => return Err(reason(&path, &error)),
+        Err(error) => return Err(reason(&file.full(), &error)),
     };
     looks.retain(|look| look.commit != commit);
     looks.push(Look {
@@ -161,21 +157,9 @@ pub fn record(common: &Path, commit: &str, time: i64) -> Result<(), String> {
     });
     let extra = looks.len().saturating_sub(MOST);
     looks.drain(..extra);
-    let temporary = folder.join(format!("looks.tmp-{}", std::process::id()));
-    let written = write_synced(&temporary, render_looks(&looks).as_bytes())
-        .and_then(|()| fs::rename(&temporary, &path));
-    if let Err(error) = written {
-        let _ = fs::remove_file(&temporary);
-        return Err(reason(&path, &error));
-    }
+    file.write(render_looks(&looks).as_bytes(), true)
+        .map_err(|error| reason(&file.full(), &error))?;
     // The lock is released when the file closes; the lock file stays.
     drop(lock);
     Ok(())
-}
-
-/// Writes the bytes to a new file and flushes it to the disk.
-fn write_synced(path: &Path, bytes: &[u8]) -> io::Result<()> {
-    let mut file = File::create(path)?;
-    file.write_all(bytes)?;
-    file.sync_all()
 }

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:10:41+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -58,7 +58,7 @@ The core makes the list. The reader does not read git (D76). The tool obeys
 
 | Tree | The list |
 | --- | --- |
-| The working folder | The files that git tracks, plus the files that git does not track and does not ignore (`git ls-files -z --cached --others --exclude-standard`). A tracked file that is deleted in the working folder is not in the list. |
+| The working folder | The files that git tracks, plus the files that git does not track and does not ignore (`git ls-files -z --cached --others --exclude-standard`). A tracked file that is deleted in the working folder is not in the list. A path with an empty name, `.` or `..` is left out, in the list of an index too: git never writes one, but an index that somebody else made can have it, and it can name a file outside of the repository (D1093). |
 | An exported tree (the index for the hook, an older commit for the change view) | The files of that tree, as the core exported them. |
 | An example repository in a test | Each file in the folder of the example. |
 

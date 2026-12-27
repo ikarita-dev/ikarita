@@ -34,9 +34,10 @@ None.
 - [module `ikarita::history`](history.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:16`](../../../../src/description_file/edit.rs#L16)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:26`](../../../../src/description_file.rs#L26)
 - [module `ikarita::output`](output.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:21`](../../../../src/description_file/keep.rs#L21)
+- [module `ikarita::place`](place.md) · approximate · `use` line, path in the code · [`src/description_file.rs:27`](../../../../src/description_file.rs#L27)
 - [module `ikarita::repository`](repository.md) · approximate · 3 relations of parts inside · [`src/description_file/edit.rs:18`](../../../../src/description_file/edit.rs#L18)
-- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/description_file.rs:27`](../../../../src/description_file.rs#L27)
-- [module `ikarita::shown`](shown.md) · approximate · path in the code · [`src/description_file.rs:71`](../../../../src/description_file.rs#L71)
+- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/description_file.rs:28`](../../../../src/description_file.rs#L28)
+- [module `ikarita::shown`](shown.md) · approximate · path in the code · [`src/description_file.rs:72`](../../../../src/description_file.rs#L72)
 - [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/description_file/keep.rs:23`](../../../../src/description_file/keep.rs#L23)
 
 Indirect: 33 more parts, through the parts above.

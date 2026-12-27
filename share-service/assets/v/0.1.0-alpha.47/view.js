@@ -657,13 +657,12 @@ function readLinks(data) {
 
 const codeLink = (text, attributes) => element('a', 'place link', text, { ...attributes, target: '_blank', rel: 'noopener noreferrer' });
 
-function placeNode(links, place, before) {
-  const text = breakable(place.line === null ? place.path : `${place.path}:${place.line}`);
+function placeNode(links, { path, line }, before) {
+  const text = breakable(line === null ? path : `${path}:${line}`);
   const base = before ? links.before : links.now;
-  const folder = place.path.endsWith('/');
-  if (base === null || (!before && (links.notCommitted.has(place.path) || (folder && [...links.notCommitted].some((file) => file.startsWith(place.path)))))) return element('span', 'place', text);
-  const path = place.path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/');
-  const href = `${folder ? base.replace('/blob/', '/tree/') : base}${path}${place.line === null ? '' : `#L${place.line}`}`;
+  const folder = path.endsWith('/');
+  if (!base || /(^|\/)\.\.?(\/|$)/.test(path) || (!before && [...links.notCommitted].some((file) => file === path || (folder && file.startsWith(path))))) return element('span', 'place', text);
+  const href = `${folder ? base.replace('/blob/', '/tree/') : base}${path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/')}${line === null ? '' : `#L${line}`}`;
   return codeLink(text, { href });
 }
 

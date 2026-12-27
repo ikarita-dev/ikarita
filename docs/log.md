@@ -6,6 +6,7 @@
 - The age of a module written inside a file is known also when `HEAD` is the commit of its description ([13b](/spec/13b-description-age.md)).
 - `open --out` and `share` read the history one time for the ages of many descriptions, in place of two git calls for each part ([13b](/spec/13b-description-age.md), D1091), on the same branch; nothing is published.
 - `open` with no terminal shows the page before git gives the ages of the descriptions ([13b](/spec/13b-description-age.md), D1090), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
+- ikarita writes and deletes nothing outside of a repository through a link ([13a](/spec/13a-compared-point.md), [09a](/spec/09a-committed-map.md), [11b](/spec/11b-freshness-setup.md), [12e](/spec/12e-page-card.md), D1093 to D1095), on `fix/kept-files`, for `0.1.0-alpha.47`; nothing is published. The published versions have the fault, `0.1.0-alpha.46` too. It was in the files that the tool keeps below the git folder, and in `ikarita hooks` when `core.hooksPath` names a folder of the repository. A false text in a kept file is known and not repaired yet.
 
 ## 2026-12-27
 

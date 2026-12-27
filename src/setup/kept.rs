@@ -112,6 +112,12 @@ fn same(target: &Path, from: &Path, new_link: Option<&Path>) -> bool {
     }
 }
 
+/// A symbolic link in place of the folder is refused too: nothing moves
+/// through it.
+fn not_a_folder() -> io::Error {
+    io::Error::other(format!("before-{NAME} is not a folder"))
+}
+
 /// Moves the kept hook of the event to `<event>.<n>`, the first free `n`
 /// from 1, which does not run. Gives its new path.
 ///
@@ -120,6 +126,9 @@ fn same(target: &Path, from: &Path, new_link: Option<&Path>) -> bool {
 /// The error of the system.
 pub fn set_aside(hooks: &Path, event: &str) -> io::Result<PathBuf> {
     let folder = kept_folder(hooks);
+    if !fs::symlink_metadata(&folder)?.is_dir() {
+        return Err(not_a_folder());
+    }
     let free = (1u32..)
         .map(|n| folder.join(format!("{event}.{n}")))
         .find(|path| fs::symlink_metadata(path).is_err())
@@ -139,8 +148,8 @@ pub fn set_aside(hooks: &Path, event: &str) -> io::Result<PathBuf> {
 pub fn keep(hooks: &Path, from: &Path, event: &str) -> io::Result<(Kept, Option<PathBuf>)> {
     let folder = kept_folder(hooks);
     match fs::symlink_metadata(&folder) {
-        Ok(meta) if meta.is_dir() && !meta.is_symlink() => {}
-        Ok(_) => return Err(io::Error::other(format!("before-{NAME} is not a folder"))),
+        Ok(meta) if meta.is_dir() => {}
+        Ok(_) => return Err(not_a_folder()),
         Err(_) => fs::create_dir(&folder)?,
     }
     let target = folder.join(event);

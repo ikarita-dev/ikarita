@@ -30,12 +30,12 @@ None.
 - [module `ikarita::setup::manager`](manager.md) · approximate · `use` line · [`src/setup/plan.rs:14`](../../../../../src/setup/plan.rs#L14)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/plan.rs:15`](../../../../../src/setup/plan.rs#L15)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::setup::install`](install.md) · approximate · `use` line, path in the code · [`src/setup/install.rs:17`](../../../../../src/setup/install.rs#L17)
-- [module `ikarita::setup::shared`](shared.md) · approximate · `use` line · [`src/setup/shared.rs:17`](../../../../../src/setup/shared.rs#L17)
+- [module `ikarita::setup::shared`](shared.md) · approximate · `use` line · [`src/setup/shared.rs:18`](../../../../../src/setup/shared.rs#L18)
 
 Indirect: 6 more parts, through the parts above.
 

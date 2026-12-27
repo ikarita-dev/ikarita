@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:02:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:28:17+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -916,6 +916,9 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1090 | 2026-12-28 | **`open` with no terminal does not wait for the ages of the descriptions** (13b; it changes D974 for this case). The browser gets the page first, as in a terminal. The page file says "not known" for each age that git did not give yet, and the server writes the file again when all are there. With no server, the file waits for them. The owner has not confirmed it yet. |
 | D1091 | 2026-12-28 | **One pass over the history gives the ages when many are missing** (13b). It replaces two git calls for each part, and only where the tool proves that git gives the same answer; git still answers for a possible new name, for removed lines at a description, and for a merge that no parent explains. The owner has not confirmed it yet. |
 | D1092 | 2026-12-28 | **The hook gives `git add` only the map files that differ from the index** (11a), and not each file of the map. The commit has the same content. The owner has not confirmed it yet. |
+| D1093 | 2026-12-28 | **No write and no delete follows a link** (13a, 09a). A person who got a complete git folder from somebody else could lose files outside of the repository, or get new ones there, when `ikarita open` kept its map of a commit. Each kept file and each file of the working folder is now reached through the handles of its folders; only this user can read a kept file. A cache folder that the person linked on purpose is not used any more: `open` is then slower. A false text in a kept file is known and stays for a later version. The owner has not confirmed it yet. |
+| D1094 | 2026-12-28 | **A `core.hooksPath` inside the repository is never a shared folder** (11b), also when a link leads outside. `ikarita hooks` wrote its hooks through such a link, which a clone can bring. It now writes nothing there and gives the lines to add. The person who linked such a folder on purpose adds the lines too. The owner has not confirmed it yet. |
+| D1095 | 2026-12-28 | **A path with `..` is no link in the page** (12e). A browser resolves it, and the link would go to another repository. The owner has not confirmed it yet. |
 
 # Notes
 

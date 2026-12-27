@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:39:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:10:41+09:00" }
 ---
 
 # Changelog
@@ -46,6 +46,27 @@ nothing said so. Now:
 
 All this is the same in the page of `ikarita open`, in the file of `ikarita open --out` and in a map that
 you share from this version. The second click on `Legend` and the Escape key work as before.
+
+**Security: please update.** All older versions have these faults, `0.1.0-alpha.46` too. We know of no use
+of them.
+
+- **A repository that you got with its `.git` folder** (for example in an archive or on a shared disk)
+  could make `ikarita open` write or delete files outside of the repository, with your rights. It could
+  also make a command wait and never end, or read a file outside and then stop with an error. Now ikarita
+  follows no link below the git folder, and only you can read the files that it keeps there.
+- **A normal `git clone`** is affected in one case that we know: you set `core.hooksPath` to a folder of
+  the repository, that folder is a link, and you run `ikarita hooks`. ikarita then wrote its hooks in the
+  folder that the link names. Now it writes nothing there and gives you the lines to add. We also tested
+  a link in the place of each other file that ikarita writes: nothing changed outside of the repository.
+- In the page, a link to the code could lead to another repository on GitHub, when the `.git` folder came
+  from somebody else. Now such a place is only text.
+
+One thing is not repaired yet: a `.git` folder from somebody else can hold a wrong map of an earlier
+commit, and the view of the changes then shows a wrong text. It is only text. When you do not trust the
+person, use `git clone`.
+
+If you made `.git/ikarita` or its folder `cache` a link yourself, ikarita does not use it any more, and
+`ikarita open` is slower. Links in your home folder, for example `~/.claude`, work as before.
 
 ### When you update from `0.1.0-alpha.46`
 

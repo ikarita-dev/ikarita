@@ -30,7 +30,7 @@ None.
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/history/ages/pass.rs:14`](../../../../../../src/history/ages/pass.rs#L14)
 - [module `ikarita::history::ages::store`](store.md) · approximate · `use` line · [`src/history/ages/pass.rs:15`](../../../../../../src/history/ages/pass.rs#L15)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

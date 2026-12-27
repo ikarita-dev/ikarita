@@ -34,6 +34,7 @@ mod freshness {
     pub mod job_upgrade;
     pub mod kept;
     pub mod kept_descriptions;
+    pub mod links_in_a_clone;
     pub mod managers;
     pub mod merge_setting;
     pub mod merges;

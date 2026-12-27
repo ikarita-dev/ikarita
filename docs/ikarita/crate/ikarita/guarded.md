@@ -25,6 +25,7 @@ None.
 ## Uses
 
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line · [`src/guarded.rs:9`](../../../../src/guarded.rs#L9)
+- [module `ikarita::place`](place.md) · approximate · `use` line, path in the code · [`src/guarded.rs:11`](../../../../src/guarded.rs#L11)
 
 ## Used by
 
@@ -33,7 +34,7 @@ None.
 - [module `ikarita::compare`](compare.md) · approximate · `use` line · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 1 relation of a part inside · [`src/description_file.rs:25`](../../../../src/description_file.rs#L25)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
-- [module `ikarita::history`](history.md) · approximate · 4 relations of parts inside · [`src/history/ages/cache.rs:16`](../../../../src/history/ages/cache.rs#L16)
+- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/ages/calls.rs:11`](../../../../src/history/ages/calls.rs#L11)
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
 - [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/settings.rs:14`](../../../../src/settings.rs#L14)
