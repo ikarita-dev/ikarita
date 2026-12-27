@@ -3,13 +3,14 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{Map, Part, Role, StableName, TableAccess};
+use ikarita_model::{Map, Part, Relation, Role, StableName, TableAccess};
 
 use super::changed::More;
 use super::items::is_folder;
 use super::lines::{Boxes, Pairs};
 use super::{Item, LineLook, Look, all_items};
 use crate::levels::Index;
+use crate::reach::Onward;
 use crate::run::ReaderFacts;
 
 mod below;
@@ -43,6 +44,8 @@ pub struct Work {
     pub schemas: BTreeMap<String, usize>,
     /// The number of the tables of each App.
     pub counts: BTreeMap<StableName, usize>,
+    /// What each file asks through the ones after it (33i).
+    pub onward: Onward,
 }
 
 /// What the code does with a table.
@@ -212,7 +215,8 @@ pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) -> bool {
         .into_iter()
         .filter(closed)
         .filter_map(|item| {
-            let files = Files::new(index, index.find(&item.part)?, work);
+            let relations = index.map.relations.iter();
+            let files = Files::new(index, index.find(&item.part)?, work, relations);
             Some((files.weight()?, Reverse(&item.part), files))
         });
     let Some((_, Reverse(part), files)) = found.max_by_key(|(weight, name, _)| (*weight, *name))
@@ -232,6 +236,21 @@ pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) -> bool {
         item.opened = Some(opened);
     }
     true
+}
+
+/// The rows of a folder when it is the open one of the helpers: none when it
+/// hides no way to a service.
+pub(super) fn rows_of<'a>(
+    index: &'a Index<'a>,
+    at: usize,
+    work: &'a Work,
+    relations: impl Iterator<Item = &'a Relation>,
+) -> Vec<Item> {
+    let files = Files::new(index, at, work, relations);
+    match files.weight() {
+        Some(_) => files.rows().0,
+        None => Vec::new(),
+    }
 }
 
 /// The rows of the open folder of a picture.
@@ -303,7 +322,7 @@ fn files_in(index: &Index, at: usize) -> Vec<usize> {
     let mut found = Vec::new();
     let mut next = index.children[at].clone();
     while let Some(at) = next.pop() {
-        if is_folder(index.part(at)) {
+        if index.is_folder(at) || is_folder(index.part(at)) {
             next.extend(&index.children[at]);
         } else {
             found.push(at);

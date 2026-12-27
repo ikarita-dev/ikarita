@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 
 use super::files::Files;
 use super::row;
+use crate::request::changed::{Choice, More, choose};
 use crate::request::folders::urls;
 use crate::request::numbers::count;
 use crate::request::{Item, Look};
@@ -27,12 +28,7 @@ impl Files<'_> {
                 .files_below(at)
                 .iter()
                 .any(|&at| !urls(self.part(at)).is_empty());
-            (
-                self.is_folder(at),
-                !has_urls,
-                self.part(at).label.as_str(),
-                at,
-            )
+            (self.is_folder(at), !has_urls, self.label(at), at)
         });
         let own: BTreeSet<usize> = all.iter().copied().collect();
         let mut order: Vec<usize> = Vec::new();
@@ -57,39 +53,101 @@ impl Files<'_> {
         order
     }
 
-    /// How many parts directly in the folder have no row.
-    pub(super) fn hidden(&self) -> usize {
-        self.index.children[self.open].len().saturating_sub(MOST)
+    /// The rows of the folder, and what has none. Few parts are in the order
+    /// of the flow; a full folder has the rows that say the most.
+    pub(super) fn rows(&self) -> (Vec<Item>, More) {
+        let is_full = self.index.children[self.open].len() > MOST;
+        if !is_full {
+            let all = self.in_flow(self.open);
+            let mut room = MOST - all.len();
+            let items = all.into_iter().map(|at| {
+                let inside = self.index.children[at].len();
+                let rows = inside.min(MOST_BELOW);
+                if self.is_folder(at) && inside > 0 && rows + HEAD <= room {
+                    room -= rows + HEAD;
+                    return self.frame(at, self.in_flow(at), rows);
+                }
+                self.row(at)
+            });
+            return (items.collect(), More::default());
+        }
+        let all = self.by_rank(self.open);
+        let mut room = MOST;
+        let fits = |at: &&usize| {
+            let rows = self.first_rows(**at);
+            let needs = if rows > 0 { rows + HEAD } else { 1 };
+            let is_free = needs <= room;
+            room = room.saturating_sub(needs);
+            is_free
+        };
+        let most = all.iter().take_while(fits).count();
+        let (shown, more) = self.choose(&all, most);
+        let items = shown.into_iter().map(|at| {
+            let rows = self.first_rows(at);
+            if rows > 0 {
+                return self.frame(at, self.by_rank(at), rows);
+            }
+            let mut item = self.row(at);
+            item.text = item.text.or_else(|| self.used_by(at));
+            item
+        });
+        (items.collect(), more)
     }
 
-    pub(super) fn rows(&self) -> Vec<Item> {
-        let mut all = self.in_flow(self.open);
-        all.truncate(MOST);
-        let mut room = MOST.saturating_sub(all.len());
-        let mut items = Vec::new();
-        for at in all {
-            let mut item = self.row(at);
-            let inside = self.in_flow(at);
-            let rows = inside.len().min(MOST_BELOW);
-            if self.is_folder(at) && !inside.is_empty() && rows + HEAD <= room {
-                room -= rows + HEAD;
-                item.look = Look::Frame;
-                item.text = None;
-                item.about = None;
-                item.more.count = inside.len() - rows;
-                item.items = inside.iter().take(rows).map(|&at| self.row(at)).collect();
-            }
-            items.push(item);
+    /// How many rows a folder in a full folder needs: the ones of the first
+    /// picture that are in it.
+    fn first_rows(&self, at: usize) -> usize {
+        if !self.is_folder(at) {
+            return 0;
         }
-        items
+        let mut inside = self.index.children[at].clone();
+        inside.retain(|&at| {
+            let files = self.files_below(at);
+            files.iter().any(|at| self.helpers.contains_key(at))
+        });
+        inside.len().min(MOST_BELOW)
+    }
+
+    fn frame(&self, at: usize, inside: Vec<usize>, rows: usize) -> Item {
+        let mut item = self.row(at);
+        item.look = Look::Frame;
+        item.text = None;
+        item.about = None;
+        let (shown, more) = self.choose(&inside, rows);
+        item.more = more;
+        item.items = shown.into_iter().map(|at| self.row(at)).collect();
+        item
+    }
+
+    /// The first ones of a list, with the changed ones in the view Change
+    /// (33a).
+    pub(super) fn choose(&self, all: &[usize], room: usize) -> (Vec<usize>, More) {
+        let choices = all.iter().map(|&at| Choice {
+            first: false,
+            changed: self.is_changed(at),
+        });
+        let choices: Vec<Choice> = choices.collect();
+        let order: Vec<usize> = (0..all.len()).collect();
+        let (shown, changed) = choose(&choices, &order, room);
+        let shown = order.into_iter().filter(|at| shown.contains(at));
+        let shown: Vec<usize> = shown.map(|at| all[at]).collect();
+        let count = all.len() - shown.len();
+        (shown, More { count, changed })
+    }
+
+    pub(super) fn is_changed(&self, at: usize) -> bool {
+        self.changed
+            .is_some_and(|own| own.part(self.index.name(at)))
     }
 
     fn row(&self, at: usize) -> Item {
-        let part = self.part(at);
         let end = if self.is_folder(at) { "/" } else { "" };
-        let mut item = row(&part.name, format!("{}{end}", part.label), self.does(at));
-        let description = part.description.as_ref();
-        item.about = description.map(|own| own.summary.clone());
+        let name = format!("{}{end}", self.label(at));
+        let mut item = row(self.index.name(at), name, self.does(at));
+        if !self.index.is_folder(at) {
+            let description = self.part(at).description.as_ref();
+            item.about = description.map(|own| own.summary.clone());
+        }
         item
     }
 

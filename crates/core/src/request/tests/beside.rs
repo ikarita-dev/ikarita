@@ -111,7 +111,7 @@ fn the_picture_of_the_app_has_each_box_of_the_first_level() {
         };
         assert_eq!(count("js-app:packages/"), drawn_libraries, "{case}");
         assert_eq!(count("cron-trigger:"), drawn_jobs, "{case}");
-        assert_eq!(level.more_outside, 1 + jobs - drawn_jobs, "{case}");
+        assert_eq!(level.more_outside.count, 1 + jobs - drawn_jobs, "{case}");
         // The repository and the App are one step.
         assert!(level.path.is_empty(), "{case}");
         let placed = places(&level.page_picture(&core.map, "shop"));

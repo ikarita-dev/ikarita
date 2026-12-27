@@ -6,16 +6,19 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{Role, StableName};
 
-use super::changed::More;
+use super::changed::{Changed, More};
 use super::level::{line, shown_lines};
 use super::{Item, LineLook, Look, Request, all_items};
 use crate::levels::{Band, Level, LevelLine, MapLevels, PictureBox};
 
+mod asks;
 mod files;
 mod layout;
 mod lines;
 mod outside;
+mod rank;
 mod rows;
+mod stores;
 mod tables;
 mod words;
 
@@ -36,18 +39,46 @@ pub struct Inside {
 }
 
 /// The level of an open folder with its picture; the level as it is when the
-/// open part is no folder of an App.
+/// open part is no folder of an App. With `changed`, the level also has its
+/// picture of the view Change when this one hides something that changed.
 pub(super) fn with_inside(
     now: &MapLevels,
     before: Option<&MapLevels>,
+    changed: Option<&Changed>,
     work: &super::Work,
     level: Level,
 ) -> Level {
-    let Some(files) = Files::new(now, work, level.open.as_ref()) else {
+    let mut best = make(now, before, None, work, level.clone());
+    let hides = best.request.as_ref().is_some_and(|request| {
+        let sides = request.inside.iter();
+        let sides = sides.flat_map(|own| [&own.left, &own.right]);
+        let all = sides.chain([&request.items]).flat_map(|own| all_items(own));
+        all.map(|item| item.more)
+            .chain([request.more])
+            .any(|more| more.count > 0)
+    });
+    if hides && changed.is_some() {
+        let own = make(now, before, changed, work, level);
+        if own.request != best.request {
+            best.in_change = Some(Box::new(own));
+        }
+    }
+    best
+}
+
+fn make(
+    now: &MapLevels,
+    before: Option<&MapLevels>,
+    changed: Option<&Changed>,
+    work: &super::Work,
+    level: Level,
+) -> Level {
+    let open = level.open.as_ref();
+    let Some(files) = Files::new(now, work, open, changed) else {
         return level;
     };
-    let old = before.and_then(|before| Files::new(before, work, level.open.as_ref()));
-    let mut items = files.rows();
+    let old = before.and_then(|before| Files::new(before, work, open, None));
+    let (mut items, more) = files.rows();
     if let Some(old) = &old {
         rows::add_removed(&mut items, &files, old);
     }
@@ -70,6 +101,10 @@ pub(super) fn with_inside(
         old_pairs = removed.pairs.keys().cloned().collect();
     }
     words::requests(&mut items, &mut inside, &found);
+    let more_outside = More {
+        count: found.hidden,
+        changed: 0,
+    };
     let mut lines: BTreeMap<(StableName, StableName), (LevelLine, LineLook)> = BTreeMap::new();
     for (own, index, gone) in [(found, &now.index, false)]
         .into_iter()
@@ -98,17 +133,19 @@ pub(super) fn with_inside(
             .iter()
             .filter(|item| !item.removed && !drawn.contains_key(&item.part))
             .count();
-    let notes = files.notes(&drawn, &boxes);
+    let (notes, lists) = files.notes(&drawn, &boxes);
     Level {
         boxes,
         lines,
         facts,
+        more_outside,
         request: Some(Request {
             items,
-            more: files.more,
+            more,
             lines: looks,
             before: old_pairs,
             notes,
+            lists,
             inside: Some(inside),
         }),
         ..level

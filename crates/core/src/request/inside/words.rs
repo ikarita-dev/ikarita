@@ -24,6 +24,14 @@ impl Files<'_> {
         let runs_in = part.facts.iter().find(|fact| fact.name == FactName::RunsIn);
         let runs_in = runs_in.map(|fact| fact.value.as_str());
         let own = urls(part);
+        // The same words as in the first picture.
+        if let Some((_, words)) = self.helpers.get(&at) {
+            let more = self.tables(at).and_then(|own| tables::asks(own, true));
+            let more = more.filter(|_| !words.starts_with("asks"));
+            let mut words = vec![words.clone()];
+            words.extend(more);
+            return Some(words.join(" · "));
+        }
         let mut words: Vec<String> = match own.as_slice() {
             [] => Vec::new(),
             [first] => vec![first.clone()],
@@ -34,6 +42,9 @@ impl Files<'_> {
             [] => {}
             [only] => words.push(only.clone()),
             more => words.push(count(more.len(), "action", "actions")),
+        }
+        if self.work.sign_ins.contains(&part.code.path) {
+            words.push("signs in".to_owned());
         }
         for own in self.from(at) {
             let to = self.part(own.to);
@@ -68,6 +79,10 @@ impl Files<'_> {
     /// The same for a file outside the folder: it has no line for its
     /// description.
     pub(super) fn does_outside(&self, at: usize) -> Option<String> {
+        let mut found = self.from(at).flat_map(|own| &own.relation.found);
+        if found.any(|found| found.fact == FactKind::RunsRoute) {
+            return Some("runs before the routes".to_owned());
+        }
         self.does(at).or_else(|| {
             let used: Vec<usize> = self
                 .from(at)

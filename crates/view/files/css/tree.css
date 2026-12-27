@@ -18,22 +18,18 @@
 }
 
 /* The icon of `Share position` (D168). */
-.share-icon { flex-shrink: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
+.share-icon { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
 
 /* The path: each item but the open part becomes narrower when the path
    is too long; the open part is never cut. */
-.path { display: flex; align-items: center; gap: 6px; overflow: hidden; }
+.path { gap: 6px; overflow: hidden; }
 .crumb {
   flex: 0 1 auto;
   min-width: 0;
   padding: 3px 8px;
-  border: 1px solid var(--line-bright);
   background: var(--panel);
   font-size: 12.5px;
   font-weight: 600;
-  white-space: nowrap;
-  color: var(--soft);
-  cursor: pointer;
 }
 .crumb:hover { text-decoration: underline; }
 .crumb.current, .crumb.current:hover {
@@ -46,7 +42,7 @@
 }
 .crumb.current .crumb-kind { color: color-mix(in srgb, var(--bg) 72%, var(--text)); }
 @media (max-width: 760px) { .crumb-kind { display: none; } }
-.crumb-sign { flex-shrink: 0; font-size: 15px; color: var(--quiet); }
+.crumb-sign { font-size: 15px; }
 .crumb.flash { animation: flash 450ms ease-out; }
 @keyframes flash {
   from { outline: 2px solid var(--soft); outline-offset: 2px; }
@@ -57,15 +53,10 @@
 .tree { outline: none; }
 .row {
   position: relative;
-  display: flex;
-  align-items: center;
   gap: 5px;
   height: 24px;
   padding-right: 6px;
   font-size: 12.5px;
-  white-space: nowrap;
-  color: var(--soft);
-  cursor: pointer;
   outline: none;
 }
 /* `display: block`, not the flex box of `.name` in the bar: the name is
@@ -79,19 +70,17 @@
 .row.outside { margin-top: 8px; border-top: 1px solid var(--line); }
 .row.outside .name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
 .row.repository .name { font-weight: 600; }
-.repo-icon { flex-shrink: 0; width: 14px; height: 14px; border: 2px solid var(--text); }
+.repo-icon { width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev {
-  flex-shrink: 0;
   width: 12px;
   font-size: 14px;
   line-height: 16px;
   text-align: center;
-  color: var(--quiet);
   transition: transform 0.12s;
 }
 .chev:not(.none):hover { background: var(--panel-3); color: var(--text); }
 .chev.turned { transform: rotate(90deg); }
-.icon { flex-shrink: 0; overflow: visible; }
+.icon { overflow: visible; }
 .icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
 .icon path.extra { fill: none; }
 /* A folder row (D167): an outline, and a quiet final `/`. */
@@ -122,7 +111,6 @@
 /* A mark in a row (12c, "The marks in the tree"). */
 .tmark {
   margin-left: auto;
-  flex-shrink: 0;
   min-width: 17px;
   height: 16px;
   padding: 0 3px;
@@ -139,17 +127,15 @@
 /* The tip of the copy, under the right end of the bar. Not fixed: in a
    frame, WebKit then keeps the wheel and the page around does not scroll. */
 .tip {
-  position: absolute;
   right: 14px;
   top: 56px;
   z-index: 10;
   max-width: 640px;
   padding: 8px 12px;
   font-size: 12px;
-  color: var(--soft);
 }
 .tip strong { color: var(--text); }
-.tip-command { display: block; margin: 2px 0 6px; overflow-wrap: anywhere; color: var(--text); }
+.tip-command { display: block; margin: 2px 0 6px; color: var(--text); }
 .tip-command:last-child { margin-bottom: 0; }
 .tip-line { margin-top: 6px; }
 /* The message of Share in a local page (D192). */
@@ -159,7 +145,6 @@
   min-width: 480px;
   margin: 4px 0 0;
   padding: 3px 6px;
-  border: 1px solid var(--line-bright);
   border-radius: 0;
   background: var(--code-bg);
   font: 12px var(--mono);
@@ -172,12 +157,10 @@
 
 /* The live region: read, not seen. */
 .live {
-  position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

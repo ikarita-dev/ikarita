@@ -29,7 +29,6 @@
   background-position: var(--dot-x, 0) var(--dot-y, 0);
 }
 .map {
-  position: absolute;
   inset: 0;
   display: block;
   width: 100%;
@@ -51,28 +50,21 @@
 }
 
 .facts {
-  position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  display: flex;
-  align-items: center;
   gap: 12px;
   height: 32px;
   padding: 0 200px 0 14px;
   background: var(--chrome);
   border-top: 1px solid var(--line);
   font-size: 12px;
-  color: var(--quiet);
 }
 .facts .facts-text { min-width: 0; white-space: nowrap; }
 
 .size {
-  position: absolute;
   right: 8px;
   bottom: 4px;
-  display: flex;
-  align-items: center;
   gap: 6px;
 }
 .size .tool { padding: 1px 8px; font-size: 12px; }

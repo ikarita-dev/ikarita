@@ -15,7 +15,7 @@ use std::collections::{BTreeSet, HashSet};
 use ikarita_model::{Map, Relation, StableName};
 
 use crate::flow::{Flow, FlowPicture};
-use crate::request::{Changed, Request, Work, with_request};
+use crate::request::{Changed, More, Request, Work, with_request};
 use crate::tree::TopFolder;
 
 pub(crate) use beside::with_beside;
@@ -170,7 +170,7 @@ pub struct Level {
     pub facts: LevelFacts,
     /// How many parts outside the App have no box: the head says it, and the
     /// list has them (D1078).
-    pub more_outside: usize,
+    pub more_outside: More,
     /// The folders and the parts that contain the open part, from the
     /// highest, then the open part: the path of the picture (20b).
     pub path: Vec<StableName>,

@@ -206,6 +206,7 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
             with_flows(levels, now, before, changed.as_ref()),
             now,
             before,
+            changed.as_ref(),
         ),
         &now.map,
         &now.tables,
@@ -226,7 +227,7 @@ pub fn made_levels(now: &CoreMap, compared: Option<&Map>) -> Vec<Level> {
         &now.work,
     );
     with_data(
-        with_beside(with_flows(levels, now, compared, None), now, compared),
+        with_beside(with_flows(levels, now, compared, None), now, compared, None),
         &now.map,
         &now.tables,
     )
@@ -266,7 +267,7 @@ fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Ch
     // The committed map keeps one picture for each part (33b).
     if folders.is_some() {
         levels = with_flows(levels, now, Some(&before.map), Some(&changed));
-        levels = with_beside(levels, now, Some(&before.map));
+        levels = with_beside(levels, now, Some(&before.map), Some(&changed));
     }
     let levels = levels
         .iter()

@@ -6,6 +6,9 @@
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 
+mod far;
+
+use self::far::Far;
 use super::shapes::{GRID, Rect};
 
 /// The cost of one step, of a corner, of a step on a different line, of a
@@ -72,6 +75,7 @@ pub(super) struct Router {
     /// True to look near the second box first: the same cost in less time, and
     /// at times another one of two routes with the same cost.
     pub direct: bool,
+    frames: Vec<Rect>,
 }
 
 impl Router {
@@ -88,6 +92,7 @@ impl Router {
             avoided: vec![false; count],
             used: [vec![Used::No; count], vec![Used::No; count]],
             direct: false,
+            frames: Vec::new(),
         }
     }
 
@@ -139,6 +144,7 @@ impl Router {
 
     /// A line passes this border only when it must.
     pub(super) fn frame(&mut self, rect: &Rect) {
+        self.frames.push(*rect);
         let wide = Rect {
             x: rect.x - GRID,
             y: rect.y - GRID,
@@ -215,18 +221,8 @@ impl Router {
             let y = i32::try_from(at / columns).unwrap_or(0) * GRID;
             rect.has(x, y)
         };
-        // The least cost from a point to the second box.
-        let left = |at: usize| {
-            if !self.direct {
-                return 0;
-            }
-            let columns = usize::try_from(self.columns).unwrap_or(1);
-            let x = i32::try_from(at % columns).unwrap_or(0) * GRID;
-            let y = i32::try_from(at / columns).unwrap_or(0) * GRID;
-            let away = |value: i32, low: i32, high: i32| (low - value).max(value - high).max(0);
-            let far = away(x, to.rect.x, to.rect.right()) + away(y, to.rect.y, to.rect.bottom());
-            far.unsigned_abs() / GRID.unsigned_abs() * STEP
-        };
+        let far = Far::new(self, &from.rect, &to.rect);
+        let left = |at: usize| far.least(at);
         for (at, out, off) in self.ports(from) {
             let state = at * 4 + out;
             best[state] = off;

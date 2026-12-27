@@ -11,7 +11,7 @@ use super::{Band, Level, LevelLine, PictureBox, page_home};
 use crate::addresses;
 use crate::build::CoreMap;
 use crate::flow::{folder_box, service_word};
-use crate::request::{JOBS, LineLook};
+use crate::request::{Changed, JOBS, LineLook, More};
 
 /// The most other Apps with a full box, and the most small boxes more: with
 /// more of them, the picture is too small to read.
@@ -29,6 +29,7 @@ pub(crate) fn with_beside(
     mut levels: Vec<Level>,
     now: &CoreMap,
     before: Option<&Map>,
+    changed: Option<&Changed>,
 ) -> Vec<Level> {
     let in_root = |app: &StableName| now.tree.folders.get(app).is_none_or(|path| path == ".");
     let Some(home) = page_home(now).filter(in_root) else {
@@ -61,9 +62,22 @@ pub(crate) fn with_beside(
         first: &first,
         old: old.as_ref(),
     };
-    beside.add(level);
-    let others = [&mut level.in_change, &mut level.in_full];
-    others.into_iter().flatten().for_each(|own| beside.add(own));
+    let mut in_change = level.in_change.take();
+    let same = changed.map(|_| Box::new(level.clone()));
+    beside.add(level, None);
+    level
+        .in_full
+        .iter_mut()
+        .for_each(|own| beside.add(own, None));
+    let is_same = in_change.is_none();
+    if let Some(mut own) = in_change.take().or(same) {
+        beside.add(&mut own, changed);
+        // The view Change has its own picture when the first one hides a
+        // change (33a).
+        if !is_same || own.more_outside.changed > 0 || own.boxes != level.boxes {
+            level.in_change = Some(own);
+        }
+    }
     for level in &mut levels {
         level.path.retain(|name| name != &home);
         let others = [&mut level.in_change, &mut level.in_full];
@@ -123,7 +137,8 @@ impl Beside<'_> {
         })
     }
 
-    fn add(&self, level: &mut Level) {
+    fn add(&self, level: &mut Level, changed: Option<&Changed>) {
+        let is_changed = |item: &PictureBox| changed.is_some_and(|own| own.part(&item.part));
         if level.request.is_none() && level.flow.is_none() {
             return;
         }
@@ -145,7 +160,10 @@ impl Beside<'_> {
         }
         let mut others: Vec<&PictureBox> = self.first.boxes.iter().collect();
         others.retain(|item| item.band != Band::Code && !was.contains(&item.part));
-        others.sort_by_key(|item| (self.rank(&item.part), item.removed, &item.part));
+        others.sort_by_key(|item| {
+            let is_same = !is_changed(item);
+            (self.rank(&item.part), is_same, item.removed, &item.part)
+        });
         // The stores all have a box. The jobs that a part of the App runs are
         // in the picture already: they count too.
         let is_job = |name: &StableName| self.rank(name) == JOB;
@@ -160,7 +178,10 @@ impl Beside<'_> {
             *count += 1;
             *count <= MOST
         });
-        level.more_outside = hidden.iter().filter(|item| !item.removed).count();
+        level.more_outside = More {
+            count: hidden.iter().filter(|item| !item.removed).count(),
+            changed: hidden.iter().filter(|item| is_changed(item)).count(),
+        };
         for item in others {
             let band = match item.outside || item.band == Band::Job {
                 true => Band::UsedByLevel,

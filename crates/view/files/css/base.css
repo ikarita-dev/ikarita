@@ -20,14 +20,10 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 
 /* A tool button. */
 .tool {
-  flex-shrink: 0;
-  border: 1px solid var(--line-bright);
   background: var(--panel);
   padding: 5px 10px;
   font-weight: 600;
   font-size: 13px;
-  color: var(--soft);
-  cursor: pointer;
 }
 .tool:hover, .tool[aria-pressed="true"], .card-size:hover, .card-button:hover, .crumb:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
 
@@ -43,9 +39,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 
 /* A segment: one border around its buttons. */
 .segment {
-  flex-shrink: 0;
   display: inline-flex;
-  border: 1px solid var(--line-bright);
   background: var(--panel);
 }
 .segment button {
@@ -65,3 +59,15 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
    the view tabs. */
 .ground button { padding: 5px 9px; font-weight: 500; }
 .ground button[aria-pressed="true"] { background: var(--accent-wash); color: var(--accent-strong); }
+
+/* What many areas share, one time each: a rule of an area comes later, so it
+   wins. */
+.bar, .name, .facts, .size, .l1, .l4, .item-head, .frame-row, .more-row, .legend-head, .path, .row, .card-size, .card-kind, .card-heading, .neighbour-head { display: flex; align-items: center; }
+.summary, .owner-path, .route, .way-words, .way-place, .tip-command, .card-label, .doc, .fact, .entry-label, .used-path, .part-link, .place, .stable-name { overflow-wrap: anywhere; }
+.tool, .segment, .bar, .name, .note, .l1, .role-sign, .chip, .label, .l4, .badge, .inside, .item-text, .route-count, .aside-word, .way-number, .way-lines, .share-icon, .crumb-sign, .repo-icon, .chev, .icon, .tmark, .line-sample { flex-shrink: 0; }
+.tool, .segment, .chip, .badge, .inside, .route-field, .crumb, .tip-field, .card-size, .card-button { border: 1px solid var(--line-bright); }
+.l1, .label, .inside, .fact-line, .crumb, .row, .live { white-space: nowrap; }
+.map, .facts, .size, .legend, .sign-sample, .tip, .live, .card, .card-size, .entry-badge { position: absolute; }
+.tool, .box, .inside, .more-row, .route, .crumb, .row, .card-size, .card-button, .part-link { cursor: pointer; }
+.tool, .chip, .summary, .badge, .route-page, .crumb, .row, .tip, .card-size, .count-chip, .doc, .block, .limit, .tag, .place { color: var(--soft); }
+.note, .facts, .slash, .item-text, .aside-word, .owner-path, .route-method, .way-packages, .legend-version, .crumb-sign, .chev, .text-from, .agent-will, .used-path, .none-here, .stable-name { color: var(--quiet); }

@@ -3,13 +3,14 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{Map, StableName};
+use ikarita_model::{Map, Role, StableName};
 
 use super::folders::Folders;
 use super::index::Index;
 use super::lines::{Lines, boxes, lines_by_level};
 use super::{Level, LevelFacts, LevelLine, PictureBox, RelationKey};
 use crate::flow::Flow;
+use crate::request::{More, is_folder};
 
 /// The tree of one map and the lines of each of its levels.
 pub(crate) struct MapLevels<'a> {
@@ -18,6 +19,10 @@ pub(crate) struct MapLevels<'a> {
     /// The numbers of the relations with an end at each part; none with no
     /// folders.
     pub near: Vec<Vec<usize>>,
+    /// The two ends of each relation; none with no folders.
+    pub ends: Vec<Option<(usize, usize)>>,
+    /// The part of each file, by its path; none with no folders.
+    pub files: HashMap<&'a str, usize>,
 }
 
 /// No line: the lines of a level that has none.
@@ -30,14 +35,30 @@ impl<'a> MapLevels<'a> {
         let index = Index::with_folders(map, folders);
         let lines = lines_by_level(&index);
         let mut near = vec![Vec::new(); index.len()];
+        let mut ends = Vec::new();
         for (number, relation) in map.relations.iter().enumerate() {
-            for name in [&relation.from, &relation.to] {
-                if let Some(at) = index.find(name).filter(|_| folders.is_some()) {
-                    near[at].push(number);
-                }
+            if folders.is_none() {
+                break;
+            }
+            let both = [&relation.from, &relation.to].map(|name| index.find(name));
+            for at in both.into_iter().flatten() {
+                near[at].push(number);
+            }
+            ends.push(both[0].zip(both[1]));
+        }
+        let mut files = HashMap::new();
+        for (at, part) in map.parts.iter().enumerate().filter(|_| folders.is_some()) {
+            if part.role == Role::Inside && !is_folder(part) {
+                files.entry(part.code.path.as_str()).or_insert(at);
             }
         }
-        MapLevels { index, lines, near }
+        MapLevels {
+            index,
+            lines,
+            near,
+            ends,
+            files,
+        }
     }
 
     /// The lines of the level of `open`.
@@ -209,7 +230,7 @@ pub(crate) fn level(
         boxes: all_boxes.into_values().collect(),
         lines: all_lines.into_values().collect(),
         facts,
-        more_outside: 0,
+        more_outside: More::default(),
         path,
         request: None,
         flow: None,

@@ -50,7 +50,7 @@ pub(crate) fn with_request(
         .find(&app)
         .filter(|&at| !index.is_folder(at) && index.part(at).role == Role::App)
     else {
-        return with_inside(now, before, work, level);
+        return with_inside(now, before, changed, work, level);
     };
     let builder = Builder {
         now: index,
@@ -289,6 +289,7 @@ fn make(
             lines: looks,
             before: old,
             notes: BTreeMap::new(),
+            lists: BTreeMap::new(),
             inside: None,
         }),
         ..level

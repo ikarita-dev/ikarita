@@ -201,6 +201,12 @@ impl<'f> Uses<'f> {
         }
     }
 
+    /// What the code at this stop does for sure.
+    pub(super) fn sure_at(&self, stop: &Stop) -> impl Iterator<Item = &WayUse> {
+        let all = self.at.get(stop).into_iter().flatten();
+        all.filter(|own| own.sure).map(|own| &own.what)
+    }
+
     /// The lines of the function at this stop.
     pub(super) fn lines(&self, stop: &Stop) -> Option<&'f FunctionLines> {
         self.functions.get(stop).copied()

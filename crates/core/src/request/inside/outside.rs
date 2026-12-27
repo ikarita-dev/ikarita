@@ -7,6 +7,7 @@ use ikarita_model::{FactKind, Role};
 
 use super::files::Files;
 use super::row;
+use crate::request::changed::More;
 use crate::request::numbers::count;
 use crate::request::{Item, Look, all_items};
 
@@ -136,13 +137,9 @@ impl Files<'_> {
     }
 
     fn outside(&self, at: usize, group: &Group, is_left: bool, room: &mut usize) -> Item {
-        let name = &self.part(at).name;
+        let name = self.index.name(at);
         if !self.is_folder(at) && self.index.children[at].is_empty() {
-            let text = match group.first {
-                true => Some("runs before the routes".to_owned()),
-                false => self.does_outside(at),
-            };
-            return row(name, self.path(at), text);
+            return row(name, self.path(at), self.does_outside(at));
         }
         let mut files: Vec<(usize, usize)> = match is_left {
             true => group.callers.iter().map(|&at| (0, at)).collect(),
@@ -152,6 +149,10 @@ impl Files<'_> {
             }
         };
         files.sort_unstable();
+        // With too many of them, the ones that ask the most.
+        if files.len() > MOST.min(*room) {
+            files.sort_by_cached_key(|&(_, at)| (self.rank(at), at));
+        }
         let all = files.len();
         let mut item = row(name, self.path(at), None);
         if is_left && (all > CALLERS || group.first) || *room == 0 {
@@ -162,13 +163,14 @@ impl Files<'_> {
             });
             return item;
         }
-        files.truncate(MOST.min(*room));
+        let files: Vec<usize> = files.into_iter().map(|(_, at)| at).collect();
+        let (files, more) = self.choose(&files, MOST.min(*room));
         *room -= files.len();
         let folder = self.path(at);
         item.look = Look::Frame;
         item.items = files
             .iter()
-            .map(|&(_, own)| {
+            .map(|&own| {
                 let path = self.path(own);
                 let name = path.strip_prefix(&folder).unwrap_or(&self.part(own).label);
                 row(
@@ -178,7 +180,16 @@ impl Files<'_> {
                 )
             })
             .collect();
-        item.more.count = all - files.len() + group.named.len();
+        let named = if is_left {
+            &BTreeSet::new()
+        } else {
+            &group.named
+        };
+        let changed = named.iter().filter(|at| self.is_changed(**at));
+        item.more = More {
+            count: more.count + named.len(),
+            changed: more.changed + changed.count(),
+        };
         let below = self.files_below(at).len();
         item.text = (!is_left && below > 0).then(|| {
             let used = all + group.named.len();

@@ -6,7 +6,6 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{Role, StableName};
 
 use super::files::{Files, Use};
-use super::tables;
 use super::words::REQUESTS;
 use crate::flow::service_word;
 use crate::request::LineLook;
@@ -25,6 +24,8 @@ pub(super) type Drawn = BTreeMap<StableName, bool>;
 #[derive(Default)]
 pub(super) struct Lines {
     pub pairs: BTreeMap<(StableName, StableName), Line>,
+    /// The services with no box.
+    pub hidden: usize,
 }
 
 #[derive(Clone, Default)]
@@ -35,7 +36,7 @@ pub(super) struct Line {
 
 impl Files<'_> {
     /// The box of a part, and whether it is the box of the part itself.
-    fn drawn(&self, at: usize, drawn: &Drawn) -> Option<(StableName, bool)> {
+    pub(super) fn drawn(&self, at: usize, drawn: &Drawn) -> Option<(StableName, bool)> {
         let chain = &self.index.chains[at];
         let mut near = chain.iter().rev().enumerate();
         let found = near.find(|(_, own)| drawn.contains_key(self.index.name(**own)));
@@ -94,16 +95,7 @@ impl Files<'_> {
             };
             (!above(&from.0, &to.0) && !above(&to.0, &from.0)).then_some((from, to))
         };
-        let outside = drawn.keys().filter_map(|name| self.index.find(name));
-        let outside: Vec<usize> = outside
-            .filter(|at| !self.own.contains(at) && !self.is_folder(*at))
-            .collect();
-        // The files outside: only their lines to the tables and the services.
-        let more = outside.iter().flat_map(|&at| {
-            let own = self.from(at);
-            own.filter(|own| matches!(self.part(own.to).role, Role::Outside | Role::Data))
-        });
-        for own in self.uses().into_iter().chain(more) {
+        for own in self.uses() {
             let Some(((from, a), (to, b))) = in_picture(&own) else {
                 continue;
             };
@@ -117,15 +109,37 @@ impl Files<'_> {
         for (at, _) in self.runs_above() {
             self.run_all(at, drawn, found);
         }
-        for at in drawn.keys().filter_map(|name| self.index.find(name)) {
-            if let Some((store, number)) = self.store(at) {
-                let word = self.tables(at).and_then(|own| tables::asks(own, false));
-                let pair = (self.part(at).name.clone(), self.part(store).name.clone());
-                let line = found.pairs.entry(pair).or_default();
-                if line.behind.is_empty() {
-                    line.behind.push(number);
+        self.join_callers(drawn, found);
+        self.add_asks(drawn, found);
+    }
+
+    /// A box outside that uses many rows has one line, to the folder: a closed
+    /// folder says how many files use it, and the code before the routes runs
+    /// for each URL.
+    fn join_callers(&self, drawn: &Drawn, found: &mut Lines) {
+        let closed = drawn.iter().filter(|(_, is_frame)| !**is_frame);
+        let closed = closed.map(|(name, _)| name);
+        for name in closed.filter(|name| !self.is_own(name)) {
+            let is_shown = |(pair, line): (&(StableName, StableName), &Line)| {
+                (pair.0 == *name && self.is_own(&pair.1) && !line.look.quiet).then(|| pair.clone())
+            };
+            let pairs: Vec<_> = found.pairs.iter().filter_map(is_shown).collect();
+            if pairs.len() <= REQUESTS {
+                continue;
+            }
+            let open = self.index.name(self.open).clone();
+            for pair in pairs {
+                let Some(line) = found.pairs.remove(&pair) else {
+                    continue;
+                };
+                for number in line.behind {
+                    add(
+                        found,
+                        (name.clone(), open.clone()),
+                        number,
+                        line.look.clone(),
+                    );
                 }
-                line.look = LineLook { word, quiet: false };
             }
         }
     }
@@ -143,9 +157,9 @@ impl Files<'_> {
             word: Some("runs".to_owned()),
             quiet: false,
         };
-        let name = &self.part(at).name;
+        let name = self.index.name(at);
         let rows = self.own.iter().filter_map(|&at| {
-            let has_urls = !urls(self.part(at)).is_empty();
+            let has_urls = !self.is_folder(at) && !urls(self.part(at)).is_empty();
             self.drawn(at, drawn)
                 .filter(|own| has_urls && drawn.contains_key(&own.0))
         });
@@ -230,7 +244,12 @@ impl Files<'_> {
     }
 }
 
-fn add(found: &mut Lines, pair: (StableName, StableName), number: usize, look: LineLook) {
+pub(super) fn add(
+    found: &mut Lines,
+    pair: (StableName, StableName),
+    number: usize,
+    look: LineLook,
+) {
     match found.pairs.get_mut(&pair) {
         None => {
             let behind = vec![number];

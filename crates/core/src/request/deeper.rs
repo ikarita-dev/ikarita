@@ -79,11 +79,12 @@ impl Level {
         let app = app.filter(|_| self.request.is_none());
         let Some(app) = app.filter(|app| apps_with_request(map).contains(&app.name)) else {
             let mut picture = picture.with_top(map, facts, tree);
-            if let (1.., Some(head)) = (self.more_outside, &mut picture.head) {
-                head.push_str(&format!(
-                    " · {} more outside, in the list",
-                    self.more_outside
-                ));
+            let more = self.more_outside;
+            if let (1.., Some(head)) = (more.count + more.changed, &mut picture.head) {
+                head.push_str(&format!(" · {} more outside, in the list", more.count));
+                if more.changed > 0 {
+                    head.push_str(&format!(", {} changed", more.changed));
+                }
             }
             return places(&picture);
         };

@@ -85,7 +85,7 @@ impl Drawing<'_> {
             name: None,
             text: self.request.notes.get(&item.part).cloned(),
             kind: None,
-            aside: None,
+            aside: self.request.lists.get(&item.part).cloned(),
         }));
         let looks = &self.request.lines;
         let lines = routed

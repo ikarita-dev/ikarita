@@ -39,6 +39,7 @@ pub(crate) use changed::choose_rows;
 pub(crate) use data::{Tables, tables, with_data};
 pub(crate) use deeper::{app_of, apps_that_answer};
 pub use inside::Inside;
+pub(crate) use items::is_folder;
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
 pub(crate) use lines::JOBS;
@@ -63,6 +64,8 @@ pub struct Request {
     pub before: BTreeSet<(StableName, StableName)>,
     /// The words on a box outside the App: `7 tables` (33f).
     pub notes: BTreeMap<StableName, String>,
+    /// The complete list of the tables of a database, for its card (33i).
+    pub lists: BTreeMap<StableName, String>,
     /// The sides of the picture of an open folder (33i).
     pub inside: Option<Inside>,
 }

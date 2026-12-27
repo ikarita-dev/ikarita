@@ -21,7 +21,6 @@
 .facts .legend-button[aria-expanded="true"] { background: var(--text); }
 
 .legend {
-  position: absolute;
   left: 12px;
   bottom: 40px;
   z-index: 3;
@@ -34,7 +33,7 @@
 /* The page scrolls sideways below 1024 px (12a): the panel does not. */
 @media (max-width: 1023px) { .legend { position: fixed; max-height: 70vh; } }
 /* The head stays when the list scrolls. */
-.legend-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 0 8px; background: var(--raise); }
+.legend-head { position: sticky; top: 0; justify-content: space-between; padding: 10px 0 8px; background: var(--raise); }
 .legend-heading { margin: 0; }
 .legend-entries li {
   display: grid;
@@ -53,7 +52,6 @@
   padding-top: 8px;
   border-top: 1px solid var(--line);
   font: 400 10.5px/14px var(--mono);
-  color: var(--quiet);
 }
 
 /* Under it, when the committed map is older: a line and a dot on
@@ -88,7 +86,6 @@
 .sample.line.m-new { border-top-color: var(--new); opacity: 1; }
 .sample.line.m-removed { border-top: 2px dashed var(--removed); opacity: 1; }
 .sign-sample {
-  position: absolute;
   left: 7px;
   top: -7px;
   width: 12px;
