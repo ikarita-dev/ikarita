@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:58:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:10:41+09:00" }
 ---
 
 # Changelog
@@ -52,8 +52,8 @@ of them.
 
 - **A repository that you got with its `.git` folder** (for example in an archive or on a shared disk)
   could make `ikarita open` write or delete files outside of the repository, with your rights. It could
-  also make a command wait and never end. Now ikarita follows no link below the git folder, and only you
-  can read the files that it keeps there.
+  also make a command wait and never end, or read a file outside and then stop with an error. Now ikarita
+  follows no link below the git folder, and only you can read the files that it keeps there.
 - **A normal `git clone`** is affected in one case that we know: you set `core.hooksPath` to a folder of
   the repository, that folder is a link, and you run `ikarita hooks`. ikarita then wrote its hooks in the
   folder that the link names. Now it writes nothing there and gives you the lines to add. We also tested

@@ -141,7 +141,7 @@ impl Git {
 
     /// The paths of the entries of stage 0 whose mode is a regular file:
     /// `git ls-files -z --stage` on the index (step 3). A symbolic link and
-    /// a submodule are not exported. With the blob of each.
+    /// a submodule are not exported, nor a path outside of the repository. With the blob of each.
     fn regular_files(
         &self,
         top: &Path,
@@ -161,8 +161,9 @@ impl Git {
                 let mode = fields.next()?;
                 let blob = fields.next()?;
                 let stage = fields.next()?;
-                let regular = REGULAR.contains(&mode) && stage == b"0";
-                let path = || String::from_utf8(entry[tab + 1..].to_vec()).ok();
+                let path = &entry[tab + 1..];
+                let regular = REGULAR.contains(&mode) && stage == b"0" && is_inside(path);
+                let path = || String::from_utf8(path.to_vec()).ok();
                 let path = regular.then(path)??;
                 Some((path, String::from_utf8_lossy(blob).into_owned()))
             })
@@ -189,6 +190,17 @@ impl Git {
     }
 }
 
+/// True for a path inside the repository: each name is not empty, not `.` and
+/// not `..`. Git never writes another path in an index, but an index that
+/// somebody else made can have one, and git gives it as it is. A nested
+/// repository has one `/` at its end.
+pub(crate) fn is_inside(path: &[u8]) -> bool {
+    path.strip_suffix(b"/")
+        .unwrap_or(path)
+        .split(|byte| *byte == b'/')
+        .all(|name| !matches!(name, b"" | b"." | b".."))
+}
+
 /// Makes an empty file in the exported tree. A disk that ignores the letter
 /// case can have it already, from another path.
 fn make_empty(path: &Path) -> Result<(), GitError> {
@@ -199,5 +211,22 @@ fn make_empty(path: &Path) -> Result<(), GitError> {
     match OpenOptions::new().write(true).create_new(true).open(path) {
         Err(error) if error.kind() != ErrorKind::AlreadyExists => Err(failed(error)),
         _ => Ok(()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_inside;
+
+    #[test]
+    fn a_path_inside_the_repository() {
+        for path in ["a", "a/b.rs", "a/nested/", "..a/b..", ".hidden/x", "a\\b"] {
+            assert!(is_inside(path.as_bytes()), "{path}");
+        }
+        for path in [
+            "", "/", "/a", "../a", "a/../b", "a/..", "./a", "a//b", "a//",
+        ] {
+            assert!(!is_inside(path.as_bytes()), "{path}");
+        }
     }
 }
