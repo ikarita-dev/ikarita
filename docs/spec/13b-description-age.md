@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:00:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:01:37+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -109,7 +109,8 @@ For a commit C of the step above:
   ```
 
   The count is the number of output lines that match
-  `^[0-9a-f]{40,64}( |$)`; each other line is ignored. A commit that only moves the
+  `^[0-9a-f]{40,64}( |$)`; each other line is ignored. When C is `HEAD`, the count is 0
+  with no call, because git refuses an empty list of commits here. A commit that only moves the
   module (lines added above it) does not count (verified).
 - For each other code part: the files are its `files`, plus the file of
   each range of its description when it is not in `files` (so a Go module
@@ -325,8 +326,8 @@ the line does not come to the commit. For a span, the pass proves only the count
 It was compared with the two calls for each part at about 1 000 commits: a merge history of 1 700
 commits, two private applications, a shallow clone, and eight histories made by chance
 with merges, new names, removed files and changes around the descriptions, two of
-them with git 2.31. Of about 73 000 ages, all were the same but two: git refuses
-an empty list of commits for a span, and the tool then said "not known".
+them with git 2.31. Of about 73 000 ages, all were the same but two: the last
+change of a span was `HEAD`, and the calls then said "not known" because the rule for this case was missing.
 
 ## Measured
 

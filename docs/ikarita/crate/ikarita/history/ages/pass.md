@@ -36,6 +36,8 @@ Indirect: 4 more parts, through the parts above.
 
 - [module `ikarita::history::ages::store`](store.md) · approximate · `use` line, path in the code · [`src/history/ages/store.rs:16`](../../../../../../src/history/ages/store.rs#L16)
 
+Indirect: 2 more parts, through the parts above.
+
 ## Neighbours
 
 ```mermaid

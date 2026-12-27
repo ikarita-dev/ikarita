@@ -43,7 +43,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 5 related parts outside and 23 relations.
+This part has 6 parts inside, 5 related parts outside and 24 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -51,16 +51,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::history::ages::pass`](ages/pass.md) · The ages from one pass over the history (13b, "One pass for many ages"): the same results as the two git calls of each part, only where the pass proves them. · uses 5, used by 1
+- [module `ikarita::history::ages::cache`](ages/cache.md) · The cache of the ages for one `HEAD` (13b, "Keeping open fast"): `<common>/<name>/cache/<tool version>/ages-<HEAD>.json`, with only the committed ages, at most 5 files. · uses 5, used by 1
 
 ### Row 2
 
-- [module `ikarita::history::ages::store`](ages/store.md) · Holds the age of each description, so that the page opens before git gives them: a card gets its own first, the rest comes in the background, and Share or a file gets all. · uses 6, used by 1
+- [module `ikarita::history::ages::calls`](ages/calls.md) · The git calls of the ages (13b, "When the description last changed", "How many commits changed the part after that"). · uses 4, used by 3
 
 ### Row 3
 
-- [module `ikarita::history::ages::cache`](ages/cache.md) · The cache of the ages for one `HEAD` (13b, "Keeping open fast"): `<common>/<name>/cache/<tool version>/ages-<HEAD>.json`, with only the committed ages, at most 5 files. · uses 5, used by 1
-- [module `ikarita::history::ages::calls`](ages/calls.md) · The git calls of the ages (13b, "When the description last changed", "How many commits changed the part after that"). · uses 3, used by 3
+- [module `ikarita::history::ages::pass`](ages/pass.md) · The ages from one pass over the history (13b, "One pass for many ages"): the same results as the two git calls of each part, only where the pass proves them. · uses 5, used by 1
+- [module `ikarita::history::ages::store`](ages/store.md) · Holds the age of each description, so that the page opens before git gives them: a card gets its own first, the rest comes in the background, and Share or a file gets all. · uses 6, used by 2
 
 ### Row 4
 

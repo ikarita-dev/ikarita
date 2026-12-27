@@ -24,10 +24,11 @@ None.
 ## Uses
 
 - [crate `ikarita-git`](../../../ikarita-git.md) · approximate · `use` line · [`src/history/ages/calls.rs:7`](../../../../../../src/history/ages/calls.rs#L7)
-- [module `ikarita::guarded`](../../guarded.md) · approximate · `use` line · [`src/history/ages/calls.rs:10`](../../../../../../src/history/ages/calls.rs#L10)
+- [module `ikarita::guarded`](../../guarded.md) · approximate · `use` line · [`src/history/ages/calls.rs:11`](../../../../../../src/history/ages/calls.rs#L11)
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line, path in the code · [`src/history/ages/calls.rs:9`](../../../../../../src/history/ages/calls.rs#L9)
+- [module `ikarita::history::ages::store`](store.md) · approximate · `use` line · [`src/history/ages/calls.rs:10`](../../../../../../src/history/ages/calls.rs#L10)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
@@ -50,6 +51,7 @@ flowchart TB
   crate__ikarita__history__ages__calls -.-> crate__ikarita_git
   crate__ikarita__history__ages__calls -.-> crate__ikarita__guarded
   crate__ikarita__history__ages__calls -.-> crate__ikarita__history__ages__prepare
+  crate__ikarita__history__ages__calls -.-> crate__ikarita__history__ages__store
   crate__ikarita__history__ages__pass -.-> crate__ikarita__history__ages__calls
   crate__ikarita__history__ages__store -.-> crate__ikarita__history__ages__calls
   classDef this stroke-width:3px

@@ -31,13 +31,13 @@ None.
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line, path in the code · [`src/history/ages/cache.rs:15`](../../../../../../src/history/ages/cache.rs#L15)
 - [module `ikarita::history::map_cache`](../map_cache.md) · approximate · `use` line · [`src/history/ages/cache.rs:17`](../../../../../../src/history/ages/cache.rs#L17)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::history::ages::store`](store.md) · approximate · `use` line, path in the code · [`src/history/ages/store.rs:18`](../../../../../../src/history/ages/store.rs#L18)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

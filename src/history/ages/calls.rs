@@ -7,6 +7,7 @@ use std::path::Path;
 use ikarita_git::{Git, Lines};
 
 use super::prepare::{Count, Job, Range};
+use super::store::Head;
 use crate::guarded::read_kept;
 
 /// The result of the calls of one part.
@@ -48,7 +49,7 @@ pub(crate) fn run_job(
     git: &Git,
     top: &Path,
     job: &Job,
-    shallow: &HashSet<String>,
+    head: &Head,
     known: Option<LastChange>,
 ) -> Option<Found> {
     let ranges: Vec<Lines> = job.ranges.iter().map(lines).collect();
@@ -61,10 +62,12 @@ pub(crate) fn run_job(
             let files: Vec<&str> = files.iter().map(String::as_str).collect();
             git.count_commits(top, &commit, &files).ok()?
         }
+        // Git refuses to follow lines in an empty list of commits.
+        Count::Span(_) if commit == head.commit => 0,
         Count::Span(span) => git.span_changes(top, &commit, lines(span)).ok()?,
     };
     Some(Found {
-        oldest: shallow.contains(&commit),
+        oldest: head.shallow.contains(&commit),
         commit,
         time,
         after,

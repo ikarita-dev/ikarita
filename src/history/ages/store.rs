@@ -290,9 +290,10 @@ impl<'a> Ages<'a> {
     }
 
     fn run(&self, at: usize, known: Option<LastChange>) {
-        let none = HashSet::new();
-        let shallow = self.head.as_ref().map_or(&none, |head| &head.shallow);
-        let found = run_job(&self.git, self.top, &self.jobs[at], shallow, known);
+        // Without `HEAD` there is no job.
+        let found = self.head.as_ref();
+        let found =
+            found.and_then(|head| run_job(&self.git, self.top, &self.jobs[at], head, known));
         let mut state = self.lock();
         state.slots[at] = Slot::Made(found);
         state.new += 1;

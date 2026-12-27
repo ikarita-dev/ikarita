@@ -44,7 +44,10 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita::history::ages::calls`](calls.md) · approximate · `use` line · [`src/history/ages/calls.rs:10`](../../../../../../src/history/ages/calls.rs#L10)
 - [module `ikarita::history::ages::pass`](pass.md) · approximate · `use` line · [`src/history/ages/pass.rs:15`](../../../../../../src/history/ages/pass.rs#L15)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

@@ -138,6 +138,9 @@ fn a_module_inside_a_file_and_its_other_lines() {
     let module = "\npub mod time {\n    //! The time.\n    pub fn clock() {}\n}\n";
     hist.repo.write("src/lib.rs", &format!("{lib}{module}"));
     hist.commit("2026-11-02T00:00:00Z");
+    // The newest commit is the one of the description: nothing is after it.
+    let age = age_of(&same(&hist), "module:shop-notes::time");
+    assert_eq!((age.state, age.after), (AgeState::Committed, Some(0)));
     change_lib(&hist, "notes.len() + 1");
     hist.commit("2026-11-03T00:00:00Z");
     same(&hist);
