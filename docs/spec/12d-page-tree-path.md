@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:33:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:44:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -264,9 +264,11 @@ The button `Parts` in the bar hides or shows the aside with the tree. The
 stage then takes the free width, and the picture fits again
 ([The map of a level](/spec/12b-page-map.md)). The browser keeps the
 choice in `localStorage`, under the key `ikarita.tree`, with the value
-`shown` or `hidden`. With no value, or with another value, the tree shows.
-When `localStorage` cannot be used, the tree shows and the choice is not
-kept. The choice is not part of the position (D81). The button has
+`shown` or `hidden`. With no value the tree shows, but not in a window of
+760 px or less: there it covered two thirds of the picture, and a person
+opens it with `Parts`. With another value the tree shows. When
+`localStorage` cannot be used, the page starts as with no value, and the
+choice is not kept. The choice is not part of the position (D81). The button has
 `aria-controls` = the aside and `aria-pressed` = true when the tree shows.
 
 # The path

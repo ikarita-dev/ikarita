@@ -32,7 +32,7 @@ function showPath(node, data, parts, open, root, actions, flash) {
 // while the page follows an address (35a), until a person opens it:
 // `hold(on)`.
 function startPartsButton(button, main, aside, changed) {
-  let shown = kept(TREE_KEY) !== 'hidden';
+  let shown = (kept(TREE_KEY) || (matchMedia('(max-width: 760px)').matches && 'hidden')) !== 'hidden';
   let held = false;
   const apply = () => {
     const on = shown && !held;

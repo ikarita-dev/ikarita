@@ -154,3 +154,15 @@ test('the picture of the repository has no cut text and no scroll in a narrow wi
     expect(cut, view).toBe(0);
   }
 });
+
+test('in a narrow window the list of the parts is closed until a click on Parts', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, pages().shop);
+  const [button, list] = [page.locator('#parts'), page.locator('#aside')];
+  await expect(list).toBeHidden();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await button.click();
+  await expect(list).toBeVisible();
+  await page.reload();
+  await expect(list).toBeVisible();
+});
