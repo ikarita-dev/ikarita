@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The release `0.1.0-alpha.44` is published (run 52070254680, the tag on e174bc8d6): the addresses of the Livewire components of a Laravel app.
 - The release `0.1.0-alpha.43` is published (run 52031838111, the tag on 7973d86f8): the list of the commits in the map that an agent opens, and the secret address of the local server.
 - `0.1.0-alpha.45` is prepared on `release/0.1.0-alpha.45`; nothing is published. It has the first picture that starts at the main file of the routes, and numbers of URLs that a person can believe (D1070 to D1074).
 - A number of URLs that a person can believe ([33b](/spec/33b-request-map-work.md), [33c](/spec/33c-request-map-rust.md), D1070 to D1074), on `fix/true-first-picture`; nothing is published. A request of a CakePHP or Laravel app starts at the main file of its routes, not at a plugin with more routes, and each place shows the number of its own URLs. The plugins have a line `request` of their own (D1074). In crates.io, gitea, memos and svix the number says that more routes are not read. Each map has one more general limit: an address that the code gives to a function of its own (22a, D1073).

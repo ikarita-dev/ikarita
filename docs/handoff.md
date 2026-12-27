@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T09:54:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T15:41:48+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,18 +14,16 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.43` (2026-12-27, run 52031838111), tag
-  `v0.1.0-alpha.43` on `7973d86f8`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.44` (2026-12-27, run 52070254680), tag
+  `v0.1.0-alpha.44` on `e174bc8d6`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
-- **Prepared, not published:** `0.1.0-alpha.44` on `release/0.1.0-alpha.44`: the addresses of
-  the Livewire components of a Laravel app, with `fix/livewire-views`.
-- **Prepared after that, not published:** `0.1.0-alpha.45` on `release/0.1.0-alpha.45`: the first picture
+- **Prepared, not published:** `0.1.0-alpha.45` on `release/0.1.0-alpha.45`: the first picture
   starts at the main file of the routes, and its numbers are true, with `fix/true-first-picture`.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
   pull request. Then comes the feedback of other engineers.
-- **Accepted by the lead, for the next versions:** Livewire (`fix/livewire-views`), the right
+- **Accepted by the lead, for the next versions:** the right
   first picture (`fix/true-first-picture`), and the comment in a pull request
   (`feat/pull-request-comment`). The first real comment waits for the owner.
 - **Waits for the owner:** the page Examples with maps of public projects, on
@@ -43,10 +41,10 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.44` (with
-  `fix/livewire-views`), the paused branch (above),
+- **Branches with work on them:** `release/0.1.0-alpha.45` (with
+  `fix/true-first-picture`), the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.43`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.44`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -69,7 +67,7 @@ and the newest entries of the [log](/log.md).
   when more routes are not read (D1070 to D1074, [33b](/spec/33b-request-map-work.md)). Snapshot 20,
   map data format 10; the picture of a request has a new optional key `others`. The owner has not
   confirmed the decisions of the lead.
-- **`0.1.0-alpha.44`** (prepared, not published): a Livewire component of a Laravel app has its
+- **`0.1.0-alpha.44`** (run 52070254680): a Livewire component of a Laravel app has its
   addresses to check, and a route of a component has its page (D1060 to D1063,
   [33b](/spec/33b-request-map-work.md)). The PHP code in a Blade file is not read. Snapshot 20, map
   data format 10. The owner has not confirmed the decisions of the lead.
