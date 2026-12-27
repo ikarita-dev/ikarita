@@ -5,8 +5,8 @@ use std::path::{Path, PathBuf};
 use ikarita_core::CommentReader;
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{
-    CommandRunner as _, Comments, CommentsRequest, ParseServer, Reader, Served, on_large_stack,
-    time_limit, unix_text,
+    COMMENTS_LIMIT, CommandRunner as _, Comments, CommentsRequest, ParseServer, Reader, Served,
+    on_large_stack, read_start, time_limit, unix_text,
 };
 
 /// The most files of one request.
@@ -97,7 +97,8 @@ fn ask(root: &Path, reader: &dyn Reader, paths: &[String]) -> Vec<Option<Comment
 
 /// The comments of one file of the tree.
 fn comments_of(root: &Path, reader: &dyn Reader, path: &str) -> Option<Comments> {
-    let text = unix_text(&std::fs::read(root.join(path)).ok()?)?;
+    let bytes = read_start(&root.join(path), COMMENTS_LIMIT as u64 + 1).ok()?;
+    let text = unix_text(&bytes)?;
     reader.comments(path, &text)
 }
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -343,6 +343,10 @@ A built file that does not parse (see the reader boundary):
    or more than 2 000 000 tokens, or a file that stops its parse child:
    see "The parse child") may be valid Go, so it gives instead the
    entry `files too large or too deeply nested to read`, with the place of the file and a null line.
+
+A `go.mod` over 10 000 000 bytes is not read, and the reader does not call `go`
+for it, which would read it too: its module is not on the map, and
+`manifest-unread` says why (D1080).
 
 A package whose built files all do not parse is still a part, with no
 description and the `code` of its first built file.

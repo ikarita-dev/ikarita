@@ -9,6 +9,7 @@ use std::path::Path;
 use ikarita_core::{MapFile, map_folder};
 
 use crate::folder::{FolderFile, Kind, OnDisk, kind};
+use crate::guarded::has_bytes;
 use crate::messages::Blocked;
 
 mod same_folder;
@@ -163,10 +164,12 @@ pub fn plan(
     for file in files {
         let path = full(file);
         check_place(root, &path)?;
-        let action = match fs::read(root.join(&path)) {
-            Ok(bytes) if bytes == file.bytes => Action::Unchanged,
-            Ok(_) => Action::Changed,
-            Err(_) => Action::New,
+        let action = if has_bytes(root, &path, &file.bytes) {
+            Action::Unchanged
+        } else if fs::symlink_metadata(root.join(&path)).is_ok() {
+            Action::Changed
+        } else {
+            Action::New
         };
         if action != Action::Unchanged {
             plan.writes.push((path.clone(), file.bytes.clone()));
@@ -273,10 +276,8 @@ pub fn groups(
             None => Some(Group::Missing),
             Some(Kind::Foreign | Kind::Descriptions) => Some(Group::Foreign),
             Some(_) if different.contains(&path) => Some(Group::Different),
-            Some(_) => match fs::read(root.join(&path)) {
-                Ok(bytes) if bytes == file.bytes => None,
-                _ => Some(Group::Different),
-            },
+            Some(_) if has_bytes(root, &path, &file.bytes) => None,
+            Some(_) => Some(Group::Different),
         };
         match group {
             Some(group) => {

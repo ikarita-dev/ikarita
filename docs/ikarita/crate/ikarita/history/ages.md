@@ -26,7 +26,8 @@ None.
 
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, and 4 relations of parts inside · [`src/history/ages.rs:13`](../../../../../src/history/ages.rs#L13)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/history/ages.rs:14`](../../../../../src/history/ages.rs#L14)
-- [module `ikarita::history::map_cache`](map_cache.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
+- [module `ikarita::guarded`](../guarded.md) · approximate · 2 relations of parts inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
+- [module `ikarita::history::map_cache`](map_cache.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:17`](../../../../../src/history/ages/cache.rs#L17)
 - [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/ages.rs:17`](../../../../../src/history/ages.rs#L17)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/history/ages.rs:18`](../../../../../src/history/ages.rs#L18)
 
@@ -38,34 +39,18 @@ Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_git("crate ikarita-git · library"):::outside
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__descriptions["module descriptions"]:::outside
-  crate__ikarita__history__ages["module ages"]:::this
-  crate__ikarita__history__map_Ucache["module map_cache"]
-  crate__ikarita__history__time["module time"]
-  crate__ikarita__messages["module messages"]:::outside
-  crate__ikarita__descriptions -.-> crate__ikarita__history__ages
-  crate__ikarita__history__ages -.-> crate__ikarita_git
-  crate__ikarita__history__ages -.-> crate__ikarita_model
-  crate__ikarita__history__ages -.-> crate__ikarita__history__map_Ucache
-  crate__ikarita__history__ages -.-> crate__ikarita__history__time
-  crate__ikarita__history__ages -.-> crate__ikarita__messages
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 
-This part has 5 parts inside, 4 related parts outside and 14 relations.
+This part has 5 parts inside, 5 related parts outside and 16 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_git("crate ikarita-git · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__descriptions["module descriptions"]:::outside
+  crate__ikarita__guarded["module guarded"]:::outside
   crate__ikarita__history__map_Ucache["module map_cache"]:::outside
   subgraph crate__ikarita__history__ages ["module ages"]
     crate__ikarita__history__ages__cache["module cache"]
@@ -76,10 +61,12 @@ flowchart TB
   end
   crate__ikarita__descriptions -.-> crate__ikarita__history__ages__hunks
   crate__ikarita__history__ages__cache -.-> crate__ikarita_git
+  crate__ikarita__history__ages__cache -.-> crate__ikarita__guarded
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__calls
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__prepare
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__map_Ucache
   crate__ikarita__history__ages__calls -.-> crate__ikarita_git
+  crate__ikarita__history__ages__calls -.-> crate__ikarita__guarded
   crate__ikarita__history__ages__calls -.-> crate__ikarita__history__ages__prepare
   crate__ikarita__history__ages__prepare -.-> crate__ikarita_git
   crate__ikarita__history__ages__prepare -.-> crate__ikarita_model
@@ -99,8 +86,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::history::ages::cache`](ages/cache.md) · The cache of the ages for one `HEAD` (13b, "Keeping open fast"): `<common>/<name>/cache/<tool version>/ages-<HEAD>.json`, with only the committed ages, at most 5 files. · uses 4, used by 1
-- [module `ikarita::history::ages::calls`](ages/calls.md) · The git calls of the ages (13b, "When the description last changed", "How many commits changed the part after that"). · uses 2, used by 2
+- [module `ikarita::history::ages::cache`](ages/cache.md) · The cache of the ages for one `HEAD` (13b, "Keeping open fast"): `<common>/<name>/cache/<tool version>/ages-<HEAD>.json`, with only the committed ages, at most 5 files. · uses 5, used by 1
+- [module `ikarita::history::ages::calls`](ages/calls.md) · The git calls of the ages (13b, "When the description last changed", "How many commits changed the part after that"). · uses 3, used by 2
 
 ### Row 3
 

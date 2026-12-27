@@ -25,12 +25,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code, and 1 relation of a part inside · [`src/messages.rs:143`](../../../../src/messages.rs#L143)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code, and 1 relation of a part inside · [`src/messages.rs:155`](../../../../src/messages.rs#L155)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 12 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/messages/share.rs:5`](../../../../src/messages/share.rs#L5)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 9 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/messages/settings.rs:8`](../../../../src/messages/settings.rs#L8)
+- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/messages/hook_line.rs:10`](../../../../src/messages/hook_line.rs#L10)
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/messages/describe_words.rs:5`](../../../../src/messages/describe_words.rs#L5)
 - [module `ikarita::version`](version.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:13`](../../../../src/messages.rs#L13)
 
@@ -38,21 +39,21 @@ Indirect: 40 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:22`](../../../../src/agents.rs#L22)
+- [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:23`](../../../../src/agents.rs#L23)
 - [module `ikarita::cli`](cli.md) · approximate · 3 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
 - [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line · [`src/code_tree.rs:16`](../../../../src/code_tree.rs#L16)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 17 relations of parts inside · [`src/commands.rs:32`](../../../../src/commands.rs#L32)
-- [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
-- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:25`](../../../../src/description_file.rs#L25)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 17 relations of parts inside · [`src/commands.rs:33`](../../../../src/commands.rs#L33)
+- [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:13`](../../../../src/compare.rs#L13)
+- [module `ikarita::description_file`](description_file.md) · approximate · `use` line, and 3 relations of parts inside · [`src/description_file.rs:26`](../../../../src/description_file.rs#L26)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:23`](../../../../src/descriptions.rs#L23)
 - [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/history.rs:38`](../../../../src/history.rs#L38)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:18`](../../../../src/hook.rs#L18)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
 - [module `ikarita::position`](position.md) · approximate · `use` line · [`src/position.rs:6`](../../../../src/position.rs#L6)
-- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
-- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:18`](../../../../src/serve/describe.rs#L18)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:13`](../../../../src/repository.rs#L13)
+- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:20`](../../../../src/serve/describe.rs#L20)
 - [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/settings.rs:16`](../../../../src/settings.rs#L16)
-- [module `ikarita::setup`](setup.md) · approximate · 7 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
+- [module `ikarita::setup`](setup.md) · approximate · 7 relations of parts inside · [`src/setup/driver.rs:22`](../../../../src/setup/driver.rs#L22)
 - [module `ikarita::sharing`](sharing.md) · approximate · 3 relations of parts inside · [`src/sharing/answer.rs:11`](../../../../src/sharing/answer.rs#L11)
 - [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/skill.rs:16`](../../../../src/skill.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
@@ -65,7 +66,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 12 parts inside, 7 related parts outside and 26 relations.
+This part has 12 parts inside, 8 related parts outside and 27 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -78,7 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::messages::descriptions`](messages/descriptions.md) · The messages of the rule of the descriptions (10d, D341 to D343) and of the block of `AGENTS.md` (D340). · uses 2, used by 0
 - [module `ikarita::messages::freshness`](messages/freshness.md) · The messages of freshness (10d, "The messages of map and check" for the setup, "The messages of the hook"; 11a, 11b, 11c), with the name of the tool from its one definition. · uses 2, used by 0
 - [module `ikarita::messages::history`](messages/history.md) · The messages of the change view (10d; 13a): `since-not-commit`, `look-not-recorded` and `compared-map-failed`. · uses 2, used by 0
-- [module `ikarita::messages::hook_line`](messages/hook_line.md) · The text that a hook of the repository needs (11b, "The check of the hooks"): the line for a hook file and for lefthook and husky, the item of `repos:` for the pre-commit framework, the warning `hook-line-needed` of `hooks` that gives them, and the one short line `hooks-missing` of `map` and `check` (D188). · uses 1, used by 0
+- [module `ikarita::messages::hook_line`](messages/hook_line.md) · The text that a hook of the repository needs (11b, "The check of the hooks"): the line for a hook file and for lefthook and husky, the item of `repos:` for the pre-commit framework, the warning `hook-line-needed` of `hooks` that gives them, and the one short line `hooks-missing` of `map` and `check` (D188). · uses 2, used by 0
 
 ### Row 2
 

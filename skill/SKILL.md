@@ -108,8 +108,8 @@ style of the repository for the subject.
   hook does not run {{NAME}}. Tell the person. Run `{{NAME}} hooks` only when
   the person agrees: it can add hooks for all their repositories. For each
   line `{{NAME}}: the git hook` that it prints, add the text that it gives
-  (`if command -v {{NAME}}` … `fi`, or a YAML item of `repos:`) to the file
-  that it names, as it is (in lefthook YAML, as a block scalar of `run:`).
-  Replace an older {{NAME}} item only. Commit it for a person to review.
+  (one line in `( … )`, or a YAML item of `repos:`) to the file that it
+  names, as it is (in lefthook YAML, as a block scalar of `run:`). Replace
+  an older {{NAME}} line or item only. Commit it for a person to review.
 - Run `{{NAME}} map` in a repository with no `docs/{{NAME}}/` only when the
   person asks: it sets up the map, the hooks, a CI job and this skill.

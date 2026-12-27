@@ -77,6 +77,17 @@ pub fn manifests_unread(unread: &[Unread]) -> Vec<Notice> {
     lines
 }
 
+/// The warning `foreign-file` (09a, step 5).
+#[must_use]
+pub fn foreign_file(path: &str) -> Notice {
+    Notice {
+        code: "foreign-file",
+        message: format!(
+            "{path} was not made by {NAME}. Move it out of docs/{NAME}/: {NAME} owns this folder."
+        ),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

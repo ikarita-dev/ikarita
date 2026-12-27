@@ -10,6 +10,14 @@ pub(crate) struct Hunk {
     pub new_count: i64,
 }
 
+/// Each line changed.
+const ALL: Hunk = Hunk {
+    old_start: 1,
+    old_count: u32::MAX as i64,
+    new_start: 1,
+    new_count: u32::MAX as i64,
+};
+
 /// What the hunks do to a range of now.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Mapped {
@@ -28,11 +36,16 @@ fn start_and_count(text: &str) -> Option<(i64, i64)> {
 }
 
 /// The hunks of the output of `git diff -U0`. A line of a hunk starts with
-/// `+`, `-`, ` ` or `\`, so a line that starts with `@@ -` is a header.
+/// `+`, `-`, ` ` or `\`, so a line that starts with `@@ -` is a header, and
+/// `Binary files ` a file with no hunks: a binary one, or one that is too
+/// large.
 pub(crate) fn parse_hunks(diff: &[u8]) -> Vec<Hunk> {
     let text = String::from_utf8_lossy(diff);
     text.lines()
         .filter_map(|line| {
+            if line.starts_with("Binary files ") {
+                return Some(ALL);
+            }
             let rest = line.strip_prefix("@@ -")?;
             let (old, rest) = rest.split_once(" +")?;
             let (new, _) = rest.split_once(" @@")?;
@@ -133,6 +146,14 @@ mod tests {
         assert!(shows_rename(
             b"similarity index 100%\nrename from a\nrename to b\n"
         ));
+    }
+
+    #[test]
+    fn a_file_with_no_hunks_changed_in_each_line() {
+        let diff = b"diff --git a/x b/x\nindex 1..2 100644\nBinary files a/x and b/x differ\n";
+        let hunks = parse_hunks(diff);
+        assert_eq!(map_range(&hunks, 7, 9), Some(Mapped::Changed));
+        assert_eq!(map_range(&hunks, 1, 1), Some(Mapped::Changed));
     }
 
     #[test]

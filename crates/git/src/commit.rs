@@ -4,6 +4,7 @@ use std::path::Path;
 use std::time::Duration;
 
 use super::history::{LITERAL, variables};
+use super::programs::Programs;
 use super::{Git, GitError, failed, succeeded};
 
 /// The time limit of a commit: the hooks of the person run in it.
@@ -72,12 +73,13 @@ impl Git {
         if self.blob_hash(top, "HEAD", path)?.is_none() {
             return Ok(false);
         }
-        let args = ["diff", "--quiet", "--no-ext-diff", "HEAD", "--", path];
+        let mut args = vec!["diff", "--quiet", "--no-ext-diff", "--ignore-submodules"];
+        args.extend(["HEAD", "--", path]);
         let more = variables(&LITERAL);
         let finished = self.diff_working(top, &args, &more)?;
         match finished.code {
             Some(0) => Ok(true),
-            Some(1) => Ok(false),
+            Some(1) => Ok(!self.drop_same(top, "HEAD", &[path.to_owned()])?.is_empty()),
             _ => Err(failed(COMMAND, &finished.stderr)),
         }
     }
@@ -108,7 +110,8 @@ impl Git {
             .contains(&path.to_owned());
         if !known {
             let args = ["--literal-pathspecs", "add", "--intent-to-add", "--", path];
-            succeeded(self.call(top, &args, "git add")?, "git add")?;
+            let added = self.call_as(Programs::Kept, top, &args, "git add", &[], None)?;
+            succeeded(added, "git add")?;
         }
         let args = [
             "--literal-pathspecs",
@@ -119,10 +122,14 @@ impl Git {
             "--",
             path,
         ];
-        let finished = self
-            .clone()
-            .with_limit(COMMIT_LIMIT)
-            .call(top, &args, COMMAND);
+        let finished = self.clone().with_limit(COMMIT_LIMIT).call_as(
+            Programs::Kept,
+            top,
+            &args,
+            COMMAND,
+            &[],
+            None,
+        );
         let made = matches!(&finished, Ok(finished) if finished.success());
         if !made && !known {
             let args = [
@@ -134,7 +141,7 @@ impl Git {
                 "--",
                 path,
             ];
-            let _ = self.call(top, &args, "git rm");
+            let _ = self.call_as(Programs::Kept, top, &args, "git rm", &[], None);
         }
         let finished = finished?;
         if !made {

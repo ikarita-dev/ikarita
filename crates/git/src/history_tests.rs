@@ -161,6 +161,26 @@ fn a_shallow_clone_and_the_author_time() {
     assert_eq!(git.is_shallow(&folder.0.join("shallow")), Ok(true));
 }
 
+/// git gives no hunks of a file over 20 MB, so it does not take the memory of
+/// all its lines.
+#[test]
+fn a_very_large_file_has_no_hunks() {
+    let folder = Folder::new();
+    let repo = empty(&folder);
+    let line = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde\n";
+    let base = commit(&repo, "a.rs", &line.repeat(340_000), 1_000);
+    fs::write(repo.join("a.rs"), "small\n").expect("a file");
+    let git = git(&folder.0);
+    let head = git.diff_head(&repo, &["a.rs"], false).expect("a diff");
+    let side = super::Side::Working;
+    let since = git.file_hunks(&repo, &base, side, "a.rs").expect("a diff");
+    for diff in [head, since] {
+        let text = String::from_utf8_lossy(&diff);
+        assert!(text.contains("\nBinary files "), "{} bytes", text.len());
+        assert!(text.len() < 1000, "{} bytes", text.len());
+    }
+}
+
 #[test]
 fn the_hunks_of_a_file_against_head() {
     let folder = Folder::new();

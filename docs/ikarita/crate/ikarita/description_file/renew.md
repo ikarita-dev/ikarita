@@ -24,13 +24,14 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/description_file/renew.rs:4`](../../../../../src/description_file/renew.rs#L4)
-- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:5`](../../../../../src/description_file/renew.rs#L5)
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/renew.rs:6`](../../../../../src/description_file/renew.rs#L6)
-- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:9`](../../../../../src/description_file/renew.rs#L9)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/renew.rs:10`](../../../../../src/description_file/renew.rs#L10)
-- [module `ikarita::comment_reader`](../comment_reader.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:11`](../../../../../src/description_file/renew.rs#L11)
-- [module `ikarita::folder`](../folder.md) · approximate · `use` line · [`src/description_file/renew.rs:12`](../../../../../src/description_file/renew.rs#L12)
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/description_file/renew.rs:3`](../../../../../src/description_file/renew.rs#L3)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:4`](../../../../../src/description_file/renew.rs#L4)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/description_file/renew.rs:5`](../../../../../src/description_file/renew.rs#L5)
+- [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:8`](../../../../../src/description_file/renew.rs#L8)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/description_file/renew.rs:9`](../../../../../src/description_file/renew.rs#L9)
+- [module `ikarita::comment_reader`](../comment_reader.md) · approximate · `use` line, path in the code · [`src/description_file/renew.rs:10`](../../../../../src/description_file/renew.rs#L10)
+- [module `ikarita::folder`](../folder.md) · approximate · `use` line · [`src/description_file/renew.rs:11`](../../../../../src/description_file/renew.rs#L11)
+- [module `ikarita::guarded`](../guarded.md) · approximate · `use` line · [`src/description_file/renew.rs:12`](../../../../../src/description_file/renew.rs#L12)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/renew.rs:13`](../../../../../src/description_file/renew.rs#L13)
 - [module `ikarita::version`](../version.md) · approximate · `use` line · [`src/description_file/renew.rs:14`](../../../../../src/description_file/renew.rs#L14)
 

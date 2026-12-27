@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use ikarita_model::NAME;
 
 use super::time::{parse_utc_time, utc_time};
+use crate::guarded::read_kept;
 use crate::messages::system_message;
 
 /// At most this many looks.
@@ -92,7 +93,7 @@ pub fn render_looks(looks: &[Look]) -> String {
 /// exist or cannot be read.
 #[must_use]
 pub fn read_looks(common: &Path) -> Vec<Look> {
-    fs::read(tool_folder(common).join("looks"))
+    read_kept(&tool_folder(common).join("looks"))
         .map(|bytes| parse_looks(&String::from_utf8_lossy(&bytes)))
         .unwrap_or_default()
 }
@@ -148,7 +149,7 @@ pub fn record(common: &Path, commit: &str, time: i64) -> Result<(), String> {
         .map_err(|error| reason(&lock_path, &error))?;
     take_lock(&lock)?;
     let path = folder.join("looks");
-    let mut looks = match fs::read(&path) {
+    let mut looks = match read_kept(&path) {
         Ok(bytes) => parse_looks(&String::from_utf8_lossy(&bytes)),
         Err(error) if error.kind() == io::ErrorKind::NotFound => Vec::new(),
         Err(error) => return Err(reason(&path, &error)),

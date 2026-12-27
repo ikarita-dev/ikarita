@@ -43,6 +43,7 @@ mod freshness {
     pub mod page;
     pub mod picks;
     pub mod real_managers;
+    pub mod relative_path;
     pub mod review;
     pub mod setup;
     pub mod shared;

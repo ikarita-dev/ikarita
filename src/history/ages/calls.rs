@@ -2,12 +2,12 @@
 //! "How many commits changed the part after that").
 
 use std::collections::HashSet;
-use std::fs;
 use std::path::Path;
 
 use ikarita_git::{Git, Lines};
 
 use super::prepare::{Count, Job, Range};
+use crate::guarded::read_kept;
 
 /// The result of the calls of one part.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -31,8 +31,11 @@ fn lines(range: &Range) -> Lines<'_> {
 pub(crate) fn shallow_commits(git: &Git, top: &Path) -> HashSet<String> {
     git.git_path(top, "shallow")
         .ok()
-        .and_then(|path| fs::read_to_string(path).ok())
-        .map(|text| text.lines().map(str::to_owned).collect())
+        .and_then(|path| read_kept(&path).ok())
+        .map(|bytes| {
+            let text = String::from_utf8_lossy(&bytes);
+            text.lines().map(str::to_owned).collect()
+        })
         .unwrap_or_default()
 }
 

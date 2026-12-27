@@ -26,20 +26,21 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:8`](../../../../src/serve/describe.rs#L8)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:9`](../../../../src/serve/describe.rs#L9)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · 4 relations of parts inside · [`src/serve/describe.rs:11`](../../../../src/serve/describe.rs#L11)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:9`](../../../../src/serve/describe.rs#L9)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:10`](../../../../src/serve/describe.rs#L10)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 4 relations of parts inside · [`src/serve/describe.rs:12`](../../../../src/serve/describe.rs#L12)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:268`](../../../../src/serve/routes.rs#L268)
 - [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:64`](../../../../src/serve/routes.rs#L64)
-- [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:16`](../../../../src/serve/describe.rs#L16)
-- [module `ikarita::errors`](errors.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:17`](../../../../src/serve/describe.rs#L17)
-- [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:18`](../../../../src/serve/describe.rs#L18)
+- [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:17`](../../../../src/serve/describe.rs#L17)
+- [module `ikarita::errors`](errors.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:18`](../../../../src/serve/describe.rs#L18)
+- [module `ikarita::guarded`](guarded.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
+- [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:20`](../../../../src/serve/describe.rs#L20)
 - [module `ikarita::position`](position.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:14`](../../../../src/serve/routes.rs#L14)
-- [module `ikarita::repository`](repository.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:19`](../../../../src/serve/describe.rs#L19)
+- [module `ikarita::repository`](repository.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:15`](../../../../src/serve/routes.rs#L15)
-- [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:20`](../../../../src/serve/describe.rs#L20)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:21`](../../../../src/serve/describe.rs#L21)
-- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:22`](../../../../src/serve/describe.rs#L22)
+- [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:22`](../../../../src/serve/describe.rs#L22)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · 2 relations of parts inside · [`src/serve/describe.rs:23`](../../../../src/serve/describe.rs#L23)
+- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · 1 relation of a part inside · [`src/serve/describe.rs:24`](../../../../src/serve/describe.rs#L24)
 
 Indirect: 34 more parts, through the parts above.
 
@@ -56,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 15 related parts outside and 36 relations.
+This part has 6 parts inside, 16 related parts outside and 37 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -64,7 +65,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::serve::describe`](serve/describe.md) · Save and Commit of a description in the page (29c, D524, D525): `POST /description` writes one entry, `POST /commit` commits its one file. · uses 12, used by 2
+- [module `ikarita::serve::describe`](serve/describe.md) · Save and Commit of a description in the page (29c, D524, D525): `POST /description` writes one entry, `POST /commit` commits its one file. · uses 13, used by 2
 
 ### Row 2
 

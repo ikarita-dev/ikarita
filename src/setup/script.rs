@@ -6,6 +6,7 @@ use std::path::Path;
 
 use ikarita_model::NAME;
 
+use super::search_path::ONLY_ABSOLUTE;
 use crate::commands::readme_path;
 use crate::messages::hook_no_tool;
 
@@ -73,7 +74,12 @@ fn probe() -> String {
 fn tool_part(event: &str, program: &Path) -> Vec<u8> {
     let path = quoted(program.as_os_str().as_bytes());
     let run = format!(" hook {event} \"$@\" </dev/null || true\n");
-    let mut text = format!("if {}; then\n  {NAME}{run}elif [ -x ", probe()).into_bytes();
+    // In a subshell: the kept hook has the `PATH` of the person.
+    let mut text = format!(
+        "(\n{ONLY_ABSOLUTE}\nif {}; then\n  {NAME}{run}elif [ -x ",
+        probe()
+    )
+    .into_bytes();
     text.extend_from_slice(&path);
     text.extend_from_slice(b" ]; then\n  ");
     text.extend_from_slice(&path);
@@ -87,7 +93,7 @@ fn tool_part(event: &str, program: &Path) -> Vec<u8> {
         text.extend_from_slice(&no_tool);
         text.extend_from_slice(b" >&2\n");
     }
-    text.extend_from_slice(b"fi\n");
+    text.extend_from_slice(b"fi\n)\n");
     text
 }
 
@@ -117,11 +123,11 @@ fn text(event: &str, program: &Path, shared: bool) -> Vec<u8> {
     let readme = readme_path();
     let (version, note) = if shared {
         (
-            "shared hook script 1",
+            "shared hook script 2",
             format!("# In a repository with no {readme}, only the kept hook runs.\n"),
         )
     } else {
-        ("hook script 5", String::new())
+        ("hook script 6", String::new())
     };
     let mut text = format!(
         "#!/bin/sh\n{} ({version}). Do not edit: {NAME} writes this file again.\n{note}\
@@ -129,7 +135,9 @@ fn text(event: &str, program: &Path, shared: bool) -> Vec<u8> {
          [ \"${running}\" = \"$running\" ] && exit 0\n\
          {running}=\"$running\"\n\
          export {running}\n\
-         kept=\"$(dirname \"$0\")/before-{NAME}/{event}\"\n",
+         here=\"${{0%/*}}\"\n\
+         [ \"$here\" = \"$0\" ] && here=.\n\
+         kept=\"$here/before-{NAME}/{event}\"\n",
         mark()
     )
     .into_bytes();

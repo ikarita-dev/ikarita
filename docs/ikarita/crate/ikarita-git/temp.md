@@ -30,11 +30,12 @@ None.
 
 ## Used by
 
-- [module `ikarita-git::blob`](blob.md) · approximate · `use` line · [`crates/git/src/blob.rs:8`](../../../../crates/git/src/blob.rs#L8)
-- [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/export.rs:14`](../../../../crates/git/src/export.rs#L14)
-- [module `ikarita-git::index`](~69ndex.md) · approximate · `use` line · [`crates/git/src/index.rs:11`](../../../../crates/git/src/index.rs#L11)
-- [module `ikarita-git::reading`](reading.md) · approximate · `use` line · [`crates/git/src/reading.rs:13`](../../../../crates/git/src/reading.rs#L13)
-- [module `ikarita-git::replace`](replace.md) · approximate · `use` line · [`crates/git/src/replace.rs:21`](../../../../crates/git/src/replace.rs#L21)
+- [module `ikarita-git::blob`](blob.md) · approximate · `use` line · [`crates/git/src/blob.rs:9`](../../../../crates/git/src/blob.rs#L9)
+- [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/export.rs:15`](../../../../crates/git/src/export.rs#L15)
+- [module `ikarita-git::filtered`](filtered.md) · approximate · `use` line · [`crates/git/src/filtered.rs:19`](../../../../crates/git/src/filtered.rs#L19)
+- [module `ikarita-git::index`](~69ndex.md) · approximate · `use` line · [`crates/git/src/index.rs:12`](../../../../crates/git/src/index.rs#L12)
+- [module `ikarita-git::reading`](reading.md) · approximate · `use` line · [`crates/git/src/reading.rs:15`](../../../../crates/git/src/reading.rs#L15)
+- [module `ikarita-git::replace`](replace.md) · approximate · `use` line · [`crates/git/src/replace.rs:22`](../../../../crates/git/src/replace.rs#L22)
 - [module `ikarita-git::unwritten`](unwritten.md) · approximate · `use` line · [`crates/git/src/unwritten.rs:10`](../../../../crates/git/src/unwritten.rs#L10)
 
 Indirect: 6 more parts, through the parts above.

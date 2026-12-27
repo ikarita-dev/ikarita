@@ -8,6 +8,7 @@ use std::ffi::OsStr;
 use std::fs;
 use std::path::Path;
 
+use super::programs::Programs;
 use super::temp::write_error;
 use super::{Git, GitError, failed, succeeded};
 
@@ -23,7 +24,7 @@ impl Git {
 
     /// A call whose exit code is the answer: 0 is true, 1 is false.
     fn yes_or_no(&self, top: &Path, args: &[&str], command: &str) -> Result<bool, GitError> {
-        let finished = self.call(top, args, command)?;
+        let finished = self.call_as(Programs::NoFilter, top, args, command, &[], None)?;
         match finished.code {
             Some(0) => Ok(true),
             Some(1) => Ok(false),
@@ -58,7 +59,14 @@ impl Git {
     pub fn write_tree(&self, top: &Path, index: Option<&Path>) -> Result<String, GitError> {
         const COMMAND: &str = "git write-tree";
         let more = Self::index_var(index);
-        let finished = self.call_with(top, &["write-tree"], COMMAND, &more, None)?;
+        let finished = self.call_as(
+            Programs::NoFilter,
+            top,
+            &["write-tree"],
+            COMMAND,
+            &more,
+            None,
+        )?;
         let finished = succeeded(finished, COMMAND)?;
         Ok(String::from_utf8_lossy(&finished.stdout).trim().to_owned())
     }
@@ -121,8 +129,9 @@ impl Git {
         add: &[String],
         remove: &[String],
     ) -> Result<(), GitError> {
-        self.add_with(top, index, add, &["add"])?;
+        self.add_with(Programs::Kept, top, index, add, &["add"])?;
         self.add_with(
+            Programs::Kept,
             top,
             index,
             remove,
@@ -134,6 +143,7 @@ impl Git {
     /// index; no call with no path.
     pub(crate) fn add_with(
         &self,
+        programs: Programs,
         top: &Path,
         index: Option<&Path>,
         paths: &[String],
@@ -156,7 +166,8 @@ impl Git {
         args.extend(words);
         args.extend([from.as_str(), "--pathspec-file-nul"]);
         let more = Self::index_var(index);
-        succeeded(self.call_with(top, &args, &command, &more, None)?, &command)?;
+        let finished = self.call_as(programs, top, &args, &command, &more, None)?;
+        succeeded(finished, &command)?;
         Ok(())
     }
 
@@ -174,7 +185,15 @@ impl Git {
     ///
     /// `Failed` when a call fails, `Write` for the temporary folder.
     pub fn repair_index(&self, top: &Path, path: &str, aside: &str) -> Result<bool, GitError> {
-        let staged = ["diff", "--cached", "--quiet", "HEAD", "--", path];
+        let staged = [
+            "diff",
+            "--cached",
+            "--quiet",
+            "--no-ext-diff",
+            "HEAD",
+            "--",
+            path,
+        ];
         if self.yes_or_no(top, &staged, "git diff")? {
             return Ok(false);
         }
@@ -185,13 +204,15 @@ impl Git {
             let mut args = vec!["-c", "diff.autoRefreshIndex=true", "--literal-pathspecs"];
             args.extend(words);
             args.extend(["--name-only", "-z", "--no-renames"]);
-            args.extend(["--no-relative", "--no-ext-diff"]);
+            args.extend(["--no-relative", "--no-ext-diff", "--no-textconv"]);
             if words.contains(&"--cached") || words.contains(&"diff-tree") {
                 args.push("HEAD");
             }
             args.extend(["--", path]);
             let more = Self::index_var(index);
-            let finished = succeeded(self.call_with(top, &args, DIFF, &more, None)?, DIFF)?;
+            // The person commits now: a filter gives the real answer.
+            let finished = self.call_as(Programs::Kept, top, &args, DIFF, &more, None)?;
+            let finished = succeeded(finished, DIFF)?;
             Ok(nul_paths(&finished.stdout))
         };
         let staged = names(None, &["diff", "--cached"])?;
@@ -199,7 +220,14 @@ impl Git {
         let index = folder.path().join("index");
         let more = Self::index_var(Some(&index));
         succeeded(
-            self.call_with(top, &["read-tree", "HEAD"], "git read-tree", &more, None)?,
+            self.call_as(
+                Programs::NoFilter,
+                top,
+                &["read-tree", "HEAD"],
+                "git read-tree",
+                &more,
+                None,
+            )?,
             "git read-tree",
         )?;
         let edited = names(Some(&index), &["diff"])?;
@@ -212,7 +240,7 @@ impl Git {
             .filter(|path| has(&head, path) || fs::symlink_metadata(top.join(path)).is_err())
             .filter(|path| !path.starts_with(aside) || has(&of_commit, path))
             .collect();
-        self.add_with(top, None, &stale, &["reset", "-q", "HEAD"])?;
+        self.add_with(Programs::Kept, top, None, &stale, &["reset", "-q", "HEAD"])?;
         Ok(!stale.is_empty())
     }
 }

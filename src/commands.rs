@@ -29,6 +29,7 @@ use crate::code_tree::CodeTree;
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::folder::{FolderFile, Kind, answerable_by_git, listed, prefix};
+use crate::guarded::start_inside;
 use crate::messages::{internal, map_folder_ignored, of_git, tool_older, version_unreadable};
 use crate::output::Output;
 use crate::repository::Repository;
@@ -246,7 +247,7 @@ pub fn readme_version_of_tree(root: &Path, listed: &[FolderFile]) -> Option<MapV
     listed
         .iter()
         .find(|file| file.path == readme && file.kind == Kind::Own)?;
-    readme_version(&String::from_utf8_lossy(&fs::read(root.join(readme)).ok()?))
+    readme_version(&String::from_utf8_lossy(&start_inside(root, &readme)?))
 }
 
 /// The version of the committed map when a run of this build raises it:

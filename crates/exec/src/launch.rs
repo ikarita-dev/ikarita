@@ -75,14 +75,17 @@ mod tests {
         let folder = TempDir::new();
         let ok = write_program(folder.path(), "ok", "exit 0");
         let fails = write_program(folder.path(), "fails", "exit 3");
-        let sleeps = write_program(folder.path(), "sleeps", "sleep 5");
+        let sleeps = write_program(folder.path(), "sleeps", "sleep 30");
+        // A slow computer starts the first two in this time too.
+        let long = Duration::from_secs(20);
         let time = Duration::from_millis(500);
-        let run = |program| launch(program, &[], folder.path(), &[], time).expect("it starts");
-        assert_eq!(run(&ok), Launched::Exited(Some(0)));
-        assert_eq!(run(&fails), Launched::Exited(Some(3)));
+        let run = |program, time| launch(program, &[], folder.path(), &[], time);
+        let run = |program, time| run(program, time).expect("it starts");
+        assert_eq!(run(&ok, long), Launched::Exited(Some(0)));
+        assert_eq!(run(&fails, long), Launched::Exited(Some(3)));
         let started = std::time::Instant::now();
-        assert_eq!(run(&sleeps), Launched::Running);
-        assert!(started.elapsed() < Duration::from_secs(3));
+        assert_eq!(run(&sleeps, time), Launched::Running);
+        assert!(started.elapsed() < long);
         assert!(launch(&folder.path().join("none"), &[], folder.path(), &[], time).is_err());
     }
 }

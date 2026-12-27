@@ -38,11 +38,12 @@ None.
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:22`](../../../../src/hook/events.rs#L22)
 - [module `ikarita::errors`](errors.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:23`](../../../../src/hook/events.rs#L23)
 - [module `ikarita::folder`](folder.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
+- [module `ikarita::guarded`](guarded.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:18`](../../../../src/hook.rs#L18)
 - [module `ikarita::output`](output.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:19`](../../../../src/hook.rs#L19)
 - [module `ikarita::repository`](repository.md) · approximate · 5 relations of parts inside · [`src/hook/agents.rs:14`](../../../../src/hook/agents.rs#L14)
-- [module `ikarita::setup`](setup.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:27`](../../../../src/hook/events.rs#L27)
-- [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:28`](../../../../src/hook/events.rs#L28)
+- [module `ikarita::setup`](setup.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:28`](../../../../src/hook/events.rs#L28)
+- [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:29`](../../../../src/hook/events.rs#L29)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
 
 Indirect: 30 more parts, through the parts above.
@@ -59,7 +60,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 5 parts inside, 17 related parts outside and 50 relations.
+This part has 5 parts inside, 18 related parts outside and 52 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,11 +68,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::hook::events`](hook/events.md) · The four events of the hook (11a): the start of each event and the map of the index (`pre-commit`, `pre-merge-commit`). · uses 16, used by 1
+- [module `ikarita::hook::events`](hook/events.md) · The four events of the hook (11a): the start of each event and the map of the index (`pre-commit`, `pre-merge-commit`). · uses 17, used by 1
 
 ### Row 2
 
 - [module `ikarita::hook::agents`](hook/agents.md) · The block of `AGENTS.md` in the hook (D340, 11a): `pre-commit` writes the block as `map` does, and puts the file into the index of the commit only when the file of the working folder was equal to the file of that index before the write. · uses 5, used by 2
 - [module `ikarita::hook::folder`](hook/folder.md) · The map of a tree written into the map folder of the working folder, for the hook (11a, "The map of the index", step 4): the safety rule of 09a, with the files of the index as the files of the folder. · uses 9, used by 2
 - [module `ikarita::hook::job`](hook/job.md) · The CI job file in an index, when the hook raises the version of the map (11c, "The versions", row `hook`): the hook changes the line of the version in the blob of the index and never runs `git add` on the file, so an unstaged edit of the person stays unstaged. · uses 6, used by 2
-- [module `ikarita::hook::replace`](hook/replace.md) · The replacement of a merge commit (`post-merge`) and of one cherry-pick or one revert (`post-commit`), D120 (11a). · uses 14, used by 1
+- [module `ikarita::hook::replace`](hook/replace.md) · The replacement of a merge commit (`post-merge`) and of one cherry-pick or one revert (`post-commit`), D120 (11a). · uses 15, used by 1

@@ -18,7 +18,7 @@ The description file:
 
 > Compares the working folder with a commit and leaves the git index of the person as it is. It gives git a copy of the index to read, because git diff can write the index.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit 0406376.
+Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit 0406376. The code changed after this text.
 
 The doc comment:
 
@@ -35,11 +35,13 @@ None.
 
 ## Uses
 
-- [module `ikarita-git::temp`](temp.md) · approximate · `use` line · [`crates/git/src/reading.rs:13`](../../../../crates/git/src/reading.rs#L13)
+- [module `ikarita-git::programs`](programs.md) · approximate · `use` line, path in the code · [`crates/git/src/reading.rs:14`](../../../../crates/git/src/reading.rs#L14)
+- [module `ikarita-git::temp`](temp.md) · approximate · `use` line · [`crates/git/src/reading.rs:15`](../../../../crates/git/src/reading.rs#L15)
 
 ## Used by
 
-- [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
+- [module `ikarita-git::filtered`](filtered.md) · approximate · `use` line · [`crates/git/src/filtered.rs:18`](../../../../crates/git/src/filtered.rs#L18)
+- [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/history.rs:30`](../../../../crates/git/src/history.rs#L30)
 
 Indirect: 4 more parts, through the parts above.
 
@@ -47,10 +49,14 @@ Indirect: 4 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_git__filtered["module filtered"]
   crate__ikarita_git__history["module history"]
+  crate__ikarita_git__programs["module programs"]
   crate__ikarita_git__reading["module reading"]:::this
   crate__ikarita_git__temp["module temp"]
+  crate__ikarita_git__filtered -.-> crate__ikarita_git__reading
   crate__ikarita_git__history -.-> crate__ikarita_git__reading
+  crate__ikarita_git__reading -.-> crate__ikarita_git__programs
   crate__ikarita_git__reading -.-> crate__ikarita_git__temp
   classDef this stroke-width:3px
 ```

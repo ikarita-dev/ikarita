@@ -33,7 +33,7 @@ None.
 - [module `ikarita-core::check`](check.md) · approximate · `use` line · [`crates/core/src/check.rs:11`](../../../../crates/core/src/check.rs#L11)
 - [module `ikarita-core::content`](content.md) · approximate · `use` line, path in the code · [`crates/core/src/content.rs:10`](../../../../crates/core/src/content.rs#L10)
 - [module `ikarita-core::differs`](differs.md) · approximate · `use` line · [`crates/core/src/differs.rs:14`](../../../../crates/core/src/differs.rs#L14)
-- [module `ikarita-core::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:10`](../../../../crates/core/src/entries.rs#L10)
+- [module `ikarita-core::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:13`](../../../../crates/core/src/entries.rs#L13)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line, path in the code · [`crates/core/src/run.rs:8`](../../../../crates/core/src/run.rs#L8)
 
 Indirect: 24 more parts, through the parts above.

@@ -35,7 +35,8 @@ pub use entries::not_looked_for_texts;
 use std::collections::BTreeSet;
 
 use ikarita_model::{
-    CommandRunner, Facts, NameError, ParseServer, PartKind, ReaderError, ReaderId, Tree,
+    CommandRunner, DataFiles, Facts, NameError, NotLookedFor, ParseServer, PartKind, Place,
+    ReaderError, ReaderId, Tree,
 };
 
 use crate::child::{Parser, RustServer};
@@ -87,11 +88,8 @@ impl ikarita_model::Reader for RustReader {
         }
         let set: BTreeSet<String> = tree.files.iter().cloned().collect();
         // The reader reads only the files of the list (03a).
-        let read = |path: &str| {
-            set.contains(path)
-                .then(|| std::fs::read_to_string(tree.root.join(path)).ok())
-                .flatten()
-        };
+        let texts = DataFiles::new(&tree.root);
+        let read = |path: &str| set.contains(path).then(|| texts.text(path)).flatten();
         // The copies of published crates are not candidates (04a).
         let mut split = copies::split(candidates, &set, &read);
         let candidates = std::mem::take(&mut split.candidates);
@@ -105,7 +103,8 @@ impl ikarita_model::Reader for RustReader {
             facts.sort();
             return Ok(facts);
         }
-        let manifests = workspaces(&Paths::new(&tree.root, &set), &candidates, &read);
+        let mut manifests = workspaces(&Paths::new(&tree.root, &set), &candidates, &read);
+        manifests.say_too_large(&texts.large());
         let (found, skipped) = crates::crates(&manifests.workspaces, &set);
         let keys = crates::keys(&found).map_err(internal)?;
         let files = TreeFiles {
@@ -228,6 +227,12 @@ impl ikarita_model::Reader for RustReader {
         facts.left.extend(split.left());
         facts.not_owned.extend(split.not_owned);
         facts.not_looked_for.extend(parts.not_looked_for);
+        let large = texts.large().into_iter();
+        let large = large.filter(|path| !path.ends_with("Cargo.toml"));
+        facts.not_looked_for.extend(large.map(|path| NotLookedFor {
+            text: parts::OVER_A_LIMIT.to_owned(),
+            place: Some(Place::file(&path)),
+        }));
         facts.sort();
         facts.check_unique_names()?;
         Ok(facts)

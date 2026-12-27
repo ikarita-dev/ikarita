@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use ikarita_model::{NotLookedFor, Place, Unread};
+use ikarita_model::{NotLookedFor, Place, TOO_LARGE, Unread};
 
 use manifests::{Manifests, Refused};
 use package::At;
@@ -179,6 +179,15 @@ impl Found {
             text: text.to_owned(),
             place: Some(place),
         });
+    }
+
+    /// Gives the files over the limit of size their reason.
+    pub(crate) fn say_too_large(&mut self, large: &[String]) {
+        for file in &mut self.unread {
+            if large.contains(&file.path) {
+                file.reason = Some(TOO_LARGE.to_owned());
+            }
+        }
     }
 
     fn refuse(&mut self, candidate: &str, refused: Refused) {

@@ -39,7 +39,8 @@ pub use kinds::GO_MODULE;
 mod support;
 
 use ikarita_model::{
-    CommandRunner, Facts, LeftOutReason, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,
+    CommandRunner, DataFiles, Facts, LeftOutReason, ParseServer, PartKind, Reader, ReaderError,
+    ReaderId, Tree,
 };
 
 use crate::child::GoPackages;
@@ -113,11 +114,10 @@ impl Reader for GoReader {
             Ok::<_, ReaderError>(packages)
         })??;
         // The reader reads only the files of the list (03a).
+        let texts = DataFiles::new(&tree.root);
         let go_mods: Vec<String> = modules
             .iter()
-            .map(|module| {
-                std::fs::read_to_string(tree.root.join(&module.go_mod)).unwrap_or_default()
-            })
+            .map(|module| texts.text(&module.go_mod).unwrap_or_default())
             .collect();
         let (package_facts, variables, env_entries) =
             packages::facts(&packages, &owners, &modules, &go_mods);
@@ -135,7 +135,7 @@ impl Reader for GoReader {
             not_looked_for.append(&mut package.pattern_entries);
         }
         let request = on_large_stack("go-request", STACK, || {
-            let read = |path: &str| std::fs::read_to_string(tree.root.join(path)).ok();
+            let read = |path: &str| texts.text(path);
             let folders: Vec<&str> = modules.iter().map(|own| own.folder.as_str()).collect();
             request_facts(&mut packages, &tree.files, &read, &folders_served, &folders)
         })?;
@@ -149,6 +149,7 @@ impl Reader for GoReader {
         });
         let not_followed = request.not_followed(&packages, files);
         not_looked_for.extend(request.entries);
+        not_looked_for.extend(entries::too_large(&texts.large()));
         let mut parts: Vec<_> = modules
             .iter()
             .map(|module| module_part(module, &packages))

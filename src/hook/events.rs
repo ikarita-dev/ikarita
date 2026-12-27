@@ -21,6 +21,7 @@ use crate::compare::Action;
 use crate::description_file::keep;
 use crate::descriptions::note_since_head;
 use crate::errors::ErrorMessage;
+use crate::guarded::start_inside;
 use crate::messages::{of_git, write_failed};
 use crate::repository::Repository;
 use crate::setup::safe_write::replace_in;
@@ -142,7 +143,7 @@ pub fn run_event(
 ///
 /// `tool-older` or `version-unreadable`.
 pub(super) fn version_rule(root: &Path, run: &Run) -> Result<Stamp, Failure> {
-    let readme = String::from_utf8_lossy(&fs::read(root.join(readme_path())).unwrap_or_default())
+    let readme = String::from_utf8_lossy(&start_inside(root, &readme_path()).unwrap_or_default())
         .into_owned();
     stamp(readme_version(&readme).as_ref(), run.version, run.release)
         .map_err(|stop| stopped(stop, run.version).into())

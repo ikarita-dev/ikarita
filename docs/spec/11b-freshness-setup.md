@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its short line, the command ikarita hooks and the shared hook script (D188 to D190), the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -46,15 +46,19 @@ example an editor). The exact text for `pre-commit`:
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 5). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 6). Do not edit: ikarita writes this file again.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/before-ikarita/pre-commit"
+here="${0%/*}"
+[ "$here" = "$0" ] && here=.
+kept="$here/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
+(
+folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -64,6 +68,7 @@ elif command -v ikarita >/dev/null 2>&1; then
 else
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
+)
 exit 0
 ```
 
@@ -73,17 +78,22 @@ ikarita):
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 5). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 6). Do not edit: ikarita writes this file again.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/before-ikarita/post-commit"
+here="${0%/*}"
+[ "$here" = "$0" ] && here=.
+kept="$here/before-ikarita/post-commit"
+(
+folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
 fi
+)
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
@@ -109,6 +119,15 @@ exit 0
   that commit (tested). Git ignores the exit code of these two hooks, so
   the order does not change what git does.
 - The ikarita part never fails (D73).
+- **Only the absolute folders of the `PATH` (D1082).** Git runs a hook at the top of
+  the worktree, so a folder of the `PATH` that is empty or relative (for example
+  `node_modules/.bin`) is a folder of the repository, and a file `ikarita` there would
+  run at each commit. The first line of the ikarita part takes these folders out. With
+  no absolute folder the `PATH` is `/`, because an empty one is the current folder. The
+  line starts no program. The result of `command -v` is not enough: some shells make the
+  path absolute, others do not. The part is in `( … )`, so the kept hook has the `PATH`
+  of the person (tested). `<hooks>` comes from `$0` with no `dirname`, which is a program
+  of the `PATH` too.
 - **An older tool on the `PATH`.** The script runs `ikarita hook` from
   the `PATH` only when the probe `ikarita help hook` exits 0. A tool
   with `hook` gives its help there (exit 0). An older tool with no
@@ -154,8 +173,12 @@ The value of `merge.ikarita.driver` is one line for `sh`, which git runs
 for a file of `docs/ikarita/` that both branches changed (11d):
 
 ```sh
-if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B
+folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B
 ```
+
+Its first commands leave only the absolute folders of the `PATH`, as in the
+hook scripts (D1082). The next `map`, `check`, `open` or `share` writes a value of
+an earlier version again, and also an earlier hook script.
 
 `<path>` is the path of the binary, as in the hook scripts. A path that
 is not UTF-8, or that holds `%` (git expands it) or a line end, is left
@@ -360,6 +383,10 @@ checks, after the installation, that the hooks of the repository call
    which an earlier version asked for) does not count: with a `PATH`
    that has no `ikarita` it fails with no line of ikarita, and the check
    agrees with the text of the warning (audit of M2, finding 16).
+   A line of an earlier version, with no search of only the absolute folders,
+   still counts, so the map stays current: `map` and `check` print nothing.
+   `ikarita hooks` prints the warning `hook-line-old` for it, with the new line,
+   and still exits 0 (D1082). The tool never changes a file of the person here.
    When git cannot give `H`, each event is not installed, and the
    warning names `.git/hooks/<event>`.
 3. The search is a search of the lines, with no parse. Each file is read
@@ -401,17 +428,17 @@ checks, after the installation, that the hooks of the repository call
 `<line>` for `pre-commit` and `pre-merge-commit`:
 
 ```text
-if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit." >&2; fi
+(folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit." >&2; fi)
 ```
 
 `<line>` for `post-commit` and `post-merge`:
 
 ```text
-if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; fi
+(folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; fi)
 ```
 
-The line runs the tool as the ikarita script does: when it is on the
-`PATH`, with the arguments of git and no standard input
+The line runs the tool as the ikarita script does: when it is in an absolute
+folder of the `PATH` (D1082), with the arguments of git and no standard input
 (`</dev/null`), and else, only before a commit or a merge, it prints the
 line `hook-no-tool` of `10d`, so a commit or a merge prints it one time
 (hook script 4, audit of M2, finding 19); it never fails (D73). It holds
@@ -548,7 +575,7 @@ print no line, and set the merge setting (step 4).
 ## The shared hook script
 
 The script of a shared folder is the script of "The hook scripts", with
-two changes: the second line says `shared hook script 1`, a third line
+two changes: the second line says `shared hook script 2`, a third line
 says why, and the part of the tool runs only when
 `docs/ikarita/README.md` is a file at the top of the worktree (the
 current folder of a hook, `11a` fact 8). The kept hook always runs. The
@@ -556,17 +583,21 @@ exact text for `pre-commit`:
 
 ```sh
 #!/bin/sh
-# Written by ikarita (shared hook script 1). Do not edit: ikarita writes this file again.
+# Written by ikarita (shared hook script 2). Do not edit: ikarita writes this file again.
 # In a repository with no docs/ikarita/README.md, only the kept hook runs.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/before-ikarita/pre-commit"
+here="${0%/*}"
+[ "$here" = "$0" ] && here=.
+kept="$here/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
 if [ -f docs/ikarita/README.md ]; then
+(
+folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) folders="${folders:+$folders:}$folder";; esac; done; unset IFS; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -576,6 +607,7 @@ elif command -v ikarita >/dev/null 2>&1; then
 else
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
+)
 fi
 exit 0
 ```
@@ -741,6 +773,7 @@ none.
 | D121 | When the tool touches the hooks; Installing the hooks (step 1); The check of the hooks |
 | D188 | When the tool touches the hooks; The check of the hooks (step 4); The command hooks |
 | D189 | Installing the hooks (step 1); The command hooks; The shared hook script |
+| D1082 | The hook scripts; The driver command; The check of the hooks |
 | D190 | Removing the hooks; The check of the hooks (the folder as `~/<path>`) |
 
 # Related

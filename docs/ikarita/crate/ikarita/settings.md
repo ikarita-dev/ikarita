@@ -24,7 +24,8 @@ None.
 
 ## Uses
 
-- [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/settings.rs:14`](../../../../src/settings.rs#L14)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/settings.rs:13`](../../../../src/settings.rs#L13)
+- [module `ikarita::guarded`](guarded.md) · approximate · `use` line · [`src/settings.rs:14`](../../../../src/settings.rs#L14)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/settings.rs:16`](../../../../src/settings.rs#L16)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/settings.rs:18`](../../../../src/settings.rs#L18)
 
@@ -42,11 +43,13 @@ Indirect: 23 more parts, through the parts above.
 flowchart TB
   crate__ikarita__commands["module commands"]
   crate__ikarita__errors["module errors"]
+  crate__ikarita__guarded["module guarded"]
   crate__ikarita__messages["module messages"]
   crate__ikarita__output["module output"]
   crate__ikarita__settings["module settings"]:::this
   crate__ikarita__commands -.-> crate__ikarita__settings
   crate__ikarita__settings -.-> crate__ikarita__errors
+  crate__ikarita__settings -.-> crate__ikarita__guarded
   crate__ikarita__settings -.-> crate__ikarita__messages
   crate__ikarita__settings -.-> crate__ikarita__output
   classDef this stroke-width:3px

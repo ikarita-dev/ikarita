@@ -28,14 +28,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls through a trait
 - content folders that the code names by a path that is not a fixed text
   - [`crates/core/src/source.rs:83`](../../crates/core/src/source.rs#L83)
-  - [`crates/core/src/unread.rs:45`](../../crates/core/src/unread.rs#L45)
+  - [`crates/core/src/unread.rs:48`](../../crates/core/src/unread.rs#L48)
   - [`crates/exec/src/call.rs:165`](../../crates/exec/src/call.rs#L165)
-  - [`crates/git/src/reading.rs:24`](../../crates/git/src/reading.rs#L24)
+  - [`crates/git/src/reading.rs:26`](../../crates/git/src/reading.rs#L26)
   - [`crates/model/src/code_files.rs:135`](../../crates/model/src/code_files.rs#L135)
   - [`crates/model/src/code_files/files.rs:64`](../../crates/model/src/code_files/files.rs#L64)
+  - [`crates/model/src/data_file.rs:24`](../../crates/model/src/data_file.rs#L24)
   - [`crates/reader-go/src/from_files.rs:124`](../../crates/reader-go/src/from_files.rs#L124)
-  - [`crates/reader-go/src/lib.rs:119`](../../crates/reader-go/src/lib.rs#L119)
-  - [`crates/reader-go/src/modules.rs:89`](../../crates/reader-go/src/modules.rs#L89)
   - [`crates/reader-go/src/package.rs:38`](../../crates/reader-go/src/package.rs#L38)
   - [`crates/reader-go/src/patterns/source.rs:105`](../../crates/reader-go/src/patterns/source.rs#L105)
   - [`crates/reader-js/src/child.rs:127`](../../crates/reader-js/src/child.rs#L127)
@@ -43,34 +42,19 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/reader-ruby/src/child.rs:125`](../../crates/reader-ruby/src/child.rs#L125)
   - [`crates/reader-ruby/src/child/files.rs:116`](../../crates/reader-ruby/src/child/files.rs#L116)
   - [`crates/reader-rust/src/child.rs:170`](../../crates/reader-rust/src/child.rs#L170)
-  - [`crates/reader-rust/src/lib.rs:92`](../../crates/reader-rust/src/lib.rs#L92)
   - [`crates/reader-rust/src/workspaces/paths.rs:94`](../../crates/reader-rust/src/workspaces/paths.rs#L94)
   - [`crates/reader-wrangler/src/lib.rs:196`](../../crates/reader-wrangler/src/lib.rs#L196)
-  - [`src/agents.rs:79`](../../src/agents.rs#L79)
   - [`src/code_tree.rs:123`](../../src/code_tree.rs#L123)
-  - [`src/commands.rs:249`](../../src/commands.rs#L249)
   - [`src/commands/open/browser.rs:76`](../../src/commands/open/browser.rs#L76)
   - [`src/commands/open/page_file.rs:107`](../../src/commands/open/page_file.rs#L107)
   - [`src/commands/open/running.rs:45`](../../src/commands/open/running.rs#L45)
-  - [`src/commands/to_commit.rs:205`](../../src/commands/to_commit.rs#L205)
-  - [`src/comment_reader.rs:100`](../../src/comment_reader.rs#L100)
-  - [`src/compare.rs:83`](../../src/compare.rs#L83)
-  - [`src/description_file.rs:101`](../../src/description_file.rs#L101)
+  - [`src/compare.rs:84`](../../src/compare.rs#L84)
+  - [`src/description_file.rs:141`](../../src/description_file.rs#L141)
   - [`src/description_file/conflict.rs:15`](../../src/description_file/conflict.rs#L15)
-  - [`src/description_file/renew.rs:139`](../../src/description_file/renew.rs#L139)
-  - [`src/folder.rs:130`](../../src/folder.rs#L130)
-  - [`src/history/ages/cache.rs:112`](../../src/history/ages/cache.rs#L112)
-  - [`src/history/ages/calls.rs:34`](../../src/history/ages/calls.rs#L34)
-  - [`src/history/looks.rs:95`](../../src/history/looks.rs#L95)
-  - [`src/history/map_cache.rs:68`](../../src/history/map_cache.rs#L68)
+  - [`src/folder.rs:210`](../../src/folder.rs#L210)
+  - [`src/history/ages/cache.rs:154`](../../src/history/ages/cache.rs#L154)
+  - [`src/history/map_cache.rs:170`](../../src/history/map_cache.rs#L170)
   - [`src/history/old_map.rs:128`](../../src/history/old_map.rs#L128)
-  - [`src/hook/events.rs:145`](../../src/hook/events.rs#L145)
-  - [`src/hook/replace.rs:37`](../../src/hook/replace.rs#L37)
-  - [`src/merge_driver.rs:33`](../../src/merge_driver.rs#L33)
-  - [`src/serve/describe.rs:47`](../../src/serve/describe.rs#L47)
-  - [`src/settings.rs:39`](../../src/settings.rs#L39)
-  - [`src/setup.rs:55`](../../src/setup.rs#L55)
-  - [`src/setup/ci_job.rs:119`](../../src/setup/ci_job.rs#L119)
   - [`src/sharing/record.rs:120`](../../src/sharing/record.rs#L120)
   - [`src/write.rs:177`](../../src/write.rs#L177)
   - [`xtask/src/ci/oldest.rs:15`](../../xtask/src/ci/oldest.rs#L15)
@@ -105,7 +89,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 933 parts have no description.
+0 of 938 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

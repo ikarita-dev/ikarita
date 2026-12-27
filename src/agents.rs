@@ -18,6 +18,7 @@ use ikarita_model::NAME;
 
 pub use block::{Merged, block, imports_agents, merged};
 
+use crate::guarded::read_inside;
 use crate::messages::{
     Notice, agents_block_broken, agents_block_not_file, agents_block_written, write_failed,
 };
@@ -76,7 +77,7 @@ fn read_text(root: &Path, name: &str) -> Found {
     match fs::symlink_metadata(root.join(name)) {
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Found::None,
         Ok(meta) if meta.file_type().is_symlink() => Found::Link,
-        Ok(meta) if meta.is_file() => fs::read(root.join(name))
+        Ok(meta) if meta.is_file() => read_inside(root, name)
             .ok()
             .and_then(|bytes| String::from_utf8(bytes).ok())
             .map_or(Found::Other, Found::Text),

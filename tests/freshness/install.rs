@@ -6,7 +6,7 @@
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
-use super::support::{Fresh, hook_file, line_with, write_script};
+use super::support::{Fresh, ONLY_ABSOLUTE, hook_file, line_with, write_script};
 
 const EVENTS: [&str; 4] = [
     "pre-commit",
@@ -44,7 +44,7 @@ fn the_first_map_installs_four_scripts_and_the_merge_setting() {
     assert_eq!(
         fresh.git(&["config", "--local", "merge.ikarita.driver"]),
         format!(
-            "if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '{0}' ]; then '{0}' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B\n",
+            "{ONLY_ABSOLUTE}; if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '{0}' ]; then '{0}' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B\n",
             bin.display()
         )
     );

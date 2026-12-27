@@ -27,6 +27,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/messages/hook_line.rs:7`](../../../../../src/messages/hook_line.rs#L7)
+- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/messages/hook_line.rs:10`](../../../../../src/messages/hook_line.rs#L10)
 
 ## Used by
 
@@ -38,7 +39,9 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__messages__hook_Uline["module hook_line"]:::this
+  crate__ikarita__setup["module setup"]:::outside
   crate__ikarita__messages__hook_Uline -.-> crate__ikarita_model
+  crate__ikarita__messages__hook_Uline -.-> crate__ikarita__setup
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

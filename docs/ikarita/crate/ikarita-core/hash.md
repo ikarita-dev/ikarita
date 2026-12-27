@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita-core::content`](content.md) · approximate · `use` line, path in the code · [`crates/core/src/content.rs:11`](../../../../crates/core/src/content.rs#L11)
-- [module `ikarita-core::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:11`](../../../../crates/core/src/entries.rs#L11)
+- [module `ikarita-core::entries`](entries.md) · approximate · `use` line, path in the code · [`crates/core/src/entries.rs:14`](../../../../crates/core/src/entries.rs#L14)
 - [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/names.rs:10`](../../../../crates/core/src/pages/names.rs#L10)
 
 Indirect: 27 more parts, through the parts above.

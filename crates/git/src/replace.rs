@@ -18,6 +18,7 @@ use std::path::Path;
 use object::{Identity, Object};
 use signature::{Signer, Unknown, signer};
 
+use super::programs::Programs;
 use super::temp::write_error;
 use super::{Git, GitError, failed, succeeded};
 
@@ -134,7 +135,9 @@ impl Git {
         let message = reflog_message(reflog, &old, parents.first());
         const UPDATE: &str = "git update-ref";
         let args = ["update-ref", "-m", &message, "HEAD", &new, &old];
-        let finished = self.call(top, &args, UPDATE).map_err(with_old)?;
+        let finished = self
+            .call_as(Programs::Kept, top, &args, UPDATE, &[], None)
+            .map_err(with_old)?;
         if !finished.success() {
             if self.revision(top, "HEAD").map_err(with_old)?.as_deref() != Some(old.as_str()) {
                 return Err(ReplaceError::Moved { old });
@@ -179,7 +182,7 @@ impl Git {
             ("GIT_COMMITTER_DATE", &committer.date),
         ];
         const COMMAND: &str = "git commit-tree";
-        let finished = self.call_with(top, &args, COMMAND, &more, None)?;
+        let finished = self.call_as(Programs::Kept, top, &args, COMMAND, &more, None)?;
         let finished = succeeded(finished, COMMAND)?;
         Ok(String::from_utf8_lossy(&finished.stdout).trim().to_owned())
     }

@@ -16,6 +16,7 @@ use crate::commands::first_map::raise;
 use crate::commands::{Run, add_map};
 use crate::description_file::keep_commit;
 use crate::errors::ErrorMessage;
+use crate::guarded::read_kept;
 use crate::messages::{commit_replaced, of_git};
 use crate::repository::Repository;
 use crate::setup::ci_job::job_paths;
@@ -34,7 +35,8 @@ pub fn post_merge(
     let text = match fs::symlink_metadata(&record) {
         Ok(meta) => {
             let text = if meta.is_file() {
-                fs::read_to_string(&record).unwrap_or_default()
+                let bytes = read_kept(&record).unwrap_or_default();
+                String::from_utf8(bytes).unwrap_or_default()
             } else {
                 String::new()
             };

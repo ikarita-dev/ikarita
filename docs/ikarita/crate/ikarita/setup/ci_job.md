@@ -27,6 +27,7 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup/ci_job.rs:11`](../../../../../src/setup/ci_job.rs#L11)
 - [crate `ikarita-reader-go`](../../ikarita-reader-go.md) · approximate · `use` line · [`src/setup/ci_job.rs:12`](../../../../../src/setup/ci_job.rs#L12)
+- [module `ikarita::guarded`](../guarded.md) · approximate · `use` line · [`src/setup/ci_job.rs:17`](../../../../../src/setup/ci_job.rs#L17)
 - [module `ikarita::setup::comment_job`](comment_job.md) · approximate · `use` line, path in the code · [`src/setup/ci_job.rs:16`](../../../../../src/setup/ci_job.rs#L16)
 - [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/ci_job.rs:14`](../../../../../src/setup/ci_job.rs#L14)
 
@@ -47,6 +48,7 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_go("crate ikarita-reader-go · library"):::outside
   crate__ikarita__commands["module commands"]:::outside
+  crate__ikarita__guarded["module guarded"]:::outside
   crate__ikarita__hook["module hook"]:::outside
   crate__ikarita__setup__ci_Ujob["module ci_job"]:::this
   crate__ikarita__setup__comment_Ujob["module comment_job"]
@@ -55,6 +57,7 @@ flowchart TB
   crate__ikarita__hook -.-> crate__ikarita__setup__ci_Ujob
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita_model
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita_reader_go
+  crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__guarded
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__setup__comment_Ujob
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__setup__safe_Uwrite
   crate__ikarita__setup__comment_Ujob -.-> crate__ikarita__setup__ci_Ujob

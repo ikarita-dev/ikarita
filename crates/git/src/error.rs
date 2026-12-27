@@ -18,6 +18,13 @@ pub enum GitError {
         message: String,
         details: Vec<String>,
     },
+    /// The call failed in a partial clone: perhaps an object is only at the
+    /// remote, and the tool uses no network. As `Failed`.
+    Partial {
+        command: String,
+        message: String,
+        details: Vec<String>,
+    },
     /// A temporary file or folder of the tool cannot be written: the
     /// path, and the message of the system.
     Write { path: PathBuf, message: String },
@@ -28,6 +35,9 @@ impl fmt::Display for GitError {
         match self {
             GitError::Missing => formatter.write_str("the command \"git\" was not found"),
             GitError::Failed {
+                command, message, ..
+            }
+            | GitError::Partial {
                 command, message, ..
             } => write!(formatter, "\"{command}\" failed: {message}"),
             GitError::Write { path, message } => {

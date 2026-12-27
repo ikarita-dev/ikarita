@@ -90,6 +90,18 @@ pub fn of_git(error: &GitError) -> ErrorMessage {
             "Run the command again; if it fails again, run that git command to see why.",
             details.clone(),
         ),
+        GitError::Partial {
+            command,
+            message,
+            details,
+        } => ErrorMessage::new(
+            "git-failed",
+            &format!("\"{command}\" failed: {message}"),
+            &format!(
+                "This clone can lack old files (a partial clone), and {NAME} does not use the network. Get them with \"git fetch --refetch --no-filter\" (git 2.36 or later), then run the command again."
+            ),
+            details.clone(),
+        ),
         GitError::Write { path, message } => ErrorMessage::new(
             "write-failed",
             &format!("{} cannot be written ({message})", path.display()),
@@ -316,17 +328,6 @@ pub fn map_file_case(alias: &str, path: &str) -> Notice {
     }
 }
 
-/// The warning `foreign-file` (09a, step 5).
-#[must_use]
-pub fn foreign_file(path: &str) -> Notice {
-    Notice {
-        code: "foreign-file",
-        message: format!(
-            "{path} was not made by {NAME}. Move it out of docs/{NAME}/: {NAME} owns this folder."
-        ),
-    }
-}
-
 mod freshness;
 mod history;
 mod hook_line;
@@ -337,8 +338,8 @@ pub use history::{
     comment_job_exists, comment_job_not_release, compared_map_failed, look_not_recorded,
     no_comment, nothing_to_compare, since_not_commit,
 };
-pub use hook_line::{hook_line, hook_line_needed, hooks_missing, pre_commit_item};
-pub use unread::{manifests_unread, unread_place};
+pub use hook_line::*;
+pub use unread::{foreign_file, manifests_unread, unread_place};
 
 #[cfg(test)]
 mod tests;

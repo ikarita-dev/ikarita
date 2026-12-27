@@ -95,7 +95,7 @@ fn the_skill_acts_only_on_the_lines_and_repairs_of_the_tool() {
         (
             "hook-line-needed",
             "ikarita: the git hook",
-            "if command -v ikarita",
+            "(<only absolute folders>; if command -v ikarita",
         ),
         (
             "hooks-missing",
@@ -119,7 +119,7 @@ fn the_skill_acts_only_on_the_lines_and_repairs_of_the_tool() {
         "`ikarita: the git hook`",
         "`ikarita: the map does not update at each commit`",
         "`ikarita hooks`",
-        "`if command -v ikarita`",
+        "one line in `( … )`",
         "block scalar",
         "`ikarita: no description:`",
         "`ikarita: wrote the block of ikarita in`",

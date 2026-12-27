@@ -33,12 +33,12 @@ None.
 - [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/skill/at_map.rs:18`](../../../../src/skill/at_map.rs#L18)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 41 more parts, through the parts above.
+Indirect: 42 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 8 relations of parts inside · [`src/commands/first_map.rs:22`](../../../../src/commands/first_map.rs#L22)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:32`](../../../../src/setup.rs#L32)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:34`](../../../../src/setup.rs#L34)
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/record.rs:20`](../../../../src/sharing/record.rs#L20)
 
 Indirect: 21 more parts, through the parts above.

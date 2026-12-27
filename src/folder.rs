@@ -6,6 +6,7 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
+use crate::guarded::start_inside;
 use ikarita_core::map_folder;
 use ikarita_model::NAME;
 
@@ -127,9 +128,9 @@ pub fn kind(root: &Path, relative: &str) -> Option<Kind> {
     if is_temporary_name(&name) {
         return Some(Kind::Temporary);
     }
-    Some(match fs::read(&path) {
-        Ok(bytes) if is_own(&name, &bytes) => Kind::Own,
-        Ok(bytes) if is_descriptions(relative, &bytes) => Kind::Descriptions,
+    Some(match start_inside(root, relative) {
+        Some(bytes) if is_own(&name, &bytes) => Kind::Own,
+        Some(bytes) if is_descriptions(relative, &bytes) => Kind::Descriptions,
         _ => Kind::Foreign,
     })
 }
