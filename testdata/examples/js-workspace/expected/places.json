@@ -2,80 +2,63 @@
   "now": [
     {
       "open": null,
-      "width": 708,
-      "height": 502,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 585,
-        "height": 366,
-        "heightNow": 366
-      },
+      "width": 1020,
+      "height": 228,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 178.4,
+        "x": 108,
+        "y": 12,
+        "width": 187,
         "height": 28,
         "text": "js-workspace · 3 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "js-workspace",
-          "x": 295.2,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        }
-      ],
-      "contains": "M354 64C354 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "path": [],
+      "contains": null,
       "boxes": [
-        {
-          "part": "dir:packages",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 169,
-          "y": 338,
-          "width": 307,
-          "height": 150,
-          "look": "frame",
-          "name": "packages/"
-        },
         {
           "part": "js-app:apps/web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 133,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:tools/report",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 371,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "@shop/web",
+          "text": "1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:packages/money",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 252,
-          "y": 376,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 636,
+          "y": 60,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "@shop/money",
+          "text": "2 use it"
+        },
+        {
+          "part": "js-app:tools/report",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 156,
+          "width": 312,
+          "height": 48,
+          "look": "large",
+          "name": "report",
+          "text": "",
+          "kind": "Node.js program"
         }
       ],
       "lines": [
@@ -83,25 +66,49 @@
           "from": "js-app:apps/web",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M235 298C235 333.5 315.2 333.5 315.2 369",
+          "path": "M420 72L629 72",
           "arrow": {
-            "x": 315.2,
-            "y": 376,
-            "direction": "down"
+            "x": 636,
+            "y": 72,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 63
           }
         },
         {
           "from": "js-app:tools/report",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M473 298C473 333.5 392.8 333.5 392.8 369",
+          "path": "M420 168L640 168Q648 168 648 160L648 97",
           "arrow": {
-            "x": 392.8,
-            "y": 376,
-            "direction": "down"
+            "x": 648,
+            "y": 90,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 519,
+            "y": 159
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-app:apps/web",
+        "path": "M12 96L101 96",
+        "arrow": {
+          "x": 108,
+          "y": 96,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 87
+        }
+      }
     },
     {
       "open": "js-app:apps/web",

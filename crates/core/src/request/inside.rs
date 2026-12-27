@@ -24,8 +24,9 @@ mod tables;
 mod words;
 
 use files::Files;
-pub(super) use layout::{layout, outside_boxes};
+pub(super) use layout::{high_of, layout, outside_boxes, size_of};
 use lines::{Drawn, Lines};
+pub(super) use tables::{asks, table_lines};
 
 /// What the picture of an open folder has besides its rows.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -153,6 +154,7 @@ fn make(
             notes,
             lists,
             inside: Some(inside),
+            repository: None,
         }),
         ..level
     }
@@ -220,7 +222,7 @@ fn boxes(
 }
 
 /// A row with nothing more to say.
-fn row(part: &StableName, name: String, text: Option<String>) -> Item {
+pub(super) fn row(part: &StableName, name: String, text: Option<String>) -> Item {
     Item {
         part: part.clone(),
         look: Look::Small,

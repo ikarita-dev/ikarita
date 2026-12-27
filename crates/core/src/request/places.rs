@@ -9,6 +9,7 @@ use crate::places::{
     Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, QuietPlace,
     QuietPlaces, RequestPlace, RowPlace, WordPlace, path_places,
 };
+use ikarita_model::StableName;
 
 /// The length of an arrow head: the path ends at its start.
 const ARROW: i32 = 7;
@@ -68,6 +69,9 @@ impl Drawing<'_> {
                 {
                     place.band = own.band;
                 }
+                if let Some(own) = &self.request.repository {
+                    place.kind = own.kinds.get(&place.part).cloned();
+                }
                 place
             })
             .collect();
@@ -109,16 +113,24 @@ impl Drawing<'_> {
             })
             .collect();
         let head_text = self.picture.head.clone().unwrap_or_default();
-        let head = HeadPlace {
+        let mut head = HeadPlace {
             x: decimal(frame.x + 24),
             y: decimal(frame.y + 10),
             width: decimal(text_width(&head_text, 74) + 24).min(decimal(frame.width - 48)),
             height: decimal(28),
             text: head_text,
         };
+        if self.request.repository.is_some() {
+            head.y = decimal(GRID);
+            head.width = decimal(text_width(&head.text, 74) + 24);
+        }
         // The path is above the middle of the frame.
         let middle = f64::from(frame.x + frame.width / 2);
-        let mut path = path_places(self.picture, middle, 24.0);
+        let mut path = match self.request.repository {
+            // The picture has no frame around it to name.
+            Some(_) => Vec::new(),
+            None => path_places(self.picture, middle, 24.0),
+        };
         // A long path above a small folder starts at the left border.
         let first = path.first().map_or(0.0, |first| first.x.value());
         let cut = f64::from(GRID) - first;
@@ -149,12 +161,13 @@ impl Drawing<'_> {
                 part: own.part.clone(),
                 path,
                 arrow,
-                word: word_place("request", &own.word),
+                word: word_place(self.way(own.part.as_ref()), &own.word),
                 others: Vec::new(),
             }
         });
         // The picture of a folder that no request reaches is one too (33i).
-        let none = self.request.inside.as_ref().map(|_| RequestPlace {
+        let is_own = self.request.inside.is_some() || self.request.repository.is_some();
+        let none = is_own.then(|| RequestPlace {
             part: None,
             path: String::new(),
             arrow: path_of(&[]).1,
@@ -166,7 +179,7 @@ impl Drawing<'_> {
             width: u64::try_from(width).unwrap_or(0),
             height: u64::try_from(height).unwrap_or(0),
             row_count: 1 + usize::from(!self.outside.is_empty()),
-            frame: Some(FramePlace {
+            frame: self.request.repository.is_none().then(|| FramePlace {
                 x: decimal(frame.x),
                 y: decimal(frame.y),
                 width: decimal(frame.width),
@@ -199,6 +212,13 @@ impl Drawing<'_> {
             flow: None,
             now: None,
         }
+    }
+
+    /// The word on a line from the left: how the work comes in.
+    fn way(&self, part: Option<&StableName>) -> &'static str {
+        let own = self.request.repository.as_ref();
+        let own = own.and_then(|own| own.ways.get(part?));
+        own.copied().unwrap_or("request")
     }
 
     fn quiet(&self) -> Option<QuietPlaces> {

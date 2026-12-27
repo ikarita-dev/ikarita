@@ -81,6 +81,11 @@
         "part": "crate:status",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [],
+        "lines": []
       }
     ]
   }

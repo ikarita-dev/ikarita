@@ -55,7 +55,7 @@ test('the line of facts counts the parts as the head does, folders included', as
   for (const [file, hash] of [[pages().fleet, ''], [pages().fleet, 'open=dir:crates'], [pages().shop, '']]) {
     await open(page, file, hash);
     const head = await page.locator('#map .frame-head').textContent();
-    const count = Number(/ · (\d+) (?:parts?|inside)$/.exec(head)[1]);
+    const count = Number(/ · (\d+) (?:parts?|inside)(?: · |$)/.exec(head)[1]);
     const facts = await page.locator('#facts .facts-text').textContent();
     expect(facts.startsWith(count === 1 ? '1 part · ' : `${count} parts · `), `${hash}: ${facts}`).toBe(true);
     const earth = /(\d+) of (\d+) parts? ha(?:s|ve) no description/.exec(facts);

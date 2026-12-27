@@ -2,142 +2,177 @@
   "now": [
     {
       "open": null,
-      "width": 1296,
-      "height": 928,
-      "rowCount": 7,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 1236,
-        "height": 792,
-        "heightNow": 792
-      },
+      "width": 840,
+      "height": 1284,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 192.8,
+        "x": 108,
+        "y": 12,
+        "width": 202,
         "height": 28,
         "text": "content-cases · 15 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "content-cases",
-          "x": 585.3,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        }
-      ],
-      "contains": "M648 64C648 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
-          "part": "js-app:apps/guide",
+          "part": "dir:apps",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:apps/lessons",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 360,
+          "height": 912,
+          "look": "frame",
+          "name": "apps/",
+          "text": "9 programs"
         },
         {
           "part": "js-app:apps/menu",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "menu",
+          "text": "The website menu.\n2 pages",
+          "kind": "Next.js app"
+        },
+        {
+          "part": "js-app:apps/guide",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 204,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "guide",
+          "text": "The website guide.\n1 page",
+          "kind": "Next.js app"
+        },
+        {
+          "part": "js-app:apps/lessons",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 300,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "lessons",
+          "text": "The website lessons.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 396,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "pages",
+          "text": "The website pages.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/paths",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1022,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 492,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "paths",
+          "text": "The website paths.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/walk",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 588,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "walk",
+          "text": "The website walk.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:apps/tool",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 684,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "web",
+          "text": "The website web.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/shop",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 780,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "shop",
+          "text": "The website shop.\n1 page",
+          "kind": "Next.js app"
+        },
+        {
+          "part": "js-app:apps/tool",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 876,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "tool",
+          "text": "Prints the words.",
+          "kind": "command-line program"
         },
         {
           "part": "content-folder:apps/guide/docs",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 70,
-          "y": 652,
+          "row": 1,
+          "x": 84,
+          "y": 1032,
           "width": 204,
           "height": 96
         },
@@ -146,9 +181,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 308,
-          "y": 652,
+          "row": 1,
+          "x": 324,
+          "y": 1032,
           "width": 204,
           "height": 96
         },
@@ -157,20 +192,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 546,
-          "y": 652,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "content-folder:apps/tool/words",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 784,
-          "y": 652,
+          "row": 1,
+          "x": 564,
+          "y": 1032,
           "width": 204,
           "height": 96
         },
@@ -179,9 +203,20 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 1022,
-          "y": 652,
+          "row": 1,
+          "x": 84,
+          "y": 1164,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:apps/tool/words",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 1164,
           "width": 204,
           "height": 96
         },
@@ -190,92 +225,308 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
-          "x": 546,
-          "y": 802,
+          "row": 1,
+          "x": 564,
+          "y": 1164,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "dir:apps",
+          "to": "content-folder:apps/guide/docs",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/lessons/content",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/pages/posts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/paths/data",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/tool/words",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/walk/notes",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-app:apps/guide",
           "to": "content-folder:apps/guide/docs",
           "removed": false,
-          "path": "M172 298L172 344L172 456L172 494L172 606L172 645",
+          "path": "M420 276L460 276Q468 276 468 284L468 988Q468 996 460 996L284 996Q276 996 276 1004L276 1025",
           "arrow": {
-            "x": 172,
-            "y": 652,
+            "x": 276,
+            "y": 1032,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 476,
+            "y": 340
           }
         },
         {
           "from": "js-app:apps/lessons",
           "to": "content-folder:apps/lessons/content",
           "removed": false,
-          "path": "M410 298C410 321 291 321 291 344L291 456C291 475 410 475 410 494L410 606L410 645",
+          "path": "M420 372L472 372Q480 372 480 380L480 1025",
           "arrow": {
-            "x": 410,
-            "y": 652,
+            "x": 480,
+            "y": 1032,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 488,
+            "y": 706
           }
         },
         {
           "from": "js-app:apps/pages",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
-          "path": "M886 298C886 321 767 321 767 344L767 456L767 494L767 606C767 625.5 648 625.5 648 645",
+          "path": "M420 468L568 468Q576 468 576 476L576 1025",
           "arrow": {
-            "x": 648,
-            "y": 652,
+            "x": 576,
+            "y": 1032,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 584,
+            "y": 754
           }
         },
         {
           "from": "js-app:apps/paths",
           "to": "content-folder:apps/paths/data",
           "removed": false,
-          "path": "M1124 298L1124 344L1124 456L1124 494L1124 606L1124 645",
+          "path": "M420 564L532 564Q540 564 540 572L540 1132Q540 1140 532 1140L284 1140Q276 1140 276 1148L276 1157",
           "arrow": {
-            "x": 1124,
-            "y": 652,
+            "x": 276,
+            "y": 1164,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 390,
+            "y": 1157
           }
         },
         {
           "from": "js-app:apps/tool",
           "to": "content-folder:apps/tool/words",
           "removed": false,
-          "path": "M886 448L886 494L886 606L886 645",
+          "path": "M312 948L312 1170Q312 1176 318 1176L317 1176",
           "arrow": {
-            "x": 886,
-            "y": 652,
-            "direction": "down"
+            "x": 324,
+            "y": 1176,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads",
+            "x": 320,
+            "y": 964
           }
         },
         {
           "from": "js-app:apps/walk",
           "to": "content-folder:apps/walk/notes",
           "removed": false,
-          "path": "M410 448C410 471 478.6 471 478.6 494L478.6 606C478.6 625 529 625 529 644L529 756C529 775.5 648 775.5 648 795",
+          "path": "M420 660L544 660Q552 660 552 668L552 1170Q552 1176 558 1176L557 1176",
           "arrow": {
-            "x": 648,
-            "y": 802,
-            "direction": "down"
+            "x": 564,
+            "y": 1176,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads",
+            "x": 560,
+            "y": 1144
           }
         },
         {
           "from": "js-app:apps/web",
           "to": "js-app:apps/shop",
           "removed": false,
-          "path": "M648 448L648 495",
+          "path": "M264 768L264 773",
           "arrow": {
-            "x": 648,
-            "y": 502,
+            "x": 264,
+            "y": 780,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-app:apps/menu",
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 141
+        },
+        "others": [
+          {
+            "part": "js-app:apps/guide",
+            "path": "M12 252L101 252",
+            "arrow": {
+              "x": 108,
+              "y": 252,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 237
+            }
+          },
+          {
+            "part": "js-app:apps/lessons",
+            "path": "M12 348L101 348",
+            "arrow": {
+              "x": 108,
+              "y": 348,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 333
+            }
+          },
+          {
+            "part": "js-app:apps/pages",
+            "path": "M12 444L101 444",
+            "arrow": {
+              "x": 108,
+              "y": 444,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 429
+            }
+          },
+          {
+            "part": "js-app:apps/paths",
+            "path": "M12 540L101 540",
+            "arrow": {
+              "x": 108,
+              "y": 540,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 525
+            }
+          },
+          {
+            "part": "js-app:apps/walk",
+            "path": "M12 636L101 636",
+            "arrow": {
+              "x": 108,
+              "y": 636,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 621
+            }
+          },
+          {
+            "part": "js-app:apps/web",
+            "path": "M12 732L101 732",
+            "arrow": {
+              "x": 108,
+              "y": 732,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 717
+            }
+          },
+          {
+            "part": "js-app:apps/shop",
+            "path": "M12 828L101 828",
+            "arrow": {
+              "x": 108,
+              "y": 828,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 813
+            }
+          }
+        ]
+      }
     },
     {
       "open": "js-app:apps/guide",
@@ -5547,142 +5798,177 @@
   "compared": [
     {
       "open": null,
-      "width": 1296,
-      "height": 928,
-      "rowCount": 7,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 1236,
-        "height": 792,
-        "heightNow": 792
-      },
+      "width": 840,
+      "height": 1284,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 192.8,
+        "x": 108,
+        "y": 12,
+        "width": 202,
         "height": 28,
         "text": "content-cases · 15 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "content-cases",
-          "x": 585.3,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        }
-      ],
-      "contains": "M648 64C648 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
-          "part": "js-app:apps/guide",
+          "part": "dir:apps",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:apps/lessons",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 360,
+          "height": 912,
+          "look": "frame",
+          "name": "apps/",
+          "text": "9 programs"
         },
         {
           "part": "js-app:apps/menu",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "menu",
+          "text": "The website menu.\n2 pages",
+          "kind": "Next.js app"
+        },
+        {
+          "part": "js-app:apps/guide",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 204,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "guide",
+          "text": "The website guide.\n1 page",
+          "kind": "Next.js app"
+        },
+        {
+          "part": "js-app:apps/lessons",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 300,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "lessons",
+          "text": "The website lessons.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 396,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "pages",
+          "text": "The website pages.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/paths",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1022,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 492,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "paths",
+          "text": "The website paths.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/walk",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 588,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "walk",
+          "text": "The website walk.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:apps/tool",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 684,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "web",
+          "text": "The website web.\n1 page",
+          "kind": "Next.js app"
         },
         {
           "part": "js-app:apps/shop",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 780,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "shop",
+          "text": "The website shop.\n1 page",
+          "kind": "Next.js app"
+        },
+        {
+          "part": "js-app:apps/tool",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 876,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "tool",
+          "text": "Prints the words.",
+          "kind": "command-line program"
         },
         {
           "part": "content-folder:apps/guide/docs",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 70,
-          "y": 652,
+          "row": 1,
+          "x": 84,
+          "y": 1032,
           "width": 204,
           "height": 96
         },
@@ -5691,9 +5977,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 308,
-          "y": 652,
+          "row": 1,
+          "x": 324,
+          "y": 1032,
           "width": 204,
           "height": 96
         },
@@ -5702,20 +5988,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 546,
-          "y": 652,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "content-folder:apps/tool/words",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 784,
-          "y": 652,
+          "row": 1,
+          "x": 564,
+          "y": 1032,
           "width": 204,
           "height": 96
         },
@@ -5724,9 +5999,20 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 1022,
-          "y": 652,
+          "row": 1,
+          "x": 84,
+          "y": 1164,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:apps/tool/words",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 1164,
           "width": 204,
           "height": 96
         },
@@ -5735,92 +6021,308 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
-          "x": 546,
-          "y": 802,
+          "row": 1,
+          "x": 564,
+          "y": 1164,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "dir:apps",
+          "to": "content-folder:apps/guide/docs",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/lessons/content",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/pages/posts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/paths/data",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/tool/words",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:apps",
+          "to": "content-folder:apps/walk/notes",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-app:apps/guide",
           "to": "content-folder:apps/guide/docs",
           "removed": false,
-          "path": "M172 298L172 344L172 456L172 494L172 606L172 645",
+          "path": "M420 276L460 276Q468 276 468 284L468 988Q468 996 460 996L284 996Q276 996 276 1004L276 1025",
           "arrow": {
-            "x": 172,
-            "y": 652,
+            "x": 276,
+            "y": 1032,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 476,
+            "y": 340
           }
         },
         {
           "from": "js-app:apps/lessons",
           "to": "content-folder:apps/lessons/content",
           "removed": false,
-          "path": "M410 298C410 321 291 321 291 344L291 456C291 475 410 475 410 494L410 606L410 645",
+          "path": "M420 372L472 372Q480 372 480 380L480 1025",
           "arrow": {
-            "x": 410,
-            "y": 652,
+            "x": 480,
+            "y": 1032,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 488,
+            "y": 706
           }
         },
         {
           "from": "js-app:apps/pages",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
-          "path": "M886 298C886 321 767 321 767 344L767 456L767 494L767 606C767 625.5 648 625.5 648 645",
+          "path": "M420 468L568 468Q576 468 576 476L576 1025",
           "arrow": {
-            "x": 648,
-            "y": 652,
+            "x": 576,
+            "y": 1032,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 584,
+            "y": 754
           }
         },
         {
           "from": "js-app:apps/paths",
           "to": "content-folder:apps/paths/data",
           "removed": false,
-          "path": "M1124 298L1124 344L1124 456L1124 494L1124 606L1124 645",
+          "path": "M420 564L532 564Q540 564 540 572L540 1132Q540 1140 532 1140L284 1140Q276 1140 276 1148L276 1157",
           "arrow": {
-            "x": 1124,
-            "y": 652,
+            "x": 276,
+            "y": 1164,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 390,
+            "y": 1157
           }
         },
         {
           "from": "js-app:apps/tool",
           "to": "content-folder:apps/tool/words",
           "removed": false,
-          "path": "M886 448L886 494L886 606L886 645",
+          "path": "M312 948L312 1170Q312 1176 318 1176L317 1176",
           "arrow": {
-            "x": 886,
-            "y": 652,
-            "direction": "down"
+            "x": 324,
+            "y": 1176,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads",
+            "x": 320,
+            "y": 964
           }
         },
         {
           "from": "js-app:apps/walk",
           "to": "content-folder:apps/walk/notes",
           "removed": false,
-          "path": "M410 448C410 471 478.6 471 478.6 494L478.6 606C478.6 625 529 625 529 644L529 756C529 775.5 648 775.5 648 795",
+          "path": "M420 660L544 660Q552 660 552 668L552 1170Q552 1176 558 1176L557 1176",
           "arrow": {
-            "x": 648,
-            "y": 802,
-            "direction": "down"
+            "x": 564,
+            "y": 1176,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads",
+            "x": 560,
+            "y": 1144
           }
         },
         {
           "from": "js-app:apps/web",
           "to": "js-app:apps/shop",
           "removed": false,
-          "path": "M648 448L648 495",
+          "path": "M264 768L264 773",
           "arrow": {
-            "x": 648,
-            "y": 502,
+            "x": 264,
+            "y": 780,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-app:apps/menu",
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 141
+        },
+        "others": [
+          {
+            "part": "js-app:apps/guide",
+            "path": "M12 252L101 252",
+            "arrow": {
+              "x": 108,
+              "y": 252,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 237
+            }
+          },
+          {
+            "part": "js-app:apps/lessons",
+            "path": "M12 348L101 348",
+            "arrow": {
+              "x": 108,
+              "y": 348,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 333
+            }
+          },
+          {
+            "part": "js-app:apps/pages",
+            "path": "M12 444L101 444",
+            "arrow": {
+              "x": 108,
+              "y": 444,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 429
+            }
+          },
+          {
+            "part": "js-app:apps/paths",
+            "path": "M12 540L101 540",
+            "arrow": {
+              "x": 108,
+              "y": 540,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 525
+            }
+          },
+          {
+            "part": "js-app:apps/walk",
+            "path": "M12 636L101 636",
+            "arrow": {
+              "x": 108,
+              "y": 636,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 621
+            }
+          },
+          {
+            "part": "js-app:apps/web",
+            "path": "M12 732L101 732",
+            "arrow": {
+              "x": 108,
+              "y": 732,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 717
+            }
+          },
+          {
+            "part": "js-app:apps/shop",
+            "path": "M12 828L101 828",
+            "arrow": {
+              "x": 108,
+              "y": 828,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 813
+            }
+          }
+        ]
+      }
     },
     {
       "open": "js-app:apps/guide",

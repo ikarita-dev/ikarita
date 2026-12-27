@@ -57,7 +57,7 @@
 
 /* The impact view with a selected part (12c, "The impact view"): what can
    break is strong, what the part needs is quieter. */
-.box.dim, .box.i-uses.indirect { opacity: 0.4; }
+.dim, .box.i-uses.indirect { opacity: 0.4; }
 .shows-way .box.lit { opacity: 1; }
 .has-focus .line { opacity: 0.2; }
 .line.i-usedby { --lc: var(--usedby); }

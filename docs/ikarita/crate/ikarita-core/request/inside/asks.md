@@ -42,6 +42,7 @@ Indirect: 5 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/files.rs:7`](../../../../../../crates/core/src/request/inside/files.rs#L7)
+- [module `ikarita-core::request::repository`](../repository.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/repository/tables.rs:12`](../../../../../../crates/core/src/request/repository/tables.rs#L12)
 
 Indirect: 8 more parts, through the parts above.
 
@@ -53,12 +54,14 @@ flowchart TB
   crate__ikarita_core__reach["module reach"]:::outside
   crate__ikarita_core__request__inside__asks["module asks"]:::this
   crate__ikarita_core__request__inside__files["module files"]
+  crate__ikarita_core__request__repository["module repository"]:::outside
   crate__ikarita_core__request__work["module work"]:::outside
   crate__ikarita_core__request__inside__asks -.-> crate__ikarita_model
   crate__ikarita_core__request__inside__asks -.-> crate__ikarita_core__reach
   crate__ikarita_core__request__inside__asks -.-> crate__ikarita_core__request__inside__files
   crate__ikarita_core__request__inside__asks -.-> crate__ikarita_core__request__work
   crate__ikarita_core__request__inside__files -.-> crate__ikarita_core__request__inside__asks
+  crate__ikarita_core__request__repository -.-> crate__ikarita_core__request__inside__asks
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

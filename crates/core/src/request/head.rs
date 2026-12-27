@@ -51,7 +51,12 @@ impl LevelPicture {
             })
             .collect();
         // A top folder with a part has the name of its row too.
-        if let Some(request) = &mut self.request {
+        let is_repository = {
+            let own = self.request.as_ref();
+            own.is_some_and(|own| own.repository.is_some())
+        };
+        let own = self.request.as_mut().filter(|_| !is_repository);
+        if let Some(request) = own {
             for item in &mut request.items {
                 let path = facts.folders.get(&item.part);
                 let row =
@@ -62,7 +67,8 @@ impl LevelPicture {
                 }
             }
         }
-        if let Some(request) = &mut self.request {
+        let own = self.request.as_mut().filter(|_| !is_repository);
+        if let Some(request) = own {
             for item in &mut request.items {
                 add_urls_in(facts, item);
                 find_arrivals(facts, item);
@@ -81,6 +87,9 @@ impl LevelPicture {
         self.quiet = top
             .folders
             .iter()
+            .filter(|folder| {
+                !is_repository || !drawn.iter().any(|(_, path)| is_below(folder, path))
+            })
             .filter(|folder| {
                 let is_folder = |name: &str| {
                     let path = name.strip_prefix(FOLDER_PREFIX);
@@ -121,6 +130,7 @@ impl LevelPicture {
             }
         }
         if (self.request.is_some() || self.flow.is_some())
+            && !is_repository
             && !top.files.is_empty()
             && let Some(head) = &mut self.head
             && let Some(at) = head.rfind(" · ")

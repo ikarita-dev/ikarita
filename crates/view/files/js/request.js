@@ -23,7 +23,7 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const head = [pathName(place.name, 'label', frame), markWord('mark-word'), markWord('stale-word'), frame && look.outside && element('span', 'chip', 'outside')];
+  const head = [pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), markWord('mark-word'), markWord('stale-word'), frame && look.outside && element('span', 'chip', 'outside')];
   const end = frame && !place.text ? insideButton(look)
     : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgNode('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
@@ -61,7 +61,7 @@ function needsAll({ boxes, full }, sel) {
 function makePictures(levels) {
   const all = new Map(levels.map((level) => [level.open ?? '', level]));
   // The App whose `+N more` of the helpers the person opened.
-  let unfolded = null;
+  let unfolded;
   return {
     has: (open) => all.has(open),
     of(open, view, sel = null) {

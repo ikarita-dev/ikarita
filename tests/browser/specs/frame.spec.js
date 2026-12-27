@@ -23,8 +23,8 @@ test('the page around a framed map does not scroll when the map goes to a level 
   // A click of the mouse (`detail` 1) on the button of the box opens the
   // level (a change of `location.hash`
   // by the test would itself be a navigation that scrolls to the frame).
-  await body.evaluate(() => document.querySelector('#map .box[data-part="dir:crates"] .inside').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })));
-  await expect(frame.locator('#map .box.open-part')).toHaveAttribute('data-part', 'dir:crates');
+  await body.evaluate(() => document.querySelector('#map .box[data-part="crate:shop-api"] .inside').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })));
+  await expect(frame.locator('#map .box.open-part')).toHaveAttribute('data-part', 'crate:shop-api');
   await body.evaluate(() => document.getElementById('home').click());
   await expect(frame.locator('#map .box.open-part')).toHaveCount(0);
   expect(await body.evaluate(() => window.location.href.includes('#'))).toBe(false);

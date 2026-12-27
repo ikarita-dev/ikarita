@@ -77,11 +77,16 @@ pub(crate) fn notes(
     if let Some(store) = sql_store(map, names.iter()).filter(|_| tables > 0) {
         notes.insert(store, count(tables, "table", "tables"));
     }
-    let parts = names.iter().filter_map(|name| find(map, name));
-    for part in parts.filter(|part| part.word == MAIL_SERVER) {
-        notes.insert(part.name.clone(), "host in the settings".to_owned());
-    }
+    notes.extend(mail_notes(names.iter().filter_map(|name| find(map, name))));
     notes
+}
+
+/// A mail server has only the name of its setting.
+pub(crate) fn mail_notes<'n>(
+    parts: impl Iterator<Item = &'n Part>,
+) -> impl Iterator<Item = (StableName, String)> {
+    let parts = parts.filter(|part| part.word == MAIL_SERVER);
+    parts.map(|part| (part.name.clone(), "host in the settings".to_owned()))
 }
 
 #[cfg(test)]

@@ -13,7 +13,7 @@
         "lines": [
           {
             "from": "python-app:apps/admin",
-            "to": "dir:packages",
+            "to": "python-app:packages/tax",
             "mark": "used-by-direct"
           }
         ]
@@ -22,15 +22,59 @@
         "part": "python-app:apps/admin",
         "boxes": [
           {
-            "part": "dir:packages",
+            "part": "python-app:packages/money",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:packages/tax",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "python-app:apps/admin",
-            "to": "dir:packages",
+            "to": "python-app:packages/tax",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/money",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-app:packages/tax",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-app:packages/tax",
+        "boxes": [
+          {
+            "part": "python-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:apps/admin",
+            "to": "python-app:packages/tax",
+            "mark": "used-by-direct"
           }
         ]
       }

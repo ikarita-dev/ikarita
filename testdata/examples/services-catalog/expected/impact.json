@@ -3,16 +3,55 @@
     "open": null,
     "selected": [
       {
+        "part": "crate:api",
+        "boxes": [
+          {
+            "part": "crate:shared",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:api",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shared",
+        "boxes": [
+          {
+            "part": "crate:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": []
+      },
+      {
         "part": "database:postgresql",
         "boxes": [
           {
-            "part": "dir:crates",
+            "part": "crate:api",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:api",
             "to": "database:postgresql",
             "mark": "used-by-direct"
           }
@@ -32,12 +71,12 @@
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:api",
             "to": "database:postgresql",
             "mark": "uses-direct"
           },
           {
-            "from": "dir:crates",
+            "from": "crate:api",
             "to": "service:stripe",
             "mark": "uses-direct"
           }
@@ -145,7 +184,7 @@
         "part": "service:stripe",
         "boxes": [
           {
-            "part": "dir:crates",
+            "part": "crate:api",
             "mark": "used-by-direct"
           },
           {
@@ -155,7 +194,7 @@
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:api",
             "to": "service:stripe",
             "mark": "used-by-direct"
           },

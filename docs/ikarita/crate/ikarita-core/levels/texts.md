@@ -26,6 +26,7 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/levels/texts.rs:5`](../../../../../crates/core/src/levels/texts.rs#L5)
 - [module `ikarita-core::levels::folders`](folders.md) · approximate · `use` line · [`crates/core/src/levels/texts.rs:7`](../../../../../crates/core/src/levels/texts.rs#L7)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/texts.rs:9`](../../../../../crates/core/src/levels/texts.rs#L9)
 
 ## Used by
 
@@ -38,8 +39,10 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__levels__folders["module folders"]
   crate__ikarita_core__levels__texts["module texts"]:::this
+  crate__ikarita_core__request["module request"]:::outside
   crate__ikarita_core__levels__texts -.-> crate__ikarita_model
   crate__ikarita_core__levels__texts -.-> crate__ikarita_core__levels__folders
+  crate__ikarita_core__levels__texts -.-> crate__ikarita_core__request
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

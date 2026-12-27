@@ -6,7 +6,7 @@ const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
 
 function clearMarks(svg) {
   svg.classList.remove('has-focus', 'many-marks', 'shows-way', 'shows-commit');
-  for (const node of nodes(svg, '.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
+  for (const node of nodes(svg, '.box, .line, .frame, .line-word')) node.classList.remove(...MARK_CLASSES);
   for (const word of nodes(svg, '.mark-word, .stale-word')) {
     word.hidden = true;
     word.textContent = '';
@@ -143,6 +143,8 @@ function paintImpact(svg, impact) {
     const mark = impact.lines.get(keyOf(line));
     if (mark) line.classList.add('marked', ...classes(mark));
   }
+  // The word of a line with no mark.
+  for (const word of nodes(svg, '.line-word[data-to]')) word.classList.toggle('dim', !impact.lines.has(keyOf(word)));
   raiseLines(nodes(svg, '.line.indirect'));
   const direct = nodes(svg, '.line.direct');
   svg.classList.toggle('many-marks', impact.seeds.size > 1 && direct.length > FULL_LINES);

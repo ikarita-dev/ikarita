@@ -291,6 +291,7 @@ fn make(
             notes: BTreeMap::new(),
             lists: BTreeMap::new(),
             inside: None,
+            repository: None,
         }),
         ..level
     }

@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:33:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T04:01:00+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -233,6 +233,9 @@ about 10 ms; the page draws it in 7.5 ms in Chromium, 29 ms in Firefox and
 # The page
 
 ## The folder box
+
+On the first picture of a repository with several Apps, a folder is a frame
+around them, and not this box ([33j](/spec/33j-repository-picture.md)).
 
 A folder box is a box of the band `code`, 204 × 96 points, with the look
 of 12b "The box of a part" and these differences (D255):

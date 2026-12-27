@@ -27,7 +27,7 @@ None.
 - [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/numbers.rs:103`](../../../../../crates/core/src/request/numbers.rs#L103)
 - [module `ikarita-core::request::urls`](urls.md) · approximate · `use` line · [`crates/core/src/request/numbers.rs:8`](../../../../../crates/core/src/request/numbers.rs#L8)
 
-Indirect: 26 more parts, through the parts above.
+Indirect: 28 more parts, through the parts above.
 
 ## Used by
 
@@ -36,6 +36,7 @@ Indirect: 26 more parts, through the parts above.
 - [module `ikarita-core::request::head`](head.md) · approximate · `use` line · [`crates/core/src/request/head.rs:8`](../../../../../crates/core/src/request/head.rs#L8)
 - [module `ikarita-core::request::inside`](inside.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/inside/outside.rs:11`](../../../../../crates/core/src/request/inside/outside.rs#L11)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/items.rs:11`](../../../../../crates/core/src/request/items.rs#L11)
+- [module `ikarita-core::request::repository`](repository.md) · approximate · 3 relations of parts inside · [`crates/core/src/request/repository/apps.rs:13`](../../../../../crates/core/src/request/repository/apps.rs#L13)
 - [module `ikarita-core::request::work`](work.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/words.rs:5`](../../../../../crates/core/src/request/work/words.rs#L5)
 
 Indirect: 12 more parts, through the parts above.

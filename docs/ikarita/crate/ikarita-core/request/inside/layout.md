@@ -39,7 +39,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::request::drawing`](../drawing.md) · approximate · path in the code · [`crates/core/src/request/drawing.rs:52`](../../../../../../crates/core/src/request/drawing.rs#L52)
+- [module `ikarita-core::request::drawing`](../drawing.md) · approximate · path in the code · [`crates/core/src/request/drawing.rs:53`](../../../../../../crates/core/src/request/drawing.rs#L53)
 
 ## Neighbours
 

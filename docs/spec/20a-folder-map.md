@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: folders, relations and positions"
 description: "Which folders of a repository become a box on the first picture, how the core makes a picture for each such folder, how the relations of the parts inside join to a folder box, the marks of the change view and the impact view on a folder, the names and the positions of folders, and what the snapshot and the committed map get. The first of two files on the folder map of 0.1.0-alpha.6."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-28T04:01:00+09:00" }
 ---
 
 This file is the first of two files on the folder map of `0.1.0-alpha.6`
@@ -69,6 +69,10 @@ the code needs a layout in the page.
 - The **first picture** is the picture of level 1: `open` is null.
 
 # Which folders become a box
+
+Since 0.1.0-alpha.48, the first picture shows the Apps in their folder when they
+have relations ([33j](/spec/33j-repository-picture.md)). The rules below give
+the folders, their own pictures, and the closed boxes of each other repository.
 
 The core makes the folder boxes from the map data of now, in these steps
 (D250):
@@ -235,7 +239,8 @@ no folders of its own:
   number of parts of level 1 that it holds, by mark: `new`, `changed`
   (changed or changed inside), `removed`. The folder box shows them
   (`20b`), so a person sees how much changed inside without a click.
-- The counts of a picture (07c) count a folder box once, by its mark.
+- The counts of a picture (07c) count a folder box once, by its mark. A frame
+  around its Apps (33j) does not count: the Apps count.
 
 ## The impact view
 

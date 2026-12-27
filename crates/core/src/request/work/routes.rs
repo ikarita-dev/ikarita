@@ -31,7 +31,7 @@ impl<'a> Drawing<'a> {
     /// The rows of the open folder of the helpers.
     pub(in crate::request) fn rows(&self) -> Vec<&'a StableName> {
         let boxes = self.layout.boxes.iter();
-        if self.request.inside.is_some() {
+        if self.request.inside.is_some() || self.request.repository.is_some() {
             let rows = boxes.filter(|placed| placed.item.look == Look::Small);
             return rows.map(|placed| &placed.item.part).collect();
         }

@@ -163,6 +163,16 @@ pub(in crate::request) fn layout<'a>(
 /// The place of a picture on a screen of 1440: the picture is as large as it
 /// fits there.
 const SCREEN: (i32, i32) = (1180, 780);
+
+/// The height of a picture of this width that fills this screen.
+pub(in crate::request) fn high_of(width: i32) -> i32 {
+    width * SCREEN.1 / SCREEN.0
+}
+
+/// How large a picture of this size is on this screen, in percent.
+pub(in crate::request) fn size_of(right: i32, bottom: i32) -> i32 {
+    (SCREEN.0 * 100 / right.max(1)).min(SCREEN.1 * 100 / bottom.max(1))
+}
 /// The boxes leave their place below the picture only for a picture that is
 /// this much larger, in percent.
 const BETTER: i32 = 5;
@@ -205,8 +215,7 @@ pub(in crate::request) fn outside_boxes<'a>(
     // How large the picture is with the boxes, in percent.
     let size = |placed: &[(&PictureBox, Rect)]| {
         let whole = placed.iter().map(|(_, rect)| *rect).fold(all, hold);
-        let (width, height) = (whole.right().max(1), whole.bottom().max(1));
-        (SCREEN.0 * 100 / width).min(SCREEN.1 * 100 / height)
+        size_of(whole.right(), whole.bottom())
     };
     let place = |frame: &Rect| outside::place(picture, boxes, middles, frame, notes);
     let mut best = place(&all);

@@ -4,6 +4,9 @@
 // - `shelf`: a crate in the root folder with modules in `src/`, and a
 //   workspace with crates in `crates/`. The compared point has one more
 //   crate (removed now) and an older file of a module.
+// - `toolbox`: a workspace whose crates use nothing: its first picture keeps
+//   the closed box of the folder (20b). At the compared point one crate is
+//   not there, one has other code, and one more is there.
 // - `garden`: a Go module in the root folder with nested packages, and a
 //   second Go module in `tools/sync` with its own nested package.
 // - `library`: the CakePHP app of the examples with the folders of a real
@@ -27,6 +30,14 @@ const SHELF = {
   'crates/card-payments/src/lib.rs': '//! The payments by card.\n\npub mod webhook;\n',
   'crates/card-payments/src/webhook.rs': '//! The webhook of the payments.\n',
 };
+
+const tool = (name, more = '', folder = 'crates') => ({
+  [`${folder}/${name}/Cargo.toml`]: crateToml(name),
+  [`${folder}/${name}/src/lib.rs`]: `//! The tool ${name}.\n${more}`,
+});
+const TOOLBOX_BASE = { 'Cargo.toml': '[workspace]\nmembers = ["crates/*", "paint/*"]\nresolver = "2"\n', ...tool('brush', '', 'paint'), ...tool('roller', '', 'paint') };
+const TOOLBOX = { ...TOOLBOX_BASE, ...tool('hammer', '\npub fn hit() {}\n'), ...tool('level'), ...tool('saw') };
+const TOOLBOX_BEFORE = { ...TOOLBOX_BASE, ...tool('hammer'), ...tool('level'), ...tool('file') };
 
 const SHELF_BEFORE = {
   ...SHELF,
@@ -74,6 +85,23 @@ function folderPages(scratch, out, localPage) {
   shelf.git(['rm', '-r', '-q', '--', '.']);
   write(shelf.root, SHELF);
   shelf.commitAll();
+  const toolbox = new ScratchRepo(scratch, 'toolbox');
+  write(toolbox.root, TOOLBOX_BEFORE);
+  toolbox.commitAll();
+  toolbox.git(['rm', '-r', '-q', '--', '.']);
+  write(toolbox.root, TOOLBOX);
+  toolbox.commitAll();
+  // A Rails app with one store that a gem and an npm package open.
+  const gems = ScratchRepo.ofExample(scratch, 'gems', 'ruby-rails-esbuild');
+  const root = (name) => `${gems.root}/${name}`;
+  fs.appendFileSync(root('Gemfile'), 'gem "redis"\n');
+  fs.writeFileSync(root('package.json'), fs.readFileSync(root('package.json'), 'utf8').replace('"@ai-sdk/anthropic"', '"ioredis": "5.0.0",\n    "@ai-sdk/anthropic"'));
+  write(gems.root, {
+    'app/javascript/store.js': 'import Redis from "ioredis";\nexport const store = new Redis();\n',
+    'app/models/queue.rb': 'class Queue\n  STORE = Redis.new(url: ENV["REDIS_URL"])\nend\n',
+  });
+  gems.git(['add', '-A']);
+  gems.commitAll();
   const garden = new ScratchRepo(scratch, 'garden');
   write(garden.root, GARDEN);
   garden.commitAll();
@@ -86,7 +114,7 @@ function folderPages(scratch, out, localPage) {
   library.commitAll();
   write(library.root, { [NOT_COMMITTED]: '<?php\n' });
   const pages = {
-    shelf: out(scratch, 'shelf.html'), garden: out(scratch, 'garden.html'), library: out(scratch, 'library.html'),
+    shelf: out(scratch, 'shelf.html'), toolbox: out(scratch, 'toolbox.html'), gems: out(scratch, 'gems.html'), garden: out(scratch, 'garden.html'), library: out(scratch, 'library.html'),
     libraryLocal: localPage(library, ['open', '--since', 'HEAD~1'], out(scratch, 'library-local.html')),
   };
   library.run(['open', '--out', pages.library, '--since', 'HEAD~1']);
@@ -95,6 +123,8 @@ function folderPages(scratch, out, localPage) {
   fs.writeFileSync(`${pages.shelf}.git`, shelf.git(['ls-tree', '-r', '-z', '--name-only', 'HEAD']));
   fs.writeFileSync(`${pages.garden}.git`, garden.git(['ls-tree', '-r', '-z', '--name-only', 'HEAD']));
   shelf.run(['open', '--out', pages.shelf, '--since', 'HEAD~1']);
+  toolbox.run(['open', '--out', pages.toolbox, '--since', 'HEAD~1']);
+  gems.run(['open', '--out', pages.gems]);
   garden.run(['open', '--out', pages.garden]);
   return pages;
 }

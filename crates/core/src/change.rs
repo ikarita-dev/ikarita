@@ -15,8 +15,7 @@ use ikarita_model::{EntryPoint, Map, Page, Part, StableName};
 use crate::build::CoreMap;
 use crate::flow::{Flow, with_flows};
 use crate::levels::{Folders, Level, folders, levels_with, with_beside};
-use crate::request::Changed;
-use crate::request::with_data;
+use crate::request::{Changed, with_data, with_repository};
 
 pub use comparable::comparable;
 pub(crate) use comparable::only_unread;
@@ -202,8 +201,13 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
         &now.work,
     );
     with_data(
-        with_beside(
-            with_flows(levels, now, before, changed.as_ref()),
+        with_repository(
+            with_beside(
+                with_flows(levels, now, before, changed.as_ref()),
+                now,
+                before,
+                changed.as_ref(),
+            ),
             now,
             before,
             changed.as_ref(),
@@ -227,7 +231,12 @@ pub fn made_levels(now: &CoreMap, compared: Option<&Map>) -> Vec<Level> {
         &now.work,
     );
     with_data(
-        with_beside(with_flows(levels, now, compared, None), now, compared, None),
+        with_repository(
+            with_beside(with_flows(levels, now, compared, None), now, compared, None),
+            now,
+            compared,
+            None,
+        ),
         &now.map,
         &now.tables,
     )
@@ -268,6 +277,7 @@ fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Ch
     if folders.is_some() {
         levels = with_flows(levels, now, Some(&before.map), Some(&changed));
         levels = with_beside(levels, now, Some(&before.map), Some(&changed));
+        levels = with_repository(levels, now, Some(&before.map), Some(&changed));
     }
     let levels = levels
         .iter()

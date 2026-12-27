@@ -46,12 +46,13 @@ None.
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:12`](../../../../../crates/core/src/request/inside/layout.rs#L12)
 - [module `ikarita-core::request::work`](work.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/inside/asks.rs:11`](../../../../../crates/core/src/request/inside/asks.rs#L11)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/level.rs:10`](../../../../../crates/core/src/request/level.rs#L10)
+- [module `ikarita-core::request::repository`](repository.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/repository/items.rs:14`](../../../../../crates/core/src/request/repository/items.rs#L14)
 
 Indirect: 16 more parts, through the parts above.
 
@@ -61,7 +62,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 11 parts inside, 13 related parts outside and 60 relations.
+This part has 11 parts inside, 14 related parts outside and 61 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -81,7 +82,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita-core::request::inside::asks`](inside/asks.md) · Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes. · uses 4, used by 1
+- [module `ikarita-core::request::inside::asks`](inside/asks.md) · Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes. · uses 4, used by 2
 - [module `ikarita-core::request::inside::tables`](inside/tables.md) · Names on the box of a database only the tables that the files of the picture ask. · uses 8, used by 2
 - [module `ikarita-core::request::inside::words`](inside/words.md) · Says in a few words what each file of a folder does: its URL, its server action, its tables, its services. · uses 7, used by 2
 

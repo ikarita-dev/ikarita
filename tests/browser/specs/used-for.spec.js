@@ -108,7 +108,7 @@ test('a card that opens or closes keeps the zoom; the picture moves so that the 
   const before = await viewBox();
   const zoom = await percent();
   // The rightmost box: the card opens over it.
-  const right = await page.locator('#map .box:not(.path-box)').evaluateAll((boxes) => boxes
+  const right = await page.locator('#map .box:not(.path-box, .open-folder)').evaluateAll((boxes) => boxes
     .map((box) => [box.getBoundingClientRect().right, box.dataset.part]).sort((a, b) => b[0] - a[0])[0][1]);
   await page.locator(`#map .box[data-part="${right}"]`).click();
   await expect(card(page)).toBeVisible();
@@ -122,8 +122,8 @@ test('a card that opens or closes keeps the zoom; the picture moves so that the 
   // The picture moved to the left, and the head of the frame stays at
   // the left side of the stage, complete.
   const head = await page.locator('#map .frame-head .text').boundingBox();
-  const frame = await page.locator('#map .frame').boundingBox();
-  expect(frame.x).toBeLessThan(stage.x);
+  const first = await page.locator('#map .box').evaluateAll((boxes) => Math.min(...boxes.map((own) => own.getBoundingClientRect().left)));
+  expect(first).toBeLessThan(stage.x);
   expect(head.x).toBeGreaterThanOrEqual(stage.x);
   expect(head.x + head.width).toBeLessThanOrEqual(left);
   // The card closes: the picture fits the full width again, at the same zoom.

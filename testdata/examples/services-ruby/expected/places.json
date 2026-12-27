@@ -2,65 +2,58 @@
   "now": [
     {
       "open": null,
-      "width": 820,
-      "height": 628,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 492,
-        "heightNow": 492
-      },
+      "width": 840,
+      "height": 498,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 185.6,
+        "x": 108,
+        "y": 12,
+        "width": 195,
         "height": 28,
         "text": "services-ruby · 7 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "services-ruby",
-          "x": 347.3,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        }
-      ],
-      "contains": "M410 64C410 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "ruby-app:admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 189,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "admin",
+          "text": "The back office of the shop.",
+          "kind": "Rails app"
         },
         {
           "part": "ruby-app:api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 427,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 156,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "api",
+          "text": "The public API of the orders.",
+          "kind": "Rails app"
         },
         {
           "part": "database:postgresql",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
+          "row": 1,
+          "x": 84,
+          "y": 288,
           "width": 204,
           "height": 96
         },
@@ -69,9 +62,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
+          "row": 1,
+          "x": 324,
+          "y": 288,
           "width": 204,
           "height": 96
         },
@@ -80,33 +73,33 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
+          "row": 1,
+          "x": 564,
+          "y": 288,
           "width": 204,
           "height": 96
         },
         {
           "part": "service:s3",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 189,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 84,
+          "y": 420,
+          "width": 192,
+          "height": 54
         },
         {
           "part": "service:stripe",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 427,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 312,
+          "y": 420,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
@@ -114,58 +107,96 @@
           "from": "ruby-app:admin",
           "to": "service:s3",
           "removed": false,
-          "path": "M252.2 298C252.2 321 289.4 321 289.4 344L289.4 456C289.4 475.5 291 475.5 291 495",
+          "path": "M108 120L80 120Q72 120 72 128L72 426Q72 432 78 432L77 432",
           "arrow": {
-            "x": 291,
-            "y": 502,
-            "direction": "down"
+            "x": 84,
+            "y": 432,
+            "direction": "right"
+          },
+          "word": {
+            "text": "keeps files",
+            "x": 80,
+            "y": 280
           }
         },
         {
           "from": "ruby-app:admin",
           "to": "service:stripe",
           "removed": false,
-          "path": "M329.8 298C329.8 321 292.6 321 292.6 344L292.6 456C292.6 475.5 529 475.5 529 495",
+          "path": "M420 120L532 120Q540 120 540 128L540 424Q540 432 532 432L499 432",
           "arrow": {
-            "x": 529,
-            "y": 502,
-            "direction": "down"
+            "x": 492,
+            "y": 432,
+            "direction": "left"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 428,
+            "y": 280
           }
         },
         {
           "from": "ruby-app:api",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M477.3 298C477.3 321.5 172 321.5 172 345",
+          "path": "M264 228L264 281",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 264,
+            "y": 288,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 262
           }
         },
         {
           "from": "ruby-app:api",
           "to": "database:redis",
           "removed": false,
-          "path": "M529 298C529 321.5 410 321.5 410 345",
+          "path": "M336 228L336 281",
           "arrow": {
-            "x": 410,
-            "y": 352,
+            "x": 336,
+            "y": 288,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 344,
+            "y": 262
           }
         },
         {
           "from": "ruby-app:api",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M580.7 298C580.7 321.5 648 321.5 648 345",
+          "path": "M420 216L568 216Q576 216 576 224L576 281",
           "arrow": {
-            "x": 648,
-            "y": 352,
+            "x": 576,
+            "y": 288,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 483,
+            "y": 207
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-app:admin",

@@ -37,13 +37,13 @@ const CASES = [
   [`open=${REMOVED}`, 'structure', CRATES, null, `open=${CRATES}`, [`The position names a part that was removed: ${REMOVED}. The page shows the place that contained it.`]],
   [`view=impact&open=${REMOVED}`, 'impact', CRATES, null, `view=impact&open=${CRATES}`, [`The position names a part that was removed: ${REMOVED}. The page shows the place that contained it.`]],
   [`sel=${REMOVED}`, 'structure', CRATES, null, `open=${CRATES}`, [`The position names a part that is not in this picture: ${REMOVED}.`]],
-  [`view=change&sel=${REMOVED}`, 'change', CRATES, REMOVED, `view=change&open=${CRATES}&sel=${REMOVED}`, []],
-  // The name of a folder, and the old links of a crate that is now in a
-  // folder: no notice (20a, "The position and the links"; D256).
+  [`view=change&sel=${REMOVED}`, 'change', null, REMOVED, `view=change&sel=${REMOVED}`, []],
+  // The name of a folder, and the old links of a crate in a folder: the first
+  // picture shows the crate (33j), and no notice (20a, "The position and the links"; D256).
   [`open=${CRATES}`, 'structure', CRATES, null, `open=${CRATES}`, []],
   [`sel=${CRATES}`, 'structure', null, CRATES, `sel=${CRATES}`, []],
-  ['sel=crate:shop-api', 'structure', CRATES, 'crate:shop-api', `open=${CRATES}&sel=crate:shop-api`, []],
-  ['open=&sel=crate:shop-api', 'structure', CRATES, 'crate:shop-api', `open=${CRATES}&sel=crate:shop-api`, []],
+  ['sel=crate:shop-api', 'structure', null, 'crate:shop-api', 'sel=crate:shop-api', []],
+  ['open=&sel=crate:shop-api', 'structure', null, 'crate:shop-api', 'sel=crate:shop-api', []],
   [`open=${CRATES}&sel=crate:shop-api`, 'structure', CRATES, 'crate:shop-api', `open=${CRATES}&sel=crate:shop-api`, []],
   ['open=dir:nope', 'structure', null, null, '', [`${NOT_ON_MAP} dir:nope. The page shows home.`]],
   ['open=&sel=module:shop-api::auth', 'structure', null, null, '', ['The position names a part that is not in this picture: module:shop-api::auth.']],

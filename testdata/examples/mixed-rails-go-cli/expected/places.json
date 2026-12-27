@@ -2,65 +2,57 @@
   "now": [
     {
       "open": null,
-      "width": 748,
-      "height": 628,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 688,
-        "height": 492,
-        "heightNow": 492
-      },
+      "width": 744,
+      "height": 630,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 12,
+        "width": 232,
         "height": 28,
         "text": "mixed-rails-go-cli · 6 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "mixed-rails-go-cli",
-          "x": 208.8,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        }
-      ],
-      "contains": "M291 64C291 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "path": [],
+      "contains": null,
       "boxes": [
-        {
-          "part": "go-module:cli",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "ruby-app:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": ".",
+          "text": "The shop: orders, payments and receipts for small sellers.",
+          "kind": "Rails app"
+        },
+        {
+          "part": "go-module:cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 492,
+          "y": 60,
+          "width": 228,
+          "height": 42,
+          "look": "small",
+          "name": "cli/",
+          "text": "Go module · no App uses it"
         },
         {
           "part": "database:postgresql",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
+          "row": 1,
+          "x": 156,
+          "y": 192,
           "width": 204,
           "height": 96
         },
@@ -69,33 +61,33 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
+          "row": 1,
+          "x": 156,
+          "y": 324,
           "width": 204,
           "height": 96
         },
         {
           "part": "service:s3",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 168,
+          "y": 456,
+          "width": 192,
+          "height": 54
         },
         {
           "part": "service:stripe",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 168,
+          "y": 552,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
@@ -103,66 +95,99 @@
           "from": "ruby-app:.",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M351.9 298C351.9 321.5 172 321.5 172 345",
+          "path": "M264 132L264 185",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 264,
+            "y": 192,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 166
           }
         },
         {
           "from": "ruby-app:.",
           "to": "database:redis",
           "removed": false,
-          "path": "M468.1 298C468.1 321.5 410 321.5 410 345",
+          "path": "M372 132L372 330Q372 336 366 336L367 336",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
+            "x": 360,
+            "y": 336,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 334,
+            "y": 184
           }
         },
         {
           "from": "ruby-app:.",
           "to": "service:s3",
           "removed": false,
-          "path": "M390.6 298C390.6 321 289.4 321 289.4 344L289.4 456C289.4 475.5 172 475.5 172 495",
+          "path": "M144 132L144 460Q144 468 152 468L161 468",
           "arrow": {
-            "x": 172,
-            "y": 502,
-            "direction": "down"
+            "x": 168,
+            "y": 468,
+            "direction": "right"
+          },
+          "word": {
+            "text": "keeps files",
+            "x": 152,
+            "y": 304
           }
         },
         {
           "from": "ruby-app:.",
           "to": "service:stripe",
           "removed": false,
-          "path": "M429.4 298C429.4 321 292.6 321 292.6 344L292.6 456C292.6 475.5 410 475.5 410 495",
+          "path": "M384 132L384 556Q384 564 376 564L355 564",
           "arrow": {
-            "x": 410,
-            "y": 502,
-            "direction": "down"
+            "x": 348,
+            "y": 564,
+            "direction": "left"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 392,
+            "y": 376
           }
         }
       ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      },
       "quiet": {
-        "width": 142,
+        "width": 228,
         "boxes": [
           [
             "app/models",
-            552,
-            182,
+            492,
+            110,
             "4 parts inside"
           ],
           [
             "config",
-            552,
-            232,
+            492,
+            160,
             "1 file"
           ],
           [
             "lib",
-            552,
-            282,
+            492,
+            210,
             "1 part inside"
           ]
         ]

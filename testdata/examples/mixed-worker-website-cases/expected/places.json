@@ -2,188 +2,254 @@
   "now": [
     {
       "open": null,
-      "width": 1058,
-      "height": 778,
-      "rowCount": 6,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 998,
-        "height": 642,
-        "heightNow": 642
-      },
+      "width": 1296,
+      "height": 1152,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 286.4,
+        "x": 108,
+        "y": 12,
+        "width": 298,
         "height": 28,
-        "text": "mixed-worker-website-cases · 14 parts"
+        "text": "mixed-worker-website-cases · 15 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "mixed-worker-website-cases",
-          "x": 415.6,
-          "y": 30,
-          "width": 226.8,
-          "height": 34
-        }
-      ],
-      "contains": "M529 64C529 95 187.2 95 187.2 126L187.2 142L187.2 148",
+      "path": [],
+      "contains": null,
       "boxes": [
-        {
-          "part": "crate:bundle-worker",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:api-one",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:api-two",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:css-worker",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:lost-worker",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "dir:mono/apps",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 360,
+          "height": 204,
+          "look": "frame",
+          "name": "mono/apps/",
+          "text": "2 programs"
         },
         {
-          "part": "crate:plain-worker",
+          "part": "js-app:mono/apps/web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "shop-web",
+          "text": "1 page",
+          "kind": "Vite website"
+        },
+        {
+          "part": "js-app:mono/apps/worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 192,
+          "width": 312,
+          "height": 48,
+          "look": "large",
+          "name": "worker",
+          "text": "",
+          "kind": "Worker"
         },
         {
           "part": "js-app:nomain",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:own",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 502,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:two/admin",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 502,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:bundle",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 70,
-          "y": 652,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 288,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "nomain",
+          "text": "1 page",
+          "kind": "website"
         },
         {
           "part": "js-app:one",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 308,
-          "y": 652,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 384,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "shop-web",
+          "text": "1 page",
+          "kind": "Vite website"
         },
         {
           "part": "js-app:two",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 546,
-          "y": 652,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 480,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "shop-web",
+          "text": "1 page",
+          "kind": "Vite website"
+        },
+        {
+          "part": "js-app:two/admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 576,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "shop-admin",
+          "text": "1 page",
+          "kind": "Vite website"
         },
         {
           "part": "js-app:web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 784,
-          "y": 652,
+          "row": 0,
+          "x": 108,
+          "y": 672,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "web",
+          "text": "1 page",
+          "kind": "website"
+        },
+        {
+          "part": "crate:api-one",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 768,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "api-one",
+          "text": "The API.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:api-two",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 864,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "api-two",
+          "text": "The API.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:bundle-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 960,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "bundle-worker",
+          "text": "The Worker of pages that the server renders.",
+          "kind": "crate"
+        },
+        {
+          "part": "js-app:bundle",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 60,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "bundle",
+          "text": "1 uses it"
+        },
+        {
+          "part": "crate:plain-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 1056,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "plain-worker",
+          "text": "The Worker of a plain website.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:css-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1020,
+          "y": 60,
           "width": 204,
-          "height": 96
+          "height": 42,
+          "look": "small",
+          "name": "css/",
+          "text": "crate · no App uses it"
+        },
+        {
+          "part": "crate:lost-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1020,
+          "y": 110,
+          "width": 204,
+          "height": 42,
+          "look": "small",
+          "name": "lost/",
+          "text": "crate · no App uses it"
+        },
+        {
+          "part": "js-app:own",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1020,
+          "y": 160,
+          "width": 204,
+          "height": 42,
+          "look": "small",
+          "name": "own/",
+          "text": "Worker · no App uses it"
         }
       ],
       "lines": [
@@ -191,47 +257,164 @@
           "from": "crate:api-one",
           "to": "js-app:one",
           "removed": false,
-          "path": "M410 298C410 321 291 321 291 344L291 456L291 494L291 606C291 625.5 410 625.5 410 645",
+          "path": "M420 780L426 780Q432 780 432 774L432 450Q432 444 426 444L427 444",
           "arrow": {
-            "x": 410,
-            "y": 652,
-            "direction": "down"
+            "x": 420,
+            "y": 444,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 440,
+            "y": 508
           }
         },
         {
           "from": "crate:api-two",
           "to": "js-app:two",
           "removed": false,
-          "path": "M648 298C648 321 529 321 529 344L529 456L529 494L529 606C529 625.5 648 625.5 648 645",
+          "path": "M420 876L436 876Q444 876 444 868L444 548Q444 540 436 540L427 540",
           "arrow": {
-            "x": 648,
-            "y": 652,
-            "direction": "down"
+            "x": 420,
+            "y": 540,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 452,
+            "y": 820
           }
         },
         {
           "from": "crate:bundle-worker",
           "to": "js-app:bundle",
           "removed": false,
-          "path": "M172 298C172 321 53 321 53 344L53 456C53 475 172 475 172 494L172 606L172 645",
+          "path": "M420 972L640 972Q648 972 648 964L648 97",
           "arrow": {
-            "x": 172,
-            "y": 652,
-            "direction": "down"
+            "x": 648,
+            "y": 90,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 656,
+            "y": 535
           }
         },
         {
           "from": "crate:plain-worker",
           "to": "js-app:web",
           "removed": false,
-          "path": "M648 448C648 471 767 471 767 494L767 606C767 625.5 886 625.5 886 645",
+          "path": "M108 1068L102 1068Q96 1068 96 1062L96 738Q96 732 102 732L101 732",
           "arrow": {
-            "x": 886,
-            "y": 652,
-            "direction": "down"
+            "x": 108,
+            "y": 732,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 58,
+            "y": 904
+          }
+        },
+        {
+          "from": "js-app:mono/apps/worker",
+          "to": "js-app:mono/apps/web",
+          "removed": false,
+          "path": "M264 192L264 187",
+          "arrow": {
+            "x": 264,
+            "y": 180,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-app:mono/apps/web",
+        "path": "M12 144L101 144",
+        "arrow": {
+          "x": 108,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        },
+        "others": [
+          {
+            "part": "js-app:nomain",
+            "path": "M12 324L101 324",
+            "arrow": {
+              "x": 108,
+              "y": 324,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 315
+            }
+          },
+          {
+            "part": "js-app:one",
+            "path": "M12 420L101 420",
+            "arrow": {
+              "x": 108,
+              "y": 420,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 411
+            }
+          },
+          {
+            "part": "js-app:two",
+            "path": "M12 516L101 516",
+            "arrow": {
+              "x": 108,
+              "y": 516,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 507
+            }
+          },
+          {
+            "part": "js-app:two/admin",
+            "path": "M12 612L101 612",
+            "arrow": {
+              "x": 108,
+              "y": 612,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 603
+            }
+          },
+          {
+            "part": "js-app:web",
+            "path": "M12 708L101 708",
+            "arrow": {
+              "x": 108,
+              "y": 708,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 699
+            }
+          }
+        ]
+      }
     },
     {
       "open": "crate:css-worker",

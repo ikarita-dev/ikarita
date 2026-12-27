@@ -6,27 +6,31 @@
         "part": "content-folder:content",
         "boxes": [
           {
-            "part": "dir:apps",
-            "mark": "used-by-direct"
+            "part": "js-app:apps/web",
+            "mark": "used-by-indirect"
           },
           {
             "part": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-app:apps/help",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "dir:apps",
-            "to": "content-folder:content",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "dir:apps",
+            "from": "js-app:apps/web",
             "to": "js-app:packages/lessons",
             "mark": "used-by-indirect"
           },
           {
             "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-app:apps/help",
             "to": "content-folder:content",
             "mark": "used-by-direct"
           }
@@ -46,12 +50,37 @@
         ],
         "lines": [
           {
-            "from": "dir:apps",
-            "to": "content-folder:content",
+            "from": "js-app:apps/web",
+            "to": "js-app:packages/lessons",
             "mark": "uses-direct"
           },
           {
-            "from": "dir:apps",
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-app:apps/help",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
             "to": "js-app:packages/lessons",
             "mark": "uses-direct"
           },
@@ -70,18 +99,34 @@
             "mark": "uses-direct"
           },
           {
-            "part": "dir:apps",
+            "part": "js-app:apps/web",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "dir:apps",
+            "from": "js-app:apps/web",
             "to": "js-app:packages/lessons",
             "mark": "used-by-direct"
           },
           {
             "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:apps/help",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:apps/help",
             "to": "content-folder:content",
             "mark": "uses-direct"
           }

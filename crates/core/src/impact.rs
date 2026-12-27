@@ -74,17 +74,34 @@ pub fn impact(levels: &[Level]) -> Vec<LevelImpact> {
         .collect()
 }
 
+/// The picture with what `+N more` hides, when it hides a direct neighbour
+/// of the selected part; else the level (07d, "The picture of the marks").
+fn picture_for<'a>(level: &'a Level, selected: &StableName) -> &'a Level {
+    let Some(full) = level.in_full.as_deref() else {
+        return level;
+    };
+    let shown: HashSet<&StableName> = level.boxes.iter().map(|item| &item.part).collect();
+    let mut lines = full.lines.iter();
+    let hides = lines.any(|line| {
+        (&line.from == selected && !shown.contains(&line.to))
+            || (&line.to == selected && !shown.contains(&line.from))
+    });
+    if hides { full } else { level }
+}
+
 /// The marks of a level when `selected` is selected. A part with no box
 /// of now on the level (a removed part) has no impact.
 #[must_use]
 pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
+    let level = picture_for(level, selected);
     let graph = Graph::with_ends(level);
     let frames = level.request.iter().flat_map(Request::folders);
     let frames: HashMap<usize, Vec<usize>> = frames
-        .filter_map(|folder| {
+        .filter_map(|(folder, apps)| {
             let start = format!("{}/", folder.key());
             let names = graph.names.iter().enumerate();
-            let inside = names.filter(|(_, name)| name.key().starts_with(&start));
+            let inside =
+                names.filter(|(_, name)| name.key().starts_with(&start) || apps.contains(name));
             let inside: Vec<usize> = inside.map(|(at, _)| at).collect();
             let at = *graph.number.get(folder)?;
             (!inside.is_empty()).then_some((at, inside))
@@ -149,7 +166,17 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
     let in_used_by = |at: usize| is_marked(at) && used_by[at].is_some();
     // A line to a part with no box has no drawing.
     let is_drawn = |at: usize| at < graph.box_count || level.open.as_ref() == Some(graph.names[at]);
-    for line in level.lines_of_now() {
+    let ends = level.lines.iter().map(|line| (&line.from, &line.to));
+    let on_cards = level.request.as_ref().map(|own| own.on_cards(ends));
+    for (at, line) in level
+        .lines
+        .iter()
+        .enumerate()
+        .filter(|(_, own)| !own.removed)
+    {
+        if on_cards.as_ref().is_some_and(|own| own.contains(&at)) {
+            continue;
+        }
         let (Some(&from), Some(&to)) = (graph.number.get(&line.from), graph.number.get(&line.to))
         else {
             continue;

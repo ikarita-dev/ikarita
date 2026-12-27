@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 131 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 139 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 38 parts inside, 2 related parts outside and 179 relations.
+This part has 38 parts inside, 2 related parts outside and 180 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -78,7 +78,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 5
 
-- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 26, used by 7
+- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 26, used by 8
 - [module `ikarita-core::flow`](ikarita-core/flow.md) · The picture of a request in an App whose folders have no fixed names (33c, 33d): the folders of `src/` by what a request reaches in them, with one shared line for each relation that several of them have. · uses 8, used by 6
 
 ### Row 6
@@ -87,7 +87,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::files`](ikarita-core/files.md) · The files of each part (07a, "The files"; 02b, "The files of a part"; D126): the files that are never owned, the own files, the other files by the deepest folder, and the order. · uses 2, used by 1
 - [module `ikarita-core::not_looked_for`](ikarita-core/not_looked_for.md) · What the map did not look for (07a; 02b, D46): the general entries, the entries of each reader that ran and the entries of the core. · uses 6, used by 1
 - [module `ikarita-core::places`](ikarita-core/places.md) · The places of one level (08a, 08b, D91, D92): the rows of the boxes and the order in each row, the place of each box, the frame of the open part, and the route of each line, with the text form of each number. · uses 5, used by 3
-- [module `ikarita-core::request`](ikarita-core/request.md) · The picture of a request (33a, 33b): the stations of an App, the frames and the boxes of its picture, the numbers on its boxes, the words on its lines, and the places of all of them. · uses 11, used by 11
+- [module `ikarita-core::request`](ikarita-core/request.md) · The picture of a request (33a, 33b): the stations of an App, the frames and the boxes of its picture, the numbers on its boxes, the words on its lines, and the places of all of them. · uses 12, used by 11
 
 ### Row 7
 

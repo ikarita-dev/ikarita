@@ -6,6 +6,7 @@ use ikarita_model::{Map, StableName};
 
 use super::folders::{FOLDER_PREFIX, is_folder};
 use super::{Level, PathBox};
+use crate::request::Repository;
 
 /// What the texts of a picture need: the parts and the repository.
 pub(super) struct PictureTexts<'a> {
@@ -74,7 +75,12 @@ impl PictureTexts<'_> {
             }
             (None, _) => {
                 let parts = if count == 1 { "part" } else { "parts" };
-                format!("{} · {count} {parts}", self.repository)
+                let own = level
+                    .request
+                    .as_ref()
+                    .and_then(|own| own.repository.as_ref());
+                let between = own.map(Repository::between_text).unwrap_or_default();
+                format!("{} · {count} {parts}{between}", self.repository)
             }
         }
     }

@@ -12,7 +12,7 @@ impl Drawing<'_> {
         frames
             .filter(|placed| placed.item.look == Look::Frame)
             .map(|placed| placed.rect)
-            .chain([self.layout.frame])
+            .chain((self.request.repository.is_none()).then_some(self.layout.frame))
             .collect()
     }
 
@@ -42,10 +42,15 @@ impl Drawing<'_> {
         let low = self.outside.iter().map(|(_, rect)| rect.bottom()).max();
         let last = boxes.clone().map(|rect| rect.bottom()).max();
         let is_beside = self.request.inside.is_some() && low.is_some() && low < last;
-        let ends = outside.chain(boxes).chain([frame]);
+        let quiet = self.layout.quiet.iter().map(|(_, rect)| *rect);
+        let quiet = quiet.filter(|_| self.request.repository.is_some());
+        let ends = outside.chain(quiet).chain(boxes).chain([frame]);
         let (right, bottom) = ends.fold((0, 0), |(right, bottom), rect| {
             (rect.right().max(right), rect.bottom().max(bottom))
         });
+        // A line at the right of the last box (33j).
+        let is_free = self.request.repository.is_some() && self.layout.quiet.is_empty();
+        let right = right + if is_free { 2 * MARGIN } else { 0 };
         let below = if is_beside { 2 * MARGIN } else { MARGIN };
         (right + MARGIN, bottom + below)
     }

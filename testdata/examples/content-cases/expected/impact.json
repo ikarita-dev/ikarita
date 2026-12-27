@@ -99,6 +99,11 @@
         ]
       },
       {
+        "part": "dir:apps",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-app:apps/guide",
         "boxes": [
           {

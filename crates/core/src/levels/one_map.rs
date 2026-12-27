@@ -140,6 +140,11 @@ impl<'a> MapLevels<'a> {
     }
 }
 
+/// The first level with no folder: each App has its box.
+pub(crate) fn first_level(now: &MapLevels, before: Option<&MapLevels>) -> Level {
+    level(now, before, None)
+}
+
 /// One level of now, with the boxes and lines that only the compared map
 /// has (07b, "With a compared map").
 pub(crate) fn level(

@@ -2,78 +2,71 @@
   "now": [
     {
       "open": null,
-      "width": 771,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 711,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 684,
+      "height": 474,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 12,
+        "width": 232,
         "height": 28,
         "text": "ruby-rails-esbuild · 4 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "ruby-rails-esbuild",
-          "x": 208.8,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        }
-      ],
-      "contains": "M291 64C291 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "js-app:cli-site",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "cli-site",
+          "text": "1 page",
+          "kind": "website"
         },
         {
           "part": "ruby-app:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 156,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": ".",
+          "text": "The phone desk: calls between the support team and the customers.\n1 page",
+          "kind": "Rails app"
         },
         {
           "part": "service:anthropic",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 168,
+          "y": 300,
+          "width": 192,
+          "height": 54
         },
         {
           "part": "service:twilio",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 168,
+          "y": 396,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
@@ -81,50 +74,90 @@
           "from": "ruby-app:.",
           "to": "service:anthropic",
           "removed": false,
-          "path": "M371.2 298C371.2 321.5 172 321.5 172 345",
+          "path": "M264 240L264 293",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 264,
+            "y": 300,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 274
           }
         },
         {
           "from": "ruby-app:.",
           "to": "service:twilio",
           "removed": false,
-          "path": "M448.8 298C448.8 321.5 410 321.5 410 345",
+          "path": "M156 240L156 402Q156 408 162 408L161 408",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
+            "x": 168,
+            "y": 408,
+            "direction": "right"
+          },
+          "word": {
+            "text": "sends messages",
+            "x": 44,
+            "y": 328
           }
         }
       ],
+      "request": {
+        "part": "js-app:cli-site",
+        "path": "M12 96L101 96",
+        "arrow": {
+          "x": 108,
+          "y": 96,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 87
+        },
+        "others": [
+          {
+            "part": "ruby-app:.",
+            "path": "M12 204L101 204",
+            "arrow": {
+              "x": 108,
+              "y": 204,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 189
+            }
+          }
+        ]
+      },
       "quiet": {
-        "width": 165,
+        "width": 168,
         "boxes": [
           [
             "app",
-            552,
-            182,
+            492,
+            60,
             "14 parts inside"
           ],
           [
             "config",
-            552,
-            232,
+            492,
+            110,
             "1 file"
           ],
           [
             "public",
-            552,
-            282,
+            492,
+            160,
             "3 files"
           ],
           [
             "test/javascript",
-            552,
-            332
+            492,
+            210
           ]
         ]
       }

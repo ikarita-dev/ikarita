@@ -2,192 +2,289 @@
   "now": [
     {
       "open": null,
-      "width": 1058,
-      "height": 628,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 998,
-        "height": 492,
-        "heightNow": 492
-      },
+      "width": 1044,
+      "height": 522,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 12,
+        "width": 535,
         "height": 28,
-        "text": "services-catalog · 8 parts"
+        "text": "services-catalog · 9 parts · 1 line between libraries is on the cards"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "services-catalog",
-          "x": 454.6,
-          "y": 30,
-          "width": 148.8,
-          "height": 34
-        }
-      ],
-      "contains": "M529 64C529 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "path": [],
+      "contains": null,
       "boxes": [
-        {
-          "part": "go-module:tools/mailer",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 189,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "js-app:web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 427,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "web",
+          "text": "The shop website.\n1 page",
+          "kind": "Vite website"
         },
         {
           "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 665,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 60,
+          "width": 360,
+          "height": 132,
+          "look": "frame",
+          "name": "crates/",
+          "text": "2 libraries"
+        },
+        {
+          "part": "crate:shared",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 108,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "shared",
+          "text": "1 uses it"
+        },
+        {
+          "part": "crate:api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 144,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "api"
+        },
+        {
+          "part": "go-module:tools/mailer",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 216,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "tools/mailer"
+        },
+        {
+          "part": "service:posthog",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 84,
+          "y": 306,
+          "width": 192,
+          "height": 54
+        },
+        {
+          "part": "service:smtp",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 312,
+          "y": 306,
+          "width": 192,
+          "height": 68,
+          "text": "host in the settings"
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 540,
+          "y": 306,
+          "width": 180,
+          "height": 54
         },
         {
           "part": "database:postgresql",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 427,
-          "y": 352,
+          "row": 1,
+          "x": 756,
+          "y": 306,
           "width": 204,
           "height": 96
         },
         {
           "part": "service:sendgrid",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 502,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "service:posthog",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 502,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "service:smtp",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 502,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "service:stripe",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 784,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 696,
+          "y": 444,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
         {
+          "from": "crate:api",
+          "to": "crate:shared",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:api",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M948 156L988 156Q996 156 996 164L996 304Q996 312 988 312L967 312",
+          "arrow": {
+            "x": 960,
+            "y": 312,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1004,
+            "y": 238
+          }
+        },
+        {
+          "from": "crate:api",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M636 156L536 156Q528 156 528 164L528 306Q528 312 534 312L533 312",
+          "arrow": {
+            "x": 540,
+            "y": 312,
+            "direction": "right"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 536,
+            "y": 262
+          }
+        },
+        {
           "from": "dir:crates",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M728.2 298C728.2 321.5 529 321.5 529 345",
+          "path": "",
           "arrow": {
-            "x": 529,
-            "y": 352,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "dir:crates",
           "to": "service:stripe",
           "removed": false,
-          "path": "M805.8 298C805.8 321 826.5 321 826.5 344L826.5 456C826.5 475.5 924.8 475.5 924.8 495",
+          "path": "",
           "arrow": {
-            "x": 924.8,
-            "y": 502,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "go-module:tools/mailer",
           "to": "service:sendgrid",
           "removed": false,
-          "path": "M291 298C291 321 231.5 321 231.5 344L231.5 456C231.5 475.5 172 475.5 172 495",
+          "path": "M744 246L744 437",
           "arrow": {
-            "x": 172,
-            "y": 502,
+            "x": 744,
+            "y": 444,
             "direction": "down"
+          },
+          "word": {
+            "text": "sends e-mails",
+            "x": 639,
+            "y": 373
           }
         },
         {
           "from": "js-app:web",
           "to": "service:posthog",
           "removed": false,
-          "path": "M477.3 298C477.3 321 410 321 410 344L410 456L410 495",
+          "path": "M288 144L288 306Q288 312 282 312L283 312",
           "arrow": {
-            "x": 410,
-            "y": 502,
-            "direction": "down"
+            "x": 276,
+            "y": 312,
+            "direction": "left"
+          },
+          "word": {
+            "text": "calls",
+            "x": 243,
+            "y": 232
           }
         },
         {
           "from": "js-app:web",
           "to": "service:smtp",
           "removed": false,
-          "path": "M529 298C529 321 648 321 648 344L648 456L648 495",
+          "path": "M300 144L300 306Q300 312 306 312L305 312",
           "arrow": {
-            "x": 648,
-            "y": 502,
-            "direction": "down"
+            "x": 312,
+            "y": 312,
+            "direction": "right"
+          },
+          "word": {
+            "text": "sends e-mails",
+            "x": 308,
+            "y": 232
           }
         },
         {
           "from": "js-app:web",
           "to": "service:stripe",
           "removed": false,
-          "path": "M580.7 298C580.7 321 707.5 321 707.5 344L707.5 456C707.5 475.5 847.2 475.5 847.2 495",
+          "path": "M420 132L508 132Q516 132 516 140L516 304Q516 312 524 312L533 312",
           "arrow": {
-            "x": 847.2,
-            "y": 502,
-            "direction": "down"
+            "x": 540,
+            "y": 312,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-app:web",
+        "path": "M12 108L101 108",
+        "arrow": {
+          "x": 108,
+          "y": 108,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 93
+        }
+      }
     },
     {
       "open": "crate:api",

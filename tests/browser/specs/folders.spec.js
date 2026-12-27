@@ -7,8 +7,8 @@ const { pages, watch, open, shown, selectBox } = require('../support/page');
 const CRATES = 'dir:crates';
 const folderBox = (page) => page.locator(`#map .box[data-part="${CRATES}"]`);
 
-test('the first picture shows the folder crates/ closed, and its button opens it', async ({ page }) => {
-  const file = pages().shop;
+test('with no relation between the Apps the first picture shows the folder crates/ closed, and its button opens it', async ({ page }) => {
+  const file = pages().toolbox;
   const watched = await watch(page, file);
   await open(page, file, '');
   const box = folderBox(page);
@@ -16,16 +16,16 @@ test('the first picture shows the folder crates/ closed, and its button opens it
   await expect(box.locator('.kind')).toHaveText('folder');
   await expect(box.locator('.role-sign')).toHaveCount(1);
   await expect(box.locator('.label')).toHaveText('crates/');
-  await expect(box.locator('.summary')).toHaveText('shop-admin, shop-api, shop-cli, shop-core, shop-notify, shop-store');
-  await expect(box.locator('.inside')).toHaveText('6 inside›');
-  await expect(box).toHaveAttribute('aria-label', 'folder crates/, 6 inside');
+  await expect(box.locator('.summary')).toHaveText('hammer, level, saw');
+  await expect(box.locator('.inside')).toHaveText('3 inside›');
+  await expect(box).toHaveAttribute('aria-label', 'folder crates/, 3 inside');
   await expect(box.locator(':scope > title')).toHaveText('folder crates/');
   await expect(box.locator('.shape-extra')).toHaveCount(1);
   await box.locator('.inside').click();
   expect(await shown(page)).toMatchObject({ open: CRATES, sel: null, hash: `open=${CRATES}` });
-  await expect(page.locator('#live')).toHaveText('folder crates/, 6 parts inside');
+  await expect(page.locator('#live')).toHaveText('folder crates/, 3 parts inside');
   await expect(page.locator('#path .crumb')).toHaveText(['repository repo', 'folder crates/']);
-  await expect(page.locator('#map .box[data-part="crate:shop-api"]')).toHaveCount(1);
+  await expect(page.locator('#map .box[data-part="crate:saw"]')).toHaveCount(1);
   expect(await watched.all()).toEqual([]);
 });
 
@@ -43,9 +43,11 @@ test('the card of a folder has Inside, the entry points, the code and the neighb
   await expect(card.locator('.inside-relations')).toHaveText(/^\d+ relations between the parts inside\.$/);
   await expect(card.locator('.stable-name')).toHaveText(`Name: ${CRATES}`);
   await expect(card.locator('.uses .neighbour-part')).toHaveText(['D1 database shop-production', 'R2 bucket shop-files']);
-  // A click on an item shows it on the picture of the folder.
+  // A click on an item shows it: the first picture has it too (33j).
   await card.locator('.inside-items .part-link').filter({ hasText: 'shop-core' }).click();
-  expect(await shown(page)).toMatchObject({ open: CRATES, sel: 'crate:shop-core' });
+  expect(await shown(page)).toMatchObject({ open: null, sel: 'crate:shop-core' });
+  await selectBox(page, CRATES);
+  await card.getByRole('button', { name: /^Open/ }).click();
   // The card of the open folder: its path box.
   await page.locator('#map .path-box.open-part').click();
   expect(await shown(page)).toMatchObject({ open: CRATES, sel: CRATES });
@@ -71,28 +73,26 @@ test('the row of a folder box in the tree shows the folder, and a double click o
 });
 
 test('in the change view a folder box says what changed inside it', async ({ page }) => {
-  const file = pages().shop;
+  const file = pages().toolbox;
   const watched = await watch(page, file);
   await open(page, file, 'view=change');
   const box = folderBox(page);
   await expect(box).toHaveClass(/m-changed/);
   await expect(box.locator('.mark-word')).toHaveText('~ changed inside');
   await expect(box.locator('.summary .m-new')).toHaveText('+1 new');
-  await expect(box.locator('.summary .m-changed')).toHaveText('~3 changed');
+  await expect(box.locator('.summary .m-changed')).toHaveText('~1 changed');
   await expect(box.locator('.summary .m-removed')).toHaveText('−1 removed');
   // The change view counts the removed crate too, as on each box (12b).
-  await expect(box).toHaveAttribute('aria-label', 'folder crates/, 7 inside, ~ changed inside');
-  // The impact view: the folder is a box of the walk.
+  await expect(box).toHaveAttribute('aria-label', 'folder crates/, 4 inside, ~ changed inside');
+  // The impact view: the folder is a box that a person can select.
   await page.click('#views [data-view="impact"]');
   await selectBox(page, CRATES);
-  await expect(page.locator('#map .box[data-part="d1:shop-production"]')).toHaveClass(/i-uses/);
   await expect(page.locator('#note')).toContainText('crates/');
   expect(await watched.all()).toEqual([]);
 });
 
 test('the legend names the frame, the line contains, a folder and an outside part, as the picture has them (20b)', async ({ page }) => {
-  const file = pages().shop;
-  await open(page, file, '');
+  await open(page, pages().toolbox, '');
   const words = () => page.locator('#legend .words').allTextContents();
   await page.click('#facts .legend-button');
   const first = await words();
@@ -103,7 +103,7 @@ test('the legend names the frame, the line contains, a folder and an outside par
   ]);
   expect(first).not.toContain('A related part outside this picture.');
   await page.click('#facts .legend-button');
-  await open(page, file, 'open=crate:shop-api');
+  await open(page, pages().shop, 'open=crate:shop-api');
   await page.click('#facts .legend-button');
   expect((await words()).slice(0, 3)).toEqual([
     'The frame holds the parts of this picture. The boxes above it are the path: each one contains the next.',

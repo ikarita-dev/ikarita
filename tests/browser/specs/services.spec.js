@@ -124,27 +124,24 @@ test('the kind word of an outside box is never cut', async ({ page }) => {
   expect(seen).toBeGreaterThan(0);
 });
 
-// The box of a service shows its one package whole: the full name, never
-// cut in the middle, and the manifest only when it fits (D442). For a
-// service of a Rails app, the gem comes before the npm package (D443).
-test('the package line of a service box is never cut, and a Rails app shows its gem first', async ({ page }) => {
+// The box of a store shows its one package whole: the full name, never cut
+// in the middle, and the manifest only when it fits (D442). For a store of a
+// Rails app, the gem comes before the npm package (D443). The first pictures
+// say the packages of a service only on its card (33a, 33j).
+test('the package line of a store is never cut, and a Rails app shows its gem first', async ({ page }) => {
+  await open(page, pages().gems, 'open=');
+  await expect(page.locator('#map .box[data-part="database:redis"] .summary')).toHaveText('package redis in Gemfile');
   const file = pages().railsServices;
   await open(page, file, 'open=');
-  const summary = (name) => page.locator(`#map .box[data-part="${name}"] .summary`);
-  await expect(summary('service:anthropic').locator('code')).toHaveText('@ai-sdk/anthropic');
-  await expect(summary('service:twilio').locator('code')).toHaveText('twilio-ruby');
-  const facts = '#map .box.outside-service .summary, #map .box.store .summary';
-  await expect(page.locator(facts)).toHaveCount(2);
-  const cut = await page.locator(facts).evaluateAll((all) => all
-    .filter((line) => line.scrollHeight > line.clientHeight + 0.5 || line.scrollWidth > line.clientWidth + 0.5)
-    .map((line) => line.textContent));
-  expect(cut).toEqual([]);
-  // A package name breaks on no hyphen: the name is on one line.
-  const broken = await page.locator('#map .box.outside-service .summary code').evaluateAll((all) => all
-    .filter((code) => code.getClientRects().length > 1)
-    .map((code) => code.textContent));
-  expect(broken).toEqual([]);
   // The card keeps each package with its manifest.
   await selectBox(page, 'service:twilio');
   await expect(page.locator('.card .about .fact')).toHaveText([/^package @twilio\/voice-sdk .* in package\.json$/, /^package twilio-ruby .* in Gemfile$/]);
+  await open(page, pages().services, 'open=');
+  const facts = '#map .box.store .summary';
+  await expect(page.locator(facts)).toHaveText(['package sqlx in crates/api/Cargo.toml']);
+  const cut = await page.locator(facts).evaluateAll((all) => all
+    .filter((line) => line.scrollHeight > line.clientHeight + 0.5 || line.scrollWidth > line.clientWidth + 0.5
+      || line.querySelector('code').getClientRects().length > 1)
+    .map((line) => line.textContent));
+  expect(cut).toEqual([]);
 });

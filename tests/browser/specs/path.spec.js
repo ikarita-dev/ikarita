@@ -150,7 +150,6 @@ test('a chip shows only an output that the word does not say', async ({ page }) 
   await open(page, pages().jsServed, 'open=');
   await expect(box(page, WEB).locator('.kind')).toHaveText('Vite website');
   await expect(box(page, WEB).locator('.chip')).toHaveCount(0);
-  await expect(box(page, 'crate:shop-worker').locator('.chip').first()).toBeVisible();
   await selectBox(page, WEB);
   await expect(page.locator('.card .card-kind .chip')).toHaveCount(0);
   await open(page, pages().jsSteps);

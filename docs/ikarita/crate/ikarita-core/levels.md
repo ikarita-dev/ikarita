@@ -28,7 +28,7 @@ None.
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 1 relation of a part inside · [`crates/core/src/levels/beside.rs:11`](../../../../crates/core/src/levels/beside.rs#L11)
 - [module `ikarita-core::build`](build.md) · approximate · 2 relations of parts inside · [`crates/core/src/levels/beside.rs:12`](../../../../crates/core/src/levels/beside.rs#L12)
 - [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
 - [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:19`](../../../../crates/core/src/levels.rs#L19)
 
 Indirect: 25 more parts, through the parts above.
@@ -41,7 +41,7 @@ Indirect: 25 more parts, through the parts above.
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:12`](../../../../crates/core/src/neighbours.rs#L12)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:23`](../../../../crates/core/src/pages.rs#L23)
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 8 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
-- [module `ikarita-core::request`](request.md) · approximate · 19 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 26 relations of parts inside · [`crates/core/src/request.rs:37`](../../../../crates/core/src/request.rs#L37)
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
 Indirect: 20 more parts, through the parts above.
@@ -52,7 +52,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 7 parts inside, 6 related parts outside and 23 relations.
+This part has 7 parts inside, 6 related parts outside and 24 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -62,7 +62,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::levels::beside`](levels/beside.md) · Puts the other Apps, data, services and jobs of the repository into the picture of the App in the root folder, so that the repository has one first picture. · uses 6, used by 0
 - [module `ikarita-core::levels::home`](levels/home.md) · Chooses the part that the page opens first: the only app, or the only app that answers requests. · uses 3, used by 0
-- [module `ikarita-core::levels::texts`](levels/texts.md) · The texts of the path row and of the head of a picture (20b, "The path row", "The frame and its head"). · uses 2, used by 0
+- [module `ikarita-core::levels::texts`](levels/texts.md) · The texts of the path row and of the head of a picture (20b, "The path row", "The frame and its head"). · uses 3, used by 0
 
 ### Row 2
 

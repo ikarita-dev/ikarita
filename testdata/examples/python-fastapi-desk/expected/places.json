@@ -2,65 +2,58 @@
   "now": [
     {
       "open": null,
-      "width": 423,
-      "height": 628,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 362.8,
-        "height": 492,
-        "heightNow": 492
-      },
+      "width": 492,
+      "height": 420,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 228.8,
+        "x": 108,
+        "y": 12,
+        "width": 239,
         "height": 28,
         "text": "python-fastapi-desk · 3 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "python-fastapi-desk",
-          "x": 125.3,
-          "y": 30,
-          "width": 172.2,
-          "height": 34
-        }
-      ],
-      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "path": [],
+      "contains": null,
       "boxes": [
-        {
-          "part": "js-app:frontend",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 109.4,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "python-app:backend",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 109.4,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "backend",
+          "text": "2 URLs · /api",
+          "kind": "FastAPI app"
+        },
+        {
+          "part": "js-app:frontend",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 156,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "desk-web",
+          "text": "Starts the pages of the desk.\n1 page",
+          "kind": "Vite website"
         },
         {
           "part": "database:postgresql",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 109.4,
-          "y": 502,
+          "row": 1,
+          "x": 156,
+          "y": 300,
           "width": 204,
           "height": 96
         }
@@ -70,25 +63,65 @@
           "from": "js-app:frontend",
           "to": "python-app:backend",
           "removed": false,
-          "path": "M211.4 298L211.4 345",
+          "path": "M264 156L264 139",
           "arrow": {
-            "x": 211.4,
-            "y": 352,
-            "direction": "down"
+            "x": 264,
+            "y": 132,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 148
           }
         },
         {
           "from": "python-app:backend",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M211.4 448L211.4 495",
+          "path": "M420 120L426 120Q432 120 432 126L432 304Q432 312 424 312L367 312",
           "arrow": {
-            "x": 211.4,
-            "y": 502,
-            "direction": "down"
+            "x": 360,
+            "y": 312,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 440,
+            "y": 220
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-app:backend",
+        "path": "M12 96L101 96",
+        "arrow": {
+          "x": 108,
+          "y": 96,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 87
+        },
+        "others": [
+          {
+            "part": "js-app:frontend",
+            "path": "M12 204L101 204",
+            "arrow": {
+              "x": 108,
+              "y": 204,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 189
+            }
+          }
+        ]
+      }
     },
     {
       "open": "js-app:frontend",

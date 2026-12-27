@@ -2,78 +2,79 @@
   "now": [
     {
       "open": null,
-      "width": 820,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 492,
+      "height": 480,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 214.4,
+        "x": 108,
+        "y": 12,
+        "width": 224,
         "height": 28,
         "text": "website-api-calls · 4 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "website-api-calls",
-          "x": 331.7,
-          "y": 30,
-          "width": 156.6,
-          "height": 34
-        }
-      ],
-      "contains": "M410 64C410 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "js-app:combo",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "combo",
+          "text": "A website and its Worker in one package.\n1 page",
+          "kind": "Worker"
         },
         {
           "part": "js-app:lonely",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 168,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "lonely",
+          "text": "A website whose API is deployed on its own.\n1 page",
+          "kind": "Vite website"
         },
         {
           "part": "js-app:web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 276,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "web",
+          "text": "The shop website.\n1 page",
+          "kind": "Vite website"
         },
         {
           "part": "js-app:worker",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 384,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "api",
+          "text": "The API of the shop, on a Worker.",
+          "kind": "Worker"
         }
       ],
       "lines": [
@@ -81,25 +82,93 @@
           "from": "js-app:web",
           "to": "js-app:worker",
           "removed": false,
-          "path": "M609.2 298C609.2 321.5 371.2 321.5 371.2 345",
+          "path": "M264 360L264 377",
           "arrow": {
-            "x": 371.2,
-            "y": 352,
+            "x": 264,
+            "y": 384,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 226,
+            "y": 376
           }
         },
         {
           "from": "js-app:worker",
           "to": "js-app:web",
           "removed": false,
-          "path": "M686.8 305C686.8 328.5 448.8 328.5 448.8 352",
+          "path": "M276 384L276 367",
           "arrow": {
-            "x": 686.8,
-            "y": 298,
+            "x": 276,
+            "y": 360,
             "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 284,
+            "y": 376
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-app:combo",
+        "path": "M12 108L101 108",
+        "arrow": {
+          "x": 108,
+          "y": 108,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 93
+        },
+        "others": [
+          {
+            "part": "js-app:lonely",
+            "path": "M12 216L101 216",
+            "arrow": {
+              "x": 108,
+              "y": 216,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 201
+            }
+          },
+          {
+            "part": "js-app:web",
+            "path": "M12 324L101 324",
+            "arrow": {
+              "x": 108,
+              "y": 324,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 309
+            }
+          },
+          {
+            "part": "js-app:worker",
+            "path": "M12 420L101 420",
+            "arrow": {
+              "x": 108,
+              "y": 420,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 411
+            }
+          }
+        ]
+      }
     },
     {
       "open": "js-app:combo",

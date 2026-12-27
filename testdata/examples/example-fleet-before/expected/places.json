@@ -2,54 +2,315 @@
   "now": [
     {
       "open": null,
-      "width": 820,
-      "height": 628,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 492,
-        "heightNow": 492
-      },
+      "width": 1344,
+      "height": 900,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 236,
+        "x": 108,
+        "y": 12,
+        "width": 594,
         "height": 28,
-        "text": "example-fleet-before · 7 parts"
+        "text": "example-fleet-before · 31 parts · 63 lines between libraries are on the cards"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "example-fleet-before",
-          "x": 320,
-          "y": 30,
-          "width": 180,
-          "height": 34
-        }
-      ],
-      "contains": "M410 64C410 95 162 95 162 126L162 142L162 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 189,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 888,
+          "height": 660,
+          "look": "frame",
+          "name": "crates/",
+          "text": "7 programs · 17 libraries"
         },
         {
-          "part": "dir:tools",
+          "part": "crate:fleet-cli",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 427,
-          "y": 202,
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "fleet-cli",
+          "text": "The command-line tool of the staff of the fleet.\n2 commands · assign, status",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:fleet-api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 204,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "fleet-api",
+          "text": "Answers the requests of the fleet app and of the partners.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:fleet-dispatch",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 288,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "fleet-dispatch",
+          "text": "Gives each new trip to a free driver.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:fleet-admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 372,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "fleet-admin",
+          "text": "The desktop app for the staff of the fleet.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:fleet-webhooks",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 456,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "fleet-webhooks",
+          "text": "Receives the calls of the partners and turns them into events.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:fleet-reports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 540,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "fleet-reports",
+          "text": "Writes the daily reports of the fleet.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:fleet-legacy-import",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 624,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "fleet-legacy-import",
+          "text": "Imports the trips of the old fleet system into the orders.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:fleet-orders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 108,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-orders",
+          "text": "8 use it"
+        },
+        {
+          "part": "crate:fleet-config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 144,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-config",
+          "text": "11 use it"
+        },
+        {
+          "part": "crate:fleet-types",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 180,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-types",
+          "text": "20 use it"
+        },
+        {
+          "part": "crate:fleet-errors",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 216,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-errors",
+          "text": "19 use it"
+        },
+        {
+          "part": "crate:fleet-telemetry",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 252,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-telemetry",
+          "text": "8 use it"
+        },
+        {
+          "part": "crate:fleet-vehicles",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 288,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-vehicles",
+          "text": "5 use it"
+        },
+        {
+          "part": "crate:fleet-billing",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 324,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-billing",
+          "text": "4 use it"
+        },
+        {
+          "part": "crate:fleet-drivers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 360,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-drivers",
+          "text": "4 use it"
+        },
+        {
+          "part": "crate:fleet-storage",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 396,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-storage",
+          "text": "10 use it"
+        },
+        {
+          "part": "crate:fleet-auth",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 432,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "fleet-auth",
+          "text": "4 use it"
+        },
+        {
+          "part": "go-module:tools/importer",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1044,
+          "y": 60,
+          "width": 228,
+          "height": 42,
+          "look": "small",
+          "name": "tools/importer/",
+          "text": "Go module · no App uses it"
+        },
+        {
+          "part": "go-module:tools/loadgen",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1044,
+          "y": 110,
+          "width": 228,
+          "height": 42,
+          "look": "small",
+          "name": "tools/loadgen/",
+          "text": "Go module · no App uses it"
+        },
+        {
+          "part": "r2:fleet-files",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 84,
+          "y": 780,
           "width": 204,
           "height": 96
         },
@@ -58,20 +319,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "d1:fleet-production",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
+          "row": 1,
+          "x": 324,
+          "y": 780,
           "width": 204,
           "height": 96
         },
@@ -80,9 +330,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
+          "row": 1,
+          "x": 564,
+          "y": 780,
           "width": 204,
           "height": 96
         },
@@ -91,81 +341,1890 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 189,
-          "y": 502,
+          "row": 1,
+          "x": 804,
+          "y": 780,
           "width": 204,
           "height": 96
         },
         {
-          "part": "r2:fleet-files",
+          "part": "d1:fleet-production",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 427,
-          "y": 502,
+          "row": 1,
+          "x": 1044,
+          "y": 780,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-auth",
+          "removed": false,
+          "path": "M420 432L582 432Q588 432 588 438L588 438Q588 444 594 444L629 444",
+          "arrow": {
+            "x": 636,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-billing",
+          "removed": false,
+          "path": "M420 384L472 384Q480 384 480 376L480 344Q480 336 488 336L629 336",
+          "arrow": {
+            "x": 636,
+            "y": 336,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "M420 420L426 420Q432 420 432 426L432 520Q432 528 440 528L1012 528Q1020 528 1020 520L1020 164Q1020 156 1012 156L955 156",
+          "arrow": {
+            "x": 948,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-drivers",
+          "removed": false,
+          "path": "M420 396L426 396Q432 396 432 390L432 368Q432 360 440 360L618 360Q624 360 624 366L624 366Q624 372 630 372L629 372",
+          "arrow": {
+            "x": 636,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "M420 420L448 420Q456 420 456 428L456 496Q456 504 464 504L976 504Q984 504 984 496L984 236Q984 228 976 228L955 228",
+          "arrow": {
+            "x": 948,
+            "y": 228,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-http-kit",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-orders",
+          "removed": false,
+          "path": "M420 384L426 384Q432 384 432 378L432 378Q432 372 438 372L556 372Q564 372 564 364L564 356Q564 348 572 348L616 348Q624 348 624 340L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "M420 396L436 396Q444 396 444 404L444 508Q444 516 452 516L1000 516Q1008 516 1008 508L1008 200Q1008 192 1000 192L955 192",
+          "arrow": {
+            "x": 948,
+            "y": 192,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "crate:fleet-vehicles",
+          "removed": false,
+          "path": "M420 432L426 432Q432 432 432 438L432 438Q432 444 438 444L460 444Q468 444 468 452L468 556Q468 564 476 564L1024 564Q1032 564 1032 556L1032 308Q1032 300 1024 300L955 300",
+          "arrow": {
+            "x": 948,
+            "y": 300,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-admin",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M420 408L617 408",
+          "arrow": {
+            "x": 624,
+            "y": 408,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks 10 of 17",
+            "x": 474,
+            "y": 399
+          }
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-auth",
+          "removed": false,
+          "path": "M420 252L460 252Q468 252 468 260L468 424Q468 432 476 432L594 432Q600 432 600 438L600 438Q600 444 606 444L629 444",
+          "arrow": {
+            "x": 636,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-billing",
+          "removed": false,
+          "path": "M420 216L568 216Q576 216 576 224L576 256Q576 264 584 264L592 264Q600 264 600 272L600 328Q600 336 608 336L629 336",
+          "arrow": {
+            "x": 636,
+            "y": 336,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "M420 228L448 228Q456 228 456 220L456 176Q456 168 464 168L606 168Q612 168 612 162L612 162Q612 156 618 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-drivers",
+          "removed": false,
+          "path": "M420 264L426 264Q432 264 432 270L432 352Q432 360 440 360L618 360Q624 360 624 366L624 366Q624 372 630 372L629 372",
+          "arrow": {
+            "x": 636,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "M420 216L426 216Q432 216 432 210L432 210Q432 204 438 204L592 204Q600 204 600 212L600 220Q600 228 608 228L629 228",
+          "arrow": {
+            "x": 636,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-http-kit",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-notifications",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-orders",
+          "removed": false,
+          "path": "M108 216L102 216Q96 216 96 210L96 56Q96 48 104 48L976 48Q984 48 984 56L984 112Q984 120 976 120L955 120",
+          "arrow": {
+            "x": 948,
+            "y": 120,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-routing",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-telemetry",
+          "removed": false,
+          "path": "M420 264L438 264Q444 264 444 270L444 270Q444 276 450 276L556 276Q564 276 564 268L564 260Q564 252 572 252L594 252Q600 252 600 258L600 258Q600 264 606 264L629 264",
+          "arrow": {
+            "x": 636,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-tracking",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "M420 216L426 216Q432 216 432 210L432 200Q432 192 440 192L629 192",
+          "arrow": {
+            "x": 636,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "crate:fleet-vehicles",
+          "removed": false,
+          "path": "M420 264L426 264Q432 264 432 270L432 270Q432 276 438 276L438 276Q444 276 444 282L444 292Q444 300 452 300L629 300",
+          "arrow": {
+            "x": 636,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M420 240L617 240",
+          "arrow": {
+            "x": 624,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks 13 of 17",
+            "x": 474,
+            "y": 231
+          }
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "kv:SESSIONS",
+          "removed": false,
+          "path": "M420 264L568 264Q576 264 576 272L576 652Q576 660 584 660L808 660Q816 660 816 668L816 773",
+          "arrow": {
+            "x": 816,
+            "y": 780,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 538,
+            "y": 448
+          }
+        },
+        {
+          "from": "crate:fleet-api",
+          "to": "r2:fleet-files",
+          "removed": false,
+          "path": "M108 264L102 264Q96 264 96 270L96 773",
+          "arrow": {
+            "x": 96,
+            "y": 780,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 104,
+            "y": 712
+          }
+        },
+        {
+          "from": "crate:fleet-auth",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-auth",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-auth",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-auth",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-auth",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-auth",
+          "to": "kv:SESSIONS",
+          "removed": false,
+          "path": "M948 444L988 444Q996 444 996 452L996 773",
+          "arrow": {
+            "x": 996,
+            "y": 780,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:fleet-billing",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-billing",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-billing",
+          "to": "crate:fleet-events",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-billing",
+          "to": "crate:fleet-orders",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-billing",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-billing",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-billing",
+          "to": "d1:fleet-audit",
+          "removed": false,
+          "path": "M948 336L1048 336Q1056 336 1056 344L1056 402Q1056 408 1062 408L1062 408Q1068 408 1068 414L1068 568Q1068 576 1060 576L1028 576Q1020 576 1020 584L1020 760Q1020 768 1012 768L632 768Q624 768 624 760L624 740Q624 732 616 732L524 732Q516 732 516 740L516 773",
+          "arrow": {
+            "x": 516,
+            "y": 780,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "M420 168L606 168Q612 168 612 162L612 162Q612 156 618 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "crate:fleet-drivers",
+          "removed": false,
+          "path": "M420 180L604 180Q612 180 612 188L612 354Q612 360 618 360L618 360Q624 360 624 366L624 366Q624 372 630 372L629 372",
+          "arrow": {
+            "x": 636,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "M420 132L592 132Q600 132 600 140L600 220Q600 228 608 228L629 228",
+          "arrow": {
+            "x": 636,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "crate:fleet-orders",
+          "removed": false,
+          "path": "M420 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "M408 108L408 102Q408 96 414 96L952 96Q960 96 960 104L960 402Q960 408 954 408L955 408",
+          "arrow": {
+            "x": 948,
+            "y": 408,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "crate:fleet-telemetry",
+          "removed": false,
+          "path": "M420 144L460 144Q468 144 468 152L468 244Q468 252 476 252L594 252Q600 252 600 258L600 258Q600 264 606 264L629 264",
+          "arrow": {
+            "x": 636,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "M420 180L426 180Q432 180 432 186L432 186Q432 192 438 192L629 192",
+          "arrow": {
+            "x": 636,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "crate:fleet-vehicles",
+          "removed": false,
+          "path": "M420 120L426 120Q432 120 432 114L432 114Q432 108 438 108L580 108Q588 108 588 116L588 292Q588 300 596 300L629 300",
+          "arrow": {
+            "x": 636,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-cli",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M420 156L617 156",
+          "arrow": {
+            "x": 624,
+            "y": 156,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks 8 of 17",
+            "x": 478,
+            "y": 147
+          }
+        },
+        {
+          "from": "crate:fleet-config",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-config",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "M420 312L448 312Q456 312 456 304L456 176Q456 168 464 168L606 168Q612 168 612 162L612 162Q612 156 618 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-drivers",
+          "removed": false,
+          "path": "M420 348L426 348Q432 348 432 354L432 354Q432 360 438 360L618 360Q624 360 624 366L624 366Q624 372 630 372L629 372",
+          "arrow": {
+            "x": 636,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "M420 336L448 336Q456 336 456 344L456 496Q456 504 464 504L976 504Q984 504 984 496L984 236Q984 228 976 228L955 228",
+          "arrow": {
+            "x": 948,
+            "y": 228,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-events",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-geo",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-orders",
+          "removed": false,
+          "path": "M420 300L436 300Q444 300 444 308L444 340Q444 348 452 348L616 348Q624 348 624 340L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-routing",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-telemetry",
+          "removed": false,
+          "path": "M420 300L426 300Q432 300 432 294L432 294Q432 288 438 288L556 288Q564 288 564 280L564 260Q564 252 572 252L594 252Q600 252 600 258L600 258Q600 264 606 264L629 264",
+          "arrow": {
+            "x": 636,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-tracking",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "M420 348L436 348Q444 348 444 356L444 508Q444 516 452 516L1000 516Q1008 516 1008 508L1008 200Q1008 192 1000 192L955 192",
+          "arrow": {
+            "x": 948,
+            "y": 192,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "crate:fleet-vehicles",
+          "removed": false,
+          "path": "M420 300L629 300",
+          "arrow": {
+            "x": 636,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M420 324L617 324",
+          "arrow": {
+            "x": 624,
+            "y": 324,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks 11 of 17",
+            "x": 474,
+            "y": 315
+          }
+        },
+        {
+          "from": "crate:fleet-dispatch",
+          "to": "kv:CACHE",
+          "removed": false,
+          "path": "M108 348L80 348Q72 348 72 356L72 880Q72 888 80 888L570 888Q576 888 576 882L576 883",
+          "arrow": {
+            "x": 576,
+            "y": 876,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-domain",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-domain",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-drivers",
+          "to": "crate:fleet-auth",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-drivers",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-drivers",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-drivers",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-drivers",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-errors",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-events",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-events",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-events",
+          "to": "crate:fleet-telemetry",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-events",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-events",
+          "to": "d1:fleet-audit",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-geo",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-geo",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-http-kit",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-http-kit",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-http-kit",
+          "to": "crate:fleet-telemetry",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-legacy-import",
+          "to": "crate:fleet-orders",
+          "removed": false,
+          "path": "M420 636L616 636Q624 636 624 628L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 586,
+            "y": 376
+          }
+        },
+        {
+          "from": "crate:fleet-legacy-import",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "M420 648L952 648Q960 648 960 640L960 414Q960 408 954 408L955 408",
+          "arrow": {
+            "x": 948,
+            "y": 408,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "crate:fleet-notifications",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-notifications",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-notifications",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-notifications",
+          "to": "crate:fleet-events",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-notifications",
+          "to": "crate:fleet-http-kit",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-notifications",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-orders",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-orders",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-orders",
+          "to": "crate:fleet-events",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-orders",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-orders",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "crate:fleet-billing",
+          "removed": false,
+          "path": "M420 600L592 600Q600 600 600 592L600 464Q600 456 592 456L536 456Q528 456 528 448L528 428Q528 420 536 420L580 420Q588 420 588 412L588 392Q588 384 580 384L560 384Q552 384 552 376L552 344Q552 336 560 336L629 336",
+          "arrow": {
+            "x": 636,
+            "y": 336,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "M420 564L448 564Q456 564 456 556L456 536Q456 528 464 528L1012 528Q1020 528 1020 520L1020 164Q1020 156 1012 156L955 156",
+          "arrow": {
+            "x": 948,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "crate:fleet-orders",
+          "removed": false,
+          "path": "M420 576L616 576Q624 576 624 568L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "M420 588L426 588Q432 588 432 594L432 604Q432 612 440 612L952 612Q960 612 960 604L960 414Q960 408 954 408L955 408",
+          "arrow": {
+            "x": 948,
+            "y": 408,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "crate:fleet-telemetry",
+          "removed": false,
+          "path": "M420 588L1036 588Q1044 588 1044 580L1044 272Q1044 264 1036 264L955 264",
+          "arrow": {
+            "x": 948,
+            "y": 264,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "crate:fleet-tracking",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "M420 600L426 600Q432 600 432 606L432 616Q432 624 440 624L1000 624Q1008 624 1008 616L1008 200Q1008 192 1000 192L955 192",
+          "arrow": {
+            "x": 948,
+            "y": 192,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M420 552L628 552Q636 552 636 544L636 499",
+          "arrow": {
+            "x": 636,
+            "y": 492,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks 7 of 17",
+            "x": 484,
+            "y": 543
+          }
+        },
+        {
+          "from": "crate:fleet-reports",
+          "to": "r2:fleet-files",
+          "removed": false,
+          "path": "M108 600L102 600Q96 600 96 606L96 773",
+          "arrow": {
+            "x": 96,
+            "y": 780,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:fleet-routing",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-routing",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-routing",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-routing",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-routing",
+          "to": "crate:fleet-vehicles",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-storage",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-storage",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-storage",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-storage",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-storage",
+          "to": "d1:fleet-audit",
+          "removed": false,
+          "path": "M948 408L954 408Q960 408 960 414L960 414Q960 420 966 420L1060 420Q1068 420 1068 428L1068 568Q1068 576 1060 576L1028 576Q1020 576 1020 584L1020 760Q1020 768 1012 768L632 768Q624 768 624 760L624 740Q624 732 616 732L524 732Q516 732 516 740L516 773",
+          "arrow": {
+            "x": 516,
+            "y": 780,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-storage",
+          "to": "d1:fleet-production",
+          "removed": false,
+          "path": "M948 408L1048 408Q1056 408 1056 416L1056 773",
+          "arrow": {
+            "x": 1056,
+            "y": 780,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1064,
+            "y": 598
+          }
+        },
+        {
+          "from": "crate:fleet-storage",
+          "to": "r2:fleet-files",
+          "removed": false,
+          "path": "M636 408L620 408Q612 408 612 416L612 736Q612 744 604 744L284 744Q276 744 276 752L276 773",
+          "arrow": {
+            "x": 276,
+            "y": 780,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:fleet-telemetry",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-telemetry",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-tracking",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-tracking",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-tracking",
+          "to": "crate:fleet-events",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-tracking",
+          "to": "crate:fleet-geo",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-tracking",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-tracking",
+          "to": "crate:fleet-telemetry",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-tracking",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-tracking",
+          "to": "kv:CACHE",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-vehicles",
+          "to": "crate:fleet-domain",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-vehicles",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-vehicles",
+          "to": "crate:fleet-storage",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-vehicles",
+          "to": "crate:fleet-types",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-auth",
+          "removed": false,
+          "path": "M420 492L580 492Q588 492 588 484L588 452Q588 444 596 444L629 444",
+          "arrow": {
+            "x": 636,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-billing",
+          "removed": false,
+          "path": "M420 468L462 468Q468 468 468 462L468 462Q468 456 474 456L520 456Q528 456 528 448L528 428Q528 420 536 420L580 420Q588 420 588 412L588 392Q588 384 580 384L560 384Q552 384 552 376L552 344Q552 336 560 336L629 336",
+          "arrow": {
+            "x": 636,
+            "y": 336,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-config",
+          "removed": false,
+          "path": "M420 516L426 516Q432 516 432 522L432 522Q432 528 438 528L1012 528Q1020 528 1020 520L1020 164Q1020 156 1012 156L955 156",
+          "arrow": {
+            "x": 948,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-errors",
+          "removed": false,
+          "path": "M420 504L976 504Q984 504 984 496L984 236Q984 228 976 228L955 228",
+          "arrow": {
+            "x": 948,
+            "y": 228,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-events",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-http-kit",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-notifications",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-orders",
+          "removed": false,
+          "path": "M420 516L436 516Q444 516 444 524L444 568Q444 576 452 576L616 576Q624 576 624 568L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "crate:fleet-telemetry",
+          "removed": false,
+          "path": "M420 516L426 516Q432 516 432 522L432 580Q432 588 440 588L1036 588Q1044 588 1044 580L1044 272Q1044 264 1036 264L955 264",
+          "arrow": {
+            "x": 948,
+            "y": 264,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M420 480L617 480",
+          "arrow": {
+            "x": 624,
+            "y": 480,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks 9 of 17",
+            "x": 478,
+            "y": 471
+          }
+        },
+        {
+          "from": "crate:fleet-webhooks",
+          "to": "kv:CACHE",
+          "removed": false,
+          "path": "M108 516L80 516Q72 516 72 524L72 760Q72 768 80 768L498 768Q504 768 504 762L504 762Q504 756 510 756L568 756Q576 756 576 764L576 773",
+          "arrow": {
+            "x": 576,
+            "y": 780,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "dir:crates",
           "to": "d1:fleet-audit",
           "removed": false,
-          "path": "M229 298C229 321.5 172 321.5 172 345",
+          "path": "M516 720L516 773",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 516,
+            "y": 780,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 524,
+            "y": 772
           }
         },
         {
           "from": "dir:crates",
           "to": "d1:fleet-production",
           "removed": false,
-          "path": "M322 298C322 321.5 410 321.5 410 345",
+          "path": "",
           "arrow": {
-            "x": 410,
-            "y": 352,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "dir:crates",
           "to": "kv:CACHE",
           "removed": false,
-          "path": "M353 298C353 321.5 648 321.5 648 345",
+          "path": "M576 720L576 773",
           "arrow": {
-            "x": 648,
-            "y": 352,
+            "x": 576,
+            "y": 780,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 584,
+            "y": 772
           }
         },
         {
           "from": "dir:crates",
           "to": "kv:SESSIONS",
           "removed": false,
-          "path": "M260 298C260 321 289.4 321 289.4 344L289.4 456C289.4 475.5 291 475.5 291 495",
+          "path": "",
           "arrow": {
-            "x": 291,
-            "y": 502,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "dir:crates",
           "to": "r2:fleet-files",
           "removed": false,
-          "path": "M291 298C291 321 292.6 321 292.6 344L292.6 456C292.6 475.5 529 475.5 529 495",
+          "path": "",
           "arrow": {
-            "x": 529,
-            "y": 502,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "rows": [
+        {
+          "part": "dir:crates",
+          "text": "+7 more",
+          "more": true,
+          "x": 636,
+          "y": 468,
+          "width": 312
+        }
+      ],
+      "request": {
+        "part": "crate:fleet-cli",
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "command",
+          "x": 12,
+          "y": 141
+        },
+        "others": [
+          {
+            "part": "crate:fleet-api",
+            "path": "M12 240L101 240",
+            "arrow": {
+              "x": 108,
+              "y": 240,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 231
+            }
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "path": "M12 324L101 324",
+            "arrow": {
+              "x": 108,
+              "y": 324,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 315
+            }
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "path": "M12 492L101 492",
+            "arrow": {
+              "x": 108,
+              "y": 492,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 483
+            }
+          }
+        ]
+      }
     },
     {
       "open": "crate:fleet-admin",

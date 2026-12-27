@@ -3,16 +3,62 @@
     "open": null,
     "selected": [
       {
-        "part": "d1:app-db",
+        "part": "crate:app",
         "boxes": [
           {
-            "part": "dir:crates",
+            "part": "crate:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:app-db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app",
+            "to": "crate:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:app",
+            "to": "d1:app-db",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:data",
+        "boxes": [
+          {
+            "part": "crate:app",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:app",
+            "to": "crate:data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:notes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "d1:app-db",
+        "boxes": [
+          {
+            "part": "crate:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app",
             "to": "d1:app-db",
             "mark": "used-by-direct"
           }
@@ -28,7 +74,7 @@
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:app",
             "to": "d1:app-db",
             "mark": "uses-direct"
           }

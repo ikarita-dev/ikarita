@@ -17,7 +17,10 @@ use crate::request::work::Access;
 const MOST: usize = 8;
 
 /// The verb of a use of the tables, with the name of the only one.
-pub(super) fn asks(tables: &BTreeMap<String, Access>, with_count: bool) -> Option<String> {
+pub(in crate::request) fn asks(
+    tables: &BTreeMap<String, Access>,
+    with_count: bool,
+) -> Option<String> {
     let all = tables
         .values()
         .fold(Access::default(), |all, own| all.and(*own));
@@ -35,6 +38,28 @@ pub(super) fn asks(tables: &BTreeMap<String, Access>, with_count: bool) -> Optio
         (_, many) if with_count => format!("{verb} {}", count(many, "table", "tables")),
         _ => verb.to_owned(),
     })
+}
+
+/// The lines on the box of a database: its number, then the tables that the
+/// most files ask, in the order of their names. And the line of each table.
+pub(in crate::request) fn table_lines(
+    head: String,
+    all: &[(&str, Access, usize)],
+) -> (Vec<String>, Vec<String>) {
+    let line = |(name, access, _): &(&str, Access, usize)| match access.state() {
+        "" => (*name).to_owned(),
+        state => format!("{name} · {state}"),
+    };
+    let mut names: Vec<&(&str, Access, usize)> = all.iter().collect();
+    names.sort_by_key(|(name, _, files)| (Reverse(*files), *name));
+    names.truncate(MOST);
+    names.sort_unstable_by_key(|(name, _, _)| *name);
+    let mut lines = vec![head];
+    lines.extend(names.into_iter().map(line));
+    if all.len() > MOST {
+        lines.push(format!("+{} more", all.len() - MOST));
+    }
+    (lines, all.iter().map(line).collect())
 }
 
 /// One table of a database, with the files that ask it for the folder.
@@ -137,32 +162,22 @@ impl Files<'_> {
         for (store, tables) in found {
             let used = tables.len();
             let name = &self.part(store).name;
-            let mut lines = vec![match all {
+            let head = match all {
                 Some(all) if *all >= used => {
                     format!("{used} of {}", count(*all, "table", "tables"))
                 }
                 _ => count(used, "table", "tables"),
-            }];
-            // The ones that the most files ask, in the order of their names.
-            let mut names: Vec<(&str, &Table)> =
-                tables.iter().map(|(name, table)| (*name, table)).collect();
-            names.sort_by_key(|(name, table)| (Reverse(table.files.len()), *name));
-            names.truncate(MOST);
-            names.sort_unstable_by_key(|(name, _)| *name);
-            let line = |name: &str, table: &Table| match table.access.state() {
-                "" => name.to_owned(),
-                state => format!("{name} · {state}"),
             };
-            lines.extend(names.iter().map(|(name, table)| line(name, table)));
-            if used > MOST {
-                lines.push(format!("+{} more", used - MOST));
-            }
+            let named = tables.iter();
+            let named = named.map(|(name, table)| (*name, table.access, table.files.len()));
+            let (lines, complete) = table_lines(head, &named.collect::<Vec<_>>());
             notes.insert(name.clone(), lines.join("\n"));
-            let complete: Vec<String> = tables
-                .iter()
-                .map(|(name, table)| match self.through(&table.files) {
-                    Some(through) => format!("{} · {through}", line(name, table)),
-                    None => line(name, table),
+            let complete: Vec<String> = complete
+                .into_iter()
+                .zip(tables.values())
+                .map(|(line, table)| match self.through(&table.files) {
+                    Some(through) => format!("{line} · {through}"),
+                    None => line,
                 })
                 .collect();
             if used > MOST || complete[..] != lines[1..] {

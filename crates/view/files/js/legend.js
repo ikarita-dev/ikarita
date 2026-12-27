@@ -84,9 +84,10 @@ const WAY_ENTRIES = [
 // with `Close` stays over the list when it scrolls.
 function showLegend(node, button, data, view, places, follows) {
   const has = (test) => places.boxes.some(test);
-  const entries = FRAME_ENTRIES.concat(
+  const entries = [].concat(
+    places.contains ? FRAME_ENTRIES : [],
     has((place) => place.part.startsWith('dir:') && place.look !== 'frame') ? [FOLDER_ENTRY] : [],
-    has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
+    places.open && has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
     follows && view === 'structure' ? [] : VIEW_ENTRIES[view], follows ? WAY_ENTRIES : [], roleEntries(data), noDescriptionEntry(data),
   );
   node.replaceChildren(

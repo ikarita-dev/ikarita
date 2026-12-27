@@ -152,7 +152,7 @@ pub(super) fn place<'a>(
     let is_one = picture
         .request
         .as_ref()
-        .is_some_and(|own| own.inside.is_some());
+        .is_some_and(|own| own.inside.is_some() || own.repository.is_some());
     let rows = in_rows(list.collect(), frame.width, |item| {
         (item.0 && !is_one, item.2)
     });

@@ -65,7 +65,7 @@ test('each card has the name first and the kind line under it', async ({ page })
   await open(page, file, 'view=change&sel=crate:shop-legacy-export');
   expect(await headOrder(page)).toEqual(['h2.card-label', 'div.card-kind']);
   await expect(page.getByRole('heading', { level: 2, name: 'shop-legacy-export' })).toBeVisible();
-  expect([...seen].sort()).toEqual(expect.arrayContaining(['code', 'folder', 'outside', 'store']));
+  expect([...seen].sort()).toEqual(expect.arrayContaining(['code', 'outside', 'store']));
   // A box keeps the kind word above the name.
   const box = await page.locator('#map .box[data-part="crate:shop-api"] .text').evaluate((text) =>
     [...text.children].map((node) => node.className));

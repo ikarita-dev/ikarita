@@ -150,7 +150,8 @@ pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
         // Not to a box that `+N more` hides, or to a file with no box (33i).
         if line.path.is_empty() && line.quiet {
             let has_box = |part| placed.boxes.iter().any(|item| &item.part == part);
-            if !(has_box(&line.from) && has_box(&line.to)) {
+            // The first picture has lines that are only on the cards (33j).
+            if placed.open.is_none() || !(has_box(&line.from) && has_box(&line.to)) {
                 continue;
             }
         }
@@ -291,9 +292,9 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
                 continue;
             }
             let below = format!("{}/", frame.part.key());
-            // The name of a part of `src/` has no path (33c): the examples
-            // compare its file with the frame.
-            let belongs = if placed.flow.is_some() {
+            // The name of a part of `src/` (33c) or of a crate (33j) has no
+            // path: the examples compare its file with the frame.
+            let belongs = if placed.flow.is_some() || placed.open.is_none() {
                 inside(rect, Rect::of(frame))
             } else {
                 item.part.key().starts_with(&below)
@@ -333,8 +334,14 @@ fn ends(placed: &LevelPlaces, line: &LinePlace, points: &[(f64, f64)], name: &st
             .chain(frame.into_iter().filter(|_| is_app));
         rects.into_iter().any(|rect| is_on(rect, at))
     };
+    // The line to the libraries of a folder ends beside them (33j).
+    let last = points[points.len() - 1];
+    let is_in = |rect: Rect| rect.x < last.0 && last.0 < rect.right();
+    let mut to = placed.boxes.iter().filter(|own| own.part == line.to);
+    let to_rows = placed.open.is_none()
+        && to.any(|own| own.look == Some(Look::Frame) && is_in(Rect::of(own)));
     let mut problems = Vec::new();
-    if !on_side(&line.from, points[0]) || !on_side(&line.to, points[points.len() - 1]) {
+    if !on_side(&line.from, points[0]) || !(to_rows || on_side(&line.to, last)) {
         problems.push(format!("{name} does not start and end on its boxes"));
     }
     problems

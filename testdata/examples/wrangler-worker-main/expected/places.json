@@ -2,100 +2,101 @@
   "now": [
     {
       "open": null,
-      "width": 1270,
-      "height": 652,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 1210,
-        "height": 516,
-        "heightNow": 516
-      },
+      "width": 1044,
+      "height": 684,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 236,
+        "x": 108,
+        "y": 12,
+        "width": 246,
         "height": 28,
         "text": "wrangler-worker-main · 8 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "wrangler-worker-main",
-          "x": 484,
-          "y": 30,
-          "width": 180,
-          "height": 34
-        }
-      ],
-      "contains": "M574 64C574 95 162 95 162 126L162 142L162 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 169,
-          "y": 188,
-          "width": 765,
-          "height": 300,
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 888,
+          "height": 312,
           "look": "frame",
-          "name": "crates/"
+          "name": "crates/",
+          "text": "3 programs · 1 library"
         },
         {
           "part": "crate:admin-worker",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 234,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "admin-worker",
+          "text": "The Worker of the administrators, deployed from deploy/admin.",
+          "kind": "crate"
         },
         {
           "part": "crate:app-worker",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 472,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 192,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "app-worker",
+          "text": "The Worker of the app.",
+          "kind": "crate"
         },
         {
           "part": "crate:b",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 710,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 276,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "b",
+          "text": "The Worker b, made from the classic template.",
+          "kind": "crate"
         },
         {
           "part": "crate:lib",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 472,
-          "y": 376,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 636,
+          "y": 108,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "lib",
+          "text": "1 uses it"
         },
         {
           "part": "d1:admin",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 115,
-          "y": 526,
+          "row": 1,
+          "x": 96,
+          "y": 432,
           "width": 204,
           "height": 96
         },
@@ -104,9 +105,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 353,
-          "y": 526,
+          "row": 1,
+          "x": 336,
+          "y": 432,
           "width": 204,
           "height": 96
         },
@@ -115,9 +116,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 591,
-          "y": 526,
+          "row": 1,
+          "x": 576,
+          "y": 432,
           "width": 204,
           "height": 96
         },
@@ -126,9 +127,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 829,
-          "y": 526,
+          "row": 1,
+          "x": 420,
+          "y": 564,
           "width": 204,
           "height": 96
         }
@@ -138,60 +139,145 @@
           "from": "crate:admin-worker",
           "to": "d1:admin",
           "removed": false,
-          "path": "M336 322C336 345 276.5 345 276.5 368L276.5 480C276.5 499.5 217 499.5 217 519",
+          "path": "M420 168L426 168Q432 168 432 174L432 388Q432 396 424 396L296 396Q288 396 288 404L288 425",
           "arrow": {
-            "x": 217,
-            "y": 526,
+            "x": 288,
+            "y": 432,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 440,
+            "y": 220
           }
         },
         {
           "from": "crate:app-worker",
           "to": "d1:app",
           "removed": false,
-          "path": "M574 322C574 345 455 345 455 368L455 480L455 519",
+          "path": "M420 252L436 252Q444 252 444 260L444 425",
           "arrow": {
-            "x": 455,
-            "y": 526,
+            "x": 444,
+            "y": 432,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 452,
+            "y": 346
           }
         },
         {
           "from": "crate:b",
           "to": "crate:lib",
           "removed": false,
-          "path": "M812 322C812 345.5 574 345.5 574 369",
+          "path": "M420 288L640 288Q648 288 648 280L648 145",
           "arrow": {
-            "x": 574,
-            "y": 376,
-            "direction": "down"
+            "x": 648,
+            "y": 138,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 519,
+            "y": 279
           }
         },
         {
           "from": "crate:lib",
           "to": "d1:b-db",
           "removed": false,
-          "path": "M574 472C574 495.5 693 495.5 693 519",
+          "path": "M768 138L768 425",
           "arrow": {
-            "x": 693,
-            "y": 526,
+            "x": 768,
+            "y": 432,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 776,
+            "y": 289
           }
+        },
+        {
+          "from": "dir:crates",
+          "to": "d1:admin",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:crates",
+          "to": "d1:app",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:crates",
+          "to": "d1:b-db",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
-      "quiet": {
-        "width": 143,
-        "boxes": [
-          [
-            "deploy/admin",
-            1073,
-            182
-          ],
-          [
-            "tools",
-            1073,
-            232
-          ]
+      "request": {
+        "part": "crate:admin-worker",
+        "path": "M12 144L101 144",
+        "arrow": {
+          "x": 108,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        },
+        "others": [
+          {
+            "part": "crate:app-worker",
+            "path": "M12 228L101 228",
+            "arrow": {
+              "x": 108,
+              "y": 228,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 219
+            }
+          },
+          {
+            "part": "crate:b",
+            "path": "M12 312L101 312",
+            "arrow": {
+              "x": 108,
+              "y": 312,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 303
+            }
+          }
         ]
       }
     },

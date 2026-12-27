@@ -22,7 +22,7 @@ pub(crate) use beside::with_beside;
 pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
 pub use home::{home_open, page_home};
 pub(crate) use index::Index;
-pub(crate) use one_map::MapLevels;
+pub(crate) use one_map::{MapLevels, first_level};
 
 /// The band of a box (07b, 08a).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

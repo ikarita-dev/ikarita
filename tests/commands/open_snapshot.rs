@@ -102,7 +102,7 @@ fn the_snapshot_follows_14a() {
     // binary, D366), and the folder `crates/` (20a).
     assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(8));
     assert_eq!(snapshot["levels"][0]["open"], Value::Null);
-    assert_eq!(snapshot["levels"][0]["facts"]["parts"], 4);
+    assert_eq!(snapshot["levels"][0]["facts"]["parts"], 9);
     assert_eq!(
         snapshot["folders"],
         serde_json::json!([{
@@ -234,6 +234,10 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
         if let Some(quiet) = level.get("quiet") {
             expected.push("quiet");
             assert_eq!(keys(quiet), ["boxes", "width"]);
+        }
+        // The first picture of a repository, and what `+N more` hides (33j).
+        if level["open"].is_null() {
+            expected.extend(["full", "request", "rows"]);
         }
         // The view Change, with only what is not the same.
         if let Some(change) = level.get("change") {
