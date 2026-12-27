@@ -486,6 +486,11 @@
             "from": "ruby-file:app/services/uses_admin.rb",
             "to": "ruby-file:app/services/admin/a.rb",
             "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/uses_admin.rb",
+            "to": "ruby-folder:app/services/admin",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -525,8 +530,24 @@
       },
       {
         "part": "ruby-folder:app/services/admin",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "ruby-file:app/services/uses_admin.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/services/uses_admin.rb",
+            "to": "ruby-file:app/services/admin/a.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/services/uses_admin.rb",
+            "to": "ruby-folder:app/services/admin",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/services/billing",

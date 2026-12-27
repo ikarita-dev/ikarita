@@ -144,6 +144,18 @@
             "y": 276,
             "direction": "right"
           }
+        },
+        {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-folder:app/javascript/controllers",
+          "removed": false,
+          "path": "M264 183L264 209",
+          "arrow": {
+            "x": 264,
+            "y": 216,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -485,6 +497,18 @@
             "y": 516,
             "direction": "right"
           }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M540 432L546 432Q552 432 552 438L552 510Q552 516 546 516L547 516",
+          "arrow": {
+            "x": 540,
+            "y": 516,
+            "direction": "left"
+          },
+          "quiet": true
         }
       ],
       "request": {

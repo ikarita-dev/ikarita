@@ -29,8 +29,9 @@ None.
 - [module `ikarita-core::flow`](flow.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/impact.rs:11`](../../../../crates/core/src/impact.rs#L11)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line, path in the code · [`crates/core/src/impact.rs:12`](../../../../crates/core/src/impact.rs#L12)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code · [`crates/core/src/impact.rs:13`](../../../../crates/core/src/impact.rs#L13)
 
-Indirect: 29 more parts, through the parts above.
+Indirect: 28 more parts, through the parts above.
 
 ## Used by
 
@@ -45,10 +46,12 @@ flowchart TB
   crate__ikarita_core__impact["module impact"]:::this
   crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__neighbours["module neighbours"]
+  crate__ikarita_core__request["module request"]
   crate__ikarita_core__impact -.-> crate__ikarita_model
   crate__ikarita_core__impact -.-> crate__ikarita_core__flow
   crate__ikarita_core__impact -.-> crate__ikarita_core__levels
   crate__ikarita_core__impact -.-> crate__ikarita_core__neighbours
+  crate__ikarita_core__impact -.-> crate__ikarita_core__request
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

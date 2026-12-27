@@ -43,7 +43,7 @@ Indirect: 5 more parts, through the parts above.
 
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/files.rs:7`](../../../../../../crates/core/src/request/inside/files.rs#L7)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

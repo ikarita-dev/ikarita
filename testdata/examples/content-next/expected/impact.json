@@ -411,7 +411,17 @@
             "mark": "uses-direct"
           },
           {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/content.ts",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-folder:app/api/search",
+            "to": "js-file:lib/content.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/learn",
             "to": "js-file:lib/content.ts",
             "mark": "used-by-direct"
           },
@@ -424,13 +434,63 @@
       },
       {
         "part": "js-folder:app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/content.ts",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/learn",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/content.ts",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/search",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/api/search",
@@ -459,8 +519,38 @@
       },
       {
         "part": "js-folder:app/learn",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/learn/page.tsx",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/content.ts",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/learn",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/learn/[slug]",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/learn/[slug]",
@@ -564,18 +654,68 @@
             "from": "js-file:lib/content.ts",
             "to": "content-folder:content",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/search",
+            "to": "js-file:lib/content.ts",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "js-folder:app/api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:lib/content.ts",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api/search",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/api/search",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/search/route.ts",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/content.ts",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/api/search",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -802,6 +942,11 @@
             "from": "js-file:lib/content.ts",
             "to": "content-folder:content",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/learn/[slug]",
+            "to": "js-file:lib/content.ts",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -827,13 +972,43 @@
             "from": "js-file:lib/content.ts",
             "to": "content-folder:content",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/learn/[slug]",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "js-folder:app/learn/[slug]",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/learn/[slug]/page.tsx",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/content.ts",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/learn/[slug]",
+            "to": "js-file:lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },

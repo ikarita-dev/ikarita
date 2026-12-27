@@ -135,10 +135,11 @@ fn text<'a>(drawn: &'a LevelPlaces, part: &str) -> &'a str {
     item.expect("the box").text.as_deref().unwrap_or("")
 }
 
-/// The words of the lines from one part, by the end of each line.
+/// The words of the lines that show from one part, by the end of each line.
 fn lines<'a>(drawn: &'a LevelPlaces, from: &str) -> Vec<(&'a str, &'a str)> {
     let from = name(from);
-    let own = drawn.lines.iter().filter(|line| line.from == from);
+    let shown = drawn.lines.iter().filter(|line| !line.quiet);
+    let own = shown.filter(|line| line.from == from);
     own.map(|line| {
         let word = line.word.as_ref().map_or("", |word| word.text.as_str());
         (line.to.as_str(), word)
@@ -167,6 +168,10 @@ fn the_routes_of_many_files_have_one_line_and_so_have_the_models_to_the_database
     let config = drawn(&core, "config-folder:config");
     let routes = lines(&config, "route-file:config/routes.rb");
     assert_eq!(routes, [(CONTROLLERS, "runs")]);
+    // The card and Impact still have each controller (D1097).
+    let kept = config.lines.iter().filter(|line| line.quiet);
+    let kept = kept.filter(|line| line.to.as_str().contains("controllers/c"));
+    assert_eq!(kept.count(), 6);
     let models = drawn(&core, "ruby-folder:app/models");
     let store = ("database:postgresql", "reads and writes");
     assert_eq!(lines(&models, "ruby-folder:app/models"), [store]);

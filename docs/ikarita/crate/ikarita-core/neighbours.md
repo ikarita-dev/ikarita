@@ -25,8 +25,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:8`](../../../../crates/core/src/neighbours.rs#L8)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:12`](../../../../crates/core/src/neighbours.rs#L12)
 
 Indirect: 30 more parts, through the parts above.
 

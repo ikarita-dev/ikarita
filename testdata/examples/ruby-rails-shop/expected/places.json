@@ -794,6 +794,54 @@
           }
         },
         {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/jobs",
+          "removed": false,
+          "path": "M120 276L114 276Q108 276 108 282L108 378Q108 384 114 384L113 384",
+          "arrow": {
+            "x": 120,
+            "y": 384,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M480 276L486 276Q492 276 492 282L492 414Q492 420 486 420L487 420",
+          "arrow": {
+            "x": 480,
+            "y": 420,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/services",
+          "removed": false,
+          "path": "M120 264L104 264Q96 264 96 272L96 472Q96 480 104 480L113 480",
+          "arrow": {
+            "x": 120,
+            "y": 480,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views",
+          "removed": false,
+          "path": "M480 264L496 264Q504 264 504 272L504 508Q504 516 496 516L487 516",
+          "arrow": {
+            "x": 480,
+            "y": 516,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-folder:app/jobs",
           "to": "service:s3",
           "removed": false,
@@ -1601,6 +1649,18 @@
           }
         },
         {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-folder:app/models/concerns",
+          "removed": false,
+          "path": "M828 279L828 305",
+          "arrow": {
+            "x": 828,
+            "y": 312,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/services/billing/refund.rb",
           "to": "ruby-file:app/models/order.rb",
           "removed": false,
@@ -1914,6 +1974,18 @@
           }
         },
         {
+          "from": "ruby-file:app/controllers/orders_controller.rb",
+          "to": "ruby-folder:app/services/billing",
+          "removed": false,
+          "path": "M420 177L420 172Q420 168 424 168L605 168",
+          "arrow": {
+            "x": 612,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/services/billing/refund.rb",
           "to": "ruby-file:app/models/order.rb",
           "removed": false,
@@ -1939,6 +2011,30 @@
             "x": 788,
             "y": 293
           }
+        },
+        {
+          "from": "ruby-folder:app/services/billing",
+          "to": "ruby-file:app/models/order.rb",
+          "removed": false,
+          "path": "M948 168L1000 168Q1008 168 1008 160L1008 152Q1008 144 1016 144L1121 144",
+          "arrow": {
+            "x": 1128,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/services/billing",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M768 252L768 329",
+          "arrow": {
+            "x": 768,
+            "y": 336,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {

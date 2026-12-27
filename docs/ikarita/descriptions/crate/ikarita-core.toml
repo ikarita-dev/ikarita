@@ -84,6 +84,13 @@ at = 2026-12-28T00:45:35+09:00
 commit = "db30a818b016e3ffe3e0d51eeeacf7b84d5dc7cc"
 code = "sha256:905635e9281a7bbb"
 
+["module:ikarita-core::request::inside::cards"]
+text = "Keeps each relation of the files of an open folder that its picture does not draw, so the card names it and Impact counts it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T03:34:52+09:00
+commit = "07e99eae781abdb32086f7e1eff6671286eb0780"
+code = "sha256:93dea5ab6ab7e81a"
+
 ["module:ikarita-core::request::inside::files"]
 text = "Knows which files are in the open folder and which relations go in and out of it."
 by = "claude-code/claude-opus-5-6"

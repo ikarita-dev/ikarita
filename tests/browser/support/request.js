@@ -15,6 +15,8 @@
 // - `bikes`: the Rails app of a bike workshop (33f).
 // - `base`: the same app, whose database changes and not its description.
 // - `cycles`: the same workshop in Next.js (33g), with its committed map.
+// - `notes`: this workshop with a folder whose actions ask the database
+//   themselves, through the file that opens it (33i).
 // - `payments`: this workshop when the payments are new, as on the site.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
@@ -23,6 +25,11 @@ const path = require('node:path');
 const { ScratchRepo } = require('./repo');
 const { write } = require('./write');
 const { workshop } = require('../pictures/workshops');
+
+const NOTES = {
+  'app/notes/page.tsx': 'import { closeRepair } from "./actions";\nexport default function Notes() { return <form action={closeRepair}><button>Close</button></form>; }\n',
+  'app/notes/actions.ts': '"use server";\nimport { eq } from "drizzle-orm";\nimport { db } from "../../db/client";\nimport { repairs } from "../../db/schema";\n\nexport async function closeRepair() {\n  await db.update(repairs).set({ status: "done" }).where(eq(repairs.id, 1));\n}\n',
+};
 
 const ORDERS = {
   '.github/workflows/checks.yml': 'on: push\n',
@@ -127,6 +134,11 @@ function requestPages(scratch, out) {
   packets.commitAll();
   pages.packets = out(scratch, 'packets.html');
   packets.run(['open', '--out', pages.packets]);
+  const notes = ScratchRepo.ofExample(scratch, 'notes', 'js-next-workshop', 'notes');
+  write(notes.root, NOTES);
+  notes.commitAll();
+  pages.notes = out(scratch, 'notes.html');
+  notes.run(['open', '--out', pages.notes]);
   // The database changes, and its description says the same as before.
   const base = ScratchRepo.ofExample(scratch, 'base', 'ruby-rails-workshop', 'base');
   const settings = path.join(base.root, 'config/database.yml');

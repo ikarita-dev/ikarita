@@ -970,6 +970,18 @@
           }
         },
         {
+          "from": "ruby-file:app/services/uses_admin.rb",
+          "to": "ruby-folder:app/services/admin",
+          "removed": false,
+          "path": "M240 255L240 281",
+          "arrow": {
+            "x": 240,
+            "y": 288,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-folder:app/services/billing",
           "to": "ruby-file:app/models/order.rb",
           "removed": false,

@@ -564,6 +564,30 @@
             "x": 356,
             "y": 437
           }
+        },
+        {
+          "from": "ruby-folder:admin/app/services",
+          "to": "service:s3",
+          "removed": false,
+          "path": "M192 396L192 473",
+          "arrow": {
+            "x": 192,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:admin/app/services",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M348 396L348 473",
+          "arrow": {
+            "x": 348,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -976,6 +1000,42 @@
             "y": 360,
             "direction": "right"
           }
+        },
+        {
+          "from": "ruby-folder:api/app/jobs",
+          "to": "database:redis",
+          "removed": false,
+          "path": "M540 228L677 228",
+          "arrow": {
+            "x": 684,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:api/app/models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M540 348L664 348Q672 348 672 340L672 174Q672 168 678 168L677 168",
+          "arrow": {
+            "x": 684,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:api/app/models",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M540 372L677 372",
+          "arrow": {
+            "x": 684,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {

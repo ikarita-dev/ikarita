@@ -25,6 +25,11 @@
             "from": "js-file:app/javascript/application.js",
             "to": "js-file:app/javascript/controllers/editor_controller.js",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -62,8 +67,24 @@
       },
       {
         "part": "js-folder:app/javascript/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/editor_controller.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -202,8 +223,24 @@
       },
       {
         "part": "ruby-folder:app/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/models",
@@ -216,6 +253,11 @@
         "lines": [
           {
             "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/models",
             "mark": "used-by-direct"
           }

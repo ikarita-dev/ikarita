@@ -12,6 +12,7 @@ use super::{Item, LineLook, Look, Request, all_items};
 use crate::levels::{Band, Level, LevelLine, MapLevels, PictureBox};
 
 mod asks;
+mod cards;
 mod files;
 mod layout;
 mod lines;
@@ -95,10 +96,13 @@ fn make(
         .map(|item| (item.part.clone(), item.look == Look::Frame))
         .collect();
     files.lines(&drawn, &mut found);
-    let mut removed = Lines::default();
+    let cards = files.card_lines(&drawn, &found);
+    let (mut removed, mut old_cards) = (Lines::default(), Lines::default());
     if let Some(old) = &old {
         old.lines(&drawn, &mut removed);
-        old_pairs = removed.pairs.keys().cloned().collect();
+        old_cards = old.card_lines(&drawn, &removed);
+        let all = removed.pairs.keys().chain(old_cards.pairs.keys());
+        old_pairs = all.cloned().collect();
     }
     words::requests(&mut items, &mut inside, &found);
     let more_outside = More {
@@ -106,24 +110,26 @@ fn make(
         changed: 0,
     };
     let mut lines: BTreeMap<(StableName, StableName), (LevelLine, LineLook)> = BTreeMap::new();
-    for (own, index, gone) in [(found, &now.index, false)]
-        .into_iter()
-        .chain(before.map(|before| (removed, &before.index, true)))
-    {
+    let mut add = |own: Lines, levels: &MapLevels, gone: bool| {
         for (pair, line_of) in own.pairs {
             lines.entry(pair).or_insert_with_key(|pair| {
-                let line = line(index.map, pair, &line_of.behind, gone);
+                let line = line(levels.index.map, pair, &line_of.behind, gone);
                 (line, line_of.look)
             });
         }
+    };
+    let ends = found.pairs.keys().chain(removed.pairs.keys()).cloned();
+    let ends: Vec<(StableName, StableName)> = ends.collect();
+    let boxes = boxes(now, before, &items, &inside, &ends);
+    for (own, cards, levels, gone) in [
+        (found, cards, Some(now), false),
+        (removed, old_cards, before, true),
+    ] {
+        if let Some(levels) = levels {
+            add(own, levels, gone);
+            add(cards, levels, gone);
+        }
     }
-    let boxes = boxes(
-        now,
-        before,
-        &items,
-        &inside,
-        lines.values().map(|own| &own.0),
-    );
     let (lines, looks): (Vec<LevelLine>, Vec<LineLook>) = lines.into_values().unzip();
     let mut facts = level.facts;
     facts.relations = shown_lines(&lines, &looks);
@@ -153,12 +159,12 @@ fn make(
 }
 
 /// The boxes of the picture, by part.
-fn boxes<'l>(
+fn boxes(
     now: &MapLevels,
     before: Option<&MapLevels>,
     items: &[Item],
     inside: &Inside,
-    lines: impl Iterator<Item = &'l LevelLine>,
+    lines: &[(StableName, StableName)],
 ) -> Vec<PictureBox> {
     let mut found: BTreeMap<StableName, PictureBox> = BTreeMap::new();
     let bands = [
@@ -179,7 +185,7 @@ fn boxes<'l>(
             );
         }
     }
-    for name in lines.flat_map(|line| [&line.from, &line.to]) {
+    for name in lines.iter().flat_map(|(from, to)| [from, to]) {
         let part = |levels: &MapLevels| {
             let at = levels.index.find(name)?;
             Some(levels.index.part(at).role)

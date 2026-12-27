@@ -316,6 +316,78 @@
         },
         {
           "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/bikes_controller.rb",
+          "removed": false,
+          "path": "M468 129L468 124Q468 120 472 120L640 120Q648 120 648 128L648 138Q648 144 654 144L653 144",
+          "arrow": {
+            "x": 660,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/customers_controller.rb",
+          "removed": false,
+          "path": "M468 159L468 164Q468 168 472 168L594 168Q600 168 600 174L600 174Q600 180 606 180L653 180",
+          "arrow": {
+            "x": 660,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/invoices_controller.rb",
+          "removed": false,
+          "path": "M456 159L456 208Q456 216 464 216L653 216",
+          "arrow": {
+            "x": 660,
+            "y": 216,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/parts_controller.rb",
+          "removed": false,
+          "path": "M444 159L444 244Q444 252 452 252L653 252",
+          "arrow": {
+            "x": 660,
+            "y": 252,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/repairs_controller.rb",
+          "removed": false,
+          "path": "M432 159L432 280Q432 288 440 288L653 288",
+          "arrow": {
+            "x": 660,
+            "y": 288,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/sessions_controller.rb",
+          "removed": false,
+          "path": "M420 159L420 304Q420 312 428 312L642 312Q648 312 648 318L648 318Q648 324 654 324L653 324",
+          "arrow": {
+            "x": 660,
+            "y": 324,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
           "to": "ruby-folder:app",
           "removed": false,
           "path": "M480 144L617 144",
@@ -543,6 +615,18 @@
             "y": 396,
             "direction": "left"
           }
+        },
+        {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-folder:app/javascript/controllers",
+          "removed": false,
+          "path": "M744 183L744 209",
+          "arrow": {
+            "x": 744,
+            "y": 216,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "js-file:app/javascript/controllers/index.js",
@@ -1864,6 +1948,18 @@
         },
         {
           "from": "ruby-folder:app/mailers",
+          "to": "ruby-folder:app/helpers",
+          "removed": false,
+          "path": "M1044 465L1044 452Q1044 444 1052 444L1108 444Q1116 444 1116 436L1116 344Q1116 336 1108 336L1075 336",
+          "arrow": {
+            "x": 1068,
+            "y": 336,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/mailers",
           "to": "service:smtp",
           "removed": false,
           "path": "M1056 465L1056 460Q1056 456 1060 456L1132 456Q1140 456 1140 464L1140 700Q1140 708 1132 708L1123 708",
@@ -2399,6 +2495,78 @@
       "lines": [
         {
           "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/bikes_controller.rb",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 496 168L641 168",
+          "arrow": {
+            "x": 648,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/customers_controller.rb",
+          "removed": false,
+          "path": "M480 159L480 196Q480 204 488 204L641 204",
+          "arrow": {
+            "x": 648,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/invoices_controller.rb",
+          "removed": false,
+          "path": "M468 159L468 256Q468 264 476 264L641 264",
+          "arrow": {
+            "x": 648,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/parts_controller.rb",
+          "removed": false,
+          "path": "M456 159L456 304Q456 312 464 312L618 312Q624 312 624 318L624 318Q624 324 630 324L641 324",
+          "arrow": {
+            "x": 648,
+            "y": 324,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/repairs_controller.rb",
+          "removed": false,
+          "path": "M444 159L444 364Q444 372 452 372L618 372Q624 372 624 378L624 378Q624 384 630 384L641 384",
+          "arrow": {
+            "x": 648,
+            "y": 384,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/sessions_controller.rb",
+          "removed": false,
+          "path": "M432 159L432 424Q432 432 440 432L618 432Q624 432 624 438L624 438Q624 444 630 444L641 444",
+          "arrow": {
+            "x": 648,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
           "to": "ruby-folder:app/controllers",
           "removed": false,
           "path": "M504 144L605 144",
@@ -2541,6 +2709,18 @@
             "y": 252,
             "direction": "right"
           }
+        },
+        {
+          "from": "ruby-file:app/controllers/invoices_controller.rb",
+          "to": "ruby-file:app/services/take_payment.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-file:app/controllers/invoices_controller.rb",
@@ -3630,6 +3810,114 @@
       ],
       "lines": [
         {
+          "from": "ruby-file:app/controllers/application_controller.rb",
+          "to": "ruby-file:app/models/mechanic.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/bikes_controller.rb",
+          "to": "ruby-file:app/models/bike.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/bikes_controller.rb",
+          "to": "ruby-file:app/models/customer.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/customers_controller.rb",
+          "to": "ruby-file:app/models/customer.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/invoices_controller.rb",
+          "to": "ruby-file:app/models/invoice.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/invoices_controller.rb",
+          "to": "ruby-file:app/models/repair.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/parts_controller.rb",
+          "to": "ruby-file:app/models/part.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/repairs_controller.rb",
+          "to": "ruby-file:app/models/repair.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/sessions_controller.rb",
+          "to": "ruby-file:app/models/mechanic.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/jobs/collection_reminder_job.rb",
           "to": "ruby-file:app/models/repair.rb",
           "removed": false,
@@ -4327,6 +4615,78 @@
         }
       ],
       "lines": [
+        {
+          "from": "ruby-file:app/controllers/bikes_controller.rb",
+          "to": "template-folder:app/views/bikes",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/customers_controller.rb",
+          "to": "template-folder:app/views/customers",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/invoices_controller.rb",
+          "to": "template-folder:app/views/invoices",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/parts_controller.rb",
+          "to": "template-folder:app/views/parts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/repairs_controller.rb",
+          "to": "template-folder:app/views/repairs",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/sessions_controller.rb",
+          "to": "template-folder:app/views/sessions",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
         {
           "from": "ruby-file:app/mailers/invoice_mailer.rb",
           "to": "template-folder:app/views/invoice_mailer",

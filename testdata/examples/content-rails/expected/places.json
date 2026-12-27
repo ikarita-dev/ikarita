@@ -529,6 +529,18 @@
           }
         },
         {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M312 159L312 196Q312 204 320 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/controllers/faqs_controller.rb",
           "to": "ruby-file:app/models/faq.rb",
           "removed": false,
@@ -549,6 +561,30 @@
             "y": 552,
             "direction": "right"
           }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M744 252L744 269",
+          "arrow": {
+            "x": 744,
+            "y": 276,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/models",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M744 456L744 533",
+          "arrow": {
+            "x": 744,
+            "y": 540,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {

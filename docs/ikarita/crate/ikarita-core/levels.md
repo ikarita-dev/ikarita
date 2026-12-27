@@ -38,7 +38,7 @@ Indirect: 25 more parts, through the parts above.
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/change.rs:17`](../../../../crates/core/src/change.rs#L17)
 - [module `ikarita-core::flow`](flow.md) · approximate · 5 relations of parts inside · [`crates/core/src/flow/around.rs:10`](../../../../crates/core/src/flow/around.rs#L10)
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:11`](../../../../crates/core/src/impact.rs#L11)
-- [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
+- [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:12`](../../../../crates/core/src/neighbours.rs#L12)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:23`](../../../../crates/core/src/pages.rs#L23)
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 8 relations of parts inside · [`crates/core/src/places.rs:30`](../../../../crates/core/src/places.rs#L30)
 - [module `ikarita-core::request`](request.md) · approximate · 19 relations of parts inside · [`crates/core/src/request/alone.rs:10`](../../../../crates/core/src/request/alone.rs#L10)

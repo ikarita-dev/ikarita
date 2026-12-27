@@ -142,6 +142,23 @@ pub struct LineLook {
     pub quiet: bool,
 }
 
+impl Request {
+    /// The folders of the picture of an open folder that can stand for files
+    /// with their own lines (33i). None in the picture of an App.
+    #[cfg(any(test, feature = "reference"))]
+    pub(crate) fn folders(&self) -> Vec<&StableName> {
+        let Some(own) = &self.inside else {
+            return Vec::new();
+        };
+        let around = [&own.left, &own.right].into_iter();
+        let around = around.flat_map(|items| all_items(items));
+        let around = around.filter(|item| item.name.ends_with('/'));
+        let frames = all_items(&self.items).into_iter();
+        let frames = frames.filter(|item| item.look == Look::Frame);
+        around.chain(frames).map(|item| &item.part).collect()
+    }
+}
+
 impl Item {
     /// The item and each item in it.
     pub(crate) fn all(&self) -> Vec<&Item> {

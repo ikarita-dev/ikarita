@@ -339,6 +339,18 @@
             "y": 336,
             "direction": "down"
           }
+        },
+        {
+          "from": "ruby-folder:app-host/app/controllers",
+          "to": "ruby-app:gems/accounts",
+          "removed": false,
+          "path": "M276 252L276 329",
+          "arrow": {
+            "x": 276,
+            "y": 336,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -579,6 +591,18 @@
       "lines": [
         {
           "from": "ruby-app:app-host",
+          "to": "ruby-folder:gems/accounts/app/services",
+          "removed": false,
+          "path": "M516 120L500 120Q492 120 492 128L492 280Q492 288 484 288L379 288",
+          "arrow": {
+            "x": 372,
+            "y": 288,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-app:app-host",
           "to": "ruby-folder:gems/accounts/app/services/accounts",
           "removed": false,
           "path": "M516 132L510 132Q504 132 504 138L504 304Q504 312 496 312L343 312",
@@ -587,6 +611,18 @@
             "y": 312,
             "direction": "left"
           }
+        },
+        {
+          "from": "ruby-folder:gems/accounts/app/controllers",
+          "to": "ruby-folder:gems/accounts/app/services",
+          "removed": false,
+          "path": "M240 228L240 245",
+          "arrow": {
+            "x": 240,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-folder:gems/accounts/app/controllers/accounts",
@@ -735,6 +771,18 @@
             "y": 159,
             "direction": "up"
           }
+        },
+        {
+          "from": "ruby-folder:gems/accounts/app/controllers/accounts",
+          "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+          "removed": false,
+          "path": "M444 168L496 168Q504 168 504 160L504 152Q504 144 512 144L617 144",
+          "arrow": {
+            "x": 624,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -1018,6 +1066,18 @@
           }
         },
         {
+          "from": "ruby-app:app-host",
+          "to": "ruby-folder:gems/accounts/app/services/accounts",
+          "removed": false,
+          "path": "M900 336L900 259",
+          "arrow": {
+            "x": 900,
+            "y": 252,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb",
           "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
           "removed": false,
@@ -1027,6 +1087,18 @@
             "y": 192,
             "direction": "right"
           }
+        },
+        {
+          "from": "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb",
+          "to": "ruby-folder:gems/accounts/app/services/accounts",
+          "removed": false,
+          "path": "M552 177L552 172Q552 168 556 168L737 168",
+          "arrow": {
+            "x": 744,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -1300,6 +1372,18 @@
           }
         },
         {
+          "from": "ruby-file:gems/accounts/lib/accounts.rb",
+          "to": "ruby-folder:gems/accounts/lib/accounts",
+          "removed": false,
+          "path": "M288 183L288 209",
+          "arrow": {
+            "x": 288,
+            "y": 216,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:gems/accounts/lib/accounts/engine.rb",
           "to": "ruby-file:gems/accounts/lib/accounts.rb",
           "removed": false,
@@ -1309,6 +1393,18 @@
             "y": 183,
             "direction": "up"
           }
+        },
+        {
+          "from": "ruby-folder:gems/accounts/lib/accounts",
+          "to": "ruby-file:gems/accounts/lib/accounts.rb",
+          "removed": false,
+          "path": "M276 216L276 190",
+          "arrow": {
+            "x": 276,
+            "y": 183,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {

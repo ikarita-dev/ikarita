@@ -691,6 +691,18 @@
             "y": 216,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-folder:apps/web/app/learn",
+          "to": "js-app:packages/lessons",
+          "removed": false,
+          "path": "M384 228L521 228",
+          "arrow": {
+            "x": 528,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -1192,6 +1204,18 @@
           }
         },
         {
+          "from": "route-file:apps/help/config/routes.rb",
+          "to": "ruby-folder:apps/help/app/controllers",
+          "removed": false,
+          "path": "M312 159L312 196Q312 204 320 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
           "to": "ruby-file:apps/help/app/models/faq.rb",
           "removed": false,
@@ -1212,6 +1236,30 @@
             "y": 480,
             "direction": "down"
           }
+        },
+        {
+          "from": "ruby-folder:apps/help/app/controllers",
+          "to": "ruby-folder:apps/help/app/models",
+          "removed": false,
+          "path": "M672 252L672 269",
+          "arrow": {
+            "x": 672,
+            "y": 276,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:apps/help/app/models",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M684 396L684 473",
+          "arrow": {
+            "x": 684,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {

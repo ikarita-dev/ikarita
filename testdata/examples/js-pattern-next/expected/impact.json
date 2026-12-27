@@ -473,7 +473,13 @@
       {
         "part": "vercel-cron:/api/report",
         "boxes": [],
-        "lines": []
+        "lines": [
+          {
+            "from": "vercel-cron:/api/report",
+            "to": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -913,6 +919,11 @@
         ],
         "lines": [
           {
+            "from": "js-folder:app/api/auth",
+            "to": "js-file:components/auth.ts",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-folder:app/api/auth/[...all]",
             "to": "js-file:components/auth.ts",
             "mark": "used-by-direct"
@@ -921,13 +932,49 @@
       },
       {
         "part": "js-folder:app/api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "vercel-cron:/api/orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/auth",
+            "to": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "vercel-cron:/api/orders",
+            "to": "js-folder:app/api/orders",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/api/auth",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/auth",
+            "to": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/auth/[...all]",
+            "to": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/api/auth/[...all]",
@@ -952,8 +999,33 @@
       },
       {
         "part": "js-folder:app/api/orders",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "vercel-cron:/api/orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:components",
+            "to": "js-file:app/api/orders/route.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "vercel-cron:/api/orders",
+            "to": "js-file:app/api/orders/route.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "vercel-cron:/api/orders",
+            "to": "js-folder:app/api/orders",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:components",
@@ -961,9 +1033,23 @@
           {
             "part": "js-file:app/api/orders/route.ts",
             "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:app/api/auth/[...all]",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:app/api/auth",
+            "to": "js-file:components/auth.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api/auth/[...all]",
+            "to": "js-file:components/auth.ts",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:components",
             "to": "js-file:app/api/orders/route.ts",
@@ -983,6 +1069,11 @@
           {
             "from": "vercel-cron:/api/orders",
             "to": "js-file:app/api/orders/route.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "vercel-cron:/api/orders",
+            "to": "js-folder:app/api/orders",
             "mark": "uses-direct"
           }
         ]
@@ -1021,18 +1112,50 @@
             "from": "js-file:app/api/auth/[...all]/route.ts",
             "to": "js-file:components/auth.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api/auth/[...all]",
+            "to": "js-file:components/auth.ts",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "js-folder:app/api/auth",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/auth/[...all]",
+            "to": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/api/auth/[...all]",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/auth/[...all]/route.ts",
+            "to": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/auth/[...all]",
+            "to": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -1303,10 +1426,6 @@
           {
             "part": "js-file:app/page.tsx",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:app",
-            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -1342,19 +1461,24 @@
         "part": "js-folder:app",
         "boxes": [
           {
-            "part": "js-file:app/page.tsx",
-            "mark": "used-by-indirect"
-          },
-          {
             "part": "js-file:components/Form.tsx",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:components/auth.ts",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
+            "from": "js-file:app/api/auth/[...all]/route.ts",
+            "to": "js-file:components/auth.ts",
+            "mark": "uses-direct"
+          },
+          {
             "from": "js-file:app/page.tsx",
             "to": "js-file:components/Form.tsx",
-            "mark": "used-by-indirect"
+            "mark": "uses-direct"
           },
           {
             "from": "js-file:components/Form.tsx",
@@ -1373,10 +1497,6 @@
           {
             "part": "js-file:app/page.tsx",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:app",
-            "mark": "uses-direct"
           }
         ],
         "lines": [

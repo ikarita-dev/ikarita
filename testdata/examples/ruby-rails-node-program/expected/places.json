@@ -209,6 +209,18 @@
           }
         },
         {
+          "from": "js-folder:agent",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M972 252L972 329",
+          "arrow": {
+            "x": 972,
+            "y": 336,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/services/planner_client.rb",
           "to": "js-app:.",
           "removed": false,
@@ -444,6 +456,18 @@
             "y": 276,
             "direction": "right"
           }
+        },
+        {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-folder:app/javascript/controllers",
+          "removed": false,
+          "path": "M252 183L252 209",
+          "arrow": {
+            "x": 252,
+            "y": 216,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -866,6 +890,18 @@
             "y": 504,
             "direction": "left"
           }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M132 264L132 482",
+          "arrow": {
+            "x": 132,
+            "y": 489,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-folder:app/services",

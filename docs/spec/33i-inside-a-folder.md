@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:23:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:27:00+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -100,10 +100,28 @@ A row with no word is never before a row with one.
   all tables or when a table comes through another file. The picture never says
   `through`.
 - The files outside that ask no table of their own, for example the one that
-  opens the connection, have no line when the file of the folder says its
-  tables itself.
+  opens the connection, have no box when the file of the folder says its
+  tables itself. Nothing is lost: see "What the picture does not draw".
 - A box at the left has only its lines to the folder: what it asks for itself is
   not about this folder.
+
+# What the picture does not draw
+
+The picture leaves out boxes and joins lines, but the reader also asks what a
+change can break. So each relation of the folder is in the level (D1097):
+
+- For each file outside that a file of the folder uses, or that uses one,
+  there is a line with the exact file, also when it has no box or when only
+  its folder has one. The line is quiet, and with no box it has no route.
+- The end in the folder is the row of the file, and also the part directly in
+  the folder that holds it: the card of a closed folder names the same files.
+- **The card** names the exact files in `Uses` and `Used by`, and not the
+  folder that stands for them.
+- **Impact** counts each file one time. A folder that stands for its files has
+  their mark when they have no box, and is not counted. No way goes through
+  such a folder: two files in it can have nothing to do with each other. When
+  a person selects such a folder, the walk starts at its files too
+  ([07d](/spec/07d-core-impact.md)).
 
 # The words on the lines
 

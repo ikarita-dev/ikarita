@@ -172,11 +172,61 @@
         "part": "config-folder:config",
         "boxes": [
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/sessions_controller.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "uses-direct"
+          },
           {
             "from": "route-file:config/routes.rb",
             "to": "ruby-folder:app",
@@ -188,15 +238,161 @@
         "part": "route-file:config/routes.rb",
         "boxes": [
           {
-            "part": "ruby-folder:app",
+            "part": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/sessions_controller.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
             "to": "ruby-folder:app",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/bikes_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/customers_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/invoices_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/parts_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/repairs_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/sessions_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -211,6 +407,36 @@
         "lines": [
           {
             "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
             "to": "ruby-folder:app",
             "mark": "used-by-direct"
           }
@@ -219,7 +445,13 @@
       {
         "part": "service:stripe",
         "boxes": [],
-        "lines": []
+        "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -242,6 +474,11 @@
           {
             "from": "js-file:app/javascript/application.js",
             "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
             "mark": "uses-direct"
           },
           {
@@ -358,6 +595,10 @@
         "part": "js-folder:app/javascript/controllers",
         "boxes": [
           {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "template-folder:app/views/customers",
             "mark": "used-by-direct"
           },
@@ -367,6 +608,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
+          },
           {
             "from": "template-folder:app/views/customers",
             "to": "js-folder:app/javascript/controllers",
@@ -398,7 +649,13 @@
       {
         "part": "template-folder:app/views/layouts",
         "boxes": [],
-        "lines": []
+        "lines": [
+          {
+            "from": "template-folder:app/views/layouts",
+            "to": "js-folder:app/javascript",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "template-folder:app/views/repairs",
@@ -525,12 +782,24 @@
       {
         "part": "template-folder:app/views/customers",
         "boxes": [],
-        "lines": []
+        "lines": [
+          {
+            "from": "template-folder:app/views/customers",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "template-folder:app/views/repairs",
         "boxes": [],
-        "lines": []
+        "lines": [
+          {
+            "from": "template-folder:app/views/repairs",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -1934,6 +2203,11 @@
             "mark": "used-by-indirect"
           },
           {
+            "from": "ruby-folder:app",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/models",
             "mark": "used-by-indirect"
@@ -2477,8 +2751,60 @@
       },
       {
         "part": "ruby-folder:app/helpers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "recurring-task:collection_reminder",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/mailers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "recurring-task:collection_reminder",
+            "to": "ruby-folder:app/jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/mailers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/jobs",
+            "to": "ruby-folder:app/mailers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/mailers",
+            "to": "ruby-file:app/helpers/application_helper.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/mailers",
+            "to": "ruby-folder:app/helpers",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/jobs",
@@ -2645,6 +2971,11 @@
           {
             "from": "ruby-folder:app/mailers",
             "to": "ruby-file:app/helpers/application_helper.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/mailers",
+            "to": "ruby-folder:app/helpers",
             "mark": "uses-direct"
           },
           {
@@ -3085,8 +3416,214 @@
       },
       {
         "part": "route-file:config/routes.rb",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/mailers/invoice_mailer.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/mailers/repair_mailer.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/bike.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/customer.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/invoice.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/mechanic.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/part.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/repair.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/bikes",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/invoices",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/parts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/repairs",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/sessions",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/bikes_controller.rb",
+            "to": "ruby-file:app/models/bike.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/bikes_controller.rb",
+            "to": "ruby-file:app/models/customer.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/bikes_controller.rb",
+            "to": "template-folder:app/views/bikes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/customers_controller.rb",
+            "to": "ruby-file:app/models/customer.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/customers_controller.rb",
+            "to": "template-folder:app/views/customers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/invoices_controller.rb",
+            "to": "ruby-file:app/mailers/invoice_mailer.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/invoices_controller.rb",
+            "to": "ruby-file:app/models/invoice.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/invoices_controller.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/invoices_controller.rb",
+            "to": "ruby-folder:app/services",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/invoices_controller.rb",
+            "to": "template-folder:app/views/invoices",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/parts_controller.rb",
+            "to": "ruby-file:app/models/part.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/parts_controller.rb",
+            "to": "template-folder:app/views/parts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/repairs_controller.rb",
+            "to": "ruby-file:app/mailers/repair_mailer.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/repairs_controller.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/repairs_controller.rb",
+            "to": "template-folder:app/views/repairs",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/sessions_controller.rb",
+            "to": "ruby-file:app/models/mechanic.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/sessions_controller.rb",
+            "to": "template-folder:app/views/sessions",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "ruby-file:app/controllers/application_controller.rb",
@@ -3108,6 +3645,10 @@
         "part": "ruby-file:app/controllers/bikes_controller.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-file:app/models/bike.rb",
             "mark": "uses-direct"
           },
@@ -3121,6 +3662,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:app/controllers/bikes_controller.rb",
             "to": "ruby-file:app/models/bike.rb",
@@ -3142,6 +3688,10 @@
         "part": "ruby-file:app/controllers/customers_controller.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-file:app/models/customer.rb",
             "mark": "uses-direct"
           },
@@ -3151,6 +3701,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:app/controllers/customers_controller.rb",
             "to": "ruby-file:app/models/customer.rb",
@@ -3166,6 +3721,10 @@
       {
         "part": "ruby-file:app/controllers/invoices_controller.rb",
         "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
           {
             "part": "ruby-file:app/mailers/invoice_mailer.rb",
             "mark": "uses-direct"
@@ -3188,6 +3747,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:app/controllers/invoices_controller.rb",
             "to": "ruby-file:app/mailers/invoice_mailer.rb",
@@ -3219,6 +3783,10 @@
         "part": "ruby-file:app/controllers/parts_controller.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-file:app/models/part.rb",
             "mark": "uses-direct"
           },
@@ -3228,6 +3796,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:app/controllers/parts_controller.rb",
             "to": "ruby-file:app/models/part.rb",
@@ -3244,6 +3817,10 @@
         "part": "ruby-file:app/controllers/repairs_controller.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-file:app/mailers/repair_mailer.rb",
             "mark": "uses-direct"
           },
@@ -3257,6 +3834,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:app/controllers/repairs_controller.rb",
             "to": "ruby-file:app/mailers/repair_mailer.rb",
@@ -3278,6 +3860,10 @@
         "part": "ruby-file:app/controllers/sessions_controller.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "ruby-file:app/models/mechanic.rb",
             "mark": "uses-direct"
           },
@@ -3287,6 +3873,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:app/controllers/sessions_controller.rb",
             "to": "ruby-file:app/models/mechanic.rb",
@@ -3303,11 +3894,20 @@
         "part": "ruby-file:app/mailers/invoice_mailer.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/invoices_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/invoices_controller.rb",
             "to": "ruby-file:app/mailers/invoice_mailer.rb",
@@ -3319,11 +3919,20 @@
         "part": "ruby-file:app/mailers/repair_mailer.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/repairs_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/repairs_controller.rb",
             "to": "ruby-file:app/mailers/repair_mailer.rb",
@@ -3335,11 +3944,20 @@
         "part": "ruby-file:app/models/bike.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/bikes_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/bikes_controller.rb",
             "to": "ruby-file:app/models/bike.rb",
@@ -3351,6 +3969,10 @@
         "part": "ruby-file:app/models/customer.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/bikes_controller.rb",
             "mark": "used-by-direct"
           },
@@ -3360,6 +3982,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/bikes_controller.rb",
             "to": "ruby-file:app/models/customer.rb",
@@ -3376,11 +4008,20 @@
         "part": "ruby-file:app/models/invoice.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/invoices_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/invoices_controller.rb",
             "to": "ruby-file:app/models/invoice.rb",
@@ -3392,6 +4033,10 @@
         "part": "ruby-file:app/models/mechanic.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/application_controller.rb",
             "mark": "used-by-direct"
           },
@@ -3401,6 +4046,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/application_controller.rb",
             "to": "ruby-file:app/models/mechanic.rb",
@@ -3417,11 +4067,20 @@
         "part": "ruby-file:app/models/part.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/parts_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/parts_controller.rb",
             "to": "ruby-file:app/models/part.rb",
@@ -3433,6 +4092,10 @@
         "part": "ruby-file:app/models/repair.rb",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/invoices_controller.rb",
             "mark": "used-by-direct"
           },
@@ -3442,6 +4105,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/invoices_controller.rb",
             "to": "ruby-file:app/models/repair.rb",
@@ -3457,6 +4130,10 @@
       {
         "part": "ruby-folder:app/controllers",
         "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
           {
             "part": "ruby-file:app/mailers/invoice_mailer.rb",
             "mark": "uses-direct"
@@ -3519,6 +4196,36 @@
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-file:app/controllers/application_controller.rb",
             "to": "ruby-file:app/models/mechanic.rb",
@@ -3617,9 +4324,116 @@
           {
             "part": "database:postgresql",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/application_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/application_controller.rb",
+            "to": "ruby-file:app/models/mechanic.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/bikes_controller.rb",
+            "to": "ruby-file:app/models/bike.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/bikes_controller.rb",
+            "to": "ruby-file:app/models/customer.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/customers_controller.rb",
+            "to": "ruby-file:app/models/customer.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/invoices_controller.rb",
+            "to": "ruby-file:app/models/invoice.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/invoices_controller.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/parts_controller.rb",
+            "to": "ruby-file:app/models/part.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/repairs_controller.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/sessions_controller.rb",
+            "to": "ruby-file:app/models/mechanic.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-folder:app/models",
             "to": "database:postgresql",
@@ -3631,11 +4445,20 @@
         "part": "ruby-folder:app/services",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/invoices_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/invoices_controller.rb",
             "to": "ruby-folder:app/services",
@@ -3647,11 +4470,20 @@
         "part": "template-folder:app/views/bikes",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/bikes_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/bikes_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/bikes_controller.rb",
             "to": "template-folder:app/views/bikes",
@@ -3663,11 +4495,20 @@
         "part": "template-folder:app/views/customers",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/customers_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/customers_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/customers_controller.rb",
             "to": "template-folder:app/views/customers",
@@ -3679,11 +4520,20 @@
         "part": "template-folder:app/views/invoices",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/invoices_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/invoices_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/invoices_controller.rb",
             "to": "template-folder:app/views/invoices",
@@ -3695,11 +4545,20 @@
         "part": "template-folder:app/views/parts",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/parts_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/parts_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/parts_controller.rb",
             "to": "template-folder:app/views/parts",
@@ -3711,11 +4570,20 @@
         "part": "template-folder:app/views/repairs",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/repairs_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/repairs_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/repairs_controller.rb",
             "to": "template-folder:app/views/repairs",
@@ -3727,11 +4595,20 @@
         "part": "template-folder:app/views/sessions",
         "boxes": [
           {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "ruby-file:app/controllers/sessions_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "ruby-file:app/controllers/sessions_controller.rb",
             "to": "template-folder:app/views/sessions",
@@ -3976,9 +4853,27 @@
           {
             "part": "database:postgresql",
             "mark": "uses-direct"
+          },
+          {
+            "part": "recurring-task:collection_reminder",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/jobs/collection_reminder_job.rb",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "recurring-task:collection_reminder",
+            "to": "ruby-file:app/jobs/collection_reminder_job.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/jobs/collection_reminder_job.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-folder:app/models",
             "to": "database:postgresql",
@@ -4322,11 +5217,25 @@
           {
             "part": "ruby-file:app/models/application_record.rb",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
             "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
             "to": "database:postgresql",
             "mark": "used-by-direct"
           }
@@ -5190,8 +6099,117 @@
       },
       {
         "part": "ruby-folder:app/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/bike.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/customer.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/fitted_part.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/invoice.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/mechanic.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/part.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/repair.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/bike.rb",
+            "to": "ruby-file:app/models/customer.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/bike.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/customer.rb",
+            "to": "ruby-file:app/models/bike.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/fitted_part.rb",
+            "to": "ruby-file:app/models/part.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/fitted_part.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/invoice.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/mechanic.rb",
+            "to": "ruby-file:app/models/repair.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/part.rb",
+            "to": "ruby-file:app/models/fitted_part.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/repair.rb",
+            "to": "ruby-file:app/models/bike.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/repair.rb",
+            "to": "ruby-file:app/models/fitted_part.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/repair.rb",
+            "to": "ruby-file:app/models/invoice.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/repair.rb",
+            "to": "ruby-file:app/models/mechanic.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/repair.rb",
+            "to": "ruby-file:app/models/part.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/models",
@@ -5345,7 +6363,7 @@
           },
           {
             "part": "template-folder:app/views/customers",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "part": "template-folder:app/views/invoice_mailer",
@@ -5369,7 +6387,7 @@
           },
           {
             "part": "template-folder:app/views/repairs",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "part": "template-folder:app/views/sessions",
@@ -5396,6 +6414,11 @@
             "from": "template-folder:app/views/bikes",
             "to": "template-folder:app/views/repairs",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:app/views/customers",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
           },
           {
             "from": "template-folder:app/views/customers",
@@ -5426,6 +6449,11 @@
             "from": "template-folder:app/views/repair_mailer",
             "to": "template-folder:app/views/layouts",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "template-folder:app/views/repairs",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
           },
           {
             "from": "template-folder:app/views/repairs",
@@ -5597,8 +6625,139 @@
       },
       {
         "part": "ruby-folder:app/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-folder:app/javascript/controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "static-folder:app/assets",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "static-folder:public",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/bikes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/customers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/invoices",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views/parts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/repairs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/sessions",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:app/views/shared",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "template-folder:app/views/bikes",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/bikes",
+            "to": "template-folder:app/views/repairs",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/bikes",
+            "to": "template-folder:app/views/shared",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/customers",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/customers",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/customers",
+            "to": "template-folder:app/views/shared",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/invoices",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/layouts",
+            "to": "static-folder:app/assets",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/layouts",
+            "to": "static-folder:public",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/layouts",
+            "to": "template-folder:app/views/shared",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/parts",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/parts",
+            "to": "template-folder:app/views/shared",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/repairs",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/repairs",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/repairs",
+            "to": "template-folder:app/views/shared",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "template-folder:app/views/sessions",
+            "to": "template-folder:app/views/layouts",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "static-folder:app/assets",
@@ -5826,10 +6985,6 @@
         "part": "template-folder:app/views",
         "boxes": [
           {
-            "part": "js-folder:app/javascript",
-            "mark": "uses-direct"
-          },
-          {
             "part": "js-folder:app/javascript/controllers",
             "mark": "uses-direct"
           },
@@ -5892,10 +7047,6 @@
         "part": "template-folder:app/views/bikes",
         "boxes": [
           {
-            "part": "js-folder:app/javascript",
-            "mark": "uses-indirect"
-          },
-          {
             "part": "js-folder:app/javascript/controllers",
             "mark": "uses-indirect"
           },
@@ -5938,11 +7089,6 @@
           },
           {
             "from": "template-folder:app/views/layouts",
-            "to": "js-folder:app/javascript",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "template-folder:app/views/layouts",
             "to": "static-folder:app/assets",
             "mark": "uses-indirect"
           },
@@ -5976,10 +7122,6 @@
       {
         "part": "template-folder:app/views/customers",
         "boxes": [
-          {
-            "part": "js-folder:app/javascript",
-            "mark": "uses-indirect"
-          },
           {
             "part": "js-folder:app/javascript/controllers",
             "mark": "uses-direct"
@@ -6016,11 +7158,6 @@
             "from": "template-folder:app/views/customers",
             "to": "template-folder:app/views/shared",
             "mark": "uses-direct"
-          },
-          {
-            "from": "template-folder:app/views/layouts",
-            "to": "js-folder:app/javascript",
-            "mark": "uses-indirect"
           },
           {
             "from": "template-folder:app/views/layouts",
@@ -6412,10 +7549,6 @@
         "part": "template-folder:app/views/repairs",
         "boxes": [
           {
-            "part": "js-folder:app/javascript",
-            "mark": "uses-indirect"
-          },
-          {
             "part": "js-folder:app/javascript/controllers",
             "mark": "uses-direct"
           },
@@ -6445,11 +7578,6 @@
             "from": "template-folder:app/views/bikes",
             "to": "template-folder:app/views/repairs",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "template-folder:app/views/layouts",
-            "to": "js-folder:app/javascript",
-            "mark": "uses-indirect"
           },
           {
             "from": "template-folder:app/views/layouts",

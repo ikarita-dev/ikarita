@@ -43,6 +43,7 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::request::inside::asks`](asks.md) · approximate · `use` line · [`crates/core/src/request/inside/asks.rs:9`](../../../../../../crates/core/src/request/inside/asks.rs#L9)
+- [module `ikarita-core::request::inside::cards`](cards.md) · approximate · `use` line · [`crates/core/src/request/inside/cards.rs:9`](../../../../../../crates/core/src/request/inside/cards.rs#L9)
 - [module `ikarita-core::request::inside::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/inside/lines.rs:8`](../../../../../../crates/core/src/request/inside/lines.rs#L8)
 - [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:8`](../../../../../../crates/core/src/request/inside/outside.rs#L8)
 - [module `ikarita-core::request::inside::rank`](rank.md) · approximate · `use` line · [`crates/core/src/request/inside/rank.rs:9`](../../../../../../crates/core/src/request/inside/rank.rs#L9)

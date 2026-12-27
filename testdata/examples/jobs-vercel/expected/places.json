@@ -402,6 +402,18 @@
       "lines": [
         {
           "from": "vercel-cron:/api/cron/daily@apps/web",
+          "to": "js-folder:apps/web/app/api",
+          "removed": false,
+          "path": "M252 312L252 235",
+          "arrow": {
+            "x": 252,
+            "y": 228,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "vercel-cron:/api/cron/daily@apps/web",
           "to": "js-folder:apps/web/app/api/cron",
           "removed": false,
           "path": "M240 312L240 214",
@@ -410,6 +422,18 @@
             "y": 207,
             "direction": "up"
           }
+        },
+        {
+          "from": "vercel-cron:/api/cron/weekly",
+          "to": "js-folder:apps/web/app/api",
+          "removed": false,
+          "path": "M360 420L376 420Q384 420 384 412L384 222Q384 216 378 216L379 216",
+          "arrow": {
+            "x": 372,
+            "y": 216,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "vercel-cron:/api/cron/weekly",
@@ -559,6 +583,18 @@
       "lines": [
         {
           "from": "vercel-cron:/api/cron/daily@apps/web",
+          "to": "js-folder:apps/web/app/api/cron",
+          "removed": false,
+          "path": "M276 348L276 271",
+          "arrow": {
+            "x": 276,
+            "y": 264,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "vercel-cron:/api/cron/daily@apps/web",
           "to": "js-folder:apps/web/app/api/cron/daily",
           "removed": false,
           "path": "M396 360L412 360Q420 360 420 352L420 198Q420 192 414 192L415 192",
@@ -567,6 +603,18 @@
             "y": 192,
             "direction": "left"
           }
+        },
+        {
+          "from": "vercel-cron:/api/cron/weekly",
+          "to": "js-folder:apps/web/app/api/cron",
+          "removed": false,
+          "path": "M156 468L140 468Q132 468 132 460L132 271",
+          "arrow": {
+            "x": 132,
+            "y": 264,
+            "direction": "up"
+          },
+          "quiet": true
         },
         {
           "from": "vercel-cron:/api/cron/weekly",
@@ -764,6 +812,18 @@
           }
         },
         {
+          "from": "vercel-cron:/api/cron/daily@apps/web",
+          "to": "js-folder:apps/web/app/api/cron/daily",
+          "removed": false,
+          "path": "M600 120L450 120Q444 120 444 126L444 125",
+          "arrow": {
+            "x": 444,
+            "y": 132,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "vercel-cron:/api/cron/weekly",
           "to": "js-file:apps/web/app/api/cron/weekly/route.ts",
           "removed": false,
@@ -773,6 +833,18 @@
             "y": 312,
             "direction": "left"
           }
+        },
+        {
+          "from": "vercel-cron:/api/cron/weekly",
+          "to": "js-folder:apps/web/app/api/cron/weekly",
+          "removed": false,
+          "path": "M600 216L584 216Q576 216 576 224L576 280Q576 288 568 288L463 288",
+          "arrow": {
+            "x": 456,
+            "y": 288,
+            "direction": "left"
+          },
+          "quiet": true
         }
       ],
       "request": {

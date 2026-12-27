@@ -335,6 +335,18 @@
           }
         },
         {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-folder:app/javascript/controllers",
+          "removed": false,
+          "path": "M324 183L324 209",
+          "arrow": {
+            "x": 324,
+            "y": 216,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-file:app/javascript/controllers/phone_controller.js",
           "to": "service:twilio",
           "removed": false,
@@ -365,6 +377,30 @@
             "x": 308,
             "y": 437
           }
+        },
+        {
+          "from": "js-folder:app/javascript/controllers",
+          "to": "service:anthropic",
+          "removed": false,
+          "path": "M288 396L288 473",
+          "arrow": {
+            "x": 288,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/javascript/controllers",
+          "to": "service:twilio",
+          "removed": false,
+          "path": "M360 396L360 473",
+          "arrow": {
+            "x": 360,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -908,6 +944,30 @@
           }
         },
         {
+          "from": "js-folder:app/javascript",
+          "to": "service:anthropic",
+          "removed": false,
+          "path": "M600 348L640 348Q648 348 648 340L648 140Q648 132 656 132L737 132",
+          "arrow": {
+            "x": 744,
+            "y": 132,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/javascript",
+          "to": "service:twilio",
+          "removed": false,
+          "path": "M600 360L712 360Q720 360 720 352L720 236Q720 228 728 228L737 228",
+          "arrow": {
+            "x": 744,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-folder:app/javascript/controllers",
           "to": "service:anthropic",
           "removed": false,
@@ -954,6 +1014,18 @@
             "x": 574,
             "y": 304
           }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M132 288L132 506",
+          "arrow": {
+            "x": 132,
+            "y": 513,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-folder:app/models",

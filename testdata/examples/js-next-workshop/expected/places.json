@@ -1540,6 +1540,30 @@
       "lines": [
         {
           "from": "js-file:app/page.tsx",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "M936 129L936 124Q936 120 940 120L1136 120Q1140 120 1140 124L1140 122",
+          "arrow": {
+            "x": 1140,
+            "y": 129,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "M948 144L988 144Q996 144 996 152L996 292Q996 300 1004 300L1096 300Q1104 300 1104 308L1104 340Q1104 348 1112 348L1136 348Q1140 348 1140 352L1140 350",
+          "arrow": {
+            "x": 1140,
+            "y": 357,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/page.tsx",
           "to": "js-folder:components",
           "removed": false,
           "path": "M948 156L1085 156",
@@ -1569,6 +1593,18 @@
             "x": 1016,
             "y": 340
           }
+        },
+        {
+          "from": "js-file:components/bike-search.tsx",
+          "to": "js-folder:app/api",
+          "removed": false,
+          "path": "M1128 180L1122 180Q1116 180 1116 174L1116 174Q1116 168 1110 168L1026 168Q1020 168 1020 174L1020 174Q1020 180 1014 180L980 180Q972 180 972 188L972 282Q972 288 966 288L966 288Q960 288 960 294L960 306Q960 312 954 312L955 312",
+          "arrow": {
+            "x": 948,
+            "y": 312,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "js-file:components/bike-search.tsx",
@@ -1764,6 +1800,54 @@
           }
         },
         {
+          "from": "js-folder:app/api",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "M948 384L1014 384Q1020 384 1020 390L1020 390Q1020 396 1026 396L1050 396Q1056 396 1056 402L1056 402Q1056 408 1062 408L1121 408",
+          "arrow": {
+            "x": 1128,
+            "y": 408,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "M948 348L964 348Q972 348 972 356L972 400Q972 408 980 408L1012 408Q1020 408 1020 416L1020 448Q1020 456 1028 456L1098 456Q1104 456 1104 450L1104 450Q1104 444 1110 444L1121 444",
+          "arrow": {
+            "x": 1128,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api",
+          "to": "js-file:lib/payments.ts",
+          "removed": false,
+          "path": "M948 336L954 336Q960 336 960 342L960 462Q960 468 966 468L966 468Q972 468 972 474L972 496Q972 504 980 504L1048 504Q1056 504 1056 512L1056 556Q1056 564 1064 564L1096 564Q1104 564 1104 572L1104 592Q1104 600 1112 600L1121 600",
+          "arrow": {
+            "x": 1128,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/bikes",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "M912 336L928 336Q936 336 936 344L936 376Q936 384 944 384L1002 384Q1008 384 1008 390L1008 390Q1008 396 1014 396L1050 396Q1056 396 1056 402L1056 402Q1056 408 1062 408L1121 408",
+          "arrow": {
+            "x": 1128,
+            "y": 408,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-folder:app/api/bikes",
           "to": "js-folder:db",
           "removed": false,
@@ -1778,6 +1862,30 @@
             "x": 975,
             "y": 351
           }
+        },
+        {
+          "from": "js-folder:app/api/payments",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "M888 387L888 412Q888 420 896 420L942 420Q948 420 948 414L948 414Q948 408 954 408L1012 408Q1020 408 1020 416L1020 448Q1020 456 1028 456L1074 456Q1080 456 1080 450L1080 450Q1080 444 1086 444L1121 444",
+          "arrow": {
+            "x": 1128,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/payments",
+          "to": "js-file:lib/payments.ts",
+          "removed": false,
+          "path": "M552 387L552 412Q552 420 544 420L500 420Q492 420 492 428L492 604Q492 612 500 612L892 612Q900 612 900 620L900 652Q900 660 908 660L1108 660Q1116 660 1116 652L1116 606Q1116 600 1122 600L1121 600",
+          "arrow": {
+            "x": 1128,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "js-folder:app/api/payments",
@@ -1813,6 +1921,42 @@
         },
         {
           "from": "js-folder:app/bikes",
+          "to": "js-file:components/bike-search.tsx",
+          "removed": false,
+          "path": "M516 429L516 260Q516 252 524 252L1036 252Q1044 252 1044 244L1044 212Q1044 204 1052 204L1108 204Q1116 204 1116 196L1116 186Q1116 180 1122 180L1121 180",
+          "arrow": {
+            "x": 1128,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/bikes",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "M924 429L924 332Q924 324 932 324L964 324Q972 324 972 316L972 296Q972 288 980 288L1024 288Q1032 288 1032 280L1032 224Q1032 216 1040 216L1096 216Q1104 216 1104 208L1104 152Q1104 144 1112 144L1121 144",
+          "arrow": {
+            "x": 1128,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/bikes",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "M936 429L936 392Q936 384 944 384L1014 384Q1020 384 1020 390L1020 390Q1020 396 1026 396L1050 396Q1056 396 1056 402L1056 402Q1056 408 1062 408L1121 408",
+          "arrow": {
+            "x": 1128,
+            "y": 408,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/bikes",
           "to": "js-folder:components",
           "removed": false,
           "path": "M948 444L1060 444Q1068 444 1068 436L1068 284Q1068 276 1076 276L1085 276",
@@ -1845,6 +1989,18 @@
         },
         {
           "from": "js-folder:app/customers",
+          "to": "js-file:db/customers.ts",
+          "removed": false,
+          "path": "M948 480L954 480Q960 480 960 486L960 498Q960 504 966 504L966 504Q972 504 972 510L972 520Q972 528 980 528L1036 528Q1044 528 1044 520L1044 512Q1044 504 1052 504L1136 504Q1140 504 1140 500L1140 502",
+          "arrow": {
+            "x": 1140,
+            "y": 495,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/customers",
           "to": "js-folder:db",
           "removed": false,
           "path": "M948 480L1085 480",
@@ -1858,6 +2014,42 @@
             "x": 975,
             "y": 471
           }
+        },
+        {
+          "from": "js-folder:app/invoices",
+          "to": "js-file:components/price.tsx",
+          "removed": false,
+          "path": "M504 516L488 516Q480 516 480 508L480 272Q480 264 488 264L964 264Q972 264 972 256L972 248Q972 240 980 240L1108 240Q1116 240 1116 232L1116 222Q1116 216 1122 216L1121 216",
+          "arrow": {
+            "x": 1128,
+            "y": 216,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/invoices",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "M948 516L954 516Q960 516 960 522L960 522Q960 528 966 528L966 528Q972 528 972 534L972 534Q972 540 978 540L1012 540Q1020 540 1020 532L1020 500Q1020 492 1028 492L1048 492Q1056 492 1056 484L1056 476Q1056 468 1064 468L1096 468Q1104 468 1104 460L1104 452Q1104 444 1112 444L1121 444",
+          "arrow": {
+            "x": 1128,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/invoices",
+          "to": "js-file:lib/payments.ts",
+          "removed": false,
+          "path": "M504 516L498 516Q492 516 492 522L492 604Q492 612 500 612L892 612Q900 612 900 620L900 652Q900 660 908 660L1108 660Q1116 660 1116 652L1116 606Q1116 600 1122 600L1121 600",
+          "arrow": {
+            "x": 1128,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "js-folder:app/invoices",
@@ -1909,6 +2101,18 @@
         },
         {
           "from": "js-folder:app/login",
+          "to": "js-file:lib/session.ts",
+          "removed": false,
+          "path": "M504 552L464 552Q456 552 456 560L456 640Q456 648 464 648L712 648Q720 648 720 656L720 664Q720 672 728 672L1096 672Q1104 672 1104 664L1104 644Q1104 636 1112 636L1121 636",
+          "arrow": {
+            "x": 1128,
+            "y": 636,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/login",
           "to": "js-folder:lib",
           "removed": false,
           "path": "M948 552L954 552Q960 552 960 558L960 592Q960 600 968 600L1085 600",
@@ -1922,6 +2126,78 @@
             "x": 968,
             "y": 562
           }
+        },
+        {
+          "from": "js-folder:app/repairs",
+          "to": "js-file:components/repair-form.tsx",
+          "removed": false,
+          "path": "M828 603L828 748Q828 756 836 756L1468 756Q1476 756 1476 748L1476 284Q1476 276 1468 276L1444 276Q1440 276 1440 272L1440 274",
+          "arrow": {
+            "x": 1440,
+            "y": 267,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "M792 603L792 964Q792 972 800 972L1276 972Q1284 972 1284 964L1284 836Q1284 828 1292 828L1492 828Q1500 828 1500 820L1500 284Q1500 276 1492 276L1484 276Q1476 276 1476 268L1476 152Q1476 144 1468 144L1459 144",
+          "arrow": {
+            "x": 1452,
+            "y": 144,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "M516 603L516 616Q516 624 508 624L452 624Q444 624 444 616L444 80Q444 72 452 72L964 72Q972 72 972 80L972 126Q972 132 966 132L966 132Q960 132 960 138L960 268Q960 276 968 276L1050 276Q1056 276 1056 282L1056 282Q1056 288 1062 288L1072 288Q1080 288 1080 296L1080 400Q1080 408 1088 408L1121 408",
+          "arrow": {
+            "x": 1128,
+            "y": 408,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "M888 603L888 640Q888 648 896 648L978 648Q984 648 984 642L984 642Q984 636 990 636L1012 636Q1020 636 1020 628L1020 500Q1020 492 1028 492L1048 492Q1056 492 1056 484L1056 476Q1056 468 1064 468L1096 468Q1104 468 1104 460L1104 452Q1104 444 1112 444L1121 444",
+          "arrow": {
+            "x": 1128,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "M528 603L528 652Q528 660 520 660L416 660Q408 660 408 652L408 320Q408 312 416 312L930 312Q936 312 936 306L936 306Q936 300 942 300L1096 300Q1104 300 1104 308L1104 340Q1104 348 1112 348L1136 348Q1140 348 1140 352L1140 350",
+          "arrow": {
+            "x": 1140,
+            "y": 357,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs",
+          "to": "js-file:lib/mail.ts",
+          "removed": false,
+          "path": "M876 603L876 676Q876 684 884 684L1110 684Q1116 684 1116 678L1116 678Q1116 672 1122 672L1121 672",
+          "arrow": {
+            "x": 1128,
+            "y": 672,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "js-folder:app/repairs",
@@ -2274,6 +2550,18 @@
           }
         },
         {
+          "from": "js-file:components/bike-search.tsx",
+          "to": "js-folder:app/api/bikes",
+          "removed": false,
+          "path": "M420 177L420 172Q420 168 424 168L605 168",
+          "arrow": {
+            "x": 612,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-file:db/bikes.ts",
           "to": "database:postgresql",
           "removed": false,
@@ -2320,6 +2608,42 @@
             "x": 1460,
             "y": 401
           }
+        },
+        {
+          "from": "js-folder:app/api/bikes",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "M1080 168L1132 168Q1140 168 1140 160L1140 152Q1140 144 1148 144L1253 144",
+          "arrow": {
+            "x": 1260,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/payments",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "M1080 312L1180 312Q1188 312 1188 304L1188 188Q1188 180 1196 180L1253 180",
+          "arrow": {
+            "x": 1260,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/payments",
+          "to": "js-file:lib/payments.ts",
+          "removed": false,
+          "path": "M1080 360L1276 360Q1284 360 1284 352L1284 322",
+          "arrow": {
+            "x": 1284,
+            "y": 315,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -3084,6 +3408,42 @@
             "y": 144,
             "direction": "right"
           }
+        },
+        {
+          "from": "js-file:proxy.ts",
+          "to": "js-folder:app/bikes",
+          "removed": false,
+          "path": "M348 129L348 124Q348 120 352 120L461 120",
+          "arrow": {
+            "x": 468,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/bikes/[id]",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "M768 216L768 200Q768 192 776 192L822 192Q828 192 828 186L828 186Q828 180 834 180L953 180",
+          "arrow": {
+            "x": 960,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/bikes/[id]",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "M780 300L953 300",
+          "arrow": {
+            "x": 960,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -3556,6 +3916,30 @@
             "y": 144,
             "direction": "right"
           }
+        },
+        {
+          "from": "js-file:proxy.ts",
+          "to": "js-folder:app/customers",
+          "removed": false,
+          "path": "M348 129L348 124Q348 120 352 120L461 120",
+          "arrow": {
+            "x": 468,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/customers/[id]",
+          "to": "js-file:db/customers.ts",
+          "removed": false,
+          "path": "M792 216L792 200Q792 192 800 192L952 192Q960 192 960 184L960 152Q960 144 968 144L977 144",
+          "arrow": {
+            "x": 984,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -4104,6 +4488,54 @@
             "x": 429,
             "y": 183
           }
+        },
+        {
+          "from": "js-file:proxy.ts",
+          "to": "js-folder:app/invoices",
+          "removed": false,
+          "path": "M360 144L461 144",
+          "arrow": {
+            "x": 468,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/invoices/[id]",
+          "to": "js-file:components/price.tsx",
+          "removed": false,
+          "path": "M900 192L1084 192Q1092 192 1092 184L1092 166",
+          "arrow": {
+            "x": 1092,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/invoices/[id]",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "M900 264L1073 264",
+          "arrow": {
+            "x": 1080,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/invoices/[id]",
+          "to": "js-file:lib/payments.ts",
+          "removed": false,
+          "path": "M900 324L1026 324Q1032 324 1032 330L1032 330Q1032 336 1038 336L1048 336Q1056 336 1056 344L1056 352Q1056 360 1064 360L1088 360Q1092 360 1092 364L1092 362",
+          "arrow": {
+            "x": 1092,
+            "y": 369,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -5170,6 +5602,18 @@
           }
         },
         {
+          "from": "js-file:components/repair-form.tsx",
+          "to": "js-folder:app/repairs/new",
+          "removed": false,
+          "path": "M1152 180L1146 180Q1140 180 1140 186L1140 186Q1140 192 1134 192L1112 192Q1104 192 1104 200L1104 208Q1104 216 1096 216L992 216Q984 216 984 224L984 340Q984 348 976 348L956 348Q948 348 948 356L948 437",
+          "arrow": {
+            "x": 948,
+            "y": 444,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-file:db/bikes.ts",
           "to": "database:postgresql",
           "removed": false,
@@ -5270,6 +5714,102 @@
             "y": 144,
             "direction": "right"
           }
+        },
+        {
+          "from": "js-file:proxy.ts",
+          "to": "js-folder:app/repairs",
+          "removed": false,
+          "path": "M348 129L348 124Q348 120 352 120L461 120",
+          "arrow": {
+            "x": 468,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs/[id]",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "M960 216L960 200Q960 192 968 192L1012 192Q1020 192 1020 184L1020 164Q1020 156 1028 156L1134 156Q1140 156 1140 150L1140 150Q1140 144 1146 144L1145 144",
+          "arrow": {
+            "x": 1152,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs/[id]",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "M972 336L1145 336",
+          "arrow": {
+            "x": 1152,
+            "y": 336,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs/[id]",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "M972 300L1145 300",
+          "arrow": {
+            "x": 1152,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs/[id]",
+          "to": "js-file:lib/mail.ts",
+          "removed": false,
+          "path": "M972 372L1024 372Q1032 372 1032 380L1032 484Q1032 492 1040 492L1145 492",
+          "arrow": {
+            "x": 1152,
+            "y": 492,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs/new",
+          "to": "js-file:components/repair-form.tsx",
+          "removed": false,
+          "path": "M972 480L1036 480Q1044 480 1044 472L1044 188Q1044 180 1052 180L1145 180",
+          "arrow": {
+            "x": 1152,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs/new",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "M972 516L1084 516Q1092 516 1092 508L1092 380Q1092 372 1100 372L1145 372",
+          "arrow": {
+            "x": 1152,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs/new",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "M960 444L960 438Q960 432 966 432L1060 432Q1068 432 1068 424L1068 320Q1068 312 1076 312L1134 312Q1140 312 1140 306L1140 306Q1140 300 1146 300L1145 300",
+          "arrow": {
+            "x": 1152,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "js-folder:db",
@@ -6148,6 +6688,102 @@
       ],
       "lines": [
         {
+          "from": "js-file:app/bikes/[id]/page.tsx",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/bikes/page.tsx",
+          "to": "js-file:components/bike-search.tsx",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/invoices/[id]/page.tsx",
+          "to": "js-file:components/price.tsx",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/[id]/page.tsx",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/new/page.tsx",
+          "to": "js-file:components/repair-form.tsx",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/page.tsx",
+          "to": "js-file:components/repair-status.tsx",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:components/bike-search.tsx",
+          "to": "js-file:app/api/bikes/route.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-file:components/bike-search.tsx",
           "to": "js-folder:app",
           "removed": false,
@@ -6162,6 +6798,18 @@
             "x": 378,
             "y": 111
           }
+        },
+        {
+          "from": "js-file:components/repair-form.tsx",
+          "to": "js-file:app/repairs/new/actions.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "js-file:components/repair-form.tsx",
@@ -6442,6 +7090,186 @@
         }
       ],
       "lines": [
+        {
+          "from": "js-file:app/api/bikes/route.ts",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/api/payments/route.ts",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/bikes/[id]/page.tsx",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/bikes/page.tsx",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/customers/[id]/page.tsx",
+          "to": "js-file:db/customers.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/customers/page.tsx",
+          "to": "js-file:db/customers.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/invoices/[id]/actions.ts",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/invoices/[id]/page.tsx",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/[id]/actions.ts",
+          "to": "js-file:db/invoices.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/[id]/actions.ts",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/[id]/page.tsx",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/new/actions.ts",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/new/page.tsx",
+          "to": "js-file:db/bikes.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/repairs/page.tsx",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
         {
           "from": "js-file:db/bikes.ts",
           "to": "database:postgresql",
@@ -7149,6 +7977,30 @@
             "x": 1148,
             "y": 346
           }
+        },
+        {
+          "from": "js-file:lib/session.ts",
+          "to": "js-file:db/client.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:lib/session.ts",
+          "to": "js-file:db/schema.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "js-file:lib/session.ts",

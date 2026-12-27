@@ -41,8 +41,19 @@
     "selected": [
       {
         "part": "js-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:agent",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-file:agent/server.js",
@@ -62,13 +73,45 @@
       },
       {
         "part": "js-folder:agent",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:agent/server.js",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:agent",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-file:app/services/planner_client.rb",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "service:openai",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-file:app/services/planner_client.rb",
+            "to": "js-app:.",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "service:openai",
@@ -76,13 +119,32 @@
           {
             "part": "js-file:agent/server.js",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/services/planner_client.rb",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
+            "from": "js-app:.",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-file:agent/server.js",
             "to": "service:openai",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:agent",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/services/planner_client.rb",
+            "to": "js-app:.",
+            "mark": "used-by-indirect"
           }
         ]
       }
@@ -157,6 +219,11 @@
             "from": "js-file:app/javascript/application.js",
             "to": "js-file:app/javascript/controllers/map_controller.js",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -194,8 +261,24 @@
       },
       {
         "part": "js-folder:app/javascript/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/map_controller.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -457,8 +540,24 @@
       },
       {
         "part": "ruby-folder:app/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/trips_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/models",
@@ -471,6 +570,11 @@
         "lines": [
           {
             "from": "ruby-file:app/controllers/trips_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/models",
             "mark": "used-by-direct"
           }

@@ -947,6 +947,18 @@
           }
         },
         {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M336 144L342 144Q348 144 348 150L348 160Q348 168 356 168L473 168",
+          "arrow": {
+            "x": 480,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/controllers/concerts_controller.rb",
           "to": "ruby-file:app/services/sell_ticket.rb",
           "removed": false,
@@ -1027,6 +1039,42 @@
           }
         },
         {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M708 288L708 302",
+          "arrow": {
+            "x": 708,
+            "y": 309,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/services",
+          "removed": false,
+          "path": "M936 276L952 276Q960 276 960 284L960 400Q960 408 952 408L943 408",
+          "arrow": {
+            "x": 936,
+            "y": 408,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views",
+          "removed": false,
+          "path": "M480 276L474 276Q468 276 468 282L468 522Q468 528 474 528L473 528",
+          "arrow": {
+            "x": 480,
+            "y": 528,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-folder:app/models",
           "to": "database:postgresql",
           "removed": false,
@@ -1036,6 +1084,18 @@
             "y": 648,
             "direction": "right"
           }
+        },
+        {
+          "from": "ruby-folder:app/services",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M936 444L988 444Q996 444 996 452L996 652Q996 660 988 660L919 660",
+          "arrow": {
+            "x": 912,
+            "y": 660,
+            "direction": "left"
+          },
+          "quiet": true
         }
       ],
       "request": {

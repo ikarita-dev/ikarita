@@ -336,6 +336,16 @@
             "from": "ruby-file:app/models/note.rb",
             "to": "database:sqlite",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -359,6 +369,11 @@
           {
             "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/notes_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
             "mark": "uses-direct"
           },
           {
@@ -459,23 +474,146 @@
       },
       {
         "part": "ruby-folder:app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:sentry",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/helpers",
+            "to": "service:sentry",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/notes_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/helpers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:sentry",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/helpers/cards_helper.rb",
+            "to": "service:sentry",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/helpers",
+            "to": "service:sentry",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/models",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/notes_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/notes_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/note.rb",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "service:sentry",
@@ -488,6 +626,11 @@
         "lines": [
           {
             "from": "ruby-file:app/helpers/cards_helper.rb",
+            "to": "service:sentry",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/helpers",
             "to": "service:sentry",
             "mark": "used-by-direct"
           }
@@ -620,9 +763,27 @@
           {
             "part": "database:sqlite",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/notes_controller.rb",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/notes_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-folder:app/models",
             "to": "database:sqlite",
@@ -708,6 +869,11 @@
           },
           {
             "from": "ruby-file:app/models/note.rb",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
             "to": "database:sqlite",
             "mark": "used-by-direct"
           }

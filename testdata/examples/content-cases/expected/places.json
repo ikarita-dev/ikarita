@@ -1762,6 +1762,18 @@
             "y": 336,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-folder:apps/guide/app/docs",
+          "to": "content-folder:apps/guide/docs",
+          "removed": false,
+          "path": "M252 252L252 329",
+          "arrow": {
+            "x": 252,
+            "y": 336,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -2025,6 +2037,18 @@
             "y": 336,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-folder:apps/lessons/app/learn",
+          "to": "js-file:apps/lessons/lib/content.ts",
+          "removed": false,
+          "path": "M372 216L568 216Q576 216 576 208L576 166",
+          "arrow": {
+            "x": 576,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -2692,6 +2716,18 @@
       ],
       "lines": [
         {
+          "from": "js-file:apps/pages/app/a/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M336 216L568 216Q576 216 576 208L576 166",
+          "arrow": {
+            "x": 576,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-file:apps/pages/lib/posts.ts",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
@@ -2712,6 +2748,90 @@
             "y": 144,
             "direction": "right"
           }
+        },
+        {
+          "from": "js-folder:apps/pages/app/a",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 204L556 204Q564 204 564 196L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/b",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 288L532 288Q540 288 540 280L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/c",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 324L532 324Q540 324 540 316L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/d",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 360L532 360Q540 360 540 352L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/e",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 396L532 396Q540 396 540 388L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/f",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 432L532 432Q540 432 540 424L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/g",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 468L532 468Q540 468 540 460L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -3853,6 +3973,90 @@
       ],
       "lines": [
         {
+          "from": "js-file:apps/pages/app/a/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/b/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/c/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/d/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/e/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/f/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/g/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-file:apps/pages/lib/posts.ts",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
@@ -4536,6 +4740,18 @@
             "y": 159,
             "direction": "up"
           }
+        },
+        {
+          "from": "js-folder:apps/walk/app/far",
+          "to": "js-file:apps/walk/lib/s6.ts",
+          "removed": false,
+          "path": "M420 216L616 216Q624 216 624 208L624 166",
+          "arrow": {
+            "x": 624,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -7091,6 +7307,18 @@
             "y": 336,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-folder:apps/guide/app/docs",
+          "to": "content-folder:apps/guide/docs",
+          "removed": false,
+          "path": "M252 252L252 329",
+          "arrow": {
+            "x": 252,
+            "y": 336,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -7354,6 +7582,18 @@
             "y": 336,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-folder:apps/lessons/app/learn",
+          "to": "js-file:apps/lessons/lib/content.ts",
+          "removed": false,
+          "path": "M372 216L568 216Q576 216 576 208L576 166",
+          "arrow": {
+            "x": 576,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -8021,6 +8261,18 @@
       ],
       "lines": [
         {
+          "from": "js-file:apps/pages/app/a/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M336 216L568 216Q576 216 576 208L576 166",
+          "arrow": {
+            "x": 576,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-file:apps/pages/lib/posts.ts",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
@@ -8041,6 +8293,90 @@
             "y": 144,
             "direction": "right"
           }
+        },
+        {
+          "from": "js-folder:apps/pages/app/a",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 204L556 204Q564 204 564 196L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/b",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 288L532 288Q540 288 540 280L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/c",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 324L532 324Q540 324 540 316L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/d",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 360L532 360Q540 360 540 352L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/e",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 396L532 396Q540 396 540 388L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/f",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 432L532 432Q540 432 540 424L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:apps/pages/app/g",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "M372 468L532 468Q540 468 540 460L540 234Q540 228 546 228L546 228Q552 228 552 222L552 174Q552 168 558 168L560 168Q564 168 564 164L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -9182,6 +9518,90 @@
       ],
       "lines": [
         {
+          "from": "js-file:apps/pages/app/a/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/b/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/c/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/d/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/e/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/f/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:apps/pages/app/g/page.tsx",
+          "to": "js-file:apps/pages/lib/posts.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-file:apps/pages/lib/posts.ts",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
@@ -9865,6 +10285,18 @@
             "y": 159,
             "direction": "up"
           }
+        },
+        {
+          "from": "js-folder:apps/walk/app/far",
+          "to": "js-file:apps/walk/lib/s6.ts",
+          "removed": false,
+          "path": "M420 216L616 216Q624 216 624 208L624 166",
+          "arrow": {
+            "x": 624,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {

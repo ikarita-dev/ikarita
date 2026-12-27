@@ -41,6 +41,7 @@ Indirect: 10 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-core::request::inside::cards`](cards.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/cards.rs:10`](../../../../../../crates/core/src/request/inside/cards.rs#L10)
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:9`](../../../../../../crates/core/src/request/inside/stores.rs#L9)
 - [module `ikarita-core::request::inside::tables`](tables.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:10`](../../../../../../crates/core/src/request/inside/tables.rs#L10)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line · [`crates/core/src/request/inside/words.rs:7`](../../../../../../crates/core/src/request/inside/words.rs#L7)
@@ -52,11 +53,13 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__flow["module flow"]:::outside
   crate__ikarita_core__request__folders["module folders"]:::outside
+  crate__ikarita_core__request__inside__cards["module cards"]
   crate__ikarita_core__request__inside__files["module files"]
   crate__ikarita_core__request__inside__lines["module lines"]:::this
   crate__ikarita_core__request__inside__stores["module stores"]
   crate__ikarita_core__request__inside__tables["module tables"]
   crate__ikarita_core__request__inside__words["module words"]
+  crate__ikarita_core__request__inside__cards -.-> crate__ikarita_core__request__inside__lines
   crate__ikarita_core__request__inside__lines -.-> crate__ikarita_model
   crate__ikarita_core__request__inside__lines -.-> crate__ikarita_core__flow
   crate__ikarita_core__request__inside__lines -.-> crate__ikarita_core__request__folders

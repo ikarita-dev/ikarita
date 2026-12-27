@@ -470,6 +470,18 @@
             "y": 297,
             "direction": "down"
           }
+        },
+        {
+          "from": "ruby-folder:app/models",
+          "to": "ruby-file:lib/tax_table.rb",
+          "removed": false,
+          "path": "M636 240L832 240Q840 240 840 232L840 166",
+          "arrow": {
+            "x": 840,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -645,6 +657,18 @@
             "y": 159,
             "direction": "up"
           }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-folder:app/models/concerns",
+          "removed": false,
+          "path": "M336 219L336 245",
+          "arrow": {
+            "x": 336,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {

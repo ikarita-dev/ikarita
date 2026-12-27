@@ -1630,6 +1630,11 @@
             "from": "js-file:apps/guide/app/docs/page.tsx",
             "to": "content-folder:apps/guide/docs",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/guide/app/docs",
+            "to": "content-folder:apps/guide/docs",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1651,13 +1656,40 @@
       },
       {
         "part": "js-folder:apps/guide/app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/guide/app/docs",
+            "to": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/guide/app/docs",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/guide/app/docs/page.tsx",
+            "to": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/guide/app/docs",
+            "to": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -1789,18 +1821,68 @@
             "from": "js-file:apps/lessons/lib/content.ts",
             "to": "content-folder:apps/lessons/content",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/lessons/app/learn",
+            "to": "js-file:apps/lessons/lib/content.ts",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "js-folder:apps/lessons/app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/lessons/content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/lessons/lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/lessons/lib/content.ts",
+            "to": "content-folder:apps/lessons/content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/lessons/app/learn",
+            "to": "js-file:apps/lessons/lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/lessons/app/learn",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/lessons/content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/lessons/lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/lessons/app/learn/page.tsx",
+            "to": "js-file:apps/lessons/lib/content.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:apps/lessons/lib/content.ts",
+            "to": "content-folder:apps/lessons/content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/lessons/app/learn",
+            "to": "js-file:apps/lessons/lib/content.ts",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -2051,22 +2133,110 @@
         "part": "content-folder:apps/pages/posts",
         "boxes": [
           {
+            "part": "js-file:apps/pages/app/a/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-file:apps/pages/lib/posts.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/b",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/c",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/d",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/e",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/f",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:apps/pages/app/g",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
+            "from": "js-file:apps/pages/app/a/page.tsx",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "js-file:apps/pages/lib/posts.ts",
             "to": "content-folder:apps/pages/posts",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/b",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/c",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/d",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/e",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/f",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/g",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-indirect"
           }
         ]
       },
       {
         "part": "js-file:apps/pages/app/a/page.tsx",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/app/a/page.tsx",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "js-file:apps/pages/lib/posts.ts",
@@ -2074,55 +2244,323 @@
           {
             "part": "content-folder:apps/pages/posts",
             "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:apps/pages/app/a/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/b",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/c",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/d",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/e",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/f",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:apps/pages/app/g",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/app/a/page.tsx",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/a",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/b",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/c",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/d",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/e",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/f",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/g",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/pages/app",
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-file:apps/pages/lib/posts.ts",
             "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/a",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/b",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/c",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/d",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/e",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/f",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/pages/app/g",
+            "to": "js-file:apps/pages/lib/posts.ts",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "js-folder:apps/pages/app",
-        "boxes": [],
-        "lines": []
-      },
-      {
         "part": "js-folder:apps/pages/app/a",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/app/a/page.tsx",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/a",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/pages/app/b",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/b",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/pages/app/c",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/c",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/pages/app/d",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/d",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/pages/app/e",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/e",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/pages/app/f",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/f",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/pages/app/g",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/pages/lib/posts.ts",
+            "to": "content-folder:apps/pages/posts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app/g",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -3303,18 +3741,50 @@
             "from": "js-file:apps/walk/app/far/page.tsx",
             "to": "js-file:apps/walk/lib/s6.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:apps/walk/app/far",
+            "to": "js-file:apps/walk/lib/s6.ts",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "js-folder:apps/walk/app",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:apps/walk/lib/s6.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/walk/app/far",
+            "to": "js-file:apps/walk/lib/s6.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:apps/walk/app/far",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:apps/walk/lib/s6.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/walk/app/far/page.tsx",
+            "to": "js-file:apps/walk/lib/s6.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/walk/app/far",
+            "to": "js-file:apps/walk/lib/s6.ts",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },

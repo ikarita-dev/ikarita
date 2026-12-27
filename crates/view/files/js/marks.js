@@ -79,9 +79,19 @@ function changeMarks(change, level, parts, levels) {
   return result;
 }
 
+// The folders of the picture of an open folder that stand for files with their
+// own lines, each one with these files (33i): no way goes through them.
+function framesOf({ open, boxes, lines }, parts) {
+  if (parts.get(open)?.role === 'app') return new Map();
+  const ends = [...new Set(lines.flatMap((line) => [line.from, line.to]))];
+  return new Map(boxes.filter((place) => place.look === 'frame' || (place.band !== 'code' && place.name?.endsWith('/')))
+    .map(({ part }) => [part, ends.filter((name) => name !== part && isIn(parts, name, part))]).filter(([, names]) => names.length > 0));
+}
+
 // The depth of each part that the lines reach from the seeds, forward
-// (uses) or back (used by); without the seeds (07d).
-function walkFrom(seeds, lines, forward) {
+// (uses) or back (used by); without the seeds (07d). It does not go on from
+// a folder of `frames` (33i).
+function walkFrom(seeds, lines, forward, frames) {
   const depth = new Map(seeds.map((name) => [name, 0]));
   let front = seeds;
   while (front.length > 0) {
@@ -89,7 +99,7 @@ function walkFrom(seeds, lines, forward) {
     const reached = new Set(front);
     for (const line of lines) {
       const [a, b] = forward ? [line.from, line.to] : [line.to, line.from];
-      if (reached.has(a) && !depth.has(b)) {
+      if (reached.has(a) && !depth.has(b) && !(depth.get(a) && frames.has(a))) {
         depth.set(b, depth.get(a) + 1);
         next.push(b);
       }
@@ -104,17 +114,18 @@ function walkFrom(seeds, lines, forward) {
 // { uses, direct } (12c). None inside the part.
 function impactMarks(level, selected, parts) {
   const now = level.boxes;
+  const frames = framesOf(level, parts);
   let seeds;
   if (selected !== null && selected === level.open) {
     seeds = [selected, ...insideBoxes(level).filter((place) => !level.request || place.band === 'code').map((place) => place.part)];
   } else if (now.some((place) => place.part === selected)) {
-    seeds = [selected];
+    seeds = [selected, ...(frames.get(selected) || [])];
   } else {
     return null;
   }
   const { lines } = level;
-  const uses = walkFrom(seeds, lines, true);
-  const usedBy = walkFrom(seeds, lines, false);
+  const uses = walkFrom(seeds, lines, true, frames);
+  const usedBy = walkFrom(seeds, lines, false, frames);
   const boxes = new Map();
   for (const [name, d] of uses) boxes.set(name, { uses: true, direct: d === 1 });
   for (const [name, d] of usedBy) {
@@ -126,6 +137,10 @@ function impactMarks(level, selected, parts) {
   // The boxes in the open folder `src/` have the marks, not the folder (33c).
   const folder = level.flow && now.find((place) => place.look === 'frame' && place.text);
   for (const all of folder ? [boxes, uses, usedBy] : []) all.delete(folder.part);
+  // A file has the mark of its folder, when the picture has a box for it.
+  const isBox = (name) => now.some((place) => place.part === name);
+  const stands = new Set([...frames].filter(([, names]) => names.some((name) => boxes.has(name))).map(([name]) => name));
+  for (const name of stands) if (frames.get(name).some((own) => boxes.has(own) && isBox(own))) for (const all of [boxes, uses, usedBy]) all.delete(name);
   const inside = (name) => isIn(parts, name, selected);
   for (const name of boxes.keys()) if (inside(name)) boxes.delete(name);
   const own = new Set(seeds);
@@ -136,7 +151,7 @@ function impactMarks(level, selected, parts) {
     const direct = from || own.has(line.to);
     if (!both(own) && (direct || both(usedBy) || both(uses))) marks.set(lineKey(line.from, line.to), { uses: direct ? from : !both(usedBy), direct });
   }
-  return { seeds: own, inside, boxes, lines: marks, usedBy, uses, walked: lines };
+  return { seeds: own, inside: (name) => inside(name) || stands.has(name), boxes, lines: marks, usedBy, uses, walked: lines };
 }
 
 // The shortest ways from a marked box to the selected part: the names of

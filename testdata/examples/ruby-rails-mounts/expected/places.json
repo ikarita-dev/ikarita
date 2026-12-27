@@ -1169,6 +1169,18 @@
           }
         },
         {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M312 159L312 196Q312 204 320 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/controllers/concerts_controller.rb",
           "to": "ruby-file:app/models/concert.rb",
           "removed": false,
@@ -1226,6 +1238,42 @@
             "x": 692,
             "y": 646
           }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M684 288L684 305",
+          "arrow": {
+            "x": 684,
+            "y": 312,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views",
+          "removed": false,
+          "path": "M480 276L474 276Q468 276 468 282L468 558Q468 564 474 564L473 564",
+          "arrow": {
+            "x": 480,
+            "y": 564,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M900 516L906 516Q912 516 912 522L912 676Q912 684 904 684L799 684",
+          "arrow": {
+            "x": 792,
+            "y": 684,
+            "direction": "left"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -1793,6 +1841,18 @@
       "lines": [
         {
           "from": "route-file:gems/members/config/routes.rb",
+          "to": "ruby-folder:gems/members/app/controllers",
+          "removed": false,
+          "path": "M336 144L342 144Q348 144 348 150L348 160Q348 168 356 168L473 168",
+          "arrow": {
+            "x": 480,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:gems/members/config/routes.rb",
           "to": "ruby-folder:gems/members/app/controllers/members",
           "removed": false,
           "path": "M324 159L324 184Q324 192 332 192L509 192",
@@ -1806,6 +1866,18 @@
             "x": 405,
             "y": 183
           }
+        },
+        {
+          "from": "ruby-folder:gems/members/app/controllers",
+          "to": "template-folder:gems/members/app/views",
+          "removed": false,
+          "path": "M612 228L612 245",
+          "arrow": {
+            "x": 612,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-folder:gems/members/app/controllers/members",
@@ -1983,6 +2055,18 @@
           }
         },
         {
+          "from": "route-file:gems/members/config/routes.rb",
+          "to": "ruby-folder:gems/members/app/controllers/members",
+          "removed": false,
+          "path": "M312 159L312 196Q312 204 320 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
           "to": "template-folder:gems/members/app/views/members/voices",
           "removed": false,
@@ -1997,6 +2081,18 @@
             "x": 912,
             "y": 195
           }
+        },
+        {
+          "from": "ruby-folder:gems/members/app/controllers/members",
+          "to": "template-folder:gems/members/app/views/members/voices",
+          "removed": false,
+          "path": "M852 168L904 168Q912 168 912 160L912 152Q912 144 920 144L1025 144",
+          "arrow": {
+            "x": 1032,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -2285,6 +2381,18 @@
           }
         },
         {
+          "from": "ruby-file:gems/members/lib/members.rb",
+          "to": "ruby-folder:gems/members/lib/members",
+          "removed": false,
+          "path": "M348 159L348 185",
+          "arrow": {
+            "x": 348,
+            "y": 192,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:gems/members/lib/members/engine.rb",
           "to": "ruby-file:gems/members/lib/members.rb",
           "removed": false,
@@ -2294,6 +2402,18 @@
             "y": 159,
             "direction": "up"
           }
+        },
+        {
+          "from": "ruby-folder:gems/members/lib/members",
+          "to": "ruby-file:gems/members/lib/members.rb",
+          "removed": false,
+          "path": "M360 192L360 166",
+          "arrow": {
+            "x": 360,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -2666,6 +2786,18 @@
         }
       ],
       "lines": [
+        {
+          "from": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
+          "to": "template-folder:gems/members/app/views/members",
+          "removed": false,
+          "path": "M480 177L480 172Q480 168 484 168L665 168",
+          "arrow": {
+            "x": 672,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
         {
           "from": "ruby-file:gems/members/app/controllers/members/voices_controller.rb",
           "to": "template-folder:gems/members/app/views/members/voices",

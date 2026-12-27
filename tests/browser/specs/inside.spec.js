@@ -52,3 +52,21 @@ test('Follow goes to the first picture when a step is not in the open one', asyn
   // The e-mail asks a file that this folder does not use itself.
   expect((await shown(page)).open).toBe('js-app:.');
 });
+
+test('the file that opens the database has no box, and the cards and Impact have it', async ({ page }) => {
+  const [folder, actions, client] = ['js-folder:app/notes', 'js-file:app/notes/actions.ts', 'js-file:db/client.ts'];
+  const names = (cls) => page.locator(`.card .${cls} .neighbour-part`).allTextContents();
+  await open(page, pages().notes, `open=${folder}&sel=${actions}`);
+  await expect(box(page, actions)).toBeVisible();
+  await expect(box(page, client)).toHaveCount(0);
+  expect(await names('uses')).toEqual(['PostgreSQL database PostgreSQL', 'TypeScript file client.ts', 'TypeScript file schema.ts']);
+  expect(await names('used-by')).toEqual(['TypeScript file page.tsx']);
+  await goTo(page, `view=impact&open=${folder}&sel=${actions}`);
+  await expect(page.locator('#note .impact-line')).toContainText('1 part that uses it may break. ▼ It uses 3 parts.');
+  // The folder, in the picture above it.
+  await goTo(page, `open=js-folder:app&sel=${folder}`);
+  expect(await names('uses')).toContain('TypeScript file client.ts');
+  // The other side: who uses the file.
+  await goTo(page, `open=js-folder:db&sel=${client}`);
+  expect(await names('used-by')).toContain('TypeScript file actions.ts');
+});

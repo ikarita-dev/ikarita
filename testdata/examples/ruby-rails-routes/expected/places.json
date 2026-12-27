@@ -284,6 +284,126 @@
         },
         {
           "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/admin/dashboard_controller.rb",
+          "removed": false,
+          "path": "M480 129L480 124Q480 120 484 120L652 120Q660 120 660 128L660 138Q660 144 666 144L665 144",
+          "arrow": {
+            "x": 672,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/admin/patients_controller.rb",
+          "removed": false,
+          "path": "M480 159L480 172Q480 180 488 180L665 180",
+          "arrow": {
+            "x": 672,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/api/v1/visits_controller.rb",
+          "removed": false,
+          "path": "M468 159L468 208Q468 216 476 216L665 216",
+          "arrow": {
+            "x": 672,
+            "y": 216,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/appointments_controller.rb",
+          "removed": false,
+          "path": "M456 159L456 244Q456 252 464 252L665 252",
+          "arrow": {
+            "x": 672,
+            "y": 252,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/comments_controller.rb",
+          "removed": false,
+          "path": "M444 159L444 280Q444 288 452 288L665 288",
+          "arrow": {
+            "x": 672,
+            "y": 288,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/notes_controller.rb",
+          "removed": false,
+          "path": "M432 159L432 316Q432 324 440 324L665 324",
+          "arrow": {
+            "x": 672,
+            "y": 324,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/pages_controller.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/patients_controller.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/payments_controller.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/staff_controller.rb",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
           "to": "ruby-folder:app",
           "removed": false,
           "path": "M492 144L629 144",
@@ -1281,6 +1401,78 @@
       "lines": [
         {
           "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/appointments_controller.rb",
+          "removed": false,
+          "path": "M492 159L492 184Q492 192 500 192L677 192",
+          "arrow": {
+            "x": 684,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/comments_controller.rb",
+          "removed": false,
+          "path": "M480 159L480 232Q480 240 488 240L654 240Q660 240 660 246L660 246Q660 252 666 252L677 252",
+          "arrow": {
+            "x": 684,
+            "y": 252,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/notes_controller.rb",
+          "removed": false,
+          "path": "M468 159L468 292Q468 300 476 300L654 300Q660 300 660 306L660 306Q660 312 666 312L677 312",
+          "arrow": {
+            "x": 684,
+            "y": 312,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/pages_controller.rb",
+          "removed": false,
+          "path": "M456 159L456 352Q456 360 464 360L654 360Q660 360 660 366L660 366Q660 372 666 372L677 372",
+          "arrow": {
+            "x": 684,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/patients_controller.rb",
+          "removed": false,
+          "path": "M444 159L444 412Q444 420 452 420L654 420Q660 420 660 426L660 426Q660 432 666 432L677 432",
+          "arrow": {
+            "x": 684,
+            "y": 432,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/payments_controller.rb",
+          "removed": false,
+          "path": "M432 159L432 472Q432 480 440 480L654 480Q660 480 660 486L660 486Q660 492 666 492L677 492",
+          "arrow": {
+            "x": 684,
+            "y": 492,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
           "to": "ruby-folder:app",
           "removed": false,
           "path": "M504 144L605 144",
@@ -1294,6 +1486,18 @@
             "x": 543,
             "y": 135
           }
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M420 159L420 164Q420 168 424 168L641 168",
+          "arrow": {
+            "x": 648,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-file:app/controllers/appointments_controller.rb",
@@ -1365,6 +1569,42 @@
             "y": 684,
             "direction": "left"
           }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/mailers",
+          "removed": false,
+          "path": "M948 576L948 590",
+          "arrow": {
+            "x": 948,
+            "y": 597,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M648 552L642 552Q636 552 636 558L636 642Q636 648 642 648L641 648",
+          "arrow": {
+            "x": 648,
+            "y": 648,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "template-folder:app/views",
+          "removed": false,
+          "path": "M1248 564L1254 564Q1260 564 1260 570L1260 678Q1260 684 1254 684L1255 684",
+          "arrow": {
+            "x": 1248,
+            "y": 684,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-folder:app/mailers",
@@ -1740,6 +1980,90 @@
       "lines": [
         {
           "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/appointments_controller.rb",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 496 168L641 168",
+          "arrow": {
+            "x": 648,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/comments_controller.rb",
+          "removed": false,
+          "path": "M480 159L480 196Q480 204 488 204L641 204",
+          "arrow": {
+            "x": 648,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/notes_controller.rb",
+          "removed": false,
+          "path": "M468 159L468 256Q468 264 476 264L641 264",
+          "arrow": {
+            "x": 648,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/pages_controller.rb",
+          "removed": false,
+          "path": "M456 159L456 316Q456 324 464 324L641 324",
+          "arrow": {
+            "x": 648,
+            "y": 324,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/patients_controller.rb",
+          "removed": false,
+          "path": "M444 159L444 376Q444 384 452 384L641 384",
+          "arrow": {
+            "x": 648,
+            "y": 384,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/payments_controller.rb",
+          "removed": false,
+          "path": "M432 159L432 436Q432 444 440 444L641 444",
+          "arrow": {
+            "x": 648,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/staff_controller.rb",
+          "removed": false,
+          "path": "M420 159L420 496Q420 504 428 504L641 504",
+          "arrow": {
+            "x": 648,
+            "y": 504,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
           "to": "ruby-folder:app/controllers",
           "removed": false,
           "path": "M504 144L605 144",
@@ -1753,6 +2077,30 @@
             "x": 543,
             "y": 135
           }
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers/admin",
+          "removed": false,
+          "path": "M408 159L408 592Q408 600 416 600L641 600",
+          "arrow": {
+            "x": 648,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers/api",
+          "removed": false,
+          "path": "M396 159L396 616Q396 624 404 624L630 624Q636 624 636 630L636 630Q636 636 642 636L641 636",
+          "arrow": {
+            "x": 648,
+            "y": 636,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-file:app/controllers/appointments_controller.rb",
@@ -2109,6 +2457,18 @@
             "x": 573,
             "y": 183
           }
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers/api/v1",
+          "removed": false,
+          "path": "M504 144L510 144Q516 144 516 150L516 160Q516 168 524 168L641 168",
+          "arrow": {
+            "x": 648,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -2683,6 +3043,18 @@
           }
         },
         {
+          "from": "ruby-file:app/models/appointment.rb",
+          "to": "ruby-folder:app/models/billing",
+          "removed": false,
+          "path": "M1248 180L1288 180Q1296 180 1296 188L1296 568Q1296 576 1288 576L1255 576",
+          "arrow": {
+            "x": 1248,
+            "y": 576,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/models/appointment_reminder_preference.rb",
           "to": "ruby-file:app/models/appointment.rb",
           "removed": false,
@@ -2747,6 +3119,18 @@
             "y": 192,
             "direction": "left"
           }
+        },
+        {
+          "from": "ruby-folder:app/models/billing",
+          "to": "ruby-file:app/models/appointment.rb",
+          "removed": false,
+          "path": "M828 576L822 576Q816 576 816 570L816 414Q816 408 810 408L810 408Q804 408 804 402L804 200Q804 192 812 192L821 192",
+          "arrow": {
+            "x": 828,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -3004,6 +3388,18 @@
       "lines": [
         {
           "from": "route-file:engines/reports/config/routes.rb",
+          "to": "ruby-folder:engines/reports/app/controllers",
+          "removed": false,
+          "path": "M336 144L342 144Q348 144 348 150L348 160Q348 168 356 168L473 168",
+          "arrow": {
+            "x": 480,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:engines/reports/config/routes.rb",
           "to": "ruby-folder:engines/reports/app/controllers/reports",
           "removed": false,
           "path": "M324 159L324 184Q324 192 332 192L509 192",
@@ -3017,6 +3413,18 @@
             "x": 405,
             "y": 183
           }
+        },
+        {
+          "from": "ruby-folder:engines/reports/app/controllers",
+          "to": "template-folder:engines/reports/app/views",
+          "removed": false,
+          "path": "M624 228L624 245",
+          "arrow": {
+            "x": 624,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "ruby-folder:engines/reports/app/controllers/reports",
@@ -3194,6 +3602,18 @@
           }
         },
         {
+          "from": "route-file:engines/reports/config/routes.rb",
+          "to": "ruby-folder:engines/reports/app/controllers/reports",
+          "removed": false,
+          "path": "M312 159L312 196Q312 204 320 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:engines/reports/app/controllers/reports/summaries_controller.rb",
           "to": "template-folder:engines/reports/app/views/reports/summaries",
           "removed": false,
@@ -3208,6 +3628,18 @@
             "x": 960,
             "y": 195
           }
+        },
+        {
+          "from": "ruby-folder:engines/reports/app/controllers/reports",
+          "to": "template-folder:engines/reports/app/views/reports/summaries",
+          "removed": false,
+          "path": "M900 168L952 168Q960 168 960 160L960 152Q960 144 968 144L1073 144",
+          "arrow": {
+            "x": 1080,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -3495,6 +3927,18 @@
           }
         },
         {
+          "from": "ruby-file:engines/reports/lib/reports.rb",
+          "to": "ruby-folder:engines/reports/lib/reports",
+          "removed": false,
+          "path": "M240 159L240 185",
+          "arrow": {
+            "x": 240,
+            "y": 192,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:engines/reports/lib/reports/engine.rb",
           "to": "ruby-file:engines/reports/lib/reports.rb",
           "removed": false,
@@ -3504,6 +3948,18 @@
             "y": 159,
             "direction": "up"
           }
+        },
+        {
+          "from": "ruby-folder:engines/reports/lib/reports",
+          "to": "ruby-file:engines/reports/lib/reports.rb",
+          "removed": false,
+          "path": "M252 192L252 166",
+          "arrow": {
+            "x": 252,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -4071,6 +4527,18 @@
         }
       ],
       "lines": [
+        {
+          "from": "ruby-file:engines/reports/app/controllers/reports/summaries_controller.rb",
+          "to": "template-folder:engines/reports/app/views/reports",
+          "removed": false,
+          "path": "M528 177L528 172Q528 168 532 168L713 168",
+          "arrow": {
+            "x": 720,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
         {
           "from": "ruby-file:engines/reports/app/controllers/reports/summaries_controller.rb",
           "to": "template-folder:engines/reports/app/views/reports/summaries",

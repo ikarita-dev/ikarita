@@ -626,6 +626,18 @@
           }
         },
         {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M312 159L312 196Q312 204 320 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "ruby-file:app/controllers/notes_controller.rb",
           "to": "ruby-file:app/models/note.rb",
           "removed": false,
@@ -683,6 +695,42 @@
             "x": 497,
             "y": 598
           }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M492 252L492 413",
+          "arrow": {
+            "x": 492,
+            "y": 420,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/helpers",
+          "to": "service:sentry",
+          "removed": false,
+          "path": "M840 384L856 384Q864 384 864 392L864 546Q864 552 858 552L858 552Q852 552 852 558L852 617",
+          "arrow": {
+            "x": 852,
+            "y": 624,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/models",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M624 540L624 617",
+          "arrow": {
+            "x": 624,
+            "y": 624,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
       "request": {

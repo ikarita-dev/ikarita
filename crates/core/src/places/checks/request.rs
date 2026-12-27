@@ -147,8 +147,8 @@ pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
     for line in lines() {
         let name = format!("the line {} -> {}", line.from, line.to);
         let mut points = corners(&line.path);
-        // Not to a box that `+N more` hides.
-        if placed.flow.is_some() && line.path.is_empty() && line.quiet {
+        // Not to a box that `+N more` hides, or to a file with no box (33i).
+        if line.path.is_empty() && line.quiet {
             let has_box = |part| placed.boxes.iter().any(|item| &item.part == part);
             if !(has_box(&line.from) && has_box(&line.to)) {
                 continue;

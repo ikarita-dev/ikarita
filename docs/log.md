@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- An open folder keeps each relation of its files for the card and for Impact, also with a file that has no box ([33i](/spec/33i-inside-a-folder.md), D1097). A hidden line gets its drawing only when something can show it ([12b](/spec/12b-page-map.md)). On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.
 - The snapshot is version 21 ([14a](/spec/14a-sharing.md), "The levels"; D1096): each value of a level is there one time, so the page of a large repository is smaller and no fact is left out. On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.
 - The view Impact says `Nothing in this picture uses X.` and `It uses no other part in this picture.` ([12c](/spec/12c-page-views.md)): it said `on the map`, which is false when a picture does not draw a relation.
 - The picture of a large folder is less tall ([33i](/spec/33i-inside-a-folder.md)): the tables and the services stand beside the files when the text is larger then, and many equal lines are one.

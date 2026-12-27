@@ -491,6 +491,18 @@
           }
         },
         {
+          "from": "js-folder:app/api",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M420 252L472 252Q480 252 480 244L480 152Q480 144 488 144L593 144",
+          "arrow": {
+            "x": 600,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
           "from": "js-folder:app/api/search",
           "to": "js-file:lib/content.ts",
           "removed": false,
@@ -500,6 +512,18 @@
             "y": 144,
             "direction": "right"
           }
+        },
+        {
+          "from": "js-folder:app/learn",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M408 336L408 330Q408 324 414 324L568 324Q576 324 576 316L576 152Q576 144 584 144L593 144",
+          "arrow": {
+            "x": 600,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "js-folder:app/learn/[slug]",
@@ -708,6 +732,18 @@
             "y": 336,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-folder:app/api/search",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M420 216L616 216Q624 216 624 208L624 166",
+          "arrow": {
+            "x": 624,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
       ],
       "request": {
@@ -1035,6 +1071,18 @@
             "y": 420,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-folder:app/learn/[slug]",
+          "to": "js-file:lib/content.ts",
+          "removed": false,
+          "path": "M396 216L396 200Q396 192 404 192L556 192Q564 192 564 184L564 152Q564 144 572 144L581 144",
+          "arrow": {
+            "x": 588,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
         }
       ],
       "request": {

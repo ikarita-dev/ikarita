@@ -1059,7 +1059,13 @@
       {
         "part": "php-app:packages/loyalty",
         "boxes": [],
-        "lines": []
+        "lines": [
+          {
+            "from": "php-app:.",
+            "to": "php-app:packages/loyalty",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "php-folder:app",

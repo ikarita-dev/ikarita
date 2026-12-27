@@ -566,8 +566,107 @@
       },
       {
         "part": "ruby-folder:app/controllers",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/services",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:app/views",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-folder:app/jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-folder:app/services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "template-folder:app/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/services",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/jobs",
+            "to": "service:s3",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/jobs",
@@ -584,6 +683,11 @@
         "lines": [
           {
             "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-folder:app/jobs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/jobs",
             "mark": "used-by-direct"
           },
@@ -624,6 +728,11 @@
             "from": "ruby-file:app/controllers/orders_controller.rb",
             "to": "ruby-folder:app/services",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
           },
           {
             "from": "ruby-folder:app/models",
@@ -669,6 +778,11 @@
         "lines": [
           {
             "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-folder:app/services",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/services",
             "mark": "used-by-direct"
           },
@@ -755,6 +869,11 @@
         "lines": [
           {
             "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "template-folder:app/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
             "to": "template-folder:app/views",
             "mark": "used-by-direct"
           }
@@ -1271,6 +1390,11 @@
             "mark": "uses-direct"
           },
           {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-folder:app/models/concerns",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-file:app/services/billing/refund.rb",
             "to": "ruby-file:app/models/order.rb",
             "mark": "used-by-direct"
@@ -1427,8 +1551,56 @@
       },
       {
         "part": "ruby-folder:app/models/concerns",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/orders_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/customer.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/customer.rb",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/concerns/priceable.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:app/models/customer.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-folder:app/models/concerns",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "used-by-indirect"
+          }
+        ]
       }
     ]
   },
@@ -1511,6 +1683,11 @@
             "mark": "uses-direct"
           },
           {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-folder:app/services/billing",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-file:app/services/billing/refund.rb",
             "to": "ruby-file:app/models/order.rb",
             "mark": "uses-indirect"
@@ -1542,6 +1719,11 @@
           },
           {
             "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
             "to": "ruby-file:app/models/order.rb",
             "mark": "used-by-direct"
           }
@@ -1583,13 +1765,86 @@
       },
       {
         "part": "ruby-folder:app/services",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/orders_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-folder:app/services/billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app/services/billing",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/orders_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-file:app/services/billing/refund.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/orders_controller.rb",
+            "to": "ruby-folder:app/services/billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "ruby-file:app/models/order.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "service:stripe",
@@ -1611,6 +1866,11 @@
           },
           {
             "from": "ruby-file:app/services/billing/refund.rb",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/services/billing",
             "to": "service:stripe",
             "mark": "used-by-direct"
           }

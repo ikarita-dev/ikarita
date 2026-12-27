@@ -3,13 +3,14 @@
 //! of the page compares the marks of the script with that file. The tool
 //! never calls it; the script in the page runs the walk.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use ikarita_model::StableName;
 
 use crate::flow::folder_box;
 use crate::levels::Level;
 use crate::neighbours::Graph;
+use crate::request::Request;
 
 /// The impact mark of a box or a line (07d).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -77,7 +78,18 @@ pub fn impact(levels: &[Level]) -> Vec<LevelImpact> {
 /// of now on the level (a removed part) has no impact.
 #[must_use]
 pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
-    let graph = Graph::new(level);
+    let graph = Graph::with_ends(level);
+    let frames = level.request.iter().flat_map(Request::folders);
+    let frames: HashMap<usize, Vec<usize>> = frames
+        .filter_map(|folder| {
+            let start = format!("{}/", folder.key());
+            let names = graph.names.iter().enumerate();
+            let inside = names.filter(|(_, name)| name.key().starts_with(&start));
+            let inside: Vec<usize> = inside.map(|(at, _)| at).collect();
+            let at = *graph.number.get(folder)?;
+            (!inside.is_empty()).then_some((at, inside))
+        })
+        .collect();
     let seeds: Vec<usize> = if level.open.as_ref() == Some(selected) {
         // The parts of now of the level: the bands code and store. In a flow,
         // also the files of the App with no part (33c).
@@ -89,7 +101,10 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
             .filter_map(|part| graph.number.get(part).copied())
             .collect()
     } else {
-        graph.number.get(selected).copied().into_iter().collect()
+        // A folder that shows its files stands for them (33i).
+        let own = graph.number.get(selected).copied();
+        let inside = own.and_then(|at| frames.get(&at)).into_iter().flatten();
+        own.into_iter().chain(inside.copied()).collect()
     };
     let mut impact = Impact {
         part: selected.clone(),
@@ -99,15 +114,24 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
     if seeds.is_empty() {
         return impact;
     }
-    let uses = graph.depths(&seeds, false);
-    let used_by = graph.depths(&seeds, true);
+    let stops: HashSet<usize> = frames.keys().copied().collect();
+    let uses = graph.depths(&seeds, false, &stops);
+    let used_by = graph.depths(&seeds, true, &stops);
     let seed: HashSet<usize> = seeds.iter().copied().collect();
     let result = |depth: Option<usize>| depth.filter(|depth| *depth > 0);
     // The boxes in the open folder `src/` have the marks, not the folder (33c).
     let folder = level.flow.as_ref().map(|flow| folder_box(&flow.source));
     let folder = folder.and_then(|name| graph.number.get(&name).copied());
-    for (at, name) in graph.names.iter().enumerate() {
-        if seed.contains(&at) || folder == Some(at) {
+    // A box in a folder that shows its files has the mark, not the folder.
+    let stands_for = |at: usize| {
+        frames.get(&at).is_some_and(|inside| {
+            let mut boxes = inside.iter().filter(|own| **own < graph.box_count);
+            boxes.any(|&own| result(uses[own]).or(result(used_by[own])).is_some())
+        })
+    };
+    let boxes = &graph.names[..graph.box_count];
+    for (at, name) in boxes.iter().enumerate() {
+        if seed.contains(&at) || folder == Some(at) || stands_for(at) {
             continue;
         }
         let mark = match (result(uses[at]), result(used_by[at])) {
@@ -120,13 +144,19 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
         };
         impact.boxes.push(((*name).clone(), mark));
     }
-    let in_uses = |at: usize| !seed.contains(&at) && folder != Some(at) && uses[at].is_some();
-    let in_used_by = |at: usize| !seed.contains(&at) && folder != Some(at) && used_by[at].is_some();
+    let is_marked = |at: usize| !seed.contains(&at) && folder != Some(at) && !stands_for(at);
+    let in_uses = |at: usize| is_marked(at) && uses[at].is_some();
+    let in_used_by = |at: usize| is_marked(at) && used_by[at].is_some();
+    // A line to a part with no box has no drawing.
+    let is_drawn = |at: usize| at < graph.box_count || level.open.as_ref() == Some(graph.names[at]);
     for line in level.lines_of_now() {
         let (Some(&from), Some(&to)) = (graph.number.get(&line.from), graph.number.get(&line.to))
         else {
             continue;
         };
+        if !is_drawn(from) || !is_drawn(to) {
+            continue;
+        }
         let mark = if seed.contains(&from) && seed.contains(&to) {
             continue;
         } else if seed.contains(&from) {

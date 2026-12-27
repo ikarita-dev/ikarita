@@ -1136,6 +1136,11 @@
             "from": "js-file:app/bikes/page.tsx",
             "to": "js-app:packages/money",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1240,6 +1245,16 @@
             "mark": "uses-direct"
           },
           {
+            "from": "js-folder:app/bikes",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "js-folder:app/repairs/new",
             "to": "js-file:db/repairs.ts",
             "mark": "used-by-direct"
@@ -1252,6 +1267,10 @@
           {
             "part": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
           },
           {
             "part": "js-file:db/repairs.ts",
@@ -1268,18 +1287,97 @@
             "from": "js-file:db/repairs.ts",
             "to": "database:postgresql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "js-folder:app/bikes",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/repairs",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/repairs/new",
@@ -1583,18 +1681,68 @@
             "from": "js-file:db/repairs.ts",
             "to": "database:postgresql",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "js-folder:app/repairs",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/repairs/new",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
