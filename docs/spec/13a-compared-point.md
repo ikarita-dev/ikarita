@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:18:20+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -345,8 +345,9 @@ size and the time of the file are still those in the index, and the file is not
 newer than the index, the file is as in the index, and the content of the index
 decides (its letter, its lines). Git LFS and a line-end filter so give the same
 map as before. One limit: a file that a program wrote again with no change counts
-as changed until the next `git status` of the person. For Git LFS the map also
-compares the pointer, so there this limit does not show.
+as changed until the next `git status` of the person. This is so for Git LFS too:
+the hash of the map uses the pointer, but `comment --since` and Change take the list of
+the changed files, and name the file (seen with a stand-in for Git LFS).
 
 **A very large file (D1084).** A file over 20 MB in one of the two points has no
 hunks (`core.bigFileThreshold=20m`): each of its lines counts as changed. Else
