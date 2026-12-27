@@ -22,11 +22,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · path in the code · [`src/main.rs:11`](../../../../src/main.rs#L11)
-- [module `ikarita::cli`](cli.md) · approximate · path in the code · [`src/main.rs:34`](../../../../src/main.rs#L34)
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/main.rs:21`](../../../../src/main.rs#L21)
-- [module `ikarita::defects`](defects.md) · approximate · path in the code · [`src/main.rs:22`](../../../../src/main.rs#L22)
-- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/main.rs:14`](../../../../src/main.rs#L14)
+- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · path in the code · [`src/main.rs:10`](../../../../src/main.rs#L10)
+- [module `ikarita::cli`](cli.md) · approximate · path in the code · [`src/main.rs:28`](../../../../src/main.rs#L28)
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/main.rs:20`](../../../../src/main.rs#L20)
+- [module `ikarita::defects`](defects.md) · approximate · path in the code · [`src/main.rs:21`](../../../../src/main.rs#L21)
+- [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/main.rs:13`](../../../../src/main.rs#L13)
 
 Indirect: 46 more parts, through the parts above.
 

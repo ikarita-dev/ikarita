@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T04:23:35+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -176,7 +176,9 @@ Before its first other git call, a command that needs a repository runs
   messages are in English. A number has no separator of thousands.
 - When standard output is closed (for example by `| head`), the command
   stops with no message and exit 2, after the work that it already did.
-  A standard output that is closed at the start (`>&-`) stops it at once.
+  A standard output that is `/dev/null`, or that is closed at the start
+  (`>&-`), is one that nobody reads: the command does its work, and its
+  exit code is the answer (D1102).
 
 ## Colour
 
