@@ -33,6 +33,8 @@ function startMap(data) {
   });
   const links = readLinks(data);
   const state = { view: 'structure', open: data.homeOpen, sel: null, commit: null, follow: null };
+  // The App whose picture is also the one of the repository (07b), else null.
+  const top = pictures.of(data.homeOpen).places.path[1] ? null : data.homeOpen;
   const inChange = () => state.view === 'change';
   const address = (more) => canonical({ ...state, follow: state.follow === null ? null : world.reach.routes[state.follow].item.label, ...more }, data.homeOpen);
   let impact = null;
@@ -41,7 +43,7 @@ function startMap(data) {
   // The box that the last click opened: Escape goes back to it (D243).
   let clicked = null;
 
-  const levelOf = (open) => levels.get(open);
+  const levelOf = (open) => levels.get(open ?? top);
   // A removed part shows at the box of its highest removed ancestor (12f).
   function removedPlace(name) {
     let part = removed.get(name);
@@ -50,6 +52,7 @@ function startMap(data) {
   }
   const map = {
     homeOpen: data.homeOpen,
+    top,
     hasCommits: data.served,
     isPart: (name) => parts.has(name),
     isRemoved: (name) => removed.has(name),
@@ -65,7 +68,7 @@ function startMap(data) {
     inFolder: (open, name) => held.has(name) && name !== open && isIn(drawn, name, open),
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
       || quietPlaces(levelOf(open).places, models.plain).some((place) => place.part === name)
-      || pictures.of(open, view).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
+      || pictures.of(open ?? top, view).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
   };
 
   function showLegendFor() {
@@ -121,7 +124,7 @@ function startMap(data) {
     get view() { return state.view; },
     get commit() { return state.commit; },
     nodes: models.plain.nodes,
-    parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
+    parts, removed, levels, change, links, top, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
     get reach() { return reach(); },
     ways: readWays(data),
@@ -139,7 +142,7 @@ function startMap(data) {
   world.edit = (part, texts) => texts;
   const why = atServer?.({ data, svg, world, models, parts, state, go, drawMap });
   const tree = makeTree(byId('aside'), {
-    models, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
+    models, top, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), inChange()) > 0,
@@ -177,7 +180,7 @@ function startMap(data) {
   }
 
   function drawFacts() {
-    showFacts(byId('facts'), levelOf(state.open), [legendButton], data.now.notRead || [], parts);
+    showFacts(byId('facts'), levelOf(state.open), [legendButton], (state.open === top && data.now.notRead) || [], parts);
   }
 
   // The selected box shows left of the small card (12b, "Showing a box").
@@ -201,6 +204,7 @@ function startMap(data) {
   // of the history), redraw (the same position again), first (the start), follow (the number of an address:
   // each other change leaves it, 35a), keyboard }.
   function go(next, how = {}) {
+    next.open ??= top;
     const follow = how.follow ?? (how.redraw ? state.follow : null);
     const commit = next.commit ?? null;
     let other = how.redraw || follow !== state.follow || commit !== state.commit;
@@ -232,7 +236,7 @@ function startMap(data) {
     notices = (how.redraw ? notices : []).concat(how.notices || []);
     showNote(note, data, change, state, notices, impact, state.sel === null ? '' : drawn.get(state.sel).label, impact && drawn.get(state.sel)?.quiet && routeCount(models.plain.nodes.get(state.sel), world));
     tree.show({ ...state });
-    showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
+    showPath(byId('path'), data, parts, state.open, top, pathActions, level && !how.first);
     if (follow !== null) showWay(how.keyboard);
     else if (reasons && state.sel === null) why.show(card);
     else card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);
@@ -275,7 +279,7 @@ function startMap(data) {
     else if (card.isLarge()) card.makeSmall();
     else if (state.sel !== null || state.follow !== null) select(null);
     else if (inChange() && state.commit !== null) why.choose(null);
-    else if (state.open !== null) {
+    else if (state.open !== top) {
       const before = boxAbove();
       const parent = parts.get(before)?.parent ?? null;
       go({ ...state, open: levelOf(parent) ? parent : null, sel: null });

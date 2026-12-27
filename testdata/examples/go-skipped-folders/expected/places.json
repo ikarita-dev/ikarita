@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-skipped-folders",
-          "x": 57.3,
+          "x": 152.6,
           "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/depot",
-          "x": 255.7,
-          "y": 30,
-          "width": 174.6,
+          "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M343 64C343 95 190.8 95 190.8 126L190.8 142L190.8 148",
+      "contains": "M243.8 64C243.8 95 190.8 95 190.8 126L190.8 142L190.8 148",
       "boxes": [
         {
           "part": "go-package:.",

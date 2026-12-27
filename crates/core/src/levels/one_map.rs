@@ -198,6 +198,7 @@ pub(crate) fn level(
         boxes: all_boxes.into_values().collect(),
         lines: all_lines.into_values().collect(),
         facts,
+        more_outside: 0,
         path,
         request: None,
         flow: None,

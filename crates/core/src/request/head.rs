@@ -74,6 +74,10 @@ impl LevelPicture {
             let part = folder.part.and_then(|at| map.parts.get(at));
             part.map(|part| &part.name)
         };
+        let is_beside = |name: &StableName| {
+            let mut boxes = self.boxes.iter();
+            boxes.any(|item| item.band == Band::Beside && item.part == *name)
+        };
         self.quiet = top
             .folders
             .iter()
@@ -88,6 +92,9 @@ impl LevelPicture {
                         || !drawn.iter().any(|(part, path)| {
                             has_box(folder, part, path) || carried(folder) == Some(&part.name)
                         }))
+                    && !drawn
+                        .iter()
+                        .any(|(part, path)| is_beside(&part.name) && has_box(folder, part, path))
             })
             .cloned()
             .collect();

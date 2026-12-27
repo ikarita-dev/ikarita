@@ -273,13 +273,13 @@
     },
     {
       "open": "crate:library-desk",
-      "width": 1356,
+      "width": 1308,
       "height": 700,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 60,
-        "width": 1248,
+        "width": 1200,
         "height": 468,
         "heightNow": 468
       },
@@ -294,21 +294,13 @@
         {
           "name": null,
           "text": "rust-request-library",
-          "x": 533.2,
+          "x": 585,
           "y": 12,
-          "width": 180,
-          "height": 34
-        },
-        {
-          "name": "crate:library-desk",
-          "text": "library-desk",
-          "x": 747.2,
-          "y": 12,
-          "width": 135.6,
+          "width": 198,
           "height": 34
         }
       ],
-      "contains": "M815 46V60",
+      "contains": "M684 46V60",
       "boxes": [
         {
           "part": "dir:src",
@@ -568,9 +560,42 @@
           "width": 204,
           "height": 96,
           "text": "6 tables"
+        },
+        {
+          "part": "crate:ledger",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 580,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
+        {
+          "from": "crate:ledger",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M426 676L426 682Q426 688 420 688L204 688Q198 688 198 682L198 683",
+          "arrow": {
+            "x": 198,
+            "y": 676,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "dir:src",
+          "to": "crate:ledger",
+          "removed": false,
+          "path": "M426 516L426 573",
+          "arrow": {
+            "x": 426,
+            "y": 580,
+            "direction": "down"
+          }
+        },
         {
           "from": "dir:src",
           "to": "database:postgresql",
@@ -623,7 +648,7 @@
           "from": "module:library-desk::admin",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M564 193L598 193Q606 193 606 201L606 538Q606 546 598 546L206 546Q198 546 198 554L198 573",
+          "path": "M564 193L598 193Q606 193 606 201L606 530Q606 538 598 538L206 538Q198 538 198 546L198 573",
           "arrow": {
             "x": 198,
             "y": 580,
@@ -755,7 +780,7 @@
           "from": "module:library-desk::error",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M300 306L316 306Q324 306 324 314L324 538Q324 546 316 546L206 546Q198 546 198 554L198 573",
+          "path": "M300 306L316 306Q324 306 324 314L324 530Q324 538 316 538L206 538Q198 538 198 546L198 573",
           "arrow": {
             "x": 198,
             "y": 580,
@@ -815,7 +840,7 @@
           "from": "module:library-desk::members",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M564 437L598 437Q606 437 606 445L606 538Q606 546 598 546L206 546Q198 546 198 554L198 573",
+          "path": "M564 437L598 437Q606 437 606 445L606 530Q606 538 598 538L206 538Q198 538 198 546L198 573",
           "arrow": {
             "x": 198,
             "y": 580,
@@ -875,7 +900,7 @@
           "from": "module:library-desk::notify",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M852 179L858 179Q864 179 864 185L864 538Q864 546 856 546L206 546Q198 546 198 554L198 573",
+          "path": "M852 179L858 179Q864 179 864 185L864 530Q864 538 856 538L206 538Q198 538 198 546L198 573",
           "arrow": {
             "x": 198,
             "y": 580,
@@ -899,7 +924,7 @@
           "from": "module:library-desk::report",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M300 486L316 486Q324 486 324 494L324 538Q324 546 316 546L206 546Q198 546 198 554L198 573",
+          "path": "M300 486L316 486Q324 486 324 494L324 530Q324 538 316 538L206 538Q198 538 198 546L198 573",
           "arrow": {
             "x": 198,
             "y": 580,
@@ -1043,7 +1068,7 @@
           "from": "module:library-desk::shelf",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M852 246L858 246Q864 246 864 252L864 538Q864 546 856 546L206 546Q198 546 198 554L198 573",
+          "path": "M852 246L858 246Q864 246 864 252L864 530Q864 538 856 538L206 538Q198 538 198 546L198 573",
           "arrow": {
             "x": 198,
             "y": 580,
@@ -1055,7 +1080,7 @@
           "from": "module:library-desk::state",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M300 270L316 270Q324 270 324 278L324 538Q324 546 316 546L206 546Q198 546 198 554L198 573",
+          "path": "M300 270L316 270Q324 270 324 278L324 530Q324 538 316 538L206 538Q198 538 198 546L198 573",
           "arrow": {
             "x": 198,
             "y": 580,
@@ -1154,23 +1179,17 @@
         }
       },
       "quiet": {
-        "width": 180,
+        "width": 132,
         "boxes": [
-          [
-            "crates/ledger",
-            1140,
-            96,
-            "for admin.rs"
-          ],
           [
             "migrations",
             1140,
-            146
+            96
           ],
           [
             "queries",
             1140,
-            196
+            146
           ]
         ]
       },
@@ -1260,29 +1279,21 @@
         {
           "name": null,
           "text": "rust-request-library",
-          "x": 201.7,
+          "x": 277.5,
           "y": 30,
           "width": 180,
           "height": 34
         },
         {
-          "name": "crate:library-desk",
-          "text": "library-desk",
-          "x": 415.7,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        },
-        {
           "name": "module:library-desk::books",
           "text": "books",
-          "x": 567.3,
+          "x": 491.5,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M607.8 64C607.8 95 270.8 95 270.8 126L270.8 142L270.8 148",
+      "contains": "M532 64C532 95 270.8 95 270.8 126L270.8 142L270.8 148",
       "boxes": [
         {
           "part": "module:library-desk::books::pages",
@@ -1433,18 +1444,18 @@
     },
     {
       "open": "module:library-desk::members",
-      "width": 523,
+      "width": 394,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 94.1,
+        "x": 30,
         "y": 134,
         "width": 334,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 108.1,
+        "x": 44,
         "y": 148,
         "width": 200,
         "height": 28,
@@ -1454,29 +1465,21 @@
         {
           "name": null,
           "text": "rust-request-library",
-          "x": 30,
+          "x": 41.7,
           "y": 30,
           "width": 180,
           "height": 34
         },
         {
-          "name": "crate:library-desk",
-          "text": "library-desk",
-          "x": 244,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        },
-        {
           "name": "module:library-desk::members",
           "text": "members",
-          "x": 395.6,
+          "x": 255.7,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M443.9 64C443.9 95 208.1 95 208.1 126L208.1 142L208.1 148",
+      "contains": "M304 64C304 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "module:library-desk::members::store",
@@ -1484,7 +1487,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 159.1,
+          "x": 95,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1495,7 +1498,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 160.9,
+          "x": 96.8,
           "y": 396,
           "width": 200.4,
           "height": 54
@@ -1506,9 +1509,9 @@
           "from": "module:library-desk::members::store",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M261.1 298L261.1 318L261.1 334L261.1 389",
+          "path": "M197 298L197 318L197 334L197 389",
           "arrow": {
-            "x": 261.1,
+            "x": 197,
             "y": 396,
             "direction": "down"
           }

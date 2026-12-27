@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "js-one-package",
-          "x": 86.4,
+          "x": 146.6,
           "y": 30,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": "shop-web",
-          "x": 253.6,
-          "y": 30,
-          "width": 104.4,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M305.8 64C305.8 95 169.2 95 169.2 126L169.2 142L169.2 148",
+      "contains": "M222.2 64C222.2 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "js-folder:src",
@@ -100,18 +92,18 @@
     },
     {
       "open": "js-folder:src",
-      "width": 420,
+      "width": 366,
       "height": 478,
       "rowCount": 4,
       "frame": {
-        "x": 57.2,
+        "x": 30,
         "y": 134,
         "width": 305.2,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 71.2,
+        "x": 44,
         "y": 148,
         "width": 171.2,
         "height": 28,
@@ -121,29 +113,21 @@
         {
           "name": null,
           "text": "js-one-package",
-          "x": 30,
+          "x": 63,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "shop-web",
-          "x": 197.2,
-          "y": 30,
-          "width": 86.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 317.6,
+          "x": 230.2,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M353.6 64C353.6 95 156.8 95 156.8 126L156.8 142L156.8 148",
+      "contains": "M266.2 64C266.2 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "js-file:src/main.tsx",
@@ -151,7 +135,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 107.8,
+          "x": 80.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -162,7 +146,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 107.8,
+          "x": 80.6,
           "y": 352,
           "width": 204,
           "height": 96
@@ -173,9 +157,9 @@
           "from": "js-file:src/main.tsx",
           "to": "js-file:src/Cart.tsx",
           "removed": false,
-          "path": "M209.8 298L209.8 345",
+          "path": "M182.6 298L182.6 345",
           "arrow": {
-            "x": 209.8,
+            "x": 182.6,
             "y": 352,
             "direction": "down"
           }

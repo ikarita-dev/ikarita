@@ -1,0 +1,8 @@
+{
+  "name": "@bike-desk/reminders",
+  "private": true,
+  "description": "Sends a reminder for each repair that waits for its owner. Runs each morning.",
+  "scripts": { "deploy": "wrangler deploy" },
+  "dependencies": { "@bike-desk/mail": "workspace:*", "drizzle-orm": "^0.45.0" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

@@ -310,14 +310,25 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
 }
 
 fn ends(placed: &LevelPlaces, line: &LinePlace, points: &[(f64, f64)], name: &str) -> Vec<String> {
-    let on_side = |part: &ikarita_model::StableName, (x, y): (f64, f64)| {
-        placed.boxes.iter().filter(|b| &b.part == part).any(|item| {
-            let rect = Rect::of(item);
-            let x_side = near(x, rect.x) || near(x, rect.right());
-            let y_side = near(y, rect.y) || near(y, rect.bottom());
-            (x_side && y > rect.y && y < rect.bottom())
-                || (y_side && x > rect.x && x < rect.right())
-        })
+    let is_on = |rect: Rect, (x, y): (f64, f64)| {
+        let x_side = near(x, rect.x) || near(x, rect.right());
+        let y_side = near(y, rect.y) || near(y, rect.bottom());
+        (x_side && y > rect.y && y < rect.bottom()) || (y_side && x > rect.x && x < rect.right())
+    };
+    // The box of the App itself is its frame (D1078).
+    let frame = placed.frame.as_ref().map(|frame| Rect {
+        x: frame.x.value(),
+        y: frame.y.value(),
+        width: frame.width.value(),
+        height: frame.height.value(),
+    });
+    let on_side = |part: &ikarita_model::StableName, at: (f64, f64)| {
+        let is_app = Some(part) == placed.open.as_ref();
+        let boxes = placed.boxes.iter().filter(|b| &b.part == part);
+        let rects = boxes
+            .map(Rect::of)
+            .chain(frame.into_iter().filter(|_| is_app));
+        rects.into_iter().any(|rect| is_on(rect, at))
     };
     let mut problems = Vec::new();
     if !on_side(&line.from, points[0]) || !on_side(&line.to, points[points.len() - 1]) {

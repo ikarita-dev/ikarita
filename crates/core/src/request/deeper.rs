@@ -78,7 +78,14 @@ impl Level {
         let app = self.open.as_ref().and_then(|open| app_of(map, open));
         let app = app.filter(|_| self.request.is_none());
         let Some(app) = app.filter(|app| apps_with_request(map).contains(&app.name)) else {
-            return places(&picture.with_top(map, facts, tree));
+            let mut picture = picture.with_top(map, facts, tree);
+            if let (1.., Some(head)) = (self.more_outside, &mut picture.head) {
+                head.push_str(&format!(
+                    " · {} more outside, in the list",
+                    self.more_outside
+                ));
+            }
+            return places(&picture);
         };
         name_folders(&mut picture, facts, &app.name);
         let picture = picture.with_top(map, facts, tree);

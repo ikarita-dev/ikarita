@@ -837,6 +837,11 @@
         ]
       },
       {
+        "part": "recurring-task:clear_solid_queue_finished_jobs",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "recurring-task:water_plants",
         "boxes": [
           {
@@ -1212,6 +1217,11 @@
             "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "whenever-job:1.day, at: \"4:30 am\"",
+        "boxes": [],
+        "lines": []
       }
     ]
   },

@@ -5,7 +5,7 @@
 
 const { test, expect } = require('../support/test');
 const { inPage, afterFit } = require('../support/checks');
-const { pages, snapshot, canonical, watch, open, goTo, selectBox } = require('../support/page');
+const { pages, snapshot, canonical, shownLevels, watch, open, goTo, selectBox } = require('../support/page');
 
 const APP = 'ruby-app:shop';
 const SERVICE = 'gem-service:stripe';
@@ -63,7 +63,7 @@ for (const ground of ['ink', 'paper']) {
     await open(page, file, '');
     if (ground === 'paper') await page.click('#ground [data-ground="paper"]');
     const problems = [];
-    for (const { open: level, places } of data.levels) {
+    for (const { open: level, places } of shownLevels(data)) {
       for (const view of ['structure', 'change', 'impact']) {
         for (const sel of [null, ...places.boxes.map((place) => place.part)]) {
           const text = canonical({ view, open: level, sel }, data.homeOpen);

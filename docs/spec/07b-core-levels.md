@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:33:00+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -149,7 +149,7 @@ The places get one `LevelPicture` for each level. This interface is fixed:
 LevelPicture { open: StableName | null, boxes: [Box], lines: [Line] }
 Box  { part, band, removed: bool }
 Line { from, to, removed: bool }          // "from uses to"
-band = "code" | "store" | "job" | "uses-level" | "used-by-level"
+band = "code" | "store" | "job" | "beside" | "uses-level" | "used-by-level"
 ```
 
 ## The boxes and lines of one map
@@ -248,7 +248,8 @@ counts and the entries of `notLookedFor` (see
   position (see
   [The interactive page: the position](/spec/12f-page-position-keys.md)). A
   click on "ikarita" goes home (D104).
-- The path, the tree and the Escape key can still show level 1 (D109). The
+- The path, the tree and the Escape key can still show level 1 (D109),
+  when it is another picture than home (D1078). The
   automatic open applies only at the start and at home.
 
 Example: in `rust-one-crate`, level 1 has one crate and no data store. When
@@ -256,6 +257,35 @@ that crate has modules, home has it open; else home is level 1. `example-shop` h
 home is level 1 with nothing open. When one App answers the requests of the
 repository, home has that App open: the rule and its exceptions are in
 [33f](/spec/33f-request-map-rails.md), "The first picture" (D887, D899, D909).
+
+## One picture for the App in the root folder
+
+When home has an App of the root folder open, its picture is also the one
+of the repository (D1078). Before, the page had two pictures with the same
+name, and the first row of the tree opened the one that says less. The
+picture of the App also has, below its frame:
+
+- Each other App of level 1, in the band `beside`: a full box with its
+  kind, its name, the first sentence of its description and `N inside ›`.
+  With more than six of them, only the ones that are no library; with more
+  than six of these, none. The top folder of an App with no box keeps its
+  quiet box, which opens the picture of the folder.
+- Each data store of level 1, and the first six services and web addresses
+  that no part of the App uses, by stable name, the services first.
+- The jobs, at most six with the ones that the picture already has.
+- The number of the others in the head: `3 more outside, in the list`. The
+  list has each of them under `Outside the folder`.
+- The lines of level 1 between two of these boxes. A box that only the App
+  itself uses, or a job that runs the App, has a line from or to the frame
+  of the App. A service that only a file of the App names keeps its words
+  and has no line (D898). With more than three jobs to one box, their lines
+  show only with their box (D775).
+
+The change of another App has its mark there, also when nothing in the App
+changed. An App with neither a request nor a flow (33a, 33c) keeps both
+pictures when level 1 has a box that its picture has not: the picture of
+08a has no place for it. A repository whose home is level 1, or an App in
+another folder, keeps both pictures: the view from outside helps there.
 
 # The neighbours of a part
 
@@ -328,6 +358,7 @@ stable names:
 | D40, D43 | The neighbours of a part |
 | D41 | The levels |
 | D42, D104, D109 | Where the page starts |
+| D1078 | One picture for the App in the root folder |
 | D46 | The data of a level for the views |
 | D48 | The lines of a level; The neighbours of a part |
 | D49 | The neighbours of a part |

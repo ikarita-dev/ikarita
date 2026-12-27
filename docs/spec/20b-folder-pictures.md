@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T11:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:33:00+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -46,12 +46,11 @@ the reader is, and the card of the open part has its content.
 - It is the first row, row 0. Its boxes are, from the left: the
   repository, then each folder and part of the chain from the first
   picture down to the open one (the holder chain of `20a`, then the
-  parents of 07b). On the first picture it has one box. An App with the
-  stable name key `.` whose label is the name of the repository (D427) is
-  no box of its own: the box of the repository stands for it (D429), when
-  it is the only App with the key `.`. Beside another one, it has its own
-  box, whose text is its kind word and its label (`Rails app shop`,
-  D436).
+  parents of 07b). On the first picture it has one box. The App in the
+  root folder whose picture is the one of the repository is no box of its
+  own: the box of the repository stands for it (07b, D1078). Each other App
+  has its own box; when its label is the name of the repository (D427), the
+  text is its kind word and its label (`Rails app shop`, D436).
 - A **path box** is 34 points high. Its text is one line, 600 13px: the
   name of the repository, the label of a folder with its final `/`
   (`crates/`), as the head, the tree and the path of the bar write it

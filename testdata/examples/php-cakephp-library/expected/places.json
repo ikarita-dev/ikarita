@@ -70,18 +70,18 @@
     },
     {
       "open": "config-folder:config",
-      "width": 461,
+      "width": 402,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 59.9,
+        "x": 30,
         "y": 134,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 73.9,
+        "x": 44,
         "y": 148,
         "width": 207.2,
         "height": 28,
@@ -91,29 +91,21 @@
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 30,
+          "x": 53.1,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "config-folder:config",
           "text": "config",
-          "x": 342.2,
+          "x": 259.3,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M386.6 64C386.6 95 177.5 95 177.5 126L177.5 142L177.5 148",
+      "contains": "M303.7 64C303.7 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "route-file:config/routes.php",
@@ -121,7 +113,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 128.5,
+          "x": 98.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -132,7 +124,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 144.5,
+          "x": 114.6,
           "y": 396,
           "width": 172,
           "height": 54
@@ -143,9 +135,9 @@
           "from": "route-file:config/routes.php",
           "to": "php-folder:src",
           "removed": false,
-          "path": "M230.5 298L230.5 318L230.5 334L230.5 389",
+          "path": "M200.6 298L200.6 318L200.6 334L200.6 389",
           "arrow": {
-            "x": 230.5,
+            "x": 200.6,
             "y": 396,
             "direction": "down"
           }
@@ -175,21 +167,13 @@
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 460.9,
+          "x": 504.9,
           "y": 24,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 667.1,
-          "y": 24,
-          "width": 72,
+          "width": 190.2,
           "height": 34
         }
       ],
-      "contains": "M703.1 58V84",
+      "contains": "M600 58V84",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -490,18 +474,18 @@
     },
     {
       "open": "php-folder:plugins",
-      "width": 469,
+      "width": 402,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 63.8,
+        "x": 30,
         "y": 242,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 77.8,
+        "x": 44,
         "y": 256,
         "width": 207.2,
         "height": 28,
@@ -511,29 +495,21 @@
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 30,
+          "x": 49.2,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:plugins",
           "text": "plugins",
-          "x": 342.2,
+          "x": 255.4,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M390.5 64C390.5 87 337.4 87 337.4 110L337.4 180C337.4 207 181.4 207 181.4 234L181.4 250L181.4 256",
+      "contains": "M303.7 64L303.6 110L303.6 180C303.6 207 147.6 207 147.6 234L147.6 250L147.6 256",
       "boxes": [
         {
           "part": "php-folder:src",
@@ -541,7 +517,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 148.4,
+          "x": 114.6,
           "y": 118,
           "width": 172,
           "height": 54
@@ -552,7 +528,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 132.4,
+          "x": 98.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -563,7 +539,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 148.4,
+          "x": 114.6,
           "y": 504,
           "width": 172,
           "height": 54
@@ -574,9 +550,9 @@
           "from": "php-folder:plugins/Fines",
           "to": "database:mysql",
           "removed": false,
-          "path": "M234.4 406L234.4 426L234.4 442L234.4 497",
+          "path": "M200.6 406L200.6 426L200.6 442L200.6 497",
           "arrow": {
-            "x": 234.4,
+            "x": 200.6,
             "y": 504,
             "direction": "down"
           }
@@ -585,9 +561,9 @@
           "from": "php-folder:plugins/Fines",
           "to": "php-folder:src",
           "removed": false,
-          "path": "M201.7 179C201.7 206.5 300.4 206.5 300.4 234L300.4 250L300.4 248L300.4 292C300.4 301 195.6 301 195.6 310",
+          "path": "M167.9 179C167.9 206.5 266.6 206.5 266.6 234L266.6 250L266.6 248L266.6 292C266.6 301 161.8 301 161.8 310",
           "arrow": {
-            "x": 201.7,
+            "x": 167.9,
             "y": 172,
             "direction": "up"
           }
@@ -596,9 +572,9 @@
           "from": "php-folder:src",
           "to": "php-folder:plugins/Fines",
           "removed": false,
-          "path": "M267.1 172C267.1 203 303.6 203 303.6 234L303.6 250L303.6 248L303.6 292C303.6 297.5 273.2 297.5 273.2 303",
+          "path": "M233.3 172C233.3 203 269.8 203 269.8 234L269.8 250L269.8 248L269.8 292C269.8 297.5 239.4 297.5 239.4 303",
           "arrow": {
-            "x": 273.2,
+            "x": 239.4,
             "y": 310,
             "direction": "down"
           }
@@ -607,18 +583,18 @@
     },
     {
       "open": "php-folder:plugins/Fines",
-      "width": 566,
+      "width": 460,
       "height": 738,
       "rowCount": 6,
       "frame": {
-        "x": 123.1,
+        "x": 70.1,
         "y": 242,
         "width": 319.6,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 137.1,
+        "x": 84.1,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -634,17 +610,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:plugins",
           "text": "plugins",
-          "x": 342.2,
+          "x": 236.2,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -652,13 +620,13 @@
         {
           "name": "php-folder:plugins/Fines",
           "text": "Fines",
-          "x": 454.8,
+          "x": 348.8,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M495.3 64C495.3 87 383.3 87 383.3 110L383.3 180C383.3 207 229.9 207 229.9 234L229.9 250L229.9 256",
+      "contains": "M389.3 64C389.3 87 332.9 87 332.9 110L332.9 180C332.9 207 176.9 207 176.9 234L176.9 250L176.9 256",
       "boxes": [
         {
           "part": "php-folder:src",
@@ -666,7 +634,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 196.9,
+          "x": 143.9,
           "y": 118,
           "width": 172,
           "height": 54
@@ -677,7 +645,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 180.9,
+          "x": 127.9,
           "y": 310,
           "width": 204,
           "height": 96
@@ -688,7 +656,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 180.9,
+          "x": 127.9,
           "y": 460,
           "width": 204,
           "height": 96
@@ -699,7 +667,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 196.9,
+          "x": 143.9,
           "y": 654,
           "width": 172,
           "height": 54
@@ -710,9 +678,9 @@
           "from": "php-folder:plugins/Fines/src",
           "to": "database:mysql",
           "removed": false,
-          "path": "M244.1 406C244.1 429 163.9 429 163.9 452L163.9 564L163.9 576L163.9 592C163.9 619.5 282.9 619.5 282.9 647",
+          "path": "M191.1 406C191.1 429 110.9 429 110.9 452L110.9 564L110.9 576L110.9 592C110.9 619.5 229.9 619.5 229.9 647",
           "arrow": {
-            "x": 282.9,
+            "x": 229.9,
             "y": 654,
             "direction": "down"
           }
@@ -721,9 +689,9 @@
           "from": "php-folder:plugins/Fines/src",
           "to": "php-folder:src",
           "removed": false,
-          "path": "M250.2 179C250.2 206.5 338.1 206.5 338.1 234L338.1 250L338.1 248L338.1 292C338.1 301 244.1 301 244.1 310",
+          "path": "M197.2 179C197.2 206.5 285.1 206.5 285.1 234L285.1 250L285.1 248L285.1 292C285.1 301 191.1 301 191.1 310",
           "arrow": {
-            "x": 250.2,
+            "x": 197.2,
             "y": 172,
             "direction": "up"
           }
@@ -732,9 +700,9 @@
           "from": "php-folder:plugins/Fines/src",
           "to": "template-folder:plugins/Fines/templates",
           "removed": false,
-          "path": "M321.7 406C321.7 429.5 282.9 429.5 282.9 453",
+          "path": "M268.7 406C268.7 429.5 229.9 429.5 229.9 453",
           "arrow": {
-            "x": 282.9,
+            "x": 229.9,
             "y": 460,
             "direction": "down"
           }
@@ -743,9 +711,9 @@
           "from": "php-folder:src",
           "to": "php-folder:plugins/Fines/src",
           "removed": false,
-          "path": "M315.6 172C315.6 203 341.3 203 341.3 234L341.3 250L341.3 248L341.3 292C341.3 297.5 321.7 297.5 321.7 303",
+          "path": "M262.6 172C262.6 203 288.3 203 288.3 234L288.3 250L288.3 248L288.3 292C288.3 297.5 268.7 297.5 268.7 303",
           "arrow": {
-            "x": 321.7,
+            "x": 268.7,
             "y": 310,
             "direction": "down"
           }
@@ -754,18 +722,18 @@
     },
     {
       "open": "php-folder:plugins/Fines/src",
-      "width": 663,
+      "width": 582,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 70.4,
+        "x": 30,
         "y": 242,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 84.4,
+        "x": 44,
         "y": 256,
         "width": 171.2,
         "height": 28,
@@ -775,23 +743,15 @@
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 30,
+          "x": 42.6,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:plugins",
           "text": "plugins",
-          "x": 342.2,
+          "x": 248.8,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -799,7 +759,7 @@
         {
           "name": "php-folder:plugins/Fines",
           "text": "Fines",
-          "x": 454.8,
+          "x": 361.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -807,13 +767,13 @@
         {
           "name": "php-folder:plugins/Fines/src",
           "text": "src",
-          "x": 560.8,
+          "x": 467.4,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M596.8 64C596.8 87 434.4 87 434.4 110L434.4 180C434.4 207 170 207 170 234L170 250L170 256",
+      "contains": "M503.4 64C503.4 87 394 87 394 110L394 180C394 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "php-folder:src",
@@ -821,7 +781,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 245.4,
+          "x": 205,
           "y": 118,
           "width": 172,
           "height": 54
@@ -832,7 +792,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 110.4,
+          "x": 70,
           "y": 310,
           "width": 204,
           "height": 96
@@ -843,7 +803,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 348.4,
+          "x": 308,
           "y": 310,
           "width": 204,
           "height": 96
@@ -854,7 +814,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 138.3,
+          "x": 97.9,
           "y": 504,
           "width": 172,
           "height": 54
@@ -865,7 +825,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 344.3,
+          "x": 303.9,
           "y": 504,
           "width": 180.2,
           "height": 54
@@ -876,9 +836,9 @@
           "from": "php-folder:plugins/Fines/src/Controller",
           "to": "php-folder:src",
           "removed": false,
-          "path": "M364.1 179C364.1 206.5 415.9 206.5 415.9 234L415.9 250L415.9 248L415.9 292C415.9 301 450.4 301 450.4 310",
+          "path": "M323.7 179C323.7 206.5 375.5 206.5 375.5 234L375.5 250L375.5 248L375.5 292C375.5 301 410 301 410 310",
           "arrow": {
-            "x": 364.1,
+            "x": 323.7,
             "y": 172,
             "direction": "up"
           }
@@ -887,9 +847,9 @@
           "from": "php-folder:plugins/Fines/src/Controller",
           "to": "template-folder:plugins/Fines/templates",
           "removed": false,
-          "path": "M450.4 406L450.4 426L450.4 442C450.4 469.5 434.4 469.5 434.4 497",
+          "path": "M410 406L410 426L410 442C410 469.5 394 469.5 394 497",
           "arrow": {
-            "x": 434.4,
+            "x": 394,
             "y": 504,
             "direction": "down"
           }
@@ -898,9 +858,9 @@
           "from": "php-folder:plugins/Fines/src/Model",
           "to": "database:mysql",
           "removed": false,
-          "path": "M212.4 406L212.4 426L212.4 442C212.4 469.5 224.3 469.5 224.3 497",
+          "path": "M172 406L172 426L172 442C172 469.5 183.9 469.5 183.9 497",
           "arrow": {
-            "x": 224.3,
+            "x": 183.9,
             "y": 504,
             "direction": "down"
           }
@@ -909,9 +869,9 @@
           "from": "php-folder:src",
           "to": "php-folder:plugins/Fines/src/Model",
           "removed": false,
-          "path": "M298.7 172C298.7 203 272.6 203 272.6 234L272.6 250L272.6 248L272.6 292C272.6 297.5 212.4 297.5 212.4 303",
+          "path": "M258.3 172C258.3 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 172 297.5 172 303",
           "arrow": {
-            "x": 212.4,
+            "x": 172,
             "y": 310,
             "direction": "down"
           }
@@ -920,18 +880,18 @@
     },
     {
       "open": "php-folder:plugins/Fines/src/Controller",
-      "width": 817,
+      "width": 711,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 230.6,
+        "x": 177.6,
         "y": 134,
         "width": 355.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 244.6,
+        "x": 191.6,
         "y": 148,
         "width": 221.6,
         "height": 28,
@@ -947,17 +907,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:plugins",
           "text": "plugins",
-          "x": 342.2,
+          "x": 236.2,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -965,7 +917,7 @@
         {
           "name": "php-folder:plugins/Fines",
           "text": "Fines",
-          "x": 454.8,
+          "x": 348.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -973,7 +925,7 @@
         {
           "name": "php-folder:plugins/Fines/src",
           "text": "src",
-          "x": 560.8,
+          "x": 454.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -981,13 +933,13 @@
         {
           "name": "php-folder:plugins/Fines/src/Controller",
           "text": "Controller",
-          "x": 666.8,
+          "x": 560.8,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M726.8 64C726.8 95 355.4 95 355.4 126L355.4 142L355.4 148",
+      "contains": "M620.8 64C620.8 95 302.4 95 302.4 126L302.4 142L302.4 148",
       "boxes": [
         {
           "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
@@ -995,7 +947,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 306.4,
+          "x": 253.4,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1006,7 +958,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 215.3,
+          "x": 162.3,
           "y": 396,
           "width": 172,
           "height": 54
@@ -1017,7 +969,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 421.3,
+          "x": 368.3,
           "y": 396,
           "width": 180.2,
           "height": 54
@@ -1028,9 +980,9 @@
           "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
           "to": "php-folder:src",
           "removed": false,
-          "path": "M369.6 298L369.6 318L369.6 334C369.6 361.5 301.3 361.5 301.3 389",
+          "path": "M316.6 298L316.6 318L316.6 334C316.6 361.5 248.3 361.5 248.3 389",
           "arrow": {
-            "x": 301.3,
+            "x": 248.3,
             "y": 396,
             "direction": "down"
           }
@@ -1039,9 +991,9 @@
           "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
           "to": "template-folder:plugins/Fines/templates",
           "removed": false,
-          "path": "M447.2 298L447.2 318L447.2 334C447.2 361.5 511.4 361.5 511.4 389",
+          "path": "M394.2 298L394.2 318L394.2 334C394.2 361.5 458.4 361.5 458.4 389",
           "arrow": {
-            "x": 511.4,
+            "x": 458.4,
             "y": 396,
             "direction": "down"
           }
@@ -1050,18 +1002,18 @@
     },
     {
       "open": "php-folder:plugins/Fines/src/Model",
-      "width": 778,
+      "width": 672,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 229.1,
+        "x": 176.1,
         "y": 242,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 243.1,
+        "x": 190.1,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -1077,17 +1029,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:plugins",
           "text": "plugins",
-          "x": 342.2,
+          "x": 236.2,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -1095,7 +1039,7 @@
         {
           "name": "php-folder:plugins/Fines",
           "text": "Fines",
-          "x": 454.8,
+          "x": 348.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1103,7 +1047,7 @@
         {
           "name": "php-folder:plugins/Fines/src",
           "text": "src",
-          "x": 560.8,
+          "x": 454.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1111,6 +1055,136 @@
         {
           "name": "php-folder:plugins/Fines/src/Model",
           "text": "Model",
+          "x": 560.8,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M601.3 64C601.3 87 467 87 467 110L467 180C467 207 282.9 207 282.9 234L282.9 250L282.9 256",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 249.9,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-folder:plugins/Fines/src/Model/Table",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 233.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 249.9,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:plugins/Fines/src/Model/Table",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M335.9 406L335.9 426L335.9 442L335.9 497",
+          "arrow": {
+            "x": 335.9,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "php-folder:plugins/Fines/src/Model/Table",
+          "removed": false,
+          "path": "M335.9 172C335.9 203 392.7 203 392.7 234L392.7 250L392.7 248L392.7 292C392.7 297.5 335.9 297.5 335.9 303",
+          "arrow": {
+            "x": 335.9,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:plugins/Fines/src/Model/Table",
+      "width": 778,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 229.1,
+        "y": 242,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 243.1,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder Table · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-library",
+          "x": 30,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins",
+          "text": "plugins",
+          "x": 236.2,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Fines",
+          "text": "Fines",
+          "x": 348.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Fines/src",
+          "text": "src",
+          "x": 454.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Fines/src/Model",
+          "text": "Model",
+          "x": 560.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:plugins/Fines/src/Model/Table",
+          "text": "Table",
           "x": 666.8,
           "y": 30,
           "width": 81,
@@ -1131,7 +1205,7 @@
           "height": 54
         },
         {
-          "part": "php-folder:plugins/Fines/src/Model/Table",
+          "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -1155,7 +1229,7 @@
       ],
       "lines": [
         {
-          "from": "php-folder:plugins/Fines/src/Model/Table",
+          "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
           "to": "database:mysql",
           "removed": false,
           "path": "M388.9 406L388.9 426L388.9 442L388.9 497",
@@ -1167,149 +1241,11 @@
         },
         {
           "from": "php-folder:src",
-          "to": "php-folder:plugins/Fines/src/Model/Table",
+          "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
           "removed": false,
           "path": "M388.9 172C388.9 203 445.7 203 445.7 234L445.7 250L445.7 248L445.7 292C445.7 297.5 388.9 297.5 388.9 303",
           "arrow": {
             "x": 388.9,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:plugins/Fines/src/Model/Table",
-      "width": 884,
-      "height": 588,
-      "rowCount": 5,
-      "frame": {
-        "x": 282.1,
-        "y": 242,
-        "width": 319.6,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 296.1,
-        "y": 256,
-        "width": 185.6,
-        "height": 28,
-        "text": "folder Table · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-cakephp-library",
-          "x": 30,
-          "y": 30,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:plugins",
-          "text": "plugins",
-          "x": 342.2,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
-          "name": "php-folder:plugins/Fines",
-          "text": "Fines",
-          "x": 454.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:plugins/Fines/src",
-          "text": "src",
-          "x": 560.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:plugins/Fines/src/Model",
-          "text": "Model",
-          "x": 666.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:plugins/Fines/src/Model/Table",
-          "text": "Table",
-          "x": 772.8,
-          "y": 30,
-          "width": 81,
-          "height": 34
-        }
-      ],
-      "contains": "M813.3 64C813.3 87 634.3 87 634.3 110L634.3 180C634.3 207 388.9 207 388.9 234L388.9 250L388.9 256",
-      "boxes": [
-        {
-          "part": "php-folder:src",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 355.9,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 339.9,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:mysql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 355.9,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M441.9 406L441.9 426L441.9 442L441.9 497",
-          "arrow": {
-            "x": 441.9,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src",
-          "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
-          "removed": false,
-          "path": "M441.9 172C441.9 203 498.7 203 498.7 234L498.7 250L498.7 248L498.7 292C498.7 297.5 441.9 297.5 441.9 303",
-          "arrow": {
-            "x": 441.9,
             "y": 310,
             "direction": "down"
           }
@@ -1339,29 +1275,21 @@
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 98.9,
+          "x": 151.9,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 305.1,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 411.1,
+          "x": 358.1,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M447.1 64C447.1 87 291 87 291 110L291 180C291 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M394.1 64C394.1 87 291 87 291 110L291 180C291 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "php-folder:plugins",
@@ -1512,18 +1440,18 @@
     },
     {
       "open": "php-folder:src/Controller",
-      "width": 599,
+      "width": 582,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 38.1,
+        "x": 30,
         "y": 242,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 52.1,
+        "x": 44,
         "y": 256,
         "width": 308,
         "height": 28,
@@ -1533,23 +1461,15 @@
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 30,
+          "x": 74.9,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 342.2,
+          "x": 281.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1557,13 +1477,13 @@
         {
           "name": "php-folder:src/Controller",
           "text": "Controller",
-          "x": 448.2,
+          "x": 387.1,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M508.2 64C508.2 87 402.1 87 402.1 110L402.1 180C402.1 207 206.1 207 206.1 234L206.1 250L206.1 256",
+      "contains": "M447.1 64C447.1 87 394 87 394 110L394 180C394 207 198 207 198 234L198 250L198 256",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -1571,7 +1491,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 213.1,
+          "x": 205,
           "y": 118,
           "width": 172,
           "height": 54
@@ -1582,7 +1502,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 78.1,
+          "x": 70,
           "y": 310,
           "width": 204,
           "height": 96
@@ -1593,7 +1513,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 316.1,
+          "x": 308,
           "y": 310,
           "width": 204,
           "height": 96
@@ -1604,7 +1524,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 106,
+          "x": 97.9,
           "y": 504,
           "width": 172,
           "height": 54
@@ -1615,7 +1535,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 312,
+          "x": 303.9,
           "y": 504,
           "width": 180.2,
           "height": 54
@@ -1626,9 +1546,9 @@
           "from": "config-folder:config",
           "to": "php-file:src/Controller/BooksController.php",
           "removed": false,
-          "path": "M299.1 172C299.1 203 383.6 203 383.6 234L383.6 250L383.6 248L383.6 292C383.6 297.5 418.1 297.5 418.1 303",
+          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
           "arrow": {
-            "x": 418.1,
+            "x": 410,
             "y": 310,
             "direction": "down"
           }
@@ -1637,9 +1557,9 @@
           "from": "php-file:src/Controller/BooksController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M379.3 406L379.3 426L379.3 442C379.3 469.5 192 469.5 192 497",
+          "path": "M371.2 406L371.2 426L371.2 442C371.2 469.5 183.9 469.5 183.9 497",
           "arrow": {
-            "x": 192,
+            "x": 183.9,
             "y": 504,
             "direction": "down"
           }
@@ -1648,9 +1568,9 @@
           "from": "php-file:src/Controller/BooksController.php",
           "to": "template-folder:templates",
           "removed": false,
-          "path": "M456.9 406L456.9 426L456.9 442C456.9 469.5 402.1 469.5 402.1 497",
+          "path": "M448.8 406L448.8 426L448.8 442C448.8 469.5 394 469.5 394 497",
           "arrow": {
-            "x": 402.1,
+            "x": 394,
             "y": 504,
             "direction": "down"
           }
@@ -1680,23 +1600,15 @@
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 41.4,
+          "x": 94.4,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 247.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 353.6,
+          "x": 300.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1704,13 +1616,13 @@
         {
           "name": "php-folder:src/Model",
           "text": "Model",
-          "x": 459.6,
+          "x": 406.6,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M500.1 64C500.1 87 276.8 87 276.8 110L276.8 180C276.8 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "contains": "M447.1 64C447.1 87 276.8 87 276.8 110L276.8 180C276.8 207 136.8 207 136.8 234L136.8 250L136.8 256",
       "boxes": [
         {
           "part": "php-folder:plugins",
@@ -1828,18 +1740,18 @@
     },
     {
       "open": "php-folder:src/Model/Entity",
-      "width": 673,
+      "width": 567,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 137.1,
+        "x": 84.1,
         "y": 134,
         "width": 398.8,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 151.1,
+        "x": 98.1,
         "y": 148,
         "width": 264.8,
         "height": 28,
@@ -1855,17 +1767,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 342.2,
+          "x": 236.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1873,7 +1777,7 @@
         {
           "name": "php-folder:src/Model",
           "text": "Model",
-          "x": 448.2,
+          "x": 342.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1881,13 +1785,13 @@
         {
           "name": "php-folder:src/Model/Entity",
           "text": "Entity",
-          "x": 554.2,
+          "x": 448.2,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M598.6 64C598.6 95 283.5 95 283.5 126L283.5 142L283.5 148",
+      "contains": "M492.6 64C492.6 95 230.5 95 230.5 126L230.5 142L230.5 148",
       "boxes": [
         {
           "part": "php-file:src/Model/Entity/Book.php",
@@ -1895,7 +1799,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 234.5,
+          "x": 181.5,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1906,7 +1810,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 250.5,
+          "x": 197.5,
           "y": 396,
           "width": 172,
           "height": 54
@@ -1917,9 +1821,9 @@
           "from": "php-file:src/Model/Entity/Book.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M336.5 298L336.5 318L336.5 334L336.5 389",
+          "path": "M283.5 298L283.5 318L283.5 334L283.5 389",
           "arrow": {
-            "x": 336.5,
+            "x": 283.5,
             "y": 396,
             "direction": "down"
           }
@@ -1928,18 +1832,18 @@
     },
     {
       "open": "php-folder:src/Model/Table",
-      "width": 666,
+      "width": 582,
       "height": 738,
       "rowCount": 6,
       "frame": {
-        "x": 71.6,
+        "x": 30,
         "y": 242,
         "width": 522,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 85.6,
+        "x": 44,
         "y": 256,
         "width": 243.2,
         "height": 28,
@@ -1949,23 +1853,15 @@
         {
           "name": null,
           "text": "php-cakephp-library",
-          "x": 30,
+          "x": 41.4,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 342.2,
+          "x": 247.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1973,7 +1869,7 @@
         {
           "name": "php-folder:src/Model",
           "text": "Model",
-          "x": 448.2,
+          "x": 353.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1981,13 +1877,13 @@
         {
           "name": "php-folder:src/Model/Table",
           "text": "Table",
-          "x": 554.2,
+          "x": 459.6,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M594.7 64C594.7 87 318.4 87 318.4 110L318.4 180C318.4 207 207.2 207 207.2 234L207.2 250L207.2 256",
+      "contains": "M500.1 64C500.1 87 276.8 87 276.8 110L276.8 180C276.8 207 165.6 207 165.6 234L165.6 250L165.6 256",
       "boxes": [
         {
           "part": "php-folder:plugins",
@@ -1995,7 +1891,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 129.4,
+          "x": 87.8,
           "y": 118,
           "width": 172,
           "height": 54
@@ -2006,7 +1902,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 335.4,
+          "x": 293.8,
           "y": 118,
           "width": 200.4,
           "height": 54
@@ -2017,7 +1913,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 230.6,
+          "x": 189,
           "y": 310,
           "width": 204,
           "height": 96
@@ -2028,7 +1924,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 111.6,
+          "x": 70,
           "y": 460,
           "width": 204,
           "height": 96
@@ -2039,7 +1935,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 349.6,
+          "x": 308,
           "y": 460,
           "width": 204,
           "height": 96
@@ -2050,7 +1946,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 246.6,
+          "x": 205,
           "y": 654,
           "width": 172,
           "height": 54
@@ -2061,9 +1957,9 @@
           "from": "php-file:src/Model/Table/AuthorsTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M451.6 556L451.6 576L451.6 592C451.6 619.5 376.2 619.5 376.2 647",
+          "path": "M410 556L410 576L410 592C410 619.5 334.6 619.5 334.6 647",
           "arrow": {
-            "x": 376.2,
+            "x": 334.6,
             "y": 654,
             "direction": "down"
           }
@@ -2072,9 +1968,9 @@
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M352 406C352 429 332.6 429 332.6 452L332.6 564L332.6 576L332.6 592L332.6 647",
+          "path": "M310.4 406C310.4 429 291 429 291 452L291 564L291 576L291 592L291 647",
           "arrow": {
-            "x": 332.6,
+            "x": 291,
             "y": 654,
             "direction": "down"
           }
@@ -2083,9 +1979,9 @@
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-file:src/Model/Table/AuthorsTable.php",
           "removed": false,
-          "path": "M390.7 406C390.7 429.5 451.6 429.5 451.6 453",
+          "path": "M349.1 406C349.1 429.5 410 429.5 410 453",
           "arrow": {
-            "x": 451.6,
+            "x": 410,
             "y": 460,
             "direction": "down"
           }
@@ -2094,9 +1990,9 @@
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M274.5 406C274.5 429.5 233 429.5 233 453",
+          "path": "M232.9 406C232.9 429.5 191.4 429.5 191.4 453",
           "arrow": {
-            "x": 233,
+            "x": 191.4,
             "y": 460,
             "direction": "down"
           }
@@ -2105,9 +2001,9 @@
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-folder:plugins",
           "removed": false,
-          "path": "M182.7 179C182.7 206.5 347.4 206.5 347.4 234L347.4 250L347.4 248L347.4 292C347.4 301 293.8 301 293.8 310",
+          "path": "M141.1 179C141.1 206.5 305.8 206.5 305.8 234L305.8 250L305.8 248L305.8 292C305.8 301 252.2 301 252.2 310",
           "arrow": {
-            "x": 182.7,
+            "x": 141.1,
             "y": 172,
             "direction": "up"
           }
@@ -2116,9 +2012,9 @@
           "from": "php-file:src/Model/Table/LoansTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M213.6 556L213.6 576L213.6 592C213.6 619.5 289 619.5 289 647",
+          "path": "M172 556L172 576L172 592C172 619.5 247.4 619.5 247.4 647",
           "arrow": {
-            "x": 289,
+            "x": 247.4,
             "y": 654,
             "direction": "down"
           }
@@ -2127,9 +2023,9 @@
           "from": "php-file:src/Model/Table/LoansTable.php",
           "to": "php-file:src/Model/Table/BooksTable.php",
           "removed": false,
-          "path": "M313.2 413C313.2 436.5 271.7 436.5 271.7 460",
+          "path": "M271.6 413C271.6 436.5 230.1 436.5 230.1 460",
           "arrow": {
-            "x": 313.2,
+            "x": 271.6,
             "y": 406,
             "direction": "up"
           }
@@ -2138,9 +2034,9 @@
           "from": "php-folder:plugins",
           "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M248.1 172C248.1 203 344.2 203 344.2 234L344.2 250L344.2 248L344.2 292C344.2 297 214.2 297 214.2 302L214.2 414C214.2 433.5 194.2 433.5 194.2 453",
+          "path": "M206.5 172C206.5 203 302.6 203 302.6 234L302.6 250L302.6 248L302.6 292C302.6 297 172.6 297 172.6 302L172.6 414C172.6 433.5 152.6 433.5 152.6 453",
           "arrow": {
-            "x": 194.2,
+            "x": 152.6,
             "y": 460,
             "direction": "down"
           }
@@ -2149,9 +2045,9 @@
           "from": "php-folder:src/Controller",
           "to": "php-file:src/Model/Table/BooksTable.php",
           "removed": false,
-          "path": "M473.7 172C473.7 203 362.5 203 362.5 234L362.5 250L362.5 248L362.5 292C362.5 297.5 371.4 297.5 371.4 303",
+          "path": "M432.1 172C432.1 203 320.9 203 320.9 234L320.9 250L320.9 248L320.9 292C320.9 297.5 329.8 297.5 329.8 303",
           "arrow": {
-            "x": 371.4,
+            "x": 329.8,
             "y": 310,
             "direction": "down"
           }
@@ -2160,9 +2056,9 @@
           "from": "php-folder:src/Controller",
           "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M397.5 172C397.5 203 360.1 203 360.1 234L360.1 250L360.1 248L360.1 292C360.1 297 213.6 297 213.6 302L213.6 414C213.6 433.5 155.5 433.5 155.5 453",
+          "path": "M355.9 172C355.9 203 318.5 203 318.5 234L318.5 250L318.5 248L318.5 292C318.5 297 172 297 172 302L172 414C172 433.5 113.9 433.5 113.9 453",
           "arrow": {
-            "x": 155.5,
+            "x": 113.9,
             "y": 460,
             "direction": "down"
           }
@@ -2171,18 +2067,18 @@
     },
     {
       "open": "template-folder:plugins/Fines/templates",
-      "width": 703,
+      "width": 597,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 202.5,
+        "x": 149.5,
         "y": 242,
         "width": 298,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 216.5,
+        "x": 163.5,
         "y": 256,
         "width": 164,
         "height": 28,
@@ -2198,17 +2094,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:plugins",
           "text": "plugins",
-          "x": 342.2,
+          "x": 236.2,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -2216,7 +2104,7 @@
         {
           "name": "php-folder:plugins/Fines",
           "text": "Fines",
-          "x": 454.8,
+          "x": 348.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2224,13 +2112,13 @@
         {
           "name": "template-folder:plugins/Fines/templates",
           "text": "templates",
-          "x": 560.8,
+          "x": 454.8,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M616.9 64C616.9 87 482.6 87 482.6 110L482.6 180C482.6 207 298.5 207 298.5 234L298.5 250L298.5 256",
+      "contains": "M510.9 64C510.9 87 398.9 87 398.9 110L398.9 180C398.9 207 245.5 207 245.5 234L245.5 250L245.5 256",
       "boxes": [
         {
           "part": "php-folder:plugins/Fines/src",
@@ -2238,7 +2126,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 265.5,
+          "x": 212.5,
           "y": 118,
           "width": 172,
           "height": 54
@@ -2249,7 +2137,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 249.5,
+          "x": 196.5,
           "y": 310,
           "width": 204,
           "height": 96
@@ -2260,9 +2148,9 @@
           "from": "php-folder:plugins/Fines/src",
           "to": "template-folder:plugins/Fines/templates/Fines",
           "removed": false,
-          "path": "M351.5 172C351.5 203 397.5 203 397.5 234L397.5 250L397.5 248L397.5 292C397.5 297.5 351.5 297.5 351.5 303",
+          "path": "M298.5 172C298.5 203 344.5 203 344.5 234L344.5 250L344.5 248L344.5 292C344.5 297.5 298.5 297.5 298.5 303",
           "arrow": {
-            "x": 351.5,
+            "x": 298.5,
             "y": 310,
             "direction": "down"
           }
@@ -2271,18 +2159,18 @@
     },
     {
       "open": "template-folder:templates",
-      "width": 485,
+      "width": 379,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 93.2,
+        "x": 40.2,
         "y": 242,
         "width": 298,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 107.2,
+        "x": 54.2,
         "y": 256,
         "width": 164,
         "height": 28,
@@ -2298,23 +2186,15 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": ".",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "template-folder:templates",
           "text": "templates",
-          "x": 342.2,
+          "x": 236.2,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M398.3 64C398.3 87 345.2 87 345.2 110L345.2 180C345.2 207 189.2 207 189.2 234L189.2 250L189.2 256",
+      "contains": "M292.3 64L292.2 110L292.2 180C292.2 207 136.2 207 136.2 234L136.2 250L136.2 256",
       "boxes": [
         {
           "part": "php-folder:src",
@@ -2322,7 +2202,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 156.2,
+          "x": 103.2,
           "y": 118,
           "width": 172,
           "height": 54
@@ -2333,7 +2213,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 140.2,
+          "x": 87.2,
           "y": 310,
           "width": 204,
           "height": 96
@@ -2344,9 +2224,9 @@
           "from": "php-folder:src",
           "to": "template-folder:templates/Books",
           "removed": false,
-          "path": "M242.2 172C242.2 203 288.2 203 288.2 234L288.2 250L288.2 248L288.2 292C288.2 297.5 242.2 297.5 242.2 303",
+          "path": "M189.2 172C189.2 203 235.2 203 235.2 234L235.2 250L235.2 248L235.2 292C235.2 297.5 189.2 297.5 189.2 303",
           "arrow": {
-            "x": 242.2,
+            "x": 189.2,
             "y": 310,
             "direction": "down"
           }

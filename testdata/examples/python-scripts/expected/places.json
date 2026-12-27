@@ -91,21 +91,13 @@
         {
           "name": null,
           "text": "python-scripts",
-          "x": 290.4,
+          "x": 334.4,
           "y": 30,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 457.6,
-          "y": 30,
-          "width": 72,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M493.6 64C493.6 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M410 64C410 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "python-file:train.py",
@@ -201,18 +193,18 @@
     },
     {
       "open": "python-folder:data",
-      "width": 407,
+      "width": 373,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 47,
+        "x": 30,
         "y": 134,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 61,
+        "x": 44,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -222,29 +214,21 @@
         {
           "name": null,
           "text": "python-scripts",
-          "x": 30,
+          "x": 66,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 197.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:data",
           "text": "data",
-          "x": 303.2,
+          "x": 233.2,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M339.8 64C339.8 95 150.2 95 150.2 126L150.2 142L150.2 148",
+      "contains": "M269.8 64C269.8 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "python-folder:data/words",
@@ -252,7 +236,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 101.2,
+          "x": 84.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -263,7 +247,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 117,
+          "x": 100,
           "y": 396,
           "width": 172.4,
           "height": 54
@@ -274,9 +258,9 @@
           "from": "python-folder:data/words",
           "to": "python-file:model.py",
           "removed": false,
-          "path": "M203.2 298L203.2 318L203.2 334L203.2 389",
+          "path": "M186.2 298L186.2 318L186.2 334L186.2 389",
           "arrow": {
-            "x": 203.2,
+            "x": 186.2,
             "y": 396,
             "direction": "down"
           }
@@ -285,18 +269,18 @@
     },
     {
       "open": "python-folder:data/words",
-      "width": 521,
+      "width": 415,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 100.3,
+        "x": 47.3,
         "y": 134,
         "width": 319.6,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 114.3,
+        "x": 61.3,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -312,17 +296,9 @@
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 197.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:data",
           "text": "data",
-          "x": 303.2,
+          "x": 197.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -330,13 +306,13 @@
         {
           "name": "python-folder:data/words",
           "text": "words",
-          "x": 409.2,
+          "x": 303.2,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M449.7 64C449.7 95 207.1 95 207.1 126L207.1 142L207.1 148",
+      "contains": "M343.7 64C343.7 95 154.1 95 154.1 126L154.1 142L154.1 148",
       "boxes": [
         {
           "part": "python-file:data/words/prepare.py",
@@ -344,7 +320,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 158.1,
+          "x": 105.1,
           "y": 202,
           "width": 204,
           "height": 96
@@ -355,7 +331,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 158.1,
+          "x": 105.1,
           "y": 352,
           "width": 204,
           "height": 96
@@ -366,7 +342,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 173.9,
+          "x": 120.9,
           "y": 546,
           "width": 172.4,
           "height": 54
@@ -377,9 +353,9 @@
           "from": "python-file:data/words/prepare.py",
           "to": "python-file:data/words/clean.py",
           "removed": false,
-          "path": "M298.9 298C298.9 321.5 260.1 321.5 260.1 345",
+          "path": "M245.9 298C245.9 321.5 207.1 321.5 207.1 345",
           "arrow": {
-            "x": 260.1,
+            "x": 207.1,
             "y": 352,
             "direction": "down"
           }
@@ -388,9 +364,9 @@
           "from": "python-file:data/words/prepare.py",
           "to": "python-file:model.py",
           "removed": false,
-          "path": "M221.3 298C221.3 321 141.1 321 141.1 344L141.1 456L141.1 468L141.1 484C141.1 511.5 260.1 511.5 260.1 539",
+          "path": "M168.3 298C168.3 321 88.1 321 88.1 344L88.1 456L88.1 468L88.1 484C88.1 511.5 207.1 511.5 207.1 539",
           "arrow": {
-            "x": 260.1,
+            "x": 207.1,
             "y": 546,
             "direction": "down"
           }

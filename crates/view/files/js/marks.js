@@ -107,7 +107,7 @@ function impactMarks(level, selected, parts) {
   const now = places.boxes.filter((place) => !place.changeOnly);
   let seeds;
   if (selected !== null && selected === level.data.open) {
-    seeds = insideBoxes(level).filter((place) => !place.changeOnly && (!places.request || place.band === 'code')).map((place) => place.part);
+    seeds = [selected, ...insideBoxes(level).filter((place) => !place.changeOnly && (!places.request || place.band === 'code')).map((place) => place.part)];
   } else if (now.some((place) => place.part === selected)) {
     seeds = [selected];
   } else {

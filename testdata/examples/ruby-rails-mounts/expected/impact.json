@@ -250,6 +250,16 @@
         ]
       },
       {
+        "part": "go-module:cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:site",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "route-file:config/routes.rb",
         "boxes": [
           {
@@ -303,6 +313,11 @@
       },
       {
         "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-app:gems/members",
         "boxes": [],
         "lines": []
       },

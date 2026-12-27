@@ -92,18 +92,18 @@
     },
     {
       "open": "config-folder:config",
-      "width": 422,
+      "width": 402,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 40.4,
+        "x": 30,
         "y": 134,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 54.4,
+        "x": 44,
         "y": 148,
         "width": 207.2,
         "height": 28,
@@ -113,29 +113,21 @@
         {
           "name": null,
           "text": "ruby-new-forms",
-          "x": 30,
+          "x": 72.6,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 197.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "config-folder:config",
           "text": "config",
-          "x": 303.2,
+          "x": 239.8,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M347.6 64C347.6 95 158 95 158 126L158 142L158 148",
+      "contains": "M284.2 64C284.2 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "route-file:config/routes.rb",
@@ -143,7 +135,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 109,
+          "x": 98.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -154,7 +146,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 125,
+          "x": 114.6,
           "y": 396,
           "width": 172,
           "height": 54
@@ -165,9 +157,9 @@
           "from": "route-file:config/routes.rb",
           "to": "ruby-folder:app",
           "removed": false,
-          "path": "M211 298L211 318L211 334L211 389",
+          "path": "M200.6 298L200.6 318L200.6 334L200.6 389",
           "arrow": {
-            "x": 211,
+            "x": 200.6,
             "y": 396,
             "direction": "down"
           }
@@ -197,21 +189,13 @@
         {
           "name": null,
           "text": "ruby-new-forms",
-          "x": 372.4,
+          "x": 416.4,
           "y": 24,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 539.6,
-          "y": 24,
-          "width": 72,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M575.6 58V84",
+      "contains": "M492 58V84",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -448,29 +432,21 @@
         {
           "name": null,
           "text": "ruby-new-forms",
-          "x": 118.4,
+          "x": 171.4,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 285.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 391.6,
+          "x": 338.6,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M427.6 64C427.6 87 394 87 394 110L394 180C394 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M374.6 64C374.6 87 188 87 188 110L188 180C188 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -588,18 +564,18 @@
     },
     {
       "open": "ruby-folder:app/controllers",
-      "width": 567,
+      "width": 461,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 105.7,
+        "x": 52.7,
         "y": 242,
         "width": 355.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 119.7,
+        "x": 66.7,
         "y": 256,
         "width": 221.6,
         "height": 28,
@@ -615,17 +591,9 @@
           "height": 34
         },
         {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 197.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 303.2,
+          "x": 197.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -633,13 +601,13 @@
         {
           "name": "ruby-folder:app/controllers",
           "text": "controllers",
-          "x": 409.2,
+          "x": 303.2,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M473.1 64C473.1 87 386.5 87 386.5 110L386.5 180C386.5 207 230.5 207 230.5 234L230.5 250L230.5 256",
+      "contains": "M367.1 64C367.1 87 333.5 87 333.5 110L333.5 180C333.5 207 177.5 207 177.5 234L177.5 250L177.5 256",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -647,7 +615,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 197.5,
+          "x": 144.5,
           "y": 118,
           "width": 172,
           "height": 54
@@ -658,7 +626,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 181.5,
+          "x": 128.5,
           "y": 310,
           "width": 204,
           "height": 96
@@ -669,7 +637,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 197.5,
+          "x": 144.5,
           "y": 504,
           "width": 172,
           "height": 54
@@ -680,9 +648,9 @@
           "from": "config-folder:config",
           "to": "ruby-file:app/controllers/notes_controller.rb",
           "removed": false,
-          "path": "M283.5 172C283.5 203 358.3 203 358.3 234L358.3 250L358.3 248L358.3 292C358.3 297.5 283.5 297.5 283.5 303",
+          "path": "M230.5 172C230.5 203 305.3 203 305.3 234L305.3 250L305.3 248L305.3 292C305.3 297.5 230.5 297.5 230.5 303",
           "arrow": {
-            "x": 283.5,
+            "x": 230.5,
             "y": 310,
             "direction": "down"
           }
@@ -691,9 +659,9 @@
           "from": "ruby-file:app/controllers/notes_controller.rb",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M283.5 406L283.5 426L283.5 442L283.5 497",
+          "path": "M230.5 406L230.5 426L230.5 442L230.5 497",
           "arrow": {
-            "x": 283.5,
+            "x": 230.5,
             "y": 504,
             "direction": "down"
           }
@@ -702,18 +670,18 @@
     },
     {
       "open": "ruby-folder:app/helpers",
-      "width": 536,
+      "width": 430,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 108.1,
+        "x": 55.1,
         "y": 134,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 122.1,
+        "x": 69.1,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -729,17 +697,9 @@
           "height": 34
         },
         {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 197.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 303.2,
+          "x": 197.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -747,13 +707,13 @@
         {
           "name": "ruby-folder:app/helpers",
           "text": "helpers",
-          "x": 409.2,
+          "x": 303.2,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M457.5 64C457.5 95 214.9 95 214.9 126L214.9 142L214.9 148",
+      "contains": "M351.5 64C351.5 95 161.9 95 161.9 126L161.9 142L161.9 148",
       "boxes": [
         {
           "part": "ruby-file:app/helpers/cards_helper.rb",
@@ -761,7 +721,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 165.9,
+          "x": 112.9,
           "y": 202,
           "width": 204,
           "height": 96
@@ -772,7 +732,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 181.9,
+          "x": 128.9,
           "y": 396,
           "width": 172,
           "height": 54
@@ -783,9 +743,9 @@
           "from": "ruby-file:app/helpers/cards_helper.rb",
           "to": "service:sentry",
           "removed": false,
-          "path": "M267.9 298L267.9 318L267.9 334L267.9 389",
+          "path": "M214.9 298L214.9 318L214.9 334L214.9 389",
           "arrow": {
-            "x": 267.9,
+            "x": 214.9,
             "y": 396,
             "direction": "down"
           }
@@ -794,18 +754,18 @@
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 528,
+      "width": 422,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 104.2,
+        "x": 51.2,
         "y": 242,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 118.2,
+        "x": 65.2,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -821,17 +781,9 @@
           "height": 34
         },
         {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 197.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 303.2,
+          "x": 197.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -839,13 +791,13 @@
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 409.2,
+          "x": 303.2,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M453.6 64C453.6 87 378.9 87 378.9 110L378.9 180C378.9 207 211 207 211 234L211 250L211 256",
+      "contains": "M347.6 64C347.6 87 325.9 87 325.9 110L325.9 180C325.9 207 158 207 158 234L158 250L158 256",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
@@ -853,7 +805,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 166.1,
+          "x": 113.1,
           "y": 118,
           "width": 195.8,
           "height": 54
@@ -864,7 +816,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 162,
+          "x": 109,
           "y": 310,
           "width": 204,
           "height": 96
@@ -875,7 +827,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 178,
+          "x": 125,
           "y": 504,
           "width": 172,
           "height": 54
@@ -886,9 +838,9 @@
           "from": "ruby-file:app/models/note.rb",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M264 406L264 426L264 442L264 497",
+          "path": "M211 406L211 426L211 442L211 497",
           "arrow": {
-            "x": 264,
+            "x": 211,
             "y": 504,
             "direction": "down"
           }
@@ -897,9 +849,9 @@
           "from": "ruby-folder:app/controllers",
           "to": "ruby-file:app/models/note.rb",
           "removed": false,
-          "path": "M264 172C264 203 320.8 203 320.8 234L320.8 250L320.8 248L320.8 292C320.8 297.5 264 297.5 264 303",
+          "path": "M211 172C211 203 267.8 203 267.8 234L267.8 250L267.8 248L267.8 292C267.8 297.5 211 297.5 211 303",
           "arrow": {
-            "x": 264,
+            "x": 211,
             "y": 310,
             "direction": "down"
           }

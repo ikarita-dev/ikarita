@@ -146,6 +146,29 @@ pub(super) fn place<'a>(
         // A store beside the services is near the box that asks it too.
         row.sort_by_key(|item| item.1);
         let width: i32 = row.iter().map(|item| item.2 + GAP).sum::<i32>() - GAP;
+        // The other Apps are at the side where the rest stays nearer to the
+        // boxes that use it (D1078).
+        let alone = row.iter().filter(|item| item.1 == i32::MAX).count();
+        if row.iter().any(|item| item.4.band == Band::Beside) {
+            let away = |row: &[(bool, i32, i32, i32, &PictureBox)]| -> i32 {
+                let mut x = frame.x + (frame.width - width) / 2;
+                let each = row.iter().map(|item| {
+                    let middle = x + item.2 / 2;
+                    x += item.2 + GAP;
+                    if item.1 == i32::MAX {
+                        0
+                    } else {
+                        (middle - item.1).abs()
+                    }
+                });
+                each.sum()
+            };
+            let mut other = row.clone();
+            other.rotate_right(alone);
+            if away(&other) < away(&row) {
+                row = other;
+            }
+        }
         let used: Vec<i32> = row
             .iter()
             .map(|item| item.1)

@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-pattern-net-http-route",
-          "x": 118.6,
+          "x": 229.5,
           "y": 12,
-          "width": 219,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/netroutes",
-          "x": 371.6,
-          "y": 12,
-          "width": 205.8,
+          "width": 237,
           "height": 34
         }
       ],
-      "contains": "M474.5 46V60",
+      "contains": "M348 46V60",
       "boxes": [
         {
           "part": "dir:.",

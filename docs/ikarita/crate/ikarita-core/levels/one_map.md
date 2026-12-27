@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-core::levels::beside`](beside.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/beside.rs:9`](../../../../../crates/core/src/levels/beside.rs#L9)
 
 ## Neighbours
 
@@ -39,10 +39,12 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__flow["module flow"]:::outside
+  crate__ikarita_core__levels__beside["module beside"]
   crate__ikarita_core__levels__folders["module folders"]
   crate__ikarita_core__levels___T69ndex["module index"]
   crate__ikarita_core__levels__lines["module lines"]
   crate__ikarita_core__levels__one_Umap["module one_map"]:::this
+  crate__ikarita_core__levels__beside -.-> crate__ikarita_core__levels__one_Umap
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_model
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__flow
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__folders

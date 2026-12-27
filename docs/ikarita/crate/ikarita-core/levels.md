@@ -24,13 +24,14 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`crates/core/src/levels.rs:14`](../../../../crates/core/src/levels.rs#L14)
-- [module `ikarita-core::build`](build.md) · approximate · 1 relation of a part inside · [`crates/core/src/levels/home.rs:7`](../../../../crates/core/src/levels/home.rs#L7)
-- [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/levels.rs:16`](../../../../crates/core/src/levels.rs#L16)
-- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
-- [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/core/src/levels.rs:15`](../../../../crates/core/src/levels.rs#L15)
+- [module `ikarita-core::addresses`](addresses.md) · approximate · 1 relation of a part inside · [`crates/core/src/levels/beside.rs:11`](../../../../crates/core/src/levels/beside.rs#L11)
+- [module `ikarita-core::build`](build.md) · approximate · 2 relations of parts inside · [`crates/core/src/levels/beside.rs:12`](../../../../crates/core/src/levels/beside.rs#L12)
+- [module `ikarita-core::flow`](flow.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/levels.rs:17`](../../../../crates/core/src/levels.rs#L17)
+- [module `ikarita-core::request`](request.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/core/src/levels.rs:18`](../../../../crates/core/src/levels.rs#L18)
+- [module `ikarita-core::tree`](tree.md) · approximate · `use` line · [`crates/core/src/levels.rs:19`](../../../../crates/core/src/levels.rs#L19)
 
-Indirect: 26 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Used by
 
@@ -51,7 +52,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 5 related parts outside and 16 relations.
+This part has 7 parts inside, 6 related parts outside and 22 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -59,13 +60,14 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-core::levels::beside`](levels/beside.md) · Puts the other Apps, data, services and jobs of the repository into the picture of the App in the root folder, so that the repository has one first picture. · uses 6, used by 0
 - [module `ikarita-core::levels::home`](levels/home.md) · Chooses the part that the page opens first: the only app, or the only app that answers requests. · uses 3, used by 0
-- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 5, used by 0
 - [module `ikarita-core::levels::texts`](levels/texts.md) · The texts of the path row and of the head of a picture (20b, "The path row", "The frame and its head"). · uses 2, used by 0
 
 ### Row 2
 
 - [module `ikarita-core::levels::lines`](levels/lines.md) · The lines of each level of one map (07b, "How a relation shows on a level", D50), and the boxes that they need. · uses 2, used by 1
+- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 5, used by 1
 
 ### Row 3
 

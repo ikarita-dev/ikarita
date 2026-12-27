@@ -14,7 +14,7 @@ use ikarita_model::{EntryPoint, Map, Page, Part, StableName};
 
 use crate::build::CoreMap;
 use crate::flow::{Flow, with_flows};
-use crate::levels::{Folders, Level, folders, levels_with};
+use crate::levels::{Folders, Level, folders, levels_with, with_beside};
 use crate::request::Changed;
 use crate::request::with_data;
 
@@ -202,7 +202,11 @@ pub fn view_levels(now: &CoreMap, before: Option<&CoreMap>, files: &[&str]) -> V
         &now.work,
     );
     with_data(
-        with_flows(levels, now, before, changed.as_ref()),
+        with_beside(
+            with_flows(levels, now, before, changed.as_ref()),
+            now,
+            before,
+        ),
         &now.map,
         &now.tables,
     )
@@ -222,7 +226,7 @@ pub fn made_levels(now: &CoreMap, compared: Option<&Map>) -> Vec<Level> {
         &now.work,
     );
     with_data(
-        with_flows(levels, now, compared, None),
+        with_beside(with_flows(levels, now, compared, None), now, compared),
         &now.map,
         &now.tables,
     )
@@ -262,6 +266,7 @@ fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Ch
     // The committed map keeps one picture for each part (33b).
     if folders.is_some() {
         levels = with_flows(levels, now, Some(&before.map), Some(&changed));
+        levels = with_beside(levels, now, Some(&before.map));
     }
     let levels = levels
         .iter()

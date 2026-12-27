@@ -1,0 +1,60 @@
+---
+type: Part
+title: "folder app/repairs"
+description: "No description yet."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [Next.js app `bike-desk`](../../@root.md) › [folder `app`](../app.md) › folder `app/repairs`
+
+# folder `app/repairs`
+
+- Kind: folder
+- Code: [`app/repairs/new/actions.ts`](../../../../../app/repairs/new/actions.ts)
+
+## What it does
+
+No description yet.
+
+## Entry points and pages
+
+- Page `/repairs/new` · [TypeScript file `app/repairs/new/page.tsx`](repairs/new/page~2etsx.md) · [`app/repairs/new/page.tsx`](../../../../../app/repairs/new/page.tsx)
+
+## Uses
+
+- [folder `db`](../db.md) · exact · 1 relation of a part inside · [`app/repairs/new/actions.ts:2`](../../../../../app/repairs/new/actions.ts#L2)
+
+## Used by
+
+None.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  js_app___Aroot__app__repairs["folder repairs"]:::this
+  js_app___Aroot__db["folder db"]:::outside
+  js_app___Aroot__app__repairs --> js_app___Aroot__db
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  js_app___Aroot__db["folder db"]:::outside
+  subgraph js_app___Aroot__app__repairs ["folder repairs"]
+    js_app___Aroot__app__repairs__new["folder new"]
+  end
+  js_app___Aroot__app__repairs__new --> js_app___Aroot__db
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [folder `app/repairs/new`](repairs/new.md) · No description yet. · uses 1, used by 0

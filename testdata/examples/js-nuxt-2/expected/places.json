@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "js-nuxt-2",
-          "x": 182.5,
+          "x": 234.9,
           "y": 30,
-          "width": 94.2,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": "people",
-          "x": 310.7,
-          "y": 30,
-          "width": 88.8,
+          "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M355.1 64C355.1 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M291 64C291 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "js-folder:layouts",
@@ -155,29 +147,21 @@
         {
           "name": null,
           "text": "js-nuxt-2",
-          "x": 30.7,
+          "x": 83.7,
           "y": 30,
           "width": 94.2,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "people",
-          "x": 158.9,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:components",
           "text": "components",
-          "x": 264.9,
+          "x": 211.9,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M324.9 64C324.9 87 310.8 87 310.8 110L310.8 180C310.8 207 154.8 207 154.8 234L154.8 250L154.8 256",
+      "contains": "M271.9 64C271.9 87 310.8 87 310.8 110L310.8 180C310.8 207 154.8 207 154.8 234L154.8 250L154.8 256",
       "boxes": [
         {
           "part": "js-folder:pages",
@@ -239,29 +223,21 @@
         {
           "name": null,
           "text": "js-nuxt-2",
-          "x": 31.6,
+          "x": 84.6,
           "y": 30,
           "width": 94.2,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "people",
-          "x": 159.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:layouts",
           "text": "layouts",
-          "x": 265.8,
+          "x": 212.8,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M314.1 64C314.1 95 144 95 144 126L144 142L144 148",
+      "contains": "M261.1 64C261.1 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "js-file:layouts/default.vue",
@@ -300,29 +276,21 @@
         {
           "name": null,
           "text": "js-nuxt-2",
-          "x": 252.4,
+          "x": 305.4,
           "y": 30,
           "width": 94.2,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "people",
-          "x": 380.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:pages",
           "text": "pages",
-          "x": 486.6,
+          "x": 433.6,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M527.1 64C527.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "contains": "M474.1 64C474.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "js-file:pages/-draft.vue",
@@ -417,23 +385,15 @@
         {
           "name": null,
           "text": "js-nuxt-2",
-          "x": 80.4,
+          "x": 133.4,
           "y": 30,
           "width": 94.2,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "people",
-          "x": 208.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:pages",
           "text": "pages",
-          "x": 314.6,
+          "x": 261.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -441,13 +401,13 @@
         {
           "name": "js-folder:pages/users",
           "text": "users",
-          "x": 420.6,
+          "x": 367.6,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M461.1 64C461.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "contains": "M408.1 64C408.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "js-file:pages/users/_id.vue",

@@ -34,7 +34,7 @@ None.
 - [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line · [`crates/core/src/levels/one_map.rs:8`](../../../../../crates/core/src/levels/one_map.rs#L8)
 - [module `ikarita-core::levels::texts`](texts.md) · approximate · `use` line · [`crates/core/src/levels/texts.rs:7`](../../../../../crates/core/src/levels/texts.rs#L7)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

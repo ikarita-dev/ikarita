@@ -1,0 +1,1133 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "cron-trigger:reminders",
+      "kind": "cron-trigger",
+      "role": "job",
+      "form": "plain",
+      "word": "cron trigger",
+      "label": "reminders",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "0 7 * * *"
+        },
+        {
+          "name": "worker",
+          "value": "reminders"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "workers/reminders/wrangler.jsonc"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/reminders/wrangler.jsonc",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "drizzle-orm ^0.45.0 in package.json"
+        },
+        {
+          "name": "package",
+          "value": "postgres ^3.4.0 in package.json"
+        },
+        {
+          "name": "variable",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "bike-desk",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The bikes and the repairs of a small workshop.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The bikes and the repairs of a small workshop.",
+          "place": {
+            "path": "package.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "drizzle-orm",
+        "next",
+        "postgres",
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "name": "js-app:packages/mail",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "@bike-desk/mail",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Sends one e-mail with Resend.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Sends one e-mail with Resend.",
+          "place": {
+            "path": "packages/mail/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/mail/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/mail/package.json"
+      ]
+    },
+    {
+      "name": "js-app:packages/money",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "@bike-desk/money",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Shows an amount in euros.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Shows an amount in euros.",
+          "place": {
+            "path": "packages/money/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/money/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/money/package.json"
+      ]
+    },
+    {
+      "name": "js-app:workers/reminders",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Worker",
+      "label": "@bike-desk/reminders",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "Sends a reminder for each repair that waits for its owner. Runs each morning.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "Sends a reminder for each repair that waits for its owner. Runs each morning.",
+          "place": {
+            "path": "workers/reminders/package.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "drizzle-orm"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/reminders/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/reminders/package.json",
+        "workers/reminders/wrangler.jsonc"
+      ]
+    },
+    {
+      "name": "js-file:app/bikes/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/bikes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/bikes",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/bikes/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/bikes/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/bikes/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/layout.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "layout.tsx",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/layout.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/layout.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/repairs/new/actions.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "actions.ts",
+      "parent": "js-folder:app/repairs/new",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "runs-in",
+          "value": "server"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/repairs/new/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/repairs/new/actions.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/repairs/new/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/repairs/new",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/repairs/new",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/repairs/new/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/repairs/new/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:db/client.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "client.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/client.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/client.ts"
+      ]
+    },
+    {
+      "name": "js-file:db/repairs.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "repairs.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/repairs.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/repairs.ts"
+      ]
+    },
+    {
+      "name": "js-file:db/schema.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "schema.ts",
+      "parent": "js-folder:db",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/schema.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "db/schema.ts"
+      ]
+    },
+    {
+      "name": "js-file:packages/mail/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:packages/mail/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/mail/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/mail/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:packages/money/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:packages/money/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/money/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/money/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:workers/reminders/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:workers/reminders/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "scheduled",
+          "pattern": "js-worker-handler",
+          "place": {
+            "path": "workers/reminders/src/index.ts",
+            "line": 4
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "workers/reminders/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/reminders/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:workers/reminders/src/waiting.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "waiting.ts",
+      "parent": "js-folder:workers/reminders/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/reminders/src/waiting.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/reminders/src/waiting.ts"
+      ]
+    },
+    {
+      "name": "js-folder:app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "stations": [
+        "way-in",
+        "answer",
+        "page"
+      ],
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "3"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/bikes/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/bikes",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "bikes",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/bikes/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/repairs",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "repairs",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/repairs/new/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/repairs/new",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "new",
+      "parent": "js-folder:app/repairs",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/repairs/new/actions.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:db",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "db",
+      "stations": [
+        "data"
+      ],
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "db/client.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:packages/mail/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:packages/mail",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/mail/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:packages/money/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:packages/money",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/money/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:workers/reminders/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:workers/reminders",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/reminders/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "kv:SENT",
+      "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
+      "label": "SENT",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "SENT"
+        },
+        {
+          "name": "worker",
+          "value": "reminders"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "workers/reminders/wrangler.jsonc"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/reminders/wrangler.jsonc",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:resend",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "email service",
+      "label": "Resend",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "resend ^6.0.0 in packages/mail/package.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/mail/package.json",
+        "line": 1
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "cron-trigger:reminders",
+      "to": "js-file:workers/reminders/src/index.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "workers/reminders/wrangler.jsonc",
+            "line": 5
+          },
+          "name": "scheduled"
+        }
+      ]
+    },
+    {
+      "from": "js-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "package.json",
+            "line": 10
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-app:.",
+      "to": "js-app:packages/money",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "package.json",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-app:packages/mail",
+      "to": "service:resend",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "packages/mail/package.json",
+            "line": 1
+          },
+          "name": "resend"
+        }
+      ]
+    },
+    {
+      "from": "js-app:workers/reminders",
+      "to": "js-app:packages/mail",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "workers/reminders/package.json",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/bikes/page.tsx",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/bikes/page.tsx",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/bikes/page.tsx",
+      "to": "js-file:packages/money/src/index.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/bikes/page.tsx",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/page.tsx",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/page.tsx",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/new/actions.ts",
+      "to": "js-file:db/repairs.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/new/actions.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/repairs/new/page.tsx",
+      "to": "js-file:app/repairs/new/actions.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 1
+          },
+          "name": null
+        },
+        {
+          "fact": "calls-action",
+          "place": {
+            "path": "app/repairs/new/page.tsx",
+            "line": 3
+          },
+          "name": "startRepair"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/client.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/client.ts",
+            "line": 1
+          },
+          "name": "drizzle-orm/postgres-js"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/client.ts",
+            "line": 2
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/repairs.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/repairs.ts",
+            "line": 4
+          },
+          "name": "postgres"
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/repairs.ts",
+      "to": "js-file:db/client.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/repairs.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/repairs.ts",
+      "to": "js-file:db/schema.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "db/repairs.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:db/schema.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "db/schema.ts",
+            "line": 1
+          },
+          "name": "drizzle-orm/pg-core"
+        }
+      ]
+    },
+    {
+      "from": "js-file:packages/mail/src/index.ts",
+      "to": "service:resend",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "packages/mail/src/index.ts",
+            "line": 1
+          },
+          "name": "resend"
+        }
+      ]
+    },
+    {
+      "from": "js-file:workers/reminders/src/index.ts",
+      "to": "js-file:packages/mail/src/index.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "workers/reminders/src/index.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:workers/reminders/src/index.ts",
+      "to": "js-file:workers/reminders/src/waiting.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "workers/reminders/src/index.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls to a route of a Next.js app with a variable in place of a fixed word, or with an address from a property, an object or a function",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

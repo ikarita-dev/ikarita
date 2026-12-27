@@ -113,6 +113,11 @@
         ]
       },
       {
+        "part": "js-app:legacy",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-file:app/layout.tsx",
         "boxes": [],
         "lines": []
@@ -464,6 +469,11 @@
             "mark": "uses-direct"
           }
         ]
+      },
+      {
+        "part": "vercel-cron:/api/report",
+        "boxes": [],
+        "lines": []
       }
     ]
   },

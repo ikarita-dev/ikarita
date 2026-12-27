@@ -228,6 +228,11 @@
         "lines": []
       },
       {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "module:notice-board::assets",
         "boxes": [
           {

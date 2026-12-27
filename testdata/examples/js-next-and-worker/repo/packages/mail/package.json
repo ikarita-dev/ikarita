@@ -1,0 +1,1 @@
+{ "name": "@bike-desk/mail", "private": true, "description": "Sends one e-mail with Resend.", "main": "src/index.ts", "dependencies": { "resend": "^6.0.0" } }

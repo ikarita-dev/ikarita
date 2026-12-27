@@ -135,21 +135,13 @@
         {
           "name": null,
           "text": "python-notebooks",
-          "x": 282.6,
+          "x": 326.6,
           "y": 30,
-          "width": 148.8,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 465.4,
-          "y": 30,
-          "width": 72,
+          "width": 166.8,
           "height": 34
         }
       ],
-      "contains": "M501.4 64C501.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M410 64C410 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "python-notebook:01_count_birds.ipynb",
@@ -288,18 +280,18 @@
     },
     {
       "open": "python-folder:lib",
-      "width": 421,
+      "width": 366,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 57.8,
+        "x": 30,
         "y": 242,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 71.8,
+        "x": 44,
         "y": 256,
         "width": 171.2,
         "height": 28,
@@ -309,29 +301,21 @@
         {
           "name": null,
           "text": "python-notebooks",
-          "x": 30,
+          "x": 55.2,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 212.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:lib",
           "text": "lib",
-          "x": 318.8,
+          "x": 238,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M354.8 64C354.8 87 360.4 87 360.4 110L360.4 180C360.4 207 157.4 207 157.4 234L157.4 250L157.4 256",
+      "contains": "M274 64C274 87 332.6 87 332.6 110L332.6 180C332.6 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "python-notebook:01_count_birds.ipynb",
@@ -339,7 +323,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 77.4,
+          "x": 49.6,
           "y": 118,
           "width": 266,
           "height": 54
@@ -350,7 +334,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 108.4,
+          "x": 80.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -361,9 +345,9 @@
           "from": "python-notebook:01_count_birds.ipynb",
           "to": "python-file:lib/clean.py",
           "removed": false,
-          "path": "M210.4 172C210.4 203 260 203 260 234L260 250L260 248L260 292C260 297.5 210.4 297.5 210.4 303",
+          "path": "M182.6 172C182.6 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 182.6 297.5 182.6 303",
           "arrow": {
-            "x": 210.4,
+            "x": 182.6,
             "y": 310,
             "direction": "down"
           }

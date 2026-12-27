@@ -5,20 +5,15 @@ const TREE_KEY = '{{NAME}}.tree';
 
 // `go(name)` opens a level (null: level 1), `keep()` removes the
 // selection; `flash` when a new level came in.
-function showPath(node, data, parts, open, actions, flash) {
-  if (open === null) {
-    node.replaceChildren(element('span', 'path-root', data.repository, { title: 'The top of the repository' }));
-    return;
-  }
-  // The only App of the root folder with the name of the repository is one
-  // step with the repository (D429, D436).
-  const roots = [...parts.values()].filter((part) => part.parent === null && part.name.endsWith(':.')).length;
-  const merged = (part) => roots === 1 && part.parent === null && part.name.endsWith(':.') && part.label === data.repository;
+function showPath(node, data, parts, open, root, actions, flash) {
+  // The App whose picture is the one of the repository is one step with it;
+  // else the step of the repository says what it is (D1078).
+  const name = [root === null && element('span', 'crumb-kind', 'repository'), ' ', data.repository];
   const chain = [];
-  for (let part = parts.get(open); part; part = parts.get(part.parent)) if (!merged(part)) chain.unshift(part);
+  for (let part = parts.get(open); part; part = parts.get(part.parent)) if (part.name !== root) chain.unshift(part);
   const item = (content, title, action) => actionButton('crumb', content, (event) => action(event.detail === 0), title && { title });
   const current = (button) => { button.className = flash ? 'crumb current flash' : 'crumb current'; };
-  const top = item(data.repository, 'Go to the top of the repository', (keyboard) => actions.go(null, keyboard));
+  const top = item(name, 'Go to the top of the repository', (keyboard) => actions.go(null, keyboard));
   if (chain.length === 0) current(top);
   node.replaceChildren(top);
   for (const part of chain) {

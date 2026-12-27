@@ -23,7 +23,6 @@
 /* The path: each item but the open part becomes narrower when the path
    is too long; the open part is never cut. */
 .path { display: flex; align-items: center; gap: 6px; overflow: hidden; }
-.path-root { padding: 4px 2px; font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--quiet); }
 .crumb {
   flex: 0 1 auto;
   min-width: 0;
@@ -46,6 +45,7 @@
   cursor: default;
 }
 .crumb.current .crumb-kind { color: color-mix(in srgb, var(--bg) 72%, var(--text)); }
+@media (max-width: 760px) { .crumb-kind { display: none; } }
 .crumb-sign { flex-shrink: 0; font-size: 15px; color: var(--quiet); }
 .crumb.flash { animation: flash 450ms ease-out; }
 @keyframes flash {

@@ -1,0 +1,7 @@
+{
+  "name": "reminders",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "triggers": { "crons": ["0 7 * * *"] },
+  "kv_namespaces": [{ "binding": "SENT", "id": "00000000000000000000000000000001" }]
+}

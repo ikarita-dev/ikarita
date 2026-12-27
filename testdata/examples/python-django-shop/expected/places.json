@@ -114,18 +114,18 @@
     },
     {
       "open": "js-folder:assets",
-      "width": 454,
+      "width": 430,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 41.6,
+        "x": 30,
         "y": 134,
         "width": 370,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 55.6,
+        "x": 44,
         "y": 148,
         "width": 236,
         "height": 28,
@@ -135,29 +135,21 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 30,
+          "x": 71.4,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:assets",
           "text": "assets",
-          "x": 334.4,
+          "x": 269.8,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M378.8 64C378.8 95 173.6 95 173.6 126L173.6 142L173.6 148",
+      "contains": "M314.2 64C314.2 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "js-file:assets/cart.js",
@@ -165,7 +157,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 124.6,
+          "x": 113,
           "y": 202,
           "width": 204,
           "height": 96
@@ -196,21 +188,13 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 274.2,
+          "x": 318.8,
           "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 472.6,
-          "y": 30,
-          "width": 73.2,
+          "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M509.2 64C509.2 95 162 95 162 126L162 142L162 148",
+      "contains": "M410 64C410 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "js-folder:assets",
@@ -415,29 +399,21 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 94.4,
+          "x": 147.4,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 292.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:config",
           "text": "config",
-          "x": 398.8,
+          "x": 345.8,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M443.2 64C443.2 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M390.2 64C390.2 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
           "part": "python-folder:config/settings",
@@ -544,18 +520,18 @@
     },
     {
       "open": "python-folder:config/settings",
-      "width": 575,
+      "width": 478,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 116.8,
+        "x": 68.1,
         "y": 134,
         "width": 341.2,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 130.8,
+        "x": 82.1,
         "y": 148,
         "width": 207.2,
         "height": 28,
@@ -565,23 +541,15 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 30,
+          "x": 34.3,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:config",
           "text": "config",
-          "x": 334.4,
+          "x": 232.7,
           "y": 30,
           "width": 72,
           "height": 34
@@ -589,13 +557,13 @@
         {
           "name": "python-folder:config/settings",
           "text": "settings",
-          "x": 440.4,
+          "x": 338.7,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M492.6 64C492.6 95 234.4 95 234.4 126L234.4 142L234.4 148",
+      "contains": "M390.9 64C390.9 95 185.7 95 185.7 126L185.7 142L185.7 148",
       "boxes": [
         {
           "part": "python-file:config/settings/dev.py",
@@ -603,7 +571,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 185.4,
+          "x": 136.7,
           "y": 202,
           "width": 204,
           "height": 96
@@ -614,7 +582,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 185.4,
+          "x": 136.7,
           "y": 352,
           "width": 204,
           "height": 96
@@ -625,7 +593,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 78.7,
+          "x": 30,
           "y": 546,
           "width": 211.4,
           "height": 54
@@ -636,7 +604,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 324.1,
+          "x": 275.4,
           "y": 546,
           "width": 172,
           "height": 54
@@ -647,9 +615,9 @@
           "from": "python-file:config/settings/base.py",
           "to": "python-file:config/middleware.py",
           "removed": false,
-          "path": "M248.6 448L248.6 468L248.6 484C248.6 511.5 184.4 511.5 184.4 539",
+          "path": "M199.9 448L199.9 468L199.9 484C199.9 511.5 135.7 511.5 135.7 539",
           "arrow": {
-            "x": 184.4,
+            "x": 135.7,
             "y": 546,
             "direction": "down"
           }
@@ -658,9 +626,9 @@
           "from": "python-file:config/settings/base.py",
           "to": "python-file:config/urls.py",
           "removed": false,
-          "path": "M326.2 448L326.2 468L326.2 484C326.2 511.5 410.1 511.5 410.1 539",
+          "path": "M277.5 448L277.5 468L277.5 484C277.5 511.5 361.4 511.5 361.4 539",
           "arrow": {
-            "x": 410.1,
+            "x": 361.4,
             "y": 546,
             "direction": "down"
           }
@@ -669,9 +637,9 @@
           "from": "python-file:config/settings/dev.py",
           "to": "python-file:config/settings/base.py",
           "removed": false,
-          "path": "M287.4 298L287.4 345",
+          "path": "M238.7 298L238.7 345",
           "arrow": {
-            "x": 287.4,
+            "x": 238.7,
             "y": 352,
             "direction": "down"
           }
@@ -680,18 +648,18 @@
     },
     {
       "open": "python-folder:customers",
-      "width": 477,
+      "width": 438,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 49.7,
+        "x": 30,
         "y": 242,
         "width": 377.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 63.7,
+        "x": 44,
         "y": 256,
         "width": 243.2,
         "height": 28,
@@ -701,29 +669,21 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 30,
+          "x": 63.3,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:customers",
           "text": "customers",
-          "x": 334.4,
+          "x": 261.7,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M390.5 64C390.5 87 341.3 87 341.3 110L341.3 180C341.3 207 185.3 207 185.3 234L185.3 250L185.3 256",
+      "contains": "M317.8 64C317.8 87 321.6 87 321.6 110L321.6 180C321.6 207 165.6 207 165.6 234L165.6 250L165.6 256",
       "boxes": [
         {
           "part": "python-folder:orders",
@@ -731,7 +691,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 152.3,
+          "x": 132.6,
           "y": 118,
           "width": 172,
           "height": 54
@@ -742,7 +702,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 136.3,
+          "x": 116.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -753,7 +713,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 138.1,
+          "x": 118.4,
           "y": 504,
           "width": 200.4,
           "height": 54
@@ -764,9 +724,9 @@
           "from": "python-file:customers/models.py",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M238.3 406L238.3 426L238.3 442L238.3 497",
+          "path": "M218.6 406L218.6 426L218.6 442L218.6 497",
           "arrow": {
-            "x": 238.3,
+            "x": 218.6,
             "y": 504,
             "direction": "down"
           }
@@ -775,9 +735,9 @@
           "from": "python-folder:orders",
           "to": "python-file:customers/models.py",
           "removed": false,
-          "path": "M238.3 172C238.3 203 323.9 203 323.9 234L323.9 250L323.9 248L323.9 292C323.9 297.5 238.3 297.5 238.3 303",
+          "path": "M218.6 172C218.6 203 304.2 203 304.2 234L304.2 250L304.2 248L304.2 292C304.2 297.5 218.6 297.5 218.6 303",
           "arrow": {
-            "x": 238.3,
+            "x": 218.6,
             "y": 310,
             "direction": "down"
           }
@@ -786,18 +746,18 @@
     },
     {
       "open": "python-folder:docs",
-      "width": 438,
+      "width": 402,
       "height": 586,
       "rowCount": 5,
       "frame": {
-        "x": 48.2,
+        "x": 30,
         "y": 242,
         "width": 341.2,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 62.2,
+        "x": 44,
         "y": 256,
         "width": 207.2,
         "height": 28,
@@ -807,29 +767,21 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 30,
+          "x": 64.8,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:docs",
           "text": "docs",
-          "x": 334.4,
+          "x": 263.2,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M371 64C371 87 321.8 87 321.8 110L321.8 180C321.8 207 165.8 207 165.8 234L165.8 250L165.8 256",
+      "contains": "M299.8 64C299.8 87 303.6 87 303.6 110L303.6 180C303.6 207 147.6 207 147.6 234L147.6 250L147.6 256",
       "boxes": [
         {
           "part": "python-folder:config",
@@ -837,7 +789,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 132.8,
+          "x": 114.6,
           "y": 118,
           "width": 172,
           "height": 54
@@ -848,7 +800,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 116.8,
+          "x": 98.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -859,7 +811,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 116.8,
+          "x": 98.6,
           "y": 460,
           "width": 204,
           "height": 96
@@ -870,9 +822,9 @@
           "from": "python-file:docs/urls.py",
           "to": "python-file:docs/views.py",
           "removed": false,
-          "path": "M218.8 406L218.8 453",
+          "path": "M200.6 406L200.6 453",
           "arrow": {
-            "x": 218.8,
+            "x": 200.6,
             "y": 460,
             "direction": "down"
           }
@@ -881,9 +833,9 @@
           "from": "python-folder:config",
           "to": "python-file:docs/urls.py",
           "removed": false,
-          "path": "M218.8 172C218.8 203 286.4 203 286.4 234L286.4 250L286.4 248L286.4 292C286.4 297.5 218.8 297.5 218.8 303",
+          "path": "M200.6 172C200.6 203 268.2 203 268.2 234L268.2 250L268.2 248L268.2 292C268.2 297.5 200.6 297.5 200.6 303",
           "arrow": {
-            "x": 218.8,
+            "x": 200.6,
             "y": 310,
             "direction": "down"
           }
@@ -913,29 +865,21 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 570.4,
+          "x": 623.4,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 768.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:orders",
           "text": "orders",
-          "x": 874.8,
+          "x": 821.8,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M919.2 64C919.2 87 598.2 87 598.2 110L598.2 180C598.2 207 158.4 207 158.4 234L158.4 250L158.4 256",
+      "contains": "M866.2 64C866.2 87 567.6 87 567.6 110L567.6 180C567.6 207 158.4 207 158.4 234L158.4 250L158.4 256",
       "boxes": [
         {
           "part": "python-folder:config",
@@ -1251,18 +1195,18 @@
     },
     {
       "open": "python-folder:orders/management",
-      "width": 591,
+      "width": 485,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 117.4,
+        "x": 64.4,
         "y": 134,
         "width": 355.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 131.4,
+        "x": 78.4,
         "y": 148,
         "width": 221.6,
         "height": 28,
@@ -1278,17 +1222,9 @@
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:orders",
           "text": "orders",
-          "x": 334.4,
+          "x": 228.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1296,13 +1232,13 @@
         {
           "name": "python-folder:orders/management",
           "text": "management",
-          "x": 440.4,
+          "x": 334.4,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M500.4 64C500.4 95 242.2 95 242.2 126L242.2 142L242.2 148",
+      "contains": "M394.4 64C394.4 95 189.2 95 189.2 126L189.2 142L189.2 148",
       "boxes": [
         {
           "part": "python-folder:orders/management/commands",
@@ -1310,7 +1246,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 193.2,
+          "x": 140.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1321,7 +1257,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 205.1,
+          "x": 152.1,
           "y": 396,
           "width": 180.2,
           "height": 54
@@ -1332,9 +1268,9 @@
           "from": "python-folder:orders/management/commands",
           "to": "python-file:orders/models.py",
           "removed": false,
-          "path": "M295.2 298L295.2 318L295.2 334L295.2 389",
+          "path": "M242.2 298L242.2 318L242.2 334L242.2 389",
           "arrow": {
-            "x": 295.2,
+            "x": 242.2,
             "y": 396,
             "direction": "down"
           }
@@ -1343,18 +1279,18 @@
     },
     {
       "open": "python-folder:orders/management/commands",
-      "width": 711,
+      "width": 605,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 184.8,
+        "x": 131.8,
         "y": 134,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 198.8,
+        "x": 145.8,
         "y": 148,
         "width": 207.2,
         "height": 28,
@@ -1370,17 +1306,9 @@
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:orders",
           "text": "orders",
-          "x": 334.4,
+          "x": 228.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1388,7 +1316,7 @@
         {
           "name": "python-folder:orders/management",
           "text": "management",
-          "x": 440.4,
+          "x": 334.4,
           "y": 30,
           "width": 102,
           "height": 34
@@ -1396,13 +1324,13 @@
         {
           "name": "python-folder:orders/management/commands",
           "text": "commands",
-          "x": 576.4,
+          "x": 470.4,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M628.6 64C628.6 95 302.4 95 302.4 126L302.4 142L302.4 148",
+      "contains": "M522.6 64C522.6 95 249.4 95 249.4 126L249.4 142L249.4 148",
       "boxes": [
         {
           "part": "python-file:orders/management/commands/close_orders.py",
@@ -1410,7 +1338,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 253.4,
+          "x": 200.4,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1421,7 +1349,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 265.3,
+          "x": 212.3,
           "y": 396,
           "width": 180.2,
           "height": 54
@@ -1432,9 +1360,9 @@
           "from": "python-file:orders/management/commands/close_orders.py",
           "to": "python-file:orders/models.py",
           "removed": false,
-          "path": "M355.4 298L355.4 318L355.4 334L355.4 389",
+          "path": "M302.4 298L302.4 318L302.4 334L302.4 389",
           "arrow": {
-            "x": 355.4,
+            "x": 302.4,
             "y": 396,
             "direction": "down"
           }
@@ -1443,18 +1371,18 @@
     },
     {
       "open": "python-folder:orders/services",
-      "width": 575,
+      "width": 469,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 116.8,
+        "x": 63.8,
         "y": 242,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 130.8,
+        "x": 77.8,
         "y": 256,
         "width": 207.2,
         "height": 28,
@@ -1470,17 +1398,9 @@
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "shop",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:orders",
           "text": "orders",
-          "x": 334.4,
+          "x": 228.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1488,13 +1408,13 @@
         {
           "name": "python-folder:orders/services",
           "text": "services",
-          "x": 440.4,
+          "x": 334.4,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M492.6 64C492.6 87 390.6 87 390.6 110L390.6 180C390.6 207 234.4 207 234.4 234L234.4 250L234.4 256",
+      "contains": "M386.6 64C386.6 87 337.6 87 337.6 110L337.6 180C337.6 207 181.4 207 181.4 234L181.4 250L181.4 256",
       "boxes": [
         {
           "part": "python-file:orders/views.py",
@@ -1502,7 +1422,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 201.2,
+          "x": 148.2,
           "y": 118,
           "width": 172.4,
           "height": 54
@@ -1513,7 +1433,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 185.4,
+          "x": 132.4,
           "y": 310,
           "width": 204,
           "height": 96
@@ -1524,7 +1444,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 98.2,
+          "x": 45.2,
           "y": 504,
           "width": 172.4,
           "height": 54
@@ -1535,7 +1455,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 304.6,
+          "x": 251.6,
           "y": 504,
           "width": 172,
           "height": 54
@@ -1546,9 +1466,9 @@
           "from": "python-file:orders/services/refunds.py",
           "to": "python-file:orders/tasks.py",
           "removed": false,
-          "path": "M248.6 406L248.6 426L248.6 442C248.6 469.5 184.4 469.5 184.4 497",
+          "path": "M195.6 406L195.6 426L195.6 442C195.6 469.5 131.4 469.5 131.4 497",
           "arrow": {
-            "x": 184.4,
+            "x": 131.4,
             "y": 504,
             "direction": "down"
           }
@@ -1557,9 +1477,9 @@
           "from": "python-file:orders/services/refunds.py",
           "to": "service:stripe",
           "removed": false,
-          "path": "M326.2 406L326.2 426L326.2 442C326.2 469.5 390.6 469.5 390.6 497",
+          "path": "M273.2 406L273.2 426L273.2 442C273.2 469.5 337.6 469.5 337.6 497",
           "arrow": {
-            "x": 390.6,
+            "x": 337.6,
             "y": 504,
             "direction": "down"
           }
@@ -1568,9 +1488,9 @@
           "from": "python-file:orders/views.py",
           "to": "python-file:orders/services/refunds.py",
           "removed": false,
-          "path": "M287.4 172C287.4 203 355 203 355 234L355 250L355 248L355 292C355 297.5 287.4 297.5 287.4 303",
+          "path": "M234.4 172C234.4 203 302 203 302 234L302 250L302 248L302 292C302 297.5 234.4 297.5 234.4 303",
           "arrow": {
-            "x": 287.4,
+            "x": 234.4,
             "y": 310,
             "direction": "down"
           }

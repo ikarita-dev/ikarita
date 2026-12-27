@@ -1,0 +1,13 @@
+{
+  "name": "bike-desk",
+  "private": true,
+  "description": "The bikes and the repairs of a small workshop.",
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": {
+    "@bike-desk/money": "workspace:*",
+    "drizzle-orm": "^0.45.0",
+    "next": "^16.0.0",
+    "postgres": "^3.4.0",
+    "react": "^19.0.0"
+  }
+}

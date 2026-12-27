@@ -5,7 +5,7 @@
 
 const { test, expect } = require('../support/test');
 const { inPage } = require('../support/checks');
-const { pages, snapshot, canonical, watch, open, goTo, selectBox } = require('../support/page');
+const { pages, snapshot, canonical, shownLevels, watch, open, goTo, selectBox } = require('../support/page');
 
 const NOT_KNOWN = {
   outside: [
@@ -93,7 +93,7 @@ for (const ground of ['ink', 'paper']) {
       const data = snapshot(file);
       await open(page, file, '');
       if (ground === 'paper') await page.click('#ground [data-ground="paper"]');
-      for (const { open: level, places } of data.levels) {
+      for (const { open: level, places } of shownLevels(data)) {
         for (const sel of [null, ...places.boxes.map((place) => place.part)]) {
           const text = canonical({ open: level, sel }, data.homeOpen);
           await goTo(page, text);

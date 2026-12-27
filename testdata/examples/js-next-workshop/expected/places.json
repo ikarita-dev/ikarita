@@ -135,21 +135,13 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 520.9,
+          "x": 600.6,
           "y": 24,
-          "width": 148.8,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 703.7,
-          "y": 24,
-          "width": 143.4,
+          "width": 166.8,
           "height": 34
         }
       ],
-      "contains": "M775.4 58V84",
+      "contains": "M684 58V84",
       "boxes": [
         {
           "part": "js-file:proxy.ts",
@@ -1144,29 +1136,21 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 321.9,
+          "x": 401.6,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 504.7,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 664.1,
+          "x": 584.4,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M700.1 64C700.1 87 521.2 87 521.2 110L521.2 180C521.2 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M620.4 64C620.4 87 314.8 87 314.8 110L314.8 180C314.8 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "js-file:proxy.ts",
@@ -1547,23 +1531,15 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 30.9,
+          "x": 110.6,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 213.7,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 373.1,
+          "x": 293.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1571,13 +1547,13 @@
         {
           "name": "js-folder:app/api",
           "text": "api",
-          "x": 479.1,
+          "x": 399.4,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M515.1 64C515.1 87 402 87 402 110L402 180C402 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M435.4 64C435.4 87 402 87 402 110L402 180C402 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "js-folder:components",
@@ -1684,18 +1660,18 @@
     },
     {
       "open": "js-folder:app/api/bikes",
-      "width": 696,
+      "width": 536,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 187.8,
+        "x": 108.1,
         "y": 242,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 201.8,
+        "x": 122.1,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -1711,17 +1687,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 212.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1729,7 +1697,7 @@
         {
           "name": "js-folder:app/api",
           "text": "api",
-          "x": 478.2,
+          "x": 318.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1737,13 +1705,13 @@
         {
           "name": "js-folder:app/api/bikes",
           "text": "bikes",
-          "x": 584.2,
+          "x": 424.8,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M624.7 64C624.7 87 485.4 87 485.4 110L485.4 180C485.4 207 294.6 207 294.6 234L294.6 250L294.6 256",
+      "contains": "M465.3 64C465.3 87 378.9 87 378.9 110L378.9 180C378.9 207 214.9 207 214.9 234L214.9 250L214.9 256",
       "boxes": [
         {
           "part": "js-folder:components",
@@ -1751,7 +1719,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 253.6,
+          "x": 173.9,
           "y": 118,
           "width": 188,
           "height": 54
@@ -1762,7 +1730,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 245.6,
+          "x": 165.9,
           "y": 310,
           "width": 204,
           "height": 96
@@ -1773,7 +1741,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 261.6,
+          "x": 181.9,
           "y": 504,
           "width": 172,
           "height": 54
@@ -1784,9 +1752,9 @@
           "from": "js-file:app/api/bikes/route.ts",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M347.6 406L347.6 426L347.6 442L347.6 497",
+          "path": "M267.9 406L267.9 426L267.9 442L267.9 497",
           "arrow": {
-            "x": 347.6,
+            "x": 267.9,
             "y": 504,
             "direction": "down"
           }
@@ -1795,9 +1763,9 @@
           "from": "js-folder:components",
           "to": "js-file:app/api/bikes/route.ts",
           "removed": false,
-          "path": "M347.6 172C347.6 203 404.4 203 404.4 234L404.4 250L404.4 248L404.4 292C404.4 297.5 347.6 297.5 347.6 303",
+          "path": "M267.9 172C267.9 203 324.7 203 324.7 234L324.7 250L324.7 248L324.7 292C324.7 297.5 267.9 297.5 267.9 303",
           "arrow": {
-            "x": 347.6,
+            "x": 267.9,
             "y": 310,
             "direction": "down"
           }
@@ -1806,18 +1774,18 @@
     },
     {
       "open": "js-folder:app/api/payments",
-      "width": 719,
+      "width": 560,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 188.7,
+        "x": 109,
         "y": 134,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 202.7,
+        "x": 123,
         "y": 148,
         "width": 207.2,
         "height": 28,
@@ -1833,17 +1801,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 212.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1851,7 +1811,7 @@
         {
           "name": "js-folder:app/api",
           "text": "api",
-          "x": 478.2,
+          "x": 318.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1859,13 +1819,13 @@
         {
           "name": "js-folder:app/api/payments",
           "text": "payments",
-          "x": 584.2,
+          "x": 424.8,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M636.4 64C636.4 95 306.3 95 306.3 126L306.3 142L306.3 148",
+      "contains": "M477 64C477 95 226.6 95 226.6 126L226.6 142L226.6 148",
       "boxes": [
         {
           "part": "js-file:app/api/payments/route.ts",
@@ -1873,7 +1833,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 257.3,
+          "x": 177.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1884,7 +1844,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 170.3,
+          "x": 90.6,
           "y": 396,
           "width": 172,
           "height": 54
@@ -1895,7 +1855,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 376.3,
+          "x": 296.6,
           "y": 396,
           "width": 172,
           "height": 54
@@ -1906,9 +1866,9 @@
           "from": "js-file:app/api/payments/route.ts",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M320.5 298L320.5 318L320.5 334C320.5 361.5 256.3 361.5 256.3 389",
+          "path": "M240.8 298L240.8 318L240.8 334C240.8 361.5 176.6 361.5 176.6 389",
           "arrow": {
-            "x": 256.3,
+            "x": 176.6,
             "y": 396,
             "direction": "down"
           }
@@ -1917,9 +1877,9 @@
           "from": "js-file:app/api/payments/route.ts",
           "to": "js-folder:lib",
           "removed": false,
-          "path": "M398.1 298L398.1 318L398.1 334C398.1 361.5 462.3 361.5 462.3 389",
+          "path": "M318.4 298L318.4 318L318.4 334C318.4 361.5 382.6 361.5 382.6 389",
           "arrow": {
-            "x": 462.3,
+            "x": 382.6,
             "y": 396,
             "direction": "down"
           }
@@ -1928,18 +1888,18 @@
     },
     {
       "open": "js-folder:app/bikes",
-      "width": 590,
+      "width": 582,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 33.6,
+        "x": 30,
         "y": 134,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 47.6,
+        "x": 44,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -1949,23 +1909,15 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 30,
+          "x": 106.1,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 288.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1973,13 +1925,13 @@
         {
           "name": "js-folder:app/bikes",
           "text": "bikes",
-          "x": 478.2,
+          "x": 394.9,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M518.7 64C518.7 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M435.4 64C435.4 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "js-file:app/bikes/page.tsx",
@@ -1987,7 +1939,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 73.6,
+          "x": 70,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1998,7 +1950,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 311.6,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -2009,7 +1961,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 97.6,
+          "x": 94,
           "y": 396,
           "width": 188,
           "height": 54
@@ -2020,7 +1972,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 319.6,
+          "x": 316,
           "y": 396,
           "width": 172,
           "height": 54
@@ -2031,9 +1983,9 @@
           "from": "js-file:app/bikes/page.tsx",
           "to": "js-folder:components",
           "removed": false,
-          "path": "M136.8 298L136.8 318L136.8 334C136.8 361.5 155.9 361.5 155.9 389",
+          "path": "M133.2 298L133.2 318L133.2 334C133.2 361.5 152.3 361.5 152.3 389",
           "arrow": {
-            "x": 155.9,
+            "x": 152.3,
             "y": 396,
             "direction": "down"
           }
@@ -2042,9 +1994,9 @@
           "from": "js-file:app/bikes/page.tsx",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M214.4 298L214.4 318L214.4 334C214.4 361.5 372.9 361.5 372.9 389",
+          "path": "M210.8 298L210.8 318L210.8 334C210.8 361.5 369.3 361.5 369.3 389",
           "arrow": {
-            "x": 372.9,
+            "x": 369.3,
             "y": 396,
             "direction": "down"
           }
@@ -2053,9 +2005,9 @@
           "from": "js-folder:app/bikes/[id]",
           "to": "js-folder:components",
           "removed": false,
-          "path": "M374.8 298L374.8 318L374.8 334C374.8 361.5 227.3 361.5 227.3 389",
+          "path": "M371.2 298L371.2 318L371.2 334C371.2 361.5 223.7 361.5 223.7 389",
           "arrow": {
-            "x": 227.3,
+            "x": 223.7,
             "y": 396,
             "direction": "down"
           }
@@ -2064,9 +2016,9 @@
           "from": "js-folder:app/bikes/[id]",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M452.4 298L452.4 318L452.4 334C452.4 361.5 438.3 361.5 438.3 389",
+          "path": "M448.8 298L448.8 318L448.8 334C448.8 361.5 434.7 361.5 434.7 389",
           "arrow": {
-            "x": 438.3,
+            "x": 434.7,
             "y": 396,
             "direction": "down"
           }
@@ -2075,18 +2027,18 @@
     },
     {
       "open": "js-folder:app/bikes/[id]",
-      "width": 688,
+      "width": 528,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 187.5,
+        "x": 107.8,
         "y": 134,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 201.5,
+        "x": 121.8,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -2102,17 +2054,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 212.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2120,7 +2064,7 @@
         {
           "name": "js-folder:app/bikes",
           "text": "bikes",
-          "x": 478.2,
+          "x": 318.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2128,13 +2072,13 @@
         {
           "name": "js-folder:app/bikes/[id]",
           "text": "[id]",
-          "x": 584.2,
+          "x": 424.8,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M620.8 64C620.8 95 290.7 95 290.7 126L290.7 142L290.7 148",
+      "contains": "M461.4 64C461.4 95 211 95 211 126L211 142L211 148",
       "boxes": [
         {
           "part": "js-file:app/bikes/[id]/page.tsx",
@@ -2142,7 +2086,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 241.7,
+          "x": 162,
           "y": 202,
           "width": 204,
           "height": 96
@@ -2153,7 +2097,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 146.7,
+          "x": 67,
           "y": 396,
           "width": 188,
           "height": 54
@@ -2164,7 +2108,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 368.7,
+          "x": 289,
           "y": 396,
           "width": 172,
           "height": 54
@@ -2175,9 +2119,9 @@
           "from": "js-file:app/bikes/[id]/page.tsx",
           "to": "js-folder:components",
           "removed": false,
-          "path": "M304.9 298L304.9 318L304.9 334C304.9 361.5 240.7 361.5 240.7 389",
+          "path": "M225.2 298L225.2 318L225.2 334C225.2 361.5 161 361.5 161 389",
           "arrow": {
-            "x": 240.7,
+            "x": 161,
             "y": 396,
             "direction": "down"
           }
@@ -2186,9 +2130,9 @@
           "from": "js-file:app/bikes/[id]/page.tsx",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M382.5 298L382.5 318L382.5 334C382.5 361.5 454.7 361.5 454.7 389",
+          "path": "M302.8 298L302.8 318L302.8 334C302.8 361.5 375 361.5 375 389",
           "arrow": {
-            "x": 454.7,
+            "x": 375,
             "y": 396,
             "direction": "down"
           }
@@ -2197,18 +2141,18 @@
     },
     {
       "open": "js-folder:app/customers",
-      "width": 621,
+      "width": 582,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 49.2,
+        "x": 30,
         "y": 134,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 63.2,
+        "x": 44,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -2218,23 +2162,15 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 30,
+          "x": 90.5,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 273.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2242,13 +2178,13 @@
         {
           "name": "js-folder:app/customers",
           "text": "customers",
-          "x": 478.2,
+          "x": 379.3,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M534.3 64C534.3 95 170.4 95 170.4 126L170.4 142L170.4 148",
+      "contains": "M435.4 64C435.4 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "js-file:app/customers/page.tsx",
@@ -2256,7 +2192,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 89.2,
+          "x": 70,
           "y": 202,
           "width": 204,
           "height": 96
@@ -2267,7 +2203,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 327.2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -2278,7 +2214,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 224.2,
+          "x": 205,
           "y": 396,
           "width": 172,
           "height": 54
@@ -2289,9 +2225,9 @@
           "from": "js-file:app/customers/page.tsx",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M191.2 298L191.2 318L191.2 334C191.2 361.5 277.5 361.5 277.5 389",
+          "path": "M172 298L172 318L172 334C172 361.5 258.3 361.5 258.3 389",
           "arrow": {
-            "x": 277.5,
+            "x": 258.3,
             "y": 396,
             "direction": "down"
           }
@@ -2300,9 +2236,9 @@
           "from": "js-folder:app/customers/[id]",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M429.2 298L429.2 318L429.2 334C429.2 361.5 342.9 361.5 342.9 389",
+          "path": "M410 298L410 318L410 334C410 361.5 323.7 361.5 323.7 389",
           "arrow": {
-            "x": 342.9,
+            "x": 323.7,
             "y": 396,
             "direction": "down"
           }
@@ -2311,18 +2247,18 @@
     },
     {
       "open": "js-folder:app/customers/[id]",
-      "width": 710,
+      "width": 551,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 198.6,
+        "x": 118.9,
         "y": 134,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 212.6,
+        "x": 132.9,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -2338,17 +2274,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 212.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2356,7 +2284,7 @@
         {
           "name": "js-folder:app/customers",
           "text": "customers",
-          "x": 478.2,
+          "x": 318.8,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -2364,13 +2292,13 @@
         {
           "name": "js-folder:app/customers/[id]",
           "text": "[id]",
-          "x": 606.4,
+          "x": 447,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M643 64C643 95 301.8 95 301.8 126L301.8 142L301.8 148",
+      "contains": "M483.6 64C483.6 95 222.1 95 222.1 126L222.1 142L222.1 148",
       "boxes": [
         {
           "part": "js-file:app/customers/[id]/page.tsx",
@@ -2378,7 +2306,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 252.8,
+          "x": 173.1,
           "y": 202,
           "width": 204,
           "height": 96
@@ -2389,7 +2317,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 268.8,
+          "x": 189.1,
           "y": 396,
           "width": 172,
           "height": 54
@@ -2400,9 +2328,9 @@
           "from": "js-file:app/customers/[id]/page.tsx",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M354.8 298L354.8 318L354.8 334L354.8 389",
+          "path": "M275.1 298L275.1 318L275.1 334L275.1 389",
           "arrow": {
-            "x": 354.8,
+            "x": 275.1,
             "y": 396,
             "direction": "down"
           }
@@ -2432,23 +2360,15 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 53.7,
+          "x": 133.4,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 236.5,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 395.9,
+          "x": 316.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2456,13 +2376,13 @@
         {
           "name": "js-folder:app/invoices",
           "text": "invoices",
-          "x": 501.9,
+          "x": 422.2,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M554.1 64C554.1 95 277 95 277 126L277 142L277 148",
+      "contains": "M474.4 64C474.4 95 277 95 277 126L277 142L277 148",
       "boxes": [
         {
           "part": "js-folder:app/invoices/[id]",
@@ -2547,18 +2467,18 @@
     },
     {
       "open": "js-folder:app/invoices/[id]",
-      "width": 702,
+      "width": 660,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 194.7,
+        "x": 173.8,
         "y": 134,
         "width": 312.4,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 208.7,
+        "x": 187.8,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -2568,23 +2488,15 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 30,
+          "x": 88.8,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 271.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2592,7 +2504,7 @@
         {
           "name": "js-folder:app/invoices",
           "text": "invoices",
-          "x": 478.2,
+          "x": 377.6,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -2600,13 +2512,13 @@
         {
           "name": "js-folder:app/invoices/[id]",
           "text": "[id]",
-          "x": 598.6,
+          "x": 498,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M635.2 64C635.2 95 297.9 95 297.9 126L297.9 142L297.9 148",
+      "contains": "M534.6 64C534.6 95 277 95 277 126L277 142L277 148",
       "boxes": [
         {
           "part": "js-file:app/invoices/[id]/page.tsx",
@@ -2614,7 +2526,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 248.9,
+          "x": 228,
           "y": 202,
           "width": 204,
           "height": 96
@@ -2625,7 +2537,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 248.9,
+          "x": 228,
           "y": 352,
           "width": 204,
           "height": 96
@@ -2636,7 +2548,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 50.9,
+          "x": 30,
           "y": 546,
           "width": 188,
           "height": 54
@@ -2647,7 +2559,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 272.9,
+          "x": 252,
           "y": 546,
           "width": 172,
           "height": 54
@@ -2658,7 +2570,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 478.9,
+          "x": 458,
           "y": 546,
           "width": 172,
           "height": 54
@@ -2669,9 +2581,9 @@
           "from": "js-file:app/invoices/[id]/actions.ts",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M312.1 448L312.1 468L312.1 484C312.1 511.5 326.2 511.5 326.2 539",
+          "path": "M291.2 448L291.2 468L291.2 484C291.2 511.5 305.3 511.5 305.3 539",
           "arrow": {
-            "x": 326.2,
+            "x": 305.3,
             "y": 546,
             "direction": "down"
           }
@@ -2680,9 +2592,9 @@
           "from": "js-file:app/invoices/[id]/actions.ts",
           "to": "js-folder:lib",
           "removed": false,
-          "path": "M389.7 448L389.7 468L389.7 484C389.7 511.5 564.9 511.5 564.9 539",
+          "path": "M368.8 448L368.8 468L368.8 484C368.8 511.5 544 511.5 544 539",
           "arrow": {
-            "x": 564.9,
+            "x": 544,
             "y": 546,
             "direction": "down"
           }
@@ -2691,9 +2603,9 @@
           "from": "js-file:app/invoices/[id]/page.tsx",
           "to": "js-file:app/invoices/[id]/actions.ts",
           "removed": false,
-          "path": "M350.9 298L350.9 345",
+          "path": "M330 298L330 345",
           "arrow": {
-            "x": 350.9,
+            "x": 330,
             "y": 352,
             "direction": "down"
           }
@@ -2702,9 +2614,9 @@
           "from": "js-file:app/invoices/[id]/page.tsx",
           "to": "js-folder:components",
           "removed": false,
-          "path": "M299.2 298C299.2 321 231.9 321 231.9 344L231.9 456L231.9 468L231.9 484C231.9 511.5 144.9 511.5 144.9 539",
+          "path": "M278.3 298C278.3 321 211 321 211 344L211 456L211 468L211 484C211 511.5 124 511.5 124 539",
           "arrow": {
-            "x": 144.9,
+            "x": 124,
             "y": 546,
             "direction": "down"
           }
@@ -2713,9 +2625,9 @@
           "from": "js-file:app/invoices/[id]/page.tsx",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M402.6 298C402.6 321 469.9 321 469.9 344L469.9 456L469.9 468L469.9 484C469.9 511.5 391.6 511.5 391.6 539",
+          "path": "M381.7 298C381.7 321 449 321 449 344L449 456L449 468L449 484C449 511.5 370.7 511.5 370.7 539",
           "arrow": {
-            "x": 391.6,
+            "x": 370.7,
             "y": 546,
             "direction": "down"
           }
@@ -2724,18 +2636,18 @@
     },
     {
       "open": "js-folder:app/login",
-      "width": 590,
+      "width": 430,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 134.8,
+        "x": 55.1,
         "y": 134,
         "width": 319.6,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 148.8,
+        "x": 69.1,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -2751,17 +2663,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 212.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2769,13 +2673,13 @@
         {
           "name": "js-folder:app/login",
           "text": "login",
-          "x": 478.2,
+          "x": 318.8,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M518.7 64C518.7 95 241.6 95 241.6 126L241.6 142L241.6 148",
+      "contains": "M359.3 64C359.3 95 161.9 95 161.9 126L161.9 142L161.9 148",
       "boxes": [
         {
           "part": "js-file:app/login/page.tsx",
@@ -2783,7 +2687,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 192.6,
+          "x": 112.9,
           "y": 202,
           "width": 204,
           "height": 96
@@ -2794,7 +2698,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 192.6,
+          "x": 112.9,
           "y": 352,
           "width": 204,
           "height": 96
@@ -2805,7 +2709,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 208.6,
+          "x": 128.9,
           "y": 546,
           "width": 172,
           "height": 54
@@ -2816,9 +2720,9 @@
           "from": "js-file:app/login/actions.ts",
           "to": "js-folder:lib",
           "removed": false,
-          "path": "M294.6 448L294.6 468L294.6 484L294.6 539",
+          "path": "M214.9 448L214.9 468L214.9 484L214.9 539",
           "arrow": {
-            "x": 294.6,
+            "x": 214.9,
             "y": 546,
             "direction": "down"
           }
@@ -2827,9 +2731,9 @@
           "from": "js-file:app/login/page.tsx",
           "to": "js-file:app/login/actions.ts",
           "removed": false,
-          "path": "M294.6 298L294.6 345",
+          "path": "M214.9 298L214.9 345",
           "arrow": {
-            "x": 294.6,
+            "x": 214.9,
             "y": 352,
             "direction": "down"
           }
@@ -2859,23 +2763,15 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 137.6,
+          "x": 217.3,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 320.4,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 479.8,
+          "x": 400.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2883,13 +2779,13 @@
         {
           "name": "js-folder:app/repairs",
           "text": "repairs",
-          "x": 585.8,
+          "x": 506.1,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M634.1 64C634.1 87 521 87 521 110L521 180C521 207 144 207 144 234L144 250L144 256",
+      "contains": "M554.4 64C554.4 87 299 87 299 110L299 180C299 207 144 207 144 234L144 250L144 256",
       "boxes": [
         {
           "part": "js-folder:components",
@@ -3051,18 +2947,18 @@
     },
     {
       "open": "js-folder:app/repairs/[id]",
-      "width": 694,
+      "width": 660,
       "height": 630,
       "rowCount": 5,
       "frame": {
-        "x": 190.8,
+        "x": 173.8,
         "y": 134,
         "width": 312.4,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 204.8,
+        "x": 187.8,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -3072,23 +2968,15 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 30,
+          "x": 92.7,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 275.5,
           "y": 30,
           "width": 72,
           "height": 34
@@ -3096,7 +2984,7 @@
         {
           "name": "js-folder:app/repairs",
           "text": "repairs",
-          "x": 478.2,
+          "x": 381.5,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -3104,13 +2992,13 @@
         {
           "name": "js-folder:app/repairs/[id]",
           "text": "[id]",
-          "x": 590.8,
+          "x": 494.1,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M627.4 64C627.4 95 294 95 294 126L294 142L294 148",
+      "contains": "M530.7 64C530.7 95 277 95 277 126L277 142L277 148",
       "boxes": [
         {
           "part": "js-file:app/repairs/[id]/page.tsx",
@@ -3118,7 +3006,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 245,
+          "x": 228,
           "y": 202,
           "width": 204,
           "height": 96
@@ -3129,7 +3017,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 245,
+          "x": 228,
           "y": 352,
           "width": 204,
           "height": 96
@@ -3140,7 +3028,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 47,
+          "x": 30,
           "y": 546,
           "width": 188,
           "height": 54
@@ -3151,7 +3039,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 269,
+          "x": 252,
           "y": 546,
           "width": 172,
           "height": 54
@@ -3162,7 +3050,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 475,
+          "x": 458,
           "y": 546,
           "width": 172,
           "height": 54
@@ -3173,9 +3061,9 @@
           "from": "js-file:app/repairs/[id]/actions.ts",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M308.2 448L308.2 468L308.2 484C308.2 511.5 322.3 511.5 322.3 539",
+          "path": "M291.2 448L291.2 468L291.2 484C291.2 511.5 305.3 511.5 305.3 539",
           "arrow": {
-            "x": 322.3,
+            "x": 305.3,
             "y": 546,
             "direction": "down"
           }
@@ -3184,9 +3072,9 @@
           "from": "js-file:app/repairs/[id]/actions.ts",
           "to": "js-folder:lib",
           "removed": false,
-          "path": "M385.8 448L385.8 468L385.8 484C385.8 511.5 561 511.5 561 539",
+          "path": "M368.8 448L368.8 468L368.8 484C368.8 511.5 544 511.5 544 539",
           "arrow": {
-            "x": 561,
+            "x": 544,
             "y": 546,
             "direction": "down"
           }
@@ -3195,9 +3083,9 @@
           "from": "js-file:app/repairs/[id]/page.tsx",
           "to": "js-file:app/repairs/[id]/actions.ts",
           "removed": false,
-          "path": "M347 298L347 345",
+          "path": "M330 298L330 345",
           "arrow": {
-            "x": 347,
+            "x": 330,
             "y": 352,
             "direction": "down"
           }
@@ -3206,9 +3094,9 @@
           "from": "js-file:app/repairs/[id]/page.tsx",
           "to": "js-folder:components",
           "removed": false,
-          "path": "M295.3 298C295.3 321 228 321 228 344L228 456L228 468L228 484C228 511.5 141 511.5 141 539",
+          "path": "M278.3 298C278.3 321 211 321 211 344L211 456L211 468L211 484C211 511.5 124 511.5 124 539",
           "arrow": {
-            "x": 141,
+            "x": 124,
             "y": 546,
             "direction": "down"
           }
@@ -3217,9 +3105,9 @@
           "from": "js-file:app/repairs/[id]/page.tsx",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M398.7 298C398.7 321 466 321 466 344L466 456L466 468L466 484C466 511.5 387.7 511.5 387.7 539",
+          "path": "M381.7 298C381.7 321 449 321 449 344L449 456L449 468L449 484C449 511.5 370.7 511.5 370.7 539",
           "arrow": {
-            "x": 387.7,
+            "x": 370.7,
             "y": 546,
             "direction": "down"
           }
@@ -3228,18 +3116,18 @@
     },
     {
       "open": "js-folder:app/repairs/new",
-      "width": 693,
+      "width": 534,
       "height": 738,
       "rowCount": 6,
       "frame": {
-        "x": 193.8,
+        "x": 114.1,
         "y": 242,
         "width": 305.2,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 207.8,
+        "x": 128.1,
         "y": 256,
         "width": 171.2,
         "height": 28,
@@ -3255,17 +3143,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 212.8,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:app",
           "text": "app",
-          "x": 372.2,
+          "x": 212.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -3273,7 +3153,7 @@
         {
           "name": "js-folder:app/repairs",
           "text": "repairs",
-          "x": 478.2,
+          "x": 318.8,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -3281,13 +3161,13 @@
         {
           "name": "js-folder:app/repairs/new",
           "text": "new",
-          "x": 590.8,
+          "x": 431.4,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M626.8 64C626.8 87 486.1 87 486.1 110L486.1 180C486.1 207 293.4 207 293.4 234L293.4 250L293.4 256",
+      "contains": "M467.4 64C467.4 87 377.7 87 377.7 110L377.7 180C377.7 207 213.7 207 213.7 234L213.7 250L213.7 256",
       "boxes": [
         {
           "part": "js-folder:components",
@@ -3295,7 +3175,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 252.4,
+          "x": 172.7,
           "y": 118,
           "width": 188,
           "height": 54
@@ -3306,7 +3186,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 244.4,
+          "x": 164.7,
           "y": 310,
           "width": 204,
           "height": 96
@@ -3317,7 +3197,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 244.4,
+          "x": 164.7,
           "y": 460,
           "width": 204,
           "height": 96
@@ -3328,7 +3208,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 260.4,
+          "x": 180.7,
           "y": 654,
           "width": 172,
           "height": 54
@@ -3339,9 +3219,9 @@
           "from": "js-file:app/repairs/new/actions.ts",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M346.4 556L346.4 576L346.4 592C346.4 619.5 379.1 619.5 379.1 647",
+          "path": "M266.7 556L266.7 576L266.7 592C266.7 619.5 299.4 619.5 299.4 647",
           "arrow": {
-            "x": 379.1,
+            "x": 299.4,
             "y": 654,
             "direction": "down"
           }
@@ -3350,9 +3230,9 @@
           "from": "js-file:app/repairs/new/page.tsx",
           "to": "js-file:app/repairs/new/actions.ts",
           "removed": false,
-          "path": "M385.2 406L385.2 453",
+          "path": "M305.5 406L305.5 453",
           "arrow": {
-            "x": 385.2,
+            "x": 305.5,
             "y": 460,
             "direction": "down"
           }
@@ -3361,9 +3241,9 @@
           "from": "js-file:app/repairs/new/page.tsx",
           "to": "js-folder:components",
           "removed": false,
-          "path": "M310.7 179C310.7 206.5 394.4 206.5 394.4 234L394.4 250L394.4 248L394.4 292C394.4 301 346.4 301 346.4 310",
+          "path": "M231 179C231 206.5 314.7 206.5 314.7 234L314.7 250L314.7 248L314.7 292C314.7 301 266.7 301 266.7 310",
           "arrow": {
-            "x": 310.7,
+            "x": 231,
             "y": 172,
             "direction": "up"
           }
@@ -3372,9 +3252,9 @@
           "from": "js-file:app/repairs/new/page.tsx",
           "to": "js-folder:db",
           "removed": false,
-          "path": "M307.6 406C307.6 429 227.4 429 227.4 452L227.4 564L227.4 576L227.4 592C227.4 619.5 313.7 619.5 313.7 647",
+          "path": "M227.9 406C227.9 429 147.7 429 147.7 452L147.7 564L147.7 576L147.7 592C147.7 619.5 234 619.5 234 647",
           "arrow": {
-            "x": 313.7,
+            "x": 234,
             "y": 654,
             "direction": "down"
           }
@@ -3383,9 +3263,9 @@
           "from": "js-folder:components",
           "to": "js-file:app/repairs/new/actions.ts",
           "removed": false,
-          "path": "M382.1 172C382.1 203 397.6 203 397.6 234L397.6 250L397.6 248L397.6 292C397.6 297 227.4 297 227.4 302L227.4 414C227.4 433.5 307.6 433.5 307.6 453",
+          "path": "M302.4 172C302.4 203 317.9 203 317.9 234L317.9 250L317.9 248L317.9 292C317.9 297 147.7 297 147.7 302L147.7 414C147.7 433.5 227.9 433.5 227.9 453",
           "arrow": {
-            "x": 307.6,
+            "x": 227.9,
             "y": 460,
             "direction": "down"
           }
@@ -3415,29 +3295,21 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 178.9,
+          "x": 258.6,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 361.7,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:components",
           "text": "components",
-          "x": 521.1,
+          "x": 441.4,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M581.1 64C581.1 87 307 87 307 110L307 180C307 207 154.8 207 154.8 234L154.8 250L154.8 256",
+      "contains": "M501.4 64C501.4 87 307 87 307 110L307 180C307 207 154.8 207 154.8 234L154.8 250L154.8 256",
       "boxes": [
         {
           "part": "js-folder:app",
@@ -3587,29 +3459,21 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 321.9,
+          "x": 401.6,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 504.7,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:db",
           "text": "db",
-          "x": 664.1,
+          "x": 584.4,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M700.1 64C700.1 87 529 87 529 110L529 180C529 208 126 208 126 236L126 252L126 258",
+      "contains": "M620.4 64C620.4 87 323 87 323 110L323 180C323 208 126 208 126 236L126 252L126 258",
       "boxes": [
         {
           "part": "js-folder:app",
@@ -3990,29 +3854,21 @@
         {
           "name": null,
           "text": "js-next-workshop",
-          "x": 232.1,
+          "x": 311.8,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "bike-workshop",
-          "x": 414.9,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "js-folder:lib",
           "text": "lib",
-          "x": 574.3,
+          "x": 494.6,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M610.3 64C610.3 87 336.2 87 336.2 110L336.2 180C336.2 207 158.8 207 158.8 234L158.8 250L158.8 256",
+      "contains": "M530.6 64C530.6 87 336.2 87 336.2 110L336.2 180C336.2 207 158.8 207 158.8 234L158.8 250L158.8 256",
       "boxes": [
         {
           "part": "js-folder:app",

@@ -157,21 +157,13 @@
         {
           "name": null,
           "text": "python-apscheduler",
-          "x": 364.7,
+          "x": 408.7,
           "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 563.1,
-          "y": 30,
-          "width": 72,
+          "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M599.1 64C599.1 87 527.2 87 527.2 110L527.2 180C527.2 207 446.9 207 446.9 234L446.9 250L446.9 256",
+      "contains": "M499.9 64C499.9 87 527.2 87 527.2 110L527.2 180C527.2 207 446.9 207 446.9 234L446.9 250L446.9 256",
       "boxes": [
         {
           "part": "apscheduler-job:evening-water",
@@ -321,29 +313,21 @@
         {
           "name": null,
           "text": "python-apscheduler",
-          "x": 168.9,
+          "x": 221.9,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 367.3,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:garden",
           "text": "garden",
-          "x": 473.3,
+          "x": 420.3,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M517.7 64C517.7 87 472.6 87 472.6 110L472.6 180C472.6 199 262.3 199 262.3 218L262.3 288C262.3 315 214.9 315 214.9 342L214.9 358L214.9 364",
+      "contains": "M464.7 64C464.7 87 472.6 87 472.6 110L472.6 180C472.6 199 262.3 199 262.3 218L262.3 288C262.3 315 214.9 315 214.9 342L214.9 358L214.9 364",
       "boxes": [
         {
           "part": "apscheduler-job:switch_on",

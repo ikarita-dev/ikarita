@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-root-package",
-          "x": 263.5,
+          "x": 370.5,
           "y": 12,
-          "width": 141,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/rootshop",
-          "x": 438.5,
-          "y": 12,
-          "width": 198,
+          "width": 159,
           "height": 34
         }
       ],
-      "contains": "M537.5 46V60",
+      "contains": "M450 46V60",
       "boxes": [
         {
           "part": "dir:.",

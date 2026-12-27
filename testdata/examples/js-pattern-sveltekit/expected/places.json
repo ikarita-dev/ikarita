@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "js-pattern-sveltekit",
-          "x": 143.5,
+          "x": 192,
           "y": 30,
-          "width": 180,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 357.5,
-          "y": 30,
-          "width": 81,
+          "width": 198,
           "height": 34
         }
       ],
-      "contains": "M398 64C398 95 162 95 162 126L162 142L162 148",
+      "contains": "M291 64C291 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "js-folder:src",
@@ -111,18 +103,18 @@
     },
     {
       "open": "js-folder:src",
-      "width": 452,
+      "width": 366,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 73.4,
+        "x": 30,
         "y": 134,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 87.4,
+        "x": 44,
         "y": 148,
         "width": 171.2,
         "height": 28,
@@ -132,29 +124,21 @@
         {
           "name": null,
           "text": "js-pattern-sveltekit",
-          "x": 30,
+          "x": 39.6,
           "y": 30,
           "width": 180,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 253.6,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M386 64C386 95 173 95 173 126L173 142L173 148",
+      "contains": "M289.6 64C289.6 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "js-folder:src/routes",
@@ -162,7 +146,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 124,
+          "x": 80.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -193,23 +177,15 @@
         {
           "name": null,
           "text": "js-pattern-sveltekit",
-          "x": 152.6,
+          "x": 205.6,
           "y": 30,
           "width": 180,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 366.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 472.6,
+          "x": 419.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -217,13 +193,13 @@
         {
           "name": "js-folder:src/routes",
           "text": "routes",
-          "x": 578.6,
+          "x": 525.6,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M623 64C623 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M570 64C570 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
           "part": "js-file:src/routes/+layout.svelte",
@@ -285,18 +261,18 @@
     },
     {
       "open": "js-folder:src/routes/(app)",
-      "width": 673,
+      "width": 567,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 176.7,
+        "x": 123.7,
         "y": 134,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 190.7,
+        "x": 137.7,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -312,17 +288,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 244,
           "y": 30,
           "width": 72,
           "height": 34
@@ -330,7 +298,7 @@
         {
           "name": "js-folder:src/routes",
           "text": "routes",
-          "x": 456,
+          "x": 350,
           "y": 30,
           "width": 72,
           "height": 34
@@ -338,13 +306,13 @@
         {
           "name": "js-folder:src/routes/(app)",
           "text": "(app)",
-          "x": 562,
+          "x": 456,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M602.5 64C602.5 95 283.5 95 283.5 126L283.5 142L283.5 148",
+      "contains": "M496.5 64C496.5 95 230.5 95 230.5 126L230.5 142L230.5 148",
       "boxes": [
         {
           "part": "js-folder:src/routes/(app)/settings",
@@ -352,7 +320,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 234.5,
+          "x": 181.5,
           "y": 202,
           "width": 204,
           "height": 96
@@ -362,18 +330,18 @@
     },
     {
       "open": "js-folder:src/routes/(app)/settings",
-      "width": 803,
+      "width": 697,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 230.6,
+        "x": 177.6,
         "y": 134,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 244.6,
+        "x": 191.6,
         "y": 148,
         "width": 207.2,
         "height": 28,
@@ -389,17 +357,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 244,
           "y": 30,
           "width": 72,
           "height": 34
@@ -407,7 +367,7 @@
         {
           "name": "js-folder:src/routes",
           "text": "routes",
-          "x": 456,
+          "x": 350,
           "y": 30,
           "width": 72,
           "height": 34
@@ -415,7 +375,7 @@
         {
           "name": "js-folder:src/routes/(app)",
           "text": "(app)",
-          "x": 562,
+          "x": 456,
           "y": 30,
           "width": 72,
           "height": 34
@@ -423,13 +383,13 @@
         {
           "name": "js-folder:src/routes/(app)/settings",
           "text": "settings",
-          "x": 668,
+          "x": 562,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M720.2 64C720.2 95 348.2 95 348.2 126L348.2 142L348.2 148",
+      "contains": "M614.2 64C614.2 95 295.2 95 295.2 126L295.2 142L295.2 148",
       "boxes": [
         {
           "part": "js-file:src/routes/(app)/settings/+page.svelte",
@@ -437,7 +397,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 299.2,
+          "x": 246.2,
           "y": 202,
           "width": 204,
           "height": 96
@@ -447,18 +407,18 @@
     },
     {
       "open": "js-folder:src/routes/api",
-      "width": 664,
+      "width": 558,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 179.4,
+        "x": 126.4,
         "y": 134,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 193.4,
+        "x": 140.4,
         "y": 148,
         "width": 171.2,
         "height": 28,
@@ -474,17 +434,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 244,
           "y": 30,
           "width": 72,
           "height": 34
@@ -492,7 +444,7 @@
         {
           "name": "js-folder:src/routes",
           "text": "routes",
-          "x": 456,
+          "x": 350,
           "y": 30,
           "width": 72,
           "height": 34
@@ -500,13 +452,13 @@
         {
           "name": "js-folder:src/routes/api",
           "text": "api",
-          "x": 562,
+          "x": 456,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M598 64C598 95 279 95 279 126L279 142L279 148",
+      "contains": "M492 64C492 95 226 95 226 126L226 142L226 148",
       "boxes": [
         {
           "part": "js-folder:src/routes/api/items",
@@ -514,7 +466,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 230,
+          "x": 177,
           "y": 202,
           "width": 204,
           "height": 96
@@ -524,91 +476,6 @@
     },
     {
       "open": "js-folder:src/routes/api/items",
-      "width": 779,
-      "height": 328,
-      "rowCount": 3,
-      "frame": {
-        "x": 229.7,
-        "y": 134,
-        "width": 319.6,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 243.7,
-        "y": 148,
-        "width": 185.6,
-        "height": 28,
-        "text": "folder items · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "js-pattern-sveltekit",
-          "x": 30,
-          "y": 30,
-          "width": 180,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:src",
-          "text": "src",
-          "x": 350,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:src/routes",
-          "text": "routes",
-          "x": 456,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:src/routes/api",
-          "text": "api",
-          "x": 562,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:src/routes/api/items",
-          "text": "items",
-          "x": 668,
-          "y": 30,
-          "width": 81,
-          "height": 34
-        }
-      ],
-      "contains": "M708.5 64C708.5 95 336.5 95 336.5 126L336.5 142L336.5 148",
-      "boxes": [
-        {
-          "part": "js-file:src/routes/api/items/+server.ts",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 287.5,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        }
-      ],
-      "lines": []
-    },
-    {
-      "open": "js-folder:src/routes/items",
       "width": 673,
       "height": 328,
       "rowCount": 3,
@@ -636,17 +503,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 244,
           "y": 30,
           "width": 72,
           "height": 34
@@ -654,13 +513,21 @@
         {
           "name": "js-folder:src/routes",
           "text": "routes",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/routes/api",
+          "text": "api",
           "x": 456,
           "y": 30,
           "width": 72,
           "height": 34
         },
         {
-          "name": "js-folder:src/routes/items",
+          "name": "js-folder:src/routes/api/items",
           "text": "items",
           "x": 562,
           "y": 30,
@@ -671,7 +538,7 @@
       "contains": "M602.5 64C602.5 95 283.5 95 283.5 126L283.5 142L283.5 148",
       "boxes": [
         {
-          "part": "js-folder:src/routes/items/[id=int]",
+          "part": "js-file:src/routes/api/items/+server.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -685,19 +552,88 @@
       "lines": []
     },
     {
-      "open": "js-folder:src/routes/items/[id=int]",
-      "width": 803,
+      "open": "js-folder:src/routes/items",
+      "width": 567,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 230.6,
+        "x": 123.7,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 137.7,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder items · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-pattern-sveltekit",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/routes",
+          "text": "routes",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/routes/items",
+          "text": "items",
+          "x": 456,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M496.5 64C496.5 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "boxes": [
+        {
+          "part": "js-folder:src/routes/items/[id=int]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 181.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:src/routes/items/[id=int]",
+      "width": 697,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 177.6,
         "y": 134,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 244.6,
+        "x": 191.6,
         "y": 148,
         "width": 207.2,
         "height": 28,
@@ -713,17 +649,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "store",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 244,
           "y": 30,
           "width": 72,
           "height": 34
@@ -731,7 +659,7 @@
         {
           "name": "js-folder:src/routes",
           "text": "routes",
-          "x": 456,
+          "x": 350,
           "y": 30,
           "width": 72,
           "height": 34
@@ -739,7 +667,7 @@
         {
           "name": "js-folder:src/routes/items",
           "text": "items",
-          "x": 562,
+          "x": 456,
           "y": 30,
           "width": 72,
           "height": 34
@@ -747,13 +675,13 @@
         {
           "name": "js-folder:src/routes/items/[id=int]",
           "text": "[id=int]",
-          "x": 668,
+          "x": 562,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M720.2 64C720.2 95 348.2 95 348.2 126L348.2 142L348.2 148",
+      "contains": "M614.2 64C614.2 95 295.2 95 295.2 126L295.2 142L295.2 148",
       "boxes": [
         {
           "part": "js-file:src/routes/items/[id=int]/+page.svelte",
@@ -761,7 +689,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 299.2,
+          "x": 246.2,
           "y": 202,
           "width": 204,
           "height": 96

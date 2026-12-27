@@ -1057,6 +1057,11 @@
         ]
       },
       {
+        "part": "php-app:packages/loyalty",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "php-folder:app",
         "boxes": [],
         "lines": []

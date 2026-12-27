@@ -60,7 +60,7 @@ function makeTree(aside, world) {
     return mark ? { ...mark, sign: mark.word[0] } : null;
   };
   const marksBelow = (node) => node.children.map(nodeOf).flatMap((child) => [ownMark(child) || [], marksBelow(child)].flat());
-  const isOpen = (node) => node.keys.includes(state.open) || (node.key === '' && (state.open === null || state.open === node.carries));
+  const isOpen = (node) => node.keys.includes(state.open) || (node.key === '' && [world.top, node.carries].includes(state.open));
 
   const markNode = (mark) => mark && element('span', `tmark ${mark.cls}${mark.light ? ' light' : ''}`, mark.sign, { title: mark.word });
 

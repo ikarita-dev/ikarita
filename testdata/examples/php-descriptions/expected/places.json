@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "php-descriptions",
-          "x": 92.4,
+          "x": 160.4,
           "y": 30,
-          "width": 148.8,
-          "height": 34
-        },
-        {
-          "name": "php-app:.",
-          "text": "acme/texts",
-          "x": 275.2,
-          "y": 30,
-          "width": 120,
+          "width": 166.8,
           "height": 34
         }
       ],
-      "contains": "M335.2 64C335.2 95 190.8 95 190.8 126L190.8 142L190.8 148",
+      "contains": "M243.8 64C243.8 95 190.8 95 190.8 126L190.8 142L190.8 148",
       "boxes": [
         {
           "part": "php-folder:src",
@@ -121,29 +113,21 @@
         {
           "name": null,
           "text": "php-descriptions",
-          "x": 333.6,
+          "x": 401.6,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "acme/texts",
-          "x": 516.4,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 652.4,
+          "x": 584.4,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M688.4 64C688.4 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M620.4 64C620.4 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "php-file:src/Attributes.php",
@@ -293,18 +277,18 @@
     },
     {
       "open": "php-folder:src/Billing",
-      "width": 582,
+      "width": 446,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 123.7,
+        "x": 55.7,
         "y": 134,
         "width": 334,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 137.7,
+        "x": 69.7,
         "y": 148,
         "width": 200,
         "height": 28,
@@ -320,17 +304,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "acme/texts",
-          "x": 212.8,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 348.8,
+          "x": 212.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -338,13 +314,13 @@
         {
           "name": "php-folder:src/Billing",
           "text": "Billing",
-          "x": 454.8,
+          "x": 318.8,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M503.1 64C503.1 95 237.7 95 237.7 126L237.7 142L237.7 148",
+      "contains": "M367.1 64C367.1 95 169.7 95 169.7 126L169.7 142L169.7 148",
       "boxes": [
         {
           "part": "php-file:src/Billing/Bill.php",
@@ -352,7 +328,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 188.7,
+          "x": 120.7,
           "y": 202,
           "width": 204,
           "height": 96

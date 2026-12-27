@@ -135,21 +135,13 @@
         {
           "name": null,
           "text": "php-symfony-schedule",
-          "x": 221.9,
+          "x": 270.4,
           "y": 30,
-          "width": 180,
-          "height": 34
-        },
-        {
-          "name": "php-app:.",
-          "text": "bikes",
-          "x": 435.9,
-          "y": 30,
-          "width": 81,
+          "width": 198,
           "height": 34
         }
       ],
-      "contains": "M476.4 64C476.4 87 488.2 87 488.2 110L488.2 180C488.2 207 316.4 207 316.4 234L316.4 250L316.4 256",
+      "contains": "M369.4 64C369.4 87 266.2 87 266.2 110L266.2 180C266.2 207 316.4 207 316.4 234L316.4 250L316.4 256",
       "boxes": [
         {
           "part": "symfony-schedule:Cleaner::clean",
@@ -265,29 +257,21 @@
         {
           "name": null,
           "text": "php-symfony-schedule",
-          "x": 333,
+          "x": 386,
           "y": 30,
           "width": 180,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bikes",
-          "x": 547,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 653,
+          "x": 600,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M689 64C689 87 410.2 87 410.2 110L410.2 180C410.2 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M636 64C636 87 410.2 87 410.2 110L410.2 180C410.2 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "symfony-schedule:bikes:repair",
@@ -438,18 +422,18 @@
     },
     {
       "open": "php-folder:src/Command",
-      "width": 583,
+      "width": 477,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 88.3,
+        "x": 35.3,
         "y": 242,
         "width": 406,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 102.3,
+        "x": 49.3,
         "y": 256,
         "width": 272,
         "height": 28,
@@ -465,17 +449,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bikes",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 244,
           "y": 30,
           "width": 72,
           "height": 34
@@ -483,13 +459,13 @@
         {
           "name": "php-folder:src/Command",
           "text": "Command",
-          "x": 456,
+          "x": 350,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M504.3 64C504.3 87 410.1 87 410.1 110L410.1 180C410.1 207 238.3 207 238.3 234L238.3 250L238.3 256",
+      "contains": "M398.3 64C398.3 87 357.1 87 357.1 110L357.1 180C357.1 207 185.3 207 185.3 234L185.3 250L185.3 256",
       "boxes": [
         {
           "part": "symfony-schedule:bikes:repair",
@@ -497,7 +473,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 189.5,
+          "x": 136.5,
           "y": 118,
           "width": 203.6,
           "height": 54
@@ -508,7 +484,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 189.3,
+          "x": 136.3,
           "y": 310,
           "width": 204,
           "height": 96
@@ -519,9 +495,9 @@
           "from": "symfony-schedule:bikes:repair",
           "to": "php-file:src/Command/RepairCommand.php",
           "removed": false,
-          "path": "M291.3 172C291.3 203 391.3 203 391.3 234L391.3 250L391.3 248L391.3 292C391.3 297.5 291.3 297.5 291.3 303",
+          "path": "M238.3 172C238.3 203 338.3 203 338.3 234L338.3 250L338.3 248L338.3 292C338.3 297.5 238.3 297.5 238.3 303",
           "arrow": {
-            "x": 291.3,
+            "x": 238.3,
             "y": 310,
             "direction": "down"
           }
@@ -551,23 +527,15 @@
         {
           "name": null,
           "text": "php-symfony-schedule",
-          "x": 123.7,
+          "x": 176.7,
           "y": 30,
           "width": 180,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bikes",
-          "x": 337.7,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 443.7,
+          "x": 390.7,
           "y": 30,
           "width": 72,
           "height": 34
@@ -575,13 +543,13 @@
         {
           "name": "php-folder:src/Message",
           "text": "Message",
-          "x": 549.7,
+          "x": 496.7,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M598 64C598 87 535 87 535 110L535 180C535 207 332 207 332 234L332 250L332 256",
+      "contains": "M545 64C545 87 535 87 535 110L535 180C535 207 332 207 332 234L332 250L332 256",
       "boxes": [
         {
           "part": "php-file:src/MainSchedule.php",
@@ -666,18 +634,18 @@
     },
     {
       "open": "php-folder:src/MessageHandler",
-      "width": 638,
+      "width": 532,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 97.6,
+        "x": 44.6,
         "y": 134,
         "width": 442,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 111.6,
+        "x": 58.6,
         "y": 148,
         "width": 308,
         "height": 28,
@@ -693,17 +661,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bikes",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 244,
           "y": 30,
           "width": 72,
           "height": 34
@@ -711,13 +671,13 @@
         {
           "name": "php-folder:src/MessageHandler",
           "text": "MessageHandler",
-          "x": 456,
+          "x": 350,
           "y": 30,
           "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M531.6 64C531.6 95 265.6 95 265.6 126L265.6 142L265.6 148",
+      "contains": "M425.6 64C425.6 95 212.6 95 212.6 126L212.6 142L212.6 148",
       "boxes": [
         {
           "part": "php-file:src/MessageHandler/CountBikesHandler.php",
@@ -725,7 +685,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 216.6,
+          "x": 163.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -736,7 +696,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 222.2,
+          "x": 169.2,
           "y": 396,
           "width": 192.8,
           "height": 54
@@ -747,9 +707,9 @@
           "from": "php-file:src/MessageHandler/CountBikesHandler.php",
           "to": "php-folder:src/Message",
           "removed": false,
-          "path": "M318.6 298L318.6 318L318.6 334L318.6 389",
+          "path": "M265.6 298L265.6 318L265.6 334L265.6 389",
           "arrow": {
-            "x": 318.6,
+            "x": 265.6,
             "y": 396,
             "direction": "down"
           }
@@ -758,18 +718,18 @@
     },
     {
       "open": "php-folder:src/Task",
-      "width": 560,
+      "width": 454,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 123.4,
+        "x": 70.4,
         "y": 242,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 137.4,
+        "x": 84.4,
         "y": 256,
         "width": 178.4,
         "height": 28,
@@ -785,17 +745,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bikes",
-          "x": 244,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 350,
+          "x": 244,
           "y": 30,
           "width": 72,
           "height": 34
@@ -803,13 +755,13 @@
         {
           "name": "php-folder:src/Task",
           "text": "Task",
-          "x": 456,
+          "x": 350,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M492.6 64C492.6 87 406.2 87 406.2 110L406.2 180C406.2 207 226.6 207 226.6 234L226.6 250L226.6 256",
+      "contains": "M386.6 64C386.6 87 353.2 87 353.2 110L353.2 180C353.2 207 173.6 207 173.6 234L173.6 250L173.6 256",
       "boxes": [
         {
           "part": "symfony-schedule:Cleaner::clean",
@@ -817,7 +769,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 170,
+          "x": 117,
           "y": 118,
           "width": 219.2,
           "height": 54
@@ -828,7 +780,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 177.6,
+          "x": 124.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -839,9 +791,9 @@
           "from": "symfony-schedule:Cleaner::clean",
           "to": "php-file:src/Task/Cleaner.php",
           "removed": false,
-          "path": "M279.6 172C279.6 203 332.8 203 332.8 234L332.8 250L332.8 248L332.8 292C332.8 297.5 279.6 297.5 279.6 303",
+          "path": "M226.6 172C226.6 203 279.8 203 279.8 234L279.8 250L279.8 248L279.8 292C279.8 297.5 226.6 297.5 226.6 303",
           "arrow": {
-            "x": 279.6,
+            "x": 226.6,
             "y": 310,
             "direction": "down"
           }

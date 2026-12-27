@@ -47,18 +47,18 @@
     },
     {
       "open": "config-folder:config",
-      "width": 485,
+      "width": 402,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 71.6,
+        "x": 30,
         "y": 134,
         "width": 341.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 85.6,
+        "x": 44,
         "y": 148,
         "width": 207.2,
         "height": 28,
@@ -68,29 +68,21 @@
         {
           "name": null,
           "text": "php-cakephp-colon-keys",
-          "x": 30,
+          "x": 41.4,
           "y": 30,
           "width": 195.6,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "market",
-          "x": 259.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "config-folder:config",
           "text": "config",
-          "x": 365.6,
+          "x": 271,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M410 64C410 95 189.2 95 189.2 126L189.2 142L189.2 148",
+      "contains": "M315.4 64C315.4 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "route-file:config/routes.php",
@@ -98,7 +90,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 140.2,
+          "x": 98.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -109,7 +101,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 156.2,
+          "x": 114.6,
           "y": 396,
           "width": 172,
           "height": 54
@@ -120,9 +112,9 @@
           "from": "route-file:config/routes.php",
           "to": "php-folder:src",
           "removed": false,
-          "path": "M242.2 298L242.2 318L242.2 334L242.2 389",
+          "path": "M200.6 298L200.6 318L200.6 334L200.6 389",
           "arrow": {
-            "x": 242.2,
+            "x": 200.6,
             "y": 396,
             "direction": "down"
           }
@@ -152,21 +144,13 @@
         {
           "name": null,
           "text": "php-cakephp-colon-keys",
-          "x": 260.8,
+          "x": 313.2,
           "y": 24,
-          "width": 195.6,
-          "height": 34
-        },
-        {
-          "name": "php-app:.",
-          "text": "market",
-          "x": 490.4,
-          "y": 24,
-          "width": 88.8,
+          "width": 213.6,
           "height": 34
         }
       ],
-      "contains": "M534.8 58V84",
+      "contains": "M420 58V84",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -301,29 +285,21 @@
         {
           "name": null,
           "text": "php-cakephp-colon-keys",
-          "x": 87.2,
+          "x": 140.2,
           "y": 30,
           "width": 195.6,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "market",
-          "x": 316.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 422.8,
+          "x": 369.8,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M458.8 64C458.8 87 394 87 394 110L394 180C394 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M405.8 64C405.8 87 188 87 188 110L188 180C188 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -396,23 +372,15 @@
         {
           "name": null,
           "text": "php-cakephp-colon-keys",
-          "x": 248.2,
+          "x": 301.2,
           "y": 30,
           "width": 195.6,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "market",
-          "x": 477.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 583.8,
+          "x": 530.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -420,13 +388,13 @@
         {
           "name": "php-folder:src/Controller",
           "text": "Controller",
-          "x": 689.8,
+          "x": 636.8,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M749.8 64C749.8 87 426 87 426 110L426 180C426 207 198 207 198 234L198 250L198 256",
+      "contains": "M696.8 64C696.8 87 426 87 426 110L426 180C426 207 198 207 198 234L198 250L198 256",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -577,18 +545,18 @@
     },
     {
       "open": "php-folder:src/Controller/Admins",
-      "width": 727,
+      "width": 621,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 102.2,
+        "x": 49.2,
         "y": 242,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 116.2,
+        "x": 63.2,
         "y": 256,
         "width": 192.8,
         "height": 28,
@@ -604,17 +572,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "market",
-          "x": 259.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 365.6,
+          "x": 259.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -622,7 +582,7 @@
         {
           "name": "php-folder:src/Controller",
           "text": "Controller",
-          "x": 471.6,
+          "x": 365.6,
           "y": 30,
           "width": 102,
           "height": 34
@@ -630,13 +590,13 @@
         {
           "name": "php-folder:src/Controller/Admins",
           "text": "Admins",
-          "x": 607.6,
+          "x": 501.6,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M652 64C652 87 466.6 87 466.6 110L466.6 180C466.6 207 212.6 207 212.6 234L212.6 250L212.6 256",
+      "contains": "M546 64C546 87 413.2 87 413.2 110L413.2 180C413.2 207 159.6 207 159.6 234L159.6 250L159.6 256",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -644,7 +604,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 277.2,
+          "x": 224.2,
           "y": 118,
           "width": 172,
           "height": 54
@@ -655,7 +615,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 142.2,
+          "x": 89.2,
           "y": 310,
           "width": 204,
           "height": 96
@@ -666,7 +626,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 380.2,
+          "x": 327.2,
           "y": 310,
           "width": 204,
           "height": 96
@@ -677,9 +637,9 @@
           "from": "config-folder:config",
           "to": "php-file:src/Controller/Admins/StallsController.php",
           "removed": false,
-          "path": "M330.5 172C330.5 203 326 203 326 234L326 250L326 248L326 292C326 297.5 244.2 297.5 244.2 303",
+          "path": "M277.5 172C277.5 203 273 203 273 234L273 250L273 248L273 292C273 297.5 191.2 297.5 191.2 303",
           "arrow": {
-            "x": 244.2,
+            "x": 191.2,
             "y": 310,
             "direction": "down"
           }
@@ -688,9 +648,9 @@
           "from": "config-folder:config",
           "to": "php-file:src/Controller/Admins/TradersController.php",
           "removed": false,
-          "path": "M395.9 172C395.9 203 447.7 203 447.7 234L447.7 250L447.7 248L447.7 292C447.7 297.5 482.2 297.5 482.2 303",
+          "path": "M342.9 172C342.9 203 394.7 203 394.7 234L394.7 250L394.7 248L394.7 292C394.7 297.5 429.2 297.5 429.2 303",
           "arrow": {
-            "x": 482.2,
+            "x": 429.2,
             "y": 310,
             "direction": "down"
           }
@@ -699,18 +659,18 @@
     },
     {
       "open": "php-folder:src/Controller/Market",
-      "width": 727,
+      "width": 621,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 102.2,
+        "x": 49.2,
         "y": 242,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 116.2,
+        "x": 63.2,
         "y": 256,
         "width": 192.8,
         "height": 28,
@@ -726,17 +686,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "market",
-          "x": 259.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:src",
           "text": "src",
-          "x": 365.6,
+          "x": 259.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -744,7 +696,7 @@
         {
           "name": "php-folder:src/Controller",
           "text": "Controller",
-          "x": 471.6,
+          "x": 365.6,
           "y": 30,
           "width": 102,
           "height": 34
@@ -752,13 +704,13 @@
         {
           "name": "php-folder:src/Controller/Market",
           "text": "Market",
-          "x": 607.6,
+          "x": 501.6,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M652 64C652 87 466.6 87 466.6 110L466.6 180C466.6 207 212.6 207 212.6 234L212.6 250L212.6 256",
+      "contains": "M546 64C546 87 413.2 87 413.2 110L413.2 180C413.2 207 159.6 207 159.6 234L159.6 250L159.6 256",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -766,7 +718,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 277.2,
+          "x": 224.2,
           "y": 118,
           "width": 172,
           "height": 54
@@ -777,7 +729,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 142.2,
+          "x": 89.2,
           "y": 310,
           "width": 204,
           "height": 96
@@ -788,7 +740,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 380.2,
+          "x": 327.2,
           "y": 310,
           "width": 204,
           "height": 96
@@ -799,9 +751,9 @@
           "from": "config-folder:config",
           "to": "php-file:src/Controller/Market/BasketsController.php",
           "removed": false,
-          "path": "M330.5 172C330.5 203 326 203 326 234L326 250L326 248L326 292C326 297.5 244.2 297.5 244.2 303",
+          "path": "M277.5 172C277.5 203 273 203 273 234L273 250L273 248L273 292C273 297.5 191.2 297.5 191.2 303",
           "arrow": {
-            "x": 244.2,
+            "x": 191.2,
             "y": 310,
             "direction": "down"
           }
@@ -810,9 +762,9 @@
           "from": "config-folder:config",
           "to": "php-file:src/Controller/Market/FruitsController.php",
           "removed": false,
-          "path": "M395.9 172C395.9 203 447.7 203 447.7 234L447.7 250L447.7 248L447.7 292C447.7 297.5 482.2 297.5 482.2 303",
+          "path": "M342.9 172C342.9 203 394.7 203 394.7 234L394.7 250L394.7 248L394.7 292C394.7 297.5 429.2 297.5 429.2 303",
           "arrow": {
-            "x": 482.2,
+            "x": 429.2,
             "y": 310,
             "direction": "down"
           }

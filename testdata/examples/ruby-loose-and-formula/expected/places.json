@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "ruby-loose-and-formula",
-          "x": 42,
+          "x": 133.4,
           "y": 30,
-          "width": 195.6,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/tool",
-          "x": 271.6,
-          "y": 30,
-          "width": 166.8,
+          "width": 213.6,
           "height": 34
         }
       ],
-      "contains": "M355 64C355 95 187.2 95 187.2 126L187.2 142L187.2 148",
+      "contains": "M240.2 64C240.2 95 187.2 95 187.2 126L187.2 142L187.2 148",
       "boxes": [
         {
           "part": "go-package:.",

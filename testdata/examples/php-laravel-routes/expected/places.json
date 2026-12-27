@@ -141,29 +141,21 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 82.7,
+          "x": 135.7,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 281.1,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:resources",
           "text": "resources",
-          "x": 387.1,
+          "x": 334.1,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M443.2 64C443.2 87 291 87 291 110L291 180C291 207 151.2 207 151.2 234L151.2 250L151.2 256",
+      "contains": "M390.2 64C390.2 87 291 87 291 110L291 180C291 207 151.2 207 151.2 234L151.2 250L151.2 256",
       "boxes": [
         {
           "part": "php-folder:app",
@@ -291,23 +283,15 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 38.7,
+          "x": 91.7,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 237.1,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:resources",
           "text": "resources",
-          "x": 343.1,
+          "x": 290.1,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -315,13 +299,13 @@
         {
           "name": "js-folder:resources/js",
           "text": "js",
-          "x": 471.3,
+          "x": 418.3,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M507.3 64C507.3 87 291 87 291 110L291 180C291 207 147.6 207 147.6 234L147.6 250L147.6 256",
+      "contains": "M454.3 64C454.3 87 291 87 291 110L291 180C291 207 147.6 207 147.6 234L147.6 250L147.6 256",
       "boxes": [
         {
           "part": "php-folder:app",
@@ -428,18 +412,18 @@
     },
     {
       "open": "js-folder:resources/js/Pages",
-      "width": 680,
+      "width": 582,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 78.8,
+        "x": 30,
         "y": 242,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 92.8,
+        "x": 44,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -449,23 +433,15 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 30,
+          "x": 34.2,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:resources",
           "text": "resources",
-          "x": 334.4,
+          "x": 232.6,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -473,7 +449,7 @@
         {
           "name": "js-folder:resources/js",
           "text": "js",
-          "x": 462.6,
+          "x": 360.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -481,13 +457,13 @@
         {
           "name": "js-folder:resources/js/Pages",
           "text": "Pages",
-          "x": 568.6,
+          "x": 466.8,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M609.1 64C609.1 87 442.8 87 442.8 110L442.8 180C442.8 207 185.6 207 185.6 234L185.6 250L185.6 256",
+      "contains": "M507.3 64C507.3 87 394 87 394 110L394 180C394 207 136.8 207 136.8 234L136.8 250L136.8 256",
       "boxes": [
         {
           "part": "php-folder:app",
@@ -495,7 +471,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 253.8,
+          "x": 205,
           "y": 118,
           "width": 172,
           "height": 54
@@ -506,7 +482,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 118.8,
+          "x": 70,
           "y": 310,
           "width": 204,
           "height": 96
@@ -517,7 +493,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 356.8,
+          "x": 308,
           "y": 310,
           "width": 204,
           "height": 96
@@ -528,9 +504,9 @@
           "from": "php-folder:app",
           "to": "js-folder:resources/js/Pages/Cakes",
           "removed": false,
-          "path": "M339.8 172C339.8 203 424.3 203 424.3 234L424.3 250L424.3 248L424.3 292C424.3 297.5 458.8 297.5 458.8 303",
+          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
           "arrow": {
-            "x": 458.8,
+            "x": 410,
             "y": 310,
             "direction": "down"
           }
@@ -539,18 +515,18 @@
     },
     {
       "open": "js-folder:resources/js/Pages/Cakes",
-      "width": 786,
+      "width": 680,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 233,
+        "x": 180,
         "y": 134,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 247,
+        "x": 194,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -566,17 +542,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:resources",
           "text": "resources",
-          "x": 334.4,
+          "x": 228.4,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -584,7 +552,7 @@
         {
           "name": "js-folder:resources/js",
           "text": "js",
-          "x": 462.6,
+          "x": 356.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -592,7 +560,7 @@
         {
           "name": "js-folder:resources/js/Pages",
           "text": "Pages",
-          "x": 568.6,
+          "x": 462.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -600,13 +568,13 @@
         {
           "name": "js-folder:resources/js/Pages/Cakes",
           "text": "Cakes",
-          "x": 674.6,
+          "x": 568.6,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M715.1 64C715.1 95 339.8 95 339.8 126L339.8 142L339.8 148",
+      "contains": "M609.1 64C609.1 95 286.8 95 286.8 126L286.8 142L286.8 148",
       "boxes": [
         {
           "part": "js-file:resources/js/Pages/Cakes/Index.vue",
@@ -614,7 +582,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 290.8,
+          "x": 237.8,
           "y": 202,
           "width": 204,
           "height": 96
@@ -625,14 +593,14 @@
     {
       "open": "php-app:.",
       "width": 1260,
-      "height": 1032,
+      "height": 984,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 84,
         "width": 1152,
-        "height": 768,
-        "heightNow": 768
+        "height": 720,
+        "heightNow": 720
       },
       "head": {
         "x": 108,
@@ -645,21 +613,13 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 516.4,
+          "x": 568.8,
           "y": 24,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 714.8,
-          "y": 24,
-          "width": 88.8,
+          "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M759.2 58V84",
+      "contains": "M660 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -907,11 +867,22 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 480,
-          "y": 912,
+          "x": 360,
+          "y": 864,
           "width": 204,
           "height": 96,
           "text": "2 tables"
+        },
+        {
+          "part": "php-app:packages/loyalty",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 600,
+          "y": 864,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
@@ -938,6 +909,17 @@
             "direction": "left"
           },
           "quiet": true
+        },
+        {
+          "from": "php-app:.",
+          "to": "php-app:packages/loyalty",
+          "removed": false,
+          "path": "M660 804L660 857",
+          "arrow": {
+            "x": 660,
+            "y": 864,
+            "direction": "down"
+          }
         },
         {
           "from": "php-folder:app/Console",
@@ -1079,16 +1061,16 @@
           "from": "php-folder:app/Models",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M576 552L576 905",
+          "path": "M552 552L552 857",
           "arrow": {
-            "x": 576,
-            "y": 912,
+            "x": 552,
+            "y": 864,
             "direction": "down"
           },
           "word": {
             "text": "reads and writes",
-            "x": 584,
-            "y": 736
+            "x": 560,
+            "y": 712
           }
         },
         {
@@ -1135,7 +1117,7 @@
           },
           "word": {
             "text": "shows",
-            "x": 600,
+            "x": 576,
             "y": 591
           }
         },
@@ -1183,12 +1165,6 @@
             828,
             720,
             "part of the Laravel app · 1 URL"
-          ],
-          [
-            "packages/loyalty",
-            828,
-            770,
-            "3 parts inside"
           ]
         ]
       }
@@ -1280,29 +1256,21 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 102.8,
+          "x": 155.8,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 301.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 407.2,
+          "x": 354.2,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M443.2 64C443.2 87 295.1 87 295.1 110L295.1 180C295.1 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M390.2 64C390.2 87 295.1 87 295.1 110L295.1 180C295.1 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "js-folder:resources",
@@ -1486,18 +1454,18 @@
     },
     {
       "open": "php-folder:app/Console",
-      "width": 567,
+      "width": 461,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 116.5,
+        "x": 63.5,
         "y": 134,
         "width": 334,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 130.5,
+        "x": 77.5,
         "y": 148,
         "width": 200,
         "height": 28,
@@ -1513,17 +1481,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 334.4,
+          "x": 228.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1531,13 +1491,13 @@
         {
           "name": "php-folder:app/Console",
           "text": "Console",
-          "x": 440.4,
+          "x": 334.4,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M488.7 64C488.7 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "contains": "M382.7 64C382.7 95 177.5 95 177.5 126L177.5 142L177.5 148",
       "boxes": [
         {
           "part": "php-folder:app/Console/Commands",
@@ -1545,7 +1505,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 181.5,
+          "x": 128.5,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1556,7 +1516,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 197.5,
+          "x": 144.5,
           "y": 396,
           "width": 172,
           "height": 54
@@ -1567,9 +1527,9 @@
           "from": "php-folder:app/Console/Commands",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M283.5 298L283.5 318L283.5 334L283.5 389",
+          "path": "M230.5 298L230.5 318L230.5 334L230.5 389",
           "arrow": {
-            "x": 283.5,
+            "x": 230.5,
             "y": 396,
             "direction": "down"
           }
@@ -1578,18 +1538,18 @@
     },
     {
       "open": "php-folder:app/Console/Commands",
-      "width": 688,
+      "width": 582,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 82.7,
+        "x": 30,
         "y": 134,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 96.7,
+        "x": 44,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -1599,23 +1559,15 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 30,
+          "x": 30.3,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 334.4,
+          "x": 228.7,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1623,7 +1575,7 @@
         {
           "name": "php-folder:app/Console",
           "text": "Console",
-          "x": 440.4,
+          "x": 334.7,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -1631,13 +1583,13 @@
         {
           "name": "php-folder:app/Console/Commands",
           "text": "Commands",
-          "x": 553,
+          "x": 447.3,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M605.2 64C605.2 95 203.9 95 203.9 126L203.9 142L203.9 148",
+      "contains": "M499.5 64C499.5 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "php-file:app/Console/Commands/CloseOrders.php",
@@ -1645,7 +1597,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 122.7,
+          "x": 70,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1656,7 +1608,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 360.7,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1667,7 +1619,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 257.7,
+          "x": 205,
           "y": 396,
           "width": 172,
           "height": 54
@@ -1678,9 +1630,9 @@
           "from": "php-file:app/Console/Commands/CloseOrders.php",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M224.7 298L224.7 318L224.7 334C224.7 361.5 343.7 361.5 343.7 389",
+          "path": "M172 298L172 318L172 334C172 361.5 291 361.5 291 389",
           "arrow": {
-            "x": 343.7,
+            "x": 291,
             "y": 396,
             "direction": "down"
           }
@@ -1689,18 +1641,18 @@
     },
     {
       "open": "php-folder:app/Http",
-      "width": 544,
+      "width": 447,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 115.6,
+        "x": 66.9,
         "y": 242,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 129.6,
+        "x": 80.9,
         "y": 256,
         "width": 178.4,
         "height": 28,
@@ -1710,23 +1662,15 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 30,
+          "x": 34.3,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 334.4,
+          "x": 232.7,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1734,13 +1678,13 @@
         {
           "name": "php-folder:app/Http",
           "text": "Http",
-          "x": 440.4,
+          "x": 338.7,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M477 64C477 87 275.9 87 275.9 110L275.9 180C275.9 207 218.8 207 218.8 234L218.8 250L218.8 256",
+      "contains": "M375.3 64C375.3 87 227.2 87 227.2 110L227.2 180C227.2 207 170.1 207 170.1 234L170.1 250L170.1 256",
       "boxes": [
         {
           "part": "js-folder:resources",
@@ -1748,7 +1692,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 78.7,
+          "x": 30,
           "y": 118,
           "width": 180.2,
           "height": 54
@@ -1759,7 +1703,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 292.9,
+          "x": 244.2,
           "y": 118,
           "width": 172,
           "height": 54
@@ -1770,7 +1714,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 169.8,
+          "x": 121.1,
           "y": 310,
           "width": 204,
           "height": 96
@@ -1781,7 +1725,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 82.8,
+          "x": 34.1,
           "y": 504,
           "width": 172,
           "height": 54
@@ -1792,7 +1736,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 288.8,
+          "x": 240.1,
           "y": 504,
           "width": 172,
           "height": 54
@@ -1803,9 +1747,9 @@
           "from": "js-folder:resources",
           "to": "php-folder:app/Http/Controllers",
           "removed": false,
-          "path": "M134.6 172C134.6 203 321.8 203 321.8 234L321.8 250L321.8 248L321.8 292C321.8 297.5 220.1 297.5 220.1 303",
+          "path": "M85.9 172C85.9 203 273.1 203 273.1 234L273.1 250L273.1 248L273.1 292C273.1 297.5 171.4 297.5 171.4 303",
           "arrow": {
-            "x": 220.1,
+            "x": 171.4,
             "y": 310,
             "direction": "down"
           }
@@ -1814,9 +1758,9 @@
           "from": "php-folder:app/Http/Controllers",
           "to": "js-folder:resources",
           "removed": false,
-          "path": "M203 179C203 206.5 325 206.5 325 234L325 250L325 248L325 292C325 301 271.8 301 271.8 310",
+          "path": "M154.3 179C154.3 206.5 276.3 206.5 276.3 234L276.3 250L276.3 248L276.3 292C276.3 301 223.1 301 223.1 310",
           "arrow": {
-            "x": 203,
+            "x": 154.3,
             "y": 172,
             "direction": "up"
           }
@@ -1825,9 +1769,9 @@
           "from": "php-folder:app/Http/Controllers",
           "to": "php-folder:app/Mail",
           "removed": false,
-          "path": "M233 406L233 426L233 442C233 469.5 168.8 469.5 168.8 497",
+          "path": "M184.3 406L184.3 426L184.3 442C184.3 469.5 120.1 469.5 120.1 497",
           "arrow": {
-            "x": 168.8,
+            "x": 120.1,
             "y": 504,
             "direction": "down"
           }
@@ -1836,9 +1780,9 @@
           "from": "php-folder:app/Http/Controllers",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M310.6 406L310.6 426L310.6 442C310.6 469.5 374.8 469.5 374.8 497",
+          "path": "M261.9 406L261.9 426L261.9 442C261.9 469.5 326.1 469.5 326.1 497",
           "arrow": {
-            "x": 374.8,
+            "x": 326.1,
             "y": 504,
             "direction": "down"
           }
@@ -1847,9 +1791,9 @@
           "from": "route-file:routes",
           "to": "php-folder:app/Http/Controllers",
           "removed": false,
-          "path": "M378.9 172C378.9 203 328.2 203 328.2 234L328.2 250L328.2 248L328.2 292C328.2 297.5 323.5 297.5 323.5 303",
+          "path": "M330.2 172C330.2 203 279.5 203 279.5 234L279.5 250L279.5 248L279.5 292C279.5 297.5 274.8 297.5 274.8 303",
           "arrow": {
-            "x": 323.5,
+            "x": 274.8,
             "y": 310,
             "direction": "down"
           }
@@ -1879,23 +1823,15 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 206.9,
+          "x": 259.9,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 405.3,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 511.3,
+          "x": 458.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1903,7 +1839,7 @@
         {
           "name": "php-folder:app/Http",
           "text": "Http",
-          "x": 617.3,
+          "x": 564.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1911,13 +1847,13 @@
         {
           "name": "php-folder:app/Http/Controllers",
           "text": "Controllers",
-          "x": 723.3,
+          "x": 670.3,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M787.2 64C787.2 87 533.1 87 533.1 110L533.1 180C533.1 207 162 207 162 234L162 250L162 256",
+      "contains": "M734.2 64C734.2 87 533.1 87 533.1 110L533.1 180C533.1 207 162 207 162 234L162 250L162 256",
       "boxes": [
         {
           "part": "js-folder:resources",
@@ -2178,18 +2114,18 @@
     },
     {
       "open": "php-folder:app/Http/Controllers/Admin",
-      "width": 802,
+      "width": 696,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 139.6,
+        "x": 86.6,
         "y": 242,
         "width": 522,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 153.6,
+        "x": 100.6,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -2205,17 +2141,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 334.4,
+          "x": 228.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2223,7 +2151,7 @@
         {
           "name": "php-folder:app/Http",
           "text": "Http",
-          "x": 440.4,
+          "x": 334.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2231,7 +2159,7 @@
         {
           "name": "php-folder:app/Http/Controllers",
           "text": "Controllers",
-          "x": 546.4,
+          "x": 440.4,
           "y": 30,
           "width": 109.8,
           "height": 34
@@ -2239,13 +2167,13 @@
         {
           "name": "php-folder:app/Http/Controllers/Admin",
           "text": "Admin",
-          "x": 690.2,
+          "x": 584.2,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M730.7 64C730.7 87 610.7 87 610.7 110L610.7 180C610.7 207 246.4 207 246.4 234L246.4 250L246.4 256",
+      "contains": "M624.7 64C624.7 87 351.7 87 351.7 110L351.7 180C351.7 207 193.4 207 193.4 234L193.4 250L193.4 256",
       "boxes": [
         {
           "part": "js-folder:resources",
@@ -2253,7 +2181,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 207.5,
+          "x": 154.5,
           "y": 118,
           "width": 180.2,
           "height": 54
@@ -2264,7 +2192,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 421.7,
+          "x": 368.7,
           "y": 118,
           "width": 172,
           "height": 54
@@ -2275,7 +2203,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 179.6,
+          "x": 126.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -2286,7 +2214,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 417.6,
+          "x": 364.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -2297,7 +2225,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 314.6,
+          "x": 261.6,
           "y": 504,
           "width": 172,
           "height": 54
@@ -2308,9 +2236,9 @@
           "from": "js-folder:resources",
           "to": "php-file:app/Http/Controllers/Admin/OrderController.php",
           "removed": false,
-          "path": "M297.6 172C297.6 203 354.6 203 354.6 234L354.6 250L354.6 248L354.6 292C354.6 297.5 242.8 297.5 242.8 303",
+          "path": "M244.6 172C244.6 203 301.6 203 301.6 234L301.6 250L301.6 248L301.6 292C301.6 297.5 189.8 297.5 189.8 303",
           "arrow": {
-            "x": 242.8,
+            "x": 189.8,
             "y": 310,
             "direction": "down"
           }
@@ -2319,9 +2247,9 @@
           "from": "php-file:app/Http/Controllers/Admin/OrderController.php",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M281.6 406L281.6 426L281.6 442C281.6 469.5 400.6 469.5 400.6 497",
+          "path": "M228.6 406L228.6 426L228.6 442C228.6 469.5 347.6 469.5 347.6 497",
           "arrow": {
-            "x": 400.6,
+            "x": 347.6,
             "y": 504,
             "direction": "down"
           }
@@ -2330,9 +2258,9 @@
           "from": "route-file:routes",
           "to": "php-file:app/Http/Controllers/Admin/OrderController.php",
           "removed": false,
-          "path": "M475 172C475 203 357.8 203 357.8 234L357.8 250L357.8 248L357.8 292C357.8 297.5 320.4 297.5 320.4 303",
+          "path": "M422 172C422 203 304.8 203 304.8 234L304.8 250L304.8 248L304.8 292C304.8 297.5 267.4 297.5 267.4 303",
           "arrow": {
-            "x": 320.4,
+            "x": 267.4,
             "y": 310,
             "direction": "down"
           }
@@ -2341,9 +2269,9 @@
           "from": "route-file:routes",
           "to": "php-file:app/Http/Controllers/Admin/OvenController.php",
           "removed": false,
-          "path": "M540.4 172C540.4 203 516.2 203 516.2 234L516.2 250L516.2 248L516.2 292C516.2 297.5 519.6 297.5 519.6 303",
+          "path": "M487.4 172C487.4 203 463.2 203 463.2 234L463.2 250L463.2 248L463.2 292C463.2 297.5 466.6 297.5 466.6 303",
           "arrow": {
-            "x": 519.6,
+            "x": 466.6,
             "y": 310,
             "direction": "down"
           }
@@ -2352,18 +2280,18 @@
     },
     {
       "open": "php-folder:app/Mail",
-      "width": 544,
+      "width": 447,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 90.4,
+        "x": 41.7,
         "y": 242,
         "width": 362.8,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 104.4,
+        "x": 55.7,
         "y": 256,
         "width": 228.8,
         "height": 28,
@@ -2373,23 +2301,15 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 30,
+          "x": 34.3,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 334.4,
+          "x": 232.7,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2397,13 +2317,13 @@
         {
           "name": "php-folder:app/Mail",
           "text": "Mail",
-          "x": 440.4,
+          "x": 338.7,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M477 64C477 87 374.8 87 374.8 110L374.8 180C374.8 207 218.8 207 218.8 234L218.8 250L218.8 256",
+      "contains": "M375.3 64C375.3 87 326.1 87 326.1 110L326.1 180C326.1 207 170.1 207 170.1 234L170.1 250L170.1 256",
       "boxes": [
         {
           "part": "php-folder:app/Http",
@@ -2411,7 +2331,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 185.8,
+          "x": 137.1,
           "y": 118,
           "width": 172,
           "height": 54
@@ -2422,7 +2342,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 169.8,
+          "x": 121.1,
           "y": 310,
           "width": 204,
           "height": 96
@@ -2433,7 +2353,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 78.7,
+          "x": 30,
           "y": 504,
           "width": 180.2,
           "height": 54
@@ -2444,7 +2364,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 292.9,
+          "x": 244.2,
           "y": 504,
           "width": 172,
           "height": 54
@@ -2455,9 +2375,9 @@
           "from": "php-file:app/Mail/OrderPaid.php",
           "to": "js-folder:resources",
           "removed": false,
-          "path": "M233 406L233 426L233 442C233 469.5 168.8 469.5 168.8 497",
+          "path": "M184.3 406L184.3 426L184.3 442C184.3 469.5 120.1 469.5 120.1 497",
           "arrow": {
-            "x": 168.8,
+            "x": 120.1,
             "y": 504,
             "direction": "down"
           }
@@ -2466,9 +2386,9 @@
           "from": "php-file:app/Mail/OrderPaid.php",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M310.6 406L310.6 426L310.6 442C310.6 469.5 378.9 469.5 378.9 497",
+          "path": "M261.9 406L261.9 426L261.9 442C261.9 469.5 330.2 469.5 330.2 497",
           "arrow": {
-            "x": 378.9,
+            "x": 330.2,
             "y": 504,
             "direction": "down"
           }
@@ -2477,9 +2397,9 @@
           "from": "php-folder:app/Http",
           "to": "php-file:app/Mail/OrderPaid.php",
           "removed": false,
-          "path": "M271.8 172C271.8 203 350.2 203 350.2 234L350.2 250L350.2 248L350.2 292C350.2 297.5 271.8 297.5 271.8 303",
+          "path": "M223.1 172C223.1 203 301.5 203 301.5 234L301.5 250L301.5 248L301.5 292C301.5 297.5 223.1 297.5 223.1 303",
           "arrow": {
-            "x": 271.8,
+            "x": 223.1,
             "y": 310,
             "direction": "down"
           }
@@ -2509,23 +2429,15 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 72.4,
+          "x": 125.4,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 270.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 376.8,
+          "x": 323.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2533,13 +2445,13 @@
         {
           "name": "php-folder:app/Models",
           "text": "Models",
-          "x": 482.8,
+          "x": 429.8,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M527.2 64C527.2 87 425 87 425 110L425 180C425 207 178.6 207 178.6 234L178.6 250L178.6 256",
+      "contains": "M474.2 64C474.2 87 425 87 425 110L425 180C425 207 178.6 207 178.6 234L178.6 250L178.6 256",
       "boxes": [
         {
           "part": "php-folder:app/Http",
@@ -2772,23 +2684,15 @@
         {
           "name": null,
           "text": "php-laravel-routes",
-          "x": 153.2,
+          "x": 206.2,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "bakery",
-          "x": 351.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:resources",
           "text": "resources",
-          "x": 457.6,
+          "x": 404.6,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -2796,13 +2700,13 @@
         {
           "name": "template-folder:resources/views",
           "text": "views",
-          "x": 585.8,
+          "x": 532.8,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M626.3 64C626.3 87 410 87 410 110L410 180C410 207 147.6 207 147.6 234L147.6 250L147.6 256",
+      "contains": "M573.3 64C573.3 87 410 87 410 110L410 180C410 207 147.6 207 147.6 234L147.6 250L147.6 256",
       "boxes": [
         {
           "part": "php-folder:app",

@@ -24,8 +24,9 @@ function longList(cls, rows) {
 
 // The lines of now of the level of the parent, and the parts at depth 2
 // or more of the impact walk (07b).
-function neighboursOf(part, { levels, relations, parts }) {
-  const level = levels.get(part.parent ?? '');
+function neighboursOf(part, { levels, relations, parts, top }) {
+  // Another App is a box of the picture of the App in the root folder.
+  const level = levels.get(part.parent ?? (isCode(part) && part.name !== top ? top : null));
   const lines = [];
   (level ? level.places.lines : []).forEach((place, at) => {
     if (!place.removed) lines.push({ from: place.from, to: place.to, line: level.data.lines[at] });

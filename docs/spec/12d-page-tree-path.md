@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:33:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -277,19 +277,21 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 [The keys](/spec/12f-page-position-keys.md)). It has the role
 `navigation` and the label `Path`. It takes the free width of the bar.
 
-- At level 1, the path is one text, not a link: the name of the
-  repository, 500 13px, `--quiet`, padding 4 px 2 px. Its tooltip is
-  `The top of the repository`.
+- When the App in the root folder is the first picture, its picture is
+  the one of the repository (07b, "One picture for the App in the root
+  folder"): the App is one item with the name of the repository, and it
+  is the item of the open part when that App is open (D1078).
+- Each other repository has two pictures or more: its item says so with
+  the kind word `repository` before the name. At level 1 it is the only
+  item, with the look of the open part. Its tooltip is
+  `Go to the top of the repository`. In a window of at most 760 px, the
+  items have no kind word: the names need the room.
 - When a part is open, the items are: the name of the repository, then
   for each part of the chain from level 1 down to the open part, the sign
   `›` and the part. The last item is the open part.
-- An App with the stable name key `.` whose label is the name of the
-  repository (D427) is one item with the repository (D429): the path is
-  `shop › app`, not `shop › shop › app`. When that App is
-  open, the item of the repository is the item of the open part. This
-  holds only when that App is the only App with the key `.`; beside
-  another one (a Go module in the root folder), it is an item of its own
-  with its kind word: `shop › Rails app shop › app` (D436).
+- An App in the root folder that is not the first picture is an item of
+  its own with its kind word, also when its label is the name of the
+  repository (D427, D436): `repository shop › Rails app shop › app`.
 - An item of the path is a button: a 1 px border `--line-bright`,
   background `--panel`, padding 3 px 8 px, 600 12.5px, `--soft`, one line.
   A part item has the kind word first (600 9.5px, capitals, letter spacing

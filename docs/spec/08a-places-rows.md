@@ -32,7 +32,7 @@ LevelPicture {
 }
 Box  { part: StableName, band: Band, removed: bool }
 Line { from: StableName, to: StableName, removed: bool }   // "from uses to"
-Band = "code" | "store" | "job" | "uses-level" | "used-by-level"
+Band = "code" | "store" | "job" | "beside" | "uses-level" | "used-by-level"
 ```
 
 | Band | Meaning |
@@ -42,6 +42,7 @@ Band = "code" | "store" | "job" | "uses-level" | "used-by-level"
 | `job` | from `0.1.0-alpha.7`, a job of the level (21d, D284) |
 | `uses-level` | a related outside part that uses a part of the level |
 | `used-by-level` | a related outside part that a part of the level uses |
+| `beside` | another App, in the picture of the App in the root folder (07b, D1078): only in the pictures of 33a and 33c |
 
 - `removed` is true for a box when its part exists only at the compared
   point or is now on a different level (`07b`), and for a line when its

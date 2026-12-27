@@ -7,7 +7,7 @@
 
 const { test, expect } = require('../support/test');
 const { inPage, afterFit } = require('../support/checks');
-const { pages, snapshot, canonical, watch, open, goTo, shown } = require('../support/page');
+const { pages, snapshot, canonical, shownLevels, watch, open, goTo, shown } = require('../support/page');
 
 const WINDOWS = [{ width: 1440, height: 900 }, { width: 1280, height: 800 }];
 
@@ -26,7 +26,7 @@ function impactSelections(level, each) {
 // Each combination of a page: its position and a name for the report.
 function combinations(data, each) {
   const list = [];
-  for (const level of data.levels) {
+  for (const level of shownLevels(data)) {
     for (const view of ['structure', 'change', 'impact']) {
       list.push({ view, open: level.open, sel: null, legend: true });
     }

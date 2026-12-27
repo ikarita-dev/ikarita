@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:shop-pages",
-      "width": 614,
+      "width": 590,
       "height": 352,
       "rowCount": 3,
       "frame": {
-        "x": 63,
+        "x": 39,
         "y": 134,
         "width": 520.4,
         "height": 216,
         "heightNow": 216
       },
       "head": {
-        "x": 77,
+        "x": 53,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "rust-pattern-askama-template",
-          "x": 48,
+          "x": 92,
           "y": 30,
-          "width": 242.4,
-          "height": 34
-        },
-        {
-          "name": "crate:shop-pages",
-          "text": "shop-pages",
-          "x": 324.4,
-          "y": 30,
-          "width": 120,
+          "width": 260.4,
           "height": 34
         }
       ],
-      "contains": "M384.4 64C384.4 95 184.2 95 184.2 126L184.2 142L184.2 148",
+      "contains": "M222.2 64C222.2 95 160.2 95 160.2 126L160.2 142L160.2 148",
       "boxes": [
         {
           "part": "dir:src",
@@ -90,7 +82,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 106.2,
+          "x": 82.2,
           "y": 188,
           "width": 262,
           "height": 150,
@@ -103,7 +95,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 144.2,
+          "x": 120.2,
           "y": 226,
           "width": 204,
           "height": 96
@@ -115,7 +107,7 @@
         "boxes": [
           [
             "templates",
-            411.4,
+            387.4,
             182
           ]
         ]

@@ -140,21 +140,13 @@
         {
           "name": null,
           "text": "rust-request-embedded",
-          "x": 301.3,
+          "x": 377.1,
           "y": 12,
-          "width": 187.8,
-          "height": 34
-        },
-        {
-          "name": "crate:notice-board",
-          "text": "notice-board",
-          "x": 523.1,
-          "y": 12,
-          "width": 135.6,
+          "width": 205.8,
           "height": 34
         }
       ],
-      "contains": "M590.9 46V60",
+      "contains": "M480 46V60",
       "boxes": [
         {
           "part": "dir:src",
@@ -279,6 +271,17 @@
           "width": 180,
           "height": 68,
           "text": "host in the settings"
+        },
+        {
+          "part": "js-app:.",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 588,
+          "y": 412,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [

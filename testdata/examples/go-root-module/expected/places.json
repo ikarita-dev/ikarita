@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-root-module",
-          "x": 64.5,
+          "x": 175.4,
           "y": 30,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/inventory",
-          "x": 231.7,
-          "y": 30,
-          "width": 205.8,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M334.6 64C334.6 95 198 95 198 126L198 142L198 148",
+      "contains": "M251 64C251 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "go-package:cmd/count",

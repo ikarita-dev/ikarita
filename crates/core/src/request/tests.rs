@@ -11,6 +11,7 @@ use crate::tests::name;
 use super::Look;
 
 mod alone;
+mod beside;
 mod changed;
 mod libraries;
 mod maps;

@@ -46,6 +46,13 @@ function canonical({ view = 'structure', open, sel = null }, homeOpen) {
   return items.join('&');
 }
 
+// The levels that the page shows: the first one is not there when the App in
+// the root folder has its picture (07b, D1078).
+function shownLevels(data) {
+  const home = data.levels.find((level) => level.open === data.homeOpen);
+  return home.places.path.length > 1 || data.homeOpen === null ? data.levels : data.levels.filter((level) => level.open !== null);
+}
+
 // Records each problem of 12g 1 and 2 on the page: an error of the script,
 // a message of the console, a request to the network, and a violation of
 // the content policy. Call before the first `goto`.
@@ -123,4 +130,4 @@ function shown(page) {
   });
 }
 
-module.exports = { pages, secrets, fileUrl, snapshot, snapshotText, encode, canonical, watch, open, goTo, pace, selectBox, shown };
+module.exports = { pages, secrets, fileUrl, snapshot, snapshotText, encode, canonical, shownLevels, watch, open, goTo, pace, selectBox, shown };

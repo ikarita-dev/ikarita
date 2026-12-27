@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "rust-cfg-modules",
-          "x": 71.7,
+          "x": 128,
           "y": 30,
-          "width": 148.8,
-          "height": 34
-        },
-        {
-          "name": "crate:shop-os",
-          "text": "shop-os",
-          "x": 254.5,
-          "y": 30,
-          "width": 96.6,
+          "width": 166.8,
           "height": 34
         }
       ],
-      "contains": "M302.8 64C302.8 95 149.4 95 149.4 126L149.4 142L149.4 148",
+      "contains": "M211.4 64C211.4 95 149.4 95 149.4 126L149.4 142L149.4 148",
       "boxes": [
         {
           "part": "dir:src",
@@ -113,18 +105,18 @@
     },
     {
       "open": "module:shop-os::imp",
-      "width": 428,
+      "width": 366,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 61.1,
+        "x": 30,
         "y": 134,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 75.1,
+        "x": 44,
         "y": 148,
         "width": 171.2,
         "height": 28,
@@ -134,29 +126,21 @@
         {
           "name": null,
           "text": "rust-cfg-modules",
-          "x": 30,
+          "x": 55.2,
           "y": 30,
           "width": 148.8,
           "height": 34
         },
         {
-          "name": "crate:shop-os",
-          "text": "shop-os",
-          "x": 212.8,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "module:shop-os::imp",
           "text": "imp",
-          "x": 325.4,
+          "x": 238,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M361.4 64C361.4 95 160.7 95 160.7 126L160.7 142L160.7 148",
+      "contains": "M274 64C274 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "module:shop-os::imp::sys",
@@ -164,7 +148,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 111.7,
+          "x": 80.6,
           "y": 202,
           "width": 204,
           "height": 96

@@ -1,6 +1,6 @@
-//! The texts of the pictures of an App in the root folder (D429, D430):
-//! the App and the repository are one step of the path row, and the head
-//! does not repeat a label that the kind word ends with.
+//! The texts of the pictures of an App in the root folder (D430, D436): its
+//! step has its kind word when the label is the name of the repository, and
+//! the head does not repeat a label that the kind word ends with.
 
 use ikarita_model::{Map, Place};
 
@@ -62,18 +62,21 @@ fn the_folder_of_a_rails_app_is_the_folder_above_config() {
 }
 
 #[test]
-fn a_rails_app_in_the_root_folder_is_one_step_with_the_repository() {
+fn a_rails_app_with_the_name_of_the_repository_shows_its_kind_word() {
     let map = rails_root();
     let all = page_levels(&map, None);
     let shop = || "shop".to_owned();
     assert_eq!(texts(&map, &all, None).0, [shop()]);
     assert_eq!(
         texts(&map, &all, Some("go-module:.")),
-        (vec![shop()], "Rails app shop · 1 inside".to_owned())
+        (
+            vec![shop(), "Rails app shop".to_owned()],
+            "Rails app shop · 1 inside".to_owned()
+        )
     );
     assert_eq!(
         texts(&map, &all, Some("go-package:app")).0,
-        [shop(), "app".to_owned()]
+        [shop(), "Rails app shop".to_owned(), "app".to_owned()]
     );
 }
 
@@ -84,7 +87,9 @@ fn the_head_does_not_repeat_a_label_that_the_kind_word_ends_with() {
     assert_eq!(
         texts(&map, &all, Some("go-package:app/models")),
         (
-            vec!["shop".to_owned(), "app".to_owned(), "models".to_owned()],
+            ["shop", "Rails app shop", "app", "models"]
+                .map(str::to_owned)
+                .to_vec(),
             "Rails models · 1 inside".to_owned()
         )
     );

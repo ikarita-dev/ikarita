@@ -1,0 +1,1924 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 748,
+      "height": 928,
+      "rowCount": 7,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 688,
+        "height": 792,
+        "heightNow": 792
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "js-next-and-worker · 7 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 208.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "cron-trigger:reminders",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:workers/reminders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "dir:packages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 189,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 70,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "kv:SENT",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 308,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:resend",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 6,
+          "x": 189,
+          "y": 802,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "cron-trigger:reminders",
+          "to": "js-app:workers/reminders",
+          "removed": false,
+          "path": "M291 298C291 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:packages",
+          "to": "service:resend",
+          "removed": false,
+          "path": "M291 598L291 644L291 756L291 795",
+          "arrow": {
+            "x": 291,
+            "y": 802,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:.",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M133.2 448C133.2 471 172 471 172 494L172 606L172 645",
+          "arrow": {
+            "x": 172,
+            "y": 652,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:.",
+          "to": "dir:packages",
+          "removed": false,
+          "path": "M210.8 448C210.8 471.5 252.2 471.5 252.2 495",
+          "arrow": {
+            "x": 252.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:workers/reminders",
+          "to": "dir:packages",
+          "removed": false,
+          "path": "M410 448C410 471.5 329.8 471.5 329.8 495",
+          "arrow": {
+            "x": 329.8,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ],
+      "quiet": {
+        "width": 142,
+        "boxes": [
+          [
+            "app",
+            552,
+            182,
+            "8 parts inside"
+          ],
+          [
+            "db",
+            552,
+            232,
+            "3 parts inside"
+          ]
+        ]
+      }
+    },
+    {
+      "open": "dir:packages",
+      "width": 582,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 164,
+        "height": 28,
+        "text": "packages/ · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 135.7,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 334.1,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M390.2 64C390.2 87 333.9 87 333.9 110L333.9 180C333.9 207 126 207 126 234L126 250L126 256",
+      "boxes": [
+        {
+          "part": "js-app:workers/reminders",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 50.9,
+          "y": 118,
+          "width": 266,
+          "height": 54
+        },
+        {
+          "part": "js-app:.",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 350.9,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "js-app:packages/mail",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/money",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:resend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 205,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:.",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M441 172C441 203 419 203 419 234L419 250L419 248L419 292C419 297.5 410 297.5 410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:packages/mail",
+          "to": "service:resend",
+          "removed": false,
+          "path": "M172 406L172 426L172 442C172 469.5 291 469.5 291 497",
+          "arrow": {
+            "x": 291,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:workers/reminders",
+          "to": "js-app:packages/mail",
+          "removed": false,
+          "path": "M183.9 172C183.9 203 225 203 225 234L225 250L225 248L225 292C225 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:.",
+      "width": 1032,
+      "height": 732,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 924,
+        "height": 336,
+        "heightNow": 336
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 335,
+        "height": 28,
+        "text": "Next.js app bike-desk · 2 files at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 454.8,
+          "y": 24,
+          "width": 182.4,
+          "height": 34
+        }
+      ],
+      "contains": "M546 58V84",
+      "boxes": [
+        {
+          "part": "js-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 348,
+          "height": 240,
+          "look": "frame",
+          "name": "app/"
+        },
+        {
+          "part": "js-folder:app/bikes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 177,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "bikes/",
+          "text": "/bikes"
+        },
+        {
+          "part": "js-folder:app/repairs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 213,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "repairs/"
+        },
+        {
+          "part": "js-folder:app/repairs/new",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 249,
+          "width": 282,
+          "height": 30,
+          "look": "small",
+          "name": "new/",
+          "text": "/repairs/new · + actions.ts"
+        },
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 285,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/"
+        },
+        {
+          "part": "js-file:app/layout.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 321,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "layout.tsx"
+        },
+        {
+          "part": "js-folder:db",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 132,
+          "width": 228,
+          "height": 96,
+          "look": "large",
+          "name": "db/",
+          "text": "2 tables: bikes, repairs"
+        },
+        {
+          "part": "js-app:packages/money",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 84,
+          "y": 480,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 480,
+          "width": 204,
+          "height": 96,
+          "text": "2 tables"
+        },
+        {
+          "part": "js-app:packages/mail",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 564,
+          "y": 480,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:workers/reminders",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 804,
+          "y": 480,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "kv:SENT",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 216,
+          "y": 612,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "cron-trigger:reminders",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 456,
+          "y": 612,
+          "width": 192,
+          "height": 54
+        },
+        {
+          "part": "service:resend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 684,
+          "y": 612,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "cron-trigger:reminders",
+          "to": "js-app:workers/reminders",
+          "removed": false,
+          "path": "M636 612L636 596Q636 588 644 588L810 588Q816 588 816 582L816 583",
+          "arrow": {
+            "x": 816,
+            "y": 576,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-app:packages/mail",
+          "to": "service:resend",
+          "removed": false,
+          "path": "M696 576L696 605",
+          "arrow": {
+            "x": 696,
+            "y": 612,
+            "direction": "down"
+          },
+          "word": {
+            "text": "sends e-mails",
+            "x": 704,
+            "y": 604
+          }
+        },
+        {
+          "from": "js-app:workers/reminders",
+          "to": "js-app:packages/mail",
+          "removed": false,
+          "path": "M804 528L775 528",
+          "arrow": {
+            "x": 768,
+            "y": 528,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M432 288L592 288Q600 288 600 280L600 235",
+          "arrow": {
+            "x": 600,
+            "y": 228,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M276 372L276 473",
+          "arrow": {
+            "x": 276,
+            "y": 480,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M456 216L569 216",
+          "arrow": {
+            "x": 576,
+            "y": 216,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 471,
+            "y": 207
+          }
+        },
+        {
+          "from": "js-folder:app/bikes",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M132 204L126 204Q120 204 120 210L120 473",
+          "arrow": {
+            "x": 120,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/bikes",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M432 192L569 192",
+          "arrow": {
+            "x": 576,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/repairs/new",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M432 252L580 252Q588 252 588 244L588 235",
+          "arrow": {
+            "x": 588,
+            "y": 228,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:db",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M576 204L524 204Q516 204 516 212L516 473",
+          "arrow": {
+            "x": 516,
+            "y": 480,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 524,
+            "y": 346
+          }
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 144,
+        "boxes": [
+          [
+            "packages",
+            840,
+            132,
+            "6 parts inside"
+          ]
+        ]
+      }
+    },
+    {
+      "open": "js-app:packages/mail",
+      "width": 546,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 73.4,
+        "y": 242,
+        "width": 398.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 87.4,
+        "y": 256,
+        "width": 264.8,
+        "height": 28,
+        "text": "library @bike-desk/mail · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 228.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:packages/mail",
+          "text": "@bike-desk/mail",
+          "x": 356.6,
+          "y": 30,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M436.1 64C436.1 87 422.8 87 422.8 110L422.8 180C422.8 207 219.8 207 219.8 234L219.8 250L219.8 256",
+      "boxes": [
+        {
+          "part": "js-app:workers/reminders",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 139.8,
+          "y": 118,
+          "width": 266,
+          "height": 54
+        },
+        {
+          "part": "js-folder:packages/mail/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 170.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:resend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 186.8,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:workers/reminders",
+          "to": "js-folder:packages/mail/src",
+          "removed": false,
+          "path": "M272.8 172C272.8 203 369.2 203 369.2 234L369.2 250L369.2 248L369.2 292C369.2 297.5 272.8 297.5 272.8 303",
+          "arrow": {
+            "x": 272.8,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:packages/mail/src",
+          "to": "service:resend",
+          "removed": false,
+          "path": "M272.8 406L272.8 426L272.8 442L272.8 497",
+          "arrow": {
+            "x": 272.8,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:packages/money",
+      "width": 554,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 73.7,
+        "y": 242,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 87.7,
+        "y": 256,
+        "width": 272,
+        "height": 28,
+        "text": "library @bike-desk/money · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 228.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:packages/money",
+          "text": "@bike-desk/money",
+          "x": 356.6,
+          "y": 30,
+          "width": 166.8,
+          "height": 34
+        }
+      ],
+      "contains": "M440 64C440 87 383.8 87 383.8 110L383.8 180C383.8 207 223.7 207 223.7 234L223.7 250L223.7 256",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 186.6,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "js-folder:packages/money/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 174.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:.",
+          "to": "js-folder:packages/money/src",
+          "removed": false,
+          "path": "M276.7 172C276.7 203 376.7 203 376.7 234L376.7 250L376.7 248L376.7 292C376.7 297.5 276.7 297.5 276.7 303",
+          "arrow": {
+            "x": 276.7,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:workers/reminders",
+      "width": 488,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 427.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 293.6,
+        "height": 28,
+        "text": "Worker @bike-desk/reminders · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 45.6,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:workers/reminders",
+          "text": "@bike-desk/reminders",
+          "x": 244,
+          "y": 30,
+          "width": 198,
+          "height": 34
+        }
+      ],
+      "contains": "M343 64C343 87 350.9 87 350.9 110L350.9 180C350.9 207 190.8 207 190.8 234L190.8 250L190.8 256",
+      "boxes": [
+        {
+          "part": "cron-trigger:reminders",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 153.7,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "js-folder:workers/reminders/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 141.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/mail",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 130.3,
+          "y": 504,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "cron-trigger:reminders",
+          "to": "js-folder:workers/reminders/src",
+          "removed": false,
+          "path": "M243.8 172C243.8 203 354.6 203 354.6 234L354.6 250L354.6 248L354.6 292C354.6 297.5 243.8 297.5 243.8 303",
+          "arrow": {
+            "x": 243.8,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:workers/reminders/src",
+          "to": "js-app:packages/mail",
+          "removed": false,
+          "path": "M243.8 406L243.8 426L243.8 442L243.8 497",
+          "arrow": {
+            "x": 243.8,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app",
+      "width": 820,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 274.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 473.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M509.2 64C509.2 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:app/layout.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/bikes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/repairs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 189.6,
+          "y": 546,
+          "width": 234.8,
+          "height": 54
+        },
+        {
+          "part": "js-folder:db",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 458.4,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M648 298C648 321 605.4 321 605.4 344L605.4 456L605.4 468L605.4 484C605.4 511.5 588 511.5 588 539",
+          "arrow": {
+            "x": 588,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app/bikes",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M371.2 298C371.2 321 291 321 291 344L291 456L291 468L291 484C291 511.5 307 511.5 307 539",
+          "arrow": {
+            "x": 307,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app/bikes",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M448.8 298C448.8 321 529 321 529 344L529 456L529 468L529 484C529 511.5 544.4 511.5 544.4 539",
+          "arrow": {
+            "x": 544.4,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app/repairs",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M410 448L410 468L410 484C410 511.5 500.8 511.5 500.8 539",
+          "arrow": {
+            "x": 500.8,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/bikes",
+      "width": 501,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 90.6,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 104.6,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder bikes · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 57.7,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 256.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/bikes",
+          "text": "bikes",
+          "x": 362.1,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M402.6 64C402.6 95 197.4 95 197.4 126L197.4 142L197.4 148",
+      "boxes": [
+        {
+          "part": "js-file:app/bikes/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 148.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 234.8,
+          "height": 54
+        },
+        {
+          "part": "js-folder:db",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 298.8,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/bikes/page.tsx",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M211.6 298L211.6 318L211.6 334C211.6 361.5 147.4 361.5 147.4 389",
+          "arrow": {
+            "x": 147.4,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/bikes/page.tsx",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M289.2 298L289.2 318L289.2 334C289.2 361.5 384.8 361.5 384.8 389",
+          "arrow": {
+            "x": 384.8,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/repairs",
+      "width": 461,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 63.5,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 77.5,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "folder repairs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/repairs",
+          "text": "repairs",
+          "x": 334.4,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M382.7 64C382.7 95 177.5 95 177.5 126L177.5 142L177.5 148",
+      "boxes": [
+        {
+          "part": "js-folder:app/repairs/new",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 128.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:db",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 144.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:app/repairs/new",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M230.5 298L230.5 318L230.5 334L230.5 389",
+          "arrow": {
+            "x": 230.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/repairs/new",
+      "width": 549,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 121.9,
+        "y": 134,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 135.9,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder new · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/repairs",
+          "text": "repairs",
+          "x": 334.4,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/repairs/new",
+          "text": "new",
+          "x": 447,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M483 64C483 95 221.5 95 221.5 126L221.5 142L221.5 148",
+      "boxes": [
+        {
+          "part": "js-file:app/repairs/new/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 172.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/repairs/new/actions.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 172.5,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:db",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 188.5,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/repairs/new/actions.ts",
+          "to": "js-folder:db",
+          "removed": false,
+          "path": "M274.5 448L274.5 468L274.5 484L274.5 539",
+          "arrow": {
+            "x": 274.5,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/repairs/new/page.tsx",
+          "to": "js-file:app/repairs/new/actions.ts",
+          "removed": false,
+          "path": "M274.5 298L274.5 345",
+          "arrow": {
+            "x": 274.5,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:db",
+      "width": 582,
+      "height": 738,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 164,
+        "height": 28,
+        "text": "folder db · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 155.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:db",
+          "text": "db",
+          "x": 354.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M390.2 64C390.2 87 188 87 188 110L188 180C188 207 126 207 126 234L126 250L126 256",
+      "boxes": [
+        {
+          "part": "js-folder:app",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 205,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:db/repairs.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:db/client.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:db/schema.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 190.8,
+          "y": 654,
+          "width": 200.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:db/client.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M172 556L172 576L172 592C172 619.5 240.2 619.5 240.2 647",
+          "arrow": {
+            "x": 240.2,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:db/repairs.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M291 406L291 452L291 564L291 576L291 592L291 647",
+          "arrow": {
+            "x": 291,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:db/repairs.ts",
+          "to": "js-file:db/client.ts",
+          "removed": false,
+          "path": "M239.3 406C239.3 429.5 172 429.5 172 453",
+          "arrow": {
+            "x": 172,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:db/repairs.ts",
+          "to": "js-file:db/schema.ts",
+          "removed": false,
+          "path": "M342.7 406C342.7 429.5 410 429.5 410 453",
+          "arrow": {
+            "x": 410,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:db/schema.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M410 556L410 576L410 592C410 619.5 341.8 619.5 341.8 647",
+          "arrow": {
+            "x": 341.8,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app",
+          "to": "js-file:db/repairs.ts",
+          "removed": false,
+          "path": "M291 172L291 234L291 250L291 248L291 292L291 303",
+          "arrow": {
+            "x": 291,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:packages/mail/src",
+      "width": 634,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 164.2,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 178.2,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 228.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:packages/mail",
+          "text": "@bike-desk/mail",
+          "x": 356.6,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-folder:packages/mail/src",
+          "text": "src",
+          "x": 531.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M567.6 64C567.6 87 466.8 87 466.8 110L466.8 180C466.8 207 263.8 207 263.8 234L263.8 250L263.8 256",
+      "boxes": [
+        {
+          "part": "js-app:workers/reminders",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 183.8,
+          "y": 118,
+          "width": 266,
+          "height": 54
+        },
+        {
+          "part": "js-file:packages/mail/src/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 214.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:resend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 230.8,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:workers/reminders",
+          "to": "js-file:packages/mail/src/index.ts",
+          "removed": false,
+          "path": "M316.8 172C316.8 203 366.4 203 366.4 234L366.4 250L366.4 248L366.4 292C366.4 297.5 316.8 297.5 316.8 303",
+          "arrow": {
+            "x": 316.8,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:packages/mail/src/index.ts",
+          "to": "service:resend",
+          "removed": false,
+          "path": "M316.8 406L316.8 426L316.8 442L316.8 497",
+          "arrow": {
+            "x": 316.8,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:packages/money/src",
+      "width": 642,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 168.1,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 182.1,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "dir:packages",
+          "text": "packages/",
+          "x": 228.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:packages/money",
+          "text": "@bike-desk/money",
+          "x": 356.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "js-folder:packages/money/src",
+          "text": "src",
+          "x": 539.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M575.4 64C575.4 87 445.6 87 445.6 110L445.6 180C445.6 207 267.7 207 267.7 234L267.7 250L267.7 256",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 230.6,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "js-file:packages/money/src/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 218.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:.",
+          "to": "js-file:packages/money/src/index.ts",
+          "removed": false,
+          "path": "M320.7 172C320.7 203 370.3 203 370.3 234L370.3 250L370.3 248L370.3 292C370.3 297.5 320.7 297.5 320.7 303",
+          "arrow": {
+            "x": 320.7,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:workers/reminders/src",
+      "width": 545,
+      "height": 738,
+      "rowCount": 6,
+      "frame": {
+        "x": 119.6,
+        "y": 242,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 133.6,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-and-worker",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:workers/reminders",
+          "text": "@bike-desk/reminders",
+          "x": 228.4,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "js-folder:workers/reminders/src",
+          "text": "src",
+          "x": 442.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M478.4 64C478.4 87 379.3 87 379.3 110L379.3 180C379.3 207 219.2 207 219.2 234L219.2 250L219.2 256",
+      "boxes": [
+        {
+          "part": "cron-trigger:reminders",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 182.1,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "js-file:workers/reminders/src/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 170.2,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:workers/reminders/src/waiting.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 170.2,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/mail",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 158.7,
+          "y": 654,
+          "width": 227,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "cron-trigger:reminders",
+          "to": "js-file:workers/reminders/src/index.ts",
+          "removed": false,
+          "path": "M272.2 172C272.2 203 321.8 203 321.8 234L321.8 250L321.8 248L321.8 292C321.8 297.5 272.2 297.5 272.2 303",
+          "arrow": {
+            "x": 272.2,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:workers/reminders/src/index.ts",
+          "to": "js-app:packages/mail",
+          "removed": false,
+          "path": "M233.4 406C233.4 429 153.2 429 153.2 452L153.2 564L153.2 576L153.2 592C153.2 619.5 272.2 619.5 272.2 647",
+          "arrow": {
+            "x": 272.2,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:workers/reminders/src/index.ts",
+          "to": "js-file:workers/reminders/src/waiting.ts",
+          "removed": false,
+          "path": "M311 406C311 429.5 272.2 429.5 272.2 453",
+          "arrow": {
+            "x": 272.2,
+            "y": 460,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

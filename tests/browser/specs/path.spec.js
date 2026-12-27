@@ -18,7 +18,7 @@ test('a click on a part whose only content is a folder goes to the content of th
   await open(page, pages().jsSteps);
   await inside(page, WEB).click();
   expect(await shown(page)).toMatchObject({ open: APP, sel: null, hash: `open=${APP}` });
-  expect(await crumbs(page)).toEqual(['shop', 'Vite website web', 'folder src', 'folder app']);
+  expect(await crumbs(page)).toEqual(['repository shop', 'Vite website web', 'folder src', 'folder app']);
   await expect(page.locator('#aside .row.open')).toHaveAttribute('data-key', APP);
   await expect(page.locator('#live')).toHaveText('folder app, 2 parts inside');
   // Back goes to the click, and Forward to the content again.
@@ -111,8 +111,8 @@ test('the head of the first picture is the name of the repository and its number
   await expect(page.locator('#map .path-box .label')).toHaveText(['shop']);
   await expect(page.locator('#title')).toHaveCount(0);
   expect(await page.title()).toBe(`${NAME} — shop`);
-  await expect(page.locator('#path')).toHaveText('shop');
-  await expect(page.locator('#path .path-root')).toHaveAttribute('title', 'The top of the repository');
+  await expect(page.locator('#path')).toHaveText('repository shop');
+  await expect(page.locator('#path .crumb')).toHaveAttribute('title', 'Go to the top of the repository');
 });
 
 test('"N inside" is green in ink and the strong accent in paper, with contrast in each view', async ({ page }) => {

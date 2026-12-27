@@ -24,7 +24,7 @@ test('the first picture shows the folder crates/ closed, and its button opens it
   await box.locator('.inside').click();
   expect(await shown(page)).toMatchObject({ open: CRATES, sel: null, hash: `open=${CRATES}` });
   await expect(page.locator('#live')).toHaveText('folder crates/, 6 parts inside');
-  await expect(page.locator('#path .crumb')).toHaveText(['repo', 'folder crates/']);
+  await expect(page.locator('#path .crumb')).toHaveText(['repository repo', 'folder crates/']);
   await expect(page.locator('#map .box[data-part="crate:shop-api"]')).toHaveCount(1);
   expect(await watched.all()).toEqual([]);
 });
