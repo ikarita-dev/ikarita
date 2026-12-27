@@ -4,7 +4,6 @@ title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:18:52+09:00" }
-||||||| 92f68e321
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -922,7 +921,6 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1095 | 2026-12-28 | **A path with `..` is no link in the page** (12e). A browser resolves it, and the link would go to another repository. The owner has not confirmed it yet. |
 | D1100 | 2026-12-28 | **One request to a parse child is one file (or one Go package), and the requests go ahead of the replies** (03e). A reader gives all its files together, and the runner chooses how they go to the children: at most 64 requests and 64 000 bytes of files wait at a child, so the child does not wait for the tool. This takes the place of the requests of many files (D490): the first request with no reply is the one that stopped the child, so nothing is sent again file by file. The reply to a request depends only on the request and its files, so more than one child can work, and a reply can be kept. The map is the same byte for byte. The owner has not confirmed it yet. |
 | D1101 | 2026-12-28 | **A large repository is parsed on up to 8 cores** (03e). One more child for each 256 000 bytes of files, at most 8 for one reader and at most 7 added ones for all the readers; a small repository keeps one child. A file of 128 000 bytes or more goes only to the first child, to bound the memory: a repository made to use the most memory takes 2.2 GB in place of 0.5 GB for 2 seconds, and one of 10 000 usual files takes the same memory as before. The added children have a lower priority. Measured with maps that run again and again on 10 cores: a timer of the person is not later, and a build of 10 processes takes 1.15 s in place of 0.92 s with one child, but each map takes half of the time. So the hook has the same number, and there is no option. The owner has not confirmed it yet. |
-||||||| 92f68e321
 | D1102 | 2026-12-28 | **A run whose output nobody reads does its work** (10a). Before, a standard output that was closed at the start stopped the command with exit 2 and no message. The tool cannot tell it from a `/dev/null` that a program opened for read and write (`subprocess.DEVNULL` of Python, and other tools that drop an output), so a command of an agent failed with no reason, and a commit with a dropped output did not update the map. The owner has not confirmed it yet. |
 
 # Notes
