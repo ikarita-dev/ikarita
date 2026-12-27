@@ -56,7 +56,9 @@ impl Drawing<'_> {
         });
         // A line at the right of the last box, with its words (33j).
         let is_free = self.request.repository.is_some() && self.layout.quiet.is_empty();
-        let lane = if self.layout.groups.is_empty() { 2 } else { 4 };
+        let own = self.request.repository.as_ref();
+        let has_words = own.is_some_and(|own| own.services.is_some());
+        let lane = if has_words { 4 } else { 2 };
         let right = right + if is_free { lane * MARGIN } else { 0 };
         let below = if is_beside { 2 * MARGIN } else { MARGIN };
         (right + MARGIN, bottom + below)
