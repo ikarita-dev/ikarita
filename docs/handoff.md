@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-25"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:53:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:35:31+09:00" }
 ---
 
 # Handoff — the state of 2026-12-25
@@ -14,19 +14,18 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.45` (2026-12-27, run 52094575542), tag
-  `v0.1.0-alpha.45` on `0e55ffebb`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.46` (2026-12-28, run 52137885128), tag
+  `v0.1.0-alpha.46` on `07074789c`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
-- **Prepared, not published:** `0.1.0-alpha.46` on `release/0.1.0-alpha.46`: the comment in a
-  pull request, with `feat/pull-request-comment`. The first real comment on GitHub waits for the owner.
-- **In build after that:** `0.1.0-alpha.47` on `feat/fold-the-card`: the card folds to one line, a URL in
+- **Prepared, not published:** `0.1.0-alpha.47` on `release/0.1.0-alpha.47`: the card folds to one line, a URL in
   the card of its page is a button `Follow <URL>`, and the legend has a button `Close`. All are wishes of
-  the owner. The site and its pictures are made again. It waits for the merge of `0.1.0-alpha.46`.
+  the owner. The site and its pictures are made again.
+  It also has security repairs: ikarita follows no link out of a repository (D1093 to D1095).
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
   pull request. Then comes the feedback of other engineers.
-- **Waits for the owner:** the page Examples with maps of public projects, on
+- **Waits for the owner:** the first real comment in a pull request, and the page Examples with maps of public projects, on
   `docs/examples-of-known-projects`.
 - **Paused:** follow one address for Rails (I29), on `feat/rails-follow`. Its state is in
   `docs/TASKS.md` of that branch. Keep the branch.
@@ -41,10 +40,10 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.46` (with
-  `feat/pull-request-comment`), the paused branch (above),
+- **Branches with work on them:** `release/0.1.0-alpha.47` (with
+  `feat/fold-the-card`), the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.45`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.46`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -62,11 +61,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.47`** (in build, not published): the card folds to one line (D1076,
+- **`0.1.0-alpha.47`** (prepared, not published): the card folds to one line (D1076,
   [12e](/spec/12e-page-card.md)), the card of a page has the button `Follow <URL>` (D1077,
   [35a](/spec/35a-follow-one-address.md)), and the legend has a button `Close` (D1075,
   [12c](/spec/12c-page-views.md)). Snapshot 20, map data format 10.
-- **`0.1.0-alpha.46`** (prepared, not published): `ikarita comment` prints what a change does and the URLs
+- **`0.1.0-alpha.46`** (run 52137885128): `ikarita comment` prints what a change does and the URLs
   to check, and `ikarita comment --on` writes the CI job file that keeps it in each pull request on
   GitHub (D1040 to D1057, [37a](/spec/37a-pull-request-comment.md),
   [37b](/spec/37b-comment-command.md)). The map has the routes of `.route_with_tsr`. Snapshot 20, map data

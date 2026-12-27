@@ -148,6 +148,10 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 ## New since `0.1.0-alpha.46`
 
+**Security: please update.** In a repository that you got with its `.git` folder, for example in
+an archive, older versions could write or delete files outside of it.
+[All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
+
 **You can look behind the card.** The button `Fold the card` makes it one line. The selected
 box, its green lines and the place of the map stay.
 
