@@ -48,6 +48,7 @@ mod commands {
     pub mod safety;
     pub mod served;
     pub mod served_ages;
+    pub mod served_early_late;
     pub mod share;
     pub mod signals;
     pub mod skill;

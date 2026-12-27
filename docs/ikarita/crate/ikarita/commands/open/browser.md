@@ -33,7 +33,7 @@ None.
 ## Used by
 
 - [module `ikarita::commands::open::background`](background.md) · approximate · `use` line · [`src/commands/open/background.rs:14`](../../../../../../src/commands/open/background.rs#L14)
-- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:10`](../../../../../../src/commands/open/served.rs#L10)
+- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:11`](../../../../../../src/commands/open/served.rs#L11)
 
 Indirect: 3 more parts, through the parts above.
 

@@ -11,7 +11,7 @@ use super::harness::TestRepo;
 
 /// A served command. It ends with the test, also when an assertion fails:
 /// else the server waits for ever with no parent.
-pub struct Server(Child);
+pub struct Server(pub Child);
 
 impl Drop for Server {
     fn drop(&mut self) {

@@ -4,6 +4,7 @@
 //! terminal, see `background`.
 
 use std::ffi::OsString;
+use std::sync::atomic::AtomicBool;
 
 use serde_json::json;
 
@@ -21,7 +22,7 @@ use crate::serve::door::Door;
 use crate::serve::read::Reader;
 use crate::serve::routes::{Call, Site};
 use crate::serve::signs::Signs;
-use crate::serve::{FIRST_PORT, LAST_PORT, bind, new_key, serve};
+use crate::serve::{FIRST_PORT, LAST_PORT, accept, bind, new_key, start};
 use crate::sharing::address::Address;
 use crate::sharing::client::Client;
 use crate::snapshot::{DescriptionFiles, Mode};
@@ -51,21 +52,25 @@ pub fn serve_page(run: &mut Run, page: Page) -> Result<i32, ErrorMessage> {
         run.output.warning(look_not_recorded(&reason));
     }
     let door = Door::new().map_err(failed)?;
-    let opened = open_address(
-        &address(port, &door.ticket_path()),
-        &page.repository.root,
-        run.env,
-    );
+    let ticket = address(port, &door.ticket_path());
+    let place = address(port, &door.path());
     let repository_name = crate::shown::shown(&page.now.repository);
-    let words = served_lines(&repository_name, &address(port, &door.path()), opened);
+    let root = &page.repository.root;
     let (env, version) = (run.env, run.version);
     let own = (port, key, door);
+    let never = AtomicBool::new(false);
     with_site((env, version), page, own, false, |site, later| {
         std::thread::scope(|scope| {
+            // First the answers: the program that opens the browser can stay
+            // until the browser ends, and the browser asks for the page.
+            scope.spawn(|| accept(&listener, site, &never));
+            let opened = open_address(&ticket, root, env);
             scope.spawn(later);
-            serve(&listener, site, || run.output.result(&words))
-        })
-    })
+            let words = served_lines(&repository_name, &place, opened);
+            start(|| run.output.result(&words));
+        });
+    });
+    unreachable!("nothing closes the listener")
 }
 
 /// The address of a path of a server.

@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:26:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:41:17+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -924,6 +924,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1102 | 2026-12-28 | **A run whose output nobody reads does its work** (10a). Before, a standard output that was closed at the start stopped the command with exit 2 and no message. The tool cannot tell it from a `/dev/null` that a program opened for read and write (`subprocess.DEVNULL` of Python, and other tools that drop an output), so a command of an agent failed with no reason, and a commit with a dropped output did not update the map. The owner has not confirmed it yet. |
 | D1103 | 2026-12-28 | **The tool believes only the kept files that the same user wrote** (13a). Each map of a commit, age and look has a code (HMAC-SHA-256) with a secret in the cache folder of the user, outside of each repository. A git folder from somebody else can hold no false text for "before" any more. With no secret (no `HOME`, a closed sandbox) the run keeps nothing and says nothing. The looks of an earlier version count as missing one time. The owner has not confirmed it yet. |
 | D1104 | 2026-12-28 | **A run parses only the files that changed** (03e). The tool keeps the replies of the parse children in the git folder, signed as each kept file (D1103), by the program, the request and the hash of the bytes that the child read. From 256 000 bytes of files of a reader, at most 128 MB for each reader, and usually about 0.1 MB for 100 files. A Go package is parsed each time: its reply depends on more than one file. There is no option. The owner has not confirmed it yet. |
+| D1105 | 2026-12-28 | **`open` in a terminal answers before it starts the browser** (23b), as `open` with no terminal does. On a Linux with no desktop the page came 5 seconds late. The owner has not confirmed it yet. |
 
 # Notes
 

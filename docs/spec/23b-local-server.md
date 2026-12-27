@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open, its safety, the size and the 
 description: "How ikarita open serves the page from 127.0.0.1 in a terminal, so that a person can edit and commit a description: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:41:17+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
@@ -61,6 +61,10 @@ removed with its route (D350, D397).
   system gives. The printed address is the real one. The theme of the
   page is kept by the origin, so the fixed first port keeps it between
   runs.
+- **It answers first** (D1105): the tool answers requests before it starts
+  the program of the browser. On a Linux with no desktop, `xdg-open` becomes
+  the browser and stays, and the tool waits 5 seconds for it (`10c`): the
+  page does not wait for this.
 - **No lock.** Two servers (two terminals, the same or two repositories)
   each take their own port. A Save has the revision of the file that
   its page knows, so it never writes over the text of the other page: it

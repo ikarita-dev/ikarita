@@ -43,7 +43,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:12`](../../../../../../src/commands/open/served.rs#L12)
+- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:13`](../../../../../../src/commands/open/served.rs#L13)
 
 Indirect: 4 more parts, through the parts above.
 
