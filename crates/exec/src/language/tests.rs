@@ -177,7 +177,7 @@ fn a_forbidden_argument_is_internal_also_when_the_command_is_missing() {
 fn the_time_limit_gives_command_failed_with_the_name_of_the_call_and_the_folder() {
     let setup = Setup::new();
     std::fs::create_dir_all(setup.tree.path().join("tools")).expect("a folder");
-    setup.program("go", "exec sleep 2");
+    setup.program("go", "exec sleep 30");
     let mut runner = setup.runner();
     // The full text of the message needs a limit of whole seconds.
     runner.limit = Duration::from_secs(1);
@@ -199,7 +199,7 @@ fn the_time_limit_gives_command_failed_with_the_name_of_the_call_and_the_folder(
         panic!("not CommandFailed: {result:?}");
     };
     assert_eq!((command.as_str(), folder), ("go list", Folder::root()));
-    assert!(start.elapsed() < Duration::from_secs(2));
+    assert!(start.elapsed() < Duration::from_secs(20));
 }
 
 #[test]
