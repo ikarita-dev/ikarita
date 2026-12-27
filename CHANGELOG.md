@@ -13,7 +13,7 @@ that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
 
-## `0.1.0-alpha.47`
+## `0.1.0-alpha.47` (2026-12-28)
 
 New since `0.1.0-alpha.46`: **you can look behind the card, follow a URL from the card of its page, and
 close the legend.**

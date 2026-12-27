@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- The release `0.1.0-alpha.46` is published (run 52137885128, the tag on 07074789c): a comment in each pull request, and the security repairs of the audit.
 - ikarita writes and deletes nothing outside of a repository through a link ([13a](/spec/13a-compared-point.md), [09a](/spec/09a-committed-map.md), [11b](/spec/11b-freshness-setup.md), [12e](/spec/12e-page-card.md), D1093 to D1095), on `fix/kept-files`, for `0.1.0-alpha.47`; nothing is published. The published versions have the fault, `0.1.0-alpha.46` too. It was in the files that the tool keeps below the git folder, and in `ikarita hooks` when `core.hooksPath` names a folder of the repository. A false text in a kept file is known and not repaired yet.
 
 ## 2026-12-27
