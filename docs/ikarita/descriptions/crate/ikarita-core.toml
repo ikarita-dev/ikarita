@@ -42,6 +42,13 @@ at = 2026-12-25T23:16:32+09:00
 commit = "67dca007f7bf1ca4b333199b6accccedc73e43a4"
 code = "sha256:bbea22f4e7dec687"
 
+["module:ikarita-core::reach::onward"]
+text = "Follows the sure steps from the functions of a folder to each table and service that they ask, and names the files on the way."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T00:45:34+09:00
+commit = "db30a818b016e3ffe3e0d51eeeacf7b84d5dc7cc"
+code = "sha256:0d6527e5e012da44"
+
 ["module:ikarita-core::request::alone"]
 text = "Finds the services, databases and stores that an app uses with no call in the code, so that the picture of a request still shows each one. It also gives the words that name the file, for example package in Gemfile."
 by = "claude-code/claude-opus-5-6"
@@ -69,6 +76,13 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-27T23:26:08+09:00
 commit = "b861aef72914d806eb555721b3857e9d92477366"
 code = "sha256:f5be0b490719a46c"
+
+["module:ikarita-core::request::inside::asks"]
+text = "Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T00:45:35+09:00
+commit = "db30a818b016e3ffe3e0d51eeeacf7b84d5dc7cc"
+code = "sha256:905635e9281a7bbb"
 
 ["module:ikarita-core::request::inside::files"]
 text = "Knows which files are in the open folder and which relations go in and out of it."
@@ -98,12 +112,26 @@ at = 2026-12-27T23:26:10+09:00
 commit = "b861aef72914d806eb555721b3857e9d92477366"
 code = "sha256:915b6f03e2c77f5d"
 
+["module:ikarita-core::request::inside::rank"]
+text = "Orders the rows of a full folder: the rows of the first picture, then URLs, then the files that ask the most, and last the ones with no word."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T00:45:37+09:00
+commit = "db30a818b016e3ffe3e0d51eeeacf7b84d5dc7cc"
+code = "sha256:f1e463b71cbca2ae"
+
 ["module:ikarita-core::request::inside::rows"]
 text = "Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room."
 by = "claude-code/claude-opus-5-6"
 at = 2026-12-27T23:26:09+09:00
 commit = "b861aef72914d806eb555721b3857e9d92477366"
 code = "sha256:b497432785dd4848"
+
+["module:ikarita-core::request::inside::stores"]
+text = "Draws the lines from an open folder to its tables, services and content, and joins the lines of many rows of one folder."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T00:45:39+09:00
+commit = "db30a818b016e3ffe3e0d51eeeacf7b84d5dc7cc"
+code = "sha256:c0ef66f178c15ce6"
 
 ["module:ikarita-core::request::inside::tables"]
 text = "Names on the box of a database only the tables that the files of the picture ask."
@@ -118,6 +146,27 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-27T23:26:12+09:00
 commit = "b861aef72914d806eb555721b3857e9d92477366"
 code = "sha256:205f09a3c22513b0"
+
+["module:ikarita-core::request::router::far"]
+text = "Tells the search of a line the least cost that is still left, so that it looks at fewer places."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T00:45:40+09:00
+commit = "db30a818b016e3ffe3e0d51eeeacf7b84d5dc7cc"
+code = "sha256:81ebb2b1ec876d43"
+
+["module:ikarita-core::request::router::find"]
+text = "Finds the route of one line between two boxes, and accepts a good route early for a quiet line."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T00:45:41+09:00
+commit = "db30a818b016e3ffe3e0d51eeeacf7b84d5dc7cc"
+code = "sha256:4b8aaf6d23b6c5c6"
+
+["module:ikarita-core::request::router::search"]
+text = "Holds the memory and the queue of the route search, used again for each line of a picture."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-28T00:45:42+09:00
+commit = "db30a818b016e3ffe3e0d51eeeacf7b84d5dc7cc"
+code = "sha256:af0bbc93ad0e760b"
 
 ["module:ikarita-core::tree"]
 text = "Makes the list \"Parts\": the folders and files of the repository as GitHub lists them, with the row of each part and the reason of each folder with no part. The quiet boxes of a picture come from the same rows."

@@ -423,14 +423,48 @@
     "open": "js-folder:apps/web/app",
     "selected": [
       {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:apps/web/app/learn/page.tsx",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:apps/web/app/learn/page.tsx",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
         "part": "js-app:packages/lessons",
         "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
           {
             "part": "js-file:apps/web/app/learn/page.tsx",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-file:apps/web/app/learn/page.tsx",
             "to": "js-app:packages/lessons",
@@ -442,11 +476,20 @@
         "part": "js-file:apps/web/app/learn/page.tsx",
         "boxes": [
           {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-app:packages/lessons",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
           {
             "from": "js-file:apps/web/app/learn/page.tsx",
             "to": "js-app:packages/lessons",
@@ -470,14 +513,48 @@
     "open": "js-folder:apps/web/app/learn",
     "selected": [
       {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "js-app:packages/lessons",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:apps/web/app/learn/page.tsx",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:apps/web/app/learn/page.tsx",
+            "to": "js-app:packages/lessons",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
         "part": "js-app:packages/lessons",
         "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
           {
             "part": "js-file:apps/web/app/learn/page.tsx",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-file:apps/web/app/learn/page.tsx",
             "to": "js-app:packages/lessons",
@@ -489,11 +566,20 @@
         "part": "js-file:apps/web/app/learn/page.tsx",
         "boxes": [
           {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-app:packages/lessons",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
           {
             "from": "js-file:apps/web/app/learn/page.tsx",
             "to": "js-app:packages/lessons",
@@ -505,11 +591,20 @@
         "part": "js-folder:apps/web/app/learn",
         "boxes": [
           {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-app:packages/lessons",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-app:packages/lessons",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
           {
             "from": "js-file:apps/web/app/learn/page.tsx",
             "to": "js-app:packages/lessons",

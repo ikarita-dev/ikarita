@@ -22,7 +22,7 @@ function fade(node, p, opacity) {
 
 // The points along `d`, measured on the path of the line.
 function samplesOf(path, d) {
-  path.setAttribute('d', d);
+  put(path, 'd', d);
   const length = path.getTotalLength();
   return Array.from({ length: SAMPLES + 1 }, (_, i) => path.getPointAtLength(length * i / SAMPLES));
 }
@@ -33,9 +33,9 @@ function motionBefore(svg) {
   const boxes = new Map(nodes(svg, '.boxes > .box').map((box) => [box.dataset.part, box.getAttribute('transform')]));
   const lines = new Map();
   for (const line of nodes(svg, '.lines > .line')) {
-    lines.set(keyOf(line), { d: line.querySelector('.path').getAttribute('d'), head: line.querySelector('.head').getAttribute('d') });
+    lines.set(keyOf(line), { d: pick(line, '.path').getAttribute('d'), head: pick(line, '.head').getAttribute('d') });
   }
-  const frame = svg.querySelector('.frame');
+  const frame = pick(svg, '.frame');
   return { boxes, lines, frame: frame?.getAttribute('height'), view: svg.getAttribute('viewBox') };
 }
 
@@ -53,34 +53,34 @@ function motionSteps(svg, before) {
     else if (old !== now) {
       const [ax, ay] = numbersOf(old);
       const [bx, by] = numbersOf(now);
-      steps.push((p, e) => box.setAttribute('transform', p < 1 ? `translate(${between(ax, bx, e)} ${between(ay, by, e)})` : now));
+      steps.push((p, e) => put(box, 'transform', p < 1 ? `translate(${between(ax, bx, e)} ${between(ay, by, e)})` : now));
     }
   }
   for (const line of nodes(svg, '.lines > .line')) {
     const old = before.lines.get(keyOf(line));
-    const path = line.querySelector('.path');
+    const path = pick(line, '.path');
     const d = path.getAttribute('d');
     if (old === undefined) comeIn(nodes(line, '.path, .head, .sign'));
     else if (old.d !== d) {
       const from = samplesOf(path, old.d);
       const points = samplesOf(path, d);
-      const head = line.querySelector('.head');
+      const head = pick(line, '.head');
       // The tip of an arrow is the first point of its path.
       const [ax, ay] = numbersOf(old.head);
       const [bx, by] = numbersOf(head.getAttribute('d'));
       const signs = nodes(line, '.sign');
       steps.push((p, e) => {
-        path.setAttribute('d', p < 1 ? `M${points.map((b, i) => `${between(from[i].x, b.x, e)} ${between(from[i].y, b.y, e)}`).join('L')}` : d);
-        if (p < 1) head.setAttribute('transform', `translate(${(ax - bx) * (1 - e)} ${(ay - by) * (1 - e)})`);
+        put(path, 'd', p < 1 ? `M${points.map((b, i) => `${between(from[i].x, b.x, e)} ${between(from[i].y, b.y, e)}`).join('L')}` : d);
+        if (p < 1) put(head, 'transform', `translate(${(ax - bx) * (1 - e)} ${(ay - by) * (1 - e)})`);
         else head.removeAttribute('transform');
         for (const node of signs) fade(node, p, p * p);
       });
     }
   }
-  const frame = svg.querySelector('.frame');
+  const frame = pick(svg, '.frame');
   const height = frame?.getAttribute('height');
   if (frame && before.frame && before.frame !== height) {
-    steps.push((p, e) => frame.setAttribute('height', p < 1 ? between(+before.frame, +height, e) : height));
+    steps.push((p, e) => put(frame, 'height', p < 1 ? between(+before.frame, +height, e) : height));
   }
   const view = svg.getAttribute('viewBox');
   if (before.view && before.view !== view) {
@@ -91,7 +91,7 @@ function motionSteps(svg, before) {
       // A move or a size of the reader during the motion wins.
       if (set !== null && svg.getAttribute('viewBox') !== set) return;
       set = p < 1 ? a.map((n, i) => between(n, b[i], e)).join(' ') : view;
-      svg.setAttribute('viewBox', set);
+      put(svg, 'viewBox', set);
       const [x, y, w] = numbersOf(set);
       placeDots(svg.parentNode, x, y, svg.clientWidth / w);
     });

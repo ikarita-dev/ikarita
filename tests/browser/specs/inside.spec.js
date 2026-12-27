@@ -1,0 +1,54 @@
+// The picture of an open folder (33i): the complete list of the tables on the
+// card, and the way of an address on the open picture.
+
+const { test, expect } = require('../support/test');
+const { afterFit } = require('../support/checks');
+const { pages, watch, open, goTo, shown, encode } = require('../support/page');
+
+const DATABASE = 'database:postgresql';
+const REPAIRS = 'js-folder:app/repairs';
+const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
+const lit = (page) => page.locator('#map .box.on-way:not(.open-folder)').evaluateAll((all) => all.map((own) => own.dataset.part).sort());
+
+test('the card of the database has each table that the folder asks, with the file outside that asks it', async ({ page }) => {
+  const watched = await watch(page, pages().cycles);
+  await open(page, pages().cycles, `open=js-folder:lib&sel=${DATABASE}`);
+  await expect(box(page, DATABASE)).toContainText('5 of 6 tables');
+  await expect(box(page, DATABASE)).not.toContainText('through');
+  const list = page.locator('.card .tables');
+  await expect(list.locator('.count-chip')).toHaveText('5');
+  expect(await list.locator('.fact').allTextContents()).toEqual([
+    'bikes · read · through db/customers.ts', 'customers · read · through db/customers.ts', 'mechanics · read',
+    'repairs · read · through db/repairs.ts', 'sessions · written',
+  ]);
+  // The first picture has no such list: its words are for the App.
+  await goTo(page, `sel=${DATABASE}`);
+  await expect(page.locator('.card .used-for')).toHaveCount(1);
+  await expect(list).toHaveCount(0);
+  expect(await watched.all()).toEqual([]);
+});
+
+test('Follow stays on the open folder when the picture has each step', async ({ page }) => {
+  await open(page, pages().cycles, `open=${REPAIRS}&sel=js-file:app/repairs/new/page.tsx`);
+  await page.locator('.card').getByRole('button', { name: 'Follow /repairs/new' }).click();
+  await expect(page.locator('#map')).toHaveClass(/follows/);
+  const folder = { open: REPAIRS, sel: null };
+  expect(await shown(page)).toMatchObject(folder);
+  const way = ['database:postgresql', 'js-file:app/repairs/new/actions.ts', 'js-file:app/repairs/new/page.tsx', 'js-file:db/bikes.ts', 'js-file:db/repairs.ts'];
+  expect(await lit(page)).toEqual(way);
+  // Each file says only its own tables.
+  await expect(box(page, 'js-file:db/repairs.ts').locator('.item-text')).toHaveText('writes repairs');
+  await expect(box(page, 'js-file:db/bikes.ts').locator('.item-text')).toHaveText('reads bikes');
+  expect(await page.evaluate(afterFit)).toEqual([]);
+  await page.reload();
+  await expect(page.locator('#map')).toHaveClass(/follows/);
+  expect(await shown(page)).toMatchObject(folder);
+  expect(await lit(page)).toEqual(way);
+});
+
+test('Follow goes to the first picture when a step is not in the open one', async ({ page }) => {
+  await open(page, pages().cycles, `open=${REPAIRS}&follow=${encode('/repairs/[id]')}`);
+  await expect(page.locator('#map')).toHaveClass(/follows/);
+  // The e-mail asks a file that this folder does not use itself.
+  expect((await shown(page)).open).toBe('js-app:.');
+});

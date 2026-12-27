@@ -3,7 +3,7 @@
 use std::collections::btree_map::Entry;
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::StableName;
+use ikarita_model::{Role, StableName};
 
 use super::files::Files;
 use super::lines::{Drawn, Lines, add};
@@ -70,6 +70,7 @@ impl Files<'_> {
                 quiet: !asked.is_near,
             };
         }
+        self.add_data(drawn, found);
         // The services that the folder asks itself come first.
         let mut services: Vec<(&usize, &BTreeSet<usize>)> = self.asks.services.iter().collect();
         let is_own = |files: &BTreeSet<usize>| files.iter().any(|at| self.own.contains(at));
@@ -92,6 +93,26 @@ impl Files<'_> {
                 };
                 add(found, (from, self.part(to).name.clone()), number, look);
             }
+        }
+    }
+
+    /// The content that the files outside read for the folder, and a database
+    /// whose tables the map does not know.
+    fn add_data(&self, drawn: &Drawn, found: &mut Lines) {
+        let known: BTreeSet<StableName> = found.pairs.keys().map(|pair| pair.1.clone()).collect();
+        let used = self.uses().into_iter().filter(|own| {
+            let is_out = self.own.contains(&own.from) && !self.own.contains(&own.to);
+            is_out && self.part(own.to).role == Role::Inside && !self.only_names(own)
+        });
+        let used: BTreeSet<usize> = used.map(|own| own.to).collect();
+        for own in used.into_iter().flat_map(|at| self.from(at)) {
+            let to = self.part(own.to);
+            if to.role != Role::Data || !to.is_folder_part() && known.contains(&to.name) {
+                continue;
+            }
+            let (from, is_box) = self.asker(own.from, drawn);
+            let look = self.look(&own, is_box);
+            add(found, (from, to.name.clone()), own.number, look);
         }
     }
 

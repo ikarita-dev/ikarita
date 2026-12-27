@@ -219,7 +219,7 @@ function drawLevel(svg, view, entering) {
   }
   const full = lines.childNodes.length > FULL_LINES;
   const isRequest = places.request || places.flow;
-  svg.setAttribute('class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? (isRequest ? ' many-pairs' : ' many-lines') : ''}`);
+  put(svg, 'class', `map view-${view.view}${places.request ? ' has-request' : ''}${places.flow ? ' has-flow' : ''}${full ? (isRequest ? ' many-pairs' : ' many-lines') : ''}`);
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 
@@ -241,7 +241,7 @@ function raiseLines(lines) {
 // With a line under the pointer or of the selected part, a picture with
 // many lines shows only these lines (12b).
 function markOnePart(svg) {
-  svg.classList.toggle('one-part', svg.querySelector('.line.lit, .line.chosen') !== null);
+  svg.classList.toggle('one-part', pick(svg, '.line.lit, .line.chosen') !== null);
 }
 
 // The look "under the pointer" of a part and of its lines (12b, D94); of a
@@ -249,7 +249,7 @@ function markOnePart(svg) {
 // box with the focus of the keyboard has it when the pointer leaves.
 function lightPart(svg, name, on, impact) {
   for (const node of nodes(svg, '.box.lit, .line.lit')) node.classList.remove('lit');
-  const kept = on ? null : svg.querySelector('.box:focus-visible');
+  const kept = on ? null : pick(svg, '.box:focus-visible');
   const part = kept ? kept.dataset.part : on && name;
   const way = part && impact?.boxes.has(part) ? wayTo(impact, part) : null;
   svg.classList.toggle('shows-way', way !== null);
@@ -268,7 +268,7 @@ function showSelection(svg, name, lines) {
   for (const box of nodes(svg, '.box')) {
     const chosen = box.dataset.part === name;
     box.classList.toggle('selected', chosen);
-    box.setAttribute('aria-pressed', chosen);
+    put(box, 'aria-pressed', chosen);
   }
   const chosen = name === null || !lines ? [] : linesOf(svg, name);
   for (const line of nodes(svg, '.line')) line.classList.toggle('chosen', chosen.includes(line));

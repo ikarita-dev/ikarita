@@ -21,7 +21,7 @@ function placeDots(stage, x, y, k) {
   stage.style.setProperty('--dot-y', `${(-y * k) % step}px`);
 }
 
-const factsHeight = (stage) => stage.querySelector('.facts')?.offsetHeight ?? 0;
+const factsHeight = (stage) => pick(stage, '.facts')?.offsetHeight ?? 0;
 
 // `room()`: the room of the small card at the right of the stage, or 0.
 function makeCamera(stage, svg, percent, room) {
@@ -48,15 +48,15 @@ function makeCamera(stage, svg, percent, room) {
   function apply() {
     const { cw, ch } = size();
     if (cw === 0 || ch === 0) return;
-    top = stage.getBoundingClientRect().top;
-    svg.setAttribute('viewBox', `${camera.x} ${camera.y} ${cw / camera.k} ${ch / camera.k}`);
+    top = rectOf(stage).top;
+    put(svg, 'viewBox', `${camera.x} ${camera.y} ${cw / camera.k} ${ch / camera.k}`);
     placeDots(stage, camera.x, camera.y, camera.k);
     percent.textContent = `${Math.round(camera.k * 100)}%`;
     // The head of the frame stays at the left side of the stage (D331).
-    const head = svg.querySelector('.frame-head');
+    const head = pick(svg, '.frame-head');
     if (head) {
       const [x, y, end] = head.dataset.at.split(' ');
-      head.setAttribute('transform', `translate(${Math.max(x, Math.min(camera.x + 8 / camera.k, end))} ${y})`);
+      put(head, 'transform', `translate(${Math.max(x, Math.min(camera.x + 8 / camera.k, end))} ${y})`);
     }
   }
 
@@ -93,9 +93,9 @@ function makeCamera(stage, svg, percent, room) {
   function fitWay(width, height, scale) {
     // The stage has a new width: first the picture at its scale.
     apply();
-    const s = stage.getBoundingClientRect();
+    const s = rectOf(stage);
     const [boxes, all] = [way.boxes, [...way.boxes, ...way.lines]].map((nodes) => nodes.map((node) => {
-      const r = (node.querySelector('.shape, .path') || node).getBoundingClientRect();
+      const r = rectOf(pick(node, '.shape, .path') || node);
       return [[(r.left - s.left) / camera.k + camera.x, r.width / camera.k], [(r.top - s.top) / camera.k + camera.y, r.height / camera.k]];
     }));
     const sides = [[width, camera.width, 0.5], [height, camera.height, 0.35]].map(([room, whole, part], at) => {
@@ -121,7 +121,7 @@ function makeCamera(stage, svg, percent, room) {
       fit();
       return;
     }
-    const now = stage.getBoundingClientRect().top;
+    const now = rectOf(stage).top;
     camera.y += (now - top) / camera.k;
     apply();
   }
@@ -177,7 +177,7 @@ function makeCamera(stage, svg, percent, room) {
   on(stage, 'wheel', (event) => {
     if (!active || event.target.closest('.card, .legend')) return;
     event.preventDefault();
-    const box = stage.getBoundingClientRect();
+    const box = rectOf(stage);
     if (event.ctrlKey || event.metaKey) {
       scaleAt(Math.exp(-event.deltaY * 0.01), event.clientX - box.left, event.clientY - box.top);
     } else {
@@ -220,8 +220,8 @@ function makeCamera(stage, svg, percent, room) {
 // The smallest move that shows a box with 16 px of space in the free area:
 // the stage less `room` and the line of facts (12b).
 function revealBox(stage, box, camera, room) {
-  const s = stage.getBoundingClientRect();
-  const r = box.querySelector('.shape').getBoundingClientRect();
+  const s = rectOf(stage);
+  const r = rectOf(pick(box, '.shape'));
   const bottom = s.bottom - factsHeight(stage);
   const by = (low, high, start, end) => {
     if (low >= start && high <= end) return 0;
@@ -234,7 +234,7 @@ function revealBox(stage, box, camera, room) {
 
 // The size and the start of the picture: a bare map has no box of home (12b).
 function bareHome(svg, { path, frame }, { width, height }) {
-  const alone = document.querySelector('.bare-map') && path.length === 1 && frame;
+  const alone = pick(document, '.bare-map') && path.length === 1 && frame;
   svg.classList.toggle('no-path', !!alone);
   return alone ? [width, height - 10, frame.y - 14] : [width, height, 0];
 }

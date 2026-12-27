@@ -38,13 +38,13 @@ function showError(message) {
   byId('note').hidden = true;
   // The attribute, not the property: an SVG element has no `hidden`.
   for (const id of ['map', 'facts', 'size', 'parts', 'path', 'views', 'share']) {
-    byId(id).setAttribute('hidden', '');
+    put(byId(id), 'hidden', '');
   }
   const box = element('div', 'error', [
     element('h1', null, 'The map cannot be opened'),
     element('p', null, message),
   ]);
-  box.setAttribute('role', 'alert');
+  put(box, 'role', 'alert');
   byId('stage').appendChild(box);
 }
 

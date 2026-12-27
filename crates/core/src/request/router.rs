@@ -3,12 +3,11 @@
 //! through a box, a head or a row. Whole numbers only, and one order of the
 //! steps with the same cost: the same picture gives the same routes.
 
-use std::cmp::Reverse;
-use std::collections::BinaryHeap;
-
 mod far;
+mod find;
+mod search;
 
-use self::far::Far;
+use self::search::Search;
 use super::shapes::{GRID, Rect};
 
 /// The cost of one step, of a corner, of a step on a different line, of a
@@ -27,6 +26,9 @@ const NEAR: u32 = 2;
 const AVOIDED: u32 = 400;
 /// A port away from the middle of its side costs a little.
 const OFF_MIDDLE: u32 = 1;
+
+/// The steps of a search for the best route of a quiet line.
+const ENOUGH: usize = 400;
 
 /// The four directions: right, down, left, up.
 const STEPS: [(i32, i32); 4] = [(1, 0), (0, 1), (-1, 0), (0, -1)];
@@ -75,7 +77,11 @@ pub(super) struct Router {
     /// True to look near the second box first: the same cost in less time, and
     /// at times another one of two routes with the same cost.
     pub direct: bool,
+    /// True for the lines that only a selected end shows: after some steps,
+    /// a good route is enough, and not the best one.
+    pub quiet: bool,
     frames: Vec<Rect>,
+    search: Search,
 }
 
 impl Router {
@@ -92,7 +98,9 @@ impl Router {
             avoided: vec![false; count],
             used: [vec![Used::No; count], vec![Used::No; count]],
             direct: false,
+            quiet: false,
             frames: Vec::new(),
+            search: Search::new(count * 4),
         }
     }
 
@@ -206,116 +214,18 @@ impl Router {
 
     /// The points of the best route, from the first box to the second.
     pub(super) fn route(&mut self, from: &End, to: &End) -> Option<Vec<(i32, i32)>> {
-        // For each goal: the direction of the last step, into the box.
-        let count = self.blocked.len() * 4;
-        let mut goals = vec![u32::MAX; count];
-        for (at, out, off) in self.ports(to) {
-            goals[at * 4 + (out + 2) % 4] = off;
+        let mut search = std::mem::take(&mut self.search);
+        let is_short = self.quiet && self.direct;
+        search.is_direct = self.direct;
+        let mut found = self.find(&mut search, from, to, is_short.then_some(ENOUGH));
+        if found.is_none() && is_short {
+            search.clear();
+            found = self.find(&mut search, from, to, None);
         }
-        let mut best = vec![u32::MAX; count];
-        let mut before = vec![usize::MAX; count];
-        let mut heap = BinaryHeap::new();
-        let inside = |rect: &Rect, at: usize| {
-            let columns = usize::try_from(self.columns).unwrap_or(1);
-            let x = i32::try_from(at % columns).unwrap_or(0) * GRID;
-            let y = i32::try_from(at / columns).unwrap_or(0) * GRID;
-            rect.has(x, y)
-        };
-        let far = Far::new(self, &from.rect, &to.rect);
-        let left = |at: usize| far.least(at);
-        for (at, out, off) in self.ports(from) {
-            let state = at * 4 + out;
-            best[state] = off;
-            heap.push(Reverse((off + left(at), off, state)));
-        }
-        let mut found = None;
-        while let Some(Reverse((least_cost, cost, state))) = heap.pop() {
-            if cost > best[state] {
-                continue;
-            }
-            let (at, direction) = (state / 4, state % 4);
-            let off = goals[state];
-            if off != u32::MAX && before[state] != usize::MAX {
-                let total = cost + off;
-                if found.is_none_or(|(least, _)| total < least) {
-                    found = Some((total, state));
-                }
-                continue;
-            }
-            if found.is_some_and(|(least, _)| least_cost >= least) {
-                break;
-            }
-            let start = before[state] == usize::MAX;
-            for turn in [0, 1, 3] {
-                if start && turn != 0 {
-                    continue;
-                }
-                let next_direction = (direction + turn) % 4;
-                let Some((next, low, axis)) = self.edge(at, next_direction) else {
-                    continue;
-                };
-                let state_next = next * 4 + next_direction;
-                let goal = goals[state_next] != u32::MAX;
-                // A line never passes through its own boxes either.
-                if !goal
-                    && (self.blocked[next] || inside(&from.rect, next) || inside(&to.rect, next))
-                {
-                    continue;
-                }
-                let mut price = cost + STEP + if turn == 0 { 0 } else { CORNER };
-                if self.border[next] && !goal {
-                    price += BORDER;
-                    // The step before was on the border too: the line would
-                    // look like the border.
-                    if self.border[at] {
-                        price += ON_BORDER;
-                    }
-                }
-                if self.avoided[next] {
-                    price += AVOIDED;
-                }
-                if self.near[next] && !goal {
-                    price += NEAR;
-                }
-                price += match self.used[axis][low] {
-                    Used::To(box_of) if box_of == to.number => BESIDE_SAME,
-                    Used::No if self.crosses(next, axis) => CROSSING,
-                    Used::No => 0,
-                    _ => ON_LINE,
-                };
-                if price < best[state_next] {
-                    best[state_next] = price;
-                    before[state_next] = state;
-                    heap.push(Reverse((price + left(next), price, state_next)));
-                }
-            }
-        }
-        let (_, mut state) = found?;
-        let mut points = Vec::new();
-        loop {
-            points.push(state / 4);
-            if before[state] == usize::MAX {
-                break;
-            }
-            let (low, axis) = (points[points.len() - 1], state % 2);
-            state = before[state];
-            let edge = low.min(state / 4);
-            self.used[axis][edge] = self.used[axis][edge].and(to.number);
-        }
-        points.reverse();
-        Some(self.corners(&points))
-    }
-
-    /// True when a line of the other axis passes the point.
-    fn crosses(&self, at: usize, axis: usize) -> bool {
-        let other = 1 - axis;
-        let back = if other == 0 {
-            1
-        } else {
-            usize::try_from(self.columns).unwrap_or(1)
-        };
-        let is_used = |at: usize| self.used[other][at] != Used::No;
-        is_used(at) && at.checked_sub(back).is_some_and(is_used)
+        let points = found.map(|state| self.points(&search, state, to.number));
+        search.clear();
+        self.search = search;
+        points.map(|points| self.corners(&points))
     }
 
     /// Only the ends and the corners of a route, in points of the picture.

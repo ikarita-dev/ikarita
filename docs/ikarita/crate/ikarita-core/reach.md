@@ -95,7 +95,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::reach::onward`](reach/onward.md) · What the code of a file asks, also through the files after it (33i): the sure steps of the readers, with the tables and the services of each function. · uses 1, used by 0
+- [module `ikarita-core::reach::onward`](reach/onward.md) · Follows the sure steps from the functions of a folder to each table and service that they ask, and names the files on the way. · uses 1, used by 0
 - [module `ikarita-core::reach::ways`](reach/ways.md) · The way of each address (35a): the line of the routes, the function that answers, and the tables and the services that the code of this address can use, each with its place. · uses 2, used by 0
 
 ### Row 2

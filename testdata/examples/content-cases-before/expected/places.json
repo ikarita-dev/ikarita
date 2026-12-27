@@ -4982,9 +4982,9 @@
           "from": "js-file:apps/walk/lib/b.ts",
           "to": "js-file:apps/walk/lib/a.ts",
           "removed": false,
-          "path": "M648 213L648 190",
+          "path": "M672 213L672 190",
           "arrow": {
-            "x": 648,
+            "x": 672,
             "y": 183,
             "direction": "up"
           }

@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/router.rs:12`](../../../../../crates/core/src/request/router.rs#L12)
+- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/request/router.rs:11`](../../../../../crates/core/src/request/router.rs#L11)
 
 ## Used by
 
@@ -50,15 +50,20 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 3 parts inside, 1 related part outside and 4 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_core__request__shapes["module shapes"]:::outside
   subgraph crate__ikarita_core__request__router ["module router"]
     crate__ikarita_core__request__router__far["module far"]
+    crate__ikarita_core__request__router__find["module find"]
+    crate__ikarita_core__request__router__search["module search"]
   end
   crate__ikarita_core__request__router__far -.-> crate__ikarita_core__request__shapes
+  crate__ikarita_core__request__router__find -.-> crate__ikarita_core__request__router__far
+  crate__ikarita_core__request__router__find -.-> crate__ikarita_core__request__router__search
+  crate__ikarita_core__request__router__find -.-> crate__ikarita_core__request__shapes
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -66,4 +71,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::request::router::far`](router/far.md) · The least cost that a route still has to its box (33b): with it, the search looks near that box first. · uses 1, used by 0
+- [module `ikarita-core::request::router::find`](router/find.md) · Finds the route of one line between two boxes, and accepts a good route early for a quiet line. · uses 3, used by 0
+
+### Row 2
+
+- [module `ikarita-core::request::router::far`](router/far.md) · Tells the search of a line the least cost that is still left, so that it looks at fewer places. · uses 1, used by 1
+- [module `ikarita-core::request::router::search`](router/search.md) · Holds the memory and the queue of the route search, used again for each line of a picture. · uses 0, used by 1

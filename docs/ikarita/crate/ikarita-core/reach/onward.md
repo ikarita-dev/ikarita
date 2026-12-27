@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::reach::onward"
-description: "What the code of a file asks, also through the files after it (33i): the sure steps of the readers, with the tables and the services of each function."
+description: "Follows the sure steps from the functions of a folder to each table and service that they ask, and names the files on the way."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/core/src/reach/onward.rs`](../../../../../crates/core/src/reach/onward.rs)
 
 ## What it does
+
+The description file:
+
+> Follows the sure steps from the functions of a folder to each table and service that they ask, and names the files on the way.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81.
+
+The doc comment:
 
 > What the code of a file asks, also through the files after it (33i): the sure steps of the readers, with the tables and the services of each function.
 

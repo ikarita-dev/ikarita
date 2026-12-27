@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:39:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:39:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -915,6 +915,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1084 | 2026-12-27 | **A changed file over 20 MB has no hunks** (13a): each of its lines counts as changed. `open` used more than 800 MB for a file of 300 MB. The owner has not confirmed it yet. |
 | D1085 | 2026-12-27 | **When the App in the root folder is the first picture, it is the only picture of the repository** (07b, 12d, 12f, 20b; it changes D109, D429 and D774 for this case). The owner found it: the App and the repository had two pictures with one name, and a click on the first row of the tree opened the one that says less. The picture of the App now has the other Apps as full boxes, with their data, services, jobs and lines; more than six other Apps: only the ones that are no library, and the folders keep their quiet boxes. An old link with `open=` opens it. A repository with Apps in different folders keeps both pictures, and the path says `repository` before the name. The owner accepted the rule; the lead proposed the limits. |
 | D1086 | 2026-12-27 | **The picture of an open folder tells the flow** ([33i](/spec/33i-inside-a-folder.md)): how the work comes in, the files as rows with their URLs, only the files outside that the folder uses, its tables and its services. **The words are on the lines there too, and no longer only on the card: this replaces D781.** A line that only says that a file names a type or a schema is quiet; the card keeps the complete lists. The first version is for a Next.js app; each other stack keeps D781 until its picture is made. The owner accepted the example; the lead proposed the limits, and the owner has not confirmed them. |
+| D1087 | 2026-12-28 | **An open folder says what all its files ask, and its first rows are the ones of the first picture** ([33i](/spec/33i-inside-a-folder.md)). The count and the list of the tables, the services and the URLs are for each file of the folder, also the ones behind `+N more`; a table that the folder asks through another file belongs to it, and the card names that file. A row with no word is never before a row with one. The lead asked for it after a folder with 81 files showed other rows than the first picture and `5 of 32 tables` in place of 26. |
+| D1088 | 2026-12-28 | **`Follow` stays on the open folder when its picture has each step of the address** (33i, 35a, 12f); else it goes to the first picture, as before. The address of the page keeps the open folder. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

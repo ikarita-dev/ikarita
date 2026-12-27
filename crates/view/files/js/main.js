@@ -61,7 +61,7 @@ function startMap(data) {
     // The route with this label, first in the App `open` (35a).
     routeOf(label, open) {
       const found = world.reach.routes.filter(({ item, number }) => item.label === label && world.ways.routes.has(number))
-        .map(({ number }) => ({ follow: number, open: appOf(number) }));
+        .map(({ number }) => ({ follow: number, open: wayHome(number, open) }));
       return found.find((item) => item.open === open) || found[0];
     },
     removedPlace,
@@ -109,6 +109,8 @@ function startMap(data) {
   }
   // The picture that shows an address: the one of its App.
   const appOf = (number) => pictureOfAddress(world.reach.routes[number], parts, levels) || data.homeOpen;
+  // An open folder keeps an address when it shows each of its steps (33i).
+  const wayHome = (number, open) => (showsWay(number, open, world) ? open : appOf(number));
   // The rest of the helpers, in the picture.
   function showAll(folder) {
     pictures.showAll(state.open);
@@ -121,8 +123,7 @@ function startMap(data) {
 
   const reach = once(() => readReach(data, parts, models.change));
   const world = {
-    get view() { return state.view; },
-    get commit() { return state.commit; },
+    get view() { return state.view; }, get commit() { return state.commit; }, get places() { return levelOf(state.open).places; },
     nodes: models.plain.nodes,
     parts, removed, levels, change, links, top, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
@@ -135,7 +136,7 @@ function startMap(data) {
     open: openLevel,
     show: showPart,
     close: () => select(null),
-    follow: (number, keyboard) => go({ ...(inChange() && state.commit ? state : { view: 'structure' }), open: appOf(number), sel: null }, { follow: number, keyboard }),
+    follow: (number, keyboard) => go({ ...(inChange() && state.commit ? state : { view: 'structure' }), open: wayHome(number, state.open), sel: null }, { follow: number, keyboard }),
   };
   // The edit of a description, the text of a file and the reasons of the
   // changes come only from the local server (`server.js`).
@@ -200,9 +201,8 @@ function startMap(data) {
     else showSelectedBox();
   }
 
-  // Each change of the position. `how`: { notices, replace (the same entry
-  // of the history), redraw (the same position again), first (the start), follow (the number of an address:
-  // each other change leaves it, 35a), keyboard }.
+  // Each change of the position. `how`: { notices, replace (the same entry of the history), redraw (the same
+  // position again), first (the start), follow (the number of an address: each other change leaves it, 35a), keyboard }.
   function go(next, how = {}) {
     next.open ??= top;
     const follow = how.follow ?? (how.redraw ? state.follow : null);

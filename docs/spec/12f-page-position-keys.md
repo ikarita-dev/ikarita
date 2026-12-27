@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:33:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:39:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -94,7 +94,8 @@ the bar, until the next change of the position.
 
 - **`follow`** comes before these steps. When the map can follow an address
   with this label, first one of the App `open`, the page shows the structure
-  of its App with the address; `view` and `sel` are not used. Else the page
+  of its App with the address; `view` and `sel` are not used. An open folder
+  whose picture has each step of the address stays open (33i, D1088). Else the page
   shows home with the notice
   `This map cannot follow the address <label>. The page shows home.`
 - "Home" in step 2 is home itself: the structure view, the open part of

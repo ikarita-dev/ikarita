@@ -21,8 +21,8 @@ function clearMarks(svg) {
 
 // The words of a box for a screen reader and in its tooltip.
 function sayBox(box, words) {
-  box.setAttribute('aria-label', box.dataset.label + words);
-  const title = box.querySelector(':scope > title');
+  put(box, 'aria-label', box.dataset.label + words);
+  const title = pick(box, ':scope > title');
   if (title) title.textContent = box.dataset.label + words;
 }
 
@@ -31,14 +31,14 @@ function sayBox(box, words) {
 function countBox(box, words) {
   const node = element('span', 'route-count', words);
   const short = words.includes(' of ') ? plural(parseInt(words, 10), 'route', 'routes') : words;
-  const [small, badges] = ['.item-line', '.badges'].map((cls) => box.querySelector(cls));
+  const [small, badges] = ['.item-line', '.badges'].map((cls) => pick(box, cls));
   if (small) small.append(node);
   else if (badges) {
     badges.prepend(node);
     // Beside the button of a large folder: `208 routes`, never a cut number.
     if (node.offsetWidth > badges.clientWidth) node.textContent = short;
   }
-  else box.querySelector('.mark-word').after(node);
+  else pick(box, '.mark-word').after(node);
   box.classList.add('counted');
   // In the place of the number of URLs, beside the button and `for ...`.
   const line = node.closest('.flow .l1');
@@ -50,17 +50,17 @@ function countBox(box, words) {
 // sign only.
 function markBox(box, mark) {
   box.classList.add('marked', ...mark.classes);
-  const word = box.querySelector('.mark-word');
+  const word = pick(box, '.mark-word');
   // A path box, an open folder and a small box show the sign of the mark
   // (20b, D789): the name needs the room. The frame takes its colour.
   const path = box.matches('.path-box');
   word.textContent = path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word;
   word.dataset.word = mark.word;
-  if (path) box.ownerSVGElement.querySelector('.frame').classList.add('marked', ...mark.classes);
+  if (path) pick(box.ownerSVGElement, '.frame').classList.add('marked', ...mark.classes);
   word.hidden = false;
   if (mark.stale) {
     box.classList.add('stale');
-    const stale = box.querySelector('.stale-word');
+    const stale = pick(box, '.stale-word');
     stale.textContent = NOT_UPDATED;
     stale.hidden = false;
   }
@@ -83,7 +83,7 @@ function signPoint(path, frame) {
 
 // A square of 14 × 14 points with the sign in its middle.
 function addSign(line, text, frame) {
-  const point = signPoint(line.querySelector('.path'), frame);
+  const point = signPoint(pick(line, '.path'), frame);
   line.appendChild(svgNode('g', { class: 'sign', 'aria-hidden': 'true' }, [
     svgNode('rect', { x: point.x - 7, y: point.y - 7, width: 14, height: 14 }),
     svgNode('text', { x: point.x, y: point.y + 4 }, text),
@@ -123,7 +123,7 @@ function paintImpact(svg, impact) {
   if (impact === null) return;
   svg.classList.add('has-focus');
   const classes = (mark) => [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'];
-  const labels = new Map(nodes(svg, '.box').map((box) => [box.dataset.part, (box.querySelector('.label') || box).textContent]));
+  const labels = new Map(nodes(svg, '.box').map((box) => [box.dataset.part, (pick(box, '.label') || box).textContent]));
   for (const box of nodes(svg, '.box')) {
     const name = box.dataset.part;
     const mark = box.matches('.open-part') ? null : impact.boxes.get(name);

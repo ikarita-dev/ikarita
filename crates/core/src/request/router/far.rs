@@ -1,7 +1,7 @@
 //! The least cost that a route still has to its box (33b): with it, the search
 //! looks near that box first.
 
-use super::{BORDER, Router, STEP};
+use super::{BORDER, CORNER, Router, STEP};
 use crate::request::shapes::{GRID, Rect};
 
 pub(super) struct Far {
@@ -33,19 +33,26 @@ impl Far {
         }
     }
 
-    /// The least cost from a point of the grid to the second box.
-    pub(super) fn least(&self, at: usize) -> u32 {
+    /// The least cost from a point of the grid, on the way in a direction, to
+    /// the second box.
+    pub(super) fn least(&self, at: usize, direction: usize) -> u32 {
         let Some(to) = &self.to else { return 0 };
         let x = i32::try_from(at % self.columns).unwrap_or(0) * GRID;
         let y = i32::try_from(at / self.columns).unwrap_or(0) * GRID;
-        let away = |value: i32, low: i32, high: i32| (low - value).max(value - high).max(0);
-        let far = away(x, to.x, to.right()) + away(y, to.y, to.bottom());
+        // How far the box is to the right and down; less than 0 is back.
+        let away = |value: i32, low: i32, high: i32| (low - value).max(0) + (high - value).min(0);
+        let far = [away(x, to.x, to.right()), away(y, to.y, to.bottom())];
+        let (along, across) = (far[direction % 2], far[1 - direction % 2]);
+        let is_back = if direction < 2 { along < 0 } else { along > 0 };
+        let corners = if is_back { 2 } else { u32::from(across != 0) };
+        let far = along.unsigned_abs() + across.unsigned_abs();
         // Each frame between the two boxes has its border.
         let is_in =
             |frame: &&Rect| x > frame.x && x < frame.right() && y > frame.y && y < frame.bottom();
         let borders = self.into.iter().filter(|frame| !frame.has(x, y)).count()
             + self.out_of.iter().filter(is_in).count();
-        far.unsigned_abs() / GRID.unsigned_abs() * STEP
+        far / GRID.unsigned_abs() * STEP
+            + corners * CORNER
             + u32::try_from(borders).unwrap_or(0) * BORDER
     }
 }

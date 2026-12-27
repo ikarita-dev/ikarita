@@ -252,6 +252,7 @@ impl<'a> Drawing<'a> {
             }
             order.sort_unstable();
             let first = lines.len();
+            router.quiet = quiet;
             for &(_, at) in &order {
                 let line = &self.picture.lines[at];
                 let route = ends

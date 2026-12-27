@@ -36,7 +36,7 @@ function makeTree(aside, world) {
   // The row of the repository holds the part of the root folder that has
   // no row; one row can have more than one key.
   const keyOf = (name) => (nodeOf(name) || (nodeOf('').carries === name ? nodeOf('') : { key: null })).key;
-  const rowOf = (key) => (key === null ? null : tree.querySelector(`[data-key="${CSS.escape(key)}"]`));
+  const rowOf = (key) => (key === null ? null : pick(tree, `[data-key="${CSS.escape(key)}"]`));
   const rows = () => nodes(tree, '.row');
   // From the repository down.
   const above = (name) => {
@@ -78,7 +78,7 @@ function makeTree(aside, world) {
       open: isOpen(node), selected, repository: key === '', outside: key === OUTSIDE, bare: node.bare && !top,
       file: !node.folder && !node.part, removed: node.sign === '-' || (node.part && world.removed.has(node.part.name)),
     })) item.classList.toggle(name, Boolean(on));
-    if (node.keys.includes(state.open)) item.setAttribute('aria-current', 'location');
+    if (node.keys.includes(state.open)) put(item, 'aria-current', 'location');
     const names = node.steps.map((step) => {
       const [, name, slash] = /^(.*?)(\/?)$/s.exec(step.name);
       const part = node.steps.length > 1 && step.part;
@@ -132,8 +132,8 @@ function makeTree(aside, world) {
   // Only the aside scrolls, never the page or a page around a frame, as
   // `scrollIntoView` would (D169).
   function reveal(item) {
-    const area = aside.getBoundingClientRect();
-    const box = item.getBoundingClientRect();
+    const area = rectOf(aside);
+    const box = rectOf(item);
     if (box.top < area.top) aside.scrollTop -= Math.ceil(area.top - box.top);
     else if (box.bottom > area.bottom) aside.scrollTop += Math.ceil(box.bottom - area.bottom);
   }

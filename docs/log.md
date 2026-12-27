@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-28
+
+- An open folder with many files keeps the rows of the first picture, says the tables and the services of all its files, and marks a change behind `+N more` ([33i](/spec/33i-inside-a-folder.md), D1087); `Follow` stays on it when each step is there (D1088). On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published. The page got the space from rules of the style that many areas shared (1 594 bytes) and from three short helpers of the script (about 500 bytes); no function went away.
+
 ## 2026-12-27
 
 - The picture of an open folder of a Next.js app tells the flow ([33i](/spec/33i-inside-a-folder.md), D1086), a first version on `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published. The owner asked for it: after a click on a folder, the picture said almost nothing. The other stacks are not made yet.

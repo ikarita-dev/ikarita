@@ -528,7 +528,7 @@
     {
       "open": "js-folder:apps/web/app",
       "width": 444,
-      "height": 414,
+      "height": 546,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -609,27 +609,49 @@
           "aside": "The list of the lessons."
         },
         {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 144,
+          "y": 336,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "js-app:packages/lessons",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
           "x": 132,
-          "y": 336,
+          "y": 468,
           "width": 228,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "js-app:packages/lessons",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M252 468L252 439",
+          "arrow": {
+            "x": 252,
+            "y": 432,
+            "direction": "up"
+          }
+        },
+        {
           "from": "js-file:apps/web/app/learn/page.tsx",
           "to": "js-app:packages/lessons",
           "removed": false,
-          "path": "M252 231L252 329",
+          "path": "M348 216L364 216Q372 216 372 224L372 474Q372 480 366 480L367 480",
           "arrow": {
-            "x": 252,
-            "y": 336,
-            "direction": "down"
+            "x": 360,
+            "y": 480,
+            "direction": "left"
           }
         }
       ],
@@ -651,7 +673,7 @@
     {
       "open": "js-folder:apps/web/app/learn",
       "width": 432,
-      "height": 354,
+      "height": 486,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -727,27 +749,49 @@
           "aside": "The list of the lessons."
         },
         {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 144,
+          "y": 276,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "js-app:packages/lessons",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
           "row": 1,
           "x": 132,
-          "y": 276,
+          "y": 408,
           "width": 228,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "js-app:packages/lessons",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M252 408L252 379",
+          "arrow": {
+            "x": 252,
+            "y": 372,
+            "direction": "up"
+          }
+        },
+        {
           "from": "js-file:apps/web/app/learn/page.tsx",
           "to": "js-app:packages/lessons",
           "removed": false,
-          "path": "M240 183L240 269",
+          "path": "M120 168L114 168Q108 168 108 174L108 412Q108 420 116 420L125 420",
           "arrow": {
-            "x": 240,
-            "y": 276,
-            "direction": "down"
+            "x": 132,
+            "y": 420,
+            "direction": "right"
           }
         }
       ],

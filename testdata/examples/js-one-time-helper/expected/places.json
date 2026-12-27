@@ -389,7 +389,7 @@
           "from": "js-file:app/page.tsx",
           "to": "js-file:lib/mail.ts",
           "removed": false,
-          "path": "M312 192L474 192Q480 192 480 186L480 186Q480 180 486 180L485 180",
+          "path": "M312 192L318 192Q324 192 324 186L324 186Q324 180 330 180L485 180",
           "arrow": {
             "x": 492,
             "y": 180,

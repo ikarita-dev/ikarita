@@ -1133,7 +1133,8 @@
           "y": 528,
           "width": 240,
           "height": 128,
-          "text": "2 of 2 tables\nbikes · read\nrepairs · read and written"
+          "text": "2 of 2 tables\nbikes · read\nrepairs · read and written",
+          "aside": "bikes · read · through db/repairs.ts\nrepairs · read and written · through db/repairs.ts"
         }
       ],
       "lines": [
@@ -1261,7 +1262,7 @@
     {
       "open": "js-folder:app/bikes",
       "width": 924,
-      "height": 404,
+      "height": 388,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -1353,7 +1354,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 216,
+          "x": 228,
           "y": 252,
           "width": 240,
           "height": 54
@@ -1364,11 +1365,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 492,
+          "x": 504,
           "y": 252,
-          "width": 240,
-          "height": 128,
-          "text": "2 of 2 tables\nbikes · read\nrepairs · read and written"
+          "width": 204,
+          "height": 112,
+          "text": "1 of 2 tables\nbikes · read",
+          "aside": "bikes · read · through db/repairs.ts"
         }
       ],
       "lines": [
@@ -1403,15 +1405,15 @@
           "from": "js-file:db/repairs.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M708 159L708 245",
+          "path": "M696 159L696 245",
           "arrow": {
-            "x": 708,
+            "x": 696,
             "y": 252,
             "direction": "down"
           },
           "word": {
-            "text": "reads and writes",
-            "x": 716,
+            "text": "reads bikes",
+            "x": 704,
             "y": 209
           }
         }
@@ -1434,7 +1436,7 @@
     {
       "open": "js-folder:app/repairs",
       "width": 1068,
-      "height": 524,
+      "height": 508,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -1553,11 +1555,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 732,
+          "x": 744,
           "y": 372,
-          "width": 240,
-          "height": 128,
-          "text": "2 of 2 tables\nbikes · read\nrepairs · read and written"
+          "width": 204,
+          "height": 112,
+          "text": "1 of 2 tables\nrepairs · written",
+          "aside": "repairs · written · through db/repairs.ts"
         }
       ],
       "lines": [
@@ -1581,15 +1584,15 @@
           "from": "js-file:app/repairs/new/page.tsx",
           "to": "js-file:app/repairs/new/actions.ts",
           "removed": false,
-          "path": "M312 207L312 230",
+          "path": "M324 207L324 230",
           "arrow": {
-            "x": 312,
+            "x": 324,
             "y": 237,
             "direction": "down"
           },
           "word": {
             "text": "requests",
-            "x": 320,
+            "x": 332,
             "y": 226
           }
         },
@@ -1604,7 +1607,7 @@
             "direction": "down"
           },
           "word": {
-            "text": "reads and writes",
+            "text": "writes repairs",
             "x": 860,
             "y": 269
           }
@@ -1628,7 +1631,7 @@
     {
       "open": "js-folder:app/repairs/new",
       "width": 996,
-      "height": 464,
+      "height": 448,
       "rowCount": 2,
       "frame": {
         "x": 84,
@@ -1742,11 +1745,12 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 660,
+          "x": 672,
           "y": 312,
-          "width": 240,
-          "height": 128,
-          "text": "2 of 2 tables\nbikes · read\nrepairs · read and written"
+          "width": 204,
+          "height": 112,
+          "text": "1 of 2 tables\nrepairs · written",
+          "aside": "repairs · written · through db/repairs.ts"
         }
       ],
       "lines": [
@@ -1770,15 +1774,15 @@
           "from": "js-file:app/repairs/new/page.tsx",
           "to": "js-file:app/repairs/new/actions.ts",
           "removed": false,
-          "path": "M276 159L276 182",
+          "path": "M288 159L288 182",
           "arrow": {
-            "x": 276,
+            "x": 288,
             "y": 189,
             "direction": "down"
           },
           "word": {
             "text": "requests",
-            "x": 284,
+            "x": 296,
             "y": 178
           }
         },
@@ -1793,7 +1797,7 @@
             "direction": "down"
           },
           "word": {
-            "text": "reads and writes",
+            "text": "writes repairs",
             "x": 788,
             "y": 239
           }
@@ -1823,8 +1827,8 @@
         "x": 696,
         "y": 84,
         "width": 384,
-        "height": 204,
-        "heightNow": 204
+        "height": 180,
+        "heightNow": 180
       },
       "head": {
         "x": 720,
@@ -1930,7 +1934,7 @@
           "changeOnly": false,
           "row": 0,
           "x": 732,
-          "y": 189,
+          "y": 165,
           "width": 312,
           "height": 30,
           "look": "small",
@@ -1944,7 +1948,7 @@
           "changeOnly": false,
           "row": 0,
           "x": 732,
-          "y": 225,
+          "y": 201,
           "width": 312,
           "height": 30,
           "look": "small",
@@ -1969,48 +1973,48 @@
           "from": "js-file:app/bikes/page.tsx",
           "to": "js-file:db/repairs.ts",
           "removed": false,
-          "path": "M552 192L714 192Q720 192 720 198L720 198Q720 204 726 204L725 204",
+          "path": "M552 192L558 192Q564 192 564 186L564 186Q564 180 570 180L725 180",
           "arrow": {
             "x": 732,
-            "y": 204,
+            "y": 180,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 621,
-            "y": 183
+            "x": 633,
+            "y": 171
           }
         },
         {
           "from": "js-file:app/page.tsx",
           "to": "js-file:db/repairs.ts",
           "removed": false,
-          "path": "M552 228L712 228Q720 228 720 220L720 210Q720 204 726 204L725 204",
+          "path": "M552 228L558 228Q564 228 564 222L564 188Q564 180 572 180L725 180",
           "arrow": {
             "x": 732,
-            "y": 204,
+            "y": 180,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 621,
-            "y": 219
+            "x": 633,
+            "y": 197
           }
         },
         {
           "from": "js-file:app/repairs/new/actions.ts",
           "to": "js-file:db/repairs.ts",
           "removed": false,
-          "path": "M552 264L712 264Q720 264 720 256L720 210Q720 204 726 204L725 204",
+          "path": "M552 264L558 264Q564 264 564 258L564 188Q564 180 572 180L725 180",
           "arrow": {
             "x": 732,
-            "y": 204,
+            "y": 180,
             "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 621,
-            "y": 281
+            "x": 603,
+            "y": 171
           }
         },
         {
@@ -2028,7 +2032,7 @@
           "from": "js-file:db/repairs.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M1044 204L1050 204Q1056 204 1056 210L1056 376Q1056 384 1048 384L1015 384",
+          "path": "M1044 180L1050 180Q1056 180 1056 186L1056 376Q1056 384 1048 384L1015 384",
           "arrow": {
             "x": 1008,
             "y": 384,
@@ -2037,33 +2041,29 @@
           "word": {
             "text": "reads and writes",
             "x": 929,
-            "y": 304
+            "y": 286
           }
         },
         {
           "from": "js-file:db/repairs.ts",
           "to": "js-file:db/client.ts",
           "removed": false,
-          "path": "M888 189L888 166",
+          "path": "M888 165L888 166",
           "arrow": {
             "x": 888,
             "y": 159,
             "direction": "up"
           },
-          "word": {
-            "text": "asks",
-            "x": 896,
-            "y": 178
-          }
+          "quiet": true
         },
         {
           "from": "js-file:db/repairs.ts",
           "to": "js-file:db/schema.ts",
           "removed": false,
-          "path": "M888 219L888 218",
+          "path": "M888 195L888 194",
           "arrow": {
             "x": 888,
-            "y": 225,
+            "y": 201,
             "direction": "down"
           },
           "quiet": true
@@ -2072,7 +2072,7 @@
           "from": "js-file:db/schema.ts",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M888 255L888 353",
+          "path": "M888 231L888 353",
           "arrow": {
             "x": 888,
             "y": 360,

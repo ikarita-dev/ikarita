@@ -5,7 +5,7 @@ use ikarita_model::{FactKind, Map, Output, Part, Role, StableName};
 use super::changed::core;
 use super::maps::{cake, uses};
 use crate::build::CoreMap;
-use crate::change::{Mark, made_levels, page_change};
+use crate::change::{Mark, made_levels, page_change, view_levels};
 use crate::levels::{Band, Level};
 use crate::places::checks::problems;
 use crate::places::places;
@@ -162,4 +162,29 @@ fn an_app_that_is_not_in_the_root_folder_keeps_two_pictures() {
     let level = home(&core);
     assert_eq!(level.path, [name(APP)]);
     assert_eq!(band(&level, WORKER), None);
+}
+
+/// A job that is only in the list says its change on the picture (33i).
+#[test]
+fn a_changed_job_that_has_no_box_is_counted_on_the_picture_of_the_view_change() {
+    let now = shop(0, 12);
+    // The picture of the view Change when these jobs are new.
+    let change = |new: &[&str]| {
+        let mut before = shop(0, 12);
+        let is_new = |own: &StableName| new.iter().any(|job| *own == name(job));
+        before.map.parts.retain(|part| !is_new(&part.name));
+        before.map.relations.retain(|own| !is_new(&own.from));
+        let mut levels = view_levels(&now, Some(&before), &[]).into_iter();
+        let level = levels.find(|level| level.open == Some(name(APP)));
+        level.and_then(|level| level.in_change)
+    };
+    assert!(change(&[]).is_none());
+    // One new job takes the place of one with no change.
+    let one = change(&["cron-trigger:t9"]).expect("a picture of the change");
+    assert!(band(&one, "cron-trigger:t9").is_some());
+    assert_eq!((one.more_outside.count, one.more_outside.changed), (7, 0));
+    let jobs: Vec<String> = (0..10).map(|at| format!("cron-trigger:t{at}")).collect();
+    let jobs: Vec<&str> = jobs.iter().map(String::as_str).collect();
+    let many = change(&jobs).expect("a picture of the change");
+    assert_eq!((many.more_outside.count, many.more_outside.changed), (7, 4));
 }

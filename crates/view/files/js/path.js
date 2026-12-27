@@ -22,7 +22,7 @@ function showPath(node, data, parts, open, root, actions, flash) {
     const button = last ? item(content, null, actions.keep) : item(content, `Go to ${part.label}`, (keyboard) => actions.go(part.name, keyboard));
     if (last) {
       current(button);
-      button.setAttribute('aria-current', 'location');
+      put(button, 'aria-current', 'location');
     }
     append(node, [element('span', 'crumb-sign', '›', { 'aria-hidden': 'true' }), button]);
   }
@@ -38,7 +38,7 @@ function startPartsButton(button, main, aside, changed) {
     const on = shown && !held;
     aside.hidden = !on;
     main.classList.toggle('no-aside', !on);
-    button.setAttribute('aria-pressed', on);
+    put(button, 'aria-pressed', on);
   };
   on(button, 'click', () => {
     shown = held || !shown;

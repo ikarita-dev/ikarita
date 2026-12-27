@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:39:00+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -27,15 +27,51 @@ From the left to the right:
    URL, then the files that it uses. The folders in it are last, and open while
    there is room. A row has the name, at most two words about what the file
    does (`/repairs`, `finishRepair`, `on the server`, `runs in the browser`,
-   `reads 2 tables`), and the first sentence of its description.
+   `reads 2 tables`), and the first sentence of its description. A folder with
+   more than 12 parts has another order: see "A full folder".
 3. **What the folder uses.** Each folder outside shows only the files that this
    folder uses, with what each one does, and `3 of 6 used here`.
-4. **Below: the tables and the services.** The database names only the tables
-   that the files in the picture ask, with `read`, `written` or `read and
-   written`, and `3 of 6 tables`.
+4. **Below: the tables and the services.** The database names the tables that
+   the folder asks, with `read`, `written` or `read and written`, and `3 of 6
+   tables`. The number is for all files of the folder and of the folders in it,
+   also the ones with no row.
 
 A row that says nothing new has no words. The map never guesses: a word is
 there only when a fact of a reader says it.
+
+# A full folder
+
+A person who opens a folder with 81 files finds the rows of the first picture
+again. The order of the rows is:
+
+1. the rows that the first picture has for this folder, with the same words;
+2. the files and the folders with a URL;
+3. the files with a word, the ones that ask the most tables and services first,
+   then the ones that the most files use;
+4. the folders in it;
+5. the files with no word. A row says `14 files use it` when it says nothing
+   else.
+
+A row with no word is never before a row with one.
+
+# The tables and the services of all files
+
+- The map follows the sure steps from each function of the folder. A table or a
+  service that such a step asks belongs to the folder, also when a file outside
+  asks it.
+- The line comes from the row of the file when it is in the picture, else from
+  the frame around it. Many rows of one folder outside have one line to the
+  database, from their folder.
+- The card of the database has the section `Tables asked from here`: each
+  table, with `through db/customers.ts` or `through other files` when no file
+  of the folder asks it itself. The section is there when the box does not name
+  all tables or when a table comes through another file. The picture never says
+  `through`.
+- The files outside that ask no table of their own, for example the one that
+  opens the connection, have no line when the file of the folder says its
+  tables itself.
+- A box at the left has only its lines to the folder: what it asks for itself is
+  not about this folder.
 
 # The words on the lines
 
@@ -63,9 +99,27 @@ to each file. The card keeps the complete lists (D1086).
 | files of one folder outside | 6 | `+N more` |
 | files outside in all | 14 | the folder is one box |
 | lines of a request or `runs`, one for each row | 4 | one line to the folder |
-| names of tables on the database | 8 | `+N more` |
+| names of tables on the database | 8 | `+N more`, and all of them on the card |
+| services that only files outside ask | 8 with the other ones | `N more outside, in the list` |
+| lines of one box outside to the rows, and of the rows of one folder outside to a database | 4 | one line to or from the folder |
 
 The files that the code only names count in `used here` and in `+N more`.
+
+# The view Change
+
+A changed file that `+N more` hides takes the place of the last row with no
+change (33a, D794). When more files changed than fit, the row says it: `+9 more,
+2 changed`. It is the same for the files of a folder outside. A changed job or
+service that is only in the list also takes the place of one with no change, and
+the head says the ones that do not fit: `7 more outside, in the list, 4
+changed`.
+
+# The way of an address
+
+`Follow <URL>` stays on the open folder when its picture has each step of the
+way (35a): the box of each file, or `+N more` of the open folder, and each table
+and service. Else the way shows on the first picture, as before. The address of
+the page keeps the open folder. A file says only the tables that it asks itself.
 
 # The data
 
@@ -74,21 +128,22 @@ The files that the code only names count in `used here` and in `+N more`.
 - A new fact `schemas` of a reader says where the code defines a table and
   asks nothing.
 - The drawing is the one of the first picture ([33b](/spec/33b-request-map-work.md)).
-  Its lines look near their second box first.
+  Its lines look near their second box first. A quiet line that needs more than
+  400 steps of the search takes a good route, and not the best one: the pictures
+  of a repository with 1 600 folders are ready in about half a second.
 
 # What the first version does not do yet
 
 - The other stacks: Laravel, CakePHP, Rails, Django, FastAPI, Go, Rust and
   plain TypeScript.
-- A table that a file asks through a file that is not in the picture has no
-  sign.
-- A changed file behind `+N more` has its mark only on its folder and in the
-  list.
-- `Follow` shows the way of an address on the first picture, not on this one.
 - A folder outside that a commit removed has no box in the view Change.
 
 # The tests
 
 - The core: each rule of the places for 1, 12 and 200 folders, the words, the
-  callers, and a removed file.
+  callers, and a removed file; the order of a full folder, the tables of its
+  files with no row, a changed file behind `+N more`, and a changed job with no
+  box.
+- The browser: the list of the tables on the card, `Follow` on the open folder,
+  and `Follow` with a step that is not in it.
 - The examples of a Next.js app have the new places.

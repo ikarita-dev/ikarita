@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::request::inside::rank"
-description: "Which files of a large folder have a row, and in which order (33i): the rows of the first picture, then the files that ask the most."
+description: "Orders the rows of a full folder: the rows of the first picture, then URLs, then the files that ask the most, and last the ones with no word."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/core/src/request/inside/rank.rs`](../../../../../../crates/core/src/request/inside/rank.rs)
 
 ## What it does
+
+The description file:
+
+> Orders the rows of a full folder: the rows of the first picture, then URLs, then the files that ask the most, and last the ones with no word.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81.
+
+The doc comment:
 
 > Which files of a large folder have a row, and in which order (33i): the
 > rows of the first picture, then the files that ask the most.

@@ -72,7 +72,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::request::inside::layout`](inside/layout.md) · Gives the places of an open folder: who asks it at the left, the folder, and what it uses at the right. · uses 5, used by 1
 - [module `ikarita-core::request::inside::outside`](inside/outside.md) · Finds who asks an open folder and which files outside it uses, and gives each one its folder. · uses 4, used by 0
 - [module `ikarita-core::request::inside::rows`](inside/rows.md) · Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room. · uses 4, used by 0
-- [module `ikarita-core::request::inside::stores`](inside/stores.md) · The lines of the picture of a folder to its tables and its services (33i). · uses 7, used by 0
+- [module `ikarita-core::request::inside::stores`](inside/stores.md) · Draws the lines from an open folder to its tables, services and content, and joins the lines of many rows of one folder. · uses 7, used by 0
 
 ### Row 2
 
@@ -80,11 +80,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita-core::request::inside::asks`](inside/asks.md) · What the code of an open folder asks, also in the files with no row and through the files outside of it (33i): the tables and the services, each with the files that ask it. · uses 4, used by 1
+- [module `ikarita-core::request::inside::asks`](inside/asks.md) · Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes. · uses 4, used by 1
 - [module `ikarita-core::request::inside::tables`](inside/tables.md) · Names on the box of a database only the tables that the files of the picture ask. · uses 8, used by 2
 - [module `ikarita-core::request::inside::words`](inside/words.md) · Says in a few words what each file of a folder does: its URL, its server action, its tables, its services. · uses 7, used by 2
 
 ### Row 4
 
 - [module `ikarita-core::request::inside::files`](inside/files.md) · Knows which files are in the open folder and which relations go in and out of it. · uses 7, used by 8
-- [module `ikarita-core::request::inside::rank`](inside/rank.md) · Which files of a large folder have a row, and in which order (33i): the rows of the first picture, then the files that ask the most. · uses 4, used by 1
+- [module `ikarita-core::request::inside::rank`](inside/rank.md) · Orders the rows of a full folder: the rows of the first picture, then URLs, then the files that ask the most, and last the ones with no word. · uses 4, used by 1

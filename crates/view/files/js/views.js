@@ -4,7 +4,7 @@
 const tabs = () => nodes(document, '#views [role="tab"]');
 
 function showTabs(view) {
-  for (const tab of tabs()) tab.setAttribute('aria-selected', tab.dataset.view === view);
+  for (const tab of tabs()) put(tab, 'aria-selected', tab.dataset.view === view);
 }
 
 function startTabs(show) {
@@ -17,7 +17,7 @@ function makeLegendButton(panel, draw) {
   const button = actionButton('tool legend-button', 'Legend', () => {
     if (panel.contains(document.activeElement)) button.focus();
     panel.hidden = !panel.hidden;
-    button.setAttribute('aria-expanded', !panel.hidden);
+    put(button, 'aria-expanded', !panel.hidden);
     draw();
   }, { 'aria-controls': panel.id, 'aria-expanded': 'false' });
   // A small mark when the committed map is older (D497).
@@ -32,7 +32,7 @@ function makeLegendButton(panel, draw) {
 function startGround() {
   const root = document.documentElement;
   const buttons = nodes(document, '#ground button');
-  const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.ground === root.dataset.ground));
+  const show = () => buttons.forEach((button) => put(button, 'aria-pressed', button.dataset.ground === root.dataset.ground));
   for (const button of buttons) {
     on(button, 'click', () => {
       root.dataset.ground = button.dataset.ground;

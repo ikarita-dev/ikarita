@@ -185,11 +185,13 @@ test('in a window of 390 px the line of an address is at the bottom, and the way
 
 test('the card of a page and of its folder follow the address of the page', async ({ page }) => {
   const watched = await watch(page, pages().cycles);
-  for (const part of ['js-folder:app/bikes', 'js-file:app/bikes/page.tsx']) {
+  // The card of a file is on the picture of its folder, which has each step and stays open (33i).
+  const ways = { 'js-folder:app/bikes': '#follow=/bikes', 'js-file:app/bikes/page.tsx': '#open=js-folder:app/bikes&follow=/bikes' };
+  for (const [part, address] of Object.entries(ways)) {
     await open(page, pages().cycles, `sel=${part}`);
     await button(page, 'Follow /bikes').click();
     await expect(page.locator('#map.follows')).toHaveCount(1);
-    expect(await page.evaluate(() => window.location.hash), part).toBe('#follow=/bikes');
+    expect(await page.evaluate(() => window.location.hash), part).toBe(address);
     await expect(card(page).locator('h2')).toHaveText('/bikes');
   }
   // Two addresses: a button for each one.

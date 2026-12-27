@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::request::inside::asks"
-description: "What the code of an open folder asks, also in the files with no row and through the files outside of it (33i): the tables and the services, each with the files that ask it."
+description: "Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/core/src/request/inside/asks.rs`](../../../../../../crates/core/src/request/inside/asks.rs)
 
 ## What it does
+
+The description file:
+
+> Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit db30a81.
+
+The doc comment:
 
 > What the code of an open folder asks, also in the files with no row and
 > through the files outside of it (33i): the tables and the services, each

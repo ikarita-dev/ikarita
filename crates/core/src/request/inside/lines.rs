@@ -174,7 +174,7 @@ impl Files<'_> {
         }
     }
 
-    fn look(&self, own: &Use, both: bool) -> LineLook {
+    pub(super) fn look(&self, own: &Use, both: bool) -> LineLook {
         let to = self.part(own.to);
         let word = match to.role {
             Role::Outside => service_word(&to.word),

@@ -8186,6 +8186,10 @@
           {
             "part": "js-file:proxy.ts",
             "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -8268,6 +8272,11 @@
             "from": "js-file:proxy.ts",
             "to": "js-file:app/repairs/page.tsx",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -9129,6 +9138,22 @@
         "lines": []
       },
       {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "service:smtp",
         "boxes": [
           {
@@ -9198,6 +9223,10 @@
           {
             "part": "js-file:proxy.ts",
             "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -9235,6 +9264,11 @@
             "from": "js-file:proxy.ts",
             "to": "js-file:app/repairs/[id]/page.tsx",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -9727,6 +9761,22 @@
             "from": "js-file:proxy.ts",
             "to": "js-file:app/repairs/[id]/page.tsx",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -10584,7 +10634,7 @@
           },
           {
             "part": "js-file:lib/session.ts",
-            "mark": "used-by-direct"
+            "mark": "used-by-indirect"
           },
           {
             "part": "js-folder:app",
@@ -10676,11 +10726,6 @@
             "from": "js-file:lib/mail.ts",
             "to": "js-file:db/repairs.ts",
             "mark": "used-by-indirect"
-          },
-          {
-            "from": "js-file:lib/session.ts",
-            "to": "database:postgresql",
-            "mark": "used-by-direct"
           },
           {
             "from": "js-file:lib/session.ts",
@@ -11232,10 +11277,6 @@
           {
             "part": "js-file:db/schema.ts",
             "mark": "uses-indirect"
-          },
-          {
-            "part": "service:smtp",
-            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -11293,11 +11334,6 @@
             "from": "js-file:lib/mail.ts",
             "to": "js-file:db/repairs.ts",
             "mark": "uses-direct"
-          },
-          {
-            "from": "js-file:lib/mail.ts",
-            "to": "service:smtp",
-            "mark": "uses-direct"
           }
         ]
       },
@@ -11306,7 +11342,7 @@
         "boxes": [
           {
             "part": "database:postgresql",
-            "mark": "uses-direct"
+            "mark": "uses-indirect"
           },
           {
             "part": "js-file:db/client.ts",
@@ -11332,11 +11368,6 @@
             "from": "js-file:db/schema.ts",
             "to": "database:postgresql",
             "mark": "uses-indirect"
-          },
-          {
-            "from": "js-file:lib/session.ts",
-            "to": "database:postgresql",
-            "mark": "uses-direct"
           },
           {
             "from": "js-file:lib/session.ts",
@@ -11572,22 +11603,6 @@
             "mark": "used-by-direct"
           }
         ]
-      },
-      {
-        "part": "service:smtp",
-        "boxes": [
-          {
-            "part": "js-file:lib/mail.ts",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:lib/mail.ts",
-            "to": "service:smtp",
-            "mark": "used-by-direct"
-          }
-        ]
       }
     ]
   },
@@ -11604,10 +11619,6 @@
           {
             "part": "js-file:app/repairs/[id]/actions.ts",
             "mark": "used-by-indirect"
-          },
-          {
-            "part": "js-file:db/client.ts",
-            "mark": "used-by-direct"
           },
           {
             "part": "js-file:db/customers.ts",
@@ -11638,11 +11649,6 @@
             "mark": "used-by-indirect"
           },
           {
-            "from": "js-file:db/client.ts",
-            "to": "database:postgresql",
-            "mark": "used-by-direct"
-          },
-          {
             "from": "js-file:db/customers.ts",
             "to": "database:postgresql",
             "mark": "used-by-direct"
@@ -11666,11 +11672,6 @@
             "from": "js-file:lib/session.ts",
             "to": "database:postgresql",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "js-file:lib/session.ts",
-            "to": "js-file:db/client.ts",
-            "mark": "used-by-indirect"
           }
         ]
       },
@@ -11732,10 +11733,6 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "js-file:db/client.ts",
-            "mark": "uses-indirect"
-          },
-          {
             "part": "js-file:lib/session.ts",
             "mark": "uses-direct"
           },
@@ -11751,18 +11748,8 @@
             "mark": "uses-direct"
           },
           {
-            "from": "js-file:db/client.ts",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "js-file:lib/session.ts",
             "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "js-file:lib/session.ts",
-            "to": "js-file:db/client.ts",
             "mark": "uses-indirect"
           },
           {
@@ -11826,40 +11813,6 @@
             "from": "js-file:lib/mail.ts",
             "to": "service:smtp",
             "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
-        "part": "js-file:db/client.ts",
-        "boxes": [
-          {
-            "part": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "js-file:app/login/actions.ts",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "js-file:lib/session.ts",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:app/login/actions.ts",
-            "to": "js-file:lib/session.ts",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "js-file:db/client.ts",
-            "to": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "js-file:lib/session.ts",
-            "to": "js-file:db/client.ts",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -12034,10 +11987,6 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "js-file:db/client.ts",
-            "mark": "uses-direct"
-          },
-          {
             "part": "js-folder:db",
             "mark": "uses-direct"
           }
@@ -12049,18 +11998,8 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "js-file:db/client.ts",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "js-file:lib/session.ts",
             "to": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "js-file:lib/session.ts",
-            "to": "js-file:db/client.ts",
             "mark": "uses-direct"
           },
           {
@@ -12119,10 +12058,6 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "js-file:db/client.ts",
-            "mark": "uses-direct"
-          },
-          {
             "part": "js-file:db/customers.ts",
             "mark": "uses-direct"
           },
@@ -12165,11 +12100,6 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "js-file:db/client.ts",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "js-file:db/customers.ts",
             "to": "database:postgresql",
             "mark": "uses-indirect"
@@ -12202,11 +12132,6 @@
           {
             "from": "js-file:lib/session.ts",
             "to": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "js-file:lib/session.ts",
-            "to": "js-file:db/client.ts",
             "mark": "uses-direct"
           },
           {
