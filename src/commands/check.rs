@@ -18,7 +18,7 @@ use crate::compare::{Group, case_aliases, groups};
 use crate::description_file::{EntryFiles, warn_orphans};
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, listed};
-use crate::messages::{manifests_unread, map_file_case, map_older, read_from_files};
+use crate::messages::{manifests_unread, map_file_case, map_older};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
 use crate::settings::Settings;
@@ -106,9 +106,7 @@ pub fn check(
         }
     }
     warn_when_ignored(&repository, &files, run.output);
-    if let Some(warning) = read_from_files(&made.from_files) {
-        run.output.warning(warning);
-    }
+    run.warn_from_files(&made.from_files);
     let map_paths: Vec<String> = files
         .iter()
         .map(|file| format!("{}/{}", map_folder(), file.path))

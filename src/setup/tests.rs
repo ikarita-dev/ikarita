@@ -19,7 +19,7 @@ if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
 (
-set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -44,7 +44,7 @@ here="${0%/*}"
 [ "$here" = "$0" ] && here=.
 kept="$here/before-ikarita/post-commit"
 (
-set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -95,7 +95,7 @@ if [ -f "$kept" ] && [ -x "$kept" ]; then
 fi
 if [ -f docs/ikarita/README.md ]; then
 (
-set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -123,7 +123,7 @@ here="${0%/*}"
 kept="$here/before-ikarita/post-commit"
 if [ -f docs/ikarita/README.md ]; then
 (
-set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then

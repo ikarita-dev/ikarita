@@ -14,7 +14,7 @@ use crate::errors::ErrorMessage;
 use crate::history::{History, addresses_of_map};
 use crate::messages::{
     comment_job_exists, comment_job_not_release, manifests_unread, no_comment, nothing_to_compare,
-    of_git, read_from_files, write_failed,
+    of_git, write_failed,
 };
 use crate::output::json_document;
 use crate::repository::Repository;
@@ -68,9 +68,7 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     for warning in manifests_unread(&now.unread) {
         run.output.warning(warning);
     }
-    if let Some(warning) = read_from_files(&now.from_files) {
-        run.output.warning(warning);
-    }
+    run.warn_from_files(&now.from_files);
     let (texts, _) = EntryFiles::load(root, &repository.paths)?;
     texts.put_into(&mut now, &code)?;
     let ways_now = addresses_of_map(&now, root, &paths)?;

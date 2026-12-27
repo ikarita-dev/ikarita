@@ -247,3 +247,39 @@ fn the_command_hooks_gives_the_new_line_for_an_earlier_one() {
     let hooks = husky(hook_line).tool(&["hooks"]);
     assert_eq!((hooks.code, hooks.stderr.as_str()), (Some(0), ""));
 }
+
+/// A person sees `go` or `git` in the `PATH`: the message says why it does not
+/// run, and not that it was not found.
+#[test]
+fn the_message_names_a_program_that_is_only_in_the_repository() {
+    let fresh = Fresh::of("example-shop");
+    plant(&fresh);
+    let bin = env!("CARGO_BIN_EXE_ikarita");
+    let run = |path: OsString| {
+        let mut command = fresh.program(bin, fresh.root(), &["map", "--dry-run"]);
+        ran(command.env("PATH", path).output().expect("the tool runs"))
+    };
+    let planted = fresh.root().join("node_modules/.bin").into_os_string();
+    let git = run(planted.clone());
+    assert_eq!(git.code, Some(2));
+    assert_eq!(
+        git.stderr,
+        "ikarita: the command \"git\" is only in a folder of this repository: ikarita runs no program from there. Install git 2.31 or later outside of this repository, then run the command again.\n"
+    );
+    // A folder with only the git of the computer, and no go.
+    let only_git = fresh.repo.folder().join("only-git");
+    fs::create_dir_all(&only_git).expect("a folder");
+    let program = ikarita_exec::find_program("git", Some(&fresh.path())).expect("git");
+    std::os::unix::fs::symlink(program, only_git.join("git")).expect("a link");
+    let mut path = planted;
+    path.push(":");
+    path.push(only_git);
+    let go = run(path);
+    assert_eq!(go.code, Some(0), "{go:?}");
+    let line = line_with(
+        &go.stderr,
+        "go.mod needs go, and the command \"go\" is only",
+    );
+    assert!(line.contains("in a folder of this repository: ikarita runs no program from there. "));
+    nothing_planted_ran(&fresh);
+}

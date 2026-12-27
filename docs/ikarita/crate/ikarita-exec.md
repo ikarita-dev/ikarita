@@ -55,7 +55,7 @@ flowchart TB
 
 ## Inside
 
-This part has 9 parts inside, 2 related parts outside and 11 relations.
+This part has 9 parts inside, 2 related parts outside and 12 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -75,6 +75,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita-exec::arguments`](ikarita-exec/arguments.md) · The arguments that the runner permits (03e), and the name of a call. · uses 1, used by 1
-- [module `ikarita-exec::call`](ikarita-exec/call.md) · The general runner (16a, 10a): it starts one outside program, found on the PATH, in a folder, with an empty standard input, the environment of the person plus the variables of the call, and a time limit. · uses 1, used by 2
-- [module `ikarita-exec::search`](ikarita-exec/search.md) · The folders where the tool looks for a program (03e, 11b, D1082): the absolute folders of the `PATH` that are not in the repository. · uses 0, used by 2
+- [module `ikarita-exec::call`](ikarita-exec/call.md) · The general runner (16a, 10a): it starts one outside program, found on the PATH, in a folder, with an empty standard input, the environment of the person plus the variables of the call, and a time limit. · uses 1, used by 3
+- [module `ikarita-exec::search`](ikarita-exec/search.md) · The folders where the tool looks for a program (03e, 11b, D1082): the absolute folders of the `PATH` that are not in the repository. · uses 1, used by 2
 - [module `ikarita-exec::strip`](ikarita-exec/strip.md) · The removal of the root of the tree from a text (03a, 03e): each occurrence of the root followed by `/`, and of the root after its symbolic links are resolved. · uses 0, used by 1

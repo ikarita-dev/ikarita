@@ -236,7 +236,7 @@ pub fn line_with<'a>(text: &'a str, needle: &str) -> &'a str {
 
 /// The start of each text that git runs with `sh`: only the folders of the
 /// `PATH` outside of the repository stay (11b, D1082).
-pub const ONLY_OUTSIDE: &str = "set -f; cd -P .; top=$PWD; main=; case \"${GIT_DIR:-}\" in /*/.git/worktrees/*) main=\"${GIT_DIR%%/.git/worktrees/*}\";; esac; folders=; IFS=:; for folder in $PATH; do case \"$folder\" in /*) if cd -P \"$folder\" 2>/dev/null; then until [ . -ef \"$top\" ] || [ . -ef \"$main\" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef \"$top\" ] || [ . -ef \"$main\" ]; then :; else folders=\"${folders:+$folders:}$folder\"; fi; fi;; esac; done; unset IFS; cd -P \"$top\"; PATH=\"${folders:-/}\"";
+pub const ONLY_OUTSIDE: &str = "set -f; cd -P .; top=$PWD; main=; case \"${GIT_DIR:-}\" in /*/.git/worktrees/*) main=\"${GIT_DIR%%/.git/worktrees/*}\";; esac; folders=; IFS=:; for folder in $PATH; do case \"$folder\" in /*) if cd -P \"$folder\" 2>/dev/null; then until [ . -ef \"$top\" ] || [ . -ef \"$main\" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef \"$top\" ] || [ . -ef \"$main\" ] || [ ! . -ef .. ]; then :; else folders=\"${folders:+$folders:}$folder\"; fi; fi;; esac; done; unset IFS; cd -P \"$top\"; PATH=\"${folders:-/}\"";
 
 /// The guarded line that `hooks-missing` asks for (11b): with the line of
 /// a missing tool only for `pre-commit` and `pre-merge-commit`, as hook

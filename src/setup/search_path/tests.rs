@@ -131,6 +131,22 @@ fn a_linked_worktree_leaves_out_the_main_folder_too() {
     }
 }
 
+/// A step up that fails ends the search, and does not start again for ever; the
+/// folder is left out, because nobody knows where it is.
+#[test]
+fn a_folder_whose_way_up_is_closed_is_left_out() {
+    let place = Place::new();
+    let path = [place.at("out/xx"), place.at("App2")].join(":");
+    // Each `cd ..` from `xx` fails, as in a folder with no permission.
+    let closed = "cd() { case \"$2|$PWD\" in ..\\|*/xx) return 1;; esac; command cd \"$@\"; }";
+    // A hook has no `-e`, which would end the shell and not the loop.
+    let text = format!("set +e; {closed}; {ONLY_OUTSIDE}; echo \"$PATH\"");
+    for shell in shells() {
+        let left = place.run(shell, &text, &path, None);
+        assert_eq!(left, place.at("App2"), "{shell:?}");
+    }
+}
+
 #[test]
 fn the_rest_of_a_hook_file_keeps_its_options_path_and_folder() {
     let place = Place::new();

@@ -6,7 +6,7 @@
 use std::io;
 
 use ikarita_git::{GitError, GitVersion};
-use ikarita_model::{FromFiles, NAME};
+use ikarita_model::NAME;
 
 use crate::errors::ErrorMessage;
 use crate::version::stamp::{from_source, without_build};
@@ -16,6 +16,7 @@ pub mod describe_words;
 mod description_file;
 mod descriptions;
 mod open;
+mod programs;
 mod settings;
 mod share;
 mod skill;
@@ -23,6 +24,8 @@ mod usage;
 pub use description_file::*;
 pub use descriptions::*;
 pub use open::{bad_position, no_cache_folder, out_in_map_folder, out_is_folder};
+use programs::git_missing;
+pub use programs::read_from_files;
 pub use settings::*;
 pub use share::*;
 pub use skill::{
@@ -74,12 +77,8 @@ pub fn git_too_old(version: GitVersion) -> ErrorMessage {
 #[must_use]
 pub fn of_git(error: &GitError) -> ErrorMessage {
     match error {
-        GitError::Missing => ErrorMessage::new(
-            "git-missing",
-            "the command \"git\" was not found in your PATH (a folder of this repository does not count)",
-            "Install git 2.31 or later, then run the command again.",
-            Vec::new(),
-        ),
+        GitError::Missing => git_missing(false),
+        GitError::LeftOut => git_missing(true),
         GitError::Failed {
             command,
             message,
@@ -289,31 +288,6 @@ pub fn map_folder_ignored(path: &str) -> Notice {
             "git ignores {path}, so the map cannot be committed and \"{NAME} check\" does not see it. Remove the rule that \"git check-ignore -v {path}\" shows."
         ),
     }
-}
-
-/// The warning `read-from-files` (10d): the command of the language gave no
-/// answer, so the reader read the files alone. `all` is not empty.
-#[must_use]
-pub fn read_from_files(all: &[FromFiles]) -> Option<Notice> {
-    let first = all.first()?;
-    let (command, manifest) = (first.command, &first.manifest);
-    let reason = match &first.version {
-        Some(version) if !first.missing => {
-            format!("{manifest} needs {command} {version}, and the {command} here is older")
-        }
-        _ if !first.missing => format!("the {command} here is too old for {manifest}"),
-        _ => format!("the command \"{command}\" is needed for {manifest} and was not found"),
-    };
-    let others = match all.len() - 1 {
-        0 => String::new(),
-        others => format!(" (and for {others} more)"),
-    };
-    Some(Notice {
-        code: "read-from-files",
-        message: format!(
-            "{reason}{others}. {NAME} read the packages from the files and downloaded nothing. The map has each package, but {command} did not check the list."
-        ),
-    })
 }
 
 /// The warning `map-file-case`: a file of the tree is a map file with

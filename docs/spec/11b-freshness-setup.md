@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its short line, the command ikarita hooks and the shared hook script (D188 to D190), the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:26:22+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -58,7 +58,7 @@ if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
 (
-set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -87,7 +87,7 @@ here="${0%/*}"
 [ "$here" = "$0" ] && here=.
 kept="$here/before-ikarita/post-commit"
 (
-set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
@@ -130,7 +130,8 @@ exit 0
   above, and a worktree can be in the main folder. `GIT_DIR` gives the main folder.
   - The line goes from each folder of the `PATH` up to `/`, and compares the folders
     and not their names (`-ef`). So a link on the way, `/tmp` for `/private/tmp`, or
-    another case of the letters on macOS hides nothing (tested).
+    another case of the letters on macOS hides nothing (tested). When a step up fails (a
+    folder with no permission), the folder is left out: nobody knows where it is (tested).
   - `set -f` keeps a name with `*`, `?` or `[` as it is (tested).
   - With no such folder the `PATH` is `/`, because an empty one is the current folder.
   - The line starts no program. With 40 folders it takes 2 to 6 ms (dash, bash and ksh
@@ -193,7 +194,7 @@ The value of `merge.ikarita.driver` is one line for `sh`, which git runs
 for a file of `docs/ikarita/` that both branches changed (11d):
 
 ```sh
-set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B
 ```
 
 Its first commands leave only the folders of the `PATH` outside of the repository,
@@ -449,13 +450,13 @@ checks, after the installation, that the hooks of the repository call
 `<line>` for `pre-commit` and `pre-merge-commit`:
 
 ```text
-(set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo "ikarita: the map was not updated: the command \"ikarita\" was not found in your PATH (a folder of this repository does not count). Install it, then run \"ikarita map\" and commit." >&2; fi)
+(set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo "ikarita: the map was not updated: the command \"ikarita\" was not found in your PATH (a folder of this repository does not count). Install it, then run \"ikarita map\" and commit." >&2; fi)
 ```
 
 `<line>` for `post-commit` and `post-merge`:
 
 ```text
-(set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; fi)
+(set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"; if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; fi)
 ```
 
 The line runs the tool as the ikarita script does: when it is in a folder of the
@@ -618,7 +619,7 @@ if [ -f "$kept" ] && [ -x "$kept" ]; then
 fi
 if [ -f docs/ikarita/README.md ]; then
 (
-set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P ..; done; if [ . -ef "$top" ] || [ . -ef "$main" ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
+set -f; cd -P .; top=$PWD; main=; case "${GIT_DIR:-}" in /*/.git/worktrees/*) main="${GIT_DIR%%/.git/worktrees/*}";; esac; folders=; IFS=:; for folder in $PATH; do case "$folder" in /*) if cd -P "$folder" 2>/dev/null; then until [ . -ef "$top" ] || [ . -ef "$main" ] || [ . -ef .. ]; do cd -P .. 2>/dev/null || break; done; if [ . -ef "$top" ] || [ . -ef "$main" ] || [ ! . -ef .. ]; then :; else folders="${folders:+$folders:}$folder"; fi; fi;; esac; done; unset IFS; cd -P "$top"; PATH="${folders:-/}"
 if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
   ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then

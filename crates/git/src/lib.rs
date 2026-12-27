@@ -40,7 +40,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
-use ikarita_exec::{Call, CallError, Finished, find_program, search_path};
+use ikarita_exec::{Call, CallError, Finished, find_program, is_left_out, search_path};
 
 pub use blob::IndexBlob;
 pub use changes::Side;
@@ -92,14 +92,21 @@ impl Git {
     ///
     /// # Errors
     ///
-    /// `Missing` when the `PATH` has no `git`.
+    /// `Missing` when the `PATH` has no `git`; `LeftOut` when it is only in the
+    /// repository.
     pub fn find(env: &[(OsString, OsString)], current: &Path) -> Result<Git, GitError> {
         let path = env
             .iter()
             .rev()
             .find(|(key, _)| key == "PATH")
-            .map(|(_, value)| search_path(value, current));
-        let program = find_program("git", path.as_deref()).ok_or(GitError::Missing)?;
+            .map(|(_, value)| value);
+        let search = path.map(|path| search_path(path, current));
+        let program = find_program("git", search.as_deref()).ok_or_else(|| {
+            match path.is_some_and(|path| is_left_out("git", path, current)) {
+                true => GitError::LeftOut,
+                false => GitError::Missing,
+            }
+        })?;
         let mut clean: Vec<(OsString, OsString)> = env
             .iter()
             .filter(|(key, _)| key != "LC_ALL")

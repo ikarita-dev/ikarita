@@ -9,6 +9,8 @@ use std::os::unix::ffi::OsStringExt;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
+use crate::call::find_program;
+
 /// The file or folder of git at the top of a working folder.
 const GIT: &str = ".git";
 
@@ -49,9 +51,18 @@ pub fn search_path(path: &OsStr, folder: &Path) -> OsString {
 }
 
 fn is_in(real: &Path, tops: &[Identity]) -> bool {
+    // A folder above that cannot be read: nobody knows where it is.
     real.ancestors()
-        .filter_map(identity)
-        .any(|folder| tops.contains(&folder))
+        .any(|folder| identity(folder).is_none_or(|folder| tops.contains(&folder)))
+}
+
+/// True when the program is in the `PATH`, but only in folders that
+/// `search_path` leaves out: a person sees it there, and the tool does not run
+/// it.
+#[must_use]
+pub fn is_left_out(name: &str, path: &OsStr, folder: &Path) -> bool {
+    find_program(name, Some(path)).is_some()
+        && find_program(name, Some(&search_path(path, folder))).is_none()
 }
 
 /// The top of the working folder of `folder`, and of the main one.
@@ -87,8 +98,8 @@ mod tests {
     use std::fs;
     use std::path::Path;
 
-    use super::search_path;
-    use crate::support::TempDir;
+    use super::{is_left_out, search_path};
+    use crate::support::{TempDir, write_program};
 
     fn left(folders: &[String], from: &Path) -> Vec<String> {
         let left = search_path(folders.join(":").as_ref(), from);
@@ -133,6 +144,11 @@ mod tests {
         for from in ["App", "App/src", "link/.bin"] {
             assert_eq!(left(&folders, &base.join(from)), expected, "{from}");
         }
+        assert!(!is_left_out("sh", "/bin".as_ref(), &base.join("App")));
+        assert!(!is_left_out("tool", at("App").as_ref(), &base.join("App")));
+        write_program(&base.join("App"), "tool", ":");
+        assert!(is_left_out("tool", at("App").as_ref(), &base.join("App")));
+        assert!(!is_left_out("tool", at("App").as_ref(), &base));
         // Outside of a repository, each absolute folder that exists stays.
         assert_eq!(left(&folders[..2], &base), [at("bin"), at("App")]);
     }

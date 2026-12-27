@@ -22,7 +22,7 @@ pub use language::{LIMIT, LanguageRunner};
 pub use launch::{Launched, launch};
 pub use leave::{Waiting, start_and_wait};
 pub use regular::read_regular;
-pub use search::search_path;
+pub use search::{is_left_out, search_path};
 
 #[cfg(test)]
 mod support;
