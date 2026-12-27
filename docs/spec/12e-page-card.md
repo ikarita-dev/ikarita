@@ -1,9 +1,9 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
-description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
+description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, the large card and the folded card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:31:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -97,7 +97,7 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
    background `--panel-3`. The main button: background and border
    `--accent-fill`, text `--bg`; under the pointer, opacity 0.88.
 
-The head has 34 px of space at its right for the button of the size.
+The head has 52 px of space at its right for the two buttons at the corner.
 
 ## What it does (a code part)
 
@@ -214,7 +214,10 @@ then label, then place), then the pages (by label, then place)
   `Desktop`), or `Page` for a page: the look of a badge of a box, at least
   34 px wide, centred;
 - the label: 500 12px. An address that the map can follow is a button with a
-  line under it, and a click follows it (35a, D890);
+  border and the words `Follow <URL>` (`Follow /bikes/[id]`,
+  `Follow GET /api/bikes`, and `Follow /books` with no `ANY`), and a click
+  follows it (35a, D890, D1077). Each address has its own button. An address
+  that the map cannot follow is a text, never a button;
 - when the owner of the item is a part inside: on its own line, the owner as a
   link (its kind word, a space, its label; 12px, `--soft`), with the
   click of a related part ("Uses, Used by");
@@ -419,6 +422,39 @@ The card can become large (D102).
 - The size of the card is not part of the position (D102, D81), and the
   browser does not keep it. A page always opens with the small card.
 
+# The folded card
+
+From `0.1.0-alpha.47` (D1076) a person can look at the picture behind the
+card and lose nothing: the selection, the green lines, the address, the tree,
+the scale and the place of the picture stay.
+
+- The button `Fold the card` is 6 px left of the button of the size, with the
+  same look and the icon `M3 12.5h10`. The head keeps 52 px free at its right
+  for the two buttons.
+- The folded card is one line at the same top right corner, 44 px high: the
+  name in 15 px, the kind word, and one button with the icon `M4 6l4 4 4-4`,
+  `Show the card`. It is as wide as its words, and at most as wide as the
+  card (380 px). A longer name ends with `…`; the kind has at most 45 % of the
+  line.
+- The two words are the label and the tooltip of one button, with
+  `aria-expanded`. So the focus stays on the button that shows the opposite.
+- `Show the card` gives the same card at the same scroll place. The picture
+  moves only when the selected box would be under the card, for example after
+  a click on another box ([12b](/spec/12b-page-map.md), "Showing a box").
+- Another box, from the map or the tree: the line shows its name, and the
+  card stays folded.
+- `Close`, Escape and an empty click keep their meaning: they end the
+  selection, the address or the change, also when the card is folded. The next
+  card is not folded. In the view Change, the list of the changes comes back
+  complete.
+- The card of an address ([35a](/spec/35a-follow-one-address.md)), the list of
+  the changes and the card of a change
+  ([36a](/spec/36a-where-and-why.md)) fold in the same way.
+- The large card has no button `Fold the card`: it covers the complete stage,
+  and `Make the card smaller` or Escape is the first step.
+- The folded state is not part of the position, and the browser does not keep
+  it. The page of `ikarita open`, a page in a file and a shared page have it.
+
 # Decisions covered
 
 | Decision | Where in this file |
@@ -437,6 +473,8 @@ The card can become large (D102).
 | D96 | When the card shows |
 | D98 | When the card shows |
 | D102 | The large card |
+| D1076 | The folded card |
+| D1077 | Entry points and pages |
 | D117 | What it does |
 | D146 | A place in the code |
 | D147 | What it does (the labels of the two texts of a crate) |

@@ -11,7 +11,7 @@ function startShare(button, tip, position, mode) {
     clearTimeout(timer);
     timer = setTimeout(() => { tip.hidden = true; }, 6000);
   };
-  button.addEventListener('click', () => {
+  on(button, 'click', () => {
     const copied = fullAddress(position());
     const who = mode === 'shared'
       ? ' Each person who has this link can open the map.'

@@ -116,6 +116,22 @@ test('Close and a click on the map close the legend of a shared page (12c, D1075
   expect(await problems()).toEqual([]);
 });
 
+test('the card of a shared page folds to one line and comes back (12e, D1076)', async ({ page }) => {
+  const problems = await watch(page);
+  await openMap(page, link('fleet'));
+  await page.locator('#map .boxes > .box').first().click();
+  const card = page.locator('.card');
+  const hash = await page.evaluate(() => window.location.hash);
+  await card.getByRole('button', { name: 'Fold the card' }).press('Enter');
+  await expect(card.getByRole('button', { name: 'Show the card' })).toBeFocused();
+  await expect(card.locator('.card-section').first()).toBeHidden();
+  await expect(card.locator('h2')).toBeVisible();
+  expect(await page.evaluate(() => window.location.hash)).toBe(hash);
+  await page.keyboard.press('Enter');
+  await expect(card.locator('.card-section').first()).toBeVisible();
+  expect(await problems()).toEqual([]);
+});
+
 test('a link opens at its position, with the line of a shared page', async ({ page }) => {
   const problems = await watch(page);
   const snapshot = JSON.parse(fs.readFileSync(share('fleet').plain, 'utf8'));

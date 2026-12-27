@@ -19,7 +19,7 @@ function folderGroup(place, part, look) {
       element('div', 'label', part.label),
       element('div', 'summary', [look.counts && insideCounts(look.counts), look.items]),
       markWord('stale-word'),
-      element('div', 'l4', [element('span', 'badges'), insideButton(look.insideCount, look.open)]),
+      element('div', 'l4', [element('span', 'badges'), insideButton(look)]),
     ]),
     svgElement('title', {}, `folder ${part.label}`),
   ]);

@@ -51,11 +51,11 @@ test('the card of a service has its facts, what the code does not prove, and the
   expect(await sectionTitles(page)).toEqual(['Used for', 'Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
   // The large card: Facts, then Not known from the code, then Code in the
   // first column; Uses and Used by in the second.
-  await card(page).locator('.card-size').click();
+  await card(page).locator('.card-size:not(.card-fold)').click();
   const top = (cls) => card(page).locator(`.${cls} .card-heading`).evaluate((node) => node.getBoundingClientRect().top);
   expect(await top('about')).toBeLessThan(await top('not-known'));
   expect(await top('not-known')).toBeLessThan(await top('code'));
-  await card(page).locator('.card-size').click();
+  await card(page).locator('.card-size:not(.card-fold)').click();
   await selectBox(page, 'database:postgresql');
   await expect(card(page).locator('.card-kind .role-sign')).toHaveCount(0);
   await expect(card(page).locator('.not-known li')).toHaveText(NOT_KNOWN.data);

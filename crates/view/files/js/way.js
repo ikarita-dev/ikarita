@@ -11,7 +11,7 @@ function tableWords(word, names, room) {
 // What each box says: the numbers of its steps, its files and its tables.
 // `hidden` are the files with no box, each with the frame around it.
 function wayBoxes(svg, way, places, world) {
-  const boxes = [...svg.querySelectorAll('.box:not(.path-box)')].map((box) => ({ box, part: world.parts.get(box.dataset.part), steps: new Set(), kinds: new Set(), files: [], names: {}, calls: new Set() })).filter(({ part }) => part);
+  const boxes = nodes(svg, '.box:not(.path-box)').map((box) => ({ box, part: world.parts.get(box.dataset.part), steps: new Set(), kinds: new Set(), files: [], names: {}, calls: new Set() })).filter(({ part }) => part);
   // A box before the open folder around it: the name of a module is no path.
   const isFrame = ({ box }) => box.matches('.open-folder');
   const holders = boxes.filter(({ part }) => part.role !== 'data' && part.role !== 'outside').sort((a, b) => isFrame(a) - isFrame(b) || pathOf(b.part).length - pathOf(a.part).length);
@@ -75,7 +75,7 @@ function paintBox(own, way, title) {
     if (files.length > 0) line.append(element('span', 'item-text', words[0]?.text));
   } else if (top) {
     top.prepend(wayNumbers(steps));
-    for (const old of box.querySelectorAll('.summary, .fact-line')) old.remove();
+    for (const old of nodes(box, '.summary, .fact-line')) old.remove();
     const rows = element('div', 'summary way-lines', words.map(({ text }) => element('div', null, text)));
     label.after(rows);
     // A box keeps its size: the least important words go when they do not
@@ -97,7 +97,7 @@ function paintBox(own, way, title) {
 function paintHidden(svg, hidden) {
   const rows = new Map();
   for (const { frame, path, number } of hidden) {
-    const row = [...svg.querySelectorAll('.frame-row')].find(({ dataset: { path: own } }) => path === own || (own.endsWith('/') && path.startsWith(own)))
+    const row = nodes(svg, '.frame-row').find(({ dataset: { path: own } }) => path === own || (own.endsWith('/') && path.startsWith(own)))
       || svg.querySelector(`.more-row[data-part="${CSS.escape(frame.part.name)}"]`);
     if (!row) continue;
     if (!rows.has(row)) rows.set(row, { steps: new Set(), paths: new Set(), inside: path.slice(pathOf(frame.part).length + 1) });
@@ -139,15 +139,15 @@ function paintFlow(svg, { boxes: all, request, flow }, says, world) {
     const around = ({ look, x, y, width, height }) => look === 'frame' && wayIn.x >= x && wayIn.x < x + width && wayIn.y >= y && wayIn.y < y + height;
     for (const place of [wayIn, ...boxes.filter(around)]) node(place).classList.add('on-way');
   }
-  const strong = boxes.filter((place) => node(place).classList.contains('on-way'));
-  [...svg.querySelectorAll('.shared')].forEach((group, index) => {
+  const strong = boxes.filter((place) => node(place).matches('.on-way'));
+  nodes(svg, '.shared').forEach((group, index) => {
     const own = sharedWay(flow.shared[index], (x, y) => strong.some(at(x, y)));
     group.classList.toggle('off-way', !own);
     if (!own) return;
     group.querySelector('.path').setAttribute('d', own.path);
     const ends = strong.filter((place) => own.to.some(({ x, y }) => at(x, y)(place))).map(({ part }) => isSureLine(null, part, says, world));
     group.classList.toggle('approximate', ends.includes(false) && !ends.includes(true));
-    group.querySelectorAll('.head').forEach((head, number) => { head.style.display = own.to.includes(flow.shared[index].arrows[number]) ? '' : 'none'; });
+    nodes(group, '.head').forEach((head, number) => { head.style.display = own.to.includes(flow.shared[index].arrows[number]) ? '' : 'none'; });
   });
 }
 
@@ -176,9 +176,9 @@ function paintWay(svg, way, title, places, world) {
   paintHidden(svg, hidden);
   const says = waySays(way);
   paintFlow(svg, places, says, world);
-  for (const box of svg.querySelectorAll('.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
-  const frames = new Set([...svg.querySelectorAll('.open-folder')].map((box) => box.dataset.part));
-  const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
+  for (const box of nodes(svg, '.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
+  const frames = new Set(nodes(svg, '.open-folder').map((box) => box.dataset.part));
+  const names = new Set(nodes(svg, '.box.on-way').map((box) => box.dataset.part));
   // A box that has only the routes sends the address to its code, or with no
   // code to its page.
   const sends = on.find(({ kinds }) => kinds.has('routes') && kinds.size === 1)?.part.name;
@@ -186,8 +186,8 @@ function paintWay(svg, way, title, places, world) {
   // An open folder asks a store only with a query of its own files. Its line
   // stays when no other box shows its own one: the way must be connected.
   const asksFrom = (from, to) => world.parts.get(to).role !== 'data' || says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path));
-  const lines = [...svg.querySelectorAll('.line:not(.quiet-line)')];
-  for (const node of svg.querySelectorAll('.line, .line-word[data-to]')) {
+  const lines = nodes(svg, '.line:not(.quiet-line)');
+  for (const node of nodes(svg, '.line, .line-word[data-to]')) {
     const { from, to } = node.dataset;
     // A quiet line shows which box calls a service.
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
@@ -210,10 +210,9 @@ function paintWay(svg, way, title, places, world) {
   }
   // The request goes to a box that is not on the way: the proxy (33g), or the
   // main file when the address is in a plugin, which has a line of its own.
-  const first = places.request && [...svg.querySelectorAll('.box:not(.path-box, .on-way)')].some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === places.request.arrow.x && places.request.arrow.y >= y && places.request.arrow.y <= y + height));
+  const first = places.request && nodes(svg, '.box:not(.path-box, .on-way)').some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === places.request.arrow.x && places.request.arrow.y >= y && places.request.arrow.y <= y + height));
   if (first) svg.querySelector('.request:not(.shared)').classList.add('off-way');
   const sentBy = way.items.filter(({ kind }) => kind === 'routes').flatMap(({ uses }) => uses.map(({ path }) => path));
-  for (const line of svg.querySelectorAll('.request[data-part]')) line.classList.toggle('off-way', !sentBy.some(holdsPath(world.parts.get(line.dataset.part), world)));
-  const all = (own) => [...svg.querySelectorAll(own)];
-  return { boxes: all('.box.on-way:not(.open-folder), .more-row.on-way'), lines: all('.line.on-way, .line-word.on-way, .request:not(.off-way)') };
+  for (const line of nodes(svg, '.request[data-part]')) line.classList.toggle('off-way', !sentBy.some(holdsPath(world.parts.get(line.dataset.part), world)));
+  return { boxes: nodes(svg, '.box.on-way:not(.open-folder), .more-row.on-way'), lines: nodes(svg, '.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }

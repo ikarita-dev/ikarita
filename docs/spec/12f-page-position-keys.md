@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:42:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -282,6 +282,9 @@ their button stays `Share position` and sends nothing.
   the focus stays on the box; Tab reaches the card.
 - When `Close` or Escape closes the legend panel and the focus is in it, the
   focus goes to the button `Legend` (D1075).
+- `Fold the card` and `Show the card` are one button, so the focus stays on it
+  ([12e](/spec/12e-page-card.md), D1076). Escape on a folded card removes the
+  selection, as on the complete one: it does not show the card.
 - The page has no other key. It never takes a key that the browser uses
   (Ctrl, Cmd or Alt with a key).
 

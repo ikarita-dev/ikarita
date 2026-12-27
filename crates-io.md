@@ -148,9 +148,13 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 ## New since `0.1.0-alpha.46`
 
-**The legend is easy to close.** Before, only a second click on `Legend` or the Escape key
-closed it, and nothing said so. Now the panel has a button `Close`, and a click on the map
-closes it too.
+**You can look behind the card.** The button `Fold the card` makes it one line. The selected
+box, its green lines and the place of the map stay.
+
+**You can follow a URL from the card of its page,** with a button such as `Follow /bikes`: the
+map then shows only what this URL uses.
+
+**The legend is easy to close,** with its button `Close` or a click on the map.
 
 `0.1.0-alpha.46` added [a comment in each pull
 request](https://ikarita.dev/guide/keep-it-current#pull-request): it says what changed and

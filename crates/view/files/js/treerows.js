@@ -14,7 +14,7 @@ const OUTSIDE = '//';
 // Gives a part the path of its code, which only its row has.
 function treeModel(data, changed) {
   const { words, rows } = data.tree;
-  const parts = [...data.now.parts, ...(data.change ? data.change.removedParts : [])];
+  const parts = [...data.now.parts, ...(data.change?.removedParts || [])];
   const left = new Set(changed ? parts : data.now.parts);
   const nodes = new Map();
   // The rows by their path (D759).

@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -91,7 +91,7 @@ _Avoid_: Ghost, placeholder, left-out folder
 The detail of one selected part: its name, kind, output, what it does, its
 tags, entry points and pages, its neighbours, and the link to its code.
 The card is small, over the right side of the map, or large, over the
-stage.
+stage. A **folded** card is one line, so that a person sees what is behind it.
 _Avoid_: Pane, panel, tooltip, sidebar, detail page
 
 **Uses**:

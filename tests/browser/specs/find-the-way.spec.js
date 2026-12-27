@@ -9,7 +9,7 @@ const APP = 'sel=php-app:.';
 const CONTROLLERS = 'php-folder:src/Controller';
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
 const card = (page) => page.locator('.card');
-const address = (page, label) => card(page).getByRole('button', { name: label, exact: true });
+const address = (page, label) => card(page).getByRole('button', { name: `Follow ${label.replace(/^ANY /, '')}`, exact: true });
 const field = (page) => card(page).getByRole('textbox', { name: 'Paste or type a URL' });
 const follows = async (page, label) => {
   await expect(page.locator('#map.follows')).toHaveCount(1);
@@ -19,7 +19,7 @@ const follows = async (page, label) => {
 test('the card of the App: one click on an address follows it, and its place stays a place', async ({ page }) => {
   const watched = await watch(page, pages().workshop);
   await open(page, pages().workshop, APP);
-  const row = card(page).locator('.entry', { hasText: 'ANY /repairs/{id}/close' });
+  const row = card(page).locator('.entry', { hasText: 'Follow /repairs/{id}/close' });
   await expect(row.locator('.entry-place .place')).toHaveText(/RepairsController\.php:\d+$/);
   // The file is on its own line, with no dot before it.
   await expect(row.locator('.entry-place .owner')).toHaveText('PHP file RepairsController.php');

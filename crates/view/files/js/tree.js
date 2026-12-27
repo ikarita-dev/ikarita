@@ -37,7 +37,7 @@ function makeTree(aside, world) {
   // no row; one row can have more than one key.
   const keyOf = (name) => (nodeOf(name) || (nodeOf('').carries === name ? nodeOf('') : { key: null })).key;
   const rowOf = (key) => (key === null ? null : tree.querySelector(`[data-key="${CSS.escape(key)}"]`));
-  const rows = () => [...tree.querySelectorAll('.row')];
+  const rows = () => nodes(tree, '.row');
   // From the repository down.
   const above = (name) => {
     const keys = [];
@@ -119,7 +119,7 @@ function makeTree(aside, world) {
   // A box under the pointer marks its row, or with a dashed line its
   // nearest row that shows (D94).
   function markFromMap(part, on) {
-    for (const item of tree.querySelectorAll('.lit, .hint')) item.classList.remove('lit', 'hint');
+    for (const item of nodes(tree, '.lit, .hint')) item.classList.remove('lit', 'hint');
     lit = on ? part : null;
     if (!on) return;
     if (rowOf(keyOf(part))) rowOf(keyOf(part)).classList.add('lit');
@@ -200,7 +200,7 @@ function makeTree(aside, world) {
 
   // No `dblclick`: the first click drew the rows again. A double click
   // opens a part with parts inside.
-  tree.addEventListener('click', (event) => {
+  on(tree, 'click', (event) => {
     const item = event.target.closest('.row');
     if (!item) return;
     const key = item.dataset.key;
@@ -210,7 +210,7 @@ function makeTree(aside, world) {
     if (chevron) toggle(key);
     else act(key, event);
   });
-  tree.addEventListener('keydown', (event) => {
+  on(tree, 'keydown', (event) => {
     const item = event.target.closest('.row');
     if (!item || event.ctrlKey || event.metaKey || event.altKey) return;
     const all = rows();

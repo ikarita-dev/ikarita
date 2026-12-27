@@ -33,7 +33,7 @@ function svgElement(tag, attributes, content) {
 
 function actionButton(className, content, act, attributes) {
   const node = element('button', className, content, { type: 'button', ...attributes });
-  node.addEventListener('click', act);
+  on(node, 'click', act);
   return node;
 }
 
@@ -43,6 +43,9 @@ function once(make) {
 }
 
 const byId = (id) => document.getElementById(id);
+
+const nodes = (root, selector) => [...root.querySelectorAll(selector)];
+const on = (node, type, act, options) => node.addEventListener(type, act, options);
 
 function keep(key, value) {
   try {
@@ -62,9 +65,7 @@ function kept(key) {
 }
 
 function onHover(node, light) {
-  for (const [type, on] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) {
-    node.addEventListener(type, light(on));
-  }
+  for (const [type, isOver] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) on(node, type, light(isOver));
 }
 
 function plural(count, one, many = `${one}s`) {
@@ -607,9 +608,11 @@ const ROLE_SIGNS = {
   folder: [null, ['M0.5 1.5H4L5.5 3H10.5V9.5H0.5Z']],
 };
 
+const signOf = (part) => part.word !== 'file' && ROLE_SIGNS[part.role];
+
 function kindNodes(part) {
   const word = element('span', 'kind', part.word);
-  const sign = part.word !== 'file' && ROLE_SIGNS[part.role];
+  const sign = signOf(part);
   return sign ? [roleSign(part.role, sign[0]), word] : [word];
 }
 
@@ -622,8 +625,8 @@ function roleSign(role, name) {
 }
 
 function partName(part) {
-  const sign = part.word !== 'file' && ROLE_SIGNS[part.role];
-  return `${part.word} ${part.label}${sign && sign[0] ? `, ${sign[0]}` : ''}`;
+  const sign = signOf(part);
+  return `${part.word} ${part.label}${sign?.[0] ? `, ${sign[0]}` : ''}`;
 }
 
 const boxShape = ({ width, height }, r = 2.5) => svgElement('path', { class: 'shape', d: roundedRectangle(width, height, r) });
@@ -927,14 +930,14 @@ function outsideText(part) {
   ];
 }
 
-const insideButton = (count, open) => markButton(`${count} inside`, open, 'Open: show the parts inside');
+const insideButton = ({ insideCount: count, open }) => count > 0 && markButton(`${count} inside`, open, 'Open: show the parts inside');
 
 function markButton(text, act, title) {
   const button = actionButton('inside', [text, element('span', 'sign', '›')], (event) => {
     event.stopPropagation();
     act();
   }, { tabindex: -1, title });
-  button.addEventListener('dblclick', (event) => event.stopPropagation());
+  on(button, 'dblclick', (event) => event.stopPropagation());
   return button;
 }
 
@@ -952,7 +955,7 @@ function boxGroup(place, part, look) {
   if (look.outside) classes.push('outside');
   if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   const label = partName(part);
-  const ending = look.insideCount > 0 && insideButton(look.insideCount, look.open);
+  const ending = insideButton(look);
   return svgElement('g', boxAttributes(place, classes.join(' '), label, part.name), [
     svgElement('path', { class: 'shape', d: path }),
     extra && svgElement('path', { class: 'shape-extra', d: extra }),
@@ -976,7 +979,7 @@ function folderGroup(place, part, look) {
       element('div', 'label', part.label),
       element('div', 'summary', [look.counts && insideCounts(look.counts), look.items]),
       markWord('stale-word'),
-      element('div', 'l4', [element('span', 'badges'), insideButton(look.insideCount, look.open)]),
+      element('div', 'l4', [element('span', 'badges'), insideButton(look)]),
     ]),
     svgElement('title', {}, `folder ${part.label}`),
   ]);
@@ -1009,7 +1012,7 @@ function itemGroup(place, part, look) {
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
   const head = [pathName(place.name, 'label', frame), markWord('mark-word'), markWord('stale-word')];
-  const end = frame && !place.text ? look.insideCount > 0 && insideButton(look.insideCount, look.open)
+  const end = frame && !place.text ? insideButton(look)
     : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgElement('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
     boxShape(place, frame ? 8 : 2.5),
@@ -1109,7 +1112,7 @@ function flowBox(place, part, look) {
     boxShape(place),
     placedText(place, '', [
       element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
-        place.aside ? element('span', 'aside-word', place.aside) : look.insideCount > 0 && insideButton(look.insideCount, look.open)]),
+        place.aside ? element('span', 'aside-word', place.aside) : insideButton(look)]),
       element('div', 'label', pathName(place.name, 'label').slice(1)),
       markWord('stale-word'),
       lines.map((line, at) => element('div', 'fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
@@ -1266,7 +1269,7 @@ function pathGroup(places, all, open, go, texts) {
       placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),
       svgElement('title', {}, text),
     ]);
-    if (!last) group.addEventListener('click', () => go(item.name));
+    if (!last) on(group, 'click', () => go(item.name));
     nodes.push(group);
   });
   return svgElement('g', { class: 'path-row' }, nodes);
@@ -1331,11 +1334,11 @@ function drawLevel(svg, view, entering) {
 }
 
 function boxesOf(svg, name) {
-  return [...svg.querySelectorAll('.box')].filter((box) => box.dataset.part === name);
+  return nodes(svg, '.box').filter((box) => box.dataset.part === name);
 }
 
 function linesOf(svg, name) {
-  return [...svg.querySelectorAll('.line')]
+  return nodes(svg, '.line')
     .filter((line) => line.dataset.from === name || line.dataset.to === name);
 }
 
@@ -1348,14 +1351,14 @@ function markOnePart(svg) {
 }
 
 function lightPart(svg, name, on, impact) {
-  for (const node of svg.querySelectorAll('.box.lit, .line.lit')) node.classList.remove('lit');
+  for (const node of nodes(svg, '.box.lit, .line.lit')) node.classList.remove('lit');
   const kept = on ? null : svg.querySelector('.box:focus-visible');
   const part = kept ? kept.dataset.part : on && name;
   const way = part && impact?.boxes.has(part) ? wayTo(impact, part) : null;
   svg.classList.toggle('shows-way', way !== null);
   if (part) {
-    for (const box of svg.querySelectorAll('.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');
-    const lines = way ? [...svg.querySelectorAll('.line')].filter((line) => way.lines.has(keyOf(line))) : linesOf(svg, part);
+    for (const box of nodes(svg, '.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');
+    const lines = way ? nodes(svg, '.line').filter((line) => way.lines.has(keyOf(line))) : linesOf(svg, part);
     for (const line of lines) line.classList.add('lit');
     raiseLines(lines);
   }
@@ -1363,13 +1366,13 @@ function lightPart(svg, name, on, impact) {
 }
 
 function showSelection(svg, name, lines) {
-  for (const box of svg.querySelectorAll('.box')) {
+  for (const box of nodes(svg, '.box')) {
     const chosen = box.dataset.part === name;
     box.classList.toggle('selected', chosen);
     box.setAttribute('aria-pressed', chosen);
   }
   const chosen = name === null || !lines ? [] : linesOf(svg, name);
-  for (const line of svg.querySelectorAll('.line')) line.classList.toggle('chosen', chosen.includes(line));
+  for (const line of nodes(svg, '.line')) line.classList.toggle('chosen', chosen.includes(line));
   raiseLines(chosen);
   markOnePart(svg);
 }
@@ -1379,14 +1382,13 @@ const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
 
 function clearMarks(svg) {
   svg.classList.remove('has-focus', 'many-marks', 'shows-way', 'shows-commit');
-  for (const node of svg.querySelectorAll('.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
-  for (const word of svg.querySelectorAll('.mark-word, .stale-word')) {
+  for (const node of nodes(svg, '.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
+  for (const word of nodes(svg, '.mark-word, .stale-word')) {
     word.hidden = true;
     word.textContent = '';
   }
-  for (const sign of svg.querySelectorAll('.line > .sign')) sign.remove();
-  for (const count of svg.querySelectorAll('.route-count')) count.remove();
-  for (const box of svg.querySelectorAll('.box')) {
+  for (const node of nodes(svg, '.line > .sign, .route-count')) node.remove();
+  for (const box of nodes(svg, '.box')) {
     box.classList.remove('counted');
     sayBox(box, '');
   }
@@ -1417,7 +1419,7 @@ function countBox(box, words) {
 function markBox(box, mark) {
   box.classList.add('marked', ...mark.classes);
   const word = box.querySelector('.mark-word');
-  const path = box.classList.contains('path-box');
+  const path = box.matches('.path-box');
   word.textContent = path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word;
   word.dataset.word = mark.word;
   if (path) box.ownerSVGElement.querySelector('.frame').classList.add('marked', ...mark.classes);
@@ -1458,12 +1460,12 @@ function isShownByRows({ dataset: own }, lines, parts, relations) {
 
 function paintChange(svg, marks, frame, parts, relations) {
   clearMarks(svg);
-  for (const box of svg.querySelectorAll('.box')) {
-    const mark = box.classList.contains('open-part') ? marks.open : marks.boxes.get(box.dataset.part);
+  for (const box of nodes(svg, '.box')) {
+    const mark = box.matches('.open-part') ? marks.open : marks.boxes.get(box.dataset.part);
     if (mark) markBox(box, { classes: [mark.cls], word: mark.word, stale: mark.stale });
   }
   const marked = [];
-  for (const line of svg.querySelectorAll('.line')) {
+  for (const line of nodes(svg, '.line')) {
     const change = marks.lines.get(keyOf(line));
     if (change !== 'new' && change !== 'removed') continue;
     line.classList.add('marked', change === 'new' ? 'm-new' : 'm-removed');
@@ -1481,10 +1483,10 @@ function paintImpact(svg, impact) {
   if (impact === null) return;
   svg.classList.add('has-focus');
   const classes = (mark) => [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'];
-  const labels = new Map([...svg.querySelectorAll('.box')].map((box) => [box.dataset.part, (box.querySelector('.label') || box).textContent]));
-  for (const box of svg.querySelectorAll('.box')) {
+  const labels = new Map(nodes(svg, '.box').map((box) => [box.dataset.part, (box.querySelector('.label') || box).textContent]));
+  for (const box of nodes(svg, '.box')) {
     const name = box.dataset.part;
-    const mark = box.classList.contains('open-part') ? null : impact.boxes.get(name);
+    const mark = box.matches('.open-part') ? null : impact.boxes.get(name);
     if (mark) {
       markBox(box, {
         classes: classes(mark),
@@ -1493,19 +1495,16 @@ function paintImpact(svg, impact) {
         way: !mark.direct && wayWords(impact, name, (part) => labels.get(part)),
         stale: false,
       });
-    } else if (!impact.inside(name) && !box.classList.contains('open-part')) {
+    } else if (!impact.inside(name) && !box.matches('.open-part')) {
       box.classList.add('dim');
     }
   }
-  const marked = [];
-  for (const line of svg.querySelectorAll('.line')) {
+  for (const line of nodes(svg, '.line')) {
     const mark = impact.lines.get(keyOf(line));
-    if (!mark) continue;
-    line.classList.add('marked', ...classes(mark));
-    marked.push(line);
+    if (mark) line.classList.add('marked', ...classes(mark));
   }
-  raiseLines(marked.filter((line) => line.classList.contains('indirect')));
-  const direct = marked.filter((line) => line.classList.contains('direct'));
+  raiseLines(nodes(svg, '.line.indirect'));
+  const direct = nodes(svg, '.line.direct');
   svg.classList.toggle('many-marks', impact.seeds.size > 1 && direct.length > FULL_LINES);
   raiseLines(direct);
 }
@@ -1530,14 +1529,13 @@ function samplesOf(path, d) {
 
 function motionBefore(svg) {
   motionRun += 1;
-  const boxes = new Map();
-  for (const box of svg.querySelectorAll('.boxes > .box')) boxes.set(box.dataset.part, box.getAttribute('transform'));
+  const boxes = new Map(nodes(svg, '.boxes > .box').map((box) => [box.dataset.part, box.getAttribute('transform')]));
   const lines = new Map();
-  for (const line of svg.querySelectorAll('.lines > .line')) {
+  for (const line of nodes(svg, '.lines > .line')) {
     lines.set(keyOf(line), { d: line.querySelector('.path').getAttribute('d'), head: line.querySelector('.head').getAttribute('d') });
   }
   const frame = svg.querySelector('.frame');
-  return { boxes, lines, frame: frame && frame.getAttribute('height'), view: svg.getAttribute('viewBox') };
+  return { boxes, lines, frame: frame?.getAttribute('height'), view: svg.getAttribute('viewBox') };
 }
 
 function motionSteps(svg, before) {
@@ -1545,7 +1543,7 @@ function motionSteps(svg, before) {
   const comeIn = (nodes) => steps.push((p) => {
     for (const node of nodes) fade(node, p, Math.max(0, 2 * p - 1));
   });
-  for (const box of svg.querySelectorAll('.boxes > .box')) {
+  for (const box of nodes(svg, '.boxes > .box')) {
     const old = before.boxes.get(box.dataset.part);
     const now = box.getAttribute('transform');
     if (old === undefined) comeIn([box]);
@@ -1555,18 +1553,18 @@ function motionSteps(svg, before) {
       steps.push((p, e) => box.setAttribute('transform', p < 1 ? `translate(${between(ax, bx, e)} ${between(ay, by, e)})` : now));
     }
   }
-  for (const line of svg.querySelectorAll('.lines > .line')) {
+  for (const line of nodes(svg, '.lines > .line')) {
     const old = before.lines.get(keyOf(line));
     const path = line.querySelector('.path');
     const d = path.getAttribute('d');
-    if (old === undefined) comeIn(line.querySelectorAll('.path, .head, .sign'));
+    if (old === undefined) comeIn(nodes(line, '.path, .head, .sign'));
     else if (old.d !== d) {
       const from = samplesOf(path, old.d);
       const points = samplesOf(path, d);
       const head = line.querySelector('.head');
       const [ax, ay] = numbersOf(old.head);
       const [bx, by] = numbersOf(head.getAttribute('d'));
-      const signs = line.querySelectorAll('.sign');
+      const signs = nodes(line, '.sign');
       steps.push((p, e) => {
         path.setAttribute('d', p < 1 ? `M${points.map((b, i) => `${between(from[i].x, b.x, e)} ${between(from[i].y, b.y, e)}`).join('L')}` : d);
         if (p < 1) head.setAttribute('transform', `translate(${(ax - bx) * (1 - e)} ${(ay - by) * (1 - e)})`);
@@ -1576,7 +1574,7 @@ function motionSteps(svg, before) {
     }
   }
   const frame = svg.querySelector('.frame');
-  const height = frame && frame.getAttribute('height');
+  const height = frame?.getAttribute('height');
   if (frame && before.frame && before.frame !== height) {
     steps.push((p, e) => frame.setAttribute('height', p < 1 ? between(+before.frame, +height, e) : height));
   }
@@ -1742,13 +1740,13 @@ function makeCamera(stage, svg, percent, room) {
     active = on;
     stage.classList.toggle('active', on);
   };
-  document.addEventListener('pointerdown', (event) => {
+  on(document, 'pointerdown', (event) => {
     const inside = stage.contains(event.target);
     if (!(inside && event.pointerType === 'touch')) activate(inside);
   }, true);
-  window.addEventListener('blur', () => activate(false));
+  on(window, 'blur', () => activate(false));
 
-  stage.addEventListener('wheel', (event) => {
+  on(stage, 'wheel', (event) => {
     if (!active || event.target.closest('.card, .legend')) return;
     event.preventDefault();
     const box = stage.getBoundingClientRect();
@@ -1764,6 +1762,9 @@ function makeCamera(stage, svg, percent, room) {
     follow,
     isAutomatic: () => automatic,
     roomChanged: () => automatic && fitRoom !== room(),
+    keepRoom() {
+      fitRoom = room();
+    },
     isActive: () => framed && active,
     release: () => activate(false),
     scaleAtCentre,
@@ -1808,7 +1809,7 @@ const PRESSED = '.box, .crumb, .more-row';
 function followDrag(svg, camera, onClick) {
   const framed = inFrame();
   let press = null;
-  svg.addEventListener('pointerdown', (event) => {
+  on(svg, 'pointerdown', (event) => {
     if (event.button !== 0 || event.target.closest(PRESSED)) return;
     const still = framed && event.pointerType === 'touch';
     press = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false, still };
@@ -1818,7 +1819,7 @@ function followDrag(svg, camera, onClick) {
     } catch (error) {
     }
   });
-  svg.addEventListener('pointermove', (event) => {
+  on(svg, 'pointermove', (event) => {
     if (!press || press.still) return;
     if (!press.moved && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 3) {
       press.moved = true;
@@ -1837,8 +1838,8 @@ function followDrag(svg, camera, onClick) {
     svg.classList.remove('moving');
     if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
   };
-  svg.addEventListener('pointerup', (event) => end(event, true));
-  svg.addEventListener('pointercancel', (event) => end(event, false));
+  on(svg, 'pointerup', (event) => end(event, true));
+  on(svg, 'pointercancel', (event) => end(event, false));
 }
 
 function showFacts(node, level, buttons, notRead, parts) {
@@ -1905,7 +1906,7 @@ function showNote(node, data, change, state, notices, impact, label, routes) {
   node.replaceChildren();
   append(node, [
     data.mode !== 'local' && snapshotLine(data),
-    view === 'change' && changeSummary(data, change ? change.level(state.open) : null),
+    view === 'change' && changeSummary(data, change?.level(state.open)),
     view === 'impact' && sel === null && help('Select a part to see what can break if you change it.'),
     view === 'impact' && impact && impactLine(label, impact, routes),
     view !== 'impact' && byId('map').matches('.many-lines') && help('Select a part to see its lines.'),
@@ -2003,14 +2004,14 @@ function showLegend(node, button, data, view, places, follows) {
   );
 }
 
-const tabs = () => document.querySelectorAll('#views [role="tab"]');
+const tabs = () => nodes(document, '#views [role="tab"]');
 
 function showTabs(view) {
   for (const tab of tabs()) tab.setAttribute('aria-selected', tab.dataset.view === view);
 }
 
 function startTabs(show) {
-  for (const tab of tabs()) tab.addEventListener('click', () => show(tab.dataset.view));
+  for (const tab of tabs()) on(tab, 'click', () => show(tab.dataset.view));
 }
 
 function makeLegendButton(panel, draw) {
@@ -2029,10 +2030,10 @@ function makeLegendButton(panel, draw) {
 
 function startGround() {
   const root = document.documentElement;
-  const buttons = [...document.querySelectorAll('#ground button')];
+  const buttons = nodes(document, '#ground button');
   const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.ground === root.dataset.ground));
   for (const button of buttons) {
-    button.addEventListener('click', () => {
+    on(button, 'click', () => {
       root.dataset.ground = button.dataset.ground;
       keep('ikarita.ground', button.dataset.ground);
       show();
@@ -2078,7 +2079,7 @@ function startPartsButton(button, main, aside, changed) {
     main.classList.toggle('no-aside', !on);
     button.setAttribute('aria-pressed', on);
   };
-  button.addEventListener('click', () => {
+  on(button, 'click', () => {
     shown = held || !shown;
     held = false;
     keep(TREE_KEY, shown ? 'shown' : 'hidden');
@@ -2106,7 +2107,7 @@ const OUTSIDE = '//';
 
 function treeModel(data, changed) {
   const { words, rows } = data.tree;
-  const parts = [...data.now.parts, ...(data.change ? data.change.removedParts : [])];
+  const parts = [...data.now.parts, ...(data.change?.removedParts || [])];
   const left = new Set(changed ? parts : data.now.parts);
   const nodes = new Map();
   const paths = new Map();
@@ -2234,7 +2235,7 @@ function makeTree(aside, world) {
   const nodeOf = (key) => model().nodes.get(key);
   const keyOf = (name) => (nodeOf(name) || (nodeOf('').carries === name ? nodeOf('') : { key: null })).key;
   const rowOf = (key) => (key === null ? null : tree.querySelector(`[data-key="${CSS.escape(key)}"]`));
-  const rows = () => [...tree.querySelectorAll('.row')];
+  const rows = () => nodes(tree, '.row');
   const above = (name) => {
     const keys = [];
     const start = nodeOf(keyOf(name));
@@ -2309,7 +2310,7 @@ function makeTree(aside, world) {
   }
 
   function markFromMap(part, on) {
-    for (const item of tree.querySelectorAll('.lit, .hint')) item.classList.remove('lit', 'hint');
+    for (const item of nodes(tree, '.lit, .hint')) item.classList.remove('lit', 'hint');
     lit = on ? part : null;
     if (!on) return;
     if (rowOf(keyOf(part))) rowOf(keyOf(part)).classList.add('lit');
@@ -2378,7 +2379,7 @@ function makeTree(aside, world) {
     item.focus();
   };
 
-  tree.addEventListener('click', (event) => {
+  on(tree, 'click', (event) => {
     const item = event.target.closest('.row');
     if (!item) return;
     const key = item.dataset.key;
@@ -2388,7 +2389,7 @@ function makeTree(aside, world) {
     if (chevron) toggle(key);
     else act(key, event);
   });
-  tree.addEventListener('keydown', (event) => {
+  on(tree, 'keydown', (event) => {
     const item = event.target.closest('.row');
     if (!item || event.ctrlKey || event.metaKey || event.altKey) return;
     const all = rows();
@@ -2508,7 +2509,7 @@ function entrySection(part, world) {
     element('div', 'entry-head', [
       element('span', 'badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
       numberOf(item) === undefined ? element('span', 'entry-label', breakable(item.label))
-        : actionButton('entry-label part-link', breakable(item.label), (event) => world.follow(numberOf(item), event.detail === 0), { title: 'Follow this address' }),
+        : actionButton('entry-label card-button', ['Follow ', breakable(item.label.replace(/^ANY /, ''))], followRoute(owner, numberOf(item), world)),
       change && element('span', `item-chip m-${change}`, change),
     ]),
     element('div', 'entry-place', [owner !== part && element('div', null, partLink(owner, 'owner', world.go)), placeNode(world.links, item.place, change === 'removed')]),
@@ -2619,9 +2620,9 @@ function findSection(name, title, hint, rowsOf, cls) {
     append(list, size > 0 ? rows : element('p', 'none-here', 'No route of this app has this URL.'));
     card.querySelector('.count-chip').textContent = size;
   };
-  field.addEventListener('input', draw);
-  field.addEventListener('keydown', (event) => {
-    const all = [...list.querySelectorAll(cls)];
+  on(field, 'input', draw);
+  on(field, 'keydown', (event) => {
+    const all = nodes(list, cls);
     const only = all.length > 1 ? all.filter((row) => !row.textContent.includes('*')) : all;
     if (event.key !== 'Enter' || only.length !== 1) return;
     event.preventDefault();
@@ -2857,7 +2858,7 @@ const answers = (part, world) => insideParts(part.name, world.parts).concat(part
   .some((own) => own.entryPoints.some((item) => item.interface === 'rest') || (own.pages.length > 0 && world.reach.routes.some((route) => route.page && !route.left && route.owner === own)));
 
 function markRows(svg, { changed, signs }) {
-  for (const row of svg.querySelectorAll('.frame-row')) {
+  for (const row of nodes(svg, '.frame-row')) {
     const { path } = row.dataset;
     const marked = path.endsWith('/') ? [...changed, ...signs].some((file) => file.startsWith(path)) : changed.has(path) || signs.has(path);
     if (marked) row.firstChild.replaceWith(element('span', 'row-sign', '~', { title: 'changed' }));
@@ -2868,14 +2869,14 @@ function paintReach(svg, world, chosen) {
   const changed = world.view === 'change';
   if (!changed && !chosen) return;
   let focus = null;
-  for (const box of svg.querySelectorAll('.box:not(.path-box, .open-folder, .quiet-box, .dim)')) {
+  for (const box of nodes(svg, '.box:not(.path-box, .open-folder, .quiet-box, .dim)')) {
     const part = world.parts.get(box.dataset.part);
     const mine = part && appRoutes(part, world);
     if (!mine || !isFollowed(mine, world.reach) || box.querySelector('.address')) continue;
     const own = changed ? box.matches('.m-changed, .m-new') : part === chosen;
     let numbers = routeNumbers(part, world, changed && own);
     if (!own) {
-      if (!box.classList.contains('marked') || !(part.word === 'templates' || answers(part, world))) continue;
+      if (!box.matches('.marked') || !(part.word === 'templates' || answers(part, world))) continue;
       focus ||= routeNumbers(changed ? null : chosen, world, changed);
       numbers = new Map([...numbers].filter(([number]) => focus.has(number)).map(([number, sure]) => [number, sure && focus.get(number)]));
     }
@@ -2981,13 +2982,15 @@ const strongNames = (names) => names.map((name, at) => [at === 0 ? '' : at === n
 const pageName = (path) => path.replace(/^.*?\b(templates|views)\//, '');
 const useName = (step, name, world) => (step.kind === 'calls' ? world.parts.get(name).label : name);
 
+const folderOf = (path) => path.slice(0, path.lastIndexOf('/') + 1) || './';
+
 const MANY = 6;
 
 function tableList(names, { uses }, items) {
   const written = new Set(items.find(({ kind }) => kind === 'writes')?.names.map(({ name }) => name));
   const tables = new Map();
   for (const { path, name } of uses) {
-    const folder = path.slice(0, path.lastIndexOf('/') + 1) || './';
+    const folder = folderOf(path);
     if (!tables.has(folder)) tables.set(folder, new Set());
     tables.get(folder).add(name);
   }
@@ -3089,7 +3092,7 @@ function passedSection({ items, reached }, world) {
   const named = new Set(items.flatMap(({ uses }) => uses.map(({ path }) => path)));
   const folders = new Map();
   for (const path of reached.keys()) {
-    const folder = path.slice(0, path.lastIndexOf('/') + 1) || './';
+    const folder = folderOf(path);
     if (!named.has(path)) folders.set(folder, [...(folders.get(folder) || []), path]);
   }
   const all = [...folders].sort((a, b) => b[1].length - a[1].length || codeOrder(a[0], b[0]));
@@ -3131,7 +3134,7 @@ function tableWords(word, names, room) {
 }
 
 function wayBoxes(svg, way, places, world) {
-  const boxes = [...svg.querySelectorAll('.box:not(.path-box)')].map((box) => ({ box, part: world.parts.get(box.dataset.part), steps: new Set(), kinds: new Set(), files: [], names: {}, calls: new Set() })).filter(({ part }) => part);
+  const boxes = nodes(svg, '.box:not(.path-box)').map((box) => ({ box, part: world.parts.get(box.dataset.part), steps: new Set(), kinds: new Set(), files: [], names: {}, calls: new Set() })).filter(({ part }) => part);
   const isFrame = ({ box }) => box.matches('.open-folder');
   const holders = boxes.filter(({ part }) => part.role !== 'data' && part.role !== 'outside').sort((a, b) => isFrame(a) - isFrame(b) || pathOf(b.part).length - pathOf(a.part).length);
   const hidden = [];
@@ -3188,7 +3191,7 @@ function paintBox(own, way, title) {
     if (files.length > 0) line.append(element('span', 'item-text', words[0]?.text));
   } else if (top) {
     top.prepend(wayNumbers(steps));
-    for (const old of box.querySelectorAll('.summary, .fact-line')) old.remove();
+    for (const old of nodes(box, '.summary, .fact-line')) old.remove();
     const rows = element('div', 'summary way-lines', words.map(({ text }) => element('div', null, text)));
     label.after(rows);
     const text = box.querySelector('.text');
@@ -3206,7 +3209,7 @@ function paintBox(own, way, title) {
 function paintHidden(svg, hidden) {
   const rows = new Map();
   for (const { frame, path, number } of hidden) {
-    const row = [...svg.querySelectorAll('.frame-row')].find(({ dataset: { path: own } }) => path === own || (own.endsWith('/') && path.startsWith(own)))
+    const row = nodes(svg, '.frame-row').find(({ dataset: { path: own } }) => path === own || (own.endsWith('/') && path.startsWith(own)))
       || svg.querySelector(`.more-row[data-part="${CSS.escape(frame.part.name)}"]`);
     if (!row) continue;
     if (!rows.has(row)) rows.set(row, { steps: new Set(), paths: new Set(), inside: path.slice(pathOf(frame.part).length + 1) });
@@ -3244,15 +3247,15 @@ function paintFlow(svg, { boxes: all, request, flow }, says, world) {
     const around = ({ look, x, y, width, height }) => look === 'frame' && wayIn.x >= x && wayIn.x < x + width && wayIn.y >= y && wayIn.y < y + height;
     for (const place of [wayIn, ...boxes.filter(around)]) node(place).classList.add('on-way');
   }
-  const strong = boxes.filter((place) => node(place).classList.contains('on-way'));
-  [...svg.querySelectorAll('.shared')].forEach((group, index) => {
+  const strong = boxes.filter((place) => node(place).matches('.on-way'));
+  nodes(svg, '.shared').forEach((group, index) => {
     const own = sharedWay(flow.shared[index], (x, y) => strong.some(at(x, y)));
     group.classList.toggle('off-way', !own);
     if (!own) return;
     group.querySelector('.path').setAttribute('d', own.path);
     const ends = strong.filter((place) => own.to.some(({ x, y }) => at(x, y)(place))).map(({ part }) => isSureLine(null, part, says, world));
     group.classList.toggle('approximate', ends.includes(false) && !ends.includes(true));
-    group.querySelectorAll('.head').forEach((head, number) => { head.style.display = own.to.includes(flow.shared[index].arrows[number]) ? '' : 'none'; });
+    nodes(group, '.head').forEach((head, number) => { head.style.display = own.to.includes(flow.shared[index].arrows[number]) ? '' : 'none'; });
   });
 }
 
@@ -3276,14 +3279,14 @@ function paintWay(svg, way, title, places, world) {
   paintHidden(svg, hidden);
   const says = waySays(way);
   paintFlow(svg, places, says, world);
-  for (const box of svg.querySelectorAll('.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
-  const frames = new Set([...svg.querySelectorAll('.open-folder')].map((box) => box.dataset.part));
-  const names = new Set([...svg.querySelectorAll('.box.on-way')].map((box) => box.dataset.part));
+  for (const box of nodes(svg, '.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
+  const frames = new Set(nodes(svg, '.open-folder').map((box) => box.dataset.part));
+  const names = new Set(nodes(svg, '.box.on-way').map((box) => box.dataset.part));
   const sends = on.find(({ kinds }) => kinds.has('routes') && kinds.size === 1)?.part.name;
   const target = way.items.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
   const asksFrom = (from, to) => world.parts.get(to).role !== 'data' || says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path));
-  const lines = [...svg.querySelectorAll('.line:not(.quiet-line)')];
-  for (const node of svg.querySelectorAll('.line, .line-word[data-to]')) {
+  const lines = nodes(svg, '.line:not(.quiet-line)');
+  for (const node of nodes(svg, '.line, .line-word[data-to]')) {
     const { from, to } = node.dataset;
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
     if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), world)(target.uses[0].path)))) continue;
@@ -3302,12 +3305,11 @@ function paintWay(svg, way, title, places, world) {
     node.textContent = use;
     if (x + width <= line.getBBox().x + 2) node.setAttribute('x', x + width - node.getBBox().width);
   }
-  const first = places.request && [...svg.querySelectorAll('.box:not(.path-box, .on-way)')].some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === places.request.arrow.x && places.request.arrow.y >= y && places.request.arrow.y <= y + height));
+  const first = places.request && nodes(svg, '.box:not(.path-box, .on-way)').some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === places.request.arrow.x && places.request.arrow.y >= y && places.request.arrow.y <= y + height));
   if (first) svg.querySelector('.request:not(.shared)').classList.add('off-way');
   const sentBy = way.items.filter(({ kind }) => kind === 'routes').flatMap(({ uses }) => uses.map(({ path }) => path));
-  for (const line of svg.querySelectorAll('.request[data-part]')) line.classList.toggle('off-way', !sentBy.some(holdsPath(world.parts.get(line.dataset.part), world)));
-  const all = (own) => [...svg.querySelectorAll(own)];
-  return { boxes: all('.box.on-way:not(.open-folder), .more-row.on-way'), lines: all('.line.on-way, .line-word.on-way, .request:not(.off-way)') };
+  for (const line of nodes(svg, '.request[data-part]')) line.classList.toggle('off-way', !sentBy.some(holdsPath(world.parts.get(line.dataset.part), world)));
+  return { boxes: nodes(svg, '.box.on-way:not(.open-folder), .more-row.on-way'), lines: nodes(svg, '.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }
 
 function partsAbove(part, all) {
@@ -3384,6 +3386,8 @@ function limitSection(limits, links) {
 
 const LARGER = 'M9.5 6.5 13.5 2.5M9.5 2.5h4v4M6.5 9.5 2.5 13.5M2.5 9.5v4h4';
 const SMALLER = 'M13.5 2.5 9.5 6.5M9.5 2.5v4h4M2.5 13.5 6.5 9.5M2.5 9.5h4v4';
+const FOLD = 'M3 12.5h10';
+const UNFOLD = 'M4 6l4 4 4-4';
 
 function cardButton(text, primary, action) {
   return actionButton(primary ? 'card-button primary' : 'card-button', text, (event) => action(event.detail === 0));
@@ -3395,13 +3399,13 @@ function cardHead(part, removed, box, world) {
     element('div', 'card-kind', kindAndOutputs(part)),
   ]);
   const words = box && world.view !== 'structure'
-    ? [...box.querySelectorAll('.mark-word, .stale-word')].filter((word) => !word.hidden) : [];
+    ? nodes(box, '.mark-word, .stale-word').filter((word) => !word.hidden) : [];
   if (words.length > 0) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
     append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
   }
-  const outside = box?.classList.contains('outside');
-  const inside = box && !outside && !box.classList.contains('open-part') && !removed
+  const outside = box?.matches('.outside');
+  const inside = box && !outside && !box.matches('.open-part') && !removed
     ? insideOf(world.levels.get(part.name), world.view === 'change') : 0;
   const { path, line } = part.code;
   return append(head, element('div', 'card-buttons', [
@@ -3474,36 +3478,56 @@ function cardSections(part, removed, world) {
   ])]);
 }
 
-function makeCard(stage, covered, onSize) {
-  const icon = svgElement('path', {});
-  const size = element('button', 'card-size', svgElement('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), { type: 'button' });
-  const content = element('div', 'card-content');
-  const body = element('div', 'card-body', content);
-  const card = element('section', 'card', [size, body], { role: 'region' });
-  card.hidden = true;
-  stage.appendChild(card);
-  let shown = null;
-  const large = () => !card.hidden && card.classList.contains('large');
-  function setLarge(on) {
-    card.classList.toggle('large', on);
-    for (const node of covered) node.inert = on;
-    const words = on ? 'Make the card smaller' : 'Make the card larger';
-    size.setAttribute('aria-label', words);
-    size.title = words;
-    icon.setAttribute('d', on ? SMALLER : LARGER);
-  }
-  const below = () => !large() && card.offsetTop > stage.clientHeight / 4;
-  size.addEventListener('click', () => {
+function iconButton(className, act) {
+  const icon = svgElement('path');
+  const button = actionButton(className, svgElement('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), act);
+  return [button, (words, path) => {
+    button.setAttribute('aria-label', words);
+    button.title = words;
+    icon.setAttribute('d', path);
+  }];
+}
+
+function makeCard(stage, covered, onSize, onFold) {
+  const [size, saySize] = iconButton('card-size', () => {
     setLarge(!large());
     onSize(large());
   });
+  const [fold, sayFold] = iconButton('card-size card-fold', () => {
+    setFolded(!folded());
+    onFold(folded());
+  });
+  const content = element('div', 'card-content');
+  const body = element('div', 'card-body', content);
+  const card = element('section', 'card', [fold, size, body], { role: 'region' });
+  card.hidden = true;
+  stage.appendChild(card);
+  let shown = null;
+  let top = 0;
+  const folded = () => card.matches('.folded');
+  const large = () => !card.hidden && card.matches('.large');
+  function setLarge(on) {
+    card.classList.toggle('large', on);
+    for (const node of covered) node.inert = on;
+    saySize(on ? 'Make the card smaller' : 'Make the card larger', on ? SMALLER : LARGER);
+  }
+  function setFolded(on) {
+    if (on) top = body.scrollTop;
+    card.classList.toggle('folded', on);
+    fold.setAttribute('aria-expanded', !on);
+    sayFold(on ? 'Show the card' : 'Fold the card', on ? UNFOLD : FOLD);
+    body.scrollTop = top;
+  }
+  const below = () => !large() && !folded() && card.offsetTop > stage.clientHeight / 4;
   setLarge(false);
+  setFolded(false);
   function fill(key, label, nodes) {
     card.hidden = false;
+    card.classList.remove('of-way');
     card.setAttribute('aria-label', label);
     content.replaceChildren();
     append(content, nodes);
-    if (shown !== key) body.scrollTop = 0;
+    if (shown !== key) body.scrollTop = top = 0;
     shown = key;
   }
   return {
@@ -3511,20 +3535,20 @@ function makeCard(stage, covered, onSize) {
       if (part === null) {
         card.hidden = true;
         setLarge(false);
+        setFolded(false);
         shown = null;
         return;
       }
-      card.classList.remove('of-way');
       fill(part.name, `Card of ${part.label}`, [cardHead(part, removed, box, world), cardSections(part, removed, world)]);
     },
     showWay(way, title, world, focus) {
       setLarge(false);
-      card.classList.add('of-way');
       fill(way, `Card of the address ${title}`, wayCard(way, title, world));
+      card.classList.add('of-way');
       if (focus) content.querySelector('.card-button').focus();
     },
     fill(key, label, nodes) {
-      card.classList.remove('of-way');
+      if (shown !== key) setFolded(false);
       fill(key, label, nodes);
     },
     isLarge: large,
@@ -3532,7 +3556,7 @@ function makeCard(stage, covered, onSize) {
       setLarge(false);
       onSize(false);
     },
-    room: () => (card.hidden || large() || below() ? 0 : stage.clientWidth - card.offsetLeft),
+    room: () => (card.hidden || large() || folded() || below() ? 0 : stage.clientWidth - card.offsetLeft),
     height: () => (below() ? card.offsetTop : Infinity),
   };
 }
@@ -3545,7 +3569,7 @@ function startShare(button, tip, position, mode) {
     clearTimeout(timer);
     timer = setTimeout(() => { tip.hidden = true; }, 6000);
   };
-  button.addEventListener('click', () => {
+  on(button, 'click', () => {
     const copied = fullAddress(position());
     const who = mode === 'shared'
       ? ' Each person who has this link can open the map.'
@@ -3661,7 +3685,7 @@ function startMap(data) {
   const quiet = new Map(quietParts(data.levels, models.plain));
   const parts = new Map([...data.now.parts.map(lift), ...quiet, ...folders]);
   const change = readChange(data);
-  const removed = new Map((change ? change.removedParts : []).map(lift));
+  const removed = new Map((change?.removedParts || []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
   const drawn = new Map([...parts, ...removed]);
   const pictures = makePictures(data.levels);
@@ -3670,7 +3694,10 @@ function startMap(data) {
   const legendButton = makeLegendButton(legend, () => showLegendFor());
   const closeLegend = () => legend.hidden || legendButton.click();
   const camera = makeCamera(stage, svg, byId('percent'), () => card.room());
-  const card = makeCard(stage, ['map', 'facts', 'size', 'legend'].map(byId), cardSized);
+  const card = makeCard(stage, ['map', 'facts', 'size', 'legend'].map(byId), cardSized, (folded) => {
+    camera.keepRoom();
+    if (!folded) showSelectedBox();
+  });
   const links = readLinks(data);
   const state = { view: 'structure', open: data.homeOpen, sel: null, commit: null, follow: null };
   const inChange = () => state.view === 'change';
@@ -3887,7 +3914,7 @@ function startMap(data) {
     else if (inChange() && state.commit !== null) why.choose(null);
     else if (state.open !== null) {
       const before = boxAbove();
-      const parent = parts.get(before) ? parts.get(before).parent : null;
+      const parent = parts.get(before)?.parent ?? null;
       go({ ...state, open: levelOf(parent) ? parent : null, sel: null });
       focusBox(before);
     } else if (camera.isActive()) camera.release();
@@ -3895,13 +3922,13 @@ function startMap(data) {
 
   const toggle = (box) => select(state.sel === box.dataset.part ? null : box.dataset.part);
   let first = null;
-  svg.addEventListener('click', (event) => event.target.closest(PRESSED) && closeLegend(), true);
-  svg.addEventListener('click', (event) => {
+  on(svg, 'click', (event) => event.target.closest(PRESSED) && closeLegend(), true);
+  on(svg, 'click', (event) => {
     const box = event.target.closest('.box');
     if (event.detail === 2 && first) return openLevel(first);
     if ((first = box?.dataset.part)) toggle(box);
   });
-  svg.addEventListener('keydown', (event) => {
+  on(svg, 'keydown', (event) => {
     const box = event.target.closest('.box');
     if (box && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
@@ -3922,20 +3949,20 @@ function startMap(data) {
     closeLegend();
     select(null);
   });
-  document.addEventListener('keydown', (event) => {
+  on(document, 'keydown', (event) => {
     if (event.key === 'Escape' && !event.defaultPrevented) escape();
   });
-  byId('home').addEventListener('click', (event) => {
+  on(byId('home'), 'click', (event) => {
     event.preventDefault();
     go({ view: 'structure', open: data.homeOpen, sel: null });
   });
-  for (const [id, act] of Object.entries({ smaller: () => camera.scaleAtCentre(0.8), larger: () => camera.scaleAtCentre(1.25), fit })) byId(id).addEventListener('click', act);
-  window.addEventListener('resize', () => {
+  for (const [id, act] of Object.entries({ smaller: () => camera.scaleAtCentre(0.8), larger: () => camera.scaleAtCentre(1.25), fit })) on(byId(id), 'click', act);
+  on(window, 'resize', () => {
     if (camera.isAutomatic() || pendingFit) fit();
   });
   new ResizeObserver(() => camera.follow()).observe(stage);
-  window.addEventListener('popstate', () => readAddress(false));
-  window.addEventListener('hashchange', () => readAddress(false));
+  on(window, 'popstate', () => readAddress(false));
+  on(window, 'hashchange', () => readAddress(false));
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);

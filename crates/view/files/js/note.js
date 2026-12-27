@@ -55,7 +55,7 @@ function showNote(node, data, change, state, notices, impact, label, routes) {
   node.replaceChildren();
   append(node, [
     data.mode !== 'local' && snapshotLine(data),
-    view === 'change' && changeSummary(data, change ? change.level(state.open) : null),
+    view === 'change' && changeSummary(data, change?.level(state.open)),
     view === 'impact' && sel === null && help('Select a part to see what can break if you change it.'),
     view === 'impact' && impact && impactLine(label, impact, routes),
     view !== 'impact' && byId('map').matches('.many-lines') && help('Select a part to see its lines.'),

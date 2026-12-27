@@ -283,7 +283,7 @@ fn the_words_of_a_mark_are_inside_the_box() {
 #[test]
 fn only_a_new_size_of_the_window_fits_the_picture_again() {
     let main = read("js/main.js");
-    assert!(main.contains("window.addEventListener('resize', () => {\n    if (camera.isAutomatic() || pendingFit) fit();"));
+    assert!(main.contains("on(window, 'resize', () => {\n    if (camera.isAutomatic() || pendingFit) fit();"));
     // D326, D331: a card that opens or closes at the automatic fit fits
     // again, with the same zoom.
     assert!(main.contains(

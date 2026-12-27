@@ -37,7 +37,7 @@ function svgElement(tag, attributes, content) {
 
 function actionButton(className, content, act, attributes) {
   const node = element('button', className, content, { type: 'button', ...attributes });
-  node.addEventListener('click', act);
+  on(node, 'click', act);
   return node;
 }
 
@@ -49,6 +49,10 @@ function once(make) {
 }
 
 const byId = (id) => document.getElementById(id);
+
+// The nodes in `root` of a selector, and what `act` does at an event.
+const nodes = (root, selector) => [...root.querySelectorAll(selector)];
+const on = (node, type, act, options) => node.addEventListener(type, act, options);
 
 // A choice that the browser keeps when it can: a private window keeps
 // none: `keep` is then false, and the value null.
@@ -72,9 +76,7 @@ function kept(key) {
 // `light(true)` for the pointer over or the focus in a node, `light(false)`
 // when it goes out.
 function onHover(node, light) {
-  for (const [type, on] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) {
-    node.addEventListener(type, light(on));
-  }
+  for (const [type, isOver] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) on(node, type, light(isOver));
 }
 
 // `1 part`, `2 parts`; `many` only for words that take more than an `s`.

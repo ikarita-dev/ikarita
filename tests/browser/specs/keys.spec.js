@@ -16,7 +16,7 @@ test('Escape takes one step at a time: the legend, the large card, the selection
   await expect(page.locator('#legend')).toBeHidden();
   // A large card closes the legend panel and makes the stage inert (12e).
   await page.click('#facts .legend-button');
-  await page.click('.card-size');
+  await page.click('.card-size:not(.card-fold)');
   await expect(page.locator('.card')).toHaveClass(/large/);
   await expect(page.locator('#legend')).toBeHidden();
   await expect(page.locator('#map')).toHaveJSProperty('inert', true);

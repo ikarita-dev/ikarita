@@ -116,6 +116,8 @@ const strongNames = (names) => names.map((name, at) => [at === 0 ? '' : at === n
 const pageName = (path) => path.replace(/^.*?\b(templates|views)\//, '');
 const useName = (step, name, world) => (step.kind === 'calls' ? world.parts.get(name).label : name);
 
+const folderOf = (path) => path.slice(0, path.lastIndexOf('/') + 1) || './';
+
 // More names than this in one sentence are hard to read.
 const MANY = 6;
 
@@ -126,7 +128,7 @@ function tableList(names, { uses }, items) {
   const written = new Set(items.find(({ kind }) => kind === 'writes')?.names.map(({ name }) => name));
   const tables = new Map();
   for (const { path, name } of uses) {
-    const folder = path.slice(0, path.lastIndexOf('/') + 1) || './';
+    const folder = folderOf(path);
     if (!tables.has(folder)) tables.set(folder, new Set());
     tables.get(folder).add(name);
   }
@@ -240,7 +242,7 @@ function passedSection({ items, reached }, world) {
   const named = new Set(items.flatMap(({ uses }) => uses.map(({ path }) => path)));
   const folders = new Map();
   for (const path of reached.keys()) {
-    const folder = path.slice(0, path.lastIndexOf('/') + 1) || './';
+    const folder = folderOf(path);
     if (!named.has(path)) folders.set(folder, [...(folders.get(folder) || []), path]);
   }
   const all = [...folders].sort((a, b) => b[1].length - a[1].length || codeOrder(a[0], b[0]));

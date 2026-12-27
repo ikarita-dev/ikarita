@@ -102,7 +102,7 @@ function entrySection(part, world) {
     element('div', 'entry-head', [
       element('span', 'badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
       numberOf(item) === undefined ? element('span', 'entry-label', breakable(item.label))
-        : actionButton('entry-label part-link', breakable(item.label), (event) => world.follow(numberOf(item), event.detail === 0), { title: 'Follow this address' }),
+        : actionButton('entry-label card-button', ['Follow ', breakable(item.label.replace(/^ANY /, ''))], followRoute(owner, numberOf(item), world)),
       change && element('span', `item-chip m-${change}`, change),
     ]),
     element('div', 'entry-place', [owner !== part && element('div', null, partLink(owner, 'owner', world.go)), placeNode(world.links, item.place, change === 'removed')]),

@@ -258,7 +258,7 @@ const answers = (part, world) => insideParts(part.name, world.parts).concat(part
 // The sign of each changed file and folder in a row of a frame: it has no
 // box. `changed` has also the files of the map that the list hides.
 function markRows(svg, { changed, signs }) {
-  for (const row of svg.querySelectorAll('.frame-row')) {
+  for (const row of nodes(svg, '.frame-row')) {
     const { path } = row.dataset;
     const marked = path.endsWith('/') ? [...changed, ...signs].some((file) => file.startsWith(path)) : changed.has(path) || signs.has(path);
     if (marked) row.firstChild.replaceWith(element('span', 'row-sign', '~', { title: 'changed' }));
@@ -271,7 +271,7 @@ function paintReach(svg, world, chosen) {
   const changed = world.view === 'change';
   if (!changed && !chosen) return;
   let focus = null;
-  for (const box of svg.querySelectorAll('.box:not(.path-box, .open-folder, .quiet-box, .dim)')) {
+  for (const box of nodes(svg, '.box:not(.path-box, .open-folder, .quiet-box, .dim)')) {
     const part = world.parts.get(box.dataset.part);
     const mine = part && appRoutes(part, world);
     // A row with its own address says more than a number (33g).
@@ -279,7 +279,7 @@ function paintReach(svg, world, chosen) {
     const own = changed ? box.matches('.m-changed, .m-new') : part === chosen;
     let numbers = routeNumbers(part, world, changed && own);
     if (!own) {
-      if (!box.classList.contains('marked') || !(part.word === 'templates' || answers(part, world))) continue;
+      if (!box.matches('.marked') || !(part.word === 'templates' || answers(part, world))) continue;
       focus ||= routeNumbers(changed ? null : chosen, world, changed);
       numbers = new Map([...numbers].filter(([number]) => focus.has(number)).map(([number, sure]) => [number, sure && focus.get(number)]));
     }

@@ -6,15 +6,14 @@ const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
 
 function clearMarks(svg) {
   svg.classList.remove('has-focus', 'many-marks', 'shows-way', 'shows-commit');
-  for (const node of svg.querySelectorAll('.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
-  for (const word of svg.querySelectorAll('.mark-word, .stale-word')) {
+  for (const node of nodes(svg, '.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
+  for (const word of nodes(svg, '.mark-word, .stale-word')) {
     word.hidden = true;
     word.textContent = '';
   }
   // Only the signs of the lines: the button `<n> inside ›` has a sign too.
-  for (const sign of svg.querySelectorAll('.line > .sign')) sign.remove();
-  for (const count of svg.querySelectorAll('.route-count')) count.remove();
-  for (const box of svg.querySelectorAll('.box')) {
+  for (const node of nodes(svg, '.line > .sign, .route-count')) node.remove();
+  for (const box of nodes(svg, '.box')) {
     box.classList.remove('counted');
     sayBox(box, '');
   }
@@ -54,7 +53,7 @@ function markBox(box, mark) {
   const word = box.querySelector('.mark-word');
   // A path box, an open folder and a small box show the sign of the mark
   // (20b, D789): the name needs the room. The frame takes its colour.
-  const path = box.classList.contains('path-box');
+  const path = box.matches('.path-box');
   word.textContent = path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word;
   word.dataset.word = mark.word;
   if (path) box.ownerSVGElement.querySelector('.frame').classList.add('marked', ...mark.classes);
@@ -100,12 +99,12 @@ function isShownByRows({ dataset: own }, lines, parts, relations) {
 // `frame` is the frame that the view draws, or null.
 function paintChange(svg, marks, frame, parts, relations) {
   clearMarks(svg);
-  for (const box of svg.querySelectorAll('.box')) {
-    const mark = box.classList.contains('open-part') ? marks.open : marks.boxes.get(box.dataset.part);
+  for (const box of nodes(svg, '.box')) {
+    const mark = box.matches('.open-part') ? marks.open : marks.boxes.get(box.dataset.part);
     if (mark) markBox(box, { classes: [mark.cls], word: mark.word, stale: mark.stale });
   }
   const marked = [];
-  for (const line of svg.querySelectorAll('.line')) {
+  for (const line of nodes(svg, '.line')) {
     const change = marks.lines.get(keyOf(line));
     if (change !== 'new' && change !== 'removed') continue;
     line.classList.add('marked', change === 'new' ? 'm-new' : 'm-removed');
@@ -124,10 +123,10 @@ function paintImpact(svg, impact) {
   if (impact === null) return;
   svg.classList.add('has-focus');
   const classes = (mark) => [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'];
-  const labels = new Map([...svg.querySelectorAll('.box')].map((box) => [box.dataset.part, (box.querySelector('.label') || box).textContent]));
-  for (const box of svg.querySelectorAll('.box')) {
+  const labels = new Map(nodes(svg, '.box').map((box) => [box.dataset.part, (box.querySelector('.label') || box).textContent]));
+  for (const box of nodes(svg, '.box')) {
     const name = box.dataset.part;
-    const mark = box.classList.contains('open-part') ? null : impact.boxes.get(name);
+    const mark = box.matches('.open-part') ? null : impact.boxes.get(name);
     if (mark) {
       markBox(box, {
         classes: classes(mark),
@@ -136,19 +135,16 @@ function paintImpact(svg, impact) {
         way: !mark.direct && wayWords(impact, name, (part) => labels.get(part)),
         stale: false,
       });
-    } else if (!impact.inside(name) && !box.classList.contains('open-part')) {
+    } else if (!impact.inside(name) && !box.matches('.open-part')) {
       box.classList.add('dim');
     }
   }
-  const marked = [];
-  for (const line of svg.querySelectorAll('.line')) {
+  for (const line of nodes(svg, '.line')) {
     const mark = impact.lines.get(keyOf(line));
-    if (!mark) continue;
-    line.classList.add('marked', ...classes(mark));
-    marked.push(line);
+    if (mark) line.classList.add('marked', ...classes(mark));
   }
-  raiseLines(marked.filter((line) => line.classList.contains('indirect')));
-  const direct = marked.filter((line) => line.classList.contains('direct'));
+  raiseLines(nodes(svg, '.line.indirect'));
+  const direct = nodes(svg, '.line.direct');
   svg.classList.toggle('many-marks', impact.seeds.size > 1 && direct.length > FULL_LINES);
   raiseLines(direct);
 }

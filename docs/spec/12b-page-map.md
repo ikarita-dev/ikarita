@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T19:28:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -369,7 +369,8 @@ above the line of facts).
 
 1. c is the room of the small card: the width of the stage at the right
    of the left side of the card (its 380 px and 10 px at its right:
-   390 px). With no card, or with the large card, c = 0.
+   390 px). With no card, with the large card, or with the folded card
+   (D1076), c = 0.
 2. free = cw − c: the free width, at the left of the small card.
 3. fit(a) = min(a / W, ah / H, 1.2), and k = fit(free − 16).
 4. The `viewBox` is: width cw / k, height ch / k,
@@ -482,6 +483,11 @@ the card opens, closes, or shows another part on the same level: k
 stays, and the parts do not move (D96), except for the move of "Showing a
 box". After the card closes, the picture stays where it is; `Fit` then
 uses the full width.
+
+The page never fits because a person folds or shows the card (D1076,
+[12e](/spec/12e-page-card.md)), or because a folded card shows another part: k
+and the place stay. `Fit`, a new level and a new size of the window then use the
+full width.
 
 ## Showing a box
 

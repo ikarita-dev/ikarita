@@ -39,7 +39,7 @@ test('in the top window the wheel over a long card scrolls the card, not the map
   await page.mouse.wheel(0, 200);
   await expect.poll(() => page.locator('#map').getAttribute('viewBox')).not.toBe(before);
   // The large card.
-  await page.click('.card-size');
+  await page.click('.card-size:not(.card-fold)');
   await expect(page.locator('.card.large')).toBeVisible();
   await page.locator('.card-body').evaluate((node) => { node.scrollTop = 0; });
   await wheelOverCard(page, page);

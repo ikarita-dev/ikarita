@@ -55,10 +55,12 @@ const ROLE_SIGNS = {
   folder: [null, ['M0.5 1.5H4L5.5 3H10.5V9.5H0.5Z']],
 };
 
+// A file of a picture has the role of a folder and no sign.
+const signOf = (part) => part.word !== 'file' && ROLE_SIGNS[part.role];
+
 function kindNodes(part) {
   const word = element('span', 'kind', part.word);
-  // A file of a picture has the role of a folder and no sign.
-  const sign = part.word !== 'file' && ROLE_SIGNS[part.role];
+  const sign = signOf(part);
   return sign ? [roleSign(part.role, sign[0]), word] : [word];
 }
 
@@ -74,9 +76,8 @@ function roleSign(role, name) {
 // The name of a part for a title and for a screen reader: its word and its
 // label, and the name of its role when it has a sign.
 function partName(part) {
-  // A file of a picture has the role of a folder and no sign.
-  const sign = part.word !== 'file' && ROLE_SIGNS[part.role];
-  return `${part.word} ${part.label}${sign && sign[0] ? `, ${sign[0]}` : ''}`;
+  const sign = signOf(part);
+  return `${part.word} ${part.label}${sign?.[0] ? `, ${sign[0]}` : ''}`;
 }
 
 // The outline of a box.

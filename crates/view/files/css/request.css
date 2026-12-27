@@ -39,7 +39,7 @@
 .station .l1 { flex-wrap: nowrap; height: 20px; margin: -2px 0 -3px; }
 .flow.counted .kind { display: none; }
 .aside-word { flex-shrink: 0; margin-left: auto; color: var(--quiet); }
-.fact-line { overflow: hidden; line-height: 14.5px; white-space: nowrap; text-overflow: ellipsis; color: var(--soft); }
+.fact-line { line-height: 14.5px; white-space: nowrap; color: var(--soft); }
 /* The words "description not updated" take the place of the last line. */
 .station .stale-word { flex-shrink: 0; line-height: 11px; }
 .station .stale-word:not([hidden]) ~ .fact-line:last-child { display: none; }
@@ -48,7 +48,7 @@
 .quiet-box .shape { fill: none; stroke: var(--line-bright); }
 .quiet-box .text { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 0 7px; }
 .quiet-box .label { font-weight: 400; color: var(--soft); }
-.quiet-box .item-text { grid-column: 2; margin: 0; overflow: hidden; font-size: 11px; text-overflow: ellipsis; }
+.quiet-box .item-text { grid-column: 2; margin: 0; font-size: 11px; }
 .inside-list.rows li { display: flex; align-items: center; gap: 7px; }
 /* The card of the routes. */
 .route-field { width: 100%; padding: 6px 9px; border: 1px solid var(--line-bright); background: var(--panel-3); font: 12.5px var(--mono); color: var(--text); }
@@ -58,6 +58,9 @@
 .owner-path { margin-left: 8px; font-size: 11px; color: var(--quiet); overflow-wrap: anywhere; }
 .route { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 2px 0; border: 0; background: none; font: 11.5px/1.35 var(--mono); text-align: left; color: var(--text); overflow-wrap: anywhere; cursor: pointer; }
 .route:hover { background: var(--panel-3); }
-.route-method { color: var(--quiet); }
+/* The URL is what a click follows; the name of the file above is quiet. */
+.route[title^="Follow"] > :first-child { text-decoration: underline var(--quiet); text-underline-offset: 2px; }
+.route-group .owner { font-size: 11px; color: var(--quiet); }
+.route-method { display: inline-block; margin-left: 1ch; color: var(--quiet); }
 .route-page { flex: 0 1 46%; text-align: right; color: var(--soft); }
 .inside-list .item-text { flex-shrink: 1; font-size: 11.5px; text-align: right; }

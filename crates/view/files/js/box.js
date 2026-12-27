@@ -79,7 +79,7 @@ function outsideText(part) {
   ];
 }
 
-const insideButton = (count, open) => markButton(`${count} inside`, open, 'Open: show the parts inside');
+const insideButton = ({ insideCount: count, open }) => count > 0 && markButton(`${count} inside`, open, 'Open: show the parts inside');
 
 function markButton(text, act, title) {
   // Not a stop of Tab: the box is the stop (12f).
@@ -87,7 +87,7 @@ function markButton(text, act, title) {
     event.stopPropagation();
     act();
   }, { tabindex: -1, title });
-  button.addEventListener('dblclick', (event) => event.stopPropagation());
+  on(button, 'dblclick', (event) => event.stopPropagation());
   return button;
 }
 
@@ -107,7 +107,7 @@ function boxGroup(place, part, look) {
   if (look.outside) classes.push('outside');
   if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   const label = partName(part);
-  const ending = look.insideCount > 0 && insideButton(look.insideCount, look.open);
+  const ending = insideButton(look);
   return svgElement('g', boxAttributes(place, classes.join(' '), label, part.name), [
     svgElement('path', { class: 'shape', d: path }),
     extra && svgElement('path', { class: 'shape-extra', d: extra }),

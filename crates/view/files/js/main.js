@@ -17,7 +17,7 @@ function startMap(data) {
   const quiet = new Map(quietParts(data.levels, models.plain));
   const parts = new Map([...data.now.parts.map(lift), ...quiet, ...folders]);
   const change = readChange(data);
-  const removed = new Map((change ? change.removedParts : []).map(lift));
+  const removed = new Map((change?.removedParts || []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
   const drawn = new Map([...parts, ...removed]);
   const pictures = makePictures(data.levels);
@@ -26,7 +26,11 @@ function startMap(data) {
   const legendButton = makeLegendButton(legend, () => showLegendFor());
   const closeLegend = () => legend.hidden || legendButton.click();
   const camera = makeCamera(stage, svg, byId('percent'), () => card.room());
-  const card = makeCard(stage, ['map', 'facts', 'size', 'legend'].map(byId), cardSized);
+  const card = makeCard(stage, ['map', 'facts', 'size', 'legend'].map(byId), cardSized, (folded) => {
+    // The map stays where it is (12e); only a selected box comes out.
+    camera.keepRoom();
+    if (!folded) showSelectedBox();
+  });
   const links = readLinks(data);
   const state = { view: 'structure', open: data.homeOpen, sel: null, commit: null, follow: null };
   const inChange = () => state.view === 'change';
@@ -273,7 +277,7 @@ function startMap(data) {
     else if (inChange() && state.commit !== null) why.choose(null);
     else if (state.open !== null) {
       const before = boxAbove();
-      const parent = parts.get(before) ? parts.get(before).parent : null;
+      const parent = parts.get(before)?.parent ?? null;
       go({ ...state, open: levelOf(parent) ? parent : null, sel: null });
       focusBox(before);
     } else if (camera.isActive()) camera.release();
@@ -284,13 +288,13 @@ function startMap(data) {
   let first = null;
   // A click on the map closes the legend, a drag does not: `followDrag` knows
   // which one a press on the empty stage was (12c).
-  svg.addEventListener('click', (event) => event.target.closest(PRESSED) && closeLegend(), true);
-  svg.addEventListener('click', (event) => {
+  on(svg, 'click', (event) => event.target.closest(PRESSED) && closeLegend(), true);
+  on(svg, 'click', (event) => {
     const box = event.target.closest('.box');
     if (event.detail === 2 && first) return openLevel(first);
     if ((first = box?.dataset.part)) toggle(box);
   });
-  svg.addEventListener('keydown', (event) => {
+  on(svg, 'keydown', (event) => {
     const box = event.target.closest('.box');
     if (box && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
@@ -311,21 +315,21 @@ function startMap(data) {
     closeLegend();
     select(null);
   });
-  document.addEventListener('keydown', (event) => {
+  on(document, 'keydown', (event) => {
     if (event.key === 'Escape' && !event.defaultPrevented) escape();
   });
-  byId('home').addEventListener('click', (event) => {
+  on(byId('home'), 'click', (event) => {
     event.preventDefault();
     go({ view: 'structure', open: data.homeOpen, sel: null });
   });
-  for (const [id, act] of Object.entries({ smaller: () => camera.scaleAtCentre(0.8), larger: () => camera.scaleAtCentre(1.25), fit })) byId(id).addEventListener('click', act);
+  for (const [id, act] of Object.entries({ smaller: () => camera.scaleAtCentre(0.8), larger: () => camera.scaleAtCentre(1.25), fit })) on(byId(id), 'click', act);
   // A new window size fits again only at the automatic fit (D171).
-  window.addEventListener('resize', () => {
+  on(window, 'resize', () => {
     if (camera.isAutomatic() || pendingFit) fit();
   });
   new ResizeObserver(() => camera.follow()).observe(stage);
-  window.addEventListener('popstate', () => readAddress(false));
-  window.addEventListener('hashchange', () => readAddress(false));
+  on(window, 'popstate', () => readAddress(false));
+  on(window, 'hashchange', () => readAddress(false));
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);

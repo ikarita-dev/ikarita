@@ -117,11 +117,11 @@ function findSection(name, title, hint, rowsOf, cls) {
     append(list, size > 0 ? rows : element('p', 'none-here', 'No route of this app has this URL.'));
     card.querySelector('.count-chip').textContent = size;
   };
-  field.addEventListener('input', draw);
+  on(field, 'input', draw);
   // Enter follows the only address that is left (35a). An address for each
   // other URL (`/*`) does not count beside one.
-  field.addEventListener('keydown', (event) => {
-    const all = [...list.querySelectorAll(cls)];
+  on(field, 'keydown', (event) => {
+    const all = nodes(list, cls);
     const only = all.length > 1 ? all.filter((row) => !row.textContent.includes('*')) : all;
     if (event.key !== 'Enter' || only.length !== 1) return;
     // The same key must not press the button that gets the focus.

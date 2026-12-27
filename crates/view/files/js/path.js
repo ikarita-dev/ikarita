@@ -45,7 +45,7 @@ function startPartsButton(button, main, aside, changed) {
     main.classList.toggle('no-aside', !on);
     button.setAttribute('aria-pressed', on);
   };
-  button.addEventListener('click', () => {
+  on(button, 'click', () => {
     shown = held || !shown;
     held = false;
     keep(TREE_KEY, shown ? 'shown' : 'hidden');

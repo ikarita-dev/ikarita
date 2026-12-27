@@ -155,7 +155,7 @@ function pathGroup(places, all, open, go, texts) {
       placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),
       svgElement('title', {}, text),
     ]);
-    if (!last) group.addEventListener('click', () => go(item.name));
+    if (!last) on(group, 'click', () => go(item.name));
     nodes.push(group);
   });
   return svgElement('g', { class: 'path-row' }, nodes);
@@ -224,11 +224,11 @@ function drawLevel(svg, view, entering) {
 }
 
 function boxesOf(svg, name) {
-  return [...svg.querySelectorAll('.box')].filter((box) => box.dataset.part === name);
+  return nodes(svg, '.box').filter((box) => box.dataset.part === name);
 }
 
 function linesOf(svg, name) {
-  return [...svg.querySelectorAll('.line')]
+  return nodes(svg, '.line')
     .filter((line) => line.dataset.from === name || line.dataset.to === name);
 }
 
@@ -248,14 +248,14 @@ function markOnePart(svg) {
 // marked box in the impact view, its ways to the selected part (12c). The
 // box with the focus of the keyboard has it when the pointer leaves.
 function lightPart(svg, name, on, impact) {
-  for (const node of svg.querySelectorAll('.box.lit, .line.lit')) node.classList.remove('lit');
+  for (const node of nodes(svg, '.box.lit, .line.lit')) node.classList.remove('lit');
   const kept = on ? null : svg.querySelector('.box:focus-visible');
   const part = kept ? kept.dataset.part : on && name;
   const way = part && impact?.boxes.has(part) ? wayTo(impact, part) : null;
   svg.classList.toggle('shows-way', way !== null);
   if (part) {
-    for (const box of svg.querySelectorAll('.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');
-    const lines = way ? [...svg.querySelectorAll('.line')].filter((line) => way.lines.has(keyOf(line))) : linesOf(svg, part);
+    for (const box of nodes(svg, '.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');
+    const lines = way ? nodes(svg, '.line').filter((line) => way.lines.has(keyOf(line))) : linesOf(svg, part);
     for (const line of lines) line.classList.add('lit');
     raiseLines(lines);
   }
@@ -265,13 +265,13 @@ function lightPart(svg, name, on, impact) {
 // The selected part and its lines (12b). In the impact view its lines keep
 // the look of their mark.
 function showSelection(svg, name, lines) {
-  for (const box of svg.querySelectorAll('.box')) {
+  for (const box of nodes(svg, '.box')) {
     const chosen = box.dataset.part === name;
     box.classList.toggle('selected', chosen);
     box.setAttribute('aria-pressed', chosen);
   }
   const chosen = name === null || !lines ? [] : linesOf(svg, name);
-  for (const line of svg.querySelectorAll('.line')) line.classList.toggle('chosen', chosen.includes(line));
+  for (const line of nodes(svg, '.line')) line.classList.toggle('chosen', chosen.includes(line));
   raiseLines(chosen);
   markOnePart(svg);
 }

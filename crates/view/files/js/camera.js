@@ -165,16 +165,16 @@ function makeCamera(stage, svg, percent, room) {
     stage.classList.toggle('active', on);
   };
   // A touch in the stage does not make it active: touch has no wheel.
-  document.addEventListener('pointerdown', (event) => {
+  on(document, 'pointerdown', (event) => {
     const inside = stage.contains(event.target);
     if (!(inside && event.pointerType === 'touch')) activate(inside);
   }, true);
-  window.addEventListener('blur', () => activate(false));
+  on(window, 'blur', () => activate(false));
 
   // Ctrl or Cmd (and a pinch) sizes around the pointer; no key moves. Not
   // active, or over the card or the legend: not prevented, so the card
   // scrolls (D332).
-  stage.addEventListener('wheel', (event) => {
+  on(stage, 'wheel', (event) => {
     if (!active || event.target.closest('.card, .legend')) return;
     event.preventDefault();
     const box = stage.getBoundingClientRect();
@@ -191,6 +191,10 @@ function makeCamera(stage, svg, percent, room) {
     isAutomatic: () => automatic,
     // The card changed the free width since the automatic fit (12b, D326).
     roomChanged: () => automatic && fitRoom !== room(),
+    // The card is folded or shown: the picture stays (12e).
+    keepRoom() {
+      fitRoom = room();
+    },
     // The map in a frame takes the wheel; `release` ends it (Escape).
     isActive: () => framed && active,
     release: () => activate(false),
@@ -243,7 +247,7 @@ const PRESSED = '.box, .crumb, .more-row';
 function followDrag(svg, camera, onClick) {
   const framed = inFrame();
   let press = null;
-  svg.addEventListener('pointerdown', (event) => {
+  on(svg, 'pointerdown', (event) => {
     if (event.button !== 0 || event.target.closest(PRESSED)) return;
     const still = framed && event.pointerType === 'touch';
     press = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false, still };
@@ -254,7 +258,7 @@ function followDrag(svg, camera, onClick) {
       // A pointer that is no longer active: the move works without it.
     }
   });
-  svg.addEventListener('pointermove', (event) => {
+  on(svg, 'pointermove', (event) => {
     if (!press || press.still) return;
     if (!press.moved && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 3) {
       press.moved = true;
@@ -273,6 +277,6 @@ function followDrag(svg, camera, onClick) {
     svg.classList.remove('moving');
     if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
   };
-  svg.addEventListener('pointerup', (event) => end(event, true));
-  svg.addEventListener('pointercancel', (event) => end(event, false));
+  on(svg, 'pointerup', (event) => end(event, true));
+  on(svg, 'pointercancel', (event) => end(event, false));
 }

@@ -23,10 +23,10 @@ test('the card shows the selected part, opens it, grows and closes', async ({ pa
   await expect(card.locator('.stable-name code')).toHaveText('crate:shop-api');
   // The focus stays on the box; the button of the size makes it large.
   expect(await page.evaluate(() => document.activeElement.dataset.part)).toBe('crate:shop-api');
-  await card.locator('.card-size').click();
+  await card.locator('.card-size:not(.card-fold)').click();
   await expect(card).toHaveClass(/large/);
-  await expect(card.locator('.card-size')).toHaveAttribute('aria-label', 'Make the card smaller');
-  await card.locator('.card-size').click();
+  await expect(card.locator('.card-size:not(.card-fold)')).toHaveAttribute('aria-label', 'Make the card smaller');
+  await card.locator('.card-size:not(.card-fold)').click();
   await card.getByRole('button', { name: /^Open · \d+ parts inside$/ }).click();
   expect(await shown(page)).toMatchObject({ open: 'crate:shop-api', sel: null, hash: 'open=crate:shop-api' });
   await expect(card).toBeHidden();

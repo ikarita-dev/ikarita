@@ -1,8 +1,11 @@
 // The card of the selected part (12e): its head, its sections in order,
-// the card of a removed part, and the large card (D43, D96, D102).
+// the card of a removed part, the large card (D43, D96, D102) and the
+// folded card (D1076).
 
 const LARGER = 'M9.5 6.5 13.5 2.5M9.5 2.5h4v4M6.5 9.5 2.5 13.5M2.5 9.5v4h4';
 const SMALLER = 'M13.5 2.5 9.5 6.5M9.5 2.5v4h4M2.5 13.5 6.5 9.5M2.5 9.5h4v4';
+const FOLD = 'M3 12.5h10';
+const UNFOLD = 'M4 6l4 4 4-4';
 
 function cardButton(text, primary, action) {
   return actionButton(primary ? 'card-button primary' : 'card-button', text, (event) => action(event.detail === 0));
@@ -17,13 +20,13 @@ function cardHead(part, removed, box, world) {
     element('div', 'card-kind', kindAndOutputs(part)),
   ]);
   const words = box && world.view !== 'structure'
-    ? [...box.querySelectorAll('.mark-word, .stale-word')].filter((word) => !word.hidden) : [];
+    ? nodes(box, '.mark-word, .stale-word').filter((word) => !word.hidden) : [];
   if (words.length > 0) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
     append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
   }
-  const outside = box?.classList.contains('outside');
-  const inside = box && !outside && !box.classList.contains('open-part') && !removed
+  const outside = box?.matches('.outside');
+  const inside = box && !outside && !box.matches('.open-part') && !removed
     ? insideOf(world.levels.get(part.name), world.view === 'change') : 0;
   const { path, line } = part.code;
   return append(head, element('div', 'card-buttons', [
@@ -110,62 +113,86 @@ function cardSections(part, removed, world) {
   ])]);
 }
 
+// A button with only an icon, and the function that gives it its words.
+function iconButton(className, act) {
+  const icon = svgElement('path');
+  const button = actionButton(className, svgElement('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), act);
+  return [button, (words, path) => {
+    button.setAttribute('aria-label', words);
+    button.title = words;
+    icon.setAttribute('d', path);
+  }];
+}
+
 // The large card makes `covered` inert; `onSize(large)` runs after the
-// button of the size.
-function makeCard(stage, covered, onSize) {
-  const icon = svgElement('path', {});
-  const size = element('button', 'card-size', svgElement('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), { type: 'button' });
-  const content = element('div', 'card-content');
-  const body = element('div', 'card-body', content);
-  const card = element('section', 'card', [size, body], { role: 'region' });
-  card.hidden = true;
-  stage.appendChild(card);
-  let shown = null;
-  const large = () => !card.hidden && card.classList.contains('large');
-  function setLarge(on) {
-    card.classList.toggle('large', on);
-    for (const node of covered) node.inert = on;
-    const words = on ? 'Make the card smaller' : 'Make the card larger';
-    size.setAttribute('aria-label', words);
-    size.title = words;
-    icon.setAttribute('d', on ? SMALLER : LARGER);
-  }
-  const below = () => !large() && card.offsetTop > stage.clientHeight / 4;
-  size.addEventListener('click', () => {
+// button of the size, and `onFold(folded)` after the one of the fold.
+function makeCard(stage, covered, onSize, onFold) {
+  const [size, saySize] = iconButton('card-size', () => {
     setLarge(!large());
     onSize(large());
   });
+  const [fold, sayFold] = iconButton('card-size card-fold', () => {
+    setFolded(!folded());
+    onFold(folded());
+  });
+  const content = element('div', 'card-content');
+  const body = element('div', 'card-body', content);
+  const card = element('section', 'card', [fold, size, body], { role: 'region' });
+  card.hidden = true;
+  stage.appendChild(card);
+  let shown = null;
+  // Where the text was when the card was folded.
+  let top = 0;
+  const folded = () => card.matches('.folded');
+  const large = () => !card.hidden && card.matches('.large');
+  function setLarge(on) {
+    card.classList.toggle('large', on);
+    for (const node of covered) node.inert = on;
+    saySize(on ? 'Make the card smaller' : 'Make the card larger', on ? SMALLER : LARGER);
+  }
+  // Folded, the style leaves one line of the head: a new part shows there.
+  function setFolded(on) {
+    if (on) top = body.scrollTop;
+    card.classList.toggle('folded', on);
+    fold.setAttribute('aria-expanded', !on);
+    sayFold(on ? 'Show the card' : 'Fold the card', on ? UNFOLD : FOLD);
+    body.scrollTop = top;
+  }
+  const below = () => !large() && !folded() && card.offsetTop > stage.clientHeight / 4;
   setLarge(false);
+  setFolded(false);
   function fill(key, label, nodes) {
     card.hidden = false;
+    card.classList.remove('of-way');
     card.setAttribute('aria-label', label);
     content.replaceChildren();
     append(content, nodes);
-    if (shown !== key) body.scrollTop = 0;
+    if (shown !== key) body.scrollTop = top = 0;
     shown = key;
   }
   return {
-    // No card for null; the next card is small.
+    // No card for null; the next card is small, and not folded.
     show(part, removed, box, world) {
       if (part === null) {
         card.hidden = true;
         setLarge(false);
+        setFolded(false);
         shown = null;
         return;
       }
-      card.classList.remove('of-way');
       fill(part.name, `Card of ${part.label}`, [cardHead(part, removed, box, world), cardSections(part, removed, world)]);
     },
     // The card of an address (35a), small at first; `focus` for the keyboard.
     showWay(way, title, world, focus) {
       setLarge(false);
-      card.classList.add('of-way');
       fill(way, `Card of the address ${title}`, wayCard(way, title, world));
+      card.classList.add('of-way');
       if (focus) content.querySelector('.card-button').focus();
     },
-    // The list of the changes, and one change (`why.js`).
+    // The list of the changes, and one change (`why.js`): it comes when a
+    // selection ends, so it is not folded.
     fill(key, label, nodes) {
-      card.classList.remove('of-way');
+      if (shown !== key) setFolded(false);
       fill(key, label, nodes);
     },
     isLarge: large,
@@ -174,7 +201,7 @@ function makeCard(stage, covered, onSize) {
       onSize(false);
     },
     // The width of the stage right of the small card, 390 px; else 0 (12b).
-    room: () => (card.hidden || large() || below() ? 0 : stage.clientWidth - card.offsetLeft),
+    room: () => (card.hidden || large() || folded() || below() ? 0 : stage.clientWidth - card.offsetLeft),
     // The height over the card of an address in a narrow window (35a).
     height: () => (below() ? card.offsetTop : Infinity),
   };

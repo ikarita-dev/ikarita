@@ -4,7 +4,7 @@ title: "ikarita spec 36a — where and why the code changed"
 description: "The view Change of the local page lists the commits since the compared point with the reason that their messages give. A person selects one and sees only its places, the way of a request to them and the addresses to check. What the page says when there is no reason, the work that is not committed, the address, the data that never leaves the computer, the rule for agents, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:42:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
 ---
 
 An agent changed the code, and a person wants to understand it. The view
@@ -76,6 +76,8 @@ A click on a row, or Enter:
      a row. The words with no address are below.
   4. **Where**: the places with their files. Documents and tests are closed.
 - Escape, or `All changes`, goes back to the list and to the same row.
+- The list and the card of a change fold to one line, and the marks stay
+  ([12e](/spec/12e-page-card.md), D1076).
 
 ## The addresses that the map does not have
 

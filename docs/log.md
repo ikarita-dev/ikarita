@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The card folds to one line, and a URL in the card of its page is a button `Follow <URL>` ([12e](/spec/12e-page-card.md), D1076, D1077), on `feat/fold-the-card`, for `0.1.0-alpha.47`; nothing is published. The owner asked for both: the card covered a part of the map, and `Close` removed the lines that he wanted to see; and he did not find how to follow the address of a page. The page got the space from repeated code: the limit of 224 000 bytes stays.
 - The legend has a button `Close`, and a click on the map closes it ([12c](/spec/12c-page-views.md), D1075), on `fix/close-the-legend`, for `0.1.0-alpha.47`; nothing is published. The owner asked for it: only a second click on `Legend` or Escape closed the panel, and nothing said so. In a narrow window the complete panel is now in the window.
 - A command that only reads no longer writes the index of the person ([10a](/spec/10a-commands.md)), on `fix/read-commands-keep-the-index`, for `0.1.0-alpha.46`; nothing is published. The job `git-2.31` found it: `git status` and `git diff` write the index when it helps them, with each version of git, and the published versions have the fault too. In this job the bytes also changed, because git before 2.36 reads the setting `core.fsmonitor=false` of the tests as the name of a program, and then keeps a time in the index.
 - The release `0.1.0-alpha.45` is published (run 52094575542, the tag on 0e55ffebb): the first picture starts at the main file of the routes, and its numbers are true.

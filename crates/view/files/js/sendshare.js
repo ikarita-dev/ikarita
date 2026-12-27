@@ -36,7 +36,7 @@ function sharedSnapshot(position, ages) {
     else if (edit.length === 1) [holder[last]] = edit;
     else delete holder[last];
   }
-  for (const { description } of [...data.now.parts, ...(data.change ? data.change.removedParts : [])]) {
+  for (const { description } of [...data.now.parts, ...(data.change?.removedParts || [])]) {
     const own = description?.descriptionFile;
     // `<tool>/<model>` and `unknown` stay.
     if (own?.by && own.by !== 'unknown' && !/^(?!human).*\//.test(own.by)) own.by = 'a person';

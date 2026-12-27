@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T20:18:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
 ---
 
 # Changelog
@@ -15,12 +15,28 @@ that it names can be gone since then. The limits of today are in the
 
 ## `0.1.0-alpha.47`
 
-New since `0.1.0-alpha.46`: **the legend is easy to close.**
+New since `0.1.0-alpha.46`: **you can look behind the card, follow a URL from the card of its page, and
+close the legend.**
 
-**What was wrong:** only a second click on `Legend` or the Escape key closed the panel, and nothing
-said so.
+**Look behind the card.** The card on the right covers a part of the map, and `Close` also removed the
+green lines of the selected part. Now the button `Fold the card` makes the card one line:
 
-**What it does now:**
+- The selection, the green lines, the followed URL, the zoom and the place of the map stay.
+- A click on another box shows its name in the line, and the card stays folded.
+- `Show the card` brings the card back at the same place of its text. After `Close`, Escape or a click
+  on the empty map, the next card is complete.
+- The card of a followed URL and the card of a commit fold too.
+
+**Follow a URL from the card of its page.** To follow a URL means to see only the boxes and the lines
+that it uses. Before, only a thin line under the URL said that you can click it.
+
+- In `Entry points and pages`, each URL is now a button, for example `Follow /bikes`. The card of the
+  page has it, and the card of its folder. ikarita can follow the URLs of Next.js, CakePHP, Laravel and
+  Axum apps. For each other framework the URL stays a text.
+- In `All routes`, the URL has a line under it, and the name of its file is smaller and quiet.
+
+**Close the legend.** Before, only a second click on `Legend` or the Escape key closed the panel, and
+nothing said so. Now:
 
 - The panel has a button `Close`. It stays in view when the list of the marks scrolls.
 - A click on the map closes the panel too, and does its usual work: it selects a box, or removes the
@@ -28,7 +44,7 @@ said so.
 - In a window that is narrower than 1024 px, for example on a phone, the complete panel is in the
   window. Before, a part of it could be outside.
 
-It is the same in the page of `ikarita open`, in the file of `ikarita open --out` and in a map that
+All this is the same in the page of `ikarita open`, in the file of `ikarita open --out` and in a map that
 you share from this version. The second click on `Legend` and the Escape key work as before.
 
 ### When you update from `0.1.0-alpha.46`

@@ -24,7 +24,7 @@ function itemGroup(place, part, look) {
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
   const head = [pathName(place.name, 'label', frame), markWord('mark-word'), markWord('stale-word')];
-  const end = frame && !place.text ? look.insideCount > 0 && insideButton(look.insideCount, look.open)
+  const end = frame && !place.text ? insideButton(look)
     : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgElement('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
     boxShape(place, frame ? 8 : 2.5),
@@ -149,7 +149,7 @@ function flowBox(place, part, look) {
     boxShape(place),
     placedText(place, '', [
       element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
-        place.aside ? element('span', 'aside-word', place.aside) : look.insideCount > 0 && insideButton(look.insideCount, look.open)]),
+        place.aside ? element('span', 'aside-word', place.aside) : insideButton(look)]),
       element('div', 'label', pathName(place.name, 'label').slice(1)),
       markWord('stale-word'),
       lines.map((line, at) => element('div', 'fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),

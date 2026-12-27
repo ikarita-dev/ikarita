@@ -107,6 +107,33 @@ test('one commit: only its places have a mark, the way to them is bright, and th
   });
 });
 
+test('the card of a change and the list fold to one line, and the marks stay (12e, D1076)', async ({ page }) => {
+  await shelf(page, async ({ server, ids }) => {
+    await page.goto(`${server.url}#view=change`);
+    await rows(page).nth(4).click();
+    const own = await marked(page);
+    await page.getByRole('button', { name: 'Fold the card' }).click();
+    await expect(card(page).locator('.why')).toBeHidden();
+    await expect(card(page).locator('h2')).toBeVisible();
+    expect((await card(page).boundingBox()).height).toBeLessThan(48);
+    expect(await marked(page)).toEqual(own);
+    expect(await hash(page)).toBe(`#view=change&commit=${key(ids.loans)}`);
+    await page.getByRole('button', { name: 'Show the card' }).click();
+    await expect(card(page).locator('.why')).toBeVisible();
+    // Escape ends the change: the list is not folded.
+    await page.getByRole('button', { name: 'Fold the card' }).click();
+    await page.keyboard.press('Escape');
+    await expect(rows(page).first()).toBeVisible();
+    // The folded list: a box shows its name there, and the end of it the list.
+    await page.getByRole('button', { name: 'Fold the card' }).click();
+    await expect(card(page).locator('h2')).toHaveText('5 changes');
+    await page.locator('#map .boxes > .box').first().click();
+    await expect(card(page).locator('.card-section').first()).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(rows(page).first()).toBeVisible();
+  });
+});
+
 test('a line that the picture hides shows on the way to the change', async ({ page }) => {
   await shelf(page, async ({ server, ids }) => {
     await page.goto(`${server.url}#view=change&commit=${key(ids.clock)}`);

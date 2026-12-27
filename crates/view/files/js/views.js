@@ -1,14 +1,14 @@
 // The view tabs of the bar (12a, "The bar"; 12f, "Accessibility") and the
 // button `Legend` of the line of facts (12a, "The line of facts").
 
-const tabs = () => document.querySelectorAll('#views [role="tab"]');
+const tabs = () => nodes(document, '#views [role="tab"]');
 
 function showTabs(view) {
   for (const tab of tabs()) tab.setAttribute('aria-selected', tab.dataset.view === view);
 }
 
 function startTabs(show) {
-  for (const tab of tabs()) tab.addEventListener('click', () => show(tab.dataset.view));
+  for (const tab of tabs()) on(tab, 'click', () => show(tab.dataset.view));
 }
 
 // `draw` draws the panel when it shows. The focus never stays in a panel that
@@ -31,10 +31,10 @@ function makeLegendButton(panel, draw) {
 // The switch of the ground (12g): `data-ground`, kept when the browser can.
 function startGround() {
   const root = document.documentElement;
-  const buttons = [...document.querySelectorAll('#ground button')];
+  const buttons = nodes(document, '#ground button');
   const show = () => buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.ground === root.dataset.ground));
   for (const button of buttons) {
-    button.addEventListener('click', () => {
+    on(button, 'click', () => {
       root.dataset.ground = button.dataset.ground;
       keep('{{NAME}}.ground', button.dataset.ground);
       show();

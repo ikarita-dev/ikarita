@@ -105,6 +105,8 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .aside-label, .legend-heading, .card-heading { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
 .kind, .link-kind, .crumb-kind { font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
 
+.frame-head .text, .path-box .label, .label, .label.wraps span, .mark-word, .stale-word, .fact-line, .quiet-box .item-text, .facts .facts-text, .crumb, .row .name, .row .why, .way-lines div, .folded .card-label, .folded .kind, .on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
+
 .card, .legend, .tip { background: var(--raise); border: 1px solid var(--text); }
 
 .segment {
@@ -243,7 +245,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
   font-size: 12px;
   color: var(--quiet);
 }
-.facts .facts-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.facts .facts-text { min-width: 0; white-space: nowrap; }
 
 .size {
   position: absolute;
@@ -281,7 +283,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .frame, .contains { fill: none; stroke: var(--line-bright); stroke-width: 1; pointer-events: none; }
 .frame { fill: var(--frame-fill); }
 .frame-head { pointer-events: none; }
-.frame-head .text { display: block; padding: 6px 6px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--soft); }
+.frame-head .text { display: block; padding: 6px 6px 0; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--soft); }
 .frame-head .quiet { color: var(--quiet); }
 .path-box .shape { fill: var(--panel); stroke: var(--line-bright); }
 .path-box.open-part .shape { stroke: var(--text); stroke-width: 1.5; }
@@ -290,7 +292,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .path-box .text { padding: 8px 10px 0; font-size: 12.5px; font-weight: 600; }
 .path-box .l1 { flex-wrap: nowrap; height: 18px; justify-content: center; }
 .path-box .stale-word { display: none; }
-.path-box .label { flex-shrink: 1; min-width: 0; overflow: hidden; font-size: 12.5px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.path-box .label { flex-shrink: 1; min-width: 0; font-size: 12.5px; line-height: 16px; white-space: nowrap; }
 
 .text {
   display: flex;
@@ -332,9 +334,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .label {
   flex-shrink: 0;
   margin-top: 1px;
-  overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -343,7 +343,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .outside .label { font-size: 12.5px; min-width: 0; }
 .outside .l2 { display: flex; align-items: center; gap: 6px; margin-top: 1px; }
 .label.wraps { line-height: 1.2; }
-.label.wraps span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.label.wraps span { display: block; }
 .label.wraps + .summary { flex-shrink: 0; -webkit-line-clamp: 1; line-clamp: 1; }
 .summary {
   margin-top: 1px;
@@ -441,14 +441,14 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .station .l1 { flex-wrap: nowrap; height: 20px; margin: -2px 0 -3px; }
 .flow.counted .kind { display: none; }
 .aside-word { flex-shrink: 0; margin-left: auto; color: var(--quiet); }
-.fact-line { overflow: hidden; line-height: 14.5px; white-space: nowrap; text-overflow: ellipsis; color: var(--soft); }
+.fact-line { line-height: 14.5px; white-space: nowrap; color: var(--soft); }
 .station .stale-word { flex-shrink: 0; line-height: 11px; }
 .station .stale-word:not([hidden]) ~ .fact-line:last-child { display: none; }
 .has-flow .frame-row .item-text { margin-left: auto; }
 .quiet-box .shape { fill: none; stroke: var(--line-bright); }
 .quiet-box .text { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 0 7px; }
 .quiet-box .label { font-weight: 400; color: var(--soft); }
-.quiet-box .item-text { grid-column: 2; margin: 0; overflow: hidden; font-size: 11px; text-overflow: ellipsis; }
+.quiet-box .item-text { grid-column: 2; margin: 0; font-size: 11px; }
 .inside-list.rows li { display: flex; align-items: center; gap: 7px; }
 .route-field { width: 100%; padding: 6px 9px; border: 1px solid var(--line-bright); background: var(--panel-3); font: 12.5px var(--mono); color: var(--text); }
 .route-field:focus { outline: 1px solid var(--text); }
@@ -457,7 +457,9 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .owner-path { margin-left: 8px; font-size: 11px; color: var(--quiet); overflow-wrap: anywhere; }
 .route { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 2px 0; border: 0; background: none; font: 11.5px/1.35 var(--mono); text-align: left; color: var(--text); overflow-wrap: anywhere; cursor: pointer; }
 .route:hover { background: var(--panel-3); }
-.route-method { color: var(--quiet); }
+.route[title^="Follow"] > :first-child { text-decoration: underline var(--quiet); text-underline-offset: 2px; }
+.route-group .owner { font-size: 11px; color: var(--quiet); }
+.route-method { display: inline-block; margin-left: 1ch; color: var(--quiet); }
 .route-page { flex: 0 1 46%; text-align: right; color: var(--soft); }
 .inside-list .item-text { flex-shrink: 1; font-size: 11.5px; text-align: right; }
 .follows .box:not(.on-way, .path-box), .follows .frame-row:not(.on-way), .follows .more-row:not(.on-way) { opacity: 0.3; }
@@ -470,10 +472,9 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .follows .inside, .follows .l4 { display: none; }
 .way-number { flex-shrink: 0; min-width: 15px; padding: 0 3px; background: var(--accent-fill); font: 700 10.5px/15px var(--mono); text-align: center; color: var(--bg); }
 .way-lines { display: block; flex-shrink: 0; font-weight: 700; color: var(--text); }
-.way-lines div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.way-lines div { white-space: nowrap; }
 .on-way .item-text, .follows .more-row.on-way { color: var(--text); }
 .more-row.on-way { max-width: 100%; }
-.on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
 .way-packages { padding: 9px 0 0 26px; border-top: 1px dashed var(--line); color: var(--quiet); }
 .way-step { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 8px; padding: 9px 0; border-top: 1px dashed var(--line); }
 .way-step:first-child { padding-top: 0; border-top: 0; }
@@ -483,7 +484,10 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .way-tables li { padding-left: 12px; text-indent: -12px; }
 .way-place { font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .way-place .place { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
-@media (max-width: 760px) { .card.of-way:not(.large) { top: 46%; left: 10px; width: calc(100vw - 20px); } }
+@media (max-width: 760px) {
+  .card.of-way:not(.large) { top: 46%; left: 10px; width: calc(100vw - 20px); }
+  .card.of-way.folded { top: auto; bottom: 42px; right: auto; width: auto; max-width: calc(100vw - 20px); }
+}
 .m-new { --mk: var(--new); }
 .m-changed { --mk: var(--changed); }
 .m-removed { --mk: var(--removed); }
@@ -506,12 +510,10 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .mark-word, .stale-word {
   flex-shrink: 0;
   max-width: 100%;
-  overflow: hidden;
   padding: 0 6px;
   border: 1px solid;
   font: 700 10px/12px var(--mono);
   white-space: nowrap;
-  text-overflow: ellipsis;
   pointer-events: none;
 }
 .mark-word { border-color: var(--mk); background: var(--mk); color: var(--bg); }
@@ -583,7 +585,6 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 @media (max-width: 1023px) { .legend { position: fixed; max-height: 70vh; } }
 .legend-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 0 8px; background: var(--raise); }
 .legend-heading { margin: 0; }
-.legend-entries { margin: 0; padding: 0; list-style: none; }
 .legend-entries li {
   display: grid;
   grid-template-columns: 30px 1fr;
@@ -686,14 +687,12 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .crumb {
   flex: 0 1 auto;
   min-width: 0;
-  overflow: hidden;
   padding: 3px 8px;
   border: 1px solid var(--line-bright);
   background: var(--panel);
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
-  text-overflow: ellipsis;
   color: var(--soft);
   cursor: pointer;
 }
@@ -728,8 +727,8 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
   cursor: pointer;
   outline: none;
 }
-.row .name { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.row .why { flex: 1 1 0; min-width: 0; overflow: hidden; font-size: 11px; text-overflow: ellipsis; color: var(--quiet); }
+.row .name { display: block; flex: 0 1 auto; min-width: 0; }
+.row .why { flex: 1 1 0; min-width: 0; font-size: 11px; color: var(--quiet); }
 .row.bare:not(:hover, .lit, .selected) .name { color: var(--quiet); }
 .row.file:not(:hover, :focus) .why { display: none; }
 .row.outside { margin-top: 8px; border-top: 1px solid var(--line); }
@@ -862,7 +861,10 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 }
 .card-size path { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: square; }
 
-.card-head { position: relative; z-index: 1; padding-right: 34px; }
+.card-fold { right: 42px; }
+.large .card-fold, .folded .card-fold + .card-size { display: none; }
+
+.card-head { position: relative; z-index: 1; padding-right: 52px; }
 .card-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
 .card-label {
   margin: 0;
@@ -912,7 +914,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .agent-will { color: var(--quiet); }
 .age, .removed-since, .left-out, .how, .way-names, .perhaps { font-size: 12px; color: var(--quiet); }
 .age.earth { color: var(--earth); }
-.facts-list, .neighbours, .entry-list, .limit-list, .inside-list, .not-known-list, .used-list, .used-rows, .way-steps, .way-tables { margin: 0; padding: 0; list-style: none; }
+.facts-list, .neighbours, .entry-list, .limit-list, .inside-list, .not-known-list, .used-list, .used-rows, .way-steps, .way-tables, .legend-entries { margin: 0; padding: 0; list-style: none; }
 .not-known-list li { padding: 2px 0; font-size: 12.5px; color: var(--soft); }
 .not-known-list li::before { content: '– '; }
 .inside-list li { padding: 2px 0; }
@@ -965,8 +967,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 }
 .neighbour-part, .used-part { font-size: 12.5px; font-weight: 600; color: var(--text); }
 .part-link:hover { text-decoration: underline; }
-.entry-label.part-link { font-family: inherit; color: inherit; text-decoration: underline var(--line-bright); text-underline-offset: 2px; }
-.entry-label.part-link:hover { text-decoration-color: currentColor; }
+.entry-label.card-button { padding: 1px 7px; text-align: left; }
 .route-field + div > .entry-list { margin-top: 6px; }
 .owner, .indirect-count { font-size: 12px; color: var(--soft); }
 .places { display: flex; flex-direction: column; }
@@ -1003,3 +1004,12 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
   .card.large .card-content, .card.large .column-a, .card.large .column-b { display: block; }
   .card.large .card-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
 }
+
+.folded { bottom: auto; width: auto; max-width: 380px; }
+.folded .card-fold { right: 8px; }
+.folded .card-body { overflow: hidden; padding: 11px 50px 11px 16px; container: none; }
+.folded .card-head { display: flex; align-items: center; gap: 10px; padding: 0; }
+.folded .card-label { font-size: 15px; }
+.folded .card-kind { flex-shrink: 0; max-width: 45%; margin: 0; }
+.folded :is(.card-label, .kind) { white-space: nowrap; }
+.folded :is(.card-head ~ *, .card-head > :not(.card-label, .card-kind), .card-kind > * + *, wbr) { display: none; }

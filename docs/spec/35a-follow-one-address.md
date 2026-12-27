@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T22:23:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -27,12 +27,14 @@ There is no new screen and no question (D851).
 | --- | --- |
 | a row in the card of the routes | a click follows the address |
 | a row in `Addresses to check` | the same |
-| a row in `Entry points and pages`: the card of the App, of a controller, of a folder | a click on the address follows it (D890) |
+| a row in `Entry points and pages`: the card of the App, of a controller, of a folder | a click on the button `Follow <URL>` follows it (D890, D1077) |
 | the field `Paste or type a URL`, on the card of the routes and of the App (D891) | Enter follows the address when one row is left |
 | a link | names an address ([12f](/spec/12f-page-position-keys.md)) |
 
 - The name of the file above the rows still selects the file. Step 2 of the
-  card has it too, so no way to the file is lost.
+  card has it too, so no way to the file is lost. The URL of a row that the map
+  can follow has a line under it, and the name of the file is quiet and smaller
+  (11 px): the URL looks like the thing to click (D1077).
 - A row joins the HTTP methods of an address that run the same code
   (`PUT PATCH`). Methods that run different code have their own rows.
 - The text of the position has the key `follow` with the label of the address
@@ -99,6 +101,11 @@ text became too small to read. The owner confirmed the exception on
 2026-12-25.
 
 In a window narrower than 760 px the card is under the picture.
+
+The card folds to one line ([12e](/spec/12e-page-card.md), D1076). The lights and
+the numbers of the way stay, and the picture does not move. `Fit`, or the next
+address, then uses the full width of the stage. In a window narrower than 760 px
+the line is at the bottom, not in the middle of the picture.
 
 # The card
 
@@ -288,7 +295,8 @@ their file.
 | D854 | The size |
 | D855 | The card |
 | D856 | The facts of the PHP reader |
-| D890, D891 | How a person chooses an address |
+| D890, D891, D1077 | How a person chooses an address |
+| D1076 | The size |
 
 # Related
 

@@ -30,14 +30,13 @@ function samplesOf(path, d) {
 // The drawing before a new view; it also stops a motion that runs.
 function motionBefore(svg) {
   motionRun += 1;
-  const boxes = new Map();
-  for (const box of svg.querySelectorAll('.boxes > .box')) boxes.set(box.dataset.part, box.getAttribute('transform'));
+  const boxes = new Map(nodes(svg, '.boxes > .box').map((box) => [box.dataset.part, box.getAttribute('transform')]));
   const lines = new Map();
-  for (const line of svg.querySelectorAll('.lines > .line')) {
+  for (const line of nodes(svg, '.lines > .line')) {
     lines.set(keyOf(line), { d: line.querySelector('.path').getAttribute('d'), head: line.querySelector('.head').getAttribute('d') });
   }
   const frame = svg.querySelector('.frame');
-  return { boxes, lines, frame: frame && frame.getAttribute('height'), view: svg.getAttribute('viewBox') };
+  return { boxes, lines, frame: frame?.getAttribute('height'), view: svg.getAttribute('viewBox') };
 }
 
 // Each step sets its attributes at the time p (0 to 1) and the eased time
@@ -47,7 +46,7 @@ function motionSteps(svg, before) {
   const comeIn = (nodes) => steps.push((p) => {
     for (const node of nodes) fade(node, p, Math.max(0, 2 * p - 1));
   });
-  for (const box of svg.querySelectorAll('.boxes > .box')) {
+  for (const box of nodes(svg, '.boxes > .box')) {
     const old = before.boxes.get(box.dataset.part);
     const now = box.getAttribute('transform');
     if (old === undefined) comeIn([box]);
@@ -57,11 +56,11 @@ function motionSteps(svg, before) {
       steps.push((p, e) => box.setAttribute('transform', p < 1 ? `translate(${between(ax, bx, e)} ${between(ay, by, e)})` : now));
     }
   }
-  for (const line of svg.querySelectorAll('.lines > .line')) {
+  for (const line of nodes(svg, '.lines > .line')) {
     const old = before.lines.get(keyOf(line));
     const path = line.querySelector('.path');
     const d = path.getAttribute('d');
-    if (old === undefined) comeIn(line.querySelectorAll('.path, .head, .sign'));
+    if (old === undefined) comeIn(nodes(line, '.path, .head, .sign'));
     else if (old.d !== d) {
       const from = samplesOf(path, old.d);
       const points = samplesOf(path, d);
@@ -69,7 +68,7 @@ function motionSteps(svg, before) {
       // The tip of an arrow is the first point of its path.
       const [ax, ay] = numbersOf(old.head);
       const [bx, by] = numbersOf(head.getAttribute('d'));
-      const signs = line.querySelectorAll('.sign');
+      const signs = nodes(line, '.sign');
       steps.push((p, e) => {
         path.setAttribute('d', p < 1 ? `M${points.map((b, i) => `${between(from[i].x, b.x, e)} ${between(from[i].y, b.y, e)}`).join('L')}` : d);
         if (p < 1) head.setAttribute('transform', `translate(${(ax - bx) * (1 - e)} ${(ay - by) * (1 - e)})`);
@@ -79,7 +78,7 @@ function motionSteps(svg, before) {
     }
   }
   const frame = svg.querySelector('.frame');
-  const height = frame && frame.getAttribute('height');
+  const height = frame?.getAttribute('height');
   if (frame && before.frame && before.frame !== height) {
     steps.push((p, e) => frame.setAttribute('height', p < 1 ? between(+before.frame, +height, e) : height));
   }
