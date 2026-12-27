@@ -38,6 +38,7 @@ fn a_reader_of_markdown_finds_nothing_that_the_repository_made() {
         "a | b \\| @octocat\r\n\r\n# Title\n- item\n```\ncode",
         "\\` @octocat \\`` <https://a.example> [r][s]\n\n[s]: https://a.example",
         "</code> @octocat &commat;octocat https://a.example/@octocat \u{2028}| --- |",
+        "at x(www.a.example/b) a_www.a.example a*www.a.example a~www.a.example x(ftp://a.example)",
         "$`@octocat`$ ~~a~~ **b** <b>c</b> &lt;d&gt; octo@a.example mailto:octo@a.example",
     ];
     let used: Vec<Url> = hostile.iter().map(|text| url(text)).collect();
@@ -73,6 +74,8 @@ fn a_reader_of_markdown_finds_nothing_that_the_repository_made() {
             || html == format!("<!-- {NAME}: this comment is updated at each push -->")
     };
     let mut table_rows = 0;
+    // GitHub makes a link of a bare address in a text outside code.
+    let mut line = String::new();
     for event in Parser::new_ext(
         &said,
         Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH,
@@ -81,7 +84,14 @@ fn a_reader_of_markdown_finds_nothing_that_the_repository_made() {
             Event::Html(html) | Event::InlineHtml(html) => {
                 assert!(is_ours(&html), "{html}\n{said}");
             }
-            Event::Text(words) => assert!(!words.contains("@octocat"), "{words}\n{said}"),
+            Event::Text(words) => {
+                // A backslash in the comment ends a text of this reader.
+                line.push_str(&words.to_ascii_lowercase());
+                for sign in ["@", "www.", "://"] {
+                    assert!(!line.contains(sign), "{line}\n{said}");
+                }
+                continue;
+            }
             Event::Start(Tag::Link { dest_url, .. }) => {
                 assert_eq!(&*dest_url, format!("https://{NAME}.dev"));
             }
@@ -95,6 +105,7 @@ fn a_reader_of_markdown_finds_nothing_that_the_repository_made() {
             ) => panic!("{said}"),
             _ => {}
         }
+        line.clear();
     }
     assert_eq!(table_rows, rows, "{said}");
 }
