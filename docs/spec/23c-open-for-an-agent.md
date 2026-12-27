@@ -4,7 +4,7 @@ title: "ikarita spec — open for an agent: the server that continues after the 
 description: "How ikarita open with no terminal, or with --json, shows the page from the local server and returns: the start, when the page is a file, when the server stops, one server for each repository, what the page says when the server stopped, the output, what a sandbox can refuse and the tests."
 tags: [ikarita, spec, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:46:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:34:50+09:00" }
 ---
 
 A person asks a coding agent to show the map. Before `0.1.0-alpha.43` this
@@ -26,7 +26,8 @@ returns. There is no new option.
 2. The second run starts the server and opens the browser on its address.
 3. When the browser asked for the page, the second run also writes the page
    file of [10c](/spec/10c-commands-open-skill.md), records the look and prints
-   the result.
+   the result. The file gets the ages of the descriptions later, when git gave
+   them ([13b](/spec/13b-description-age.md), D1090).
 4. It goes into its own session, closes the input and both outputs, and tells
    the command. The command returns with exit 0. The end of the agent's command
    or of its terminal does not stop the server.

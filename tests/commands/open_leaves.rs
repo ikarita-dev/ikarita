@@ -227,6 +227,47 @@ fn with_no_request_of_a_browser_nothing_continues() {
     assert_eq!(names.count(), 1);
 }
 
+/// The browser gets the page before git gives any age (13b): the command
+/// returns, and the file has each age when git answered.
+#[test]
+fn the_page_does_not_wait_for_the_ages_and_the_file_gets_them() {
+    let repo = TestRepo::with_example("rust-module-files");
+    repo.commit_all();
+    let path = fake_browser(&repo, ASKS);
+    let real = ikarita_exec::find_program("git", Some(&path)).expect("git");
+    let gate = repo.folder().join("gate");
+    // Each call for an age waits for the gate.
+    super::executable::write_executable(
+        &repo.folder().join("tmp/fake-browser/git"),
+        format!(
+            "#!/bin/sh\nfor arg in \"$@\"; do case \"$arg\" in -L*|--count) until [ -e '{}' ]; do sleep 0.05; done;; esac; done\nexec '{}' \"$@\"\n",
+            gate.display(),
+            real.display()
+        ),
+    );
+    let (left, _) = Left::open(&repo, "60000");
+    let states = || {
+        let page = std::fs::read_to_string(&left.page).expect("the page file");
+        let ages = page.split_once("\"ages\":").expect("the ages").1;
+        let mut ages = serde_json::Deserializer::from_str(ages).into_iter::<Value>();
+        let ages = ages.next().expect("a list").expect("JSON");
+        let ages = ages.as_array().expect("a list").iter();
+        let states = ages.map(|age| age["state"].as_str().expect("a state").to_owned());
+        states.collect::<Vec<_>>()
+    };
+    let first = states();
+    assert!(first.len() > 3 && first.iter().all(|state| state == "unknown"));
+    // The page asks for the reasons after its picture.
+    left.ask("/reasons", &left.key());
+    std::fs::write(&gate, "").expect("the gate");
+    let started = Instant::now();
+    while states().iter().any(|state| state != "committed") {
+        assert!(started.elapsed() < SOON * 3, "{:?}", states());
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    assert_eq!(states().len(), first.len());
+}
+
 /// A person who stops the command while the browser starts wants no server.
 #[test]
 fn a_command_that_is_stopped_leaves_nothing() {

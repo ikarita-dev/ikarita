@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T12:30:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:34:50+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -204,10 +204,17 @@ The tool:
 
 **(D974)** The page of the local server ([23b](/spec/23b-local-server.md))
 needs an age only in the card of one part, and for a shared map. So
-`ikarita open` in a terminal starts no call of the sections "When the
+`ikarita open` starts no call of the sections "When the
 description last changed" and "How many commits changed the part after
-that" before the page opens. `open --out`, `open` with no terminal, `share`
-and `describe --import` need all ages at once, and wait for them.
+that" before the page opens, in a terminal and with no terminal (`23c`).
+`open --out`, `share` and `describe --import` need all ages at once, and wait
+for them.
+
+**(D1090)** `open` with no terminal also writes the page as a file. It writes the
+file when the browser has the page, with the ages that are known then; each other
+age says `The age of the description is not known.` When the server made all ages
+(rule 3), it writes the file again with them. When no server continues, the file is all
+that the person gets: the tool then makes all ages before it writes the file.
 
 1. The tool compares the descriptions with `HEAD` at the start ("Changes that
    are not committed"), at the same time as the map. The ages are the ones of
@@ -291,6 +298,9 @@ repositories have one comment in each PHP file and 404 commits.
 
 `open --out` with no cache takes the same time as before.
 
+With no terminal, on 2026-12-28, in a generated repository of 2 000 files with 401 commits
+and no kept age: the page comes after 1.8 to 2.6 s, before after 7.3 to 10.3 s.
+
 # The data of the ages
 
 For the page and a snapshot, one item for each code part with a
@@ -335,6 +345,7 @@ compared (D80). The format is owned by
 | D80, D89 | What a snapshot holds of the change view |
 | D141 | When the description last changed; The words of the card |
 | D974 | The local server asks later; The ages of an older `HEAD` |
+| D1090 | The local server asks later |
 
 # Related
 

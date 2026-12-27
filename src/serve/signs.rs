@@ -72,6 +72,12 @@ impl Signs {
         self.changed.notify_all();
     }
 
+    /// True when the server must stop or stopped.
+    #[must_use]
+    pub fn is_ended(&self) -> bool {
+        self.state().ends
+    }
+
     /// One complete request, until the end of its answer.
     pub fn during(&self, request: impl FnOnce()) {
         self.state().asked += 1;

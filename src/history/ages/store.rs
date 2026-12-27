@@ -10,6 +10,7 @@ use std::thread;
 use std::time::Duration;
 
 use ikarita_git::Git;
+use ikarita_model::StableName;
 
 use super::calls::{Found, run_job, shallow_commits};
 use super::prepare::Job;
@@ -138,6 +139,19 @@ impl<'a> Ages<'a> {
         let made = self.jobs.iter().zip(&state.slots);
         let made = made.filter_map(|(job, slot)| age_of(job, slot));
         let mut all: Vec<DescriptionAge> = self.ready.iter().cloned().chain(made).collect();
+        all.sort_by(|a, b| a.part.cmp(&b.part));
+        all
+    }
+
+    /// The ages that are known now, and each other one as not known: for a file
+    /// that is written before git answered.
+    #[must_use]
+    pub fn until_now(&self) -> Vec<DescriptionAge> {
+        let mut all = self.known();
+        let known: HashSet<StableName> = all.iter().map(|age| age.part.clone()).collect();
+        let others = self.jobs.iter().filter(|job| !known.contains(&job.part));
+        let others = others.map(|job| DescriptionAge::without(job.part.clone(), AgeState::Unknown));
+        all.extend(others.collect::<Vec<_>>());
         all.sort_by(|a, b| a.part.cmp(&b.part));
         all
     }

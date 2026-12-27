@@ -18,13 +18,13 @@ use ikarita_exec::Waiting;
 use super::now::Now;
 use super::{Run, older_map};
 use crate::errors::ErrorMessage;
-use crate::history::time;
+use crate::history::{DescriptionAge, time};
 use crate::messages::{bad_service, look_not_recorded, map_older};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::setup::{Report, repair};
 use crate::sharing::address::{Address, given_service};
-use crate::snapshot::Mode;
+use crate::snapshot::{Header, Mode};
 use browser::open_browser;
 use page_file::{out_file, page_name, pages_folder, write_out, write_page};
 use result::{Done, print};
@@ -95,7 +95,7 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
         &position,
         options.since,
         options.out.is_some(),
-        matches!(options.way, Way::Serve),
+        !matches!(options.way, Way::File),
     )?;
     // The note `map-older` of `check`; the page names the version of the
     // committed map in its legend (D497).
@@ -117,16 +117,22 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
         Target::Pages(_) => Mode::Local,
         Target::Out { .. } => Mode::File,
     };
-    let header = now.header(time::now(), mode, false);
-    let snapshot = now.json(&header);
+    let made = time::now();
+    let header = now.header(made, mode, false);
     let address = service.as_ref().map(|address| address.text());
-    let page =
-        ikarita_view::local_page(run.version, &snapshot, address.as_deref(), older.as_deref());
+    let version = run.version;
+    let page_with = |ages: &[DescriptionAge]| {
+        let snapshot = now.json(&Header {
+            ages,
+            ..now.header(made, mode, false)
+        });
+        ikarita_view::local_page(version, &snapshot, address.as_deref(), older.as_deref())
+    };
     let done = Done {
         header: &header,
         page: None,
         given: None,
-        bytes: page.len(),
+        bytes: 0,
         browser: None,
         server: None,
         words: now.words.clone(),
@@ -139,19 +145,31 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
     {
         let name = page_name(&repository.root);
         let running = Running::beside(pages, &name);
-        background::serve_and_leave(run, waiting, served, &running, |run, server| {
+        // The map is in the browser: a file that cannot be written stops
+        // nothing.
+        let write = |ages: &[DescriptionAge]| {
+            let page = page_with(ages);
+            (page.len(), write_page(pages, &name, page.as_bytes()).ok())
+        };
+        let print = |run: &mut Run, server: &background::Server| {
+            // The person sees the map now; git needs longer for the ages.
+            let (bytes, page) = write(&now.all_ages.until_now());
             let done = Done {
-                // The map is in the browser: a file that cannot be written
-                // stops nothing.
-                page: write_page(pages, &name, page.as_bytes()).ok(),
+                page,
+                bytes,
                 browser: Some(true),
                 server: Some(server),
                 look_recorded: record_look(run, &now),
                 ..done.clone()
             };
             finish(run, &done, options.json);
-        });
+        };
+        let complete = || {
+            write(&now.all_ages.all());
+        };
+        background::serve_and_leave(run, waiting, served, &running, print, complete);
     }
+    let page = page_with(&now.all_ages.all());
     // 8. The page; 9. the look and the browser.
     let (path, browser, look_recorded) = match &target {
         Target::Pages(pages) => {
@@ -171,6 +189,7 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
             Target::Out { given, .. } => Some(given),
             Target::Pages(_) => None,
         },
+        bytes: page.len(),
         browser,
         look_recorded,
         ..done

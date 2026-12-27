@@ -25,7 +25,7 @@ None.
 ## Uses
 
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, and 4 relations of parts inside · [`src/history/ages.rs:13`](../../../../../src/history/ages.rs#L13)
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/history/ages.rs:14`](../../../../../src/history/ages.rs#L14)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history/ages.rs:14`](../../../../../src/history/ages.rs#L14)
 - [module `ikarita::guarded`](../guarded.md) · approximate · 2 relations of parts inside · [`src/history/ages/cache.rs:16`](../../../../../src/history/ages/cache.rs#L16)
 - [module `ikarita::history::map_cache`](map_cache.md) · approximate · 1 relation of a part inside · [`src/history/ages/cache.rs:17`](../../../../../src/history/ages/cache.rs#L17)
 - [module `ikarita::history::time`](time.md) · approximate · `use` line · [`src/history/ages.rs:17`](../../../../../src/history/ages.rs#L17)
@@ -43,7 +43,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 5 parts inside, 5 related parts outside and 16 relations.
+This part has 5 parts inside, 5 related parts outside and 17 relations.
 
 ```mermaid
 flowchart TB
@@ -72,6 +72,7 @@ flowchart TB
   crate__ikarita__history__ages__prepare -.-> crate__ikarita_model
   crate__ikarita__history__ages__prepare -.-> crate__ikarita__history__ages__hunks
   crate__ikarita__history__ages__store -.-> crate__ikarita_git
+  crate__ikarita__history__ages__store -.-> crate__ikarita_model
   crate__ikarita__history__ages__store -.-> crate__ikarita__history__ages__cache
   crate__ikarita__history__ages__store -.-> crate__ikarita__history__ages__calls
   crate__ikarita__history__ages__store -.-> crate__ikarita__history__ages__prepare
@@ -82,7 +83,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::history::ages::store`](ages/store.md) · Holds the age of each description, so that the page opens before git gives them: a card gets its own first, the rest comes in the background, and Share or a file gets all. · uses 4, used by 0
+- [module `ikarita::history::ages::store`](ages/store.md) · Holds the age of each description, so that the page opens before git gives them: a card gets its own first, the rest comes in the background, and Share or a file gets all. · uses 5, used by 0
 
 ### Row 2
 

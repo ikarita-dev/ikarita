@@ -67,7 +67,8 @@ impl Server {
 }
 
 /// Serves the page until its last sign of life. `print` writes the page in a
-/// file and prints the result, when the browser asked for the page. Returns
+/// file and prints the result, when the browser asked for the page; `complete`
+/// writes the file again when git gave all ages (13b). Returns
 /// only when there is no such server: the caller then opens the file.
 pub fn serve_and_leave(
     run: &mut Run,
@@ -75,6 +76,7 @@ pub fn serve_and_leave(
     page: Page,
     running: &Running,
     print: impl FnOnce(&mut Run, &Server),
+    complete: impl Fn() + Sync,
 ) {
     let (env, version) = (run.env, run.version);
     // Tests run at one time: each one gets a port of the system, which no
@@ -118,8 +120,15 @@ pub fn serve_and_leave(
             print(run, &server);
             is_serving_now();
             if waiting.leave() {
-                scope.spawn(later);
+                scope.spawn(|| {
+                    later();
+                    // The file of a newer server stays.
+                    if !site.signs.is_ended() {
+                        complete();
+                    }
+                });
                 site.signs.wait_for_end(time("TEST_QUIET_MS", QUIET));
+                site.signs.end();
             }
             running.forget(&key);
             // No child runs on, and no temporary folder stays.

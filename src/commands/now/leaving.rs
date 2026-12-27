@@ -1,5 +1,5 @@
 //! The part of "now" that leaves the computer (D780): the map with no file
-//! that is in no commit, and its ages.
+//! that is in no commit, and the ages of its parts.
 
 use ikarita_core::CoreMap;
 use ikarita_git::StatusEntry;
@@ -18,7 +18,6 @@ use crate::snapshot::CodeLinks;
 pub(super) struct Leaving {
     pub map: CoreMap,
     pub code_links: CodeLinks,
-    pub ages: Vec<DescriptionAge>,
 }
 
 /// The ages of the parts that the map has.

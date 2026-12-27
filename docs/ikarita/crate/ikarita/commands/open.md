@@ -28,10 +28,10 @@ None.
 - [crate `ikarita-exec`](../../ikarita-exec.md) · approximate · `use` line, and 3 relations of parts inside · [`src/commands/open.rs:16`](../../../../../src/commands/open.rs#L16)
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/commands/open/reasons.rs:9`](../../../../../src/commands/open/reasons.rs#L9)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · 4 relations of parts inside · [`src/commands/open/background.rs:12`](../../../../../src/commands/open/background.rs#L12)
-- [crate `ikarita-view`](../../ikarita-view.md) · approximate · path in the code, and 2 relations of parts inside · [`src/commands/open.rs:124`](../../../../../src/commands/open.rs#L124)
+- [crate `ikarita-view`](../../ikarita-view.md) · approximate · path in the code, and 2 relations of parts inside · [`src/commands/open.rs:129`](../../../../../src/commands/open.rs#L129)
 - [module `ikarita::commands::now`](now.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/commands/open.rs:18`](../../../../../src/commands/open.rs#L18)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands/open.rs:20`](../../../../../src/commands/open.rs#L20)
-- [module `ikarita::history`](../history.md) · approximate · 5 relations of parts inside · [`src/commands/open.rs:21`](../../../../../src/commands/open.rs#L21)
+- [module `ikarita::history`](../history.md) · approximate · `use` line, and 5 relations of parts inside · [`src/commands/open.rs:21`](../../../../../src/commands/open.rs#L21)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line, and 3 relations of parts inside · [`src/commands/open.rs:22`](../../../../../src/commands/open.rs#L22)
 - [module `ikarita::output`](../output.md) · approximate · 1 relation of a part inside · [`src/commands/open/result.rs:12`](../../../../../src/commands/open/result.rs#L12)
 - [module `ikarita::parse_child`](../parse_child.md) · approximate · 1 relation of a part inside · [`src/commands/open/background.rs:48`](../../../../../src/commands/open/background.rs#L48)
@@ -41,10 +41,10 @@ None.
 - [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:25`](../../../../../src/commands/open.rs#L25)
 - [module `ikarita::sharing`](../sharing.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:26`](../../../../../src/commands/open.rs#L26)
 - [module `ikarita::shown`](../shown.md) · approximate · 2 relations of parts inside · [`src/commands/open/result.rs:14`](../../../../../src/commands/open/result.rs#L14)
-- [module `ikarita::skill`](../skill.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open.rs:184`](../../../../../src/commands/open.rs#L184)
+- [module `ikarita::skill`](../skill.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open.rs:203`](../../../../../src/commands/open.rs#L203)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:27`](../../../../../src/commands/open.rs#L27)
 - [module `ikarita::unread_json`](../unread_json.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:15`](../../../../../src/commands/open/differs.rs#L15)
-- [module `ikarita::write`](../write.md) · approximate · 2 relations of parts inside · [`src/commands/open/background.rs:113`](../../../../../src/commands/open/background.rs#L113)
+- [module `ikarita::write`](../write.md) · approximate · 2 relations of parts inside · [`src/commands/open/background.rs:115`](../../../../../src/commands/open/background.rs#L115)
 
 Indirect: 5 more parts, through the parts above.
 

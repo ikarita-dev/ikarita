@@ -23,7 +23,7 @@ Written by claude-code/claude-opus-5-6 on 2026-12-26, for commit 7ed8f6b. The co
 The doc comment:
 
 > The part of "now" that leaves the computer (D780): the map with no file
-> that is in no commit, and its ages.
+> that is in no commit, and the ages of its parts.
 
 ## Entry points and pages
 

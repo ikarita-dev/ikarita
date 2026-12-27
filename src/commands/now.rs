@@ -142,7 +142,6 @@ impl<'a> Now<'a> {
             name_root_apps(&mut map.map, &repository);
             Leaving {
                 code_links: links(&map.map),
-                ages: of_parts(&ages, &map.map),
                 map,
             }
         });
@@ -252,8 +251,9 @@ impl<'a> Now<'a> {
         let Some((leaving, map)) = leaving.filter(|_| header.mode == Mode::Local) else {
             return text;
         };
+        let ages = of_parts(header.ages, &map.map);
         let other = Header {
-            ages: &leaving.ages,
+            ages: &ages,
             code_links: leaving.code_links.clone(),
             description_files: header.description_files.clone(),
             start: header.start.clone(),

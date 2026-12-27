@@ -32,7 +32,7 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::history::ages::cache`](cache.md) · approximate · `use` line · [`src/history/ages/cache.rs:14`](../../../../../../src/history/ages/cache.rs#L14)
-- [module `ikarita::history::ages::store`](store.md) · approximate · `use` line · [`src/history/ages/store.rs:14`](../../../../../../src/history/ages/store.rs#L14)
+- [module `ikarita::history::ages::store`](store.md) · approximate · `use` line · [`src/history/ages/store.rs:15`](../../../../../../src/history/ages/store.rs#L15)
 
 ## Neighbours
 
