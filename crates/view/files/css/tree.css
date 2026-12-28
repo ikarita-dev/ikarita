@@ -49,9 +49,12 @@
   to { outline: 2px solid transparent; outline-offset: 6px; }
 }
 
-/* The rows of the tree. */
+/* The rows of the tree. A row outside the window has no layout: the first
+   picture does not wait for it (12g). */
 .tree { outline: none; }
 .row {
+  content-visibility: auto;
+  contain-intrinsic-height: 24px;
   position: relative;
   gap: 5px;
   height: 24px;

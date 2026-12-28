@@ -12,7 +12,7 @@ const OUTSIDE = '//';
 
 // The rows of now, or with `changed` also those of the compared point.
 // Gives a part the path of its code, which only its row has.
-function treeModel(data, changed) {
+const treeModel = (function (data, changed) {
   const { words, rows } = data.tree;
   const parts = [...data.now.parts, ...(data.change?.removedParts || [])];
   const left = new Set(changed ? parts : data.now.parts);
@@ -115,7 +115,7 @@ function treeModel(data, changed) {
   };
   leads('');
   return { nodes, paths, opened };
-}
+});
 
 // The rows of now, and the ones of the change view for the first that asks.
 // Call it first: the rows give some parts the path of their code (12d).

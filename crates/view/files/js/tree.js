@@ -18,7 +18,7 @@ function folderMark(view, marks) {
 }
 
 // `world` gives the parts and the actions (isBox: a folder box, 20b).
-function makeTree(aside, world) {
+const makeTree = (function (aside, world) {
   const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
   const say = element('p', 'tree-say', null, { role: 'status' });
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree, say);
@@ -239,4 +239,4 @@ function makeTree(aside, world) {
   };
   onHover(tree, pointer);
   return { show, markFromMap, unfold };
-}
+});

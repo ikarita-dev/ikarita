@@ -1,7 +1,8 @@
 // The page: the position, the actions that change it, and the start
-// (12f). Each change goes through `go`, which draws each area.
+// (12f). Each change goes through `go`, which draws each area. V8 reads a
+// large function in parentheses one time, not two times (12g).
 
-function startMap(data) {
+const startMap = (function (data) {
   const models = treeModels(data);
   nameFrames(data, models.plain);
   // The folders are parts of the page with the role `folder` (20a); the
@@ -183,7 +184,7 @@ function startMap(data) {
     showFacts(byId('facts'), levelOf(state.open), [legendButton], (state.open === top && data.now.notRead) || [], parts);
   }
 
-  // The selected box shows left of the small card (12b, "Showing a box").
+  // The selected box shows left of the small card (12b).
   function showSelectedBox() {
     const box = state.sel === null || card.isLarge() ? null : boxesOf(svg, state.sel)[0];
     if (box) revealBox(stage, box, camera, card.room());
@@ -341,7 +342,7 @@ function startMap(data) {
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
-}
+});
 
 startGround();
 // `start.js` in a page of the tool, `shared.js` in the view of the share
