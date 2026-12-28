@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:28:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T12:47:31+09:00" }
 ---
 
 ## Question
@@ -889,11 +889,11 @@ Examples. The release adds no crate. The map data keeps format 10 and the snapsh
   the site link to the page. It says that the projects have no relation to ikarita.
 - **The home page** links to the code of the bike workshop in Next.js. This repository is public since
   2026-12-28.
-- **The page.** The style and the script of the local page have 223 998 bytes (224 000): the next change of the
-  page must make space first.
-- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 716 pass and 13 are skipped, on
-  b40fa30b5. After it only the format of two files and this text changed. `cargo xtask ci` runs as the last step,
-  on the last commit itself.
+- **A large folder.** The complete list of a folder of 81 files showed at 16 %, and nobody could read it. Now
+  its rows are in columns: 52 % at 1440 × 900, and 39 % for 300 files (`0.1.0-alpha.47`: 35 % and 25 %).
+- **The page.** The style and the script of the local page have 223 844 bytes (224 000).
+- **The tests.** `cargo xtask ci` and the complete browser tests in Chromium, Firefox and WebKit run as the last
+  step, on the last commit itself.
 
 The release `0.1.0-alpha.47` is published on 2026-12-28 at 07:00 (run 52158995826, the tag
 on 92f68e321).
