@@ -61,7 +61,7 @@
 .read-lines pre { margin: 0; font: inherit; }
 .read-lines .read-numbers { position: sticky; left: 0; flex-shrink: 0; min-width: 56px; padding: 14px 12px 64px; background: var(--bg); border-right: 1px solid var(--line); text-align: right; color: var(--quiet); user-select: none; -webkit-user-select: none; }
 .read-numbers b { color: var(--accent-strong); }
-.read-lines .read-text { padding: 14px 32px 64px 14px; color: var(--soft); tab-size: 4; }
+.read-lines .read-text { flex: 1; padding: 14px 32px 64px 14px; color: var(--soft); tab-size: 4; }
 
 /* A narrow window: the text has the complete window. */
 @media (max-width: 800px) {
@@ -69,7 +69,7 @@
   .read-head { padding-left: 16px; }
   .read-body:not(.code) { padding: 16px 16px 48px; }
 }
-.read-lines .read-text { flex: 1; }
 /* The line that a place names: its number and its text, over the full width. */
 .read-lines :is(b, mark) { display: block; background: color-mix(in srgb, var(--accent) 20%, var(--bg)); color: var(--text); }
 .read-lines b { margin: 0 -12px; padding: 0 12px; }
+.read-lines mark { margin: 0 -32px 0 -14px; padding: 0 32px 0 14px; }

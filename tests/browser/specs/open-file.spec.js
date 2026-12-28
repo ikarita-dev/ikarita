@@ -81,6 +81,8 @@ for (const width of [1440, 390]) {
           }, left);
           expect(at.mark.right).toBeGreaterThanOrEqual(at.body.from + at.room - 1);
           expect(at.number.from).toBeLessThanOrEqual(at.body.from + 1);
+          // No gap between the number and the text; the line of the side is 1 px.
+          if (left === 0) expect(at.mark.from - at.number.right).toBeLessThanOrEqual(1);
           expect(Math.abs(at.mark.top - at.number.top)).toBeLessThan(1);
           expect(Math.abs(at.mark.height - at.number.height)).toBeLessThan(1);
           expect(at.look).not.toBe(at.ground);
@@ -105,6 +107,22 @@ for (const width of [1440, 390]) {
     });
   }
 }
+
+test('with a server, the mark of a line is as wide as the window when the text is not', async ({ page }) => {
+  await onServer(page, false, async ({ repo }) => {
+    fs.writeFileSync(path.join(repo.root, 'lib/index.js'), '\n\nshort\n');
+    await user(page).click();
+    const gap = await page.locator('.read-lines').evaluate((box) => {
+      const [mark, number] = [...box.querySelectorAll('mark, b')].sort((a, b) => (a.tagName < b.tagName ? 1 : -1)).map((own) => own.getBoundingClientRect());
+      const own = box.getBoundingClientRect();
+      return { right: own.right - mark.right, between: mark.left - number.right, height: mark.height - number.height };
+    });
+    // The line is empty: it still has its height.
+    expect(gap.right).toBeLessThan(1);
+    expect(gap.between).toBeLessThanOrEqual(1);
+    expect(Math.abs(gap.height)).toBeLessThan(1);
+  });
+});
 
 test('with a server, a click with a key or the middle button opens GitHub', async ({ page, browserName }) => {
   await onServer(page, true, async ({ base }) => {

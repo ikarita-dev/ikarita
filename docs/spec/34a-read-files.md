@@ -227,7 +227,7 @@ The rule cannot find a secret inside another file.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/read.js` and `/read.css`, as the server sends them | 14 064 | 16 000 |
+| `/read.js` and `/read.css`, as the server sends them | 14 107 | 16 000 |
 | more in the style and script of the local page | about 900 | 1 500 |
 | more in the program (release, macOS arm64) | about 350 000 (1.5 %) | none |
 
