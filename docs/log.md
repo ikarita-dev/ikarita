@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- The picture with each file of a large folder has its rows in columns ([33i](/spec/33i-inside-a-folder.md)), and the one with all libraries too ([33j](/spec/33j-repository-picture.md)): a folder of 81 files showed at 16 %, and nobody could read it. The box of a database shows the end of a long path ([33f](/spec/33f-request-map-rails.md)). For `0.1.0-alpha.48`; nothing is published.
 - The release `0.1.0-alpha.48` is prepared on `release/0.1.0-alpha.48`: the first picture of a repository with several programs, the inside of a folder of a Next.js or Rails app, and the page Examples ([14e](/spec/14e-shared-page.md)). The home page links to three of the public projects and to the code of the bike workshop. Nothing is published.
 - The release `0.1.0-alpha.47` is published at 07:00 (run 52158995826, the tag on 92f68e321): a card that folds, a button that follows a URL, a legend that closes, and the security repairs.
 - The last row of an open folder, for example `+8 more`, shows each file ([33i](/spec/33i-inside-a-folder.md)): the click did nothing, and the card of a file with no row did not open. In the picture of a repository the same row shows all libraries in the same picture. For `0.1.0-alpha.48`; nothing is published.

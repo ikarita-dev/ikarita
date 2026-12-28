@@ -31,8 +31,9 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line · [`crates/core/src/request/drawing/room.rs:5`](../../../../../../crates/core/src/request/drawing/room.rs#L5)
-- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line · [`crates/core/src/request/drawing/room.rs:6`](../../../../../../crates/core/src/request/drawing/room.rs#L6)
+- [module `ikarita-core::request::inside`](../inside.md) · approximate · `use` line · [`crates/core/src/request/drawing/room.rs:5`](../../../../../../crates/core/src/request/drawing/room.rs#L5)
+- [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line · [`crates/core/src/request/drawing/room.rs:6`](../../../../../../crates/core/src/request/drawing/room.rs#L6)
+- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line · [`crates/core/src/request/drawing/room.rs:7`](../../../../../../crates/core/src/request/drawing/room.rs#L7)
 
 ## Used by
 
@@ -43,8 +44,10 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_core__request__drawing__room["module room"]:::this
+  crate__ikarita_core__request__inside["module inside"]:::outside
   crate__ikarita_core__request__outside["module outside"]:::outside
   crate__ikarita_core__request__shapes["module shapes"]:::outside
+  crate__ikarita_core__request__drawing__room -.-> crate__ikarita_core__request__inside
   crate__ikarita_core__request__drawing__room -.-> crate__ikarita_core__request__outside
   crate__ikarita_core__request__drawing__room -.-> crate__ikarita_core__request__shapes
   classDef this stroke-width:3px

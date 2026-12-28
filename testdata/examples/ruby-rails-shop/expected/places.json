@@ -708,7 +708,8 @@
           "x": 624,
           "y": 240,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "chosen in `config/database.yml`"
         },
         {
           "part": "service:s3",
@@ -1578,7 +1579,8 @@
           "x": 732,
           "y": 516,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "chosen in `config/database.yml`"
         }
       ],
       "lines": [

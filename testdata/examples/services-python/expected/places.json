@@ -129,7 +129,8 @@
           "x": 84,
           "y": 528,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "chosen in `by-address/db.py`"
         },
         {
           "part": "database:postgresql",
@@ -140,7 +141,8 @@
           "x": 324,
           "y": 528,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "chosen in `by-driver/requirements.txt`"
         },
         {
           "part": "database:sqlite",
@@ -151,7 +153,8 @@
           "x": 564,
           "y": 528,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "chosen in `…/site/settings.py`"
         },
         {
           "part": "service:stripe",

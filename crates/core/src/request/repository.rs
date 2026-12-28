@@ -20,6 +20,7 @@ mod services;
 mod tables;
 
 use apps::Apps;
+pub(super) use items::LIBRARIES;
 pub(super) use layout::{MIDDLES, layout, outside_boxes};
 use services::Services;
 pub(crate) use services::is_group;

@@ -55,7 +55,8 @@
           "x": 156,
           "y": 300,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "chosen in `backend/app/core/config.py`"
         }
       ],
       "lines": [

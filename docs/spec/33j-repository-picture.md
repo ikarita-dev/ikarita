@@ -4,7 +4,7 @@ title: "ikarita spec 33j — the first picture of a repository with several Apps
 description: "The first picture of a repository with several Apps: the programs with the way into each one, the libraries with the number of the Apps that use them, the tables and the services below, one line for many relations, the lines that are only on the cards, and the three views."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:02:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T11:47:11+09:00" }
 ---
 
 A repository with several Apps opened on closed folders: `crates/`, with a
@@ -57,7 +57,9 @@ that the most Apps ask is first. The databases and the content folders keep
 their boxes and their lines: "where is the data" is a first question.
 
 A folder shows at most 8 programs and 10 libraries, then `+18 more`. A click
-on it shows all of them in the same picture.
+on it shows all of them in the same picture. The libraries are then in one to
+eight columns, the number that shows the picture the largest; the 10 first ones
+keep their places.
 
 # The map never guesses
 

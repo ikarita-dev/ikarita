@@ -29,7 +29,7 @@ const MORE: i32 = 24;
 
 type Joined<'a> = BTreeSet<(&'a StableName, &'a StableName)>;
 
-fn need(item: &Item) -> i32 {
+fn need(item: &Item, with_about: bool) -> i32 {
     let text = item
         .text
         .as_deref()
@@ -37,9 +37,16 @@ fn need(item: &Item) -> i32 {
     let about = item
         .about
         .as_deref()
+        .filter(|_| with_about)
         .map_or(0, |text| text_width(text, TEXT) + 24);
     let own = (text_width(&item.name, NAME) + text + ROOM).max(about);
-    let inside = item.items.iter().map(need).max().unwrap_or(0) + 2 * PAD;
+    let inside = item
+        .items
+        .iter()
+        .map(|own| need(own, with_about))
+        .max()
+        .unwrap_or(0)
+        + 2 * PAD;
     let head = if item.look == Look::Frame {
         own + 72
     } else {
@@ -48,25 +55,54 @@ fn need(item: &Item) -> i32 {
     on_grid(head.max(if item.items.is_empty() { 0 } else { inside }))
 }
 
-struct Column<'a> {
+pub(super) struct Column<'a> {
     layout: Layout<'a>,
     joined: Joined<'a>,
 }
 
 impl<'a> Column<'a> {
+    /// The height that each item takes below the one before it.
+    pub(super) fn heights(&self, items: &'a [Item]) -> Vec<i32> {
+        let mut found = Vec::new();
+        let mut before = 0;
+        let mut last: Option<&Item> = None;
+        let mut scratch = Column {
+            layout: Layout::default(),
+            joined: self.joined.clone(),
+        };
+        for item in items {
+            let mut next = before;
+            if let Some(last) = last {
+                next += self.gap(last, item);
+            }
+            next = scratch.item(item, 0, next, LEAST);
+            found.push(next - before);
+            before = next;
+            last = Some(item);
+        }
+        found
+    }
+
+    /// The space more between two items.
+    fn gap(&self, last: &Item, item: &Item) -> i32 {
+        let is_frame = |item: &Item| item.look == Look::Frame;
+        let ends = (&last.part, &item.part);
+        if is_frame(last) || is_frame(item) {
+            FRAME_GAP
+        } else if self.joined.contains(&ends) || self.joined.contains(&(ends.1, ends.0)) {
+            LINE_GAP
+        } else {
+            0
+        }
+    }
+
     /// Places the items one below the other; gives the y below the last one.
-    fn place(&mut self, items: &'a [Item], x: i32, y: i32, width: i32) -> i32 {
+    pub(super) fn place(&mut self, items: &'a [Item], x: i32, y: i32, width: i32) -> i32 {
         let mut next = y;
         let mut last: Option<&Item> = None;
         for item in items {
             if let Some(last) = last {
-                let is_frame = |item: &Item| item.look == Look::Frame;
-                let ends = (&last.part, &item.part);
-                if is_frame(last) || is_frame(item) {
-                    next += FRAME_GAP;
-                } else if self.joined.contains(&ends) || self.joined.contains(&(ends.1, ends.0)) {
-                    next += LINE_GAP;
-                }
+                next += self.gap(last, item);
             }
             next = self.item(item, x, next, width);
             last = Some(item);
@@ -113,21 +149,23 @@ impl<'a> Column<'a> {
     }
 }
 
-fn width_of(items: &[Item]) -> i32 {
+pub(super) fn width_of(items: &[Item], with_about: bool) -> i32 {
     let widths = items.iter().map(|item| match item.look {
-        Look::Frame => need(item).min(MOST + 2 * PAD),
-        _ => need(item).min(MOST),
+        Look::Frame => need(item, with_about).min(MOST + 2 * PAD),
+        _ => need(item, with_about).min(MOST),
     });
     widths.max().unwrap_or(0).max(LEAST)
 }
 
-/// The frame of the open folder with its rows, and the boxes at its sides.
+/// The frame of the open folder with its rows, and the boxes at its sides. The
+/// rows of the picture with each file are in so many columns.
 pub(in crate::request) fn layout<'a>(
     open: &'a StableName,
     items: &'a [Item],
     request: &'a Request,
     inside: &'a Inside,
     picture: &'a LevelPicture,
+    columns: usize,
 ) -> Layout<'a> {
     let lines = picture.lines.iter().zip(&request.lines);
     let shown = lines.filter(|(_, look)| !look.quiet);
@@ -137,12 +175,19 @@ pub(in crate::request) fn layout<'a>(
     };
     let mut x = LEFT;
     if !inside.left.is_empty() {
-        let width = width_of(&inside.left);
+        let width = width_of(&inside.left, true);
         column.place(&inside.left, x, TOP + HEAD, width);
         x += width + COLUMN_GAP;
     }
-    let width = width_of(items) + 2 * PAD;
-    let mut bottom = column.place(items, x + PAD, TOP + HEAD, width - 2 * PAD);
+    let start = (x + PAD, TOP + HEAD);
+    let (width, mut bottom) = match columns {
+        0 | 1 => {
+            let width = width_of(items, true);
+            (width, column.place(items, start.0, start.1, width))
+        }
+        _ => column.in_columns(items, inside.first, columns, start),
+    };
+    let width = width + 2 * PAD;
     if request.more.count > 0 {
         let text = request.more.text();
         bottom = column.more(open, text, x + PAD, bottom, width - 2 * PAD);
@@ -154,7 +199,7 @@ pub(in crate::request) fn layout<'a>(
         height: bottom + 2 * GRID - TOP,
     };
     if !inside.right.is_empty() {
-        let own = width_of(&inside.right);
+        let own = width_of(&inside.right, true);
         column.place(&inside.right, x + width + COLUMN_GAP, TOP, own);
     }
     column.layout

@@ -43,7 +43,9 @@ Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-core::request::repository::layout`](layout.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:8`](../../../../../../crates/core/src/request/repository/layout.rs#L8)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

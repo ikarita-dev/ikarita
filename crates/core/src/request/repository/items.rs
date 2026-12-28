@@ -17,7 +17,7 @@ use crate::request::{Item, Look};
 
 /// The most programs and the most libraries of one folder.
 const PROGRAMS: usize = 8;
-const LIBRARIES: usize = 10;
+pub(in crate::request) const LIBRARIES: usize = 10;
 
 /// True when there are programs and libraries.
 fn is_mixed(items: &[Item]) -> bool {

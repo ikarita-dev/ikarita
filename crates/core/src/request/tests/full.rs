@@ -107,6 +107,17 @@ fn the_files_that_ask_the_most_are_first_and_no_row_with_a_word_is_after_one_wit
     assert_eq!(problems(&full), Vec::<String>::new());
     assert_eq!(self::rows(&full).len(), 30);
     assert!(full.rows.iter().all(|row| !row.more));
+    // Its rows are in columns, and the ones of the short picture stay.
+    let at = |drawn: &LevelPlaces| -> BTreeMap<_, _> {
+        let boxes = drawn.boxes.iter();
+        let own = boxes.filter(|item| item.part.as_str().starts_with("js-file:lib/"));
+        own.map(|item| (item.part.clone(), (item.x, item.y)))
+            .collect()
+    };
+    let (short, full) = (at(&drawn), at(&full));
+    assert!(short.iter().all(|(part, place)| full[part] == *place));
+    let columns: std::collections::BTreeSet<_> = full.values().map(|(x, _)| *x).collect();
+    assert!(columns.len() > 1);
 }
 
 #[test]

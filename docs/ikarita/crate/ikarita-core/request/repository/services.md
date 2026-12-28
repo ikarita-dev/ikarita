@@ -36,7 +36,7 @@ Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::request::repository::layout`](layout.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:8`](../../../../../../crates/core/src/request/repository/layout.rs#L8)
+- [module `ikarita-core::request::repository::layout`](layout.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:9`](../../../../../../crates/core/src/request/repository/layout.rs#L9)
 - [module `ikarita-core::request::repository::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/repository/lines.rs:11`](../../../../../../crates/core/src/request/repository/lines.rs#L11)
 
 Indirect: 2 more parts, through the parts above.

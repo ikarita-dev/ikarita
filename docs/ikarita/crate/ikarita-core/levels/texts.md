@@ -24,9 +24,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/levels/texts.rs:5`](../../../../../crates/core/src/levels/texts.rs#L5)
-- [module `ikarita-core::levels::folders`](folders.md) · approximate · `use` line · [`crates/core/src/levels/texts.rs:7`](../../../../../crates/core/src/levels/texts.rs#L7)
-- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/texts.rs:9`](../../../../../crates/core/src/levels/texts.rs#L9)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/texts.rs:7`](../../../../../crates/core/src/levels/texts.rs#L7)
+- [module `ikarita-core::levels::folders`](folders.md) · approximate · `use` line · [`crates/core/src/levels/texts.rs:9`](../../../../../crates/core/src/levels/texts.rs#L9)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/texts.rs:11`](../../../../../crates/core/src/levels/texts.rs#L11)
 
 ## Used by
 

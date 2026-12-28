@@ -43,14 +43,14 @@ None.
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/inside.rs:10`](../../../../../crates/core/src/request/inside.rs#L10)
 - [module `ikarita-core::request::numbers`](numbers.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/inside/outside.rs:11`](../../../../../crates/core/src/request/inside/outside.rs#L11)
 - [module `ikarita-core::request::outside`](outside.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/inside/layout.rs:11`](../../../../../crates/core/src/request/inside/layout.rs#L11)
-- [module `ikarita-core::request::shapes`](shapes.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:12`](../../../../../crates/core/src/request/inside/layout.rs#L12)
+- [module `ikarita-core::request::shapes`](shapes.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/inside/columns.rs:7`](../../../../../crates/core/src/request/inside/columns.rs#L7)
 - [module `ikarita-core::request::work`](work.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/inside/asks.rs:11`](../../../../../crates/core/src/request/inside/asks.rs#L11)
 
 Indirect: 18 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
+- [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/level.rs:10`](../../../../../crates/core/src/request/level.rs#L10)
 - [module `ikarita-core::request::repository`](repository.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/repository/items.rs:14`](../../../../../crates/core/src/request/repository/items.rs#L14)
 
@@ -62,7 +62,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 11 parts inside, 14 related parts outside and 61 relations.
+This part has 12 parts inside, 14 related parts outside and 63 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -71,7 +71,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::request::inside::cards`](inside/cards.md) · Keeps each relation of the files of an open folder that its picture does not draw, so the card names it and Impact counts it. · uses 3, used by 0
-- [module `ikarita-core::request::inside::layout`](inside/layout.md) · Gives the places of an open folder: who asks it at the left, the folder, and what it uses at the right. · uses 5, used by 1
+- [module `ikarita-core::request::inside::columns`](inside/columns.md) · The columns of the picture with each file of a full folder (33i): the rows of the short picture keep their places, and the others come below them and in more columns. · uses 2, used by 0
 - [module `ikarita-core::request::inside::outside`](inside/outside.md) · Finds who asks an open folder and which files outside it uses, and gives each one its folder. · uses 4, used by 0
 - [module `ikarita-core::request::inside::rows`](inside/rows.md) · Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room. · uses 5, used by 0
 - [module `ikarita-core::request::inside::stores`](inside/stores.md) · Draws the lines from an open folder to its tables, services and content, and joins the lines of many rows of one folder. · uses 7, used by 0
@@ -89,4 +89,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 4
 
 - [module `ikarita-core::request::inside::files`](inside/files.md) · Knows which files are in the open folder and which relations go in and out of it. · uses 7, used by 9
+- [module `ikarita-core::request::inside::layout`](inside/layout.md) · Gives the places of an open folder: who asks it at the left, the folder, and what it uses at the right. · uses 5, used by 2
 - [module `ikarita-core::request::inside::rank`](inside/rank.md) · Orders the rows of a full folder: the rows of the first picture, then URLs, then the files that ask the most, and last the ones with no word. · uses 4, used by 1

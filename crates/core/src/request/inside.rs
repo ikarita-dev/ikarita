@@ -13,6 +13,7 @@ use crate::levels::{Band, Level, LevelLine, MapLevels, PictureBox};
 
 mod asks;
 mod cards;
+mod columns;
 mod files;
 mod layout;
 mod lines;
@@ -23,6 +24,7 @@ mod stores;
 mod tables;
 mod words;
 
+pub(super) use columns::COLUMNS;
 use files::Files;
 pub(super) use layout::{high_of, layout, outside_boxes, size_of};
 use lines::{Drawn, Lines};
@@ -39,6 +41,9 @@ pub struct Inside {
     pub right: Vec<Item>,
     /// How many URLs the files of the folder answer.
     pub urls: usize,
+    /// How many of the items the short picture has too, in the picture with
+    /// each file; else 0.
+    pub first: usize,
 }
 
 /// The level of an open folder with its picture; the level as it is when the
@@ -92,7 +97,7 @@ fn make(
         return level;
     };
     let old = before.and_then(|before| Files::new(before, work, open, None));
-    let (mut items, more) = files.rows(in_full);
+    let (mut items, more, first) = files.rows(in_full);
     if let Some(old) = &old {
         rows::add_removed(&mut items, &files, old);
     }
@@ -101,6 +106,7 @@ fn make(
         left: around.left,
         right: around.right,
         urls: files.url_count(),
+        first,
     };
     let (mut found, mut old_pairs) = (Lines::default(), BTreeSet::new());
     let drawn: Drawn = [&items, &inside.left, &inside.right]

@@ -50,8 +50,6 @@ function levelText(part, ending, width, readers) {
 // 17 px padding on each side.
 function boxFacts(part, width, lines, readers) {
   const room = width - (part.role === 'outside' ? 34 : 22);
-  const chosen = part.chosen && chooser(part);
-  if (chosen) return ['chosen in ', element('code', null, chosen)];
   const words = packageWords(part, room, lines, readers);
   if (words) return words;
   const facts = storeFacts(part);

@@ -2,10 +2,12 @@
 //! row", "The frame and its head"). The places use only their number of
 //! characters, so the picture is the same on each computer (D92).
 
-use ikarita_model::{Map, StableName};
+use std::collections::BTreeMap;
+
+use ikarita_model::{Fact, Map, Part, StableName};
 
 use super::folders::{FOLDER_PREFIX, is_folder};
-use super::{Level, PathBox};
+use super::{Band, Level, PathBox, PictureBox};
 use crate::request::Repository;
 
 /// What the texts of a picture need: the parts and the repository.
@@ -85,6 +87,23 @@ impl PictureTexts<'_> {
         }
     }
 
+    /// The file that chooses the engine of each database, when its box says
+    /// nothing else. The card has the complete path.
+    pub(super) fn chosen(&self, boxes: &[PictureBox], notes: &mut BTreeMap<StableName, String>) {
+        for item in boxes.iter().filter(|item| item.band == Band::Store) {
+            let part = self.part(&item.part);
+            // Its description says more.
+            let part = part.filter(|own| own.description.is_none());
+            let part = part.filter(|_| !notes.contains_key(&item.part));
+            let facts = part.iter().flat_map(|part| &part.facts);
+            let place = facts.into_iter().find_map(Fact::chooser);
+            if let Some(place) = place {
+                let text = format!("chosen in `{}`", end_of(&place.path));
+                notes.insert(item.part.clone(), text);
+            }
+        }
+    }
+
     /// The label and the kind word of each outside box, by part.
     pub(super) fn outside(&self, level: &Level) -> Vec<(StableName, String, String)> {
         let mut labels: Vec<(StableName, String, String)> = level
@@ -104,19 +123,38 @@ impl PictureTexts<'_> {
         labels
     }
 
+    fn part(&self, name: &StableName) -> Option<&Part> {
+        let parts = &self.map.parts;
+        let at = parts.binary_search_by(|part| part.name.cmp(name));
+        at.ok().map(|at| &parts[at])
+    }
+
     fn word<'n>(&'n self, name: &'n StableName) -> &'n str {
-        self.map
-            .parts
-            .binary_search_by(|part| part.name.cmp(name))
-            .map_or("", |at| self.map.parts[at].word.as_str())
+        self.part(name).map_or("", |part| part.word.as_str())
     }
 
     fn label<'n>(&'n self, name: &'n StableName) -> &'n str {
-        self.map
-            .parts
-            .binary_search_by(|part| part.name.cmp(name))
-            .map_or(name.as_str(), |at| self.map.parts[at].label.as_str())
+        self.part(name)
+            .map_or(name.as_str(), |part| part.label.as_str())
     }
+}
+
+/// The letters of a path that one line of the box of a database has room for.
+const PATH: usize = 26;
+
+/// The end of a path that fits in one line, with `…/` before it.
+fn end_of(path: &str) -> String {
+    let long = |text: &str| text.chars().count() > PATH;
+    if !long(path) {
+        return path.to_owned();
+    }
+    let mut ends = path.match_indices('/').map(|(at, _)| &path[at..]);
+    if let Some(end) = ends.find(|end| !long(&format!("…{end}"))) {
+        return format!("…{end}");
+    }
+    // The name of the file alone is too long: its end says the most.
+    let from = path.chars().count() + 1 - PATH;
+    format!("…{}", path.chars().skip(from).collect::<String>())
 }
 
 /// The label of the folder at `at` in a chain: its path from the folder
@@ -135,4 +173,22 @@ fn folder_label(chain: &[StableName], at: usize) -> String {
         None => path,
     };
     format!("{own}/")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::end_of;
+
+    #[test]
+    fn a_long_path_keeps_the_end_that_fits() {
+        assert_eq!(end_of("prisma/schema.prisma"), "prisma/schema.prisma");
+        assert_eq!(end_of("fastapi_backend/pyproject.toml"), "…/pyproject.toml");
+        assert_eq!(
+            end_of("packages/prisma/schema.prisma"),
+            "…/prisma/schema.prisma"
+        );
+        let long = end_of("config/the_settings_of_the_first_database.toml");
+        assert!(long.starts_with('…') && long.ends_with("_first_database.toml"));
+        assert_eq!(long.chars().count(), super::PATH);
+    }
 }

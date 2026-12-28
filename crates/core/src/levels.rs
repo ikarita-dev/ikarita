@@ -221,11 +221,17 @@ impl Level {
     #[must_use]
     pub fn page_picture(&self, map: &Map, repository: &str) -> LevelPicture {
         let texts = texts::PictureTexts { map, repository };
+        let mut picture = self.picture();
+        let request = picture.request.as_mut().map(|own| &mut own.notes);
+        let flow = picture.flow.as_mut().map(|own| &mut own.notes);
+        if let Some(notes) = request.or(flow) {
+            texts.chosen(&picture.boxes, notes);
+        }
         LevelPicture {
             path: texts.path(&self.path),
             head: Some(texts.head(self)),
             outside: texts.outside(self),
-            ..self.picture()
+            ..picture
         }
     }
 

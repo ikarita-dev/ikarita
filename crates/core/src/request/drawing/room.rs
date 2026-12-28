@@ -2,6 +2,7 @@
 //! word can use, and its size.
 
 use super::super::Look;
+use super::super::inside::size_of;
 use super::super::outside::MARGIN;
 use super::super::shapes::{GRID, Rect};
 use super::{Drawing, HEAD};
@@ -33,6 +34,12 @@ impl Drawing<'_> {
                 height: HEAD - 2,
             }))
             .collect()
+    }
+
+    /// How large the drawing is on a screen, in thousandths.
+    pub(in crate::request) fn zoom(&self) -> i32 {
+        let (width, height) = self.size();
+        size_of(width, height)
     }
 
     pub(in crate::request) fn size(&self) -> (i32, i32) {

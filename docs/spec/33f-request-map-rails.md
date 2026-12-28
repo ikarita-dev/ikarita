@@ -4,7 +4,7 @@ title: "ikarita spec 33f — the path of a request in a Ruby on Rails app"
 description: "The first picture of a Rails app: the routes, the controllers, the models with their tables, the views beside the code that answers, the files for the browser, the services and the e-mails; the facts of the Ruby reader behind it, what the map does not say, the example ruby-rails-workshop and the comparison with public apps."
 tags: [ikarita, spec, reader, ruby, rails, picture]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:24:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T11:47:11+09:00" }
 ---
 
 [33a](/spec/33a-request-map.md) and [33b](/spec/33b-request-map-work.md) say
@@ -57,7 +57,8 @@ two steps of the grid from each other line, then one step, then none.
 use is first. The box counts the tables of the models in its own folder. The
 box of the only SQL database counts all tables of the App: `7 tables`.
 CakePHP and Laravel have these words too, and the words of the services below
-(D894). When the code names no table, the database keeps `chosen in ...`. The
+(D894). When the code names no table, the database keeps `chosen in ...`: the end of the
+path that fits in one line, with `…/` before it (the card has the complete path). The
 card of the database always names the file that chooses the engine, with its
 line: `engine set in config/database.yml:3` (D896).
 

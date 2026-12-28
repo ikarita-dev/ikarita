@@ -33,20 +33,21 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:5`](../../../../../../crates/core/src/request/repository/layout.rs#L5)
-- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:9`](../../../../../../crates/core/src/request/repository/layout.rs#L9)
-- [module `ikarita-core::places`](../../places.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:10`](../../../../../../crates/core/src/request/repository/layout.rs#L10)
-- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:11`](../../../../../../crates/core/src/request/repository/layout.rs#L11)
-- [module `ikarita-core::request::inside`](../inside.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:12`](../../../../../../crates/core/src/request/repository/layout.rs#L12)
-- [module `ikarita-core::request::layout`](../layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/layout.rs:13`](../../../../../../crates/core/src/request/repository/layout.rs#L13)
-- [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:14`](../../../../../../crates/core/src/request/repository/layout.rs#L14)
-- [module `ikarita-core::request::repository::services`](services.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:8`](../../../../../../crates/core/src/request/repository/layout.rs#L8)
-- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/layout.rs:15`](../../../../../../crates/core/src/request/repository/layout.rs#L15)
+- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:10`](../../../../../../crates/core/src/request/repository/layout.rs#L10)
+- [module `ikarita-core::places`](../../places.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:11`](../../../../../../crates/core/src/request/repository/layout.rs#L11)
+- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:12`](../../../../../../crates/core/src/request/repository/layout.rs#L12)
+- [module `ikarita-core::request::inside`](../inside.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:13`](../../../../../../crates/core/src/request/repository/layout.rs#L13)
+- [module `ikarita-core::request::layout`](../layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/layout.rs:14`](../../../../../../crates/core/src/request/repository/layout.rs#L14)
+- [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:15`](../../../../../../crates/core/src/request/repository/layout.rs#L15)
+- [module `ikarita-core::request::repository::items`](items.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:8`](../../../../../../crates/core/src/request/repository/layout.rs#L8)
+- [module `ikarita-core::request::repository::services`](services.md) · approximate · `use` line · [`crates/core/src/request/repository/layout.rs:9`](../../../../../../crates/core/src/request/repository/layout.rs#L9)
+- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line, path in the code · [`crates/core/src/request/repository/layout.rs:16`](../../../../../../crates/core/src/request/repository/layout.rs#L16)
 
 Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::request::drawing`](../drawing.md) · approximate · path in the code · [`crates/core/src/request/drawing.rs:57`](../../../../../../crates/core/src/request/drawing.rs#L57)
+- [module `ikarita-core::request::drawing`](../drawing.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/drawing/long.rs:32`](../../../../../../crates/core/src/request/drawing/long.rs#L32)
 
 ## Neighbours
 

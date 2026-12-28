@@ -71,20 +71,31 @@ test('the file that opens the database has no box, and the cards and Impact have
   expect(await names('used-by')).toContain('TypeScript file actions.ts');
 });
 
-test('a click on the last row shows each file of the folder, and a hidden file can be selected', async ({ page }) => {
+test('a click on the last row shows each file of the folder in columns, and a hidden file can be selected', async ({ page }) => {
   const watched = await watch(page, pages().notes);
-  const folder = 'js-folder:lib/many';
-  const rows = page.locator(`#map .box[data-part^="js-file:lib/many/"]`);
-  await open(page, pages().notes, `open=${folder}`);
-  await expect(rows).toHaveCount(12);
-  await page.locator('#map .more-row', { hasText: '+2 more' }).click();
-  await expect(rows).toHaveCount(14);
-  await expect(page.locator('#map .more-row')).toHaveCount(0);
-  // The rows do not need the click when the position names one of them.
-  for (const view of ['structure', 'change', 'impact']) {
-    await open(page, pages().notes, `view=${view}&open=${folder}&sel=js-file:lib/many/m23.ts`);
-    await expect(rows).toHaveCount(14);
-    await expect(page.locator('.card')).toContainText('m23.ts');
+  for (const [name, count, zoom] of [['many', 81, 50], ['most', 300, 30]]) {
+    const folder = `js-folder:lib/${name}`;
+    const rows = page.locator(`#map .box[data-part^="js-file:lib/${name}/"]`);
+    const places = () => rows.evaluateAll((all) => all.map((row) => [row.dataset.part, row.getAttribute('transform')]));
+    await open(page, pages().notes, `open=${folder}`);
+    await expect(rows).toHaveCount(12);
+    const before = await places();
+    await page.locator('#map .more-row', { hasText: `+${count - 12} more` }).click();
+    await expect(rows).toHaveCount(count);
+    await expect(page.locator('#map .more-row')).toHaveCount(0);
+    // The rows of the short picture stay where they are.
+    const after = await places();
+    expect(after).toEqual(expect.arrayContaining(before));
+    expect(new Set(after.map(([, place]) => place.split(' ')[0])).size).toBeGreaterThan(1);
+    // The words can be read.
+    expect(Number.parseInt(await page.locator('#percent').innerText(), 10), folder).toBeGreaterThanOrEqual(zoom);
+    // The rows do not need the click when the position names one of them.
+    const last = `part-${count + 99}.ts`;
+    for (const view of ['structure', 'change', 'impact']) {
+      await open(page, pages().notes, `view=${view}&open=${folder}&sel=js-file:lib/${name}/${last}`);
+      await expect(rows).toHaveCount(count);
+      await expect(page.locator('.card')).toContainText(last);
+    }
   }
   expect(await watched.all()).toEqual([]);
 });

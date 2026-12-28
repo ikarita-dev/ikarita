@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T11:47:11+09:00" }
 ---
 
 # Changelog
@@ -13,7 +13,7 @@ that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
 
-## `0.1.0-alpha.48` (not published yet)
+## `0.1.0-alpha.48` (2026-12-28)
 
 New since `0.1.0-alpha.47`: **a repository with several programs has a first picture that you can read,
 and an open folder shows how its files work together.**
@@ -33,7 +33,7 @@ the same words on many lines. Now the picture goes from the left to the right:
 - In the middle: its files, each one with its URL, or with the tables that it reads or writes.
 - At the right and below: the folders, the tables and the services that it uses.
 - The files that do the most are first. In a folder with many files, a click on the last row, for example
-  `+8 more`, shows all of them.
+  `+8 more`, shows all of them, in columns.
 
 The other stacks come in later versions: Laravel, Rust, Go, Python, CakePHP, other Ruby programs and other
 TypeScript or JavaScript code. Until then, an open folder of such an app shows the same picture as before.
@@ -43,6 +43,8 @@ part has all of them.
 
 **Also new:**
 
+- The box of a database shows the end of a long path, for example `chosen in …/pyproject.toml`. Before,
+  the border of the box cut the path.
 - The page of most apps is a smaller file. We measured ten public projects: eight are 9 to 31 % smaller,
   one is the same, and one small app is 3 % larger.
 - On a phone, the list `Parts` is closed when the page opens, so that you see the map first.

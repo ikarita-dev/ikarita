@@ -24,14 +24,14 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:6`](../../../../../crates/core/src/request/drawing.rs#L6)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:16`](../../../../../crates/core/src/request/drawing.rs#L16)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/request/drawing.rs:16`](../../../../../crates/core/src/request/drawing.rs#L16)
 - [module `ikarita-core::request::arrivals`](arrivals.md) · approximate · `use` line · [`crates/core/src/request/drawing.rs:8`](../../../../../crates/core/src/request/drawing.rs#L8)
-- [module `ikarita-core::request::inside`](inside.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
+- [module `ikarita-core::request::inside`](inside.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
 - [module `ikarita-core::request::layout`](layout.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:9`](../../../../../crates/core/src/request/drawing.rs#L9)
-- [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:10`](../../../../../crates/core/src/request/drawing.rs#L10)
-- [module `ikarita-core::request::repository`](repository.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
+- [module `ikarita-core::request::outside`](outside.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/core/src/request/drawing.rs:10`](../../../../../crates/core/src/request/drawing.rs#L10)
+- [module `ikarita-core::request::repository`](repository.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/request/drawing.rs:15`](../../../../../crates/core/src/request/drawing.rs#L15)
 - [module `ikarita-core::request::router`](router.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:11`](../../../../../crates/core/src/request/drawing.rs#L11)
-- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:12`](../../../../../crates/core/src/request/drawing.rs#L12)
+- [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/request/drawing.rs:12`](../../../../../crates/core/src/request/drawing.rs#L12)
 - [module `ikarita-core::request::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:13`](../../../../../crates/core/src/request/drawing.rs#L13)
 - [module `ikarita-core::request::work`](work.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:14`](../../../../../crates/core/src/request/drawing.rs#L14)
 
@@ -51,7 +51,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 2 parts inside, 8 related parts outside and 8 relations.
+This part has 3 parts inside, 9 related parts outside and 14 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -60,4 +60,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::request::drawing::ends`](drawing/ends.md) · Finds where the lines of a picture may start and end at each box. · uses 6, used by 0
-- [module `ikarita-core::request::drawing::room`](drawing/room.md) · Knows the size of a picture and the places in it that no line and no word can use. · uses 2, used by 0
+- [module `ikarita-core::request::drawing::long`](drawing/long.md) · The pictures with a long list: its rows are in as many columns as show the picture the largest. · uses 5, used by 0
+- [module `ikarita-core::request::drawing::room`](drawing/room.md) · Knows the size of a picture and the places in it that no line and no word can use. · uses 3, used by 0

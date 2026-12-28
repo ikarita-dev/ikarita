@@ -5,6 +5,7 @@
 use ikarita_model::StableName;
 
 use super::is_library;
+use super::items::LIBRARIES;
 use super::services::{Services, around};
 use crate::levels::{LevelPicture, PictureBox};
 use crate::places::{QUIET_HEIGHT, QUIET_STEP, quiet_width};
@@ -29,6 +30,8 @@ const MORE: i32 = 24;
 /// The quiet frame around the libraries beside programs.
 const INNER: i32 = 12;
 const INNER_HEAD: i32 = 36;
+/// The space between two columns of libraries.
+const APART: i32 = 36;
 /// The lines from the libraries to the stores pass before the quiet boxes.
 const SIDE: i32 = 72;
 
@@ -45,10 +48,14 @@ fn height(item: &Item) -> i32 {
     on_grid(48 + lines * 15)
 }
 
+/// The places of the programs and of the libraries. The picture with all of
+/// them has the libraries of a long list in more columns: the ones of the
+/// short picture keep their places in the first column.
 pub(in crate::request) fn layout<'a>(
     items: &'a [Item],
     request: &'a Request,
     picture: &'a LevelPicture,
+    wide: usize,
 ) -> Layout<'a> {
     let mut layout = Layout::default();
     let Some(own) = &request.repository else {
@@ -66,6 +73,9 @@ pub(in crate::request) fn layout<'a>(
         }
         let (libraries, programs): (Vec<&Item>, Vec<&Item>) =
             item.items.iter().partition(|own| is_library(own));
+        let rows = libraries.len().div_ceil(wide).max(LIBRARIES);
+        let wider = libraries.len().div_ceil(rows).max(1) - 1;
+        let wider = i32::try_from(wider).unwrap_or(0) * (LIBRARY + APART);
         let kinds = [programs, libraries];
         let used: Vec<usize> = (0..2).filter(|at| !kinds[*at].is_empty()).collect();
         let (Some(&first), Some(&last)) = (used.first(), used.last()) else {
@@ -77,7 +87,7 @@ pub(in crate::request) fn layout<'a>(
         let rect = Rect {
             x: columns[first] - PAD,
             y: top,
-            width: columns[last] + LIBRARY + PAD - (columns[first] - PAD)
+            width: columns[last] + LIBRARY + wider + PAD - (columns[first] - PAD)
                 + if text.is_some() { INNER } else { 0 },
             height: 0,
         };
@@ -88,9 +98,17 @@ pub(in crate::request) fn layout<'a>(
             let text = text.filter(|_| at == 1);
             let mut next = top + HEAD + if text.is_some() { INNER_HEAD } else { 0 };
             let first = next;
-            for app in &kinds[at] {
-                next = place(&mut layout, app, columns[at], next);
+            let mut low = first;
+            for (number, app) in kinds[at].iter().enumerate() {
+                let mut x = columns[at];
+                if at == 1 {
+                    x += i32::try_from(number / rows).unwrap_or(0) * (LIBRARY + APART);
+                    next = if number % rows == 0 { first } else { next };
+                }
+                next = place(&mut layout, app, x, next);
+                low = low.max(next);
             }
+            next = low;
             let more = [hidden.0, hidden.1][at];
             if more.count > 0 {
                 next = more_row(&mut layout, &item.part, more, columns[at], next);
@@ -100,7 +118,7 @@ pub(in crate::request) fn layout<'a>(
                 let rect = around(&Rect {
                     x: SECOND,
                     y: first,
-                    width: LIBRARY,
+                    width: LIBRARY + wider,
                     height: next - GAP / 2 - first,
                 });
                 layout.groups.push(Group {

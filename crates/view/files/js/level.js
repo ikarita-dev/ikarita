@@ -158,7 +158,7 @@ function drawLevel(svg, view, entering) {
       ...look,
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
-    }) : boxGroup(place, { ...part, label: place.name || part.label, line: place.text, chosen: !place.look && places.request }, look);
+    }) : boxGroup(place, { ...part, label: place.name || part.label, line: place.text }, look);
     boxes.appendChild(group);
   }
   // The quiet frames around the libraries and the services (33j).

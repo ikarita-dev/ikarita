@@ -57,8 +57,9 @@ impl Files<'_> {
 
     /// The rows of the folder, and what has none. Few parts are in the order
     /// of the flow; a full folder has the rows that say the most, and each
-    /// one with `in_full`.
-    pub(super) fn rows(&self, in_full: bool) -> (Vec<Item>, More) {
+    /// one with `in_full`. The number is the one of the rows that the short
+    /// picture has too.
+    pub(super) fn rows(&self, in_full: bool) -> (Vec<Item>, More, usize) {
         let is_full = self.index.children[self.open].len() > MOST;
         if !is_full {
             let all = self.in_flow(self.open);
@@ -72,10 +73,10 @@ impl Files<'_> {
                 }
                 self.row(at)
             });
-            return (items.collect(), More::default());
+            return (items.collect(), More::default(), 0);
         }
         let all = self.by_rank(self.open);
-        let mut room = if in_full { usize::MAX } else { MOST };
+        let mut room = MOST;
         let fits = |at: &&usize| {
             let rows = self.first_rows(**at);
             let needs = if rows > 0 { rows + HEAD } else { 1 };
@@ -83,18 +84,28 @@ impl Files<'_> {
             room = room.saturating_sub(needs);
             is_free
         };
-        let most = all.iter().take_while(fits).count();
-        let (shown, more) = self.choose(&all, most);
-        let items = shown.into_iter().map(|at| {
+        let first = all.iter().take_while(fits).count();
+        let (shown, more) = self.choose(&all, if in_full { all.len() } else { first });
+        let items = shown.into_iter().enumerate().map(|(place, at)| {
             let rows = self.first_rows(at);
-            if rows > 0 {
-                return self.frame(at, self.by_rank(at), rows);
+            let mut item = match rows {
+                0 => self.row(at),
+                _ => self.frame(at, self.by_rank(at), rows),
+            };
+            if rows == 0 {
+                item.text = item.text.or_else(|| self.used_by(at));
             }
-            let mut item = self.row(at);
-            item.text = item.text.or_else(|| self.used_by(at));
+            // The card has the description of the other rows.
+            if in_full && place >= first {
+                item.about = None;
+                for own in &mut item.items {
+                    own.about = None;
+                }
+            }
             item
         });
-        (items.collect(), more)
+        let items = items.collect();
+        (items, more, if in_full { first } else { 0 })
     }
 
     /// How many rows a folder in a full folder needs: the ones of the first

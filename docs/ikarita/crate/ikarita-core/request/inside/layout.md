@@ -39,7 +39,8 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::request::drawing`](../drawing.md) · approximate · path in the code · [`crates/core/src/request/drawing.rs:53`](../../../../../../crates/core/src/request/drawing.rs#L53)
+- [module `ikarita-core::request::drawing`](../drawing.md) · approximate · path in the code · [`crates/core/src/request/drawing.rs:55`](../../../../../../crates/core/src/request/drawing.rs#L55)
+- [module `ikarita-core::request::inside::columns`](columns.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:5`](../../../../../../crates/core/src/request/inside/columns.rs#L5)
 
 ## Neighbours
 
@@ -48,11 +49,13 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__levels["module levels"]:::outside
   crate__ikarita_core__request__drawing["module drawing"]:::outside
+  crate__ikarita_core__request__inside__columns["module columns"]
   crate__ikarita_core__request__inside__layout["module layout"]:::this
   crate__ikarita_core__request__layout["module layout"]:::outside
   crate__ikarita_core__request__outside["module outside"]:::outside
   crate__ikarita_core__request__shapes["module shapes"]:::outside
   crate__ikarita_core__request__drawing -.-> crate__ikarita_core__request__inside__layout
+  crate__ikarita_core__request__inside__columns -.-> crate__ikarita_core__request__inside__layout
   crate__ikarita_core__request__inside__layout -.-> crate__ikarita_model
   crate__ikarita_core__request__inside__layout -.-> crate__ikarita_core__levels
   crate__ikarita_core__request__inside__layout -.-> crate__ikarita_core__request__layout

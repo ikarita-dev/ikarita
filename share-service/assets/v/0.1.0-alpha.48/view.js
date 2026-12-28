@@ -947,8 +947,6 @@ function levelText(part, ending, width, readers) {
 
 function boxFacts(part, width, lines, readers) {
   const room = width - (part.role === 'outside' ? 34 : 22);
-  const chosen = part.chosen && chooser(part);
-  if (chosen) return ['chosen in ', element('code', null, chosen)];
   const words = packageWords(part, room, lines, readers);
   if (words) return words;
   const facts = storeFacts(part);
@@ -1308,7 +1306,7 @@ function drawLevel(svg, view, entering) {
       ...look,
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
-    }) : boxGroup(place, { ...part, label: place.name || part.label, line: place.text, chosen: !place.look && places.request }, look);
+    }) : boxGroup(place, { ...part, label: place.name || part.label, line: place.text }, look);
     boxes.appendChild(group);
   }
   for (const { text, ...own } of places.groups || []) frames.append(svgNode('rect', { class: 'frame', rx: 8, ...own }), wordNode({ text, x: own.x + 12, y: own.y + 23 }));

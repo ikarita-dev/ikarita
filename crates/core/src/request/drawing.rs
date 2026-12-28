@@ -16,6 +16,7 @@ use super::{Item, Look, Request, inside, repository};
 use crate::levels::{LevelPicture, PictureBox};
 
 mod ends;
+mod long;
 mod room;
 
 /// The height of the head of a frame that no line passes.
@@ -50,28 +51,19 @@ impl<'a> Drawing<'a> {
         all: bool,
     ) -> Self {
         if let (Some(open), Some(inside)) = (&picture.open, &request.inside) {
-            let layout = inside::layout(open, items, request, inside, picture);
-            return Drawing::around(picture, request, layout, all);
+            let draw = |columns| {
+                let layout = inside::layout(open, items, request, inside, picture, columns);
+                Drawing::around(picture, request, layout, all)
+            };
+            return Drawing::largest(draw, inside.first > 0);
         }
         if let Some(own) = &request.repository {
-            let mut layout = repository::layout(items, request, picture);
-            let (boxes, middles) = Drawing::ends_of(picture, request, &layout, all);
-            let services = own.services.as_ref();
-            let is_row = |item: &&PictureBox| services.is_some_and(|own| own.has(&item.part));
-            let (rows, boxes): (Vec<_>, Vec<_>) = boxes.into_iter().partition(is_row);
-            let place =
-                |frame: &Rect| outside::place(picture, &boxes, &middles, frame, &request.notes);
-            let outside = repository::outside_boxes(&layout, services, &rows, place);
-            layout
-                .groups
-                .extend(services.and_then(|own| own.group(&outside)));
-            return Drawing {
-                picture,
-                request,
-                layout,
-                outside,
-                all,
+            let is_long = |folder: &Item| {
+                let libraries = folder.items.iter().filter(|own| own.look == Look::Small);
+                libraries.count() > repository::LIBRARIES + 1
             };
+            let draw = |columns| Drawing::of_repository(picture, request, items, own, all, columns);
+            return Drawing::largest(draw, items.iter().any(is_long));
         }
         let empty = picture.open.as_ref();
         let mut layout = match empty {
