@@ -82,6 +82,9 @@ pub(super) struct Router {
     /// True for the lines that only a selected end shows: after some steps,
     /// a good route is enough, and not the best one.
     pub quiet: bool,
+    /// True for a picture with each file of a full folder: it has some hundred
+    /// quiet lines, and one of them can pass over another.
+    pub is_long: bool,
     /// True when a line passes beside a frame that holds none of its ends.
     pub closed: bool,
     frames: Vec<Rect>,
@@ -105,6 +108,7 @@ impl Router {
             used: [vec![Used::No; count], vec![Used::No; count]],
             direct: false,
             quiet: false,
+            is_long: false,
             closed: false,
             frames: Vec::new(),
             holders: vec![0; count],

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the impact"
 description: "Specifies the impact of a selected part: the graph, the seeds, the walk, the marks of the boxes and the lines, the open part as the selected part, where the walk runs, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-28T04:01:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-28T09:05:00+09:00" }
 ---
 
 This file specifies the impact view: which boxes and lines get the marks
@@ -65,8 +65,8 @@ The seeds get no impact mark. The selected box has the selected look.
 
 # The picture of the marks
 
-When `+N more` hides a direct neighbour of the selected part, the page shows the
-picture with each box, and the marks are the ones of that picture.
+When `+N more` hides the selected part or a direct neighbour of it, and the picture with
+each box has it, the page shows this picture, and the marks are the ones of that picture.
 
 On the first picture of a repository (33j), a folder stands for its Apps in the
 same way as in 33i. A line that only the cards have gets no mark.

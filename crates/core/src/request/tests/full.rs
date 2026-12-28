@@ -101,6 +101,12 @@ fn the_files_that_ask_the_most_are_first_and_no_row_with_a_word_is_after_one_wit
     assert_eq!(rows[2], ("h07.ts", Some("1 file uses it")));
     assert!(rows[3..].iter().all(|(_, text)| text.is_none()));
     assert_eq!(more(&drawn), "+18 more");
+    // The picture with each file, for the click on the last row.
+    let full = level.in_full.as_deref().expect("a full picture");
+    let full = places(&full.page_picture(&core.map, "desk"));
+    assert_eq!(problems(&full), Vec::<String>::new());
+    assert_eq!(self::rows(&full).len(), 30);
+    assert!(full.rows.iter().all(|row| !row.more));
 }
 
 #[test]

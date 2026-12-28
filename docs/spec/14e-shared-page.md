@@ -218,7 +218,7 @@ the `Copy` buttons, which show only with the script.
 | `/guide/<page>` | the short pages `the-architecture-now`, `what-each-part-does`, `see-a-change` (`What changed`), `what-a-change-impacts`, `share-with-your-team`, `use-it-with-your-agent`; the reference `install-and-set-up`, `marks-and-words`, `languages-and-frameworks`, `keep-it-current`, `shared-links`, `agents-and-json`, `how-it-works`, `limits`, `commands`; and `read-the-map`, which has only the links to the new places |
 | `/example` | the live map: the view of this version with the snapshot of the bike workshop in Next.js (`js-next-workshop`) in its data block, in the mode `file` |
 | `/example/rails` | the same app in Rails (`ruby-rails-workshop`) (D925) |
-| `/examples` | a draft, not published: the page `Examples`, with a picture, the source, the licence, the commit and its date for each of five known public projects, what a person learns from its map and what is not on it. It says that the projects have no relation to ikarita |
+| `/examples` | the page `Examples` (the home page and the foot link to it), with a picture, the source, the licence, the commit and its date for each of five known public projects, what a person learns from its map and what is not on it. It says that the projects have no relation to ikarita |
 | `/examples/<name>` | the map of one project: `miniflux`, `once-campfire`, `laravel-io`, `saas-starter`, `docs-rs` |
 | `/robots.txt` | no search engine reads `/s/`, `/api/`, `/example` and the maps under `/examples/`; it names the sitemap |
 | `/sitemap.xml` | the home page, the page `Examples`, the privacy page and the pages of the guide (30b, D696) |

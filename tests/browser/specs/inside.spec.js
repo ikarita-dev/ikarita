@@ -70,3 +70,21 @@ test('the file that opens the database has no box, and the cards and Impact have
   await goTo(page, `open=js-folder:db&sel=${client}`);
   expect(await names('used-by')).toContain('TypeScript file actions.ts');
 });
+
+test('a click on the last row shows each file of the folder, and a hidden file can be selected', async ({ page }) => {
+  const watched = await watch(page, pages().notes);
+  const folder = 'js-folder:lib/many';
+  const rows = page.locator(`#map .box[data-part^="js-file:lib/many/"]`);
+  await open(page, pages().notes, `open=${folder}`);
+  await expect(rows).toHaveCount(12);
+  await page.locator('#map .more-row', { hasText: '+2 more' }).click();
+  await expect(rows).toHaveCount(14);
+  await expect(page.locator('#map .more-row')).toHaveCount(0);
+  // The rows do not need the click when the position names one of them.
+  for (const view of ['structure', 'change', 'impact']) {
+    await open(page, pages().notes, `view=${view}&open=${folder}&sel=js-file:lib/many/m23.ts`);
+    await expect(rows).toHaveCount(14);
+    await expect(page.locator('.card')).toContainText('m23.ts');
+  }
+  expect(await watched.all()).toEqual([]);
+});

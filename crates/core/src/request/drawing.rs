@@ -139,6 +139,7 @@ impl<'a> Drawing<'a> {
         router.direct = self.request.repository.is_some();
         if self.request.inside.is_some() {
             router.direct = true;
+            router.is_long = self.request.items.len() > inside::ROWS;
             // No line passes the boxes of the path.
             router.block(&Rect {
                 x: 0,

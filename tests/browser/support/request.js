@@ -16,7 +16,8 @@
 // - `base`: the same app, whose database changes and not its description.
 // - `cycles`: the same workshop in Next.js (33g), with its committed map.
 // - `notes`: this workshop with a folder whose actions ask the database
-//   themselves, through the file that opens it (33i).
+//   themselves, through the file that opens it, and a folder with more
+//   files than rows (33i).
 // - `payments`: this workshop when the payments are new, as on the site.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
@@ -27,6 +28,8 @@ const { write } = require('./write');
 const { workshop } = require('../pictures/workshops');
 
 const NOTES = {
+  ...Object.fromEntries([...Array(14).keys()].map((at) => [`lib/many/m${at + 10}.ts`, `export const many = ${at};\n`])),
+  'app/many/page.tsx': `${[...Array(14).keys()].map((at) => `import "@/lib/many/m${at + 10}";\n`).join('')}export default function Page() { return null; }\n`,
   'app/notes/page.tsx': 'import { closeRepair } from "./actions";\nexport default function Notes() { return <form action={closeRepair}><button>Close</button></form>; }\n',
   'app/notes/actions.ts': '"use server";\nimport { eq } from "drizzle-orm";\nimport { db } from "../../db/client";\nimport { repairs } from "../../db/schema";\n\nexport async function closeRepair() {\n  await db.update(repairs).set({ status: "done" }).where(eq(repairs.id, 1));\n}\n',
 };

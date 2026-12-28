@@ -26,6 +26,7 @@ mod words;
 use files::Files;
 pub(super) use layout::{high_of, layout, outside_boxes, size_of};
 use lines::{Drawn, Lines};
+pub(super) use rows::MOST as ROWS;
 pub(super) use tables::{asks, table_lines};
 
 /// What the picture of an open folder has besides its rows.
@@ -42,7 +43,8 @@ pub struct Inside {
 
 /// The level of an open folder with its picture; the level as it is when the
 /// open part is no folder of an App. With `changed`, the level also has its
-/// picture of the view Change when this one hides something that changed.
+/// picture of the view Change when this one hides something that changed. A
+/// folder with more files than rows also has the picture with all of them.
 pub(super) fn with_inside(
     now: &MapLevels,
     before: Option<&MapLevels>,
@@ -50,7 +52,7 @@ pub(super) fn with_inside(
     work: &super::Work,
     level: Level,
 ) -> Level {
-    let mut best = make(now, before, None, work, level.clone());
+    let mut best = make(now, before, None, work, level.clone(), false);
     let hides = best.request.as_ref().is_some_and(|request| {
         let sides = request.inside.iter();
         let sides = sides.flat_map(|own| [&own.left, &own.right]);
@@ -59,8 +61,19 @@ pub(super) fn with_inside(
             .chain([request.more])
             .any(|more| more.count > 0)
     });
+    let has_more = best.request.as_ref().is_some_and(|own| own.more.count > 0);
+    if has_more && best.request.as_ref().is_some_and(|own| own.inside.is_some()) {
+        best.in_full = Some(Box::new(make(
+            now,
+            before,
+            None,
+            work,
+            level.clone(),
+            true,
+        )));
+    }
     if hides && changed.is_some() {
-        let own = make(now, before, changed, work, level);
+        let own = make(now, before, changed, work, level, false);
         if own.request != best.request {
             best.in_change = Some(Box::new(own));
         }
@@ -74,13 +87,14 @@ fn make(
     changed: Option<&Changed>,
     work: &super::Work,
     level: Level,
+    in_full: bool,
 ) -> Level {
     let open = level.open.as_ref();
     let Some(files) = Files::new(now, work, open, changed) else {
         return level;
     };
     let old = before.and_then(|before| Files::new(before, work, open, None));
-    let (mut items, more) = files.rows();
+    let (mut items, more) = files.rows(in_full);
     if let Some(old) = &old {
         rows::add_removed(&mut items, &files, old);
     }

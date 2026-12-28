@@ -80,11 +80,13 @@ fn picture_for<'a>(level: &'a Level, selected: &StableName) -> &'a Level {
     let Some(full) = level.in_full.as_deref() else {
         return level;
     };
-    let shown: HashSet<&StableName> = level.boxes.iter().map(|item| &item.part).collect();
+    let boxes = |own: &'a Level| own.boxes.iter().map(|item| &item.part).collect();
+    let (shown, all): (HashSet<&StableName>, HashSet<&StableName>) = (boxes(level), boxes(full));
+    let hidden = |part: &StableName| all.contains(part) && !shown.contains(part);
     let mut lines = full.lines.iter();
     let hides = lines.any(|line| {
-        (&line.from == selected && !shown.contains(&line.to))
-            || (&line.to == selected && !shown.contains(&line.from))
+        (&line.from == selected && hidden(&line.to))
+            || (&line.to == selected && hidden(&line.from))
     });
     if hides { full } else { level }
 }

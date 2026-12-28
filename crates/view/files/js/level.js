@@ -169,7 +169,7 @@ function drawLevel(svg, view, entering) {
     places.flow && [places.flow.shared.map(requestNode), places.flow.captions.map(wordNode)],
     places.lines.filter((line) => line.word && !line.quiet).map((line) => filled(wordNode(line.word), { 'data-from': line.from, 'data-to': line.to })),
     (places.rows || []).map((row) => {
-      const node = rowNode(row, places.flow ? view.unfold : view.open, parts.get(row.part));
+      const node = rowNode(row, view.unfold, parts.get(row.part));
       if (row.more) node.firstChild.dataset.part = row.part;
       return node;
     }),

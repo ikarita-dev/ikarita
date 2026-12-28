@@ -68,7 +68,7 @@ function startMap(data) {
     inFolder: (open, name) => held.has(name) && name !== open && isIn(drawn, name, open),
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
       || quietPlaces(levelOf(open), models.plain).some((place) => place.part === name)
-      || pictures.of(open ?? top, view).boxes.some((place) => place.part === name)),
+      || pictures.of(open ?? top, view, name).boxes.some((place) => place.part === name)),
   };
 
   function showLegendFor() {
@@ -160,7 +160,7 @@ function startMap(data) {
     const texts = level.path.map((item) => pathLabel(item, drawn, data.repository));
     drawLevel(svg, { level, model: models.plain, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go,
       routes: world.ways.limits.has(state.open) && (() => select(state.open)),
-      unfold: (name) => (pictures.opensAll(state.open, name) ? showAll(name) : tree.unfold(name)) }, entering);
+      unfold: (name) => (pictures.opensAll(state.open, name) ? showAll : level.flow ? tree.unfold : openLevel)(name) }, entering);
     document.title = `{{NAME}} — ${texts.join(' › ')}`;
     // A part that does not show is not selected (12f), but a helper is (33c).
     const hidden = level.flow && drawn.get(state.sel)?.parent === state.open;

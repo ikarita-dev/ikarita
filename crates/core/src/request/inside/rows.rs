@@ -13,7 +13,7 @@ use crate::request::numbers::count;
 use crate::request::{Item, Look};
 
 /// The most rows of the picture of a folder.
-const MOST: usize = 12;
+pub(in crate::request) const MOST: usize = 12;
 /// The rows that the head of a folder needs.
 const HEAD: usize = 2;
 /// The most rows of one folder in it.
@@ -56,8 +56,9 @@ impl Files<'_> {
     }
 
     /// The rows of the folder, and what has none. Few parts are in the order
-    /// of the flow; a full folder has the rows that say the most.
-    pub(super) fn rows(&self) -> (Vec<Item>, More) {
+    /// of the flow; a full folder has the rows that say the most, and each
+    /// one with `in_full`.
+    pub(super) fn rows(&self, in_full: bool) -> (Vec<Item>, More) {
         let is_full = self.index.children[self.open].len() > MOST;
         if !is_full {
             let all = self.in_flow(self.open);
@@ -74,7 +75,7 @@ impl Files<'_> {
             return (items.collect(), More::default());
         }
         let all = self.by_rank(self.open);
-        let mut room = MOST;
+        let mut room = if in_full { usize::MAX } else { MOST };
         let fits = |at: &&usize| {
             let rows = self.first_rows(**at);
             let needs = if rows > 0 { rows + HEAD } else { 1 };

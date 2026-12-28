@@ -21,7 +21,7 @@ const PROJECTS = [
   { name: 'once-campfire', folder: 'once-campfire', source: 'basecamp/once-campfire', commit: '65bcfa81d577617249c24fb7c4edb8bfc7e12c3f', at: '' },
   { name: 'laravel-io', folder: 'laravel.io', source: 'laravelio/laravel.io', commit: '7c834a795754da66705e5a29a822efd07dc875fe', at: '' },
   { name: 'saas-starter', folder: 'saas-starter', source: 'nextjs/saas-starter', commit: '6e33e58b1e553a41fe22e6b941a7229a002de361', at: '' },
-  { name: 'docs-rs', folder: 'docs.rs', source: 'rust-lang/docs.rs', commit: 'e251aaca2239b6eae9900fdf7fadce94aea59e55', at: 'open=crate:docs_rs_web' },
+  { name: 'docs-rs', folder: 'docs.rs', source: 'rust-lang/docs.rs', commit: 'e251aaca2239b6eae9900fdf7fadce94aea59e55', at: '' },
 ];
 // The commit that the view Change compares with.
 const SINCE = 'HEAD~10';

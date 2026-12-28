@@ -129,7 +129,9 @@ impl Router {
             let (low, axis) = (state / 4, state % 2);
             state = search.before[state] as usize;
             let edge = low.min(state / 4);
-            self.used[axis][edge] = self.used[axis][edge].and(number);
+            if !(self.quiet && self.is_long) {
+                self.used[axis][edge] = self.used[axis][edge].and(number);
+            }
             points.push(state / 4);
         }
         points.reverse();

@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- The last row of an open folder, for example `+8 more`, shows each file ([33i](/spec/33i-inside-a-folder.md)): the click did nothing, and the card of a file with no row did not open. In the picture of a repository the same row shows all libraries in the same picture. For `0.1.0-alpha.48`; nothing is published.
 - In a window of 760 px or less, for example on a phone, the list of the parts is closed at the start ([12d](/spec/12d-page-tree-path.md)). For `0.1.0-alpha.48`; nothing is published.
 - The first picture of a repository is easier to follow ([33j](/spec/33j-repository-picture.md), D1098): quiet frames around the libraries and around many services, one line for each App also in the view Change, and the same places in the three views. On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.
 - The first picture of a repository with several Apps: the programs with the way into each one, the libraries with the number of the Apps that use them, and the tables and services below ([33j](/spec/33j-repository-picture.md), D1089). On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.

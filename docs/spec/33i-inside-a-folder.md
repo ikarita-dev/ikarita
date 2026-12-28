@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:27:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:05:00+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -85,6 +85,11 @@ again. The order of the rows is:
    else.
 
 A row with no word is never before a row with one.
+
+A click on the last row, `+18 more`, shows the picture with each file. This
+picture also shows when a person selects a file that has no row, for example in
+the list, and in the view Impact for a neighbour that has no row. It can have
+some hundred quiet lines: there, one of them can pass over another one.
 
 # The tables and the services of all files
 

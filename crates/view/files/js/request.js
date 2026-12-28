@@ -49,11 +49,10 @@ function quietPlaces(places, model) {
 }
 
 // True when `+N more` hides the selected part or a direct neighbour of it.
-function needsAll({ boxes, full }, sel) {
+function needsAll({ boxes, full }, sel, inImpact) {
   const shown = new Set(boxes.map((place) => place.part));
-  const isHidden = (name) => !shown.has(name);
-  return full.boxes.some((place) => place.part === sel && isHidden(sel))
-    || full.lines.some((line) => (line.from === sel && isHidden(line.to)) || (line.to === sel && isHidden(line.from)));
+  const hidden = new Set(full.boxes.map((place) => place.part).filter((name) => !shown.has(name)));
+  return hidden.has(sel) || (inImpact && full.lines.some(({ from, to }) => (from === sel && hidden.has(to)) || (to === sel && hidden.has(from))));
 }
 
 // The picture of each level in a view: a level can have its own one for the
@@ -66,14 +65,14 @@ function makePictures(levels) {
     has: (open) => all.has(open),
     of(open, view, sel = null) {
       const level = all.get(open ?? '');
-      const own = level?.full && (unfolded === open || (view === 'impact' && needsAll(level, sel))) ? level.full : level;
+      const own = level?.full && (unfolded === open || needsAll(level, sel, view === 'impact')) ? level.full : level;
       return (view === 'change' && own?.change) || own;
     },
     // True when `+N more` of this folder is the one of the helpers: the
     // picture with each helper does not have it.
     opensAll(open, folder) {
       const { full } = all.get(open ?? '');
-      return Boolean(full) && !(full.rows || []).some((row) => row.more && row.part === folder);
+      return full && !(full.rows || []).some((row) => row.more && row.part === folder);
     },
     showAll: (open) => { unfolded = open; },
   };
