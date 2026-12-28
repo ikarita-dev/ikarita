@@ -31,9 +31,9 @@ None.
 - [module `ikarita-reader-js::doc`](doc.md) · approximate · `use` line · [`crates/reader-js/src/parse.rs:10`](../../../../crates/reader-js/src/parse.rs#L10)
 - [module `ikarita-reader-js::env`](env.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/parse.rs:11`](../../../../crates/reader-js/src/parse.rs#L11)
 - [module `ikarita-reader-js::handlers`](handlers.md) · approximate · `use` line · [`crates/reader-js/src/parse.rs:12`](../../../../crates/reader-js/src/parse.rs#L12)
-- [module `ikarita-reader-js::literal`](literal.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:327`](../../../../crates/reader-js/src/parse.rs#L327)
+- [module `ikarita-reader-js::literal`](literal.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:330`](../../../../crates/reader-js/src/parse.rs#L330)
 - [module `ikarita-reader-js::named`](named.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:80`](../../../../crates/reader-js/src/parse.rs#L80)
-- [module `ikarita-reader-js::paths`](paths.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/parse/grammar.rs:93`](../../../../crates/reader-js/src/parse/grammar.rs#L93)
+- [module `ikarita-reader-js::paths`](paths.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/parse/grammar.rs:122`](../../../../crates/reader-js/src/parse/grammar.rs#L122)
 - [module `ikarita-reader-js::read_calls`](read_calls.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:94`](../../../../crates/reader-js/src/parse.rs#L94)
 - [module `ikarita-reader-js::relations`](relations.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:102`](../../../../crates/reader-js/src/parse.rs#L102)
 - [module `ikarita-reader-js::sign_in`](sign_in.md) · approximate · path in the code, and 1 relation of a part inside · [`crates/reader-js/src/parse.rs:77`](../../../../crates/reader-js/src/parse.rs#L77)
@@ -72,14 +72,16 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 2 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_reader_js__paths["module paths"]:::outside
   subgraph crate__ikarita_reader_js__parse ["module parse"]
     crate__ikarita_reader_js__parse__grammar["module grammar"]
+    crate__ikarita_reader_js__parse__tagged["module tagged"]
   end
+  crate__ikarita_reader_js__parse__grammar -.-> crate__ikarita_reader_js__parse__tagged
   crate__ikarita_reader_js__parse__grammar -.-> crate__ikarita_reader_js__paths
   classDef outside stroke-dasharray:4 3
 ```
@@ -88,4 +90,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-js::parse::grammar`](parse/grammar.md) · The parsers of the reader and the grammar of a text (19a, "The parser"; 25a, "The language of a block"; D378). · uses 1, used by 0
+- [module `ikarita-reader-js::parse::grammar`](parse/grammar.md) · The parsers of the reader and the grammar of a text (19a, "The parser"; 25a, "The language of a block"; D378). · uses 2, used by 0
+
+### Row 2
+
+- [module `ikarita-reader-js::parse::tagged`](parse/tagged.md) · A template with a type before it: `` prisma.$queryRaw<Room[]>`SELECT …` `` (19a, D1109). · uses 0, used by 1

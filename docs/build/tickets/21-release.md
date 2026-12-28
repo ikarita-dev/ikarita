@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T16:43:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
 ---
 
 ## Question
@@ -872,7 +872,8 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.49` is prepared on `release/0.1.0-alpha.49`, on 2026-12-28; nothing is published.
+The release `0.1.0-alpha.49` is published on 2026-12-28 at 19:43 (run 52270808246, the tag
+on 38323031e). It also repairs the two faults that the text of `0.1.0-alpha.48` names (D1108).
 In a large repository a commit and `open` are faster ([03e](/spec/03e-command-runner.md),
 [09a](/spec/09a-committed-map.md), [13a](/spec/13a-compared-point.md), D1090 to D1092, D1100, D1101, D1104 to
 D1107), and the tool believes only the kept files that the same user wrote (D1103). The release adds no crate.

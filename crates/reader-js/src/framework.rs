@@ -141,7 +141,9 @@ fn kind_of(router: Router, root: &str, path: &str) -> Option<Kind> {
     let (pattern, methods, by_folder) = match router {
         Router::NextApp => match (stem, ext) {
             ("page", "js" | "jsx" | "ts" | "tsx" | "md" | "mdx") => ("next-app-page", None, true),
-            ("route", "js" | "ts") => ("next-app-route", Some((&NEXT_APP[..], None)), true),
+            ("route", "js" | "jsx" | "ts" | "tsx") => {
+                ("next-app-route", Some((&NEXT_APP[..], None)), true)
+            }
             _ => return None,
         },
         Router::NextPages => {

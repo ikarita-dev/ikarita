@@ -188,7 +188,8 @@ fn a_module_that_the_code_loads_gives_the_names_that_it_takes() {
 
 #[test]
 fn a_way_with_a_gap_says_it() {
-    let half = "export function good() { return 1; }\nexport function bad() { return prisma.$queryRaw<Row[]>`x`; }\n";
+    let half =
+        "export function good() { return 1; }\nexport function bad() { return prisma.(x; }\n";
     let page = "\"use client\";\nimport { bad, good } from \"../lib/half\";\nexport default function Home() { good(); bad(); return fetch(\"/api/none\"); }\n";
     let files = [("lib/half.ts", half), ("app/page.tsx", page)];
     let way = way(&files, "/");
@@ -249,3 +250,16 @@ fn a_query_in_a_text_is_open_only_when_it_asks_a_table() {
 }
 
 mod tables;
+
+/// The page asks a route whose body the parser cannot read: the way names
+/// the route, and says the gap.
+#[test]
+fn a_route_with_a_body_that_cannot_be_read_is_a_gap() {
+    let route = "export async function GET() { return prisma.(x; }\n";
+    let page =
+        "\"use client\";\nexport default function Home() { return fetch(\"/api/orders\"); }\n";
+    let files = [("app/api/orders/route.ts", route), ("app/page.tsx", page)];
+    assert_eq!(way(&files, "/"), ["Home", "asks GET /api/orders"]);
+    let gap = "gap: The map cannot read a part of route.ts, and this code uses it.";
+    assert_eq!(way(&files, "GET /api/orders"), [gap]);
+}

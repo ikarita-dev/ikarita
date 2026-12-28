@@ -3,7 +3,7 @@
 
 use tree_sitter::{Language, Parser, Tree};
 
-use super::{JsFile, facts_of};
+use super::{JsFile, facts_of, tagged};
 
 /// The three parsers of the reader; one for each run.
 pub(crate) struct JsParser {
@@ -46,7 +46,7 @@ impl JsParser {
     /// is parsed again with TSX, which reads the simple forms of Flow; the
     /// second tree counts when it has no error (19a).
     pub(crate) fn read_as(&mut self, grammar: Grammar, source: &str) -> JsFile {
-        self.tree(grammar, source).map_or_else(
+        self.typed_tree(grammar, source).map_or_else(
             || JsFile {
                 partial: true,
                 ..JsFile::default()
@@ -55,7 +55,36 @@ impl JsParser {
         )
     }
 
-    /// The tree of a text by a grammar.
+    /// The tree of a text by a grammar, which also reads a template with a
+    /// type before it (D1109).
+    fn typed_tree(&mut self, grammar: Grammar, source: &str) -> Option<Tree> {
+        let tree = self.tree(grammar, source)?;
+        if grammar == Grammar::JavaScript {
+            return Some(tree);
+        }
+        let mut types = tagged::types(source);
+        types.retain(|own| self.is_type(&source[own.clone()]));
+        if types.is_empty() {
+            return Some(tree);
+        }
+        let first = self.tree(grammar, &tagged::without(source, &types))?;
+        let all = types.len();
+        types.retain(|own| tagged::is_of_a_template(&first, own));
+        match types.len() {
+            0 => Some(tree),
+            sure if sure == all => Some(first),
+            _ => self.tree(grammar, &tagged::without(source, &types)),
+        }
+    }
+
+    /// True when the text `<…>` can only be types: `<Room[]>`.
+    fn is_type(&mut self, text: &str) -> bool {
+        let tree = self.typescript.parse(format!("let a: A{text};"), None);
+        tree.is_some_and(|tree| !tree.root_node().has_error())
+    }
+
+    /// The tree of a text by a grammar, as the grammar gives it. The hash of
+    /// the code of a description uses it (29a), so it must not change.
     pub(crate) fn tree(&mut self, grammar: Grammar, source: &str) -> Option<Tree> {
         match grammar {
             Grammar::Tsx => self.tsx.parse(source, None),

@@ -23,7 +23,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-js::paths`](../paths.md) · approximate · path in the code · [`crates/reader-js/src/parse/grammar.rs:93`](../../../../../crates/reader-js/src/parse/grammar.rs#L93)
+- [module `ikarita-reader-js::parse::tagged`](tagged.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/parse/grammar.rs:6`](../../../../../crates/reader-js/src/parse/grammar.rs#L6)
+- [module `ikarita-reader-js::paths`](../paths.md) · approximate · path in the code · [`crates/reader-js/src/parse/grammar.rs:122`](../../../../../crates/reader-js/src/parse/grammar.rs#L122)
 
 ## Used by
 
@@ -34,7 +35,9 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_js__parse__grammar["module grammar"]:::this
+  crate__ikarita_reader_js__parse__tagged["module tagged"]
   crate__ikarita_reader_js__paths["module paths"]:::outside
+  crate__ikarita_reader_js__parse__grammar -.-> crate__ikarita_reader_js__parse__tagged
   crate__ikarita_reader_js__parse__grammar -.-> crate__ikarita_reader_js__paths
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

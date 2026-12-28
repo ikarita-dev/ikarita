@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,22 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.50`
+
+**Repaired, in Next.js apps:**
+
+- **A route file could lose its URL.** This happened when its function has an SQL query with a type, for example
+  `` prisma.$queryRaw<Room[]>`SELECT …` ``. The map also lost the tables and the services that the function uses.
+  Other TypeScript files with such a query, for example server actions, lost the same facts. Now the map reads
+  this form. In a public project with 7 400 parts, it reads 114 more files completely.
+- **A file `route.tsx` or `route.jsx` was not a route.** Now its URL is on the map. Such a file often makes the
+  picture that a link shows.
+- When a part of a file still cannot be read, the route stays on the map, and the path of the request says
+  `The map cannot read a part of route.ts, and this code uses it.` An example is a `&` alone in the text of JSX.
+
+**After the update:** the map can show more URLs, tables and services of a TypeScript app. Your next commit, or
+`ikarita map`, writes them.
 
 ## `0.1.0-alpha.49` (2026-12-28)
 

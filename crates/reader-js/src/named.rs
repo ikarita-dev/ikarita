@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
 
-use crate::parse::{line_of, text};
+use crate::parse::{first_error, line_of, text};
 
 /// One name that the file exports, with the line of its statement.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -16,26 +16,35 @@ pub(crate) struct Named {
 }
 
 /// The names of the exports among the nodes at the top of a file, in the
-/// order of the file, and the line of the first `export default`.
+/// order of the file, and the line of the first `export default`. Of a
+/// statement with an error, each name before the error counts: a route with
+/// a body that the parser cannot read is still a route (19a, D1109).
 pub(crate) fn named(top: &[Node<'_>], source: &str) -> (Vec<Named>, Option<u32>) {
     let mut names = Vec::new();
     let mut default = None;
     for node in top.iter().filter(|node| node.kind() == "export_statement") {
         let line = line_of(*node);
-        let mut push = |name: &str| {
-            names.push(Named {
-                name: name.to_owned(),
-                line,
-            });
+        let error = first_error(*node);
+        let is_read = |own: Node<'_>| error.is_none_or(|error| own.end_byte() <= error);
+        let mut push = |own: Node<'_>| {
+            if is_read(own) {
+                names.push(Named {
+                    name: text(own, source).to_owned(),
+                    line,
+                });
+            }
         };
         let mut cursor = node.walk();
         let children: Vec<Node<'_>> = node.children(&mut cursor).collect();
-        if children.iter().any(|child| child.kind() == "default") {
+        if children
+            .iter()
+            .any(|child| child.kind() == "default" && is_read(*child))
+        {
             default.get_or_insert(line);
             continue;
         }
         if let Some(declaration) = node.child_by_field_name("declaration") {
-            declared(declaration, source, &mut push);
+            declared(declaration, &mut push);
         }
         for clause in children.iter().filter(|c| c.kind() == "export_clause") {
             let mut inner = clause.walk();
@@ -44,7 +53,7 @@ pub(crate) fn named(top: &[Node<'_>], source: &str) -> (Vec<Named>, Option<u32>)
                     .child_by_field_name("alias")
                     .or_else(|| specifier.child_by_field_name("name"));
                 if let Some(name) = name {
-                    push(text(name, source));
+                    push(name);
                 }
             }
         }
@@ -69,7 +78,7 @@ pub(crate) fn function<'s>(node: Node<'_>, source: &'s str) -> Option<&'s str> {
 }
 
 /// The names of a declaration after `export`.
-pub(crate) fn declared(declaration: Node<'_>, source: &str, push: &mut dyn FnMut(&str)) {
+pub(crate) fn declared<'t>(declaration: Node<'t>, push: &mut dyn FnMut(Node<'t>)) {
     match declaration.kind() {
         "function_declaration"
         | "generator_function_declaration"
@@ -77,14 +86,14 @@ pub(crate) fn declared(declaration: Node<'_>, source: &str, push: &mut dyn FnMut
         | "abstract_class_declaration"
         | "enum_declaration" => {
             if let Some(name) = declaration.child_by_field_name("name") {
-                push(text(name, source));
+                push(name);
             }
         }
         "lexical_declaration" | "variable_declaration" => {
             let mut cursor = declaration.walk();
             for declarator in declaration.named_children(&mut cursor) {
                 if let Some(name) = declarator.child_by_field_name("name") {
-                    pattern(name, source, push);
+                    pattern(name, push);
                 }
             }
         }
@@ -93,17 +102,17 @@ pub(crate) fn declared(declaration: Node<'_>, source: &str, push: &mut dyn FnMut
 }
 
 /// The names that a binding pattern binds at its first level.
-fn pattern(node: Node<'_>, source: &str, push: &mut dyn FnMut(&str)) {
+fn pattern<'t>(node: Node<'t>, push: &mut dyn FnMut(Node<'t>)) {
     match node.kind() {
-        "identifier" => push(text(node, source)),
+        "identifier" => push(node),
         "object_pattern" => {
             let mut cursor = node.walk();
             for item in node.named_children(&mut cursor) {
                 match item.kind() {
-                    "shorthand_property_identifier_pattern" => push(text(item, source)),
+                    "shorthand_property_identifier_pattern" => push(item),
                     "pair_pattern" => {
                         if let Some(value) = item.child_by_field_name("value") {
-                            pattern(value, source, push);
+                            pattern(value, push);
                         }
                     }
                     _ => {}

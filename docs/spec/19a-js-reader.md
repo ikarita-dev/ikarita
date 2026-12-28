@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T21:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -341,6 +341,25 @@ TypeScript: it refuses `<string>value`.
 | `export type * from "./x"`, `import defer`, a `&` alone in JSX text, some nested template strings | valid code that the grammar does not know: an error |
 | A conflict of git, a half-written function | an error |
 
+## A template with a type before it
+
+(D1109) The grammar of TypeScript does not know a type before a template:
+`` prisma.$queryRaw<Room[]>`SELECT …` ``, `` sql<number>`count(*)` ``. It gives an
+error for `Room[]` and for `{ id: string }[]`, and it reads `Room` as two
+comparisons, with no error. TypeScript and Next.js read each of them. The form is
+usual with Prisma: in one public repository, 114 of the 135 files with an error had it.
+
+So the reader parses a TypeScript or TSX text with spaces in place of each such
+type. Each other byte and each line stays at its place. A `<…>` is such a type only
+when the three are true, so a text with HTML or a comment never changes:
+
+1. It is directly after a name, `)` or `]`, and directly before a backtick.
+2. It parses as the types of a name.
+3. The tree of the text without it has a call with a template at that place.
+
+The hash of the code of a description (29a) uses the tree of the grammar alone, so
+no description becomes old.
+
 ## A file with an error
 
 Of 2 663 kept files of 30 real repositories, 2 have an error in the tree,
@@ -353,6 +372,11 @@ in the file, and to lose all imports of such a file is wrong. The rule
    directly at the top of the file and whose module name is a string with
    no error. It takes no `require` and no `import(…)`, because the parser
    can read the text of a comment or a string as code after an error.
+   It also takes each name that a statement at the top exports, when the name
+   is before the first error of the statement, and an `export default` there: a
+   route or a server action with a body that the parser cannot read is still one
+   (D1109). A request that reaches this body has the gap `The map cannot read a
+   part of <file>, and this code uses it.`
 3. The reader gives the description as usual, when the comment is before
    the first error.
 4. The map gets the entry `JavaScript and TypeScript files that the map
@@ -463,6 +487,7 @@ result, the order of the tables decides.
 | D227 | The configuration that the reader reads as data; The word, the outputs and the tags |
 | D228 | The limits |
 | D229 | The parser; The speed |
+| D1109 | A template with a type before it; A file with an error |
 
 # Related
 

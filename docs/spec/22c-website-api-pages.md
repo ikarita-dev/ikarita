@@ -4,7 +4,7 @@ title: "ikarita spec — the line from a website to its API, and the pages and r
 description: "How 0.1.0-alpha.8 draws a dashed line from a file of a website that calls a path of its own site (fetch('/api/…')) to the part that serves that path, exactly when the line is drawn and when it is not; and how the TypeScript and JavaScript reader lists the pages and the route handlers of Next.js (app router and pages router), Astro and SvelteKit from their file names, with the route path as label, so that a Vercel cron also reaches its route file. The third of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T12:46:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.8`. It has two
@@ -63,7 +63,7 @@ pattern is one App: its kept files and the list of its files.
 | Identifier | Gives | App word | Files |
 | --- | --- | --- | --- |
 | `next-app-page` | `page` | `Next.js app` | `page.js`, `.jsx`, `.ts`, `.tsx`, `.md`, `.mdx` under the app folder |
-| `next-app-route` | `rest` | `Next.js app` | `route.js`, `route.ts` under the app folder |
+| `next-app-route` | `rest` | `Next.js app` | `route.js`, `.jsx`, `.ts`, `.tsx` under the app folder (`.jsx` and `.tsx`: D1109). A route that makes a picture often has `.tsx` |
 | `next-pages-page` | `page` | `Next.js app` | each file `.js`, `.jsx`, `.ts`, `.tsx`, `.mdx` under the pages folder, outside `api/` |
 | `next-pages-api` | `rest` | `Next.js app` | each such file under `api/` of the pages folder |
 | `astro-page` | `page` | `Astro website` | each file `.astro`, `.md`, `.mdx`, `.html` under `src/pages/` |
@@ -337,6 +337,7 @@ pattern in `0.1.0-alpha.8` (D312).
 | D314 | How many items the card shows |
 | D315 | The line from a Vercel cron to its route |
 | D333 | A static file; Examples |
+| D1109 | The patterns |
 
 # Related
 

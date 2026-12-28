@@ -318,7 +318,9 @@ fn names(node: Node<'_>, source: &str) -> Vec<String> {
         _ => Some(node),
     };
     if let Some(declared) = declared {
-        crate::named::declared(declared, source, &mut |name| found.push(name.to_owned()));
+        crate::named::declared(declared, &mut |name| {
+            found.push(text(name, source).to_owned())
+        });
     }
     found
 }

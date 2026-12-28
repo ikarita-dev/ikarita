@@ -289,8 +289,12 @@ impl<'r> Code<'r> {
         match by_name.filter(|own| all.contains(own)).or(only) {
             None if all.is_empty() => vec![(Stop::file(to), asked.exact)],
             Some(own) => {
-                let found = self.find(to, own).into_iter();
-                found.map(|stop| (stop, asked.exact)).collect()
+                let found = self.find(to, own);
+                if found.is_empty() {
+                    // The parser cannot read its body: the file says the gap.
+                    return vec![(Stop::file(to), asked.exact)];
+                }
+                found.into_iter().map(|stop| (stop, asked.exact)).collect()
             }
             None => {
                 let found = all.iter().flat_map(|own| self.find(to, own));

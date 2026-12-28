@@ -198,3 +198,28 @@ fn a_static_page_has_the_path_that_the_website_serves() {
         "app/index.html"
     );
 }
+
+/// Next.js reads a route file with each of its four extensions. A route
+/// with a body that the parser cannot read is still a route.
+#[test]
+fn each_route_file_of_next_has_its_url() {
+    let get = "export const GET = () => new Response(<p>x</p>);\n";
+    let broken = "export async function GET() {\n  return prisma.(x;\n}\n";
+    let (labels, entries) = items(
+        "Next.js app",
+        &[
+            ("app/a/route.jsx", get),
+            ("app/b/route.tsx", get),
+            ("app/c/route.ts", broken),
+        ],
+    );
+    assert_eq!(
+        labels,
+        [
+            "GET /a app/a/route.jsx:1",
+            "GET /b app/b/route.tsx:1",
+            "GET /c app/c/route.ts:1"
+        ]
+    );
+    assert_eq!(entries, Vec::<String>::new());
+}

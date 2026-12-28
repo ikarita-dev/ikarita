@@ -117,7 +117,7 @@ pub(crate) fn line_of(node: Node<'_>) -> u32 {
 /// The facts of a tree.
 pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
     let root = tree.root_node();
-    let error = root.has_error().then(|| first_error(tree)).flatten();
+    let error = first_error(root);
     let mut file = JsFile {
         partial: root.has_error(),
         ..JsFile::default()
@@ -158,15 +158,18 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> JsFile {
         .iter()
         .filter_map(|own| crate::named::function(*own, source));
     file.functions = functions.map(str::to_owned).collect();
-    (file.named, file.default_export) = crate::named::named(&good, source);
+    (file.named, file.default_export) = crate::named::named(&top, source);
     file.side = crate::data_calls::side(&top, source);
     file.doc = file_doc(&items(&top, source), error);
     file
 }
 
-/// The first byte of the first error or missing node.
-fn first_error(tree: &Tree) -> Option<usize> {
-    let mut cursor = tree.walk();
+/// The first byte of the first error or missing node below a node.
+pub(crate) fn first_error(from: Node<'_>) -> Option<usize> {
+    if !from.has_error() {
+        return None;
+    }
+    let mut cursor = from.walk();
     loop {
         let node = cursor.node();
         if node.is_error() || node.is_missing() {
@@ -332,10 +335,13 @@ pub(crate) fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
 }
 
 mod grammar;
+mod tagged;
 
 pub(crate) use grammar::{Grammar, JsParser};
 
 #[cfg(test)]
 mod data_tests;
+#[cfg(test)]
+mod tagged_tests;
 #[cfg(test)]
 mod tests;
