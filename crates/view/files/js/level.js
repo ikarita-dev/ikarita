@@ -110,7 +110,7 @@ function pathGroup(places, open, go, texts) {
     else if (!last) attributes = { ...attributes, class: 'path-box crumb', 'aria-hidden': 'true' };
     const group = svgNode('g', attributes, [
       svgNode('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
-      placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),
+      placedText({ ...item, height: PATH_HEIGHT }, '', element('div', 'l1', element('span', 'label', text))),
       svgNode('title', {}, text),
     ]);
     if (!last) on(group, 'click', () => go(item.name));

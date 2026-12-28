@@ -23,7 +23,7 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const head = [part.role === 'outside' ? [kindNodes(part), element('span', 'label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), markWord('mark-word'), markWord('stale-word'), frame && look.outside && element('span', 'chip', 'outside')];
+  const head = [part.role === 'outside' ? [kindNodes(part), element('span', 'label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), frame && look.outside && element('span', 'chip', 'outside')];
   const end = frame && !place.text ? insideButton(look)
     : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgNode('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
@@ -137,10 +137,9 @@ function flowBox(place, part, look) {
   return svgNode('g', boxAttributes(place, 'box station flow', label, part.name), [
     boxShape(place),
     placedText(place, '', [
-      element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
+      element('div', 'l1', [element('span', 'kind', place.kind),
         place.aside ? element('span', 'aside-word', place.aside) : insideButton(look)]),
       element('div', 'label', pathName(place.name, 'label').slice(1)),
-      markWord('stale-word'),
       lines.map((line, at) => element('div', 'fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
     ]),
     svgNode('title', {}, label),

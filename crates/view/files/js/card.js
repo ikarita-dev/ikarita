@@ -20,7 +20,7 @@ function cardHead(part, removed, box, world) {
     element('div', 'card-kind', kindAndOutputs(part)),
   ]);
   const words = box && world.view !== 'structure'
-    ? nodes(box, '.mark-word, .stale-word').filter((word) => !word.hidden) : [];
+    ? nodes(box, '.mark-word, .stale-word') : [];
   if (words.length > 0) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
     append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
